@@ -60,7 +60,7 @@ CI also checks your PR title and commit messages. The editor checks get added he
 
 `:common:jmh` takes JMH options through `--args`. For example, `./gradlew :common:jmh --args="PlatformBenchmark -f 1"` runs one benchmark class in one fork. `--args` replaces the default `-prof gc`, so add it back if you need allocations.
 
-The build fails if Mockito, EasyMock, PowerMock, JMockit or MockK is a dependency of any configuration, declared or transitive. See [CODE_STYLE.md](docs/CODE_STYLE.md#tests).
+The build fails if Mockito, EasyMock, PowerMock, JMockit, MockK or jMock is a dependency of any configuration, declared or transitive. See [CODE_STYLE.md](docs/CODE_STYLE.md#tests).
 
 ### Running the game
 

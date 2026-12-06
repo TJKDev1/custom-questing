@@ -11,6 +11,7 @@ val bannedMockingGroups = setOf(
     "org.jmockit",
     "com.googlecode.jmockit",
     "io.mockk",
+    "org.jmock",
 )
 
 subprojects {
