@@ -10,6 +10,8 @@ from scan_criterion_triggers import parse_class, scan
 TRIGGER = "net/minecraft/advancements/CriterionTrigger"
 SIMPLE = "net/minecraft/advancements/critereon/SimpleCriterionTrigger"
 LISTENER = "net/minecraft/advancements/CriterionTrigger$Listener"
+PLAYER_TRIGGER = "net/minecraft/advancements/critereon/PlayerTrigger"
+IMPOSSIBLE_TRIGGER = "net/minecraft/advancements/critereon/ImpossibleTrigger"
 
 
 def class_file(
@@ -74,12 +76,27 @@ class ParseClassTest(unittest.TestCase):
             parse_class(b"PK\x03\x04")
 
 
+# The parts of the Minecraft jar the scan needs to resolve parents.
+MINECRAFT = jar(
+    {
+        TRIGGER: class_file(TRIGGER),
+        SIMPLE: class_file(SIMPLE, interfaces=(TRIGGER,)),
+        PLAYER_TRIGGER: class_file(PLAYER_TRIGGER, SIMPLE),
+        IMPOSSIBLE_TRIGGER: class_file(IMPOSSIBLE_TRIGGER, interfaces=(TRIGGER,)),
+    }
+)
+
+
 class ScanTest(unittest.TestCase):
     def scan_jars(self, jars: dict[str, bytes]) -> dict[str, tuple[str, bool, bool]]:
-        with tempfile.TemporaryDirectory() as folder:
+        with tempfile.TemporaryDirectory() as root:
+            minecraft = Path(root) / "minecraft.jar"
+            minecraft.write_bytes(MINECRAFT)
+            mods = Path(root) / "mods"
+            mods.mkdir()
             for name, data in jars.items():
-                (Path(folder) / name).write_bytes(data)
-            return {t.name: (t.jar, t.is_simple, t.calls_listener) for t in scan(Path(folder))}
+                (mods / name).write_bytes(data)
+            return {t.name: (t.jar, t.is_simple, t.calls_listener) for t in scan(minecraft, mods)}
 
     def test_simple_trigger(self) -> None:
         found = self.scan_jars({"mod.jar": jar({"mod/Caught": class_file("mod/Caught", SIMPLE)})})
@@ -103,6 +120,14 @@ class ScanTest(unittest.TestCase):
         )
         self.assertEqual(found["mod/Child"], ("mod.jar", True, False))
         self.assertEqual(found["lib/Base"], ("lib.jar", True, False))
+
+    def test_parent_in_the_minecraft_jar(self) -> None:
+        classes = {
+            "mod/Used": class_file("mod/Used", PLAYER_TRIGGER),
+            "mod/Never": class_file("mod/Never", IMPOSSIBLE_TRIGGER),
+        }
+        found = self.scan_jars({"mod.jar": jar(classes)})
+        self.assertEqual(found, {"mod/Used": ("mod.jar", True, False), "mod/Never": ("mod.jar", False, False)})
 
     def test_intermediary_names(self) -> None:
         classes = {

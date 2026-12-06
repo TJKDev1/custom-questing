@@ -63,7 +63,7 @@ How it works, checked against the 1.21.7 Mojang-mapped jar and again in the 1.21
 - `SimpleCriterionTrigger.addPlayerListener(PlayerAdvancements, Listener)` is public. We add a `Listener` whose `AdvancementHolder` is a synthetic holder with an id in our namespace. That holder never enters the advancement tree.
 - When the trigger fires and the conditions match, vanilla calls `Listener.run`, which calls `PlayerAdvancements.award(holder, criterion)`.
 - One mixin injects at the head of `PlayerAdvancements.award`. If the holder is one of ours, it records quest progress and cancels. Vanilla advancements are untouched. Telling ours apart is one map lookup by holder id.
-- The mixin lives in each loader module, because `common` can't import Mixin. It hands everything to `CriterionTaskTracker` in `common`. NeoForge's `AdvancementEvent.AdvancementProgressEvent` can't replace it: the event fires after `award` has stored progress for the holder, and it can't cancel. Fabric API for 1.21.1 has no advancement module.
+- The mixin lives in each loader module, because `common` can't import Mixin. It hands everything to `CriterionTaskTracker` in `common`. NeoForge's `AdvancementEvent.AdvancementProgressEvent` can't replace it: it fires inside `award` only when progress is granted, which never happens for a task's advancement, and it can't cancel. Fabric API for 1.21.1 has no advancement module.
 
 Most generic tasks become named forms of vanilla triggers with friendlier fields: `kill` is `player_killed_entity`, `fish` is `fishing_rod_hooked`. The full mapping is in [DESIGN.md](DESIGN.md#generic-tasks). Any mod that registers its own triggers works with no code, and the `editor-data` export lists every registered trigger for autocomplete.
 
@@ -94,7 +94,7 @@ Milestone 0 tested the mechanism on both loaders in #6. It's kept as designed. `
 
 Without the cancel in step 3, vanilla's `award` would still neither save nor send anything for a task. The synthetic advancement has no requirements, so `grantProgress` fails. The cancel keeps an empty `AdvancementProgress` per task out of the player's progress map.
 
-**Cost.** Measured on Windows 11 with Temurin 21.0.10. The task listeners wait for different items on `inventory_changed`, and the event matches one of them. A second JMH run differed from the one below by up to 15%.
+**Cost.** Measured on Windows 11 with Temurin 21.0.10. The task listeners wait for different items on `inventory_changed`, and the event matches one of them. In a second JMH run, the listener loop differed from the column below by up to 15%.
 
 | Task listeners | Listener loop, JMH `dispatch` | Full dispatch, NeoForge | Full dispatch, Fabric |
 |---|---|---|---|
@@ -104,11 +104,11 @@ Without the cancel in step 3, vanilla's `award` would still neither save nor sen
 | 1,000 | 9.9 µs | 31.1 µs | 26.7 µs |
 
 - Full dispatch is `CriteriaTriggers.INVENTORY_CHANGED.trigger` on a GameTest server, averaged over 1,000,000 calls after 200,000 warm-up calls. Most of it is vanilla's own. A new player already has 1,420 advancement criteria listening on `inventory_changed`, most of them recipe unlocks, and vanilla allocates about 4.8 KB per event.
-- `CriterionTaskTracker.award` takes 6 to 19 ns for a task and 2 to 5 ns for a vanilla advancement, with 0 bytes allocated, in JMH. Called through the mixin on a GameTest server, it takes 6 to 9 ns and allocates 0 bytes, so the JIT removes the `CallbackInfoReturnable` that the cancellable injection creates.
+- `CriterionTaskTracker.award` takes 6 to 19 ns for a task and 2 to 5 ns for a vanilla advancement across the two JMH runs, with 0 bytes allocated. Called through the mixin on a GameTest server, it takes 6 to 9 ns and allocates 0 bytes, so the JIT removes the `CallbackInfoReturnable` that the cancellable injection creates.
 - The JMH loop allocates 40 B per event at 100 listeners and 96 B at 1,000, in the parts copied from vanilla: iterating the `HashSet` and testing the item predicates. `award` on its own allocates nothing.
 - Step 4 passes. 100 listeners add 1.9 µs per event on NeoForge, so 20 players fit in 5% of a tick at up to 65 such events per player per tick. The 0.25 ms server tick budget in [DESIGN.md](DESIGN.md#budgets) allows 6 per player per tick, with all 100 listeners on one trigger. No filtering by condition is needed.
 
-**Modded triggers.** On 2026-12-07 the script read the 1.21.1 jars on Modrinth of every mod in [Integrations](#integrations) that publishes there, with their required dependencies: 52 projects for NeoForge and 37 for Fabric. FTB Teams and Argonauts aren't on Modrinth, and Ponder ships inside Create.
+**Modded triggers.** On 2026-12-07 the script, given the Minecraft jar for each loader's names so it could follow parents into vanilla classes, read the 1.21.1 jars on Modrinth of every mod in [Integrations](#integrations) that publishes there, with their required dependencies: 52 projects for NeoForge and 37 for Fabric. FTB Teams and Argonauts aren't on Modrinth, and Ponder ships inside Create.
 
 - It found 17 trigger classes in the NeoForge jars and 8 in the Fabric jars. All but four extend `SimpleCriterionTrigger`.
 - The four are `CriterionTriggerBase` and `SimpleCreateTrigger` in Create 6.0.10, and Numismatics 1.1.0's copies of both. Read with `javap`: `CriterionTriggerBase` keeps a set of listeners per `PlayerAdvancements`, collects the matching ones into a list, then calls `Listener.run` on each. Tasks work with them.

@@ -13,9 +13,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 // Criterion task listeners end in PlayerAdvancements.award, which would put an empty progress entry for the task's
 // synthetic advancement into the player's progress map. NeoForge's AdvancementEvent.AdvancementProgressEvent fires
-// only after award has added that entry and can't cancel it, and Fabric API has no advancement event. Join and reload
-// events exist on both loaders, but the second injection re-adds task listeners at the moment vanilla re-adds its own,
-// without Fabric API at runtime. See docs/COMPAT.md#criterion-tasks.
+// inside award only when progress is granted, which never happens for a task's advancement, and can't cancel. Fabric
+// API has no advancement event. Join and reload events exist on both loaders, but the second injection re-adds task
+// listeners at the moment vanilla re-adds its own, without Fabric API at runtime. See docs/COMPAT.md#criterion-tasks.
 @Mixin(PlayerAdvancements.class)
 abstract class PlayerAdvancementsMixin {
     // The handlers are package-private because Error Prone reports private methods that nothing in Java calls.

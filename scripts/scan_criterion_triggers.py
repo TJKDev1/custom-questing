@@ -7,9 +7,12 @@ mixin, but a call can sit on a path that never runs.
 
 Reads class files only and runs nothing from the jars. Knows the Mojang names that NeoForge jars use and the
 intermediary names of Minecraft 1.21.1 that Fabric jars use. Scans jars nested under META-INF/jarjar and
-META-INF/jars too. A class's parents are looked up across every jar in the folder.
+META-INF/jars too. A class's parents are looked up across every jar in the folder and in the Minecraft jar, so a
+mod trigger that extends a vanilla trigger such as PlayerTrigger is found. Pass a Minecraft jar in the names the
+mods use: the merged jar from build/moddev/artifacts for NeoForge, Loom's minecraft-merged-intermediary jar for
+Fabric.
 
-Usage: scan_criterion_triggers.py FOLDER
+Usage: scan_criterion_triggers.py MINECRAFT_JAR FOLDER
 """
 
 import io
@@ -106,7 +109,7 @@ def read_jar(data: bytes, jar_name: str, classes: dict[str, tuple[ClassInfo, str
                 read_jar(jar.read(entry), f"{jar_name}!{entry}", classes)
 
 
-def ancestors(name: str, classes: dict[str, tuple[ClassInfo, str]]) -> set[str]:
+def ancestors(name: str, classes: dict[str, ClassInfo]) -> set[str]:
     seen: set[str] = set()
     pending = [name]
     while pending:
@@ -114,38 +117,41 @@ def ancestors(name: str, classes: dict[str, tuple[ClassInfo, str]]) -> set[str]:
         if current in seen:
             continue
         seen.add(current)
-        known = classes.get(current)
-        if known is not None:
-            info = known[0]
+        info = classes.get(current)
+        if info is not None:
             pending.extend(info.interfaces)
             if info.parent is not None:
                 pending.append(info.parent)
     return seen
 
 
-def find_triggers(classes: dict[str, tuple[ClassInfo, str]]) -> list[Trigger]:
+def find_triggers(
+    mods: dict[str, tuple[ClassInfo, str]], minecraft: dict[str, tuple[ClassInfo, str]]
+) -> list[Trigger]:
+    classes = {name: info for name, (info, _) in minecraft.items()}
+    classes.update({name: info for name, (info, _) in mods.items()})
     triggers = []
-    for name, (info, jar) in sorted(classes.items()):
-        if name in TRIGGER_INTERFACES or name in SIMPLE_TRIGGERS:
-            continue
+    for name, (info, jar) in sorted(mods.items()):
         found = ancestors(name, classes)
         if found & TRIGGER_INTERFACES or found & SIMPLE_TRIGGERS:
             triggers.append(Trigger(name, jar, bool(found & SIMPLE_TRIGGERS), bool(info.calls & LISTENER_CALLS)))
     return triggers
 
 
-def scan(folder: Path) -> list[Trigger]:
-    classes: dict[str, tuple[ClassInfo, str]] = {}
+def scan(minecraft_jar: Path, folder: Path) -> list[Trigger]:
+    minecraft: dict[str, tuple[ClassInfo, str]] = {}
+    read_jar(minecraft_jar.read_bytes(), minecraft_jar.name, minecraft)
+    mods: dict[str, tuple[ClassInfo, str]] = {}
     for path in sorted(folder.rglob("*.jar")):
-        read_jar(path.read_bytes(), str(path.relative_to(folder)), classes)
-    return find_triggers(classes)
+        read_jar(path.read_bytes(), str(path.relative_to(folder)), mods)
+    return find_triggers(mods, minecraft)
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 2:
+    if len(argv) != 3:
         print(__doc__, file=sys.stderr)
         return 2
-    triggers = scan(Path(argv[1]))
+    triggers = scan(Path(argv[1]), Path(argv[2]))
     for trigger in triggers:
         if trigger.is_simple:
             kind = "simple"
