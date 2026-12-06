@@ -134,7 +134,7 @@ One condition type is used everywhere a rule applies: quest visibility, quest av
 
 ### Link schemes
 
-Text tags all go through one registry: `<link:scheme:payload>`. `<item:...>`, `<ponder:...>` and `<quest:...>` are short forms. A scheme parses its payload, says whether its mod is present, renders the chip, opens the target on click, and lists entries for editor autocomplete. If the scheme's mod is missing, the tag renders as plain text and operators see a warning.
+Text tags all go through one registry: `<link:scheme:payload>`. `<item:...>`, `<ponder:...>` and `<quest:...>` are short forms. A scheme parses its payload, says whether its mod is present, renders the chip, opens the target on click, and lists entries for editor autocomplete. If the scheme's mod is missing, the tag renders as plain text and operators see a warning. The Ponder payload is in [Ponder links](#ponder-links).
 
 Callers: Ponder, Patchouli, GuideME, Modonomicon, Lavender, recipe viewers, quests, map waypoints.
 
@@ -273,6 +273,25 @@ What limits the task:
 - Completion is known only on the client, so a modified client can complete a `ponder` task. The scene registry is client-side as well: `PonderCommand` passes the id of `/ponder <id>` to the client unchecked, and the server can't validate a scene id.
 
 If we later want an event instead of polling, the smallest upstream change is a static callback list on `PonderUI`, shaped like the existing `PonderTooltipHandler.registerHoveredPonderStackCallback`, that `PonderUI.tick()` calls the first time the active scene reports `isFinished()`.
+
+### Ponder links
+
+| Tag | Opens |
+|---|---|
+| `<ponder:id>` | Every scene of item `id`, from the first, as hold to ponder does |
+| `<ponder:id scene=id>` | Only the named scene of item `id` |
+
+Both ids are full resource locations. A scene id's namespace is the mod that registered the scene, and its path is the first argument of `SceneBuilder.title`. The `scene=` attribute follows `<image:path width=N>` in [DESIGN.md](DESIGN.md#quest-text), and naming it avoids a separator between two ids that both contain a colon.
+
+How each form opens, using `PonderIndex.getSceneAccess()`, which returns the `SceneRegistryAccess`:
+
+- `<ponder:id>` opens `PonderUI.of(ResourceLocation)` with `ScreenOpener.transitionTo`, the way hold to ponder opens `PonderUI.of(stack)`.
+- `<ponder:id scene=id>` opens a `PonderUI` subclass. Scene ids are set while a scene's storyboard runs, so only compiled scenes carry them. The subclass calls `compile(ResourceLocation)` for the item, keeps the scene whose `getId()` matches, and passes that one scene to the protected constructor `PonderUI(List<PonderScene>)`.
+
+When the target is missing:
+
+- **Item with no scenes.** The `PonderUI` constructor reads `scenes.get(0)` before it checks for an empty list, so `PonderUI.of` throws for such an item. The scheme checks `doScenesExistForId(ResourceLocation)` before rendering. If it returns false, the tag renders as plain text and operators see a warning, as for a missing mod.
+- **Scene id that matches no scene.** The client can tell only by compiling the item's scenes, which loads each scene's schematic, so it checks on click instead of while rendering. If no scene matches, it opens every scene of the item and logs a warning. The web editor flags the tag before that, from the scene ids in `editor-data`.
 
 ### Hold to ponder
 

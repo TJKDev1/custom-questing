@@ -27,7 +27,8 @@ The editor needs item names, icons and tags for whatever mods the pack has. Mine
 
 - every registered item icon, rendered into a sprite atlas
 - registry ids and translated names
-- tags, entity types, biomes, structures, advancements, triggers and Ponder scene ids
+- tags, entity types, biomes, structures, advancements and triggers
+- the items that have Ponder scenes, with each item's scene ids
 - glyph widths of the game font, so the editor wraps text exactly as the game does
 
 Run it again after changing the mod list. `editor-data/` is generated and belongs in `.gitignore`. Without it, the editor still works with raw ids and placeholder icons. When served by the game client, the editor reads the same data live.
