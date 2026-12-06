@@ -191,14 +191,18 @@ These work with every mod's content without compat code, because they match on r
 
 Every counting task accepts `count` and `"distinct": true`, as in "eat 20 different foods". `criterion` conditions use the trigger's own Mojang codec; the web editor treats them like `predicate`.
 
-"Built on" names the vanilla trigger where one exists. Every trigger in the table exists in 1.21.1. GameTests in `common/src/gametest` fire them through the code the game runs for the action, from the packet handler where there is one. What they showed for `craft`, `kill`, `block`, `use`, `interact` and `location`:
+"Built on" names the vanilla trigger where one exists. Every trigger in the table exists in 1.21.1. GameTests in `common/src/gametest` fire each one through the code the game runs for the action, from the packet handler where there is one. What they showed:
 
-- `recipe_crafted` fires once per craft with the recipe id and the ingredients, never the amount. Shift-clicking two oak logs makes eight planks in two crafts and fires it twice. Its `recipe_id` condition is required, so a listener matches one recipe, not a result item. `inventory_changed` fires for every item that reaches the inventory, however it got there. Neither can count crafted items, so `craft` isn't a criterion task. `ItemStack.onCraftedBy(Level, Player, int)` gets the result and the amount, but villager trades call it too. NeoForge's `PlayerEvent.ItemCraftedEvent` fires only for the crafting grid, and Fabric API for 1.21.1 has no crafting event. The hook is an [open decision](#open-decisions).
+- `recipe_crafted` fires once per craft with the recipe id and the ingredients, never the amount. Shift-clicking two oak logs makes eight planks in two crafts and fires it twice. Its `recipe_id` condition is required, so a listener matches one recipe, not a result item. `inventory_changed` fires for every item that reaches the inventory, however it got there. Neither can count crafted items, so `craft` isn't a criterion task. `ItemStack.onCraftedBy(Level, Player, int)` gets the result and the amount. The crafting grid, furnace, smithing table and stonecutter result slots call it, and so does the villager trade result slot. NeoForge's `PlayerEvent.ItemCraftedEvent` fires only for the crafting grid, and Fabric API for 1.21.1 has no crafting event. The hook is an [open decision](#open-decisions).
 - `default_block_use` fires only when the block reacts to the click without using the held item, as a note block does. `item_used_on_block` fires when the held item is used on the block, whether the block takes it, as a composter takes seeds, or the item acts, as a block item does when it places a block against it. `any_block_use` fires for both, so `block` uses it for right-clicks. Placing a block against a matching block counts as right-clicking that block.
 - `player_interacted_with_entity` fires only when the click does something. An empty hand on a cow fires nothing.
 - `location` fires every 20 ticks while the player matches, so a `count` on a location task counts seconds.
 - `consume_item` fires when food is eaten. Potions, milk, honey bottles and ominous bottles fire it from their own `finishUsingItem`, read in the source but not tested.
-- `player_killed_entity`, `placed_block` and `changed_dimension` fire once per kill, placement and dimension change.
+- `brewed_potion` fires whenever the player takes a potion out of a brewing stand's bottle slots, whether or not it brewed there. Putting a potion in and taking it out again completes a `brew` task. NeoForge's `PlayerBrewedPotionEvent` fires from the same `onTake`, so no loader event tells them apart either.
+- `fishing_rod_hooked` fires when the player reels in during a bite, with the caught items. In the source, `FishingHook.retrieve` also fires it for a hooked entity, with no items, and fires nothing for a reel-in without a bite. The tests don't cover those two cases.
+- `bred_animals` fires when the baby spawns, for the player who fed the parents.
+- `tame_animal` fires once, when taming succeeds.
+- `player_killed_entity`, `placed_block`, `changed_dimension`, `enchanted_item` and `villager_trade` fire once per kill, placement, dimension change, enchantment at an enchanting table and trade.
 
 ### Rewards
 
