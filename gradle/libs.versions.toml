@@ -3,15 +3,27 @@ minecraft = "1.21.1"
 neoform = "1.21.1-20240808.144430"
 neoforge = "21.1.268"
 fabric-loader = "0.20.1"
+fabric-api = "0.116.19+1.21.1"
 moddev = "2.0.149"
 loom = "1.19.7"
 jspecify = "1.0.1"
+junit = "5.14.5"
+jmh = "1.37"
+pitest-core = "1.30.2"
+pitest-junit5 = "1.2.3"
+pitest-gradle = "1.19.0"
 
 [libraries]
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
 fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
 jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+jmh-core = { module = "org.openjdk.jmh:jmh-core", version.ref = "jmh" }
+jmh-generator = { module = "org.openjdk.jmh:jmh-generator-annprocess", version.ref = "jmh" }
 
 [plugins]
 moddev = { id = "net.neoforged.moddev", version.ref = "moddev" }
 loom = { id = "net.fabricmc.fabric-loom-remap", version.ref = "loom" }
+pitest = { id = "info.solidsoft.pitest", version.ref = "pitest-gradle" }

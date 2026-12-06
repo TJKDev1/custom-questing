@@ -18,6 +18,18 @@ loom {
     }
 }
 
+// Adds the gametest source set, the gameTest run, and makes check depend on runGameTest.
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        enableClientGameTests = false
+    }
+}
+
+dependencies {
+    "modGametestImplementation"(fabricApi.module("fabric-gametest-api-v1", libs.versions.fabric.api.get()))
+}
+
 val commonJava = configurations.create("commonJava") { isCanBeConsumed = false }
 val commonResources = configurations.create("commonResources") { isCanBeConsumed = false }
 
