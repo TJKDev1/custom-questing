@@ -1,0 +1,36 @@
+name: guardrails
+# pull_request_target runs this file and the checker as they are on the base branch, so a PR can't edit its own
+# check. The job never runs code from the PR: it only reads the names and lines the PR changes.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  guardrails:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch the PR head without checking it out
+        env:
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: git fetch -q origin "pull/$NUMBER/head"
+      - name: Check guardrail files against the base branch's rules
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          git diff --no-renames --name-only "$BASE...$HEAD" > "$RUNNER_TEMP/changed.txt"
+          git diff --no-renames -U0 "$BASE...$HEAD" > "$RUNNER_TEMP/diff.patch"
+          if [ ! -f scripts/check_guardrails.py ]; then
+            echo "The base branch has no guardrail check yet; this PR introduces it."
+            exit 0
+          fi
+          python3 -I scripts/check_guardrails.py .github/CODEOWNERS "$RUNNER_TEMP/changed.txt" "$RUNNER_TEMP/diff.patch" "$LABELS"
