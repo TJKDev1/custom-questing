@@ -171,13 +171,13 @@ These work with every mod's content without compat code, because they match on r
 | `fluid` | The player hands in a fluid amount | Fluid resource |
 | `energy` | The player hands in an amount of energy | Energy resource |
 | `xp` | The player has, or hands in, experience levels | XP resource |
-| `craft` | The player crafts a matching result with any recipe type | `recipe_crafted`, `inventory_changed` |
+| `craft` | The player crafts a matching result with any recipe type | No trigger fits; see below |
 | `kill` | The player kills matching entities | `player_killed_entity` |
 | `tame`, `breed` | The player tames or breeds matching entities | `tame_animal`, `bred_animals` |
-| `block` | The player places or right-clicks a matching block | `placed_block`, `default_block_use` |
+| `block` | The player places or right-clicks a matching block | `placed_block`, `default_block_use`, `item_used_on_block` |
 | `break` | The player breaks a matching block | Loader block-break event; vanilla has no trigger |
 | `use` | The player eats or uses up a matching item | `consume_item` |
-| `interact` | The player right-clicks a matching entity | `player_interacted_with_entity` |
+| `interact` | The player right-clicks a matching entity, and the click does something, such as feeding or shearing it | `player_interacted_with_entity` |
 | `fish` | The player reels in a matching catch | `fishing_rod_hooked` |
 | `enchant` | The player enchants a matching item | `enchanted_item` |
 | `brew` | The player takes a matching potion from a brewing stand | `brewed_potion` |
@@ -191,7 +191,14 @@ These work with every mod's content without compat code, because they match on r
 
 Every counting task accepts `count` and `"distinct": true`, as in "eat 20 different foods". `criterion` conditions use the trigger's own Mojang codec; the web editor treats them like `predicate`.
 
-"Built on" names the vanilla trigger where one exists. The names are from the 1.21.7 jar; milestone 0 rechecks every one against 1.21.1, including whether `recipe_crafted` reports the crafted amount.
+"Built on" names the vanilla trigger where one exists. Every trigger in the table exists in 1.21.1. GameTests in `common/src/gametest` fire them through the code the game runs for the action, from the packet handler where there is one. What they showed for `craft`, `kill`, `block`, `use`, `interact` and `location`:
+
+- `recipe_crafted` fires once per craft with the recipe id and the ingredients, never the amount. Shift-clicking two oak logs makes eight planks in two crafts and fires it twice. Its `recipe_id` condition is required, so a listener matches one recipe, not a result item. `inventory_changed` fires for every item that reaches the inventory, however it got there. Neither can count crafted items, so `craft` isn't a criterion task. `ItemStack.onCraftedBy(Level, Player, int)` gets the result and the amount, but villager trades call it too. NeoForge's `PlayerEvent.ItemCraftedEvent` fires only for the crafting grid, and Fabric API for 1.21.1 has no crafting event. The hook is an [open decision](#open-decisions).
+- `default_block_use` fires only when the block itself reacts to the click, as a note block does. A click whose held item the block uses, such as seeds on a composter, fires `item_used_on_block` instead. `any_block_use` fires for both, but also for the block that a placed block was placed against, so `block` doesn't use it.
+- `player_interacted_with_entity` fires only when the click does something. An empty hand on a cow fires nothing.
+- `location` fires every 20 ticks while the player matches, so a `count` on a location task counts seconds.
+- `consume_item` fires when food is eaten, and from the code of potions, milk, honey bottles and ominous bottles.
+- `player_killed_entity`, `placed_block` and `changed_dimension` fire once per kill, placement and dimension change.
 
 ### Rewards
 
@@ -358,5 +365,6 @@ Official addons are built while their parts of the API are still experimental. E
 - **Maven host** for the API artifact. The mod id is `customquesting` and the Maven group is `io.github.tjkdev1.customquesting`.
 - **`ponder` task.** Ponder has no completion event, but the client can read completion through public methods; see [COMPAT.md](COMPAT.md#scene-completion). Decide whether a task that the client reports is acceptable, given that a modified client can complete it, and whether a scene skipped to the end counts.
 - **Editor UI framework:** decided: React 19. See [EDITORS.md](EDITORS.md#web-editor).
+- **`craft` hook.** No trigger counts crafted items; see [Generic tasks](#generic-tasks). Decide between a mixin on `ItemStack.onCraftedBy` that skips merchant result slots, and loader events where they exist.
 - **Desktop wrapper** for the editor app.
 - **Editor site domain**, which the security rules in [EDITORS.md](EDITORS.md#security) name as a trusted origin.
