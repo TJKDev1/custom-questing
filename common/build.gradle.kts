@@ -48,9 +48,11 @@ tasks.named<JavaCompile>(benchmarks.compileJavaTaskName) {
 
 dependencies {
     testImplementation(libs.junit.jupiter)
+    // The test source set has Minecraft's libraries, and NeoForm pins slf4j-api strictly to Minecraft's version, but
+    // ArchUnit asks for a newer one. A strict version on a direct dependency wins over both; ArchUnit runs on any 2.0.x.
+    testImplementation(libs.slf4j.api) { version { strictly(libs.versions.slf4j.get()) } }
     "benchmarksImplementation"(libs.jmh.core)
     "benchmarksAnnotationProcessor"(libs.jmh.generator)
-    "gametestCompileOnly"(libs.jspecify)
 }
 
 pitest {
@@ -63,6 +65,13 @@ pitest {
     // ArchUnit reads class files from disk, so it never sees PIT's in-memory mutants.
     excludedTestClasses = setOf("io.github.tjkdev1.customquesting.archunit.*")
     timestampedReports = false
+}
+
+// PIT's minions bootstrap Minecraft, whose log4j setup writes logs/ in the working directory; keep it out of the source tree.
+tasks.pitest {
+    workingDir = temporaryDir
+    // Unlike Test, JavaExec doesn't create its working directory, and clean deletes it after configuration.
+    doFirst { workingDir.mkdirs() }
 }
 
 tasks.check {

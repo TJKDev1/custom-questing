@@ -52,7 +52,6 @@ dependencies {
     commonResources(project(":common", "commonResources"))
     commonResources(project(":common-exp", "commonResources"))
     commonGametestJava(project(":common", "commonGametestJava"))
-    "gametestCompileOnly"(libs.jspecify)
 }
 
 tasks.compileJava { source(commonJava) }
