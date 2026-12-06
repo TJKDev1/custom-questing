@@ -1,0 +1,24 @@
+modLoader = "javafml"
+loaderVersion = "[1,)"
+license = "LGPL-3.0-only"
+issueTrackerURL = "https://github.com/TJKDev1/custom-questing/issues"
+
+[[mods]]
+modId = "customquesting"
+version = "${version}"
+displayName = "Custom Questing"
+description = "A quest book for modpacks."
+
+[[dependencies.customquesting]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neoforge_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.customquesting]]
+modId = "minecraft"
+type = "required"
+versionRange = "[${minecraft_version}]"
+ordering = "NONE"
+side = "BOTH"

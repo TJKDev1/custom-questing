@@ -37,9 +37,14 @@ A PR is done when all of these hold:
 ```sh
 vale docs/ README.md CONTRIBUTING.md CLAUDE.md   # word rules
 python scripts/check_docs.py                     # structure and links
+./gradlew build                                  # compiles both loader jars
 ```
 
-CI also checks your PR title and commit messages. The Gradle and editor checks get added here when the code skeleton lands.
+Gradle needs JDK 25 to run, because Fabric Loom requires it. The mod compiles and runs on a JDK 21 toolchain, so install both. Gradle finds an installed JDK 21 by itself; if it doesn't, see [toolchain detection](https://docs.gradle.org/current/userguide/toolchains.html#sec:auto_detection).
+
+If your change affects startup, check that the mod still loads on each loader: `./gradlew :neoforge:runClient`, `:neoforge:runServer`, `:fabric:runClient` and `:fabric:runServer`. The dedicated server stops at first start until you set `eula=true` in `<loader>/run/server/eula.txt`.
+
+CI also checks your PR title and commit messages. The editor checks get added here when the editor lands.
 
 ## What reviewers reject
 

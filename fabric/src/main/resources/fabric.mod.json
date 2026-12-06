@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "customquesting",
+  "version": "${version}",
+  "name": "Custom Questing",
+  "description": "A quest book for modpacks.",
+  "license": "LGPL-3.0-only",
+  "contact": {
+    "sources": "https://github.com/TJKDev1/custom-questing",
+    "issues": "https://github.com/TJKDev1/custom-questing/issues"
+  },
+  "environment": "*",
+  "entrypoints": {
+    "main": ["io.github.tjkdev1.customquesting.fabric.CustomQuestingFabric"]
+  },
+  "depends": {
+    "fabricloader": ">=${fabric_loader_version}",
+    "minecraft": "${minecraft_version}",
+    "java": ">=21"
+  }
+}

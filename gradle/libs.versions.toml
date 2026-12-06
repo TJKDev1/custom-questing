@@ -1,0 +1,15 @@
+[versions]
+minecraft = "1.21.1"
+neoform = "1.21.1-20240808.144430"
+neoforge = "21.1.268"
+fabric-loader = "0.20.1"
+moddev = "2.0.149"
+loom = "1.19.7"
+
+[libraries]
+minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
+fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
+
+[plugins]
+moddev = { id = "net.neoforged.moddev", version.ref = "moddev" }
+loom = { id = "net.fabricmc.fabric-loom-remap", version.ref = "loom" }
