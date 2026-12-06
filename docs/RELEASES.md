@@ -33,7 +33,7 @@ Experimental code lives in the `common-exp/` subproject and its loader counterpa
 | `main` | Released and releasable code. Every commit passes all checks | Releases |
 | `dev` | Ongoing work, merged often | Development builds on GitHub only, versioned `1.3.0-dev.17` |
 
-Feature branches start from `dev` and are squash-merged back into it, so each PR is one commit on `dev`. Before each release, `dev` merges into `main` with a merge commit, which keeps both branches on the same commits. Fixes for a released version branch from `main`, merge into `main`, and `main` is then merged into `dev`. Branch rulesets on GitHub allow only these merge methods.
+Feature branches start from `dev` and are squash-merged back into it, so each PR is one commit on `dev`. Before each release, `dev` merges into `main` with a merge commit, which keeps both branches on the same commits. Fixes for a released version branch from `main` and merge into `main`; a PR from `main` into `dev` then brings them back with a merge commit. That sync PR is the only PR into `dev` that isn't squashed. Branch rulesets on GitHub allow only these merge methods.
 
 ## Versions
 
