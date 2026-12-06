@@ -2,6 +2,32 @@
 
 Read [docs/CODE_STYLE.md](docs/CODE_STYLE.md) and [docs/DOCS_STYLE.md](docs/DOCS_STYLE.md) before your first PR. Reviews enforce both, and CI fails on anything the tools catch.
 
+Questions go in [Discussions](https://github.com/TJKDev1/custom-questing/discussions). Issues are for bugs, features and integration requests, each through its form.
+
+## Workflow
+
+1. Work starts from an issue in a milestone. Issues labeled `agent-ready` have acceptance criteria and fit in one PR.
+2. Branch from `dev`: `feat/<issue>-<short-name>`, `fix/<issue>-<short-name>`, `spike/<issue>-<short-name>`, or `docs/<issue>-<short-name>`.
+3. Open the PR against `dev`. Its title is a Conventional Commit, because PRs are squash-merged and the title becomes the commit: `feat(editor): drag to connect dependencies (#42)`.
+4. Keep a PR under about 400 changed lines, not counting generated files and fixtures. Split larger work into PRs that each leave `dev` working.
+5. Fill in the checklist in the PR template. A PR with an unchecked item doesn't get reviewed.
+
+`main` only receives merges from `dev` at release time and fixes for released versions; see [docs/RELEASES.md](docs/RELEASES.md#branches).
+
+## Definition of done
+
+A PR is done when all of these hold:
+
+- It does what its issue's acceptance criteria say, and no more.
+- Behavior changes come with tests: JUnit for logic in `common`, GameTests for anything that needs a world, on every loader the feature supports.
+- Experimental features are in `common-exp/` and on the experimental track in [docs/FEATURES.md](docs/FEATURES.md).
+- A format change updates the schema, the fixtures, the mod and the web editor together.
+- A changed decision updates the doc that records it.
+- Hot-path changes state benchmark numbers before and after.
+- New dependencies are justified as in [CODE_STYLE.md](docs/CODE_STYLE.md#dependencies).
+- APIs from Minecraft, loaders or mods were checked against the pinned sources, and the PR names the classes checked when they're new to the codebase.
+- All checks pass.
+
 ## Before you open a PR
 
 ```sh
@@ -9,14 +35,14 @@ vale docs/ README.md CONTRIBUTING.md CLAUDE.md   # word rules
 python scripts/check_docs.py                     # structure and links
 ```
 
-CI also runs commitlint on your commits and Vale on your commit messages and PR description. The Gradle and editor checks get added here when the code skeleton lands.
-
-PRs target `dev`, not `main`; see [docs/RELEASES.md](docs/RELEASES.md#branches).
+CI also checks your PR title and commit messages. The Gradle and editor checks get added here when the code skeleton lands.
 
 ## What reviewers reject
 
 - Code or docs that break a rule in the style guides, without a suppression and a reason.
-- A behavior change with no test.
-- A format change that doesn't update the schema, the fixtures, the mod and the editor together.
-- A design change that doesn't update [docs/DESIGN.md](docs/DESIGN.md).
+- A PR that doesn't meet the definition of done.
 - More than one logical change in a PR.
+
+## Security
+
+Report vulnerabilities privately; see [SECURITY.md](SECURITY.md). Never in a public issue.

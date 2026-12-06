@@ -127,7 +127,30 @@ SLF4J, one logger per class. `error` means a person has to act. `warn` means som
 - Every compat module has GameTests that run with its mod installed and without it.
 - Error Prone's unused-code checks fail the build on unused methods, fields and parameters.
 
-## TypeScript (editor)
+### API
+
+Everything public in `..api..` is the API that addons build on. Public classes elsewhere are internal, even though Java lets addons reach them.
+
+- **Frozen or experimental.** Frozen parts don't break within a major version; see [DESIGN.md](DESIGN.md#api). Everything else carries `@ApiStatus.Experimental` from JetBrains annotations, a compile-only dependency.
+- **No speculative API.** An API type merges only with a user in the same PR or an open PR: the core, an official addon, or an integration.
+- **Interfaces and records only.** No internal class appears in an API signature. Collections returned by the API are unmodifiable.
+- **Breaking a frozen part** needs a major version. Before removal, the old member is marked `@Deprecated(forRemoval = true, since = "x.y")` for at least one minor release, with Javadoc naming the replacement.
+- **CI checks binary compatibility** of frozen packages against the last release with japicmp, and fails on any break outside a major version.
+
+### Dependencies
+
+- Versions live only in `gradle/libs.versions.toml` and the editor's `package.json`. Dependabot proposes updates.
+- **Licenses.** Code we ship, inside our jar or as a required dependency, must be under MIT, Apache-2.0, BSD, MPL-2.0 or LGPL. Compiling against another mod's API without shipping it is allowed whatever that mod's license is, which is how integrations work.
+- **Runtime dependencies.** Players install nothing besides Custom Questing and the loader's own API. A small library we need is shipped inside our jar. A new required dependency needs the owner's approval.
+- **A PR that adds a dependency** states what it's for, why existing code or Minecraft's own libraries can't do it, its license and its size.
+
+### Player-facing text
+
+- No player-facing string in code. Every one is a translation key in `assets/customquesting/lang/en_us.json`.
+- Keys follow `customquesting.<area>.<name>`, lowercase with dots and underscores. Areas: `screen`, `editor`, `command`, `message`, `tooltip`, `config`, `error`.
+- Messages say what happened and what to do next, and name the file or quest id: "Skipped quest examplepack:start/iron: field `title` is missing." No exclamation marks, no blame, no jokes.
+- Text in the UI is sentence case. Buttons are verbs: **Claim**, **Pin**, **Open in editor**.
+
 
 - `strict: true`, plus `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`.
 - Biome for formatting and linting, with its recommended rules as errors. knip fails the build on unused files, exports and dependencies.

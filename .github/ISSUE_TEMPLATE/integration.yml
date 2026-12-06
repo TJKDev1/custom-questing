@@ -1,0 +1,43 @@
+name: Integration request
+description: Ask for support for another mod.
+labels: ["type: integration"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Most mods need no integration: generic tasks cover any mod's items, blocks, entities, fluids, energy, advancement triggers and statistics. Run `/customquesting coverage` with the mod installed to see what already works. See [COMPAT.md](https://github.com/TJKDev1/custom-questing/blob/main/docs/COMPAT.md#when-a-mod-gets-a-dedicated-integration).
+  - type: input
+    id: mod
+    attributes:
+      label: Mod
+      description: Name and a link to its Modrinth or CurseForge page.
+    validations:
+      required: true
+  - type: checkboxes
+    id: loaders
+    attributes:
+      label: Loaders the mod supports on the current Minecraft version
+      options:
+        - label: NeoForge
+        - label: Fabric
+  - type: textarea
+    id: concept
+    attributes:
+      label: What generic tasks can't express
+      description: The thing the mod adds that no generic task, criterion task or condition can track. "Support for the mod" isn't enough.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example quest
+      description: A quest a pack would write with this integration.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checked
+    attributes:
+      label: Checked
+      options:
+        - label: I ran `/customquesting coverage` with the mod installed, or the mod registers no advancement triggers or statistics for this.
+          required: true

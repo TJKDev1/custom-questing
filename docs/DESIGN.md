@@ -354,7 +354,7 @@ Official addons are built while their parts of the API are still experimental. E
 
 ## Open decisions
 
-- **Maven group and Maven host.** The mod id is `customquesting`.
+- **Maven host** for the API artifact. The mod id is `customquesting` and the Maven group is `io.github.tjkdev1.customquesting`.
 - **Ponder completion hook.** Find out whether Ponder exposes scene completion. If not, decide between dropping the `ponder` task and contributing the hook upstream. Part of milestone 0.
 - **Editor UI framework** for the web editor.
 - **Desktop wrapper** for the editor app.
