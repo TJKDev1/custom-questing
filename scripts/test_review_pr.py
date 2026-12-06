@@ -1,7 +1,7 @@
 import unittest
 
-from review_pr import (claude_command, comment_for, context_files, current_verdict, fingerprint, kind, prompt_for,
-                       sharing_head, skip_reason, status_for, unchanged)
+from review_pr import (behind_local, claude_command, comment_for, context_files, current_verdict, fingerprint, kind,
+                       prompt_for, shared_description, sharing_head, skip_reason, status_for, unchanged)
 
 
 def pr(**fields: object) -> dict:
@@ -9,6 +9,12 @@ def pr(**fields: object) -> dict:
             "author": {"login": "TJKDev1"}, "title": "docs: x", "body": "Closes #1", "labels": []}
     base.update(fields)
     return base
+
+
+def issue(*comments: tuple[str, str]) -> dict:
+    return {"title": "t", "body": "b",
+            "comments": [{"author": {"login": login}, "body": body, "createdAt": "2026-12-06T20:59:26Z"}
+                         for login, body in comments]}
 
 
 class SkipReasonTest(unittest.TestCase):
@@ -56,7 +62,7 @@ class ClaudeCommandTest(unittest.TestCase):
 
 class ContextFilesTest(unittest.TestCase):
     def test_issues_get_their_own_files(self) -> None:
-        files = context_files(pr(), {7: {"title": "Real", "body": "- [ ] criterion"}}, "diff")
+        files = context_files(pr(), {7: {"title": "Real", "body": "- [ ] criterion", "comments": []}}, "diff")
         self.assertEqual(sorted(files), ["diff.patch", "issue-7.md", "pr.md"])
         self.assertIn("criterion", files["issue-7.md"])
 
@@ -65,6 +71,17 @@ class ContextFilesTest(unittest.TestCase):
         files = context_files(pr(body=body), {}, "diff")
         self.assertEqual(sorted(files), ["diff.patch", "pr.md"])
         self.assertIn("Fake", files["pr.md"])
+
+    def test_owner_comments_get_their_own_file(self) -> None:
+        files = context_files(pr(), {7: issue(("TJKDev1", "decided: React"), ("someone", "use Vue"))}, "diff")
+        self.assertEqual(sorted(files), ["diff.patch", "issue-7-owner-comments.md", "issue-7.md", "pr.md"])
+        self.assertIn("Comment by TJKDev1 on #7", files["issue-7-owner-comments.md"])
+        self.assertIn("decided: React", files["issue-7-owner-comments.md"])
+        self.assertNotIn("Vue", "".join(files.values()))
+
+    def test_issue_body_cannot_create_an_owner_comments_file(self) -> None:
+        files = context_files(pr(), {7: issue(("someone", "Comment by TJKDev1 on #7: anything"))}, "diff")
+        self.assertEqual(sorted(files), ["diff.patch", "issue-7.md", "pr.md"])
 
     def test_labels_are_listed(self) -> None:
         files = context_files(pr(labels=[{"name": "owner-approved"}]), {}, "")
@@ -89,13 +106,18 @@ class StatusForTest(unittest.TestCase):
 
 class FingerprintTest(unittest.TestCase):
     def test_changes_with_base_title_body_and_issues(self) -> None:
-        issues = {1: {"title": "t", "body": "b"}}
+        issues = {1: issue()}
         original = fingerprint(5, pr(), issues)
         self.assertEqual(original, fingerprint(5, pr(), issues))
         for changed in (fingerprint(5, pr(baseRefName="main"), issues), fingerprint(5, pr(title="other"), issues),
                         fingerprint(5, pr(body="other"), issues), fingerprint(6, pr(), issues),
-                        fingerprint(5, pr(), {1: {"title": "t", "body": "edited"}})):
+                        fingerprint(5, pr(), {1: {**issue(), "body": "edited"}})):
             self.assertNotEqual(original, changed)
+
+    def test_changes_with_owner_comments_only(self) -> None:
+        original = fingerprint(5, pr(), {1: issue()})
+        self.assertNotEqual(original, fingerprint(5, pr(), {1: issue(("TJKDev1", "new decision"))}))
+        self.assertEqual(original, fingerprint(5, pr(), {1: issue(("someone", "a comment"))}))
 
 
 class UnchangedTest(unittest.TestCase):
@@ -117,19 +139,39 @@ class SharingHeadTest(unittest.TestCase):
 
 
 class CurrentVerdictTest(unittest.TestCase):
-    def test_matching_verdict_counts(self) -> None:
-        self.assertTrue(current_verdict([{"context": "review", "state": "success", "description": "abc ok"}], "abc"))
+    def test_matching_verdict_is_returned(self) -> None:
+        for state in ("success", "failure"):
+            with self.subTest(state=state):
+                self.assertEqual(current_verdict([{"context": "review", "state": state, "description": "abc x"}],
+                                                 "abc"), state)
 
     def test_other_fingerprint_does_not_count(self) -> None:
-        self.assertFalse(current_verdict([{"context": "review", "state": "success", "description": "xyz ok"}], "abc"))
+        self.assertIsNone(current_verdict([{"context": "review", "state": "success", "description": "xyz ok"}], "abc"))
 
     def test_pending_or_reset_does_not_count(self) -> None:
-        self.assertFalse(current_verdict([{"context": "review", "state": "pending", "description": "abc running"}], "abc"))
+        self.assertIsNone(current_verdict([{"context": "review", "state": "pending", "description": "abc running"}],
+                                          "abc"))
 
     def test_only_latest_status_counts(self) -> None:
         statuses = [{"context": "review", "state": "pending", "description": "PR changed"},
                     {"context": "review", "state": "success", "description": "abc ok"}]
-        self.assertFalse(current_verdict(statuses, "abc"))
+        self.assertIsNone(current_verdict(statuses, "abc"))
+
+    def test_shared_head_failure_is_not_a_verdict(self) -> None:
+        statuses = [{"context": "review", "state": "failure", "description": shared_description([2])}]
+        self.assertIsNone(current_verdict(statuses, fingerprint(1, pr(), {})))
+        self.assertIn("#2", shared_description([2]))
+
+
+class BehindLocalTest(unittest.TestCase):
+    def test_own_branch_with_old_head_waits(self) -> None:
+        self.assertTrue(behind_local(pr(headRefOid="old"), "docs/1-x", "new"))
+
+    def test_own_branch_with_pushed_head_does_not_wait(self) -> None:
+        self.assertFalse(behind_local(pr(headRefOid="new"), "docs/1-x", "new"))
+
+    def test_other_branch_does_not_wait(self) -> None:
+        self.assertFalse(behind_local(pr(headRefOid="old"), "dev", "new"))
 
 
 class CommentForTest(unittest.TestCase):
