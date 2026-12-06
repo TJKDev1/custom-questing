@@ -1,0 +1,61 @@
+name: guardrails
+# pull_request_target runs this file and the checker as they are on the base branch, so a PR can't edit its own
+# check. It uses the base branch's current tip, so newer CODEOWNERS rules apply to older PRs. The job never runs code
+# from the PR: it only reads the names of the files the PR changes.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: write
+  statuses: write
+
+jobs:
+  guardrails:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUMBER: ${{ github.event.pull_request.number }}
+      BASE_REF: ${{ github.event.pull_request.base.ref }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch the PR head without checking it out
+        run: git fetch -q origin "pull/$NUMBER/head"
+      - name: Record the owner's approval of this exact commit
+        if: >-
+          github.event.action == 'labeled' &&
+          github.event.label.name == 'owner-approved' &&
+          github.event.sender.login == github.repository_owner
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f state=success -f context=owner-approval \
+            -f description="Approved by the owner for this commit"
+      - name: Revoke the approval when the owner removes the label
+        if: >-
+          github.event.action == 'unlabeled' &&
+          github.event.label.name == 'owner-approved'
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f state=failure -f context=owner-approval \
+            -f description="Approval revoked: the owner-approved label was removed"
+      - name: Require a review for this PR when it opens, reopens or changes its title, description or base
+        if: contains(fromJSON('["opened", "reopened", "edited"]'), github.event.action)
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f state=pending -f context=review \
+            -f description="PR changed; run scripts/review_pr.py again"
+      - name: Remove the label after new commits, so it shows the current state
+        if: github.event.action == 'synchronize'
+        run: gh pr edit "$NUMBER" -R "$GITHUB_REPOSITORY" --remove-label owner-approved || true
+      - name: Check guardrail files against the base branch's rules
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD/status" \
+            --jq '[.statuses[] | select(.context == "owner-approval")][0].state // "none"')
+          if [ "${{ github.event.action }}" = "synchronize" ]; then LABELS=""; fi
+          git diff --no-renames --name-only -z "origin/$BASE_REF...$HEAD" > "$RUNNER_TEMP/changed.txt"
+          python3 -I scripts/check_guardrails.py .github/CODEOWNERS "$RUNNER_TEMP/changed.txt" "$state" "$LABELS"

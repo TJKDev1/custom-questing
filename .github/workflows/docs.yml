@@ -4,11 +4,17 @@ on:
   pull_request:
     types: [opened, edited, synchronize, reopened]
 
+permissions:
+  contents: read
+  pull-requests: read
+
 jobs:
   vale:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: errata-ai/vale-action@v3
         with:
           files: '["docs", "README.md", "CONTRIBUTING.md", "CLAUDE.md", "SECURITY.md", ".github/PULL_REQUEST_TEMPLATE.md"]'
@@ -18,10 +24,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: python -I scripts/check_docs.py
+
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install ruff==0.15.20
+      - run: ruff check --select F,B,E9 scripts
+      - run: python -m unittest discover -s scripts -p "test_*.py"
 
   pull-request-text:
     if: github.event_name == 'pull_request'
@@ -29,6 +50,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          persist-credentials: false
           fetch-depth: 0
       - uses: wagoid/commitlint-github-action@v6
       - uses: amannn/action-semantic-pull-request@v5

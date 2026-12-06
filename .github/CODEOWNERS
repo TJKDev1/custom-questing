@@ -2,7 +2,6 @@
 /.vale.ini              @TJKDev1
 /.vale/                 @TJKDev1
 /.github/               @TJKDev1
-/scripts/check_docs.py  @TJKDev1
 /CLAUDE.md              @TJKDev1
 /docs/CODE_STYLE.md     @TJKDev1
 /docs/DOCS_STYLE.md     @TJKDev1
@@ -10,3 +9,10 @@
 /config/                @TJKDev1
 **/archunit/            @TJKDev1
 **/benchmarks/          @TJKDev1
+/CONTRIBUTING.md        @TJKDev1
+/commitlint.config.mjs  @TJKDev1
+/commitlint.dependabot.config.mjs @TJKDev1
+**/.claude/              @TJKDev1
+**/CLAUDE.md             @TJKDev1
+**/CLAUDE.local.md       @TJKDev1
+/scripts/               @TJKDev1

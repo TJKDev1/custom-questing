@@ -2,7 +2,7 @@
 
 These rules are mandatory. Most are enforced by a tool, and CI fails on any violation. Where a tool can't check a rule, the reviewer does; "the tool didn't catch it" is not an argument.
 
-To break a rule, suppress it at the narrowest scope possible with a comment that says why. A suppression without a reason fails review. CI counts suppressions in Java, TypeScript and Markdown; a PR that raises the count needs the `allow-suppression` label, which only the owner can apply. `CODEOWNERS` gives the owner sole review of lint configs, ArchUnit tests, benchmark budgets, fixtures and `CLAUDE.md`.
+To break a rule, suppress it at the narrowest scope possible with a comment that says why. A suppression without a reason fails review. CI counts suppressions in Java, TypeScript and Markdown; a PR that raises the count needs the `allow-suppression` label, which only the owner can apply. Changes to the files listed in `.github/CODEOWNERS` (lint configs, checks, ArchUnit tests, benchmark budgets, fixtures, `CLAUDE.md`) need the owner's `owner-approved` label; see [CONTRIBUTING.md](../CONTRIBUTING.md#workflow).
 
 ## Checking an API
 
