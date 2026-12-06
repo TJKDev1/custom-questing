@@ -259,13 +259,13 @@ Checked on 2026-12-06 against the `mc1.21.1/dev` branch of [Creators-of-Create/P
 | Standalone | Not published as its own project on Modrinth or CurseForge. Players get Ponder inside a mod that bundles it |
 | Fabric | `ponder-fabric` is on Maven, but Create has no Fabric build for 1.21.1. The newest Create Fabric release on Modrinth, 6.0.8.1, is for 1.20.1 |
 
-The integration compiles against `ponder-common` 1.0.82, the oldest version Create 6.0.10 accepts.
+Compiling against `ponder-common` 1.0.82, the oldest version Create 6.0.10 accepts, covers every Create 6.0.10 install.
 
 ### Scene completion
 
 Ponder has no event, callback or API method that reports a finished scene. `PonderScene.isFinished()` turns true when the scene's instruction schedule is empty, or when the scene reaches the instruction that `SceneBuilder.markAsFinished()` adds. Its Javadoc says this only makes the "next scene" button flash, and `PonderUI` is the only reader.
 
-The state is readable through public methods, so the `ponder` task needs no upstream change. On each client tick, if `Minecraft.screen` is a `PonderUI`, the client reads `getActiveScene()`, then `getId()`, `isFinished()`, `getCurrentTime()` and `getTotalTime()` on that scene. When a scene goes from unfinished to finished, the client sends its id to the server.
+The state is readable through public methods, so a `ponder` task would need no upstream change. On each client tick, if `Minecraft.screen` is a `PonderUI`, the client would read `getActiveScene()`, then `getId()`, `isFinished()`, `getCurrentTime()` and `getTotalTime()` on that scene. When a scene went from unfinished to finished, the client would send its id to the server.
 
 What limits the task:
 
@@ -291,14 +291,6 @@ The prompt works on items in our screen if the screen:
 Ponder doesn't check for a focused text field. Holding W while typing in the book's search box, with the mouse over an item that has scenes, opens Ponder.
 
 From Ponder, the back button and Backspace return to our screen through `ScreenOpener`'s history. Escape closes both.
-
-### Opening a scene from a link
-
-Ponder groups scenes by the item they're about. `PonderUI.of(ResourceLocation)` and the `/ponder <id>` command take that item id and open all its scenes, starting at the first. A scene has its own id, `<namespace>:<name>`, set by `SceneBuilder.title(String, String)`.
-
-The `<ponder:...>` payload is an item id, as in Ponder's command. The link scheme makes the calls `SimplePonderActions.openPonder` makes: `PonderIndex.getSceneAccess().doScenesExistForId(id)`, then `ScreenOpener.transitionTo(PonderUI.of(id))`. `SceneRegistryAccess.getRegisteredEntries()` lists the item ids for editor autocomplete.
-
-No public method opens one scene by its scene id. `PonderUI.of(ItemStack, PonderTag)` opens an item's scenes at the first one with that tag. The `PonderUI(List<PonderScene>)` constructor is protected, so a subclass can open a filtered list: `PonderIndex.getSceneAccess().compile(id)`, keeping the scenes whose `getId()` matches.
 
 ## Coverage report
 
