@@ -48,6 +48,7 @@ Four things are versioned separately:
 
 ## Publishing
 
+- Before `dev` merges into `main` for a release, the benchmarks run on the [reference machine](DESIGN.md#measuring) against the last release. A regression over 5% blocks the release until it's fixed or explained in the release notes.
 - Releases build from a tag on `main` and publish to Modrinth and CurseForge from CI, for both loaders.
 - The API artifact publishes to our Maven repository; see [Open decisions](DESIGN.md#open-decisions).
 - Release notes come from the Conventional Commit messages since the last tag, edited before publishing, and are kept in `CHANGELOG.md`.

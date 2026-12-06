@@ -281,7 +281,15 @@ Vanilla's own trigger dispatch allocates per event, so the allocation budget sta
 ### Measuring
 
 - **Every PR is gated on counts that don't vary between runs:** allocations per operation from JMH's GC profiler, bytes sent, listeners registered, index nodes visited, and draw calls recorded by a test implementation of `QuestCanvas`. Any increase on a hot path fails the PR.
-- **Timing runs nightly** on GitHub's runners, which are free for public repositories. Results are stored and charted. A budget breach, or the same benchmark more than 10% slower on three nights in a row, opens an issue. Timing never blocks a PR, because shared runners vary too much to judge one run.
+- **Timing runs nightly** in two places:
+
+  | Runner | Hardware | Used for |
+  |---|---|---|
+  | GitHub's standard Linux runner | 4 shared vCPUs, no GPU | The absolute budgets above. Closer to a player's machine than ours |
+  | Reference machine, self-hosted | i9-14900K, 64 GB RAM, RTX 5090, Windows 11 | Regressions: low noise, so a 5% slowdown is real. The only runner with a GPU, so it runs real frame-time tests of the quest map |
+
+  Results are stored and charted per runner. A budget breach on GitHub's runner, or a slowdown on either runner for three nights in a row (more than 10% on GitHub's, more than 5% on the reference machine), opens an issue. Timing never blocks a PR.
+- **The reference machine runs only our own branches.** A self-hosted runner on a public repository would run code from anyone's pull request, so its workflow triggers only on `schedule` and `workflow_dispatch` for `dev` and `main`, never on `pull_request`. Workflows from fork PRs need the owner's approval in the repository settings. When the machine is off, the nightly run is skipped and GitHub's runner still reports.
 - **spark** profiles are attached to any PR that changes a hot path.
 
 Milestone 0 builds the scale fixture and the benchmarks, and measures the budgets. A budget only goes up with a written reason in this file.
