@@ -9,7 +9,7 @@
 
     <module name="SuppressionSingleFilter">
         <property name="id" value="javadocOutsideApi"/>
-        <property name="files" value="[\/]api[\/]"/>
+        <property name="files" value="[\\/]api[\\/]"/>
     </module>
 
     <module name="RegexpSingleline">

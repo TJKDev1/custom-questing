@@ -42,8 +42,10 @@ class CommonBoundaryTest {
     @ArchTest
     static void commonUsesOnlyItselfAndAllowedLibraries(JavaClasses classes) {
         Set<String> common = classes.stream().map(JavaClass::getName).collect(Collectors.toSet());
-        DescribedPredicate<JavaClass> inCommon =
-                DescribedPredicate.describe("are in common", target -> common.contains(target.getName()));
+        // An array of a common type, such as an enum's values(), counts as that type.
+        DescribedPredicate<JavaClass> inCommon = DescribedPredicate.describe(
+                "are in common",
+                target -> common.contains(target.getBaseComponentType().getName()));
         classes()
                 .should()
                 .onlyDependOnClassesThat(inCommon.or(resideInAnyPackage(ALLOWED_LIBRARIES)))
