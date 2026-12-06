@@ -1,6 +1,6 @@
 name: guardrails
 # pull_request_target runs this file and the checker as they are on the base branch, so a PR can't edit its own
-# check. The job never runs code from the PR: it only reads the names and lines the PR changes.
+# check. The job never runs code from the PR: it only reads the names of the files the PR changes.
 on:
   pull_request_target:
     types: [opened, synchronize, reopened, edited, labeled, unlabeled]
@@ -8,10 +8,16 @@ on:
 permissions:
   contents: read
   pull-requests: write
+  statuses: write
 
 jobs:
   guardrails:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUMBER: ${{ github.event.pull_request.number }}
+      BASE: ${{ github.event.pull_request.base.sha }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -19,27 +25,21 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Fetch the PR head without checking it out
-        env:
-          NUMBER: ${{ github.event.pull_request.number }}
         run: git fetch -q origin "pull/$NUMBER/head"
-      - name: Drop the owner's approval when new commits arrive
-        id: labels
-        env:
-          GH_TOKEN: ${{ github.token }}
-          NUMBER: ${{ github.event.pull_request.number }}
-          ACTION: ${{ github.event.action }}
-          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+      - name: Record the owner's approval of this exact commit
+        if: >-
+          github.event.action == 'labeled' &&
+          github.event.label.name == 'owner-approved' &&
+          github.event.sender.login == github.repository_owner
         run: |
-          if [ "$ACTION" = "synchronize" ] && printf '%s' ",$LABELS," | grep -q ',owner-approved,'; then
-            gh pr edit "$NUMBER" -R "$GITHUB_REPOSITORY" --remove-label owner-approved
-            LABELS=$(printf '%s' ",$LABELS," | sed 's/,owner-approved,/,/; s/^,//; s/,$//')
-          fi
-          echo "labels=$LABELS" >> "$GITHUB_OUTPUT"
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f state=success -f context=owner-approval \
+            -f description="Approved by the owner for this commit"
+      - name: Remove the label after new commits, so it shows the current state
+        if: github.event.action == 'synchronize'
+        run: gh pr edit "$NUMBER" -R "$GITHUB_REPOSITORY" --remove-label owner-approved || true
       - name: Check guardrail files against the base branch's rules
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
-          HEAD: ${{ github.event.pull_request.head.sha }}
-          LABELS: ${{ steps.labels.outputs.labels }}
         run: |
+          approved=$(gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD/status" \
+            --jq 'any(.statuses[]; .context == "owner-approval" and .state == "success")')
           git diff --no-renames --name-only -z "$BASE...$HEAD" > "$RUNNER_TEMP/changed.txt"
-          python3 -I scripts/check_guardrails.py .github/CODEOWNERS "$RUNNER_TEMP/changed.txt" "$LABELS"
+          python3 -I scripts/check_guardrails.py .github/CODEOWNERS "$RUNNER_TEMP/changed.txt" "$approved"

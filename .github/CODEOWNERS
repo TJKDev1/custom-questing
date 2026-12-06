@@ -19,3 +19,4 @@
 **/CLAUDE.md             @TJKDev1
 **/CLAUDE.local.md       @TJKDev1
 /scripts/test_check_guardrails.py @TJKDev1
+/scripts/test_review_pr.py @TJKDev1
