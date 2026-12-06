@@ -41,6 +41,10 @@ val benchmarks = sourceSets.create("benchmarks") {
     runtimeClasspath += sourceSets.main.get().output
 }
 
+neoForge {
+    addModdingDependenciesTo(benchmarks)
+}
+
 // JMH's annotation processor writes the benchmark harness, which isn't ours to fix or annotate.
 tasks.named<JavaCompile>(benchmarks.compileJavaTaskName) {
     options.errorprone.excludedPaths = ".*/build/generated/sources/annotationProcessor/.*"
@@ -81,4 +85,7 @@ tasks.register<JavaExec>("jmh") {
     classpath = benchmarks.runtimeClasspath
     mainClass = "org.openjdk.jmh.Main"
     args("-prof", "gc")
+    // Benchmarks that bootstrap Minecraft write logs/ in the working directory, as PIT's minions do.
+    workingDir = temporaryDir
+    doFirst { workingDir.mkdirs() }
 }
