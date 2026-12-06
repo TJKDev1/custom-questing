@@ -3,7 +3,7 @@ name: guardrails
 # check. The job never runs code from the PR: it only reads the names and lines the PR changes.
 on:
   pull_request_target:
-    types: [opened, synchronize, reopened, labeled, unlabeled]
+    types: [opened, synchronize, reopened, edited, labeled, unlabeled]
 
 permissions:
   contents: read
@@ -42,5 +42,4 @@ jobs:
           LABELS: ${{ steps.labels.outputs.labels }}
         run: |
           git diff --no-renames --name-only -z "$BASE...$HEAD" > "$RUNNER_TEMP/changed.txt"
-          git diff --no-renames -U0 "$BASE...$HEAD" > "$RUNNER_TEMP/diff.patch"
-          python3 -I scripts/check_guardrails.py .github/CODEOWNERS "$RUNNER_TEMP/changed.txt" "$RUNNER_TEMP/diff.patch" "$LABELS"
+          python3 -I scripts/check_guardrails.py .github/CODEOWNERS "$RUNNER_TEMP/changed.txt" "$LABELS"

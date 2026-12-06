@@ -17,4 +17,5 @@
 /scripts/review_pr.py   @TJKDev1
 **/.claude/              @TJKDev1
 **/CLAUDE.md             @TJKDev1
+**/CLAUDE.local.md       @TJKDev1
 /scripts/test_check_guardrails.py @TJKDev1

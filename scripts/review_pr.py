@@ -107,7 +107,7 @@ def ask_claude(number: int, base: str, head: str, context: str) -> tuple[dict, s
     output = subprocess.run(
         [shutil.which("claude") or "claude", "-p", prompt, "--model", MODEL,
          "--tools", "Read,Grep,Glob", "--add-dir", head, context,
-         "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
+         "--permission-mode", "default", "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
          "--output-format", "json", "--json-schema", json.dumps(SCHEMA)],
         cwd=base, capture_output=True, text=True, encoding="utf-8",
     )
