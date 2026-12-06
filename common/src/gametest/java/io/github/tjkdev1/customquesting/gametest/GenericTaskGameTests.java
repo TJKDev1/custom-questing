@@ -11,19 +11,32 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket;
 import net.minecraft.network.protocol.game.ServerboundInteractPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemPacket;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Cow;
+import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.projectile.FishingHook;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.trading.ItemCost;
+import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -32,6 +45,7 @@ import net.minecraft.world.phys.Vec3;
 // through the code the game runs for it, from the packet handler where there is one, and never calls the trigger.
 public final class GenericTaskGameTests {
     private static final String BATCH = "customquesting";
+    private static final String FISHING_BATCH = "customquesting_fishing";
     private static final BlockPos TARGET = new BlockPos(2, 0, 0);
 
     private GenericTaskGameTests() {}
@@ -122,8 +136,7 @@ public final class GenericTaskGameTests {
                             {"trigger": "minecraft:consume_item", "conditions": {"item": {"items": "minecraft:bread"}}}
                             """), 1);
                     player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD));
-                    player.connection.handleUseItem(new ServerboundUseItemPacket(
-                            InteractionHand.MAIN_HAND, 0, player.getYRot(), player.getXRot()));
+                    useItem(player, player.getYRot(), player.getXRot());
                     succeedWhenProgress(helper, player, task, 1);
                 }),
                 // player_interacted_with_entity fires only if the click does something. An empty hand does
@@ -134,12 +147,10 @@ public final class GenericTaskGameTests {
                              "conditions": {"entity": {"type": "minecraft:cow"}}}
                             """), 5);
                     Entity cow = helper.spawnWithNoFreeWill(EntityType.COW, TARGET);
-                    player.connection.handleInteract(
-                            ServerboundInteractPacket.createInteractionPacket(cow, false, InteractionHand.MAIN_HAND));
+                    interact(player, cow);
                     assertProgress(player, task, 0);
                     player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WHEAT));
-                    player.connection.handleInteract(
-                            ServerboundInteractPacket.createInteractionPacket(cow, false, InteractionHand.MAIN_HAND));
+                    interact(player, cow);
                     assertProgress(player, task, 1);
                     succeed(helper, player);
                 }),
@@ -164,16 +175,124 @@ public final class GenericTaskGameTests {
                             DimensionTransition.DO_NOTHING));
                     assertProgress(player, task, 1);
                     succeed(helper, player);
+                }),
+                test(emptyStructure, "tameanimalfireswhentamingsucceeds", (helper, player) -> {
+                    CriterionTask task = start(player, "tame", criterion(player, """
+                            {"trigger": "minecraft:tame_animal", "conditions": {"entity": {"type": "minecraft:wolf"}}}
+                            """), 5);
+                    Wolf wolf = helper.spawnWithNoFreeWill(EntityType.WOLF, TARGET);
+                    player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BONE));
+                    // Each bone tames with a chance of 1 in 3, so 40 bones fail to tame with a chance of 1 in 10^7.
+                    for (int i = 0; i < 40 && !wolf.isTame(); i++) {
+                        interact(player, wolf);
+                    }
+                    assertProgress(player, task, 1);
+                    succeed(helper, player);
+                }),
+                // Bred parents need their AI: BreedGoal finds the partner and spawns the calf.
+                test(emptyStructure, "bredanimalsfiresforthefeedingplayer", (helper, player) -> {
+                    CriterionTask task = start(player, "breed", criterion(player, """
+                            {"trigger": "minecraft:bred_animals", "conditions": {"child": {"type": "minecraft:cow"}}}
+                            """), 1);
+                    Cow first = helper.spawn(EntityType.COW, TARGET);
+                    Cow second = helper.spawn(EntityType.COW, TARGET.south());
+                    player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WHEAT));
+                    interact(player, first);
+                    interact(player, second);
+                    succeedWhenProgress(helper, player, task, 1);
+                }),
+                // The hook starts on the water, because GameTest's barriers around the structure stop a cast from
+                // eye height. 300 ticks of lure is what Lure III gives. The test reels in when the bite's splash
+                // sound arrives, as a player does. The pool reaches past the structure, so the test runs alone.
+                test(emptyStructure, FISHING_BATCH, "fishingrodhookedfiresonacatch", (helper, player) -> {
+                    CriterionTask task = start(player, "fish", criterion(player, """
+                            {"trigger": "minecraft:fishing_rod_hooked",
+                             "conditions": {"rod": {"items": "minecraft:fishing_rod"}}}
+                            """), 1);
+                    for (int x = 2; x <= 5; x++) {
+                        for (int z = -1; z <= 2; z++) {
+                            helper.setBlock(new BlockPos(x, -1, z), Blocks.WATER);
+                        }
+                    }
+                    player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.FISHING_ROD));
+                    FishingHook hook = new FishingHook(player, helper.getLevel(), 0, 300);
+                    Vec3 water = helper.absoluteVec(new Vec3(3.5, 0, 0.5));
+                    hook.moveTo(water.x, water.y, water.z, 0, 0);
+                    hook.setDeltaMovement(Vec3.ZERO);
+                    helper.getLevel().addFreshEntity(hook);
+                    helper.onEachTick(() -> {
+                        for (Object packet : TestPlayers.received(player)) {
+                            if (packet instanceof ClientboundSoundPacket sound
+                                    && sound.getSound().is(SoundEvents.FISHING_BOBBER_SPLASH.getLocation())) {
+                                useItem(player, player.getYRot(), player.getXRot());
+                            }
+                        }
+                    });
+                    succeedWhenProgress(helper, player, task, 1);
+                }),
+                test(emptyStructure, "enchanteditemfiresonenchantingtable", (helper, player) -> {
+                    CriterionTask task = start(player, "enchant", criterion(player, """
+                            {"trigger": "minecraft:enchanted_item",
+                             "conditions": {"item": {"items": "minecraft:iron_sword"}}}
+                            """), 1);
+                    helper.setBlock(TARGET, Blocks.ENCHANTING_TABLE);
+                    useOn(helper, player, TARGET);
+                    AbstractContainerMenu menu = player.containerMenu;
+                    menu.getSlot(0).set(new ItemStack(Items.IRON_SWORD));
+                    menu.getSlot(1).set(new ItemStack(Items.LAPIS_LAZULI, 3));
+                    player.connection.handleContainerButtonClick(
+                            new ServerboundContainerButtonClickPacket(menu.containerId, 0));
+                    assertProgress(player, task, 1);
+                    succeed(helper, player);
+                }),
+                // brewed_potion fires when a potion is taken out of a brewing stand, brewed there or not.
+                test(emptyStructure, "brewedpotionfiresonanypotiontaken", (helper, player) -> {
+                    CriterionTask task = start(player, "brew", criterion(player, """
+                            {"trigger": "minecraft:brewed_potion", "conditions": {"potion": "minecraft:awkward"}}
+                            """), 1);
+                    helper.setBlock(TARGET, Blocks.BREWING_STAND);
+                    useOn(helper, player, TARGET);
+                    AbstractContainerMenu menu = player.containerMenu;
+                    menu.getSlot(0).set(PotionContents.createItemStack(Items.POTION, Potions.AWKWARD));
+                    menu.clicked(0, 0, ClickType.PICKUP, player);
+                    assertProgress(player, task, 1);
+                    succeed(helper, player);
+                }),
+                test(emptyStructure, "villagertradefiresontrade", (helper, player) -> {
+                    CriterionTask task = start(player, "trade", criterion(player, """
+                            {"trigger": "minecraft:villager_trade", "conditions": {"item": {"items": "minecraft:bread"}}}
+                            """), 1);
+                    Villager villager = helper.spawnWithNoFreeWill(EntityType.VILLAGER, TARGET);
+                    villager.getOffers()
+                            .add(new MerchantOffer(
+                                    new ItemCost(Items.EMERALD), new ItemStack(Items.BREAD), 10, 1, 0.05F));
+                    interact(player, villager);
+                    AbstractContainerMenu menu = player.containerMenu;
+                    menu.getSlot(0).set(new ItemStack(Items.EMERALD));
+                    menu.clicked(2, 0, ClickType.PICKUP, player);
+                    assertProgress(player, task, 1);
+                    succeed(helper, player);
                 }));
     }
 
     // The player stands at the structure's origin, within reach of TARGET. A real client's connection ticks its
     // player every tick, which runs Player.tick; a test player's connection isn't ticked unless the test does it.
     private static TestFunction test(String structure, String name, BiConsumer<GameTestHelper, ServerPlayer> body) {
-        return new TestFunction(BATCH, "generictasks." + name, structure, 200, 0L, true, helper -> {
+        return test(structure, BATCH, name, body);
+    }
+
+    private static TestFunction test(
+            String structure, String batch, String name, BiConsumer<GameTestHelper, ServerPlayer> body) {
+        return new TestFunction(batch, "generictasks." + name, structure, 600, 0L, true, helper -> {
             ServerPlayer player = TestPlayers.join(helper.getLevel().getServer());
             Vec3 origin = helper.absoluteVec(new Vec3(0.5, 0, 0.5));
             player.moveTo(origin.x, origin.y, origin.z, 0, 0);
+            // GameTest forces only the structure's chunks, and the tests reach a few blocks past it. Entities in a
+            // chunk that isn't forced don't tick. GameTestRunner unforces every chunk after each batch.
+            BoundingBox.fromCorners(
+                            helper.absolutePos(new BlockPos(-1, -1, -1)), helper.absolutePos(new BlockPos(5, 1, 2)))
+                    .intersectingChunks()
+                    .forEach(chunk -> helper.getLevel().setChunkForced(chunk.x, chunk.z, true));
             helper.onEachTick(player.connection::tick);
             body.accept(helper, player);
         });
@@ -184,6 +303,15 @@ public final class GenericTaskGameTests {
         BlockHitResult hit =
                 new BlockHitResult(Vec3.atCenterOf(pos).relative(Direction.UP, 0.5), Direction.UP, pos, false);
         player.connection.handleUseItemOn(new ServerboundUseItemOnPacket(InteractionHand.MAIN_HAND, hit, 0));
+    }
+
+    private static void interact(ServerPlayer player, Entity entity) {
+        player.connection.handleInteract(
+                ServerboundInteractPacket.createInteractionPacket(entity, false, InteractionHand.MAIN_HAND));
+    }
+
+    private static void useItem(ServerPlayer player, float yRot, float xRot) {
+        player.connection.handleUseItem(new ServerboundUseItemPacket(InteractionHand.MAIN_HAND, 0, yRot, xRot));
     }
 
     private static void succeedWhenProgress(GameTestHelper helper, ServerPlayer player, CriterionTask task, int count) {
