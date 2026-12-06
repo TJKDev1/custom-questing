@@ -5,6 +5,8 @@ import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.UUID;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket;
+import net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
@@ -24,8 +26,15 @@ public final class TestPlayers {
         ServerPlayer player = new ServerPlayer(server, server.overworld(), profile, cookie.clientInformation());
         Connection connection = new Connection(PacketFlow.SERVERBOUND);
         // As in vanilla's mock player, the connection gets an in-memory channel instead of a socket.
-        new EmbeddedChannel(connection);
+        EmbeddedChannel channel = new EmbeddedChannel(connection);
         server.getPlayerList().placeNewPlayer(connection, player, cookie);
+        // The server ignores block and entity clicks until the client confirms the teleport sent on join.
+        for (Object message = channel.readOutbound(); message != null; message = channel.readOutbound()) {
+            if (message instanceof ClientboundPlayerPositionPacket position) {
+                player.connection.handleAcceptTeleportPacket(
+                        new ServerboundAcceptTeleportationPacket(position.getId()));
+            }
+        }
         return player;
     }
 

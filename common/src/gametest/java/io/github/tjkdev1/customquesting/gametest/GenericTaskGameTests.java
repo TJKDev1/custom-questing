@@ -1,0 +1,200 @@
+package io.github.tjkdev1.customquesting.gametest;
+
+import static io.github.tjkdev1.customquesting.gametest.TestTasks.assertProgress;
+import static io.github.tjkdev1.customquesting.gametest.TestTasks.criterion;
+import static io.github.tjkdev1.customquesting.gametest.TestTasks.start;
+
+import io.github.tjkdev1.customquesting.task.CriterionTask;
+import java.util.List;
+import java.util.function.BiConsumer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.TestFunction;
+import net.minecraft.network.protocol.game.ServerboundInteractPacket;
+import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
+import net.minecraft.network.protocol.game.ServerboundUseItemPacket;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+
+// One test per trigger that a generic task in docs/DESIGN.md#generic-tasks is built on. Each performs the action
+// through the code the game runs for it, from the packet handler where there is one, and never calls the trigger.
+public final class GenericTaskGameTests {
+    private static final String BATCH = "customquesting";
+    private static final BlockPos TARGET = new BlockPos(2, 0, 0);
+
+    private GenericTaskGameTests() {}
+
+    public static List<TestFunction> create(String emptyStructure) {
+        return List.of(
+                // Shift-click crafting runs one craft per result stack, and recipe_crafted fires once per craft.
+                // Two logs make eight planks in two crafts.
+                test(emptyStructure, "recipecraftedfiresoncepercraft", (helper, player) -> {
+                    CriterionTask crafted = start(player, "crafted", criterion(player, """
+                            {"trigger": "minecraft:recipe_crafted", "conditions": {"recipe_id": "minecraft:oak_planks"}}
+                            """), 100);
+                    CriterionTask arrived = start(player, "arrived", criterion(player, """
+                            {"trigger": "minecraft:inventory_changed",
+                             "conditions": {"items": [{"items": "minecraft:oak_planks"}]}}
+                            """), 100);
+                    InventoryMenu menu = player.inventoryMenu;
+                    menu.getSlot(InventoryMenu.CRAFT_SLOT_START).set(new ItemStack(Items.OAK_LOG, 2));
+                    menu.clicked(InventoryMenu.RESULT_SLOT, 0, ClickType.QUICK_MOVE, player);
+                    helper.assertValueEqual(player.getInventory().countItem(Items.OAK_PLANKS), 8, "planks crafted");
+                    assertProgress(player, crafted, 2);
+                    succeedWhenProgress(helper, player, arrived, 1);
+                }),
+                test(emptyStructure, "playerkilledentityfiresonkill", (helper, player) -> {
+                    CriterionTask task = start(player, "kill", criterion(player, """
+                            {"trigger": "minecraft:player_killed_entity",
+                             "conditions": {"entity": {"type": "minecraft:chicken"}}}
+                            """), 1);
+                    Entity chicken = helper.spawnWithNoFreeWill(EntityType.CHICKEN, TARGET);
+                    player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.NETHERITE_SWORD));
+                    // A full-strength hit needs the attack cooldown to have recharged.
+                    helper.runAfterDelay(
+                            20,
+                            () -> player.connection.handleInteract(
+                                    ServerboundInteractPacket.createAttackPacket(chicken, false)));
+                    succeedWhenProgress(helper, player, task, 1);
+                }),
+                // Placing planks against stone also counts as using the planks on the stone.
+                test(emptyStructure, "placingablockalsofiresblockuseontheblockbehind", (helper, player) -> {
+                    CriterionTask placed = start(player, "place", criterion(player, """
+                            {"trigger": "minecraft:placed_block",
+                             "conditions": {"location": [{"condition": "minecraft:location_check",
+                                                          "predicate": {"block": {"blocks": "minecraft:oak_planks"}}}]}}
+                            """), 5);
+                    CriterionTask usedOnStone = start(player, "item_use_on_stone", criterion(player, """
+                            {"trigger": "minecraft:item_used_on_block",
+                             "conditions": {"location": [{"condition": "minecraft:location_check",
+                                                          "predicate": {"block": {"blocks": "minecraft:stone"}}}]}}
+                            """), 5);
+                    CriterionTask anyUseOnStone = start(player, "any_use_on_stone", criterion(player, """
+                            {"trigger": "minecraft:any_block_use",
+                             "conditions": {"location": [{"condition": "minecraft:location_check",
+                                                          "predicate": {"block": {"blocks": "minecraft:stone"}}}]}}
+                            """), 5);
+                    helper.setBlock(TARGET, Blocks.STONE);
+                    player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.OAK_PLANKS));
+                    useOn(helper, player, TARGET);
+                    helper.assertBlockPresent(Blocks.OAK_PLANKS, TARGET.above());
+                    assertProgress(player, placed, 1);
+                    assertProgress(player, usedOnStone, 1);
+                    assertProgress(player, anyUseOnStone, 1);
+                    succeed(helper, player);
+                }),
+                // default_block_use fires only when the block reacts to the click without using the held item.
+                // When the composter takes the seeds, item_used_on_block fires instead. any_block_use fires for both.
+                test(emptyStructure, "blockusetriggersdependonwhatreacts", (helper, player) -> {
+                    CriterionTask byBlock = start(player, "default_use", criterion(player, """
+                            {"trigger": "minecraft:default_block_use"}
+                            """), 5);
+                    CriterionTask byItem = start(player, "item_use", criterion(player, """
+                            {"trigger": "minecraft:item_used_on_block"}
+                            """), 5);
+                    CriterionTask any = start(player, "any_use", criterion(player, """
+                            {"trigger": "minecraft:any_block_use"}
+                            """), 5);
+                    helper.setBlock(TARGET, Blocks.NOTE_BLOCK);
+                    useOn(helper, player, TARGET);
+                    helper.setBlock(TARGET, Blocks.COMPOSTER);
+                    player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WHEAT_SEEDS));
+                    useOn(helper, player, TARGET);
+                    assertProgress(player, byBlock, 1);
+                    assertProgress(player, byItem, 1);
+                    assertProgress(player, any, 2);
+                    succeed(helper, player);
+                }),
+                test(emptyStructure, "consumeitemfiresoneating", (helper, player) -> {
+                    CriterionTask task = start(player, "eat", criterion(player, """
+                            {"trigger": "minecraft:consume_item", "conditions": {"item": {"items": "minecraft:bread"}}}
+                            """), 1);
+                    player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD));
+                    player.connection.handleUseItem(new ServerboundUseItemPacket(
+                            InteractionHand.MAIN_HAND, 0, player.getYRot(), player.getXRot()));
+                    succeedWhenProgress(helper, player, task, 1);
+                }),
+                // player_interacted_with_entity fires only if the click does something. An empty hand does
+                // nothing to a cow; wheat feeds it.
+                test(emptyStructure, "interactfiresonlywhentheclickdoessomething", (helper, player) -> {
+                    CriterionTask task = start(player, "interact", criterion(player, """
+                            {"trigger": "minecraft:player_interacted_with_entity",
+                             "conditions": {"entity": {"type": "minecraft:cow"}}}
+                            """), 5);
+                    Entity cow = helper.spawnWithNoFreeWill(EntityType.COW, TARGET);
+                    player.connection.handleInteract(
+                            ServerboundInteractPacket.createInteractionPacket(cow, false, InteractionHand.MAIN_HAND));
+                    assertProgress(player, task, 0);
+                    player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WHEAT));
+                    player.connection.handleInteract(
+                            ServerboundInteractPacket.createInteractionPacket(cow, false, InteractionHand.MAIN_HAND));
+                    assertProgress(player, task, 1);
+                    succeed(helper, player);
+                }),
+                // location fires every 20 ticks while the player is online, so a count on it counts seconds.
+                test(emptyStructure, "locationfireseverysecond", (helper, player) -> {
+                    CriterionTask task = start(player, "location", criterion(player, """
+                            {"trigger": "minecraft:location",
+                             "conditions": {"player": {"location": {"dimension": "minecraft:overworld"}}}}
+                            """), 5);
+                    succeedWhenProgress(helper, player, task, 2);
+                }),
+                test(emptyStructure, "changeddimensionfiresontravel", (helper, player) -> {
+                    CriterionTask task = start(player, "travel", criterion(player, """
+                            {"trigger": "minecraft:changed_dimension", "conditions": {"to": "minecraft:the_nether"}}
+                            """), 1);
+                    player.changeDimension(new DimensionTransition(
+                            player.server.getLevel(Level.NETHER),
+                            player.position(),
+                            Vec3.ZERO,
+                            0,
+                            0,
+                            DimensionTransition.DO_NOTHING));
+                    assertProgress(player, task, 1);
+                    succeed(helper, player);
+                }));
+    }
+
+    // The player stands at the structure's origin, within reach of TARGET. A real client's connection ticks its
+    // player every tick, which runs Player.tick; a test player's connection isn't ticked unless the test does it.
+    private static TestFunction test(String structure, String name, BiConsumer<GameTestHelper, ServerPlayer> body) {
+        return new TestFunction(BATCH, "generictasks." + name, structure, 200, 0L, true, helper -> {
+            ServerPlayer player = TestPlayers.join(helper.getLevel().getServer());
+            Vec3 origin = helper.absoluteVec(new Vec3(0.5, 0, 0.5));
+            player.moveTo(origin.x, origin.y, origin.z, 0, 0);
+            helper.onEachTick(player.connection::tick);
+            body.accept(helper, player);
+        });
+    }
+
+    private static void useOn(GameTestHelper helper, ServerPlayer player, BlockPos relative) {
+        BlockPos pos = helper.absolutePos(relative);
+        BlockHitResult hit =
+                new BlockHitResult(Vec3.atCenterOf(pos).relative(Direction.UP, 0.5), Direction.UP, pos, false);
+        player.connection.handleUseItemOn(new ServerboundUseItemOnPacket(InteractionHand.MAIN_HAND, hit, 0));
+    }
+
+    private static void succeedWhenProgress(GameTestHelper helper, ServerPlayer player, CriterionTask task, int count) {
+        helper.succeedWhen(() -> {
+            assertProgress(player, task, count);
+            TestPlayers.leave(player);
+        });
+    }
+
+    private static void succeed(GameTestHelper helper, ServerPlayer player) {
+        TestPlayers.leave(player);
+        helper.succeed();
+    }
+}

@@ -1,8 +1,10 @@
 package io.github.tjkdev1.customquesting.gametest;
 
+import static io.github.tjkdev1.customquesting.gametest.TestTasks.assertProgress;
+import static io.github.tjkdev1.customquesting.gametest.TestTasks.start;
+
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.task.CriterionTask;
-import io.github.tjkdev1.customquesting.task.CriterionTaskTracker;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -152,25 +154,8 @@ public final class CriterionTaskGameTests {
                 .thenSucceed();
     }
 
-    private static CriterionTask start(ServerPlayer player, String name, Criterion<?> criterion, int count) {
-        CriterionTask task = new CriterionTask(
-                ResourceLocation.fromNamespaceAndPath(CustomQuesting.MOD_ID, "task/gametest/" + name),
-                criterion,
-                count);
-        CriterionTaskTracker.INSTANCE.start(player.getAdvancements(), player.getUUID(), task);
-        return task;
-    }
-
     private static void eat(ServerPlayer player, ItemStack food) {
         CriteriaTriggers.CONSUME_ITEM.trigger(player, food);
-    }
-
-    private static void assertProgress(ServerPlayer player, CriterionTask task, int expected) {
-        int actual = CriterionTaskTracker.INSTANCE.progress(player.getUUID(), task.id());
-        if (actual != expected) {
-            throw new GameTestAssertException(
-                    "Expected progress " + expected + " on " + task.id() + ", but was " + actual);
-        }
     }
 
     private static String savedAdvancements(ServerPlayer player) {
