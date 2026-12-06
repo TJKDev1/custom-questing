@@ -1,0 +1,44 @@
+plugins {
+    id("net.fabricmc.fabric-loom-remap")
+}
+
+version = "$version+${libs.versions.minecraft.get()}-fabric"
+base.archivesName = "customquesting"
+
+dependencies {
+    minecraft(libs.minecraft)
+    mappings(loom.officialMojangMappings())
+    modImplementation(libs.fabric.loader)
+}
+
+loom {
+    runs {
+        named("client") { runDirectory = file("run/client") }
+        named("server") { runDirectory = file("run/server") }
+    }
+}
+
+val commonJava = configurations.create("commonJava") { isCanBeConsumed = false }
+val commonResources = configurations.create("commonResources") { isCanBeConsumed = false }
+
+dependencies {
+    compileOnly(project(":common"))
+    compileOnly(project(":common-exp"))
+    commonJava(project(":common", "commonJava"))
+    commonJava(project(":common-exp", "commonJava"))
+    commonResources(project(":common", "commonResources"))
+    commonResources(project(":common-exp", "commonResources"))
+}
+
+tasks.compileJava { source(commonJava) }
+
+tasks.processResources {
+    from(commonResources)
+    val properties = mapOf(
+        "version" to project.version,
+        "minecraft_version" to libs.versions.minecraft.get(),
+        "fabric_loader_version" to libs.versions.fabric.loader.get(),
+    )
+    inputs.properties(properties)
+    filesMatching("fabric.mod.json") { expand(properties) }
+}

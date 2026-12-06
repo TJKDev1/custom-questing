@@ -1,0 +1,24 @@
+name: build
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gradle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Fabric Loom needs Gradle to run on Java 25; the mod compiles and runs on the Java 21 toolchain.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+      - uses: gradle/actions/setup-gradle@v6
+      - run: ./gradlew build -Porg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64

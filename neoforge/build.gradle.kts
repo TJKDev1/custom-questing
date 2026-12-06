@@ -1,0 +1,48 @@
+plugins {
+    id("net.neoforged.moddev")
+}
+
+version = "$version+${libs.versions.minecraft.get()}-neoforge"
+base.archivesName = "customquesting"
+
+neoForge {
+    version = libs.versions.neoforge.get()
+    runs {
+        register("client") {
+            client()
+            gameDirectory = file("run/client")
+        }
+        register("server") {
+            server()
+            gameDirectory = file("run/server")
+        }
+    }
+    mods {
+        register("customquesting") { sourceSet(sourceSets.main.get()) }
+    }
+}
+
+val commonJava = configurations.create("commonJava") { isCanBeConsumed = false }
+val commonResources = configurations.create("commonResources") { isCanBeConsumed = false }
+
+dependencies {
+    compileOnly(project(":common"))
+    compileOnly(project(":common-exp"))
+    commonJava(project(":common", "commonJava"))
+    commonJava(project(":common-exp", "commonJava"))
+    commonResources(project(":common", "commonResources"))
+    commonResources(project(":common-exp", "commonResources"))
+}
+
+tasks.compileJava { source(commonJava) }
+
+tasks.processResources {
+    from(commonResources)
+    val properties = mapOf(
+        "version" to project.version,
+        "minecraft_version" to libs.versions.minecraft.get(),
+        "neoforge_version" to libs.versions.neoforge.get(),
+    )
+    inputs.properties(properties)
+    filesMatching("META-INF/neoforge.mods.toml") { expand(properties) }
+}
