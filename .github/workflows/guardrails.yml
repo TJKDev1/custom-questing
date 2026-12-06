@@ -41,8 +41,8 @@ jobs:
         run: |
           gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f state=failure -f context=owner-approval \
             -f description="Approval revoked: the owner-approved label was removed"
-      - name: Require a new review when the PR's title, description or base changes
-        if: github.event.action == 'edited'
+      - name: Require a review for this PR when it opens, reopens or changes its title, description or base
+        if: contains(fromJSON('["opened", "reopened", "edited"]'), github.event.action)
         run: |
           gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f state=pending -f context=review \
             -f description="PR changed; run scripts/review_pr.py again"

@@ -1,7 +1,7 @@
 import unittest
 
 from review_pr import (claude_command, comment_for, context_files, current_verdict, fingerprint, kind, prompt_for,
-                       skip_reason, status_for)
+                       skip_reason, status_for, unchanged)
 
 
 def pr(**fields: object) -> dict:
@@ -96,6 +96,15 @@ class FingerprintTest(unittest.TestCase):
                         fingerprint(5, pr(body="other"), issues), fingerprint(6, pr(), issues),
                         fingerprint(5, pr(), {1: {"title": "t", "body": "edited"}})):
             self.assertNotEqual(original, changed)
+
+
+class UnchangedTest(unittest.TestCase):
+    def test_same_head_and_fingerprint(self) -> None:
+        self.assertTrue(unchanged(("sha", "fp"), ("sha", "fp")))
+
+    def test_edit_or_push_during_review_discards(self) -> None:
+        self.assertFalse(unchanged(("sha", "fp"), ("sha", "fp2")))
+        self.assertFalse(unchanged(("sha", "fp"), ("sha2", "fp")))
 
 
 class CurrentVerdictTest(unittest.TestCase):

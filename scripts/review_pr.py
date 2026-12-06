@@ -17,7 +17,9 @@ The reviewer can't be steered or armed by the PR it reviews:
 
 A verdict covers what was reviewed: the head commit, and a fingerprint of the PR number, base branch, title,
 description and linked issues, stored at the start of the status description. If any of those change, the PR is
-reviewed again. The guardrails workflow also resets the status when the PR's title, description or base changes.
+reviewed again. Before writing a verdict, the script reads the PR again and discards the result if anything
+changed during the review. The guardrails workflow resets the status when a PR is opened, reopened or edited, so a
+second PR from an already-reviewed commit doesn't inherit its verdict.
 """
 
 import hashlib
@@ -201,17 +203,26 @@ def ask_claude(command: list[str], base: str) -> tuple[dict, str]:
     return data.get("structured_output") or {}, str(data.get("result", ""))[-2000:]
 
 
-def review(number: int) -> bool:
+def unchanged(before: tuple[str, str], after: tuple[str, str]) -> bool:
+    return before == after
+
+
+def load(number: int) -> tuple[dict, dict[int, dict]]:
     pr = json.loads(gh("pr", "view", str(number), "-R", REPO, "--json",
                        "title,body,labels,state,isCrossRepository,headRefOid,headRefName,baseRefName,author,"
                        "closingIssuesReferences"))
+    issues = {issue["number"]: json.loads(gh("issue", "view", str(issue["number"]), "-R", REPO, "--json", "title,body"))
+              for issue in pr["closingIssuesReferences"]}
+    return pr, issues
+
+
+def review(number: int) -> bool:
+    pr, issues = load(number)
     reason = skip_reason(pr)
     if reason:
         print(f"#{number}: skipped, {reason}")
         return True
     sha, base_name = pr["headRefOid"], pr["baseRefName"]
-    issues = {issue["number"]: json.loads(gh("issue", "view", str(issue["number"]), "-R", REPO, "--json", "title,body"))
-              for issue in pr["closingIssuesReferences"]}
     print_ = fingerprint(number, pr, issues)
     if current_verdict(statuses_of(sha), print_):
         print(f"#{number}: skipped, already reviewed as it is now; push a new commit to review again")
@@ -236,6 +247,12 @@ def review(number: int) -> bool:
             for tree in (base, head):
                 subprocess.run(["git", "worktree", "remove", "--force", str(tree)], capture_output=True)
             subprocess.run(["git", "worktree", "prune"], capture_output=True)
+    pr_now, issues_now = load(number)
+    if not unchanged((sha, print_), (pr_now["headRefOid"], fingerprint(number, pr_now, issues_now))):
+        print(f"#{number}: the PR changed during the review; result discarded, run it again")
+        if pr_now["headRefOid"] == sha:
+            set_status(sha, "pending", "PR changed during the review; run scripts/review_pr.py again")
+        return False
     state, description = status_for(result)
     if state == "error":
         set_status(sha, state, f"{print_} {description}")
