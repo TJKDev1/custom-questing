@@ -1,3 +1,5 @@
+import net.ltgt.gradle.errorprone.errorprone
+
 plugins {
     id("net.neoforged.moddev")
     `java-test-fixtures`
@@ -9,7 +11,6 @@ neoForge {
 }
 
 dependencies {
-    testFixturesCompileOnly(libs.jspecify)
     testFixturesImplementation(libs.archunit.junit5)
 }
 
@@ -40,6 +41,11 @@ val benchmarks = sourceSets.create("benchmarks") {
     runtimeClasspath += sourceSets.main.get().output
 }
 
+// JMH's annotation processor writes the benchmark harness, which isn't ours to fix or annotate.
+tasks.named<JavaCompile>(benchmarks.compileJavaTaskName) {
+    options.errorprone.excludedPaths = ".*/build/generated/sources/annotationProcessor/.*"
+}
+
 dependencies {
     testImplementation(libs.junit.jupiter)
     "benchmarksImplementation"(libs.jmh.core)
@@ -54,6 +60,8 @@ pitest {
     mutationThreshold = 80
     // Without this, PIT fails while common has no code it can mutate.
     failWhenNoMutations = false
+    // ArchUnit reads class files from disk, so it never sees PIT's in-memory mutants.
+    excludedTestClasses = setOf("io.github.tjkdev1.customquesting.archunit.*")
     timestampedReports = false
 }
 

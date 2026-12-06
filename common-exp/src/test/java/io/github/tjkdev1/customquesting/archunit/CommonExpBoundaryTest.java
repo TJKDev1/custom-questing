@@ -4,7 +4,7 @@ import com.tngtech.archunit.junit.AnalyzeClasses;
 import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.junit.ArchTests;
 
-@AnalyzeClasses(locations = MainClasses.class)
+@AnalyzeClasses(locations = ModuleClasses.class)
 class CommonExpBoundaryTest {
     @ArchTest
     static final ArchTests boundaries = ArchTests.in(BoundaryRules.class);

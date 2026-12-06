@@ -19,6 +19,11 @@ val bannedMockingGroups = setOf(
     "org.jmock",
 )
 
+// As an input, the directories make the test task depend on every source set's compile task; a systemProperty string doesn't.
+class ModuleClasses(@get:Classpath val classesDirs: FileCollection) : CommandLineArgumentProvider {
+    override fun asArguments() = listOf("-Dcustomquesting.moduleClasses=${classesDirs.asPath}")
+}
+
 subprojects {
     apply(plugin = "java")
     apply(plugin = "idea")
@@ -31,8 +36,6 @@ subprojects {
     }
 
     dependencies {
-        "compileOnly"(rootProject.libs.jspecify)
-        "testCompileOnly"(rootProject.libs.jspecify)
         "errorprone"(rootProject.libs.errorprone.core)
         "errorprone"(rootProject.libs.nullaway)
         "testImplementation"(platform(rootProject.libs.junit.bom))
@@ -54,6 +57,11 @@ subprojects {
                 throw GradleException("${requested.group}:${requested.name} reached $configurationPath; mocking libraries are banned")
             }
         }
+    }
+
+    // NullAway needs @NullMarked on every package, in every source set.
+    the<SourceSetContainer>().configureEach {
+        dependencies.add(compileOnlyConfigurationName, rootProject.libs.jspecify)
     }
 
     extensions.configure<JavaPluginExtension> {
@@ -89,9 +97,8 @@ subprojects {
         useJUnitPlatform()
         // Loom points log4j at logs/ in the working directory; keep that out of the source tree.
         workingDir = temporaryDir
-        systemProperty(
-            "customquesting.mainClasses",
-            project.the<SourceSetContainer>()["main"].output.classesDirs.asPath,
-        )
+        val sourceSets = project.the<SourceSetContainer>()
+        systemProperty("customquesting.mainClasses", sourceSets["main"].output.classesDirs.asPath)
+        jvmArgumentProviders.add(ModuleClasses(project.files(project.provider { sourceSets.map { it.output.classesDirs } })))
     }
 }
