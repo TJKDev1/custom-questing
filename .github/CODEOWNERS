@@ -10,3 +10,6 @@
 /config/                @TJKDev1
 **/archunit/            @TJKDev1
 **/benchmarks/          @TJKDev1
+/CONTRIBUTING.md        @TJKDev1
+/commitlint.config.mjs  @TJKDev1
+/scripts/check_guardrails.py @TJKDev1
