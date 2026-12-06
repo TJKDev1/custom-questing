@@ -1,6 +1,6 @@
 import unittest
 
-from check_guardrails import UnsupportedPattern, decide, guarded_paths, patterns
+from check_guardrails import UnsupportedPattern, decide, guarded_paths, is_approved, patterns
 
 CODEOWNERS = """
 # comment
@@ -47,8 +47,25 @@ class GuardedPathsTest(unittest.TestCase):
     def test_non_ascii_name_is_matched(self) -> None:
         self.assertEqual(guarded_paths(self.rules, [".github/workflows/é.yml"]), [".github/workflows/é.yml"])
 
+    def test_bare_directory_name_is_matched(self) -> None:
+        changed = [".claude", "sub/.claude", ".github", "format/fixtures"]
+        self.assertEqual(guarded_paths(self.rules, changed), sorted(changed))
+
     def test_unguarded_file(self) -> None:
         self.assertEqual(guarded_paths(self.rules, ["docs/DESIGN.md", "format/schema/quest.json"]), [])
+
+
+class IsApprovedTest(unittest.TestCase):
+    def test_status_and_label_approve(self) -> None:
+        self.assertTrue(is_approved("success", ["owner-approved"]))
+
+    def test_removed_label_revokes(self) -> None:
+        self.assertFalse(is_approved("success", ["type: chore"]))
+
+    def test_failed_or_missing_status_does_not_approve(self) -> None:
+        for state in ("failure", "pending", "none", ""):
+            with self.subTest(state=state):
+                self.assertFalse(is_approved(state, ["owner-approved"]))
 
 
 class DecideTest(unittest.TestCase):

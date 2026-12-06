@@ -34,12 +34,22 @@ jobs:
         run: |
           gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f state=success -f context=owner-approval \
             -f description="Approved by the owner for this commit"
+      - name: Revoke the approval when the owner removes the label
+        if: >-
+          github.event.action == 'unlabeled' &&
+          github.event.label.name == 'owner-approved'
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f state=failure -f context=owner-approval \
+            -f description="Approval revoked: the owner-approved label was removed"
       - name: Remove the label after new commits, so it shows the current state
         if: github.event.action == 'synchronize'
         run: gh pr edit "$NUMBER" -R "$GITHUB_REPOSITORY" --remove-label owner-approved || true
       - name: Check guardrail files against the base branch's rules
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
         run: |
-          approved=$(gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD/status" \
-            --jq 'any(.statuses[]; .context == "owner-approval" and .state == "success")')
+          state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD/status" \
+            --jq '[.statuses[] | select(.context == "owner-approval")][0].state // "none"')
+          if [ "${{ github.event.action }}" = "synchronize" ]; then LABELS=""; fi
           git diff --no-renames --name-only -z "$BASE...$HEAD" > "$RUNNER_TEMP/changed.txt"
-          python3 -I scripts/check_guardrails.py .github/CODEOWNERS "$RUNNER_TEMP/changed.txt" "$approved"
+          python3 -I scripts/check_guardrails.py .github/CODEOWNERS "$RUNNER_TEMP/changed.txt" "$state" "$LABELS"

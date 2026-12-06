@@ -26,6 +26,17 @@ CONTEXT = "review"
 MODEL = "claude-fable-5-2"
 VERDICTS = ("success", "failure")
 TRUSTED_BASES = ("dev", "main")
+DEPENDABOT = ("app/dependabot", "dependabot[bot]")
+
+KIND_NOTES = {
+    "dependabot": "This PR is a Dependabot update. It needs no linked issue. Check that it only changes dependency versions"
+                  " and that nothing in the diff does anything else.",
+    "release": "This PR is a release: dev merged into main. It needs no linked issue, and its commits were each reviewed on"
+               " dev. Check that it brings dev into main unchanged, and fail only for problems that block a release"
+               " under docs/RELEASES.md.",
+    "sync": "This PR brings fixes from main back into dev. It needs no linked issue, and its commits were each reviewed"
+            " on main. Check that it only carries commits already on main.",
+}
 
 SCHEMA = {
     "type": "object",
@@ -67,12 +78,23 @@ Read CLAUDE.md and every doc it lists, then the issue files, pr.md and diff.patc
 Fail the PR for any of these:
 - A bug, or behavior that contradicts docs/DESIGN.md, EDITORS.md, RELEASES.md, FEATURES.md or COMPAT.md without updating them.
 - A rule in CODE_STYLE.md or DOCS_STYLE.md broken without a suppression and a reason.
-- The definition of done in CONTRIBUTING.md not met: no linked issue, missing tests for a behavior change, acceptance criteria unmet, or work beyond the issue.
+- The definition of done in CONTRIBUTING.md not met: no linked issue (unless the note below says none is needed), missing tests for a behavior change, acceptance criteria unmet, or work beyond the issue.
 - Experimental code outside common-exp/, or a change that weakens a check, budget, fixture or rule to make something pass.
 - A security problem, including in the editor server, live edits, packets, permissions, CI and these review scripts.
 - Docs that read as generated filler, or a title or description that misstates the change.
 
-Don't fail for style a formatter or linter already enforces, or for taste. Report each blocking finding with its path (relative to the repository root) and line."""
+Don't fail for style a formatter or linter already enforces, or for taste. Report each blocking finding with its path (relative to the repository root) and line.
+{kind_note}"""
+
+
+def kind(pr: dict) -> str | None:
+    if pr["author"]["login"] in DEPENDABOT:
+        return "dependabot"
+    if pr["baseRefName"] == "main" and pr["headRefName"] == "dev":
+        return "release"
+    if pr["baseRefName"] == "dev" and pr["headRefName"] == "main":
+        return "sync"
+    return None
 
 
 def skip_reason(pr: dict) -> str | None:
@@ -136,15 +158,21 @@ def set_status(sha: str, state: str, description: str) -> None:
        "-f", f"description={description[:140]}")
 
 
-def ask_claude(number: int, base_name: str, base: str, head: str, context: str) -> tuple[dict, str]:
-    prompt = PROMPT.format(number=number, repo=REPO, base=base_name, head=head, context=context)
-    output = subprocess.run(
-        [shutil.which("claude") or "claude", "-p", prompt, "--model", MODEL,
-         "--tools", "Read,Grep,Glob", "--add-dir", head, context, "--permission-mode", "default",
-         "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
-         "--output-format", "json", "--json-schema", json.dumps(SCHEMA)],
-        cwd=base, capture_output=True, text=True, encoding="utf-8",
-    )
+def prompt_for(number: int, pr: dict, base: str, head: str, context: str) -> str:
+    note = KIND_NOTES.get(kind(pr) or "", "")
+    return PROMPT.format(number=number, repo=REPO, base=pr["baseRefName"], head=head, context=context,
+                         kind_note=f"\n{note}" if note else "")
+
+
+def claude_command(prompt: str, head: str, context: str) -> list[str]:
+    return [shutil.which("claude") or "claude", "-p", prompt, "--model", MODEL,
+            "--tools", "Read,Grep,Glob", "--add-dir", head, context, "--permission-mode", "default",
+            "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
+            "--output-format", "json", "--json-schema", json.dumps(SCHEMA)]
+
+
+def ask_claude(command: list[str], base: str) -> tuple[dict, str]:
+    output = subprocess.run(command, cwd=base, capture_output=True, text=True, encoding="utf-8")
     try:
         data = json.loads(output.stdout)
     except json.JSONDecodeError:
@@ -154,12 +182,16 @@ def ask_claude(number: int, base_name: str, base: str, head: str, context: str) 
 
 def review(number: int) -> bool:
     pr = json.loads(gh("pr", "view", str(number), "-R", REPO, "--json",
-                       "title,body,labels,state,isCrossRepository,headRefOid,baseRefName,closingIssuesReferences"))
+                       "title,body,labels,state,isCrossRepository,headRefOid,headRefName,baseRefName,author,"
+                       "closingIssuesReferences"))
     reason = skip_reason(pr)
     if reason:
         print(f"#{number}: skipped, {reason}")
         return True
     sha, base_name = pr["headRefOid"], pr["baseRefName"]
+    if has_verdict(sha):
+        print(f"#{number}: skipped, {sha[:7]} already has a verdict; push a new commit to review again")
+        return True
     set_status(sha, "pending", "Local review running")
     run("git", "fetch", "-q", "origin", f"pull/{number}/head", *TRUSTED_BASES)
     base_sha = run("git", "rev-parse", f"origin/{base_name}").strip()
@@ -175,7 +207,8 @@ def review(number: int) -> bool:
         try:
             run("git", "worktree", "add", "-q", "--detach", str(base), base_sha)
             run("git", "worktree", "add", "-q", "--detach", str(head), sha)
-            result, detail = ask_claude(number, base_name, str(base), str(head), str(context))
+            prompt = prompt_for(number, pr, str(base), str(head), str(context))
+            result, detail = ask_claude(claude_command(prompt, str(head), str(context)), str(base))
         finally:
             for tree in (base, head):
                 subprocess.run(["git", "worktree", "remove", "--force", str(tree)], capture_output=True)

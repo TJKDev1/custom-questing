@@ -1,11 +1,11 @@
 import unittest
 
-from review_pr import comment_for, context_files, skip_reason, status_for
+from review_pr import claude_command, comment_for, context_files, kind, prompt_for, skip_reason, status_for
 
 
 def pr(**fields: object) -> dict:
-    base = {"state": "OPEN", "isCrossRepository": False, "baseRefName": "dev", "title": "docs: x",
-            "body": "Closes #1", "labels": []}
+    base = {"state": "OPEN", "isCrossRepository": False, "baseRefName": "dev", "headRefName": "docs/1-x",
+            "author": {"login": "TJKDev1"}, "title": "docs: x", "body": "Closes #1", "labels": []}
     base.update(fields)
     return base
 
@@ -25,6 +25,32 @@ class SkipReasonTest(unittest.TestCase):
 
     def test_closed_is_skipped(self) -> None:
         self.assertEqual(skip_reason(pr(state="CLOSED")), "not open")
+
+
+class KindTest(unittest.TestCase):
+    def test_feature_pr_has_no_kind(self) -> None:
+        self.assertIsNone(kind(pr()))
+
+    def test_dependabot(self) -> None:
+        self.assertEqual(kind(pr(author={"login": "app/dependabot"})), "dependabot")
+
+    def test_release_and_sync(self) -> None:
+        self.assertEqual(kind(pr(baseRefName="main", headRefName="dev")), "release")
+        self.assertEqual(kind(pr(baseRefName="dev", headRefName="main")), "sync")
+
+    def test_prompt_states_when_no_issue_is_needed(self) -> None:
+        self.assertIn("needs no linked issue", prompt_for(1, pr(author={"login": "app/dependabot"}), "b", "h", "c"))
+        self.assertNotIn("needs no linked issue", prompt_for(1, pr(), "b", "h", "c"))
+
+
+class ClaudeCommandTest(unittest.TestCase):
+    def test_reviewer_is_restricted(self) -> None:
+        command = claude_command("p", "head", "context")
+        self.assertEqual(command[command.index("--tools") + 1], "Read,Grep,Glob")
+        for flag in ("--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence"):
+            self.assertIn(flag, command)
+        self.assertNotIn("--allowedTools", command)
+        self.assertNotIn("--dangerously-skip-permissions", command)
 
 
 class ContextFilesTest(unittest.TestCase):
