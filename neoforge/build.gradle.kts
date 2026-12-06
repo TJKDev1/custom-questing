@@ -5,9 +5,21 @@ plugins {
 version = "$version+${libs.versions.minecraft.get()}-neoforge"
 base.archivesName = "customquesting"
 
+val gametest = sourceSets.create("gametest") {
+    compileClasspath += sourceSets.main.get().output
+    runtimeClasspath += sourceSets.main.get().output
+}
+
 neoForge {
     version = libs.versions.neoforge.get()
+    addModdingDependenciesTo(gametest)
     runs {
+        register("gameTest") {
+            type = "gameTestServer"
+            sourceSet = gametest
+            gameDirectory = file("build/run/gameTest")
+            systemProperty("neoforge.enabledGameTestNamespaces", "customquesting")
+        }
         register("client") {
             client()
             gameDirectory = file("run/client")
@@ -18,9 +30,14 @@ neoForge {
         }
     }
     mods {
-        register("customquesting") { sourceSet(sourceSets.main.get()) }
+        register("customquesting") {
+            sourceSet(sourceSets.main.get())
+            sourceSet(gametest)
+        }
     }
 }
+
+tasks.check { dependsOn("runGameTest") }
 
 val commonJava = configurations.create("commonJava") { isCanBeConsumed = false }
 val commonResources = configurations.create("commonResources") { isCanBeConsumed = false }

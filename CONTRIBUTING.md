@@ -39,14 +39,32 @@ A PR is done when all of these hold:
 ```sh
 vale docs/ README.md CONTRIBUTING.md CLAUDE.md   # word rules
 python scripts/check_docs.py                     # structure and links
-./gradlew build                                  # compiles both loader jars
+./gradlew build                                  # compiles, tests and runs the GameTests on both loaders
 ```
 
 Gradle needs JDK 25 to run, because Fabric Loom requires it. The mod compiles and runs on a JDK 21 toolchain, so install both. Gradle finds an installed JDK 21 by itself. If it doesn't, see [toolchain detection](https://docs.gradle.org/current/userguide/toolchains.html#sec:auto_detection).
 
-If your change affects startup, check that the mod still loads on each loader: `./gradlew :neoforge:runClient`, `:neoforge:runServer`, `:fabric:runClient` and `:fabric:runServer`. The dedicated server stops at first start until you set `eula=true` in `<loader>/run/server/eula.txt`.
-
 CI also checks your PR title and commit messages. The editor checks get added here when the editor lands.
+
+### Tests and benchmarks
+
+`./gradlew build` runs every task in this table except `jmh`. Each can also run on its own:
+
+| Task | Runs | Fails when |
+|---|---|---|
+| `:common:test` | JUnit 5 tests in `common/src/test` | A test fails |
+| `:common:pitest` | PIT mutation testing on `common`. The report is in `common/build/reports/pitest/` | Fewer than 80% of mutants are killed. A run with no mutants passes, because `common` has no code PIT mutates yet |
+| `:neoforge:runGameTest` | NeoForge GameTest server with the tests in `neoforge/src/gametest` | A required GameTest fails |
+| `:fabric:runGameTest` | Fabric API GameTest server with the tests in `fabric/src/gametest` | A required GameTest fails |
+| `:common:jmh` | JMH benchmarks in `common/src/benchmarks`, with the GC profiler | Never. Read time per operation from `ns/op` and allocations per operation from `gc.alloc.rate.norm` |
+
+`:common:jmh` takes JMH options through `--args`. For example, `./gradlew :common:jmh --args="PlatformBenchmark -f 1"` runs one benchmark class in one fork. `--args` replaces the default `-prof gc`, so add it back if you need allocations.
+
+The build fails if Mockito, EasyMock, PowerMock, JMockit or MockK is a dependency of any configuration, declared or transitive. See [CODE_STYLE.md](docs/CODE_STYLE.md#tests).
+
+### Running the game
+
+If your change affects startup, check that the mod still loads on each loader: `./gradlew :neoforge:runClient`, `:neoforge:runServer`, `:fabric:runClient` and `:fabric:runServer`. The dedicated server stops at first start until you set `eula=true` in `<loader>/run/server/eula.txt`.
 
 ## What reviewers reject
 

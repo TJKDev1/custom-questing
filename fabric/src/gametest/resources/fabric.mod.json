@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "customquesting-gametest",
+  "version": "0.0.0",
+  "name": "Custom Questing GameTests",
+  "license": "LGPL-3.0-only",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-gametest": ["io.github.tjkdev1.customquesting.fabric.PlatformGameTest"]
+  },
+  "depends": {
+    "customquesting": "*",
+    "fabric-gametest-api-v1": "*"
+  }
+}
