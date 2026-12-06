@@ -49,7 +49,7 @@ CI also checks your PR title and commit messages. The editor checks get added he
 
 ### Checks, tests and benchmarks
 
-`./gradlew build` runs every task in this table except `spotlessApply` and `jmh`. A task without a module prefix runs in every module. Each source set has its own compile and Checkstyle task: `main` and `test` in every module, `testFixtures` and `benchmarks` in `common`, and `gametest` in the loaders.
+`./gradlew build` runs every task in this table except `spotlessApply` and `jmh`. A task without a module prefix runs in every module. Each source set has its own compile and Checkstyle task: `main` and `test` in every module, `testFixtures` and `benchmarks` in `common`, and `gametest` in `common` and the loaders.
 
 | Task | Runs | Fails when |
 |---|---|---|
@@ -58,9 +58,9 @@ CI also checks your PR title and commit messages. The editor checks get added he
 | `compileJava`, `compileTestJava`, `compileTestFixturesJava`, `compileGametestJava`, `compileBenchmarksJava` | javac with Error Prone and NullAway. The code JMH generates for the benchmarks is left out of both | Error Prone reports anything, because warnings are errors. NullAway finds a possible null dereference, or a package without `@NullMarked` |
 | `checkstyleMain`, `checkstyleTest`, `checkstyleTestFixtures`, `checkstyleGametest`, `checkstyleBenchmarks` | Checkstyle with `config/checkstyle/checkstyle.xml` | A class name ends in a banned suffix, Javadoc is outside `..api..`, a `TODO` has no issue number, or a comment is a banner |
 | `test` | ArchUnit on the classes of every source set in the module: nothing outside `..client.render..` uses `GuiGraphics`, and nothing outside `..client..` uses our client classes. ArchUnit on the module's main classes: our `..api..` uses only `..api..` and the libraries in [CODE_STYLE.md](docs/CODE_STYLE.md#boundaries). In `common`, also the JUnit 5 tests in `common/src/test`, and ArchUnit on `common`'s main classes: they use only `common` and those libraries | A test fails |
-| `:common:pitest` | PIT mutation testing on `common`, without the ArchUnit tests. The report is in `common/build/reports/pitest/` | Fewer than 80% of mutants are killed. A run with no mutants passes, because `common` has no code PIT mutates yet |
-| `:neoforge:runGameTest` | NeoForge GameTest server with the tests in `neoforge/src/gametest` | A required GameTest fails |
-| `:fabric:runGameTest` | Fabric API GameTest server with the tests in `fabric/src/gametest` | A required GameTest fails |
+| `:common:pitest` | PIT mutation testing on `common`, without the ArchUnit tests. The report is in `common/build/reports/pitest/` | Fewer than 80% of mutants are killed, or PIT finds nothing to mutate |
+| `:neoforge:runGameTest` | NeoForge GameTest server with the tests in `neoforge/src/gametest` and the shared ones in `common/src/gametest` | A required GameTest fails |
+| `:fabric:runGameTest` | Fabric API GameTest server with the tests in `fabric/src/gametest` and the shared ones in `common/src/gametest` | A required GameTest fails |
 | `:common:jmh` | JMH benchmarks in `common/src/benchmarks`, with the GC profiler | Never. Read time per operation from `ns/op` and allocations per operation from `gc.alloc.rate.norm` |
 
 `:common:jmh` takes JMH options through `--args`. For example, `./gradlew :common:jmh --args="PlatformBenchmark -f 1"` runs one benchmark class in one fork. `--args` replaces the default `-prof gc`, so add it back if you need allocations.

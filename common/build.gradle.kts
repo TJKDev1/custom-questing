@@ -60,8 +60,6 @@ pitest {
     junit5PluginVersion = libs.versions.pitest.junit5
     targetClasses = setOf("io.github.tjkdev1.customquesting.*")
     mutationThreshold = 80
-    // Without this, PIT fails while common has no code it can mutate.
-    failWhenNoMutations = false
     // ArchUnit reads class files from disk, so it never sees PIT's in-memory mutants.
     excludedTestClasses = setOf("io.github.tjkdev1.customquesting.archunit.*")
     timestampedReports = false
