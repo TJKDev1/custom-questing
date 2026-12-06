@@ -5,10 +5,13 @@ Read [docs/CODE_STYLE.md](docs/CODE_STYLE.md) and [docs/DOCS_STYLE.md](docs/DOCS
 ## Before you open a PR
 
 ```sh
-vale docs/ README.md CONTRIBUTING.md   # docs rules
+vale docs/ README.md CONTRIBUTING.md CLAUDE.md   # word rules
+python scripts/check_docs.py                     # structure and links
 ```
 
-The Gradle and editor checks get added here when the code skeleton lands.
+CI also runs commitlint on your commits and Vale on your commit messages and PR description. The Gradle and editor checks get added here when the code skeleton lands.
+
+PRs target `dev`, not `main`; see [docs/RELEASES.md](docs/RELEASES.md#branches).
 
 ## What reviewers reject
 

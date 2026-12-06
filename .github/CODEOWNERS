@@ -1,0 +1,12 @@
+# Files that define the rules. Agents must not change them without the owner's review.
+/.vale.ini              @TJKDev1
+/.vale/                 @TJKDev1
+/.github/               @TJKDev1
+/scripts/check_docs.py  @TJKDev1
+/CLAUDE.md              @TJKDev1
+/docs/CODE_STYLE.md     @TJKDev1
+/docs/DOCS_STYLE.md     @TJKDev1
+/format/fixtures/       @TJKDev1
+/config/                @TJKDev1
+**/archunit/            @TJKDev1
+**/benchmarks/          @TJKDev1

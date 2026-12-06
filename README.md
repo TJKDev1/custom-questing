@@ -8,6 +8,8 @@ Nothing is built yet. Start with [docs/DESIGN.md](docs/DESIGN.md).
 
 - [Design](docs/DESIGN.md)
 - [Features](docs/FEATURES.md)
+- [Editors](docs/EDITORS.md)
+- [Releases](docs/RELEASES.md)
 - [Mod integrations](docs/COMPAT.md)
 - [Code style](docs/CODE_STYLE.md)
 - [Docs style](docs/DOCS_STYLE.md)

@@ -2,7 +2,15 @@
 
 Docs exist so someone can do something: write a quest, add a task type, fix a broken pack. Every sentence either helps with that or gets cut.
 
-Vale checks the word-level rules below on every PR (config in `.vale.ini`, rules in `.vale/styles/CQ/`). The rest is checked in review. Run `vale docs/ README.md CONTRIBUTING.md CLAUDE.md` before pushing.
+Three tools enforce these rules on every PR:
+
+| Tool | Checks |
+|---|---|
+| Vale (`.vale.ini`, `.vale/styles/CQ/`) | The word rules, in Markdown, Java and TypeScript comments, commit messages and the PR description |
+| `scripts/check_docs.py` | Heading depth, page length, intro and summary sections, `vale off` outside this file, links to missing files and headings |
+| commitlint | Conventional Commit format and scopes |
+
+The rest is checked in review. Before pushing, run `vale docs/ README.md CONTRIBUTING.md CLAUDE.md` and `python scripts/check_docs.py`.
 
 ## What a doc contains
 
@@ -63,7 +71,7 @@ Lists of exactly three adjectives ("fast, flexible, and robust") are a sign the 
 - Use bold for UI labels and terms on first definition only. Don't bold for emphasis.
 - Code, ids, paths and field names go in backticks.
 - Link to the section that answers the question, not to the top of a long page.
-- Keep a page under about 400 lines. Past that, split by reader task.
+- Keep a page under 400 lines. Past that, split by reader task.
 
 ## Examples
 

@@ -1,0 +1,82 @@
+# Releases
+
+Status: draft. How features reach players, how we version and publish, and the milestones to Stable 1.0.
+
+## Stable and experimental features
+
+One build contains both. Experimental features are off unless a book turns them on:
+
+```json
+{ "format": 1, "experimental": true }
+```
+
+| | Books without `experimental` | Books with `experimental: true` |
+|---|---|---|
+| Features | Stable track in [FEATURES.md](FEATURES.md) | Stable and experimental tracks |
+| File format | Covered by [format migrations](DESIGN.md#versions); never breaks | Experimental fields may change between releases |
+| Saves | Always load in later releases | Each release migrates the previous release's data or refuses to load it with a message. Never corrupts a world |
+
+A book without the flag that uses an experimental field or type gets the [bad data](DESIGN.md#bad-data) treatment: the quest is skipped and operators are told to turn the flag on.
+
+Experimental code lives in the `common-exp/` subproject and its loader counterparts. Stable code never imports it; ArchUnit enforces that. Experimental types register through `ServiceLoader` and are active only for flagged books. Experimental features still have tests before they merge, and formats and APIs may change and rough edges are acceptable.
+
+**Promotion to stable.** A feature moves from `common-exp/` to `common/` when:
+
+- It ships in two releases without a format change.
+- The web editor supports it, and the in-game editor can edit its fields through forms.
+- It has GameTests on every loader it supports, and docs.
+
+## Branches
+
+| Branch | Holds | Builds |
+|---|---|---|
+| `main` | Released and releasable code. Every commit passes all checks | Releases |
+| `dev` | Ongoing work, merged often | Development builds on GitHub only, versioned `1.3.0-dev.17` |
+
+Feature branches start from `dev` and merge back into it. `dev` merges into `main` before each release. Fixes for a released version branch from `main` and merge into both.
+
+## Versions
+
+Four things are versioned separately:
+
+| What | Scheme | Changes when |
+|---|---|---|
+| Mod | Semantic versioning, `1.2.0+1.21.1-neoforge` | Every release; the suffix names the Minecraft version and loader |
+| API artifact | Semantic versioning | The API changes. A major bump breaks frozen parts; `@ApiStatus.Experimental` parts can change in any release |
+| File format | Integer in the book file | The format changes incompatibly; see [DESIGN.md](DESIGN.md#versions) |
+| Network protocol | Integer | Packets change; see [DESIGN.md](DESIGN.md#sync) |
+
+## Publishing
+
+- Releases build from a tag on `main` and publish to Modrinth and CurseForge from CI, for both loaders.
+- The API artifact publishes to our Maven repository; see [Open decisions](DESIGN.md#open-decisions).
+- Release notes come from the Conventional Commit messages since the last tag, edited before publishing, and are kept in `CHANGELOG.md`.
+
+## Milestones
+
+| # | Milestone |
+|---|---|
+| 0 | Spikes; see below |
+| 1 | Format, loader, quest-only reload, sync, progress and teams with `TeamProvider`, generic tasks and rewards, quest screen with the default theme |
+| 2 | Web editor (hosted), `editor-data` export |
+| 3 | In-game editor at the Stable 1.0 scope in [EDITORS.md](EDITORS.md#two-editors) |
+| 4 | Recipe viewers, guide books, Ponder, team mods, KubeJS events, stages, conditions, FTB Quests importer |
+| | **Stable 1.0** |
+
+From milestone 1 on, experimental features from [FEATURES.md](FEATURES.md) and the Economy addon are built on `dev` alongside. Dedicated integrations follow the tiers in [COMPAT.md](COMPAT.md#integrations).
+
+### Milestone 0 spikes
+
+Each spike ends in a short written result in the relevant doc, kept or rewritten.
+
+- [Criterion tasks](COMPAT.md#proving-it), with GameTest players that own `PlayerAdvancements` on both loaders.
+- Recheck every vanilla trigger name in [DESIGN.md](DESIGN.md#generic-tasks) against 1.21.1, and whether `recipe_crafted` reports the crafted amount.
+- Redo the [26.x comparison](DESIGN.md#moving-to-26x) against the 1.21.1 jar.
+- Registering `config/customquesting/pack/` as an always-on datapack and resource pack on both loaders.
+- The quest-only reload over a datapack load.
+- UI toolkit text editing and scrolling on both loaders.
+- A local WebSocket server in the game client; see [EDITORS.md](EDITORS.md#security).
+- Text wrapping parity between Java and TypeScript from exported glyph widths.
+- Permission nodes on both loaders.
+- The scale fixture, the benchmarks, and a first measurement of every [budget](DESIGN.md#budgets).
+- Whether Ponder exposes scene completion.

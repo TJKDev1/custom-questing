@@ -2,7 +2,11 @@
 
 These rules are mandatory. Most are enforced by a tool, and CI fails on any violation. Where a tool can't check a rule, the reviewer does; "the tool didn't catch it" is not an argument.
 
-To break a rule, suppress it at the narrowest scope possible with a comment that says why. A suppression without a reason fails review.
+To break a rule, suppress it at the narrowest scope possible with a comment that says why. A suppression without a reason fails review. CI counts suppressions in Java, TypeScript and Markdown; a PR that raises the count needs the `allow-suppression` label, which only the owner can apply. `CODEOWNERS` gives the owner sole review of lint configs, ArchUnit tests, benchmark budgets, fixtures and `CLAUDE.md`.
+
+## Checking an API
+
+Never write code against a Minecraft, loader or mod API from memory. Every dependency's version is pinned in `gradle/libs.versions.toml`, and Gradle downloads its sources. Read the sources for that version before using an API, and name the class you checked in the PR when the API is new to the codebase.
 
 ## General
 
@@ -30,8 +34,9 @@ These run on every build and fail it:
 |---|---|
 | Error Prone | Common bug patterns; all warnings are errors |
 | NullAway | Null safety; `@NullMarked` on every package |
-| Checkstyle | Only the rules listed in this file that the tools above don't cover |
-| ArchUnit | Module and package boundaries, below |
+| Checkstyle | Rules in this file the tools above don't cover: banned class suffixes, Javadoc outside `..api..`, `TODO` without an issue number, banner comments |
+| ArchUnit | Module and package boundaries, below. Runs in every Gradle module |
+| Vale | The [DOCS_STYLE](DOCS_STYLE.md) word rules, applied to Java and TypeScript comments |
 
 ### Nullness
 
@@ -39,11 +44,12 @@ Every package has `package-info.java` with `@NullMarked` (JSpecify). Anything th
 
 ### Boundaries
 
-Enforced by ArchUnit tests in `common`:
+Enforced by ArchUnit tests in every module:
 
-- `common` doesn't import `net.neoforged`, `net.fabricmc`, or any compat mod's packages.
-- `..api..` doesn't import anything outside `..api..`, `java..`, and vanilla Minecraft.
-- Only classes in `compat/<modid>/` reference `<modid>`'s packages, and only after the guard class has checked the mod is loaded.
+- `common` imports only Java, vanilla Minecraft, DFU, JSpecify, fastutil and SLF4J. Never a loader, never a compat mod.
+- `..api..` imports only `..api..` and the same list.
+- `common` never imports `common-exp`. Experimental code may import stable code. See [RELEASES.md](RELEASES.md#stable-and-experimental-features).
+- Only classes in `compat/<modid>/` reference `<modid>`'s packages. The core reaches a compat module only by loading its descriptor class by name, after checking the mod is present; no other class names it. That makes "only after the guard" structural instead of a rule to remember.
 - Client-only classes live under `..client..`. Nothing outside `..client..` imports them, so dedicated servers never load them.
 
 ### Naming
@@ -51,7 +57,7 @@ Enforced by ArchUnit tests in `common`:
 - Classes are nouns that say what the thing is: `QuestLoader`, `ItemTask`. Not `QuestManager`, `QuestHelper`, `QuestUtils`, `QuestHandler`, or `QuestService`; those names hide what the class does. Checkstyle rejects these suffixes.
 - Methods are verbs: `load`, `complete`, `findById`. Boolean methods read as questions: `isComplete`, `hasDependencies`.
 - No abbreviations except `id`, `nbt`, `gui`, `hud`, `ui`, `url`, and names Minecraft itself uses.
-- No Hungarian notation, no `m` prefixes, no `I` prefix on interfaces, no `Impl` suffix. If an interface has one implementation, delete the interface.
+- No Hungarian notation, no `m` prefixes, no `I` prefix on interfaces, no `Impl` suffix. If an interface has one implementation, delete the interface, unless it's a boundary: platform services, `QuestCanvas`, and types in `..api..`.
 
 ### Types
 
@@ -99,10 +105,10 @@ Books reach 10,000 quests; see [DESIGN.md](DESIGN.md#scale).
 
 - Nothing iterates the whole book, all chapters, or all teams per tick, per event, or per packet. Use the indexes.
 - Work per event is bounded by the team's frontier, not by book size.
-- **Hot paths allocate nothing:** per-tick, per-event, per-frame and per-packet code. No streams, no capturing lambdas, no boxing, no varargs, no string building. Reuse buffers. The JMH allocation checks enforce this.
+- **Hot paths allocate nothing:** per-tick, per-event, per-frame and per-packet code. Mark each such method `@HotPath`. An Error Prone check bans streams, capturing lambdas, boxing, varargs and string building inside it, and fails the build if no JMH benchmark covers it. Reuse buffers.
 - Collections of ids use primitive-keyed maps from fastutil, which Minecraft already ships. Never `Map<Integer, ...>` on a hot path.
 - Anything derived from the book is computed once on load and cached: layouts, dependency edges, search tokens, text layout. Caches are invalidated by reload, not by time.
-- Work that can wait waits. Progress sync is batched to once per tick per player. Disk writes are batched and done off the main thread.
+- Work that can wait waits. Progress sync is batched to once per tick per player. Quest file writes and backups run off the main thread; progress saves go through vanilla's `SavedData`.
 - Network packets carry ids and deltas, never whole objects the client already has.
 - A change that touches a hot path runs the benchmarks and states the before and after numbers in the PR. See [DESIGN.md](DESIGN.md#measuring).
 
@@ -116,19 +122,22 @@ SLF4J, one logger per class. `error` means a person has to act. `warn` means som
 - Behavior that needs a world (task completion, rewards, sync) has GameTests that run on both loaders.
 - Format changes come with fixtures in `format/fixtures/`, which the editor tests read too.
 - Test names describe behavior: `hiddenQuestIsNotSentBeforeDependenciesComplete`, not `testHidden2`.
-- No mocking of Minecraft classes. If something is hard to test without mocks, split the logic out of the Minecraft-facing class.
+- No mocking. Mockito and similar libraries are banned at the dependency level. If something is hard to test without mocks, split the logic out of the Minecraft-facing class.
+- PIT mutation testing runs on `common` and fails the build below a mutation score of 80%, so tests that assert nothing don't pass.
+- Every compat module has GameTests that run with its mod installed and without it.
+- Error Prone's unused-code checks fail the build on unused methods, fields and parameters.
 
 ## TypeScript (editor)
 
 - `strict: true`, plus `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`.
-- Biome for formatting and linting, with its recommended rules as errors.
+- Biome for formatting and linting, with its recommended rules as errors. knip fails the build on unused files, exports and dependencies.
 - No `any`. No `as` casts except on values that one module has validated against the schema.
 - Types for the quest format are generated from `format/schema/`, never written by hand.
 - The general rules and the naming and comment rules above apply here too.
 
 ## Commits and PRs
 
-- Conventional Commits: `feat(editor): drag to connect dependencies`. Scopes are the top-level folders.
+- Conventional Commits: `feat(editor): drag to connect dependencies`. Scopes are the top-level folders. commitlint checks every commit in a PR, and Vale checks commit messages and the PR description.
 - One logical change per PR. Refactors go in their own PR, before the feature that needs them.
 - A PR that changes behavior changes or adds a test. A PR that changes the format changes the schema, the fixtures, and both implementations.
 - The PR description says what changed and why, and how it was tested. Don't summarize the diff file by file; reviewers can read it.

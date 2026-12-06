@@ -1,11 +1,11 @@
 # Features
 
-Status: draft. Every planned feature, with the track it ships on. [DESIGN.md](DESIGN.md#release-channels) defines the tracks and how a feature moves from experimental to stable.
+Status: draft. Every planned feature, with the track it ships on. [RELEASES.md](RELEASES.md#stable-and-experimental-features) defines the tracks and how a feature moves from experimental to stable.
 
 | Track | Meaning |
 |---|---|
 | **Stable 1.0** | In the first stable release. Must be finished, tested on both loaders, and supported by both editors |
-| **Experimental** | Core mod, experimental channel first. Promoted to stable when it meets the [promotion rules](DESIGN.md#release-channels) |
+| **Experimental** | In every release, active only in books that set `"experimental": true`. Promoted to stable when it meets the [promotion rules](RELEASES.md#stable-and-experimental-features) |
 | **Addon: name** | An [official addon](DESIGN.md#addons), built only on the public API |
 
 A feature that only one loader can support is marked in its notes. Every other feature works on both.
@@ -18,7 +18,7 @@ A feature that only one loader can support is marked in its notes. Every other f
 | Visibility: visible, locked, hidden, secret | Stable 1.0 | |
 | Optional quests | Stable 1.0 | Don't count toward chapter completion |
 | Multiple books per pack | Experimental | Each book has its own open button and keybind |
-| Chapter unlocks | Experimental | A [condition](COMPAT.md#conditions) on the chapter |
+| Chapter unlocks | Stable 1.0 | A [condition](COMPAT.md#conditions) on the chapter |
 | Exclusive branches | Experimental | Quests in an `exclusive` group: completing or starting one locks the rest. Configurable per group |
 | Sub-quests | Experimental | A quest that opens its own map of steps |
 | Repeatable and daily quests | Experimental | Reset after completion, on a cooldown, or at a fixed time of day |
@@ -50,6 +50,16 @@ A feature that only one loader can support is marked in its notes. Every other f
 | Loot crates | Experimental | An item that opens a `random` reward, with an opening animation |
 | Points and reward shop | Addon: Economy | |
 | Titles and badges | Addon: Titles | Changes chat and the tab list, where mods often clash |
+
+## Scripting and stages
+
+| Feature | Track | Notes |
+|---|---|---|
+| KubeJS quest events | Stable 1.0 | Started, progress, completed, claimed, reset; functions to complete and reset quests |
+| Stages | Stable 1.0 | KubeJS stages and AStages, as [player values](COMPAT.md#player-values) |
+| Conditions: `quest`, `stage`, `all`, `any`, `not` | Stable 1.0 | For quest and chapter visibility and availability. Other condition types are experimental |
+| Script-defined task and reward types | Experimental | KubeJS and CraftTweaker |
+| CraftTweaker events | Experimental | |
 
 ## Gating
 
@@ -92,19 +102,20 @@ A feature that only one loader can support is marked in its notes. Every other f
 | Web editor, hosted site | Stable 1.0 | Save, then reload in game |
 | Web editor, served by the game client | Experimental | Required for live sync |
 | Desktop editor app | Experimental | The same web build in a desktop wrapper |
-| In-game editor | Stable 1.0 | Same capabilities as the web editor |
+| In-game editor, quick edits | Stable 1.0 | Placement, dependencies, task and reward forms, plain Markdown; see [EDITORS.md](EDITORS.md#two-editors) |
+| In-game editor, parity with the web editor | Experimental | |
 | Markdown text with live preview | Stable 1.0 | |
 | WYSIWYG text mode | Experimental | Both editors. Stores the same Markdown and tags |
 | Live sync, local | Experimental | Editor and a game on the same computer |
-| Live sync, remote server | Experimental | Through the game client; see [Security](DESIGN.md#security) |
+| Live sync, remote server | Experimental | Through the game client; see [EDITORS.md](EDITORS.md#security) |
 | Templates and copy between chapters and books | Experimental | |
 | Translation workflow | Experimental | Moves inline text to lang files and lists untranslated keys |
 | Book linter | Experimental | Unreachable quests, dependency loops, missing items, tasks for uninstalled mods |
 | Playtest mode | Experimental | Simulates a player without a world |
-| Wiki export | Experimental | Static site or Markdown, from the web editor |
+| Wiki export | Experimental | Static site or Markdown. Web editor only |
 | Coverage report | Experimental | See [COMPAT.md](COMPAT.md#coverage-report) |
-| Pack manifest reading | Experimental | packwiz and CurseForge manifests, in the web editor |
-| Editor plugins | Experimental | See [Addons](DESIGN.md#addons) and [Security](DESIGN.md#security) |
+| Pack manifest reading | Experimental | packwiz and CurseForge manifests. Web editor only |
+| Editor plugins | Experimental | Web editor only. See [Addons](DESIGN.md#addons) and [EDITORS.md](EDITORS.md#security) |
 | Player-authored books | Experimental | Behind a permission; off by default |
 
 ## Multiplayer and servers
@@ -115,7 +126,7 @@ A feature that only one loader can support is marked in its notes. Every other f
 | Team mod support | Stable 1.0 | FTB Teams, Argonauts, Open Parties and Claims |
 | Admin commands | Stable 1.0 | Complete, reset and inspect any player or team |
 | Admin screen | Experimental | The same actions in a UI |
-| Book updates on existing worlds | Stable 1.0 | `previous_ids`, removed quests and changed tasks migrate progress; see [Data model](DESIGN.md#data-model) |
+| Book updates on existing worlds | Stable 1.0 | `previous_ids`, removed quests and changed tasks migrate progress; see [DESIGN.md](DESIGN.md#progress-and-teams) |
 | Completion announcements | Experimental | |
 | Leaderboards | Experimental | Counts completions only |
 | Progress backups and rollback | Experimental | |
@@ -129,6 +140,6 @@ A feature that only one loader can support is marked in its notes. Every other f
 | Feature | Track | Notes |
 |---|---|---|
 | Mods ship chapters in their jar | Stable 1.0 | Falls out of quests being datapack data |
-| FTB Quests importer | Experimental | Target: Stable 1.1 |
+| FTB Quests importer | Stable 1.0 | |
 | Heracles and Better Questing importers | Experimental | |
 | Quest NPCs | Addon: NPCs | Models, dialogue screens |

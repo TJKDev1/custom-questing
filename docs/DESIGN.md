@@ -1,6 +1,13 @@
 # Design
 
-Status: draft. Nothing is built yet. This file records decisions and the reason for each. A PR that changes a decision updates this file in the same PR. [FEATURES.md](FEATURES.md) lists every feature and its track.
+Status: draft. Nothing is built yet. This file records decisions and the reason for each. A PR that changes a decision updates this file in the same PR.
+
+| File | Covers |
+|---|---|
+| [FEATURES.md](FEATURES.md) | Every feature and its track |
+| [EDITORS.md](EDITORS.md) | Web and in-game editors, live sync, permissions, security |
+| [RELEASES.md](RELEASES.md) | Experimental features, branches, versions, publishing, milestones |
+| [COMPAT.md](COMPAT.md) | Mod integrations and the abstractions behind them |
 
 Custom Questing is licensed under LGPL-3.0 (`COPYING.LESSER`, with the GPL text in `COPYING`). Addons and packs that use the API can use any license.
 
@@ -24,23 +31,27 @@ The users are pack authors, so the version is the one content packs use. Modrint
 1.20.1 lists 7,429 packs but runs on legacy Forge and pre-component item NBT. Supporting it would mean a third loader and a second item format.
 
 ```
-common/     game logic and API; imports vanilla only, never a loader
-neoforge/   ModDevGradle; event wiring and NeoForge-only compat
-fabric/     Fabric Loom; event wiring and Fabric-only compat
-format/     JSON Schema and fixture packs: the contract between mod and editor
-editor/     web editor (TypeScript)
+common/        game logic and API; vanilla, DFU, JSpecify, fastutil and SLF4J only
+common-exp/    experimental features; see RELEASES.md
+neoforge/      ModDevGradle; event wiring
+fabric/        Fabric Loom; event wiring
+compat/<mod>/  one subproject per integration; see Mod integrations
+format/        JSON Schema and fixture packs: the contract between mod and editor
+editor/        web editor (TypeScript)
 docs/
 ```
 
 The layout follows MultiLoader-Template. Loader-specific calls go through interfaces in `common/.../platform/`, resolved with `ServiceLoader`. We don't use Architectury API: it would add a runtime dependency every player has to install, to save us writing a few interfaces.
 
+Every dependency version is pinned in `gradle/libs.versions.toml`, and Gradle downloads sources for each. That catalog is the "pinned version" CODE_STYLE and CLAUDE.md refer to.
+
 ### Moving to 26.x
 
 We build on 1.21.1 first and move to 26.x later. Once the 26.x version ships, 1.21.1 gets no further releases. Building forward is easier than backporting, and every mod we test against runs on 1.21.1 today.
 
-Quest files carry over. A pack that moves to the 26.x version keeps its book without converting it, apart from ids of items Mojang or a mod renamed; the [format migrations](#versions) handle those.
+Quest files carry over. A pack that moves to the 26.x version keeps its book without converting it, apart from ids of items Mojang or a mod renamed; the [format migrations](#versions) handle those. Our own [item filter](#item-filters) keeps vanilla codec changes out of most files.
 
-Differences found in the 26.1.2 jar, compared against 1.21.7:
+Differences found in the 26.1.2 jar, compared against the 1.21.7 jar, the closest Mojang-named jar available when this was written. Changes between 1.21.1 and 1.21.7 aren't in this table; milestone 0 redoes it against 1.21.1.
 
 | Area | Change | Port cost |
 |---|---|---|
@@ -50,31 +61,37 @@ Differences found in the 26.1.2 jar, compared against 1.21.7:
 | Criterion hooks | `SimpleCriterionTrigger`, `CriterionTrigger.Listener` and `PlayerAdvancements.award` have the same signatures | None |
 | Screen drawing | `GuiGraphics` is replaced by `GuiGraphicsExtractor` | One class to rewrite, if the drawing rule in [CODE_STYLE.md](CODE_STYLE.md#porting) holds |
 
-**When to move:** when Create and Cobblemon both ship builds for a 26.x version. Re-check before milestone 4. We never maintain both versions at once.
+**When to move:** when Create and Cobblemon both ship builds for a 26.x version. Re-check before Stable 1.0. We never maintain both versions at once.
 
 ## Where quest data lives
 
-Quest definitions are server data and load as datapack resources:
+Quest definitions are server data and load as datapack resources, under our own folder so other mods' data can't collide with them:
 
 ```
-data/<namespace>/quests/book.json
-data/<namespace>/quests/<chapter>/chapter.json
-data/<namespace>/quests/<chapter>/<quest>.json
+data/<namespace>/customquesting/book/<book>.json
+data/<namespace>/customquesting/chapter/<chapter>.json
+data/<namespace>/customquesting/quest/<chapter>/<quest>.json
 ```
 
-This gives us three things without extra code. `/reload` reloads quests. Mods can ship chapters inside their jar. Packs can override or remove any shipped file with a higher-priority datapack.
+Mods can ship chapters inside their jar, and packs can override or remove any shipped file with a higher-priority datapack. A chapter names the book it belongs to and an `order` key, so a mod's shipped chapter lands in a defined place in the pack's book.
 
-The mod registers `config/customquesting/pack/` as an always-on datapack, so a pack author edits one folder that applies to every world.
+The mod registers `config/customquesting/pack/` as an always-on datapack and resource pack. A pack author edits one folder that applies to every world, and lang files and images in it reach clients.
 
-Appearance is client data: `assets/<namespace>/quest_themes/<theme>.json` plus textures. A player can restyle the book with a resource pack without touching quest logic.
+Appearance is client data: `assets/<namespace>/customquesting/theme/<theme>.json` plus textures. A player can restyle the book with a resource pack without touching quest logic.
 
-Clients never read quest files. The server sends the resolved book on join and after each reload. Books are sent compressed. We measure real books before adding any client-side cache.
+Clients never read quest files; see [Sync](#sync).
+
+### Reloading
+
+`/reload` reloads everything, but rebuilds recipes, tags and advancements too, which takes tens of seconds in large packs. Editing never waits for it.
+
+Editors write to `config/customquesting/pack/` and call a quest-only reload. It re-reads changed files in that folder from disk, applies them to the in-memory index over the last datapack load, and sends players the affected chapters. Quests shipped by mods or other datapacks change only through `/reload`.
 
 ## File format
 
-JSON, validated by the schemas in `format/schema/`. Datapacks are already JSON, Mojang codecs read it directly, and VS Code, IntelliJ and the web editor all validate and autocomplete it from a schema. JSON has no comments; quest descriptions and commit history carry intent.
+JSON, validated by the schemas in `format/schema/`. Datapacks are already JSON, and VS Code, IntelliJ and the web editor all validate and autocomplete it from a schema. JSON has no comments; quests have a `notes` field for authors.
 
-One quest per file, so two authors editing different quests never produce a merge conflict. A quest's id is its path: `data/examplepack/quests/getting_started/iron_pickaxe.json` is `examplepack:getting_started/iron_pickaxe`. Readable ids keep dependency lists readable.
+One quest per file, so two authors editing different quests never produce a merge conflict. A quest's id is its path: `data/examplepack/customquesting/quest/getting_started/iron_pickaxe.json` is `examplepack:getting_started/iron_pickaxe`. Readable ids keep dependency lists readable. Moving a quest to another chapter changes its id; both editors rewrite every reference to it and add the old id to `previous_ids`.
 
 ```json
 {
@@ -84,45 +101,65 @@ One quest per file, so two authors editing different quests never produce a merg
   "dependencies": ["examplepack:getting_started/iron"],
   "description": "Iron mines diamonds. Recipe: <item:minecraft:iron_pickaxe>.",
   "tasks": [
-    { "type": "customquesting:item", "item": { "items": "minecraft:iron_pickaxe" }, "consume": false }
+    { "id": "pickaxe", "type": "customquesting:item", "item": { "id": "minecraft:iron_pickaxe" } }
   ],
   "rewards": [
-    { "type": "customquesting:item", "item": "minecraft:torch", "count": 16 }
+    { "id": "torches", "type": "customquesting:item", "item": { "id": "minecraft:torch" }, "count": 16 }
   ]
 }
 ```
 
+### Item filters
+
+Tasks and rewards match items with our own filter, defined in the schema so the web editor can validate it and build forms for it:
+
+| Field | Matches |
+|---|---|
+| `id` | One item |
+| `tag` | Any item in a tag |
+| `components` | Items whose data components include these values |
+| `predicate` | A raw vanilla `ItemPredicate`, for cases the fields above can't express |
+
+`components` values and `predicate` use Mojang's codecs, which have no JSON Schema and change between Minecraft versions. The web editor shows them as raw JSON. The game validates them on load, and through live sync while editing.
+
 ### Canonical form
 
-Every file has one canonical serialization: two-space indent, keys in schema order, default values omitted, trailing newline. The editor and the in-game editor both write canonical form, so saving an unchanged quest produces no diff. Both implementations test against the same files in `format/fixtures/canonical/`.
+Every file has one canonical serialization: two-space indent, keys in schema order, default values omitted, trailing newline. Both editors write canonical form, so saving an unchanged quest produces no diff. Both implementations test against the same files in `format/fixtures/canonical/`.
+
+Files are written to a temporary file and renamed over the original, so a crash never leaves half a quest on disk.
 
 ### Versions
 
-`book.json` carries `"format": 1`. When the format changes incompatibly, the number goes up and the change ships with a migration and a fixture for the old version. The mod migrates old files in memory; the editor migrates them on save.
+`book.json` carries `"format": 1`. When the format changes incompatibly, the number goes up and the change ships with a migration and a fixture for the old version. The mod migrates old files in memory.
+
+The editors write the format the book declares, never a newer one, so the hosted editor can't upgrade a pack past what its installed mod reads. Upgrading is a separate action the author asks for, and the editor shows which mod version it needs.
 
 ### Bad data
 
-A broken quest file never blocks the rest of the book and never stops a server from starting. The loader logs the file, the JSON path and the reason, then skips that quest. Operators see an error node at the quest's position; players see nothing.
+A broken quest file never blocks the rest of the book and never stops a server from starting. The loader logs the file, the JSON path and the reason, then skips that quest. Quests that depend on a skipped quest stay locked. Operators see an error node at the quest's position and a warning on each dependent; players see nothing.
 
 ## Data model
 
-**Book**: chapter order, chapter groups, theme, how the book opens (keybind, inventory button, optional book item).
+**Book**: chapter groups, theme, claim default, how the book opens (keybind, inventory button, optional book item).
 
-**Chapter**: title, icon, description, group, and background layers.
+**Chapter**: book, order, title, icon, description, group, and background layers.
 
-**Quest**: title, subtitle, description, icon, position, shape, size, dependencies, visibility, tasks, rewards, and these flags:
+**Quest**: title, subtitle, description, icon, position, shape, size, dependencies, visibility, tasks, rewards, and these fields:
 
 | Field | Values | Default |
 |---|---|---|
 | `visibility` | `visible`, `locked` (shown greyed), `hidden` (until dependencies are done), `secret` (until completed) | `visible` |
 | `tasks_required` | `all`, `any` | `all` |
-| `repeatable` | `false`, or a cooldown in ticks | `false` |
 | `optional` | Doesn't count toward chapter completion | `false` |
-| `previous_ids` | Old ids whose progress carries over after a rename | `[]` |
-| `claim` | `manual` (the player clicks Claim) or `auto`; the book sets the default | From book |
+| `claim` | `manual` (the player clicks Claim) or `auto` | From book |
+| `previous_ids` | Old ids whose progress carries over after a rename or move | `[]` |
 | `notes` | Author-only notes. Never sent to players | none |
 
+Fields for experimental features, such as `repeat` and `exclusive`, are in [FEATURES.md](FEATURES.md) and marked experimental in the schema.
+
 Dependencies are a list of quest ids, all required. `{ "any": [...] }` and `{ "count": 2, "of": [...] }` express the other cases.
+
+Every task and reward has an `id`, unique within its quest. Editors generate it when the task or reward is added. Progress and claims are keyed by it, so reordering or inserting tasks never moves progress to the wrong one.
 
 ### Generic tasks
 
@@ -152,11 +189,9 @@ These work with every mod's content without compat code, because they match on r
 | `observe` | The player looks at a matching block or entity | Raycast while the quest is tracked |
 | `checkmark` | The player clicks it | Nothing |
 
-Every counting task accepts `count` and `"distinct": true`, as in "eat 20 different foods".
+Every counting task accepts `count` and `"distinct": true`, as in "eat 20 different foods". `criterion` conditions use the trigger's own Mojang codec; the web editor treats them like `predicate`.
 
-Item matching uses vanilla's `ItemPredicate` codec, which already covers items, tags, data components and counts. We don't invent a matching syntax.
-
-"Built on" names the vanilla trigger where one exists; the [criterion spike](COMPAT.md#criterion-tasks) confirms the mechanism. The names are from the 1.21.7 jar and get rechecked against the pinned version.
+"Built on" names the vanilla trigger where one exists. The names are from the 1.21.7 jar; milestone 0 rechecks every one against 1.21.1, including whether `recipe_crafted` reports the crafted amount.
 
 ### Rewards
 
@@ -175,59 +210,89 @@ Descriptions use a small markup: paragraphs, `**bold**`, `*italic*`, lists, and 
 | `<image:path width=N>` | Image from a resource pack |
 | `<key:id>` | The player's current binding for that key |
 
-Any text field also accepts `{ "translate": "key" }` so packs can ship translations. The editor can move inline text into a lang file.
+Any text field also accepts `{ "translate": "key", "fallback": "text" }`. Lang files go in the pack folder's `assets/`, which reaches clients because the folder is also a resource pack. The fallback shows when a client has no translation.
 
-### Progress
+## Progress and teams
 
-The server is the authority. Progress is stored per team in world `SavedData` and keyed by quest id. Every player starts in a team of one. Team mods are used when installed; see `TeamProvider` in [COMPAT.md](COMPAT.md#abstractions).
+The server is the authority. Progress is stored per team in world `SavedData`, keyed by quest id and task id. Every player starts in a team of one. Team mods plug in through `TeamProvider`; see [COMPAT.md](COMPAT.md#abstractions).
 
-When a pack updates its book, progress follows: `previous_ids` carries renames, progress for removed quests is kept but unused, and a task whose definition changed keeps its count only if its type and filter are unchanged.
+Reward claims are recorded per player, not per team, so a claim follows the player across team changes.
+
+| Case | Rule |
+|---|---|
+| A player joins a team | The player works on the team's progress. Their old progress stays with their old team |
+| A player leaves a team | The player starts a team of one with a copy of the team's progress |
+| Two teams merge | Completed quests and task counts are combined, taking the higher count |
+| A player switches teams | Rewards they claimed stay claimed; rewards they never claimed can be claimed on the new team |
+| A member is offline | Team progress still advances. Manual rewards wait for them; automatic rewards are given on their next login |
+| The team mod is removed | Each player gets a team of one with a copy of their last team's progress |
+| A fake player acts (deployers, auto-crafters) | Ignored, unless the task sets `"automation": true` |
+| A spectator acts | Ignored |
+
+When a pack updates its book, progress follows: `previous_ids` carries renames and moves, progress for removed quests is kept but unused, and a task whose definition changed keeps its count only if its type and filter are unchanged.
+
+Progress is saved through `SavedData`. A copy of the previous save is kept as `customquesting_progress.dat.bak`, and each save records the format version it was written with.
 
 ## Scale
 
-Target: a book of 10,000 quests in 200 chapters plays and edits without visible stalls. `format/fixtures/scale/` holds a generated book of that size, and CI runs the benchmarks below against it.
+Target: a book of 10,000 quests in 200 chapters plays and edits without visible stalls. `format/fixtures/scale/` holds a generated book of that size.
 
 **Server.** The loaded book is an index by id with forward and reverse dependency edges. Nothing iterates the whole book per tick or per event. Each team has a frontier: the quests that are available and incomplete. Only frontier tasks listen for events; see [COMPAT.md](COMPAT.md#criterion-tasks).
 
-**Sync.** On join, the server sends a manifest: the chapter list with a content hash per chapter. The client asks for a chapter when the player opens it and caches it on disk, keyed by server and hash. After `/reload`, only chapters whose hash changed are fetched again. Progress is sent per open chapter, plus changes to the frontier and pinned quests. Hidden and secret quests never reach a client that can't see them, so search runs on the server.
+**Load.** Quest files are parsed in parallel, then linked into the index on the main thread.
 
-**Client.** Each chapter's nodes sit in a spatial index. The map draws only what's on screen, batches dependency lines, and caches text layout.
+### Sync
 
-**Editors.** Both editors load chapters on demand and draw long lists virtually.
+On join, the server sends a manifest: the chapter list with a content hash per chapter. The client asks for a chapter when the player opens it.
 
-**Load.** Quest files are parsed in parallel on server start and `/reload`, then linked into the index on the main thread.
+A chapter is sent in two parts:
 
-Performance is a feature of this mod, not a cleanup task. The budgets below apply to the scale fixture on a mid-range machine. A PR that breaks one doesn't merge.
+- **Public part:** every quest that has `visible` or `locked` visibility. It's the same for every player, so the client caches it on disk, keyed by server and hash. After a reload, only chapters whose hash changed are fetched again.
+- **Reveals:** `hidden` and `secret` quests the player's team can now see. Sent per team as they're revealed, never cached on disk.
 
-| Benchmark | Budget |
-|---|---|
-| Load or `/reload` of the scale fixture | Under 1 s |
-| Server memory held by the loaded scale fixture | Under 64 MB |
-| Join sync | Under 20 KB sent |
-| Opening an uncached 100-quest chapter | Under 50 ms to first frame |
-| Opening a cached chapter | Under 10 ms to first frame |
-| Quest map with 1,000 nodes on screen | Under 2 ms of CPU per frame |
-| Server tick cost, 20 players working through the frontier | Under 0.25 ms |
-| Allocations per event on the frontier path | Zero |
-| Web editor opening the scale fixture | Under 1 s to an interactive map |
+Progress is sent per open chapter, plus changes to the frontier and pinned quests. Hidden and secret quests never reach a client that can't see them.
+
+Search runs on the client, in the player's language. On the first search, the server sends an index of every quest the team can see: ids, title keys and the item ids in its tasks. The client resolves names from its own lang data.
+
+The network protocol has its own version number. A client whose protocol differs from the server's is refused at join with a message naming both mod versions.
+
+### Client
+
+Each chapter's nodes sit in a spatial index. The map draws only what's on screen, batches dependency lines, and caches text layout. Both editors load chapters on demand and draw long lists virtually.
+
+### Budgets
+
+Performance is a feature of this mod, not a cleanup task. Budgets apply to the scale fixture. Timing budgets are measured on GitHub's standard Linux runner.
+
+| Benchmark | Budget | Checked |
+|---|---|---|
+| Quest-only reload of the scale fixture | Under 1 s | Nightly |
+| Server memory held by the loaded scale fixture | Under 64 MB | Every PR |
+| Join sync | Under 20 KB sent | Every PR |
+| Opening an uncached 100-quest chapter | Under 50 ms to first frame | Nightly |
+| Opening a cached chapter | Under 10 ms to first frame | Nightly |
+| Quest map with 1,000 nodes on screen | Under 2 ms of CPU per frame | Nightly |
+| Server tick cost, 20 players working through the frontier | Under 0.25 ms | Nightly |
+| Allocations in our code per event, from the point vanilla hands it to us | Zero | Every PR |
+| Web editor opening the scale fixture | Under 1 s to an interactive map | Nightly |
+
+Vanilla's own trigger dispatch allocates per event, so the allocation budget starts where our listener is called.
 
 ### Measuring
 
-- **JMH** benchmarks cover pure logic: parsing, the index, the frontier, layout, sync encoding.
-- **GameTests** with a timer cover the server tick. **A client harness** renders the map offscreen for frame cost.
-- **Allocations per operation** come from JMH's GC profiler. They don't vary between runs, so CI fails a PR on any increase on a hot path.
-- **Time** varies on shared CI machines. CI fails a PR that is more than 10% slower than `main` on the same runner, measured over several forks. It also fails on any breach of a budget.
+- **Every PR is gated on counts that don't vary between runs:** allocations per operation from JMH's GC profiler, bytes sent, listeners registered, index nodes visited, and draw calls recorded by a test implementation of `QuestCanvas`. Any increase on a hot path fails the PR.
+- **Timing runs nightly** on GitHub's runners, which are free for public repositories. Results are stored and charted. A budget breach, or the same benchmark more than 10% slower on three nights in a row, opens an issue. Timing never blocks a PR, because shared runners vary too much to judge one run.
 - **spark** profiles are attached to any PR that changes a hot path.
 
-The milestone 0 spike builds the scale fixture and the harness, and measures the budgets. A budget only goes up with a written reason in this file.
+Milestone 0 builds the scale fixture and the benchmarks, and measures the budgets. A budget only goes up with a written reason in this file.
 
 ## Screen
 
-The book opens from a keybind, a button in the inventory screen, and an optional book item. Each can be turned off in `book.json`.
+The book opens from a keybind, a button in the inventory screen, and an optional book item. Each can be turned off in the book file.
 
-All screens are built on our own UI toolkit in `common/.../client/ui/`: layout, scrolling, focus, text input and rich text editing. Depending on a UI library mod would make every pack install it and tie our release schedule to it. Every widget works with mouse, keyboard and controller.
+All screens are built on our own UI toolkit in `common/.../client/ui/`: layout, scrolling, focus, text input and text editing. Depending on a UI library mod would make every pack install it and tie our release schedule to it. Every widget is built so keyboard and controller input can be added without changing it; that input is an [experimental feature](FEATURES.md#accessibility).
 
-Chapters are listed on the left. The quest map pans and zooms. Selecting a quest opens a detail panel on the right instead of a modal, so the map stays visible. Search covers titles, descriptions, and the names of items in tasks and rewards, across all chapters. Pinned quests appear in a small HUD tracker.
+Chapters are listed on the left. The quest map pans and zooms. Selecting a quest opens a detail panel on the right instead of a modal, so the map stays visible. Search covers titles, descriptions and item names across all chapters the player can see.
 
 ### Default theme
 
@@ -236,7 +301,7 @@ Modern and flat:
 - Dark translucent panels, 1-pixel lines, no textures behind text.
 - Muted base colors and one accent color, used only for quests the player can start now. Completed quests are quieter than available ones, so the eye lands on what to do next.
 - Each quest state has its own node shape and icon as well as a color, so the map reads without color vision.
-- Everything renders at the screen's real resolution at every GUI scale. Book text has its own size setting.
+- Everything renders at the screen's real resolution at every GUI scale.
 
 ### Themes
 
@@ -244,13 +309,15 @@ A theme JSON sets nine-slice panel textures, node shapes, dependency line styles
 
 ## Mod integrations
 
-[COMPAT.md](COMPAT.md) lists every integration, the extension point it implements, and its milestone.
+[COMPAT.md](COMPAT.md) lists every integration and the abstraction it implements.
 
-Each integration lives in `compat/<modid>/`. Only a guard class, which checks that the mod is loaded, references it. A missing optional mod must never cause `NoClassDefFoundError`. ArchUnit enforces this; see [CODE_STYLE.md](CODE_STYLE.md).
+Each integration is its own Gradle subproject in `compat/<modid>/`, compiled against that mod and against `common`. Integrations that work through a cross-loader API, like JEI's, build once for both loaders; the rest have a NeoForge or Fabric source set. Each has one descriptor class, which the core loads by name only after confirming the mod is present. Nothing outside `compat/<modid>/` references the mod, so a missing optional mod can never cause `NoClassDefFoundError`. ArchUnit enforces this in every module; see [CODE_STYLE.md](CODE_STYLE.md#boundaries).
 
 ## API
 
-The `customquesting-api` artifact lets other mods register task types, reward types, resource types, stores, player values, conditions, link schemes, hint consumers and text tags, and listen to quest events. A task type is a codec, a stream codec, a client renderer and a progress handler. In the stable channel, the API doesn't break within a major version.
+The `customquesting-api` artifact lets other mods register task types, reward types, resource types, stores, player values, conditions, link schemes, hint consumers and text tags, and listen to quest events. A task type is a codec, a stream codec, a client renderer and a progress handler.
+
+At Stable 1.0, task and reward registration and quest events are frozen: they don't break within a major version. Every other part of the API carries `@ApiStatus.Experimental` until an official addon or a tier 2 integration has used it; see [RELEASES.md](RELEASES.md#versions).
 
 ## Addons
 
@@ -258,7 +325,7 @@ An addon is a mod built on `customquesting-api`. It can ship three things:
 
 - **Java code** registering into the API.
 - **Data types without Java:** task, reward and condition types defined in datapacks or scripts, built from the [task shapes](COMPAT.md#task-shapes).
-- **An editor plugin:** forms, previews and panels for the web editor; see [Security](#security).
+- **An editor plugin:** forms, previews and panels for the web editor; see [EDITORS.md](EDITORS.md#security).
 
 ### Official addons
 
@@ -275,109 +342,12 @@ We build these ourselves, on the public API only. If one needs something the API
 | Discord | Bot and webhooks | Needs a bot token |
 | Analytics | Opt-in stuck-point statistics | Player data; installing it is the opt-in |
 
-Official addons are built in the experimental channel while the API can still change. Economy comes first: it needs a resource type, a screen, a reward and an editor plugin, so it tests the most of the API.
-
-## Editors
-
-The web editor and the in-game editor are equal: same capabilities, both write [canonical form](#canonical-form), and both test against the same fixtures.
-
-### Web editor
-
-One web app, delivered three ways:
-
-| Delivery | How it reaches files and the game |
-|---|---|
-| Hosted site | Opens a pack folder through the File System Access API in Chromium; other browsers import and export a zip |
-| Served by the game client | The client mod serves the editor on localhost and relays live edits to the game |
-| Desktop app | The same build in a desktop wrapper with direct file access |
-
-The editor needs item names, icons and tags for whatever mods the pack has. Minecraft's assets can't be redistributed and every pack differs, so the mod exports them. `/customquesting editor export`, a client command, renders every registered item icon into a sprite atlas and writes `editor-data/` into the pack folder: registry ids, translated names, tags, entity types, biomes, structures, advancements, triggers and Ponder scene ids. Run it again after changing the mod list. `editor-data/` is generated and belongs in `.gitignore`. Without it, the editor still works with raw ids and placeholder icons. When served by the game client, the editor reads the same data live.
-
-The editor reimplements layout and theme rendering in TypeScript, which can drift from the Java version. Both implementations test against the expected node rectangles in `format/fixtures/layout/`.
-
-### In-game editor
-
-Built on the UI toolkit. On a server, edits go to the server, which checks permission, validates them, and writes them to `config/customquesting/pack/`.
-
-### Live sync
-
-`/customquesting editor open` starts the local editor server in the game client and opens the browser with a one-time token. The editor and the client then exchange edits both ways: edits appear in game as they're made, and the editor shows real progress and live registry data.
-
-On a remote server, the client relays edits to the server, which applies them only if the player has edit permission. The server opens no port of its own. A direct connection to a server without a game client belongs in the Web addon.
-
-Without live sync, the mod watches `config/customquesting/pack/` in singleplayer and reloads on change. On servers, use `/reload`.
-
-### Permissions
-
-| Permission | Default | Allows |
-|---|---|---|
-| `customquesting.edit` | Permission level 2 | Editing pack books |
-| `customquesting.edit.personal` | Nobody | Players creating their own books, stored in the world |
-| `customquesting.admin` | Permission level 2 | Admin commands: complete, reset, inspect |
-
-`command` rewards run at permission level 2, so editing pack books never goes to anyone below that level.
-
-## Security
-
-Live sync and editor plugins are the two places where the mod accepts input from outside the game.
-
-**Local editor server:**
-
-- Listens on 127.0.0.1 only, on a random port, while the editor session is open.
-- Every connection needs the session token. The token dies when the session closes or the game exits.
-- Rejects requests whose `Origin` isn't the hosted editor or the local server itself, so other web pages can't reach it.
-
-**Server side of live edits:**
-
-- Every edit is checked for permission, schema validity and size, and rate limited per player.
-- Every applied edit is logged with player, file and time in `logs/customquesting-edits.log`.
-
-**Editor plugins:**
-
-- Run in a sandboxed iframe with no file system or network access.
-- Talk to the editor through a message API that exposes only the data their registered types need.
-- A pack's plugins are listed and need the user's approval the first time that pack is opened. The desktop app applies the same rules.
-
-## Release channels
-
-One mod, two channels, from one source tree:
-
-| Channel | Contents | Version example |
-|---|---|---|
-| Stable | Features on the Stable track in [FEATURES.md](FEATURES.md) | `1.2.0` |
-| Experimental | Stable, plus every experimental feature | `1.3.0-exp.4` |
-
-The channel is fixed at build time. Stable builds don't contain experimental code paths.
-
-**Data between channels:**
-
-- Stable books and saves always load in experimental builds.
-- Experimental-only fields and types are marked in the schema. A stable build treats them as [bad data](#bad-data): it skips the affected quest and tells operators.
-- An experimental build may change experimental formats. It migrates the previous experimental build's data or refuses to load it with a clear message. It never corrupts a world.
-
-**Promotion to stable.** A feature moves to stable when:
-
-- It ships in two experimental releases without a format change.
-- Both editors support it.
-- It has GameTests on every loader it supports, and docs.
-
-**What experimental allows:** formats and APIs can change and rough edges are acceptable. Features still have tests before they ship.
-
-## Milestones
-
-| # | Milestone | Channel |
-|---|---|---|
-| 0 | Spikes: [criterion tasks](COMPAT.md#proving-it), UI toolkit text editing and scrolling on both loaders, scale fixture and benchmarks, Ponder completion hook | None |
-| 1 | Format, loader, sync, progress, generic tasks and rewards, quest screen with the default theme | Experimental opens |
-| 2 | Web editor (hosted), `editor-data` export | Experimental |
-| 3 | In-game editor | Experimental |
-| 4 | Recipe viewers, guide books, Ponder, team mods, the [abstractions](COMPAT.md#abstractions) | Stable 1.0 when done |
-
-From milestone 1 on, experimental features from [FEATURES.md](FEATURES.md) and the Economy addon are built alongside. Dedicated integrations follow the tiers in [COMPAT.md](COMPAT.md#integrations).
+Official addons are built while their parts of the API are still experimental. Economy comes first: it needs a resource type, a screen, a reward and an editor plugin, so it tests the most of the API.
 
 ## Open decisions
 
-- **Maven group.** The mod id is `customquesting`; the Maven group isn't chosen.
+- **Maven group and Maven host.** The mod id is `customquesting`.
 - **Ponder completion hook.** Find out whether Ponder exposes scene completion. If not, decide between dropping the `ponder` task and contributing the hook upstream. Part of milestone 0.
 - **Editor UI framework** for the web editor.
 - **Desktop wrapper** for the editor app.
+- **Editor site domain**, which the security rules in [EDITORS.md](EDITORS.md#security) name as a trusted origin.

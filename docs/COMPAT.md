@@ -77,7 +77,7 @@ What follows from that:
 
 - **Listen only on the frontier.** Register listeners for the tasks of quests that are available and incomplete. Add them when a quest becomes available and remove them when it completes. A book of 2,000 quests then has tens of listeners per player, not thousands.
 - **Re-register after reload.** Inject at the tail of `PlayerAdvancements.reload` and re-add the frontier for that player. Joining registers the frontier from scratch, so leaving needs no handling.
-- **One holder per task.** `Listener` is a record compared by value, so each task gets its own synthetic holder id, `customquesting:task/<quest>/<index>`.
+- **One holder per task.** `Listener` is a record compared by value, so each task gets its own synthetic holder id, `customquesting:task/<quest>/<task id>`, using the task's stable [id](DESIGN.md#data-model).
 
 ### Proving it
 
@@ -105,11 +105,9 @@ A **store** holds a resource type for a player: the inventory, accessory slots, 
 
 Hand-ins simulate the extraction across every listed store first, then commit only if the full amount is there. Everything runs on the server thread, so nothing changes between the two steps.
 
-On NeoForge, the fluid and energy stores wrap capabilities. On Fabric, they wrap the Transfer API and Team Reborn Energy.
+On NeoForge, the fluid and energy stores wrap capabilities. On Fabric, they wrap Fabric's Transfer API and Team Reborn Energy, a separate library most Fabric tech mods use.
 
-#### Linked network stores
-
-AE2, Refined Storage and Tom's Simple Storage share one pattern: a carried item stores a dimension and position, the block there leads to a network, and the network is reachable only in range and while the chunk is loaded. One base class does the shared part. It finds linked items with our own inventory and accessory search, so it covers Curios, Accessories and Trinkets even where the storage mod doesn't. It reads the position, checks the chunk is loaded, never force-loads it, and asks the mod for the range check and the network. Each mod's class adds only those last two steps and the count and extract calls.
+**Linked network stores.** AE2, Refined Storage and Tom's Simple Storage share one pattern: a carried item stores a dimension and position, the block there leads to a network, and the network is reachable only in range and while the chunk is loaded. One base class does the shared part. It finds linked items with our own inventory and accessory search, so it covers Curios, Accessories and Trinkets even where the storage mod doesn't. It reads the position, checks the chunk is loaded, never force-loads it, and asks the mod for the range check and the network. Each mod's class adds only those last two steps and the count and extract calls.
 
 A store that can't simulate, like Tom's, declares it. Hand-ins take from such stores last and put back anything taken if the full amount isn't there. The contract tests check the put-back path.
 
@@ -204,13 +202,15 @@ Loaders are the ones with a Minecraft 1.21.1 build on Modrinth, checked 2026-12-
 | FTB Teams | Not on Modrinth | `TeamProvider` |
 | Argonauts | Not on Modrinth | `TeamProvider` |
 | Open Parties and Claims | NeoForge, Fabric | `TeamProvider` (parties) |
+| KubeJS | NeoForge | Quest events, functions to complete and reset quests, KubeJS stages as a player value |
+| AStages | NeoForge | Player value (stages), writable |
 
 ### Tier 2: experimental, first
 
 | Mod | Loaders | Integration |
 |---|---|---|
-| KubeJS | NeoForge | Quest events; script-defined task types, resource types, values and conditions |
-| CraftTweaker | NeoForge, Fabric | Same as KubeJS |
+| KubeJS | NeoForge | Script-defined task types, resource types, values and conditions. Events and stages are tier 1 |
+| CraftTweaker | NeoForge, Fabric | Quest events; script-defined types |
 | Curios | NeoForge | Item store |
 | Accessories | NeoForge, Fabric | Item store |
 | Trinkets | Fabric | Item store |
@@ -226,7 +226,6 @@ Loaders are the ones with a Minecraft 1.21.1 build on Modrinth, checked 2026-12-
 | Iron's Spells 'n Spellbooks | NeoForge | Counter task: cast a spell, filtered by spell, school and minimum level |
 | Ars Nouveau | NeoForge | Player value: known glyphs |
 | Apotheosis | NeoForge | Item filter fields for rarity, gems and affixes |
-| AStages | NeoForge | Player value (stages), writable |
 | Pufferfish's Skills | NeoForge, Fabric | Player value (skill levels); resource type (skill XP) |
 | Project MMO | NeoForge | Player value (skill levels); resource type (skill XP) |
 | Origins | Fabric | Player value (origin) |
