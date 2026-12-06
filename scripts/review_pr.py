@@ -18,8 +18,11 @@ The reviewer can't be steered or armed by the PR it reviews:
 A verdict covers what was reviewed: the head commit, and a fingerprint of the PR number, base branch, title,
 description and linked issues, stored at the start of the status description. If any of those change, the PR is
 reviewed again. Before writing a verdict, the script reads the PR again and discards the result if anything
-changed during the review. The guardrails workflow resets the status when a PR is opened, reopened or edited, so a
-second PR from an already-reviewed commit doesn't inherit its verdict.
+changed during the review. The guardrails workflow resets the status when a PR is opened, reopened or edited.
+
+A commit status belongs to the commit, not the PR, so two open PRs with the same head commit would share a verdict.
+The script fails a PR whose head commit is also the head of another open PR, checked before the review and again
+right before writing the verdict.
 """
 
 import hashlib
@@ -155,7 +158,8 @@ def comment_for(result: dict, sha: str) -> str:
 
 
 def run(*args: str, cwd: str | None = None) -> str:
-    return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True, encoding="utf-8").stdout
+    return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True, encoding="utf-8",
+                          errors="replace").stdout
 
 
 def gh(*args: str) -> str:
@@ -203,6 +207,22 @@ def ask_claude(command: list[str], base: str) -> tuple[dict, str]:
     return data.get("structured_output") or {}, str(data.get("result", ""))[-2000:]
 
 
+def sharing_head(open_prs: list[dict], number: int, sha: str) -> list[int]:
+    return sorted(pr["number"] for pr in open_prs if pr["headRefOid"] == sha and pr["number"] != number)
+
+
+def others_on(number: int, sha: str) -> list[int]:
+    prs = json.loads(gh("pr", "list", "-R", REPO, "--state", "open", "--limit", "500", "--json", "number,headRefOid"))
+    return sharing_head(prs, number, sha)
+
+
+def refuse_shared(number: int, sha: str, print_: str, others: list[int]) -> bool:
+    listing = ", ".join(f"#{other}" for other in others)
+    set_status(sha, "failure", f"{print_} Head commit is also the head of {listing}; keep one open PR per commit")
+    print(f"#{number}: failed, its head commit is also the head of {listing}")
+    return False
+
+
 def unchanged(before: tuple[str, str], after: tuple[str, str]) -> bool:
     return before == after
 
@@ -227,6 +247,8 @@ def review(number: int) -> bool:
     if current_verdict(statuses_of(sha), print_):
         print(f"#{number}: skipped, already reviewed as it is now; push a new commit to review again")
         return True
+    if others := others_on(number, sha):
+        return refuse_shared(number, sha, print_, others)
     set_status(sha, "pending", f"{print_} Local review running")
     run("git", "fetch", "-q", "origin", f"pull/{number}/head", *TRUSTED_BASES)
     base_sha = run("git", "rev-parse", f"origin/{base_name}").strip()
@@ -253,6 +275,8 @@ def review(number: int) -> bool:
         if pr_now["headRefOid"] == sha:
             set_status(sha, "pending", "PR changed during the review; run scripts/review_pr.py again")
         return False
+    if others := others_on(number, sha):
+        return refuse_shared(number, sha, print_, others)
     state, description = status_for(result)
     if state == "error":
         set_status(sha, state, f"{print_} {description}")

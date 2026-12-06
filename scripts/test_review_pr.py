@@ -1,7 +1,7 @@
 import unittest
 
 from review_pr import (claude_command, comment_for, context_files, current_verdict, fingerprint, kind, prompt_for,
-                       skip_reason, status_for, unchanged)
+                       sharing_head, skip_reason, status_for, unchanged)
 
 
 def pr(**fields: object) -> dict:
@@ -105,6 +105,15 @@ class UnchangedTest(unittest.TestCase):
     def test_edit_or_push_during_review_discards(self) -> None:
         self.assertFalse(unchanged(("sha", "fp"), ("sha", "fp2")))
         self.assertFalse(unchanged(("sha", "fp"), ("sha2", "fp")))
+
+
+class SharingHeadTest(unittest.TestCase):
+    def test_other_open_pr_on_same_commit_is_found(self) -> None:
+        prs = [{"number": 1, "headRefOid": "a"}, {"number": 2, "headRefOid": "a"}, {"number": 3, "headRefOid": "b"}]
+        self.assertEqual(sharing_head(prs, 1, "a"), [2])
+
+    def test_only_pr_on_its_commit(self) -> None:
+        self.assertEqual(sharing_head([{"number": 1, "headRefOid": "a"}], 1, "a"), [])
 
 
 class CurrentVerdictTest(unittest.TestCase):
