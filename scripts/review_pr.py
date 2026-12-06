@@ -1,8 +1,10 @@
 """Reviews a PR with a separate local Claude session and records the verdict as the `review` commit status.
 
 Usage:
-    python scripts/review_pr.py 42 43     review these PRs
-    python scripts/review_pr.py --pending review every open PR whose head commit has no verdict
+    python -I scripts/review_pr.py 42 43     review these PRs
+    python -I scripts/review_pr.py --pending review every open PR without a current verdict
+
+Run it with -I, so Python doesn't import modules from scripts/ in place of the standard library.
 
 Needs git, gh and claude on PATH, with gh and claude logged in. Run it from the repository root. See CONTRIBUTING.md.
 
@@ -12,7 +14,13 @@ The reviewer can't be steered or armed by the PR it reviews:
 - The PR's files are an extra read-only directory, from which Claude Code loads no instructions or settings.
 - Its only tools are Read, Grep and Glob. No shell, no MCP servers, no skills. This script collects the PR text,
   linked issues and diff beforehand, each in its own file, so PR text can't pose as an issue.
+
+A verdict covers what was reviewed: the head commit, and a fingerprint of the PR number, base branch, title,
+description and linked issues, stored at the start of the status description. If any of those change, the PR is
+reviewed again. The guardrails workflow also resets the status when the PR's title, description or base changes.
 """
+
+import hashlib
 
 import json
 import pathlib
@@ -118,8 +126,17 @@ def context_files(pr: dict, issues: dict[int, dict], diff: str) -> dict[str, str
     return files
 
 
+def fingerprint(number: int, pr: dict, issues: dict[int, dict]) -> str:
+    parts = [str(number), pr["baseRefName"], pr["title"], pr["body"] or ""]
+    for issue_number in sorted(issues):
+        parts += [str(issue_number), issues[issue_number]["title"], issues[issue_number]["body"]]
+    return hashlib.sha256("\0".join(parts).encode("utf-8")).hexdigest()[:12]
+
+
 def status_for(result: dict) -> tuple[str, str]:
     verdict = result.get("verdict")
+    if verdict == "pass" and result.get("blocking"):
+        return "failure", "Verdict was pass but listed blocking findings"
     if verdict == "pass":
         return "success", result.get("summary") or "pass"
     if verdict == "fail":
@@ -143,14 +160,18 @@ def gh(*args: str) -> str:
     return run(shutil.which("gh") or "gh", *args)
 
 
-def has_verdict(sha: str) -> bool:
-    statuses = json.loads(gh("api", f"repos/{REPO}/commits/{sha}/status"))["statuses"]
-    return any(s["context"] == CONTEXT and s["state"] in VERDICTS for s in statuses)
+def current_verdict(statuses: list[dict], print_: str) -> bool:
+    latest = next((s for s in statuses if s["context"] == CONTEXT), None)
+    return bool(latest) and latest["state"] in VERDICTS and latest["description"].startswith(f"{print_} ")
+
+
+def statuses_of(sha: str) -> list[dict]:
+    return json.loads(gh("api", f"repos/{REPO}/commits/{sha}/status"))["statuses"]
 
 
 def pending() -> list[int]:
-    prs = json.loads(gh("pr", "list", "-R", REPO, "--state", "open", "--limit", "500", "--json", "number,headRefOid"))
-    return [pr["number"] for pr in prs if not has_verdict(pr["headRefOid"])]
+    prs = json.loads(gh("pr", "list", "-R", REPO, "--state", "open", "--limit", "500", "--json", "number"))
+    return [pr["number"] for pr in prs]
 
 
 def set_status(sha: str, state: str, description: str) -> None:
@@ -158,7 +179,7 @@ def set_status(sha: str, state: str, description: str) -> None:
        "-f", f"description={description[:140]}")
 
 
-def prompt_for(number: int, pr: dict, base: str, head: str, context: str) -> str:
+def prompt_for(number: int, pr: dict, head: str, context: str) -> str:
     note = KIND_NOTES.get(kind(pr) or "", "")
     return PROMPT.format(number=number, repo=REPO, base=pr["baseRefName"], head=head, context=context,
                          kind_note=f"\n{note}" if note else "")
@@ -189,15 +210,17 @@ def review(number: int) -> bool:
         print(f"#{number}: skipped, {reason}")
         return True
     sha, base_name = pr["headRefOid"], pr["baseRefName"]
-    if has_verdict(sha):
-        print(f"#{number}: skipped, {sha[:7]} already has a verdict; push a new commit to review again")
-        return True
-    set_status(sha, "pending", "Local review running")
-    run("git", "fetch", "-q", "origin", f"pull/{number}/head", *TRUSTED_BASES)
-    base_sha = run("git", "rev-parse", f"origin/{base_name}").strip()
     issues = {issue["number"]: json.loads(gh("issue", "view", str(issue["number"]), "-R", REPO, "--json", "title,body"))
               for issue in pr["closingIssuesReferences"]}
-    files = context_files(pr, issues, gh("pr", "diff", str(number), "-R", REPO))
+    print_ = fingerprint(number, pr, issues)
+    if current_verdict(statuses_of(sha), print_):
+        print(f"#{number}: skipped, already reviewed as it is now; push a new commit to review again")
+        return True
+    set_status(sha, "pending", f"{print_} Local review running")
+    run("git", "fetch", "-q", "origin", f"pull/{number}/head", *TRUSTED_BASES)
+    base_sha = run("git", "rev-parse", f"origin/{base_name}").strip()
+    diff = run("git", "diff", "--no-renames", f"{base_sha}...{sha}")
+    files = context_files(pr, issues, diff)
     with tempfile.TemporaryDirectory(prefix=f"review-{number}-", ignore_cleanup_errors=True) as tmp:
         root = pathlib.Path(tmp)
         base, head, context = root / "base", root / "head", root / "context"
@@ -207,7 +230,7 @@ def review(number: int) -> bool:
         try:
             run("git", "worktree", "add", "-q", "--detach", str(base), base_sha)
             run("git", "worktree", "add", "-q", "--detach", str(head), sha)
-            prompt = prompt_for(number, pr, str(base), str(head), str(context))
+            prompt = prompt_for(number, pr, str(head), str(context))
             result, detail = ask_claude(claude_command(prompt, str(head), str(context)), str(base))
         finally:
             for tree in (base, head):
@@ -215,11 +238,11 @@ def review(number: int) -> bool:
             subprocess.run(["git", "worktree", "prune"], capture_output=True)
     state, description = status_for(result)
     if state == "error":
-        set_status(sha, state, description)
+        set_status(sha, state, f"{print_} {description}")
         print(f"#{number}: no verdict\n{detail}")
         return False
     gh("pr", "comment", str(number), "-R", REPO, "--body", comment_for(result, sha))
-    set_status(sha, state, description)
+    set_status(sha, state, f"{print_} {description}")
     print(f"#{number}: {result['verdict']}")
     return state == "success"
 

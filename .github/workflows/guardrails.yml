@@ -41,6 +41,11 @@ jobs:
         run: |
           gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f state=failure -f context=owner-approval \
             -f description="Approval revoked: the owner-approved label was removed"
+      - name: Require a new review when the PR's title, description or base changes
+        if: github.event.action == 'edited'
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f state=pending -f context=review \
+            -f description="PR changed; run scripts/review_pr.py again"
       - name: Remove the label after new commits, so it shows the current state
         if: github.event.action == 'synchronize'
         run: gh pr edit "$NUMBER" -R "$GITHUB_REPOSITORY" --remove-label owner-approved || true

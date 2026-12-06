@@ -1,6 +1,7 @@
 import unittest
 
-from review_pr import claude_command, comment_for, context_files, kind, prompt_for, skip_reason, status_for
+from review_pr import (claude_command, comment_for, context_files, current_verdict, fingerprint, kind, prompt_for,
+                       skip_reason, status_for)
 
 
 def pr(**fields: object) -> dict:
@@ -39,8 +40,8 @@ class KindTest(unittest.TestCase):
         self.assertEqual(kind(pr(baseRefName="dev", headRefName="main")), "sync")
 
     def test_prompt_states_when_no_issue_is_needed(self) -> None:
-        self.assertIn("needs no linked issue", prompt_for(1, pr(author={"login": "app/dependabot"}), "b", "h", "c"))
-        self.assertNotIn("needs no linked issue", prompt_for(1, pr(), "b", "h", "c"))
+        self.assertIn("needs no linked issue", prompt_for(1, pr(author={"login": "app/dependabot"}), "h", "c"))
+        self.assertNotIn("needs no linked issue", prompt_for(1, pr(), "h", "c"))
 
 
 class ClaudeCommandTest(unittest.TestCase):
@@ -77,9 +78,40 @@ class StatusForTest(unittest.TestCase):
     def test_fail(self) -> None:
         self.assertEqual(status_for({"verdict": "fail", "summary": "bad"}), ("failure", "bad"))
 
+    def test_pass_with_findings_fails(self) -> None:
+        result = {"verdict": "pass", "summary": "ok", "blocking": [{"path": "a", "problem": "b"}]}
+        self.assertEqual(status_for(result)[0], "failure")
+
     def test_no_verdict_is_an_error(self) -> None:
         self.assertEqual(status_for({})[0], "error")
         self.assertEqual(status_for({"verdict": "maybe"})[0], "error")
+
+
+class FingerprintTest(unittest.TestCase):
+    def test_changes_with_base_title_body_and_issues(self) -> None:
+        issues = {1: {"title": "t", "body": "b"}}
+        original = fingerprint(5, pr(), issues)
+        self.assertEqual(original, fingerprint(5, pr(), issues))
+        for changed in (fingerprint(5, pr(baseRefName="main"), issues), fingerprint(5, pr(title="other"), issues),
+                        fingerprint(5, pr(body="other"), issues), fingerprint(6, pr(), issues),
+                        fingerprint(5, pr(), {1: {"title": "t", "body": "edited"}})):
+            self.assertNotEqual(original, changed)
+
+
+class CurrentVerdictTest(unittest.TestCase):
+    def test_matching_verdict_counts(self) -> None:
+        self.assertTrue(current_verdict([{"context": "review", "state": "success", "description": "abc ok"}], "abc"))
+
+    def test_other_fingerprint_does_not_count(self) -> None:
+        self.assertFalse(current_verdict([{"context": "review", "state": "success", "description": "xyz ok"}], "abc"))
+
+    def test_pending_or_reset_does_not_count(self) -> None:
+        self.assertFalse(current_verdict([{"context": "review", "state": "pending", "description": "abc running"}], "abc"))
+
+    def test_only_latest_status_counts(self) -> None:
+        statuses = [{"context": "review", "state": "pending", "description": "PR changed"},
+                    {"context": "review", "state": "success", "description": "abc ok"}]
+        self.assertFalse(current_verdict(statuses, "abc"))
 
 
 class CommentForTest(unittest.TestCase):
