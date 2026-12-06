@@ -1,7 +1,12 @@
+import net.ltgt.gradle.errorprone.CheckSeverity
+import net.ltgt.gradle.errorprone.errorprone
+
 plugins {
     alias(libs.plugins.moddev) apply false
     alias(libs.plugins.loom) apply false
     alias(libs.plugins.pitest) apply false
+    alias(libs.plugins.spotless) apply false
+    alias(libs.plugins.errorprone) apply false
 }
 
 val bannedMockingGroups = setOf(
@@ -17,6 +22,9 @@ val bannedMockingGroups = setOf(
 subprojects {
     apply(plugin = "java")
     apply(plugin = "idea")
+    apply(plugin = "checkstyle")
+    apply(plugin = "com.diffplug.spotless")
+    apply(plugin = "net.ltgt.errorprone")
 
     repositories {
         mavenCentral()
@@ -24,6 +32,12 @@ subprojects {
 
     dependencies {
         "compileOnly"(rootProject.libs.jspecify)
+        "testCompileOnly"(rootProject.libs.jspecify)
+        "errorprone"(rootProject.libs.errorprone.core)
+        "errorprone"(rootProject.libs.nullaway)
+        "testImplementation"(platform(rootProject.libs.junit.bom))
+        "testImplementation"(rootProject.libs.archunit.junit5)
+        "testRuntimeOnly"(rootProject.libs.junit.platform.launcher)
     }
 
     // Mocking is banned; see docs/CODE_STYLE.md#tests. The first check catches declared dependencies on
@@ -48,5 +62,36 @@ subprojects {
 
     extensions.configure<org.gradle.plugins.ide.idea.model.IdeaModel> {
         module.isDownloadSources = true
+    }
+
+    extensions.configure<com.diffplug.gradle.spotless.SpotlessExtension> {
+        java {
+            palantirJavaFormat(rootProject.libs.versions.palantir.java.format.get())
+        }
+    }
+
+    extensions.configure<CheckstyleExtension> {
+        toolVersion = rootProject.libs.versions.checkstyle.get()
+        configDirectory = rootProject.layout.projectDirectory.dir("config/checkstyle")
+        maxWarnings = 0
+    }
+
+    tasks.withType<JavaCompile>().configureEach {
+        options.compilerArgs.add("-Werror")
+        options.errorprone {
+            check("NullAway", CheckSeverity.ERROR)
+            check("RequireExplicitNullMarking", CheckSeverity.ERROR)
+            option("NullAway:OnlyNullMarked", "true")
+        }
+    }
+
+    tasks.withType<Test>().configureEach {
+        useJUnitPlatform()
+        // Loom points log4j at logs/ in the working directory; keep that out of the source tree.
+        workingDir = temporaryDir
+        systemProperty(
+            "customquesting.mainClasses",
+            project.the<SourceSetContainer>()["main"].output.classesDirs.asPath,
+        )
     }
 }

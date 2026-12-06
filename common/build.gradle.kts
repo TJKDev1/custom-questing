@@ -1,10 +1,16 @@
 plugins {
     id("net.neoforged.moddev")
+    `java-test-fixtures`
     id("info.solidsoft.pitest")
 }
 
 neoForge {
     neoFormVersion = libs.versions.neoform.get()
+}
+
+dependencies {
+    testFixturesCompileOnly(libs.jspecify)
+    testFixturesImplementation(libs.archunit.junit5)
 }
 
 val commonJava = configurations.consumable("commonJava")
@@ -35,16 +41,10 @@ val benchmarks = sourceSets.create("benchmarks") {
 }
 
 dependencies {
-    testImplementation(platform(libs.junit.bom))
     testImplementation(libs.junit.jupiter)
-    testRuntimeOnly(libs.junit.platform.launcher)
     "benchmarksImplementation"(libs.jmh.core)
     "benchmarksAnnotationProcessor"(libs.jmh.generator)
     "gametestCompileOnly"(libs.jspecify)
-}
-
-tasks.test {
-    useJUnitPlatform()
 }
 
 pitest {

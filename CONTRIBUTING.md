@@ -39,7 +39,8 @@ A PR is done when all of these hold:
 ```sh
 vale docs/ README.md CONTRIBUTING.md CLAUDE.md   # word rules
 python scripts/check_docs.py                     # structure and links
-./gradlew build                                  # compiles, tests and runs the GameTests on both loaders
+./gradlew spotlessApply                          # formats Java
+./gradlew build                                  # compiles, checks, tests and runs the GameTests on both loaders
 ```
 
 Gradle needs JDK 25 to run, because Fabric Loom requires it. The mod compiles and runs on a JDK 21 toolchain, so install both. Gradle finds an installed JDK 21 by itself. If it doesn't, see [toolchain detection](https://docs.gradle.org/current/userguide/toolchains.html#sec:auto_detection).
