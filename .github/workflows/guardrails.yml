@@ -1,0 +1,26 @@
+name: guardrails
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+jobs:
+  guardrails:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check guardrail files against the base branch's rules
+        if: github.event.pull_request.user.login != 'dependabot[bot]'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          git diff --name-only "$BASE...$HEAD" > "$RUNNER_TEMP/changed.txt"
+          if ! git show "$BASE:scripts/check_guardrails.py" > "$RUNNER_TEMP/check.py" 2>/dev/null; then
+            echo "The base branch has no guardrail check yet; this PR introduces it."
+            exit 0
+          fi
+          git show "$BASE:.github/CODEOWNERS" > "$RUNNER_TEMP/CODEOWNERS"
+          python3 -I "$RUNNER_TEMP/check.py" "$RUNNER_TEMP/CODEOWNERS" "$RUNNER_TEMP/changed.txt" "$LABELS"

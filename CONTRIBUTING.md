@@ -10,9 +10,9 @@ Questions go in [Discussions](https://github.com/TJKDev1/custom-questing/discuss
 2. Branch from `dev`: `feat/<issue>-<short-name>`, `fix/<issue>-<short-name>`, `spike/<issue>-<short-name>`, or `docs/<issue>-<short-name>`.
 3. Open the PR against `dev`. Its title is a Conventional Commit, because PRs are squash-merged and the title becomes the commit: `feat(editor): drag to connect dependencies (#42)`.
 4. Keep a PR under about 400 changed lines, not counting generated files and fixtures. Split larger work into PRs that each leave `dev` working.
-5. Fill in the checklist in the PR template, then turn on auto-merge: `gh pr merge <number> --squash --auto`.
+5. Fill in the checklist in the PR template, then run `python scripts/review_pr.py <number>` and turn on auto-merge: `gh pr merge <number> --squash --auto`.
 
-Nobody reviews PRs by hand. A PR merges by itself when every required check passes, including `review`: Claude reads the PR against these docs and fails it on any blocking finding, with inline comments saying why. If the review fails, fix the findings and push; the review runs again. If a check lets bad work through, the fix is a stronger check or rule, not a human review step.
+Nobody reviews PRs by hand. A PR merges by itself when every required check passes, including `review`. That status comes from `scripts/review_pr.py`, which runs on the owner's machine: a separate Claude session, with read-only tools, reviews the PR's head commit against these docs and posts its findings as a comment. The status belongs to one commit, so every push needs a new review. If the review fails, fix the findings, push, and run it again. `python scripts/review_pr.py --pending` reviews every open PR that has no verdict yet, Dependabot's included; PRs from forks are left to the owner. If a check lets bad work through, the fix is a stronger check or rule, not a human review step.
 
 **Guardrail files** are the ones listed in `.github/CODEOWNERS`: lint and CI configs, the checks themselves, budgets, fixtures, the style guides and `CLAUDE.md`. A PR that changes one fails the `guardrails` check until the owner adds the `owner-approved` label. Agents never add that label. Keep guardrail changes in their own PR so the rest of the work isn't held up.
 

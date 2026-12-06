@@ -18,4 +18,4 @@ Things agents get wrong most often here:
 - Importing `GuiGraphics` outside `..client.render..`, or using Yarn names. See the porting rules in CODE_STYLE.
 - Guessing Minecraft, NeoForge, Fabric or mod APIs from memory. Read the sources for the version pinned in `gradle/libs.versions.toml`; see CODE_STYLE.
 - Changing lint configs, ArchUnit tests, benchmark budgets or fixtures to make a check pass. Fix the code instead; those files need the owner's review.
-- Adding the `owner-approved` label, or merging a PR some other way than auto-merge. After opening a PR, run `gh pr merge <number> --squash --auto` and leave it.
+- Adding the `owner-approved` label, setting the `review` status by hand, or merging a PR some other way than auto-merge. After opening a PR, run `python scripts/review_pr.py <number>`, then `gh pr merge <number> --squash --auto`, and leave it. Never review your own PR in the session that wrote it; the script starts a separate one.
