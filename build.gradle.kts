@@ -11,6 +11,10 @@ subprojects {
         mavenCentral()
     }
 
+    dependencies {
+        "compileOnly"(rootProject.libs.jspecify)
+    }
+
     extensions.configure<JavaPluginExtension> {
         toolchain.languageVersion = JavaLanguageVersion.of(21)
     }
