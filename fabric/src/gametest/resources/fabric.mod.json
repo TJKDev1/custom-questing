@@ -8,7 +8,8 @@
   "entrypoints": {
     "fabric-gametest": [
       "io.github.tjkdev1.customquesting.fabric.PlatformGameTest",
-      "io.github.tjkdev1.customquesting.fabric.CriterionTaskGameTest"
+      "io.github.tjkdev1.customquesting.fabric.CriterionTaskGameTest",
+      "io.github.tjkdev1.customquesting.fabric.QuestPackGameTest"
     ]
   },
   "depends": {
