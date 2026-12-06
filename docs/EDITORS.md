@@ -17,7 +17,7 @@ Full parity costs every editing feature twice, on top of a text editor we build 
 
 The web editor uses React 19 with TypeScript. The owner chose it from the comparison on [issue #15](https://github.com/TJKDev1/custom-questing/issues/15#issuecomment-7464785452), over Svelte 5, Solid 2 and Lit 3:
 
-- Its libraries that build forms from JSON Schema are the most used and longest maintained: react-jsonschema-form (about 2.2 million npm downloads a week) and JSON Forms (about 410,000). Svelte has a maintained one, `@sjsf/form`, at about 22,000; Lit's hasn't had a release since 2024. Counts from npm on 2026-12-06.
+- Its libraries that build forms from JSON Schema are the most used and longest maintained: react-jsonschema-form (about 2.2 million npm downloads a week) and JSON Forms (about 410,000). Svelte has a maintained one, `@sjsf/form`, at about 22,000. Lit's hasn't had a release since 2024. Counts from npm on 2026-12-06.
 - Tiptap and Lexical, the rich text editors considered for WYSIWYG mode, have official React bindings.
 - Components are plain TSX, so strict `tsc`, Biome and knip check them without extra tools.
 
