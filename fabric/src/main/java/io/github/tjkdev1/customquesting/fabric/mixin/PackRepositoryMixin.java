@@ -14,8 +14,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 // ResourceManagerHelper.registerBuiltinResourcePack,
 // and has no way to add a RepositorySource. Vanilla copies the constructor's sources into an immutable set, so this
 // replaces the set, as Fabric API's own ResourcePackManagerMixin does. Every repository gets the quest pack: the data
-// packs of each world, the client's resource packs, and the vanilla-only ones the client uses to create worlds and
-// to match known packs. NeoForge's AddPackFindersEvent also fires for the last.
+// packs of each world, the client's resource packs, and the vanilla-only one the create-world screen loads a new
+// world's first session from. KnownPacksManagerMixin takes it out of the client's known-pack repository.
 @Mixin(PackRepository.class)
 abstract class PackRepositoryMixin {
     // The handler is package-private because Error Prone reports private methods that nothing in Java calls.

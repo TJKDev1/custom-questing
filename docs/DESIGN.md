@@ -77,7 +77,14 @@ Mods can ship chapters inside their jar, and packs can override or remove any sh
 
 The mod registers `config/customquesting/pack/` as an always-on datapack and resource pack. A pack author edits one folder that applies to every world, and lang files and images in it reach clients.
 
-The pack's id is `customquesting/pack`, and the folder needs no `pack.mcmeta`. It's a required pack at the top of the list, and vanilla adds required packs back whenever it rebuilds a pack selection. A new world enables it, a world whose `level.dat` disables it enables it again, and the pack screens can't remove it. NeoForge adds it through `AddPackFindersEvent`. Fabric API for 1.21.1 adds packs only from inside a mod jar, so on Fabric a mixin adds it to every `PackRepository`. `/datapack disable customquesting/pack` reloads without the folder's files but leaves the pack selected, so the next `/reload` or restart loads them again.
+The pack's id is `customquesting/pack`, and the folder needs no `pack.mcmeta`. It's a required pack at the top of the list, and vanilla adds required packs back whenever it rebuilds a pack selection. A new world enables it, a world whose `level.dat` disables it enables it again, and the pack screens can't remove it. NeoForge adds it through `AddPackFindersEvent`. Fabric API for 1.21.1 adds packs only from inside a mod jar, so on Fabric a mixin adds it to every `PackRepository`.
+
+The pack stays out of one repository: the vanilla-only one a client decodes a server's known packs with. Otherwise a client's own folder would override registry data the server didn't send. NeoForge skips it when `AddPackFindersEvent.isTrusted()` is true; on Fabric a client mixin on `KnownPacksManager` removes it.
+
+Being required matters in two more cases:
+
+- `/datapack disable customquesting/pack` reloads without the folder's files but leaves the pack selected, so the next `/reload` or restart loads them again.
+- `--safeMode` loads only vanilla data, plus required packs, so it still loads the folder.
 
 Appearance is client data: `assets/<namespace>/customquesting/theme/<theme>.json` plus textures. A player can restyle the book with a resource pack without touching quest logic.
 

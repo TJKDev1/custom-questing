@@ -4,6 +4,7 @@
   "package": "io.github.tjkdev1.customquesting.fabric.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["PlayerAdvancementsAccessor", "PlayerAdvancementsMixin", "PackRepositoryAccessor", "PackRepositoryMixin"],
+  "client": ["client.KnownPacksManagerMixin"],
   "injectors": {
     "defaultRequire": 1
   }
