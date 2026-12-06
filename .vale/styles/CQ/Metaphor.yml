@@ -1,0 +1,10 @@
+extends: existence
+message: "'%s' is a metaphor in place of meaning. Use the literal noun."
+level: error
+ignorecase: true
+tokens:
+  - ecosystem
+  - journey
+  - landscape
+  - realm
+  - tapestry

@@ -1,0 +1,27 @@
+extends: existence
+message: "Cut '%s'. It adds length without information."
+level: error
+ignorecase: true
+tokens:
+  - delve(s|d)?
+  - dive into
+  - deep dive
+  - it's worth noting
+  - it is worth noting
+  - it's important to note
+  - it is important to note
+  - note that
+  - keep in mind
+  - in today's
+  - in the world of
+  - when it comes to
+  - in summary
+  - in conclusion
+  - to sum up
+  - feel free to
+  - happy questing
+  - a wide (range|variety) of
+  - a variety of
+  - and so on
+  - and more
+  - etc\.?

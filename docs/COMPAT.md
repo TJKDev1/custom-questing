@@ -1,0 +1,281 @@
+# Mod integrations
+
+Status: draft. This file lists how the mod works with other mods: what works with no integration code, the abstractions integrations plug into, and every planned integration.
+
+## Layers
+
+Most mods need no integration code. Work through these layers in order and stop at the first one that covers the case:
+
+1. **Generic tasks and rewards.** They match on registries, tags, advancement triggers, loot predicates and loader APIs, so they cover any mod's items, blocks, entities, fluids, energy, biomes, structures and statistics. See [DESIGN.md](DESIGN.md#generic-tasks).
+2. **Abstractions.** One small interface per kind of thing a mod adds: a resource, a store, a player value, a link, a hint. Supporting a mod usually means one class implementing one of these. See [Abstractions](#abstractions).
+3. **Dedicated task types** for events that fire no advancement trigger, such as casting an Iron's Spells spell.
+4. **The public API.** Other mods can integrate themselves; see [DESIGN.md](DESIGN.md#api).
+5. **Scripting and datapacks.** KubeJS and CraftTweaker scripts can define task and reward types for anything else.
+
+## When a mod gets a dedicated integration
+
+A request for a dedicated integration has to name the concept that layers 1 and 2 can't express, with an example quest a pack would write. "Support for mod X" alone isn't enough. If the mod fires an advancement trigger, increments a statistic, or puts an item in the inventory when the thing happens, the generic tasks already cover it.
+
+## Abstractions
+
+Each abstraction exists because at least three planned integrations need it; the callers are listed with each. Integrations implement these; the core never references a specific mod.
+
+| Abstraction | Replaces per-mod code for |
+|---|---|
+| [Task shapes](#task-shapes) | Progress, counting, sync, progress bars and editor forms in every task type |
+| [Criterion tasks](#criterion-tasks) | Any task whose event already fires an advancement trigger |
+| [Resources and stores](#resources-and-stores) | Hand-in tasks and give rewards for items, fluids, energy, XP, money and skill XP, from any container the player owns |
+| [Player values](#player-values) | Stages, skill levels, balances, origins, seasons |
+| [Conditions](#conditions) | Quest visibility, availability, and "only while" rules |
+| [Link schemes](#link-schemes) | Clickable text that opens guides, Ponder scenes, recipes, waypoints |
+| [Target hints](#target-hints) | Showing where or what a task needs, in tooltips, maps, compasses and the HUD |
+| [Quest events](#quest-events) | Scripting, Discord, chat announcements |
+| [Integration descriptors](#integration-descriptors) | Loading, version checks and failure isolation for every compat module |
+| [Editor schema fragments](#editor-schema-fragments) | Editor forms and autocomplete for every registered type |
+
+Two interfaces stay specific because nothing else shares their shape: `RecipeViewerBridge` (JEI, REI, EMI) and `TeamProvider` (FTB Teams, Argonauts, Open Parties and Claims).
+
+### Task shapes
+
+Every task type is one of four shapes. The core implements progress storage, network sync, the progress bar, the HUD line and the editor form once per shape. A task type supplies only what differs.
+
+| Shape | Completes when | The task type supplies |
+|---|---|---|
+| `counter` | Matching events reach a count | An event source and a filter codec |
+| `threshold` | A value reaches a target | A [player value](#player-values) |
+| `submission` | The player hands in an amount | A [resource type](#resources-and-stores) and a filter |
+| `manual` | The player clicks it | Nothing |
+
+`counter` tasks accept `"distinct": true`, which counts different matching things instead of events: "eat 20 different foods", "catch 10 different species". The event source supplies the key that identifies "different".
+
+Authors never see shapes. A file says `"type": "cobblemon:catch"`; the shape is how that type is built.
+
+### Criterion tasks
+
+Minecraft's advancement triggers already do event matching: each trigger has a codec for its conditions, and mods register their own triggers. The `criterion` task lets a quest listen to any registered trigger, with that trigger's own conditions:
+
+```json
+{ "type": "customquesting:criterion", "trigger": "minecraft:fishing_rod_hooked", "conditions": { "item": { "items": "#minecraft:fishes" } }, "count": 5 }
+```
+
+How it works, checked against the 1.21.7 Mojang-mapped jar:
+
+- `SimpleCriterionTrigger.addPlayerListener(PlayerAdvancements, Listener)` is public. We add a `Listener` whose `AdvancementHolder` is a synthetic holder with an id in our namespace. That holder never enters the advancement tree.
+- When the trigger fires and the conditions match, vanilla calls `Listener.run`, which calls `PlayerAdvancements.award(holder, criterion)`.
+- One mixin injects at the head of `PlayerAdvancements.award`. If the holder is one of ours, it records quest progress and cancels. Vanilla advancements are untouched.
+
+Most generic tasks become named forms of vanilla triggers with friendlier fields: `kill` is `player_killed_entity`, `fish` is `fishing_rod_hooked`. The full mapping is in [DESIGN.md](DESIGN.md#generic-tasks). Any mod that registers its own triggers works with no code, and the `editor-data` export lists every registered trigger for autocomplete.
+
+Checked in the bytecode:
+
+- `SimpleCriterionTrigger.trigger` returns early only when the player has no listeners for that trigger. Ours count, so a trigger fires for us even when no vanilla advancement listens to it.
+- It collects matching listeners into a list before running any of them. Removing a listener while a quest completes is safe; vanilla relies on the same thing.
+- Each event tests every listener the player has on that trigger. Cost grows with listeners, not with quests in the book.
+- Only two places clear listeners: `PlayerAdvancements.reload`, which runs on `/reload`, and `PlayerList.remove`, which runs when a player leaves.
+
+What follows from that:
+
+- **Listen only on the frontier.** Register listeners for the tasks of quests that are available and incomplete. Add them when a quest becomes available and remove them when it completes. A book of 2,000 quests then has tens of listeners per player, not thousands.
+- **Re-register after reload.** Inject at the tail of `PlayerAdvancements.reload` and re-add the frontier for that player. Joining registers the frontier from scratch, so leaving needs no handling.
+- **One holder per task.** `Listener` is a record compared by value, so each task gets its own synthetic holder id, `customquesting:task/<quest>/<index>`.
+
+### Proving it
+
+Before milestone 1 builds tasks on this, a throwaway branch proves the mechanism on both loaders:
+
+1. **One GameTest per generic task** that performs the action with a mock player and asserts progress. This catches triggers whose call sites don't fire in the way we expect.
+2. **Lifecycle GameTests:** trigger, `/reload`, trigger again; die and respawn; change dimension; leave and rejoin. Progress must count every trigger exactly once.
+3. **Coexistence GameTest:** a vanilla advancement and a quest on the same trigger both complete from one event, and the advancement screen shows nothing extra.
+4. **Cost benchmark:** a debug command that gives a player N listening tasks on `inventory_changed`, then moves items in a loop and reports nanoseconds per trigger call. Run it for N = 10, 100, 1,000 with spark attached. Pass: at 100 listeners, under 5% of a tick's 50 ms budget across 20 players. If not, filter by trigger condition before testing listeners.
+5. **Modded triggers:** a script scans a folder of mod jars for classes that implement `CriterionTrigger`. A class that doesn't extend `SimpleCriterionTrigger` gets read by hand to confirm it calls `Listener.run`. Run it on the jars for every tier in [Integrations](#integrations).
+
+If step 1 or 2 fails for a trigger, that task type uses a loader event instead. If step 4 fails even with filtering, all generic tasks use loader events and the `criterion` task stays as an opt-in for modded triggers.
+
+### Resources and stores
+
+A **resource type** is a kind of thing that has an amount: item, fluid, energy, XP, or one an integration adds, such as Lightman's Currency money or Pufferfish's Skills XP. It has a filter codec, an amount unit and a renderer.
+
+A **store** holds a resource type for a player: the inventory, accessory slots, a carried backpack, a storage network linked to the player, a bank account. A store can count, extract and insert, each with a simulate flag.
+
+`submission` tasks and give rewards are written once against these. A task lists which stores to take from, in order:
+
+```json
+{ "type": "customquesting:item", "item": { "items": "minecraft:diamond" }, "count": 64, "from": ["inventory", "accessories", "backpacks", "networks"] }
+```
+
+Hand-ins simulate the extraction across every listed store first, then commit only if the full amount is there. Everything runs on the server thread, so nothing changes between the two steps.
+
+On NeoForge, the fluid and energy stores wrap capabilities. On Fabric, they wrap the Transfer API and Team Reborn Energy.
+
+#### Linked network stores
+
+AE2, Refined Storage and Tom's Simple Storage share one pattern: a carried item stores a dimension and position, the block there leads to a network, and the network is reachable only in range and while the chunk is loaded. One base class does the shared part. It finds linked items with our own inventory and accessory search, so it covers Curios, Accessories and Trinkets even where the storage mod doesn't. It reads the position, checks the chunk is loaded, never force-loads it, and asks the mod for the range check and the network. Each mod's class adds only those last two steps and the count and extract calls.
+
+A store that can't simulate, like Tom's, declares it. Hand-ins take from such stores last and put back anything taken if the full amount isn't there. The contract tests check the put-back path.
+
+Callers: Curios, Accessories, Trinkets, Sophisticated Backpacks, Traveler's Backpack, AE2, Refined Storage, Tom's Simple Storage, Lightman's Currency, Numismatics, Pufferfish's Skills, Project MMO.
+
+### Player values
+
+A player value is a number, a boolean or an id that belongs to a player, read through a codec'd key: `astages:stage/nether`, `pufferfish_skills:level/combat`, `serene_seasons:season`. A value can notify on change; values that can't are polled once a second, and only while a quest that reads them is visible. Writable values also work as rewards (`set`, `add`).
+
+Callers: AStages, KubeJS stages, Pufferfish's Skills, Project MMO, Origins, Serene Seasons, Lightman's Currency balance.
+
+### Conditions
+
+One condition type is used everywhere a rule applies: quest visibility, quest availability, task "only while", and reward gating.
+
+| Condition | True when |
+|---|---|
+| `all`, `any`, `not` | Combines other conditions |
+| `quest` | A quest is complete |
+| `value` | A [player value](#player-values) compares true against a constant |
+| `predicate` | A vanilla predicate file passes for the player, evaluated the way `/execute if predicate` does |
+
+`predicate` gives weather, time, position, entity state and any condition type a mod registers for loot tables, with no code from us.
+
+### Link schemes
+
+Text tags all go through one registry: `<link:scheme:payload>`. `<item:...>`, `<ponder:...>` and `<quest:...>` are short forms. A scheme parses its payload, says whether its mod is present, renders the chip, opens the target on click, and lists entries for editor autocomplete. If the scheme's mod is missing, the tag renders as plain text and operators see a warning.
+
+Callers: Ponder, Patchouli, GuideME, Modonomicon, Lavender, recipe viewers, quests, map waypoints.
+
+### Target hints
+
+A task can describe what it needs as hints: a block, entity or item type, a position, a structure, a biome. Hint consumers show them. N task types and M display mods need N + M pieces of code instead of N times M.
+
+Consumers: Jade and WTHIT (a quest line on the matching block or entity), JourneyMap and Xaero's maps (a waypoint for pinned quests), Explorer's Compass (point at a structure), the HUD tracker.
+
+### Quest events
+
+The core publishes quest started, task progress, quest completed, reward claimed and quest reset to one event stream on the server. Consumers subscribe to it.
+
+Consumers: KubeJS, CraftTweaker, Simple Discord Link, chat announcements, toasts.
+
+### Integration descriptors
+
+Each module in `compat/<modid>/` has one descriptor class: mod id, supported version range, side, and a `register` method that receives the registrar for the abstractions above. The core loads a descriptor only when the mod is present and its version is in range. If `register` throws, the core logs it and disables that one module; the game keeps running.
+
+The descriptors are the source of truth for the integration tables below. A test fails if a descriptor has no row in this file.
+
+### Editor schema fragments
+
+Every registered type ships a JSON Schema fragment at `assets/<namespace>/customquesting/schema/<type>.json`. Fields that need autocomplete name a list, such as `"x-cq-list": "cobblemon:species"`, and the integration supplies that list to the `editor-data` export. A test checks that every registered type has a fragment, and that its fixtures pass both the Java codec and the schema.
+
+### Contract tests
+
+Each abstraction has an abstract GameTest suite. An integration extends it and passes the same tests as the built-in implementations. For example, a store must not change when extraction is simulated, and must count what it extracts.
+
+## Covered by generic tasks
+
+These mods were checked against layer 1 and need no integration code. They're listed so nobody writes one.
+
+| Mod | Covered by |
+|---|---|
+| Mekanism, Immersive Engineering, Modern Industrialization, Ender IO, Powah, Industrial Foregoing, Oritech | `item`, `fluid`, `energy`, `block`, `observe` |
+| Mystical Agriculture, Productive Bees | `item`, `block`, `craft` |
+| Farmer's Delight and its add-ons | `use` with `distinct`, `block`, `craft` |
+| Tide, Aquaculture | `fish` |
+| Create Enchantment Industry | `enchant`, `fluid` |
+| Easy Villagers | `trade` |
+| Cataclysm, Mowzie's Mobs, Bosses of Mass Destruction | `kill` |
+| Twilight Forest, The Aether, Dungeons and Taverns, structure and biome mods | `location`, `kill`, `advancement` |
+| Tough As Nails, Cold Sweat | `stat`, `advancement`, `predicate` conditions |
+| Create's processing (pressing, mixing, sequenced assembly) | `item`; processing isn't a player craft, so `craft` doesn't fire |
+| Waystones | `block` (right-click a waystone) |
+| Supplementaries, Better Combat, Epic Fight | Their items, blocks and entities work like any other mod's |
+
+## Integrations
+
+Loaders are the ones with a Minecraft 1.21.1 build on Modrinth, checked 2026-12-06. "Not on Modrinth" means the mod publishes elsewhere, usually CurseForge, and its loaders still need checking.
+
+### Tier 1: Stable 1.0
+
+| Mod | Loaders | Integration |
+|---|---|---|
+| JEI | NeoForge, Fabric | `RecipeViewerBridge` |
+| REI | NeoForge, Fabric | `RecipeViewerBridge` |
+| EMI | NeoForge, Fabric | `RecipeViewerBridge` |
+| Ponder | Ships with Create; check standalone builds | Link scheme; "hold to ponder" on items in the book; `ponder` task if [the hook exists](DESIGN.md#open-decisions) |
+| Patchouli | NeoForge, Fabric | Link scheme |
+| GuideME | NeoForge | Link scheme |
+| Modonomicon | NeoForge, Fabric | Link scheme; `guide_read` counter task, because Modonomicon tracks read entries; a Modonomicon unlock condition that checks quest completion |
+| Lavender | Fabric | Link scheme |
+| FTB Teams | Not on Modrinth | `TeamProvider` |
+| Argonauts | Not on Modrinth | `TeamProvider` |
+| Open Parties and Claims | NeoForge, Fabric | `TeamProvider` (parties) |
+
+### Tier 2: experimental, first
+
+| Mod | Loaders | Integration |
+|---|---|---|
+| KubeJS | NeoForge | Quest events; script-defined task types, resource types, values and conditions |
+| CraftTweaker | NeoForge, Fabric | Same as KubeJS |
+| Curios | NeoForge | Item store |
+| Accessories | NeoForge, Fabric | Item store |
+| Trinkets | Fabric | Item store |
+| Jade | NeoForge, Fabric | Hint consumer |
+| WTHIT | NeoForge, Fabric | Hint consumer |
+
+### Tier 3: experimental, later
+
+| Mod | Loaders | Integration |
+|---|---|---|
+| Create | NeoForge | `craft` also counts mechanical crafting; counter task for riding a train between two named stations |
+| Cobblemon | NeoForge, Fabric | Counter tasks: catch, defeat, evolve, Pokédex entry, filtered by species, type or shiny, with `distinct` keyed on species. Reward: a Pokémon from a spec string. Check first which of these Cobblemon already exposes as advancement triggers |
+| Iron's Spells 'n Spellbooks | NeoForge | Counter task: cast a spell, filtered by spell, school and minimum level |
+| Ars Nouveau | NeoForge | Player value: known glyphs |
+| Apotheosis | NeoForge | Item filter fields for rarity, gems and affixes |
+| AStages | NeoForge | Player value (stages), writable |
+| Pufferfish's Skills | NeoForge, Fabric | Player value (skill levels); resource type (skill XP) |
+| Project MMO | NeoForge | Player value (skill levels); resource type (skill XP) |
+| Origins | Fabric | Player value (origin) |
+| Serene Seasons | NeoForge, Fabric | Player value (season) |
+| Lightman's Currency | NeoForge | Resource type (money); stores for wallet and bank |
+| Numismatics | NeoForge | Resource type (money); store for bank account |
+| Sophisticated Backpacks | NeoForge | Item store |
+| Traveler's Backpack | NeoForge, Fabric | Item store |
+| AE2 | NeoForge | Linked network store. Feasible, checked on 19.2.20: count and extract through the public `MEStorage` with simulate; range, online and power checks through the public `IWirelessAccessPoint`. Reading the terminal's link uses internal classes. No permission system in this version |
+| Refined Storage | NeoForge, Fabric | Linked network store. Feasible, checked on 2.0.9, mostly through public API: `NetworkItemHelper.createContext` then `resolveNetwork()` for range, `SecurityHelper.isAllowed` for the extract permission, `StorageNetworkComponent.extract` with simulate |
+| Tom's Simple Storage | NeoForge, Fabric | Linked network store, advanced wireless terminal only; the basic one stores no link. Checked on 2.4.2: `StorageTerminalBlockEntity.canInteractWith` does the range checks. No simulate, and the item list refreshes a tick late, so the store counts from the list, pulls, and refunds any shortfall. All internal classes |
+| JourneyMap | NeoForge, Fabric | Hint consumer; link scheme for waypoints |
+| Xaero's Minimap, Xaero's World Map | NeoForge, Fabric | Hint consumer; link scheme for waypoints |
+| Explorer's Compass | NeoForge, Fabric | Hint consumer for structure hints |
+| Simple Discord Link | NeoForge, Fabric | Quest event consumer that posts completions to a channel |
+| Mod Menu | Fabric | Config screen entry. NeoForge has one built in |
+
+Each tier-3 row needs a check of the mod's API for the pinned version before work starts. The descriptions above are what we want; the mod may not expose all of it.
+
+## Coverage report
+
+A pack is a list of mods, so supporting a pack means covering its mods. `/customquesting coverage` lists every loaded mod and how quests can use it:
+
+| Column | Source |
+|---|---|
+| Dedicated integration | The [integration descriptors](#integration-descriptors), including ones skipped because the mod's version is out of range |
+| Advancement triggers | Registered triggers in the mod's namespace, usable by `criterion` tasks |
+| Content | Count of the mod's items, blocks, entities, fluids, biomes and structures, usable by generic tasks |
+| Statistics and loot conditions | Registered in the mod's namespace, usable by `stat` tasks and `predicate` conditions |
+| Nothing found | Mods that register none of the above, usually libraries or client-only mods |
+
+The command prints a summary in chat and writes the full report to `editor-data/coverage.json`, so the web editor can show it. A pack author sees which mods need a script, and we see which integrations are worth building next.
+
+## Importers
+
+Importers convert another quest mod's files into our format. They run in game, because old item NBT has to be converted to data components against the live registries.
+
+| Source | Command | Notes |
+|---|---|---|
+| FTB Quests | `/customquesting import ftbquests` | SNBT files. Tasks and rewards with no equivalent become `checkmark` tasks and `command` rewards with a warning |
+| Heracles | `/customquesting import heracles` | JSON files |
+| Better Questing | `/customquesting import betterquesting` | For packs updating from 1.12.2. Item ids from before 1.13 need a mapping table |
+
+Each importer writes a report listing every task or reward it couldn't convert exactly.
+
+## Adding an integration
+
+1. Check whether a generic task, a criterion task, or a `predicate` condition covers it. If so, add the mod to [Covered by generic tasks](#covered-by-generic-tasks) instead.
+2. Find the abstraction it fits. If none fits and fewer than three planned integrations would share a new one, write a dedicated task type instead of a new abstraction.
+3. Add a row to the right tier with the mod's loaders on the pinned version.
+4. Write the descriptor and code in `compat/<modid>/`, extend the contract tests for each abstraction it implements, and ship schema fragments for any new types.
+5. Add a GameTest that runs with the mod installed and one that runs without it.

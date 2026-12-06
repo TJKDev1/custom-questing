@@ -1,0 +1,13 @@
+extends: substitution
+message: "Use '%s' instead of '%s'."
+level: error
+ignorecase: true
+swap:
+  leverag(e|es|ed|ing): use
+  utiliz(e|es|ed|ing): use
+  facilitat(e|es|ed|ing): help
+  empower(s|ed|ing)?: let
+  elevat(e|es|ed|ing): improve
+  streamlin(e|es|ed|ing): simplify
+  harness(ed|ing): use
+  commenc(e|es|ed|ing): start

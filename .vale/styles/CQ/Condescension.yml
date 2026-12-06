@@ -1,0 +1,11 @@
+extends: existence
+message: "Cut '%s'. It tells a stuck reader they're slow."
+level: error
+ignorecase: true
+tokens:
+  - simply
+  - just
+  - easily
+  - obviously
+  - of course
+  - clearly

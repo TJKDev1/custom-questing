@@ -1,0 +1,17 @@
+extends: existence
+message: "'%s' is unbacked praise. Say what it does instead."
+level: error
+ignorecase: true
+tokens:
+  - seamless(ly)?
+  - effortless(ly)?
+  - robust
+  - powerful
+  - blazing(ly)?
+  - cutting-edge
+  - state-of-the-art
+  - best-in-class
+  - world-class
+  - game-changer
+  - comprehensive
+  - holistic

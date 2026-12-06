@@ -1,0 +1,10 @@
+extends: existence
+message: "Cut '%s' or replace it with a number or a stronger word."
+level: error
+ignorecase: true
+tokens:
+  - very
+  - really
+  - extremely
+  - incredibly
+  - highly

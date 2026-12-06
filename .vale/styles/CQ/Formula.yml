@@ -1,0 +1,8 @@
+extends: existence
+message: "Formulaic construction. Say both things plainly."
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - '\bnot only\b[^.]*\bbut also\b'
+  - '\bit.s not\b[^.]*, it.s\b'

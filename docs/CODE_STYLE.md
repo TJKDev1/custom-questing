@@ -1,0 +1,134 @@
+# Code style
+
+These rules are mandatory. Most are enforced by a tool, and CI fails on any violation. Where a tool can't check a rule, the reviewer does; "the tool didn't catch it" is not an argument.
+
+To break a rule, suppress it at the narrowest scope possible with a comment that says why. A suppression without a reason fails review.
+
+## General
+
+**Write the smallest change that solves the problem.** No speculative parameters, extension points, or config options. Add the abstraction when the second caller arrives, not before.
+
+**Delete, don't disable.** No commented-out code, no `if (false)`, no unused methods kept "in case". Git remembers.
+
+**One way to do each thing.** If the codebase already has a helper for it, use that helper. If yours is better, replace the old one everywhere in the same PR.
+
+**Fail loudly at boundaries, trust data inside.** Validate where data enters: file loading, network packets, commands, the public API. Past that point, code assumes the data is valid and doesn't re-check it.
+
+**No dead branches for impossible cases.** If a state can't happen, throw `IllegalStateException` with a message saying which invariant broke. Don't return a fallback that hides the bug.
+
+## Java
+
+### Formatting
+
+palantir-java-format via Spotless. Run `./gradlew spotlessApply`. Don't format by hand and don't argue about formatting in review.
+
+### Static analysis
+
+These run on every build and fail it:
+
+| Tool | Checks |
+|---|---|
+| Error Prone | Common bug patterns; all warnings are errors |
+| NullAway | Null safety; `@NullMarked` on every package |
+| Checkstyle | Only the rules listed in this file that the tools above don't cover |
+| ArchUnit | Module and package boundaries, below |
+
+### Nullness
+
+Every package has `package-info.java` with `@NullMarked` (JSpecify). Anything that can be null is annotated `@Nullable`. Prefer `Optional` for return values that may be absent; never use `Optional` for fields or parameters.
+
+### Boundaries
+
+Enforced by ArchUnit tests in `common`:
+
+- `common` doesn't import `net.neoforged`, `net.fabricmc`, or any compat mod's packages.
+- `..api..` doesn't import anything outside `..api..`, `java..`, and vanilla Minecraft.
+- Only classes in `compat/<modid>/` reference `<modid>`'s packages, and only after the guard class has checked the mod is loaded.
+- Client-only classes live under `..client..`. Nothing outside `..client..` imports them, so dedicated servers never load them.
+
+### Naming
+
+- Classes are nouns that say what the thing is: `QuestLoader`, `ItemTask`. Not `QuestManager`, `QuestHelper`, `QuestUtils`, `QuestHandler`, or `QuestService`; those names hide what the class does. Checkstyle rejects these suffixes.
+- Methods are verbs: `load`, `complete`, `findById`. Boolean methods read as questions: `isComplete`, `hasDependencies`.
+- No abbreviations except `id`, `nbt`, `gui`, `hud`, `ui`, `url`, and names Minecraft itself uses.
+- No Hungarian notation, no `m` prefixes, no `I` prefix on interfaces, no `Impl` suffix. If an interface has one implementation, delete the interface.
+
+### Types
+
+- Records for data. Quest model classes are immutable records with a `CODEC`.
+- `sealed` interfaces for closed sets, with `switch` pattern matching. No `instanceof` chains.
+- `var` only when the type is written on the same line, as in `var quests = new ArrayList<Quest>()`.
+- No raw types. No `Object` parameters to save writing a type.
+- No checked exceptions in the API. Wrap them where they occur.
+
+### Minecraft specifics
+
+- Serialize with `Codec` and `StreamCodec`. Never hand-write JSON or `FriendlyByteBuf` reads and writes for something a codec can describe.
+- Register through the loader's deferred or static registration, from `common` via the platform interface.
+- Mixins are a last resort. Each mixin has a comment naming the event or API we looked for first and why it didn't work. Prefer `@Inject` and `@ModifyExpressionValue` (MixinExtras) over `@Redirect` and `@Overwrite`; `@Overwrite` is banned.
+- Every network payload is checked on the receiving side: the sender has permission, the referenced quest exists, the player can see it. Clients are untrusted.
+- Never touch the level or players from the network thread; enqueue onto the main thread.
+
+### Porting
+
+We move to 26.x later and drop 1.21.1; see [DESIGN.md](DESIGN.md#moving-to-26x). These rules keep that port small.
+
+- **Mojang mappings in every module.** The Fabric module uses Loom's official Mojang mappings, never Yarn. 26.x ships under Mojang's names, so code written this way needs no renaming beyond Mojang's own.
+- **One drawing layer.** Only classes in `..client.render..` import `GuiGraphics`. The quest screen, theme renderer and HUD draw through our `QuestCanvas` interface: nine-slice, sprite, text, item, line, scissor. ArchUnit enforces it. The port rewrites that one implementation.
+- **No wrappers for renamed types.** Use `ResourceLocation` and other vanilla types directly. A rename costs one find and replace during the port; a wrapper costs every reader, forever. The drawing layer is the exception because its behavior changed as well as its name.
+
+### Comments
+
+A comment says why, not what. If code needs a comment to explain what it does, rename things or split the method first.
+
+Write a comment for:
+
+- A constraint the code can't express, such as "Ordering matters: tags must be bound before this runs."
+- A workaround, with a link to the bug or upstream issue.
+- A number whose origin isn't obvious.
+
+Don't write:
+
+- Comments restating the code (`// increment counter`).
+- Javadoc that repeats the signature (`@param quest the quest`). Javadoc is required on the public API in `..api..` and nowhere else, and each piece must add something the signature doesn't say.
+- Section banners (`// ===== Getters =====`), change logs, author tags, or `TODO` without an issue number. Use `TODO(#123): ...`.
+
+### Performance
+
+Books reach 10,000 quests; see [DESIGN.md](DESIGN.md#scale).
+
+- Nothing iterates the whole book, all chapters, or all teams per tick, per event, or per packet. Use the indexes.
+- Work per event is bounded by the team's frontier, not by book size.
+- **Hot paths allocate nothing:** per-tick, per-event, per-frame and per-packet code. No streams, no capturing lambdas, no boxing, no varargs, no string building. Reuse buffers. The JMH allocation checks enforce this.
+- Collections of ids use primitive-keyed maps from fastutil, which Minecraft already ships. Never `Map<Integer, ...>` on a hot path.
+- Anything derived from the book is computed once on load and cached: layouts, dependency edges, search tokens, text layout. Caches are invalidated by reload, not by time.
+- Work that can wait waits. Progress sync is batched to once per tick per player. Disk writes are batched and done off the main thread.
+- Network packets carry ids and deltas, never whole objects the client already has.
+- A change that touches a hot path runs the benchmarks and states the before and after numbers in the PR. See [DESIGN.md](DESIGN.md#measuring).
+
+### Logging
+
+SLF4J, one logger per class. `error` means a person has to act. `warn` means something was skipped and the pack author should know. `info` is limited to one summary line per load ("Loaded 214 quests in 12 chapters in 38 ms"). Never log in a per-tick path.
+
+### Tests
+
+- Pure logic (parsing, dependency resolution, layout, migrations) has JUnit 5 tests in `common`.
+- Behavior that needs a world (task completion, rewards, sync) has GameTests that run on both loaders.
+- Format changes come with fixtures in `format/fixtures/`, which the editor tests read too.
+- Test names describe behavior: `hiddenQuestIsNotSentBeforeDependenciesComplete`, not `testHidden2`.
+- No mocking of Minecraft classes. If something is hard to test without mocks, split the logic out of the Minecraft-facing class.
+
+## TypeScript (editor)
+
+- `strict: true`, plus `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`.
+- Biome for formatting and linting, with its recommended rules as errors.
+- No `any`. No `as` casts except on values that one module has validated against the schema.
+- Types for the quest format are generated from `format/schema/`, never written by hand.
+- The general rules and the naming and comment rules above apply here too.
+
+## Commits and PRs
+
+- Conventional Commits: `feat(editor): drag to connect dependencies`. Scopes are the top-level folders.
+- One logical change per PR. Refactors go in their own PR, before the feature that needs them.
+- A PR that changes behavior changes or adds a test. A PR that changes the format changes the schema, the fixtures, and both implementations.
+- The PR description says what changed and why, and how it was tested. Don't summarize the diff file by file; reviewers can read it.
