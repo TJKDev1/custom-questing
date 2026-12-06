@@ -69,21 +69,34 @@ public final class GenericTaskGameTests {
                                     ServerboundInteractPacket.createAttackPacket(chicken, false)));
                     succeedWhenProgress(helper, player, task, 1);
                 }),
-                test(emptyStructure, "placedblockfiresonplace", (helper, player) -> {
-                    CriterionTask task = start(player, "place", criterion(player, """
+                // Placing planks against stone also counts as using the planks on the stone.
+                test(emptyStructure, "placingablockalsofiresblockuseontheblockbehind", (helper, player) -> {
+                    CriterionTask placed = start(player, "place", criterion(player, """
                             {"trigger": "minecraft:placed_block",
                              "conditions": {"location": [{"condition": "minecraft:location_check",
                                                           "predicate": {"block": {"blocks": "minecraft:oak_planks"}}}]}}
-                            """), 1);
+                            """), 5);
+                    CriterionTask usedOnStone = start(player, "item_use_on_stone", criterion(player, """
+                            {"trigger": "minecraft:item_used_on_block",
+                             "conditions": {"location": [{"condition": "minecraft:location_check",
+                                                          "predicate": {"block": {"blocks": "minecraft:stone"}}}]}}
+                            """), 5);
+                    CriterionTask anyUseOnStone = start(player, "any_use_on_stone", criterion(player, """
+                            {"trigger": "minecraft:any_block_use",
+                             "conditions": {"location": [{"condition": "minecraft:location_check",
+                                                          "predicate": {"block": {"blocks": "minecraft:stone"}}}]}}
+                            """), 5);
                     helper.setBlock(TARGET, Blocks.STONE);
                     player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.OAK_PLANKS));
                     useOn(helper, player, TARGET);
                     helper.assertBlockPresent(Blocks.OAK_PLANKS, TARGET.above());
-                    assertProgress(player, task, 1);
+                    assertProgress(player, placed, 1);
+                    assertProgress(player, usedOnStone, 1);
+                    assertProgress(player, anyUseOnStone, 1);
                     succeed(helper, player);
                 }),
-                // default_block_use fires only when the block itself reacts to the click. A click that the block
-                // spends the held item on fires item_used_on_block. any_block_use fires for both.
+                // default_block_use fires only when the block reacts to the click without using the held item.
+                // When the composter takes the seeds, item_used_on_block fires instead. any_block_use fires for both.
                 test(emptyStructure, "blockusetriggersdependonwhatreacts", (helper, player) -> {
                     CriterionTask byBlock = start(player, "default_use", criterion(player, """
                             {"trigger": "minecraft:default_block_use"}

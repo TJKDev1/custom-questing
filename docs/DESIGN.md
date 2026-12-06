@@ -174,7 +174,7 @@ These work with every mod's content without compat code, because they match on r
 | `craft` | The player crafts a matching result with any recipe type | No trigger fits; see below |
 | `kill` | The player kills matching entities | `player_killed_entity` |
 | `tame`, `breed` | The player tames or breeds matching entities | `tame_animal`, `bred_animals` |
-| `block` | The player places or right-clicks a matching block | `placed_block`, `default_block_use`, `item_used_on_block` |
+| `block` | The player places or right-clicks a matching block | `placed_block`, `any_block_use` |
 | `break` | The player breaks a matching block | Loader block-break event; vanilla has no trigger |
 | `use` | The player eats or uses up a matching item | `consume_item` |
 | `interact` | The player right-clicks a matching entity, and the click does something, such as feeding or shearing it | `player_interacted_with_entity` |
@@ -194,10 +194,10 @@ Every counting task accepts `count` and `"distinct": true`, as in "eat 20 differ
 "Built on" names the vanilla trigger where one exists. Every trigger in the table exists in 1.21.1. GameTests in `common/src/gametest` fire them through the code the game runs for the action, from the packet handler where there is one. What they showed for `craft`, `kill`, `block`, `use`, `interact` and `location`:
 
 - `recipe_crafted` fires once per craft with the recipe id and the ingredients, never the amount. Shift-clicking two oak logs makes eight planks in two crafts and fires it twice. Its `recipe_id` condition is required, so a listener matches one recipe, not a result item. `inventory_changed` fires for every item that reaches the inventory, however it got there. Neither can count crafted items, so `craft` isn't a criterion task. `ItemStack.onCraftedBy(Level, Player, int)` gets the result and the amount, but villager trades call it too. NeoForge's `PlayerEvent.ItemCraftedEvent` fires only for the crafting grid, and Fabric API for 1.21.1 has no crafting event. The hook is an [open decision](#open-decisions).
-- `default_block_use` fires only when the block itself reacts to the click, as a note block does. A click whose held item the block uses, such as seeds on a composter, fires `item_used_on_block` instead. `any_block_use` fires for both, but also for the block that a placed block was placed against, so `block` doesn't use it.
+- `default_block_use` fires only when the block reacts to the click without using the held item, as a note block does. `item_used_on_block` fires when the held item is used on the block, whether the block takes it, as a composter takes seeds, or the item acts, as a block item does when it places a block against it. `any_block_use` fires for both, so `block` uses it for right-clicks. Placing a block against a matching block counts as right-clicking that block.
 - `player_interacted_with_entity` fires only when the click does something. An empty hand on a cow fires nothing.
 - `location` fires every 20 ticks while the player matches, so a `count` on a location task counts seconds.
-- `consume_item` fires when food is eaten, and from the code of potions, milk, honey bottles and ominous bottles.
+- `consume_item` fires when food is eaten. Potions, milk, honey bottles and ominous bottles fire it from their own `finishUsingItem`, read in the source but not tested.
 - `player_killed_entity`, `placed_block` and `changed_dimension` fire once per kill, placement and dimension change.
 
 ### Rewards

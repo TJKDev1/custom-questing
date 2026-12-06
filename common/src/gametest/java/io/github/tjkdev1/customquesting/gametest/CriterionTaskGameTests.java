@@ -9,14 +9,17 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.util.List;
+import java.util.concurrent.CompletableFuture;
 import java.util.function.UnaryOperator;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.critereon.ConsumeItemTrigger;
 import net.minecraft.gametest.framework.GameTestAssertException;
+import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
@@ -30,8 +33,7 @@ import net.minecraft.world.phys.Vec3;
 // Each loader registers these through a @GameTestGenerator method and passes the id of its own empty structure.
 public final class CriterionTaskGameTests {
     private static final String BATCH = "customquesting";
-    // A reload reloads every online player's advancements, so that test runs in a batch of its own. It runs what
-    // /reload runs, without the pack discovery that ReloadCommand adds.
+    // A reload reloads every online player's advancements, so that test runs in a batch of its own.
     private static final String RELOAD_BATCH = "customquesting_reload";
     private static final Criterion<ConsumeItemTrigger.TriggerInstance> ANY_FOOD =
             ConsumeItemTrigger.TriggerInstance.usedItem();
@@ -40,7 +42,7 @@ public final class CriterionTaskGameTests {
 
     public static List<TestFunction> create(String emptyStructure) {
         return List.of(
-                test(emptyStructure, BATCH, "taskcountsmatchingtriggersuntilcomplete", player -> {
+                test(emptyStructure, "taskcountsmatchingtriggersuntilcomplete", player -> {
                     CriterionTask task =
                             start(player, "eat_bread", ConsumeItemTrigger.TriggerInstance.usedItem(Items.BREAD), 2);
                     eat(player, Items.APPLE.getDefaultInstance());
@@ -52,7 +54,7 @@ public final class CriterionTaskGameTests {
                     assertProgress(player, task, 2);
                     return player;
                 }),
-                test(emptyStructure, BATCH, "taskcountsonceacrossdeathandrespawn", player -> {
+                test(emptyStructure, "taskcountsonceacrossdeathandrespawn", player -> {
                     CriterionTask task = start(player, "respawn", ANY_FOOD, 5);
                     eat(player, Items.BREAD.getDefaultInstance());
                     player.kill();
@@ -65,7 +67,7 @@ public final class CriterionTaskGameTests {
                     assertProgress(respawned, task, 2);
                     return respawned;
                 }),
-                test(emptyStructure, BATCH, "taskcountsonceacrossdimensionchange", player -> {
+                test(emptyStructure, "taskcountsonceacrossdimensionchange", player -> {
                     CriterionTask task = start(player, "dimension", ANY_FOOD, 5);
                     eat(player, Items.BREAD.getDefaultInstance());
                     ServerLevel nether = player.server.getLevel(Level.NETHER);
@@ -78,7 +80,7 @@ public final class CriterionTaskGameTests {
                     assertProgress(player, task, 2);
                     return player;
                 }),
-                test(emptyStructure, BATCH, "taskcountsonceacrossleaveandrejoin", player -> {
+                test(emptyStructure, "taskcountsonceacrossleaveandrejoin", player -> {
                     CriterionTask task = start(player, "rejoin", ANY_FOOD, 5);
                     eat(player, Items.BREAD.getDefaultInstance());
                     TestPlayers.leave(player);
@@ -89,7 +91,7 @@ public final class CriterionTaskGameTests {
                     assertProgress(rejoined, task, 2);
                     return rejoined;
                 }),
-                test(emptyStructure, BATCH, "taskandadvancementcompletefromoneevent", player -> {
+                test(emptyStructure, "taskandadvancementcompletefromoneevent", player -> {
                     CriterionTask task = start(player, "coexist", ANY_FOOD, 1);
                     ResourceLocation id = ResourceLocation.withDefaultNamespace("husbandry/root");
                     AdvancementHolder advancement =
@@ -111,25 +113,45 @@ public final class CriterionTaskGameTests {
                     }
                     return player;
                 }),
-                test(emptyStructure, RELOAD_BATCH, "taskcountsonceacrossreload", player -> {
-                    CriterionTask task = start(player, "reload", ANY_FOOD, 5);
-                    eat(player, Items.BREAD.getDefaultInstance());
-                    // On the server thread, reloadResources returns once the reload has finished.
-                    player.server
-                            .reloadResources(player.server.getPackRepository().getSelectedIds())
-                            .join();
-                    eat(player, Items.BREAD.getDefaultInstance());
-                    assertProgress(player, task, 2);
-                    return player;
-                }));
+                new TestFunction(
+                        RELOAD_BATCH,
+                        "criteriontasks.taskcountsonceacrossreload",
+                        emptyStructure,
+                        400,
+                        0L,
+                        true,
+                        CriterionTaskGameTests::countOnceAcrossReload));
     }
 
     // The body returns the player who is online at its end, which is a new ServerPlayer after a respawn or rejoin.
-    private static TestFunction test(String structure, String batch, String name, UnaryOperator<ServerPlayer> body) {
-        return new TestFunction(batch, "criteriontasks." + name, structure, 100, 0L, true, helper -> {
+    private static TestFunction test(String structure, String name, UnaryOperator<ServerPlayer> body) {
+        return new TestFunction(BATCH, "criteriontasks." + name, structure, 100, 0L, true, helper -> {
             TestPlayers.leave(body.apply(TestPlayers.join(helper.getLevel().getServer())));
             helper.succeed();
         });
+    }
+
+    // Runs what /reload runs, without the pack discovery that ReloadCommand adds.
+    private static void countOnceAcrossReload(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        ServerPlayer player = TestPlayers.join(server);
+        CriterionTask task = start(player, "reload", ANY_FOOD, 5);
+        eat(player, Items.BREAD.getDefaultInstance());
+        CompletableFuture<Void> reload =
+                server.reloadResources(server.getPackRepository().getSelectedIds());
+        helper.startSequence()
+                .thenWaitUntil(() -> {
+                    if (!reload.isDone()) {
+                        throw new GameTestAssertException("Waiting for the reload");
+                    }
+                })
+                .thenExecute(() -> {
+                    reload.join();
+                    eat(player, Items.BREAD.getDefaultInstance());
+                    assertProgress(player, task, 2);
+                    TestPlayers.leave(player);
+                })
+                .thenSucceed();
     }
 
     private static void eat(ServerPlayer player, ItemStack food) {
