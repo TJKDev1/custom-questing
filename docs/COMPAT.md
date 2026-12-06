@@ -58,11 +58,12 @@ Minecraft's advancement triggers already do event matching: each trigger has a c
 { "type": "customquesting:criterion", "trigger": "minecraft:fishing_rod_hooked", "conditions": { "item": { "items": "#minecraft:fishes" } }, "count": 5 }
 ```
 
-How it works, checked against the 1.21.7 Mojang-mapped jar:
+How it works, checked against the 1.21.7 Mojang-mapped jar and again in the 1.21.1 sources:
 
 - `SimpleCriterionTrigger.addPlayerListener(PlayerAdvancements, Listener)` is public. We add a `Listener` whose `AdvancementHolder` is a synthetic holder with an id in our namespace. That holder never enters the advancement tree.
 - When the trigger fires and the conditions match, vanilla calls `Listener.run`, which calls `PlayerAdvancements.award(holder, criterion)`.
-- One mixin injects at the head of `PlayerAdvancements.award`. If the holder is one of ours, it records quest progress and cancels. Vanilla advancements are untouched.
+- One mixin injects at the head of `PlayerAdvancements.award`. If the holder is one of ours, it records quest progress and cancels. Vanilla advancements are untouched. Telling ours apart is one map lookup by holder id.
+- The mixin lives in each loader module, because `common` can't import Mixin. It hands everything to `CriterionTaskTracker` in `common`. NeoForge's `AdvancementEvent.AdvancementProgressEvent` can't replace it: the event fires after `award` has stored progress for the holder, and it can't cancel. Fabric API for 1.21.1 has no advancement module.
 
 Most generic tasks become named forms of vanilla triggers with friendlier fields: `kill` is `player_killed_entity`, `fish` is `fishing_rod_hooked`. The full mapping is in [DESIGN.md](DESIGN.md#generic-tasks). Any mod that registers its own triggers works with no code, and the `editor-data` export lists every registered trigger for autocomplete.
 
@@ -76,7 +77,7 @@ Checked in the bytecode:
 What follows from that:
 
 - **Listen only on the frontier.** Register listeners for the tasks of quests that are available and incomplete. Add them when a quest becomes available and remove them when it completes. A book of 2,000 quests then has tens of listeners per player, not thousands.
-- **Re-register after reload.** Inject at the tail of `PlayerAdvancements.reload` and re-add the frontier for that player. Joining registers the frontier from scratch, so leaving needs no handling.
+- **Re-register on load.** The same mixin injects at the tail of `PlayerAdvancements.registerListeners(ServerAdvancementManager)` and re-adds the frontier for that player. `load` calls it from the constructor, which runs on join, and from `reload`, which runs on `/reload` after removing every listener. Leaving needs no handling.
 - **One holder per task.** `Listener` is a record compared by value, so each task gets its own synthetic holder id, `customquesting:task/<quest>/<task id>`, using the task's stable [id](DESIGN.md#data-model).
 
 ### Proving it

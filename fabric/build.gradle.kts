@@ -32,6 +32,7 @@ dependencies {
 
 val commonJava = configurations.create("commonJava") { isCanBeConsumed = false }
 val commonResources = configurations.create("commonResources") { isCanBeConsumed = false }
+val commonGametestJava = configurations.create("commonGametestJava") { isCanBeConsumed = false }
 
 dependencies {
     compileOnly(project(":common"))
@@ -40,9 +41,12 @@ dependencies {
     commonJava(project(":common-exp", "commonJava"))
     commonResources(project(":common", "commonResources"))
     commonResources(project(":common-exp", "commonResources"))
+    commonGametestJava(project(":common", "commonGametestJava"))
+    "gametestCompileOnly"(libs.jspecify)
 }
 
 tasks.compileJava { source(commonJava) }
+tasks.named<JavaCompile>("compileGametestJava") { source(commonGametestJava) }
 
 tasks.processResources {
     from(commonResources)
