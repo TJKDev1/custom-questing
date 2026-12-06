@@ -15,6 +15,8 @@ Full parity costs every editing feature twice, on top of a text editor we build 
 
 ## Web editor
 
+The web editor is built with React 19 and TypeScript, bundled with Vite. The quest map is drawn with PixiJS on WebGL, not in the DOM, so a 10,000-quest book and the game's themes render the same way whatever the framework does. React was chosen over Svelte 5, Solid 2 and Lit 3 because it's the only one with maintained libraries for forms generated from JSON Schema and official bindings for the rich text editors we'd use, and plain TSX keeps strict `tsc`, Biome and knip working without extra tools. The comparison is on [issue #15](https://github.com/TJKDev1/custom-questing/issues/15#issuecomment-7464785452).
+
 One web app, delivered three ways:
 
 | Delivery | How it reaches files and the game |
