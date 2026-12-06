@@ -136,7 +136,7 @@ public final class GenericTaskGameTests {
                             {"trigger": "minecraft:consume_item", "conditions": {"item": {"items": "minecraft:bread"}}}
                             """), 1);
                     player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD));
-                    useItem(player, player.getYRot(), player.getXRot());
+                    useItem(player);
                     succeedWhenProgress(helper, player, task, 1);
                 }),
                 // player_interacted_with_entity fires only if the click does something. An empty hand does
@@ -201,10 +201,11 @@ public final class GenericTaskGameTests {
                     interact(player, second);
                     succeedWhenProgress(helper, player, task, 1);
                 }),
-                // The hook starts on the water, because GameTest's barriers around the structure stop a cast from
-                // eye height. 300 ticks of lure is what Lure III gives. The test reels in when the bite's splash
-                // sound arrives, as a player does. The pool reaches past the structure, so the test runs alone.
-                test(emptyStructure, FISHING_BATCH, "fishingrodhookedfiresonacatch", (helper, player) -> {
+                // The hook starts on the water, because GameTest's barriers around the structure stop a cast from eye
+                // height. 300 ticks of lure is what Lure III gives, which brings a bite within 380 ticks. The test
+                // reels in when the bite's splash sound arrives, as a player does. The pool reaches past the structure,
+                // so the test runs alone.
+                test(emptyStructure, FISHING_BATCH, 600, "fishingrodhookedfiresonacatch", (helper, player) -> {
                     CriterionTask task = start(player, "fish", criterion(player, """
                             {"trigger": "minecraft:fishing_rod_hooked",
                              "conditions": {"rod": {"items": "minecraft:fishing_rod"}}}
@@ -224,7 +225,7 @@ public final class GenericTaskGameTests {
                         for (Object packet : TestPlayers.received(player)) {
                             if (packet instanceof ClientboundSoundPacket sound
                                     && sound.getSound().is(SoundEvents.FISHING_BOBBER_SPLASH.getLocation())) {
-                                useItem(player, player.getYRot(), player.getXRot());
+                                useItem(player);
                             }
                         }
                     });
@@ -234,7 +235,7 @@ public final class GenericTaskGameTests {
                     CriterionTask task = start(player, "enchant", criterion(player, """
                             {"trigger": "minecraft:enchanted_item",
                              "conditions": {"item": {"items": "minecraft:iron_sword"}}}
-                            """), 1);
+                            """), 5);
                     helper.setBlock(TARGET, Blocks.ENCHANTING_TABLE);
                     useOn(helper, player, TARGET);
                     AbstractContainerMenu menu = player.containerMenu;
@@ -249,7 +250,7 @@ public final class GenericTaskGameTests {
                 test(emptyStructure, "brewedpotionfiresonanypotiontaken", (helper, player) -> {
                     CriterionTask task = start(player, "brew", criterion(player, """
                             {"trigger": "minecraft:brewed_potion", "conditions": {"potion": "minecraft:awkward"}}
-                            """), 1);
+                            """), 5);
                     helper.setBlock(TARGET, Blocks.BREWING_STAND);
                     useOn(helper, player, TARGET);
                     AbstractContainerMenu menu = player.containerMenu;
@@ -261,7 +262,7 @@ public final class GenericTaskGameTests {
                 test(emptyStructure, "villagertradefiresontrade", (helper, player) -> {
                     CriterionTask task = start(player, "trade", criterion(player, """
                             {"trigger": "minecraft:villager_trade", "conditions": {"item": {"items": "minecraft:bread"}}}
-                            """), 1);
+                            """), 5);
                     Villager villager = helper.spawnWithNoFreeWill(EntityType.VILLAGER, TARGET);
                     villager.getOffers()
                             .add(new MerchantOffer(
@@ -278,12 +279,12 @@ public final class GenericTaskGameTests {
     // The player stands at the structure's origin, within reach of TARGET. A real client's connection ticks its
     // player every tick, which runs Player.tick; a test player's connection isn't ticked unless the test does it.
     private static TestFunction test(String structure, String name, BiConsumer<GameTestHelper, ServerPlayer> body) {
-        return test(structure, BATCH, name, body);
+        return test(structure, BATCH, 200, name, body);
     }
 
     private static TestFunction test(
-            String structure, String batch, String name, BiConsumer<GameTestHelper, ServerPlayer> body) {
-        return new TestFunction(batch, "generictasks." + name, structure, 600, 0L, true, helper -> {
+            String structure, String batch, int maxTicks, String name, BiConsumer<GameTestHelper, ServerPlayer> body) {
+        return new TestFunction(batch, "generictasks." + name, structure, maxTicks, 0L, true, helper -> {
             ServerPlayer player = TestPlayers.join(helper.getLevel().getServer());
             Vec3 origin = helper.absoluteVec(new Vec3(0.5, 0, 0.5));
             player.moveTo(origin.x, origin.y, origin.z, 0, 0);
@@ -310,8 +311,9 @@ public final class GenericTaskGameTests {
                 ServerboundInteractPacket.createInteractionPacket(entity, false, InteractionHand.MAIN_HAND));
     }
 
-    private static void useItem(ServerPlayer player, float yRot, float xRot) {
-        player.connection.handleUseItem(new ServerboundUseItemPacket(InteractionHand.MAIN_HAND, 0, yRot, xRot));
+    private static void useItem(ServerPlayer player) {
+        player.connection.handleUseItem(
+                new ServerboundUseItemPacket(InteractionHand.MAIN_HAND, 0, player.getYRot(), player.getXRot()));
     }
 
     private static void succeedWhenProgress(GameTestHelper helper, ServerPlayer player, CriterionTask task, int count) {

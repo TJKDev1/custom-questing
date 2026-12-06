@@ -199,7 +199,7 @@ Every counting task accepts `count` and `"distinct": true`, as in "eat 20 differ
 - `location` fires every 20 ticks while the player matches, so a `count` on a location task counts seconds.
 - `consume_item` fires when food is eaten. Potions, milk, honey bottles and ominous bottles fire it from their own `finishUsingItem`, read in the source but not tested.
 - `brewed_potion` fires whenever the player takes a potion out of a brewing stand's bottle slots, whether or not it brewed there. Putting a potion in and taking it out again completes a `brew` task. NeoForge's `PlayerBrewedPotionEvent` fires from the same `onTake`, so no loader event tells them apart either.
-- `fishing_rod_hooked` fires when the player reels in during a bite, with the caught items. `FishingHook.retrieve` also fires it for a hooked entity, with no items, and fires nothing for a reel-in without a bite; that part is read in the source, not tested.
+- `fishing_rod_hooked` fires when the player reels in during a bite, with the caught items. In the source, `FishingHook.retrieve` also fires it for a hooked entity, with no items, and fires nothing for a reel-in without a bite. The tests don't cover those two cases.
 - `bred_animals` fires when the baby spawns, for the player who fed the parents.
 - `tame_animal` fires once, when taming succeeds.
 - `player_killed_entity`, `placed_block`, `changed_dimension`, `enchanted_item` and `villager_trade` fire once per kill, placement, dimension change, enchantment at an enchanting table and trade.
