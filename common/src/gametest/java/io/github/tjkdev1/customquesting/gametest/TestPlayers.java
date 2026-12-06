@@ -10,16 +10,12 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.CommonListenerCookie;
 
 // Players that join through PlayerList the way a real client does, so each owns a PlayerAdvancements. Vanilla's
-// GameTestHelper.makeMockServerPlayerInLevel does the same, but it's deprecated for removal and always creates a new
-// profile, which rules out leaving and rejoining.
+// GameTestHelper.makeMockServerPlayerInLevel does the same, but it's deprecated for removal.
 public final class TestPlayers {
     private TestPlayers() {}
 
     public static ServerPlayer join(MinecraftServer server) {
-        return join(server, new GameProfile(UUID.randomUUID(), "test-player"));
-    }
-
-    public static ServerPlayer join(MinecraftServer server, GameProfile profile) {
+        GameProfile profile = new GameProfile(UUID.randomUUID(), "test-player");
         CommonListenerCookie cookie = CommonListenerCookie.createInitial(profile, false);
         ServerPlayer player = new ServerPlayer(server, server.overworld(), profile, cookie.clientInformation());
         Connection connection = new Connection(PacketFlow.SERVERBOUND);
