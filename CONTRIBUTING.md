@@ -12,7 +12,7 @@ Questions go in [Discussions](https://github.com/TJKDev1/custom-questing/discuss
 4. Keep a PR under about 400 changed lines, not counting generated files and fixtures. Split larger work into PRs that each leave `dev` working.
 5. Fill in the checklist in the PR template. A PR with an unchecked item doesn't get reviewed.
 
-`main` only receives merges from `dev` at release time and fixes for released versions; see [docs/RELEASES.md](docs/RELEASES.md#branches).
+PRs into `dev` are squash-merged. `main` only receives merge commits: from `dev` at release time, and fixes for released versions. See [docs/RELEASES.md](docs/RELEASES.md#branches).
 
 ## Definition of done
 
