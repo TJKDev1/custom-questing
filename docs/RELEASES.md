@@ -80,4 +80,3 @@ Each spike ends in a short written result in the relevant doc, kept or rewritten
 - Text wrapping parity between Java and TypeScript from exported glyph widths.
 - Permission nodes on both loaders.
 - The scale fixture, the benchmarks, and a first measurement of every [budget](DESIGN.md#budgets).
-- Whether Ponder exposes scene completion.

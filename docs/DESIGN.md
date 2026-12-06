@@ -204,7 +204,8 @@ Descriptions use a small markup: paragraphs, `**bold**`, `*italic*`, lists, and 
 | Tag | Renders as |
 |---|---|
 | `<item:id>` | Item chip; hover shows the tooltip, click opens recipes |
-| `<ponder:id>` | Button that opens the Ponder scene |
+| `<ponder:id>` | Button that opens every Ponder scene of item `id`, from the first |
+| `<ponder:id scene=id>` | Button that opens one Ponder scene of item `id`; see [COMPAT.md](COMPAT.md#ponder-links) |
 | `<guide:mod:path>` | Link into Patchouli, GuideME, Modonomicon or Lavender; see [COMPAT.md](COMPAT.md#link-schemes) |
 | `<quest:id>` | Link to another quest |
 | `<image:path width=N>` | Image from a resource pack |
