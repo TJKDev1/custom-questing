@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: write
 
 jobs:
   guardrails:
@@ -21,16 +22,25 @@ jobs:
         env:
           NUMBER: ${{ github.event.pull_request.number }}
         run: git fetch -q origin "pull/$NUMBER/head"
+      - name: Drop the owner's approval when new commits arrive
+        id: labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          ACTION: ${{ github.event.action }}
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          if [ "$ACTION" = "synchronize" ] && printf '%s' ",$LABELS," | grep -q ',owner-approved,'; then
+            gh pr edit "$NUMBER" -R "$GITHUB_REPOSITORY" --remove-label owner-approved
+            LABELS=$(printf '%s' ",$LABELS," | sed 's/,owner-approved,/,/; s/^,//; s/,$//')
+          fi
+          echo "labels=$LABELS" >> "$GITHUB_OUTPUT"
       - name: Check guardrail files against the base branch's rules
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
-          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          LABELS: ${{ steps.labels.outputs.labels }}
         run: |
-          git diff --no-renames --name-only "$BASE...$HEAD" > "$RUNNER_TEMP/changed.txt"
+          git diff --no-renames --name-only -z "$BASE...$HEAD" > "$RUNNER_TEMP/changed.txt"
           git diff --no-renames -U0 "$BASE...$HEAD" > "$RUNNER_TEMP/diff.patch"
-          if [ ! -f scripts/check_guardrails.py ]; then
-            echo "The base branch has no guardrail check yet; this PR introduces it."
-            exit 0
-          fi
           python3 -I scripts/check_guardrails.py .github/CODEOWNERS "$RUNNER_TEMP/changed.txt" "$RUNNER_TEMP/diff.patch" "$LABELS"

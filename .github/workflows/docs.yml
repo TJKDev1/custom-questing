@@ -23,6 +23,15 @@ jobs:
           python-version: "3.12"
       - run: python -I scripts/check_docs.py
 
+  scripts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s scripts -p "test_*.py"
+
   pull-request-text:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

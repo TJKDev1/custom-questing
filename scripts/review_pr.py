@@ -82,7 +82,7 @@ def has_verdict(sha: str) -> bool:
 
 
 def pending() -> list[int]:
-    prs = json.loads(gh("pr", "list", "-R", REPO, "--state", "open", "--json", "number,headRefOid"))
+    prs = json.loads(gh("pr", "list", "-R", REPO, "--state", "open", "--limit", "500", "--json", "number,headRefOid"))
     return [pr["number"] for pr in prs if not has_verdict(pr["headRefOid"])]
 
 
@@ -134,14 +134,15 @@ def review(number: int) -> bool:
         root = pathlib.Path(tmp)
         base, head, context = root / "base", root / "head", root / "context"
         context.mkdir()
-        run("git", "worktree", "add", "-q", "--detach", str(base), pr["baseRefOid"])
-        run("git", "worktree", "add", "-q", "--detach", str(head), sha)
         try:
+            run("git", "worktree", "add", "-q", "--detach", str(base), pr["baseRefOid"])
+            run("git", "worktree", "add", "-q", "--detach", str(head), sha)
             write_context(number, pr, context)
             result, detail = ask_claude(number, str(base), str(head), str(context))
         finally:
-            run("git", "worktree", "remove", "--force", str(base))
-            run("git", "worktree", "remove", "--force", str(head))
+            for tree in (base, head):
+                subprocess.run(["git", "worktree", "remove", "--force", str(tree)], capture_output=True)
+            subprocess.run(["git", "worktree", "prune"], capture_output=True)
     verdict = result.get("verdict")
     if verdict not in ("pass", "fail"):
         set_status(sha, "error", "Review produced no verdict; run it again")

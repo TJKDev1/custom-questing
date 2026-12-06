@@ -14,5 +14,6 @@
 /commitlint.config.mjs  @TJKDev1
 /scripts/check_guardrails.py @TJKDev1
 /scripts/review_pr.py   @TJKDev1
-/.claude/                @TJKDev1
+**/.claude/              @TJKDev1
 **/CLAUDE.md             @TJKDev1
+/scripts/test_check_guardrails.py @TJKDev1
