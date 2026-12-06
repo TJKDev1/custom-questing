@@ -8,6 +8,7 @@ neoForge {
 
 dependencies {
     compileOnly(project(":common"))
+    testImplementation(testFixtures(project(":common")))
 }
 
 val commonJava = configurations.consumable("commonJava")

@@ -1,10 +1,17 @@
+import net.ltgt.gradle.errorprone.errorprone
+
 plugins {
     id("net.neoforged.moddev")
+    `java-test-fixtures`
     id("info.solidsoft.pitest")
 }
 
 neoForge {
     neoFormVersion = libs.versions.neoform.get()
+}
+
+dependencies {
+    testFixturesImplementation(libs.archunit.junit5)
 }
 
 val commonJava = configurations.consumable("commonJava")
@@ -34,17 +41,18 @@ val benchmarks = sourceSets.create("benchmarks") {
     runtimeClasspath += sourceSets.main.get().output
 }
 
-dependencies {
-    testImplementation(platform(libs.junit.bom))
-    testImplementation(libs.junit.jupiter)
-    testRuntimeOnly(libs.junit.platform.launcher)
-    "benchmarksImplementation"(libs.jmh.core)
-    "benchmarksAnnotationProcessor"(libs.jmh.generator)
-    "gametestCompileOnly"(libs.jspecify)
+// JMH's annotation processor writes the benchmark harness, which isn't ours to fix or annotate.
+tasks.named<JavaCompile>(benchmarks.compileJavaTaskName) {
+    options.errorprone.excludedPaths = ".*/build/generated/sources/annotationProcessor/.*"
 }
 
-tasks.test {
-    useJUnitPlatform()
+dependencies {
+    testImplementation(libs.junit.jupiter)
+    // The test source set has Minecraft's libraries, and NeoForm pins slf4j-api strictly to Minecraft's version, but
+    // ArchUnit asks for a newer one. A strict version on a direct dependency wins over both; ArchUnit runs on any 2.0.x.
+    testImplementation(libs.slf4j.api) { version { strictly(libs.versions.slf4j.get()) } }
+    "benchmarksImplementation"(libs.jmh.core)
+    "benchmarksAnnotationProcessor"(libs.jmh.generator)
 }
 
 pitest {
@@ -52,9 +60,16 @@ pitest {
     junit5PluginVersion = libs.versions.pitest.junit5
     targetClasses = setOf("io.github.tjkdev1.customquesting.*")
     mutationThreshold = 80
-    // Without this, PIT fails while common has no code it can mutate.
-    failWhenNoMutations = false
+    // ArchUnit reads class files from disk, so it never sees PIT's in-memory mutants.
+    excludedTestClasses = setOf("io.github.tjkdev1.customquesting.archunit.*")
     timestampedReports = false
+}
+
+// PIT's minions bootstrap Minecraft, whose log4j setup writes logs/ in the working directory; keep it out of the source tree.
+tasks.pitest {
+    workingDir = temporaryDir
+    // Unlike Test, JavaExec doesn't create its working directory, and clean deletes it after configuration.
+    doFirst { workingDir.mkdirs() }
 }
 
 tasks.check {

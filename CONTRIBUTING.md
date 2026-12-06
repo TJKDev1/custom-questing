@@ -39,23 +39,28 @@ A PR is done when all of these hold:
 ```sh
 vale docs/ README.md CONTRIBUTING.md CLAUDE.md   # word rules
 python scripts/check_docs.py                     # structure and links
-./gradlew build                                  # compiles, tests and runs the GameTests on both loaders
+./gradlew spotlessApply                          # formats Java
+./gradlew build                                  # compiles, checks, tests and runs the GameTests on both loaders
 ```
 
 Gradle needs JDK 25 to run, because Fabric Loom requires it. The mod compiles and runs on a JDK 21 toolchain, so install both. Gradle finds an installed JDK 21 by itself. If it doesn't, see [toolchain detection](https://docs.gradle.org/current/userguide/toolchains.html#sec:auto_detection).
 
 CI also checks your PR title and commit messages. The editor checks get added here when the editor lands.
 
-### Tests and benchmarks
+### Checks, tests and benchmarks
 
-`./gradlew build` runs every task in this table except `jmh`. Each can also run on its own:
+`./gradlew build` runs every task in this table except `spotlessApply` and `jmh`. A task without a module prefix runs in every module. Each source set has its own compile and Checkstyle task: `main` and `test` in every module, `testFixtures` and `benchmarks` in `common`, and `gametest` in `common` and the loaders.
 
 | Task | Runs | Fails when |
 |---|---|---|
-| `:common:test` | JUnit 5 tests in `common/src/test` | A test fails |
-| `:common:pitest` | PIT mutation testing on `common`. The report is in `common/build/reports/pitest/` | Fewer than 80% of mutants are killed. A run with no mutants passes, because `common` has no code PIT mutates yet |
-| `:neoforge:runGameTest` | NeoForge GameTest server with the tests in `neoforge/src/gametest` | A required GameTest fails |
-| `:fabric:runGameTest` | Fabric API GameTest server with the tests in `fabric/src/gametest` | A required GameTest fails |
+| `spotlessApply` | palantir-java-format on the Java files of every source set | Never. It rewrites the files |
+| `spotlessCheck` | The same formatter, without writing | A file isn't formatted. Run `spotlessApply` |
+| `compileJava`, `compileTestJava`, `compileTestFixturesJava`, `compileGametestJava`, `compileBenchmarksJava` | javac with Error Prone and NullAway. The code JMH generates for the benchmarks is left out of both | Error Prone reports anything, because warnings are errors. NullAway finds a possible null dereference, or a package without `@NullMarked` |
+| `checkstyleMain`, `checkstyleTest`, `checkstyleTestFixtures`, `checkstyleGametest`, `checkstyleBenchmarks` | Checkstyle with `config/checkstyle/checkstyle.xml` | A class name ends in a banned suffix, Javadoc is outside `..api..`, a `TODO` has no issue number, or a comment is a banner |
+| `test` | ArchUnit on the classes of every source set in the module: nothing outside `..client.render..` uses `GuiGraphics`, and nothing outside `..client..` uses our client classes. ArchUnit on the module's main classes: our `..api..` uses only `..api..` and the libraries in [CODE_STYLE.md](docs/CODE_STYLE.md#boundaries). In `common`, also the JUnit 5 tests in `common/src/test`, and ArchUnit on `common`'s main classes: they use only `common` and those libraries | A test fails |
+| `:common:pitest` | PIT mutation testing on `common`, without the ArchUnit tests. The report is in `common/build/reports/pitest/` | Fewer than 80% of mutants are killed, or PIT finds nothing to mutate |
+| `:neoforge:runGameTest` | NeoForge GameTest server with the tests in `neoforge/src/gametest` and the shared ones in `common/src/gametest` | A required GameTest fails |
+| `:fabric:runGameTest` | Fabric API GameTest server with the tests in `fabric/src/gametest` and the shared ones in `common/src/gametest` | A required GameTest fails |
 | `:common:jmh` | JMH benchmarks in `common/src/benchmarks`, with the GC profiler | Never. Read time per operation from `ns/op` and allocations per operation from `gc.alloc.rate.norm` |
 
 `:common:jmh` takes JMH options through `--args`. For example, `./gradlew :common:jmh --args="PlatformBenchmark -f 1"` runs one benchmark class in one fork. `--args` replaces the default `-prof gc`, so add it back if you need allocations.

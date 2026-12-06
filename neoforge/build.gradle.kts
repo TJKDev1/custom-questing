@@ -46,12 +46,12 @@ val commonGametestJava = configurations.create("commonGametestJava") { isCanBeCo
 dependencies {
     compileOnly(project(":common"))
     compileOnly(project(":common-exp"))
+    testImplementation(testFixtures(project(":common")))
     commonJava(project(":common", "commonJava"))
     commonJava(project(":common-exp", "commonJava"))
     commonResources(project(":common", "commonResources"))
     commonResources(project(":common-exp", "commonResources"))
     commonGametestJava(project(":common", "commonGametestJava"))
-    "gametestCompileOnly"(libs.jspecify)
 }
 
 tasks.compileJava { source(commonJava) }
