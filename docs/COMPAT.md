@@ -194,7 +194,7 @@ Loaders are the ones with a Minecraft 1.21.1 build on Modrinth, checked 2026-12-
 | JEI | NeoForge, Fabric | `RecipeViewerBridge` |
 | REI | NeoForge, Fabric | `RecipeViewerBridge` |
 | EMI | NeoForge, Fabric | `RecipeViewerBridge` |
-| Ponder | Ships with Create; check standalone builds | Link scheme; "hold to ponder" on items in the book; `ponder` task if [the hook exists](DESIGN.md#open-decisions) |
+| Ponder | NeoForge, inside Create 6. Fabric only inside another mod | Link scheme; "hold to ponder" on items in the book; `ponder` task pending [the open decision](DESIGN.md#open-decisions). See [Ponder](#ponder) |
 | Patchouli | NeoForge, Fabric | Link scheme |
 | GuideME | NeoForge | Link scheme |
 | Modonomicon | NeoForge, Fabric | Link scheme; `guide_read` counter task, because Modonomicon tracks read entries; a Modonomicon unlock condition that checks quest completion |
@@ -244,6 +244,61 @@ Loaders are the ones with a Minecraft 1.21.1 build on Modrinth, checked 2026-12-
 | Mod Menu | Fabric | Config screen entry. NeoForge has one built in |
 
 Each tier-3 row needs a check of the mod's API for the pinned version before work starts. The descriptions above are what we want; the mod may not expose all of it.
+
+## Ponder
+
+Checked on 2026-12-06 against the `mc1.21.1/dev` branch of [Creators-of-Create/Ponder](https://github.com/Creators-of-Create/Ponder) at commit `43a97d7`, and with `javap` on the published `ponder-neoforge` jars 1.0.82 and 1.0.92. Every class and method named below has the same public signature in both jars.
+
+### Versions and distribution
+
+| Fact | Value |
+|---|---|
+| Artifacts | `net.createmod.ponder:ponder-common`, `ponder-neoforge` and `ponder-fabric` on `https://maven.createmod.net`, versioned `1.0.N+mc1.21.1`. The newest is 1.0.92, published 2026-11-14 |
+| Mod | Id `ponder`, MIT license. Requires Flywheel `[1.0.0,2.0)`. The NeoForge build requires NeoForge 21.1.206 or later |
+| Create 6.0.10 | The newest release on Modrinth. Bundles `ponder-neoforge` 1.0.82 as jar-in-jar, with the range `[1.0.82+mc1.21.1,)`. Create's `mc1.21.1/dev` branch, version 6.0.11, bundles 1.0.92 |
+| Standalone | Not published as its own project on Modrinth or CurseForge. Players get Ponder inside a mod that bundles it |
+| Fabric | `ponder-fabric` is on Maven, but Create has no Fabric build for 1.21.1. The newest Create Fabric release on Modrinth, 6.0.8.1, is for 1.20.1 |
+
+The integration compiles against `ponder-common` 1.0.82, the oldest version Create 6.0.10 accepts.
+
+### Scene completion
+
+Ponder has no event, callback or API method that reports a finished scene. `PonderScene.isFinished()` turns true when the scene's instruction schedule is empty, or when the scene reaches the instruction that `SceneBuilder.markAsFinished()` adds. Its Javadoc says this only makes the "next scene" button flash, and `PonderUI` is the only reader.
+
+The state is readable through public methods, so the `ponder` task needs no upstream change. On each client tick, if `Minecraft.screen` is a `PonderUI`, the client reads `getActiveScene()`, then `getId()`, `isFinished()`, `getCurrentTime()` and `getTotalTime()` on that scene. When a scene goes from unfinished to finished, the client sends its id to the server.
+
+What limits the task:
+
+- Clicking the end of the progress bar calls `PonderUI.seekToTime(getTotalTime())`, which ticks the scene to the end at once and sets it finished. `isFinished()` can't tell watching from skipping. Otherwise a scene advances at most one tick per client tick, so a jump of more than one in `getCurrentTime()` between two client ticks is a seek.
+- Completion is known only on the client, so a modified client can complete a `ponder` task. The scene registry is client-side as well: `PonderCommand` passes the id of `/ponder <id>` to the client unchecked, and the server can't validate a scene id.
+
+If we later want an event instead of polling, the smallest upstream change is a static callback list on `PonderUI`, shaped like the existing `PonderTooltipHandler.registerHoveredPonderStackCallback`, that `PonderUI.tick()` calls the first time the active scene reports `isFinished()`.
+
+### Hold to ponder
+
+`PonderTooltipHandler.addToTooltip(List<Component>, ItemStack)` inserts the line "Hold [W] to Ponder" (key `ponder.ui.hold_to_ponder`) as the second tooltip line of any item that has scenes. Ponder calls it from NeoForge's `ItemTooltipEvent` and from Fabric API's `ItemTooltipCallback`. Both fire at the end of `ItemStack.getTooltipLines`.
+
+That call also advances the hold. `PonderTooltipHandler.tick()` runs each client tick but only marks a tick as due, and the next `addToTooltip` does the work. It reads the key with `InputConstants.isKeyDown`, not from key events, so it works in any open screen. When the hold completes, it opens `PonderUI.of(stack)` with `ScreenOpener.transitionTo`.
+
+The tooltip border color comes from `PonderTooltipHandler.handleTooltipColor(ItemStack)`, which compares the stack by identity with the one last passed to `addToTooltip`. NeoForge applies the color through `RenderTooltipEvent.Color`, which only knows the stack when the tooltip is drawn with `GuiGraphics.renderTooltip(Font, ItemStack, int, int)`. Fabric applies it with mixins on that same method and on `AbstractContainerScreen.renderTooltip`.
+
+The prompt works on items in our screen if the screen:
+
+- draws item tooltips with `GuiGraphics.renderTooltip(Font, ItemStack, int, int)`,
+- keeps one `ItemStack` instance per displayed item instead of copying it each frame,
+- builds the tooltip lines every frame instead of caching them, because the hold only advances inside `addToTooltip`.
+
+Ponder doesn't check for a focused text field. Holding W while typing in the book's search box, with the mouse over an item that has scenes, opens Ponder.
+
+From Ponder, the back button and Backspace return to our screen through `ScreenOpener`'s history. Escape closes both.
+
+### Opening a scene from a link
+
+Ponder groups scenes by the item they're about. `PonderUI.of(ResourceLocation)` and the `/ponder <id>` command take that item id and open all its scenes, starting at the first. A scene has its own id, `<namespace>:<name>`, set by `SceneBuilder.title(String, String)`.
+
+The `<ponder:...>` payload is an item id, as in Ponder's command. The link scheme makes the calls `SimplePonderActions.openPonder` makes: `PonderIndex.getSceneAccess().doScenesExistForId(id)`, then `ScreenOpener.transitionTo(PonderUI.of(id))`. `SceneRegistryAccess.getRegisteredEntries()` lists the item ids for editor autocomplete.
+
+No public method opens one scene by its scene id. `PonderUI.of(ItemStack, PonderTag)` opens an item's scenes at the first one with that tag. The `PonderUI(List<PonderScene>)` constructor is protected, so a subclass can open a filtered list: `PonderIndex.getSceneAccess().compile(id)`, keeping the scenes whose `getId()` matches.
 
 ## Coverage report
 

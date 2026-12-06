@@ -355,7 +355,7 @@ Official addons are built while their parts of the API are still experimental. E
 ## Open decisions
 
 - **Maven host** for the API artifact. The mod id is `customquesting` and the Maven group is `io.github.tjkdev1.customquesting`.
-- **Ponder completion hook.** Find out whether Ponder exposes scene completion. If not, decide between dropping the `ponder` task and contributing the hook upstream. Part of milestone 0.
+- **`ponder` task.** Ponder has no completion event, but the client can read completion through public methods; see [COMPAT.md](COMPAT.md#scene-completion). Decide whether a task that the client reports is acceptable, given that a modified client can complete it, and whether a scene skipped to the end counts.
 - **Editor UI framework** for the web editor.
 - **Desktop wrapper** for the editor app.
 - **Editor site domain**, which the security rules in [EDITORS.md](EDITORS.md#security) name as a trusted origin.
