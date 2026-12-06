@@ -6,7 +6,10 @@
   "license": "LGPL-3.0-only",
   "environment": "*",
   "entrypoints": {
-    "fabric-gametest": ["io.github.tjkdev1.customquesting.fabric.PlatformGameTest"]
+    "fabric-gametest": [
+      "io.github.tjkdev1.customquesting.fabric.PlatformGameTest",
+      "io.github.tjkdev1.customquesting.fabric.CriterionTaskGameTest"
+    ]
   },
   "depends": {
     "customquesting": "*",
