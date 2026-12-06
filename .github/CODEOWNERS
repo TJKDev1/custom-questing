@@ -12,6 +12,7 @@
 **/benchmarks/          @TJKDev1
 /CONTRIBUTING.md        @TJKDev1
 /commitlint.config.mjs  @TJKDev1
+/commitlint.dependabot.config.mjs @TJKDev1
 /scripts/check_guardrails.py @TJKDev1
 /scripts/review_pr.py   @TJKDev1
 **/.claude/              @TJKDev1
