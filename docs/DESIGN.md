@@ -31,7 +31,7 @@ The users are pack authors, so the version is the one content packs use. Modrint
 1.20.1 lists 7,429 packs but runs on legacy Forge and pre-component item NBT. Supporting it would mean a third loader and a second item format.
 
 ```
-common/        game logic and API; vanilla, DFU, JSpecify, fastutil and SLF4J only
+common/        game logic and API; vanilla, DFU, JSpecify, JetBrains annotations, fastutil and SLF4J only
 common-exp/    experimental features; see RELEASES.md
 neoforge/      ModDevGradle; event wiring
 fabric/        Fabric Loom; event wiring
@@ -356,7 +356,7 @@ A theme JSON sets nine-slice panel textures, node shapes, dependency line styles
 
 [COMPAT.md](COMPAT.md) lists every integration and the abstraction it implements.
 
-Each integration is its own Gradle subproject in `compat/<modid>/`, compiled against that mod and against `common`. Integrations that work through a cross-loader API, like JEI's, build once for both loaders; the rest have a NeoForge or Fabric source set. Each has one descriptor class, which the core loads by name only after confirming the mod is present. Nothing outside `compat/<modid>/` references the mod, so a missing optional mod can never cause `NoClassDefFoundError`. ArchUnit enforces this in every module; see [CODE_STYLE.md](CODE_STYLE.md#boundaries).
+Each integration is its own Gradle subproject in `compat/<modid>/`, compiled against that mod and against `common`. Integrations that work through a cross-loader API, like JEI's, build once for both loaders; the rest have a NeoForge or Fabric source set. Each has one descriptor class, which the core loads by name only after confirming the mod is present. Nothing outside `compat/<modid>/` references the mod, so a missing optional mod can never cause `NoClassDefFoundError`. From the first compat module on, ArchUnit enforces this in every module; see [CODE_STYLE.md](CODE_STYLE.md#boundaries).
 
 ## API
 
