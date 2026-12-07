@@ -10,6 +10,7 @@ VALE_OFF_ALLOWED = {"docs/DOCS_STYLE.md"}
 BANNED_HEADINGS = {"overview", "introduction", "summary", "conclusion", "in summary", "in conclusion"}
 HEADING = re.compile(r"^(#{1,6}) (.+)$")
 LINK = re.compile(r"\]\(([^)\s#]*)(?:#([^)\s]+))?\)")
+VALE_OFF = re.compile(r"<!--\s*vale\s+(?:off\b|[\w.\[\]\"']+\s*=\s*no\b)", re.IGNORECASE)
 
 
 def slug(heading: str) -> str:
@@ -41,8 +42,8 @@ def main() -> int:
         text = path.read_text(encoding="utf-8")
         if text.count("\n") > MAX_LINES:
             errors.append(f"{name}: over {MAX_LINES} lines; split it by reader task")
-        if "<!-- vale off -->" in text and name not in VALE_OFF_ALLOWED:
-            errors.append(f"{name}: '<!-- vale off -->' is only allowed in {sorted(VALE_OFF_ALLOWED)}")
+        if VALE_OFF.search(text) and name not in VALE_OFF_ALLOWED:
+            errors.append(f"{name}: Vale comments that turn rules off are only allowed in {sorted(VALE_OFF_ALLOWED)}")
         for number, level, heading in headings_outside_code(text):
             if len(level) > 3:
                 errors.append(f"{name}:{number}: heading deeper than ###")

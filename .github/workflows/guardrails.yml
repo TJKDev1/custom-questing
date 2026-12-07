@@ -1,7 +1,7 @@
 name: guardrails
 # pull_request_target runs this file and the checker as they are on the base branch, so a PR can't edit its own
-# check. It uses the base branch's current tip, so newer CODEOWNERS rules apply to older PRs. The job never runs code
-# from the PR: it only reads the names of the files the PR changes.
+# check. It uses the base branch's current tip, so newer CODEOWNERS rules apply to older PRs. No job runs code from
+# the PR: the jobs that look at its files read their names and contents from git objects.
 on:
   pull_request_target:
     types: [opened, synchronize, reopened, edited, labeled, unlabeled]
@@ -82,3 +82,47 @@ jobs:
           NUMBER: ${{ github.event.pull_request.number }}
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: python3 -I scripts/dev_status.py gate "$NUMBER" "$HEAD"
+
+  # Counts suppressions at the merge base and the head, from git objects. See scripts/count_suppressions.py.
+  suppressions:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NUMBER: ${{ github.event.pull_request.number }}
+      BASE_REF: ${{ github.event.pull_request.base.ref }}
+      HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch the PR head without checking it out
+        run: git fetch -q origin "pull/$NUMBER/head"
+      - name: Record the owner's approval of this commit's suppressions
+        if: >-
+          github.event.action == 'labeled' &&
+          github.event.label.name == 'allow-suppression' &&
+          github.event.sender.login == github.repository_owner
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f state=success -f context=suppression-approval \
+            -f description="Suppressions allowed by the owner for this commit"
+      - name: Revoke the approval when the owner removes the label
+        if: >-
+          github.event.action == 'unlabeled' &&
+          github.event.label.name == 'allow-suppression'
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD" -f state=failure -f context=suppression-approval \
+            -f description="Approval revoked: the allow-suppression label was removed"
+      - name: Remove the label after new commits, so it shows the current state
+        if: github.event.action == 'synchronize'
+        run: gh pr edit "$NUMBER" -R "$GITHUB_REPOSITORY" --remove-label allow-suppression || true
+      - name: Compare the suppression count with the merge base
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD/status" \
+            --jq '[.statuses[] | select(.context == "suppression-approval")][0].state // "none"')
+          if [ "${{ github.event.action }}" = "synchronize" ]; then LABELS=""; fi
+          base=$(git merge-base "origin/$BASE_REF" "$HEAD")
+          python3 -I scripts/count_suppressions.py "$base" "$HEAD" "$state" "$LABELS"

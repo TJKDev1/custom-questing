@@ -7,7 +7,7 @@ Three tools enforce these rules on every PR:
 | Tool | Checks |
 |---|---|
 | Vale (`.vale.ini`, `.vale/styles/CQ/`) | The word rules, in Markdown, Java and TypeScript comments, commit messages and the PR description |
-| `scripts/check_docs.py` | Heading depth, page length, intro and summary sections, `vale off` outside this file, links to missing files and headings |
+| `scripts/check_docs.py` | Heading depth, page length, intro and summary sections, Vale comments that turn rules off outside this file, links to missing files and headings |
 | commitlint | Conventional Commit format and scopes |
 
 The rest is checked in review. Before pushing, run `vale docs/ README.md CONTRIBUTING.md CLAUDE.md common common-exp neoforge fabric editor` and `python scripts/check_docs.py`.
