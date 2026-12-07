@@ -20,7 +20,7 @@ final class EditorSocket {
     static final int UNSUPPORTED_DATA = 1003;
     static final int MESSAGE_TOO_BIG = 1009;
 
-    // Larger than any quest file the editor sends in one message; see the size limit in docs/EDITORS.md#security.
+    // A message carries one edit or one quest file, which stays far below this.
     static final int MAX_PAYLOAD = 1 << 20;
 
     // Control frames carry at most 125 bytes; RFC 6455, section 5.5.
@@ -53,7 +53,9 @@ final class EditorSocket {
                 close(out, PROTOCOL_ERROR);
                 return;
             }
-            if (length > MAX_PAYLOAD) {
+            // Checked before reading the payload, so a message over the limit is never buffered.
+            long buffered = opcode == CONTINUATION && message != null ? message.size() : 0;
+            if (buffered + length > MAX_PAYLOAD) {
                 close(out, MESSAGE_TOO_BIG);
                 return;
             }
@@ -75,10 +77,6 @@ final class EditorSocket {
                     if (message == null) {
                         message = new ByteArrayOutputStream();
                     }
-                    if (message.size() + payload.length > MAX_PAYLOAD) {
-                        close(out, MESSAGE_TOO_BIG);
-                        return;
-                    }
                     message.write(payload);
                     if (fin) {
                         write(out, TEXT, message.toByteArray());
@@ -87,8 +85,9 @@ final class EditorSocket {
                 }
                 case PING -> write(out, PONG, payload);
                 case PONG -> {}
+                // A close payload is empty or starts with a two-byte status code; RFC 6455, section 5.5.1.
                 case CLOSE -> {
-                    close(out, NORMAL_CLOSURE);
+                    close(out, payload.length == 1 ? PROTOCOL_ERROR : NORMAL_CLOSURE);
                     return;
                 }
                 // The editor protocol is JSON text.
@@ -129,7 +128,7 @@ final class EditorSocket {
     private static int readByte(InputStream in) throws IOException {
         int next = in.read();
         if (next < 0) {
-            throw new EOFException("Connection closed between frames");
+            throw new EOFException("Connection closed");
         }
         return next;
     }

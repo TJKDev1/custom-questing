@@ -148,6 +148,19 @@ class EditorSocketTest {
     }
 
     @Test
+    void closesWhenAContinuationWouldCrossTheLimitBeforeReadingIt() throws IOException {
+        assertClosedWith(
+                EditorSocket.MESSAGE_TOO_BIG,
+                frame(EditorSocket.TEXT, new byte[10]),
+                header(0x80 | EditorSocket.CONTINUATION, EditorSocket.MAX_PAYLOAD - 9L));
+    }
+
+    @Test
+    void closesOnACloseFrameWithAOneBytePayload() throws IOException {
+        assertClosedWith(EditorSocket.PROTOCOL_ERROR, frame(0x80 | EditorSocket.CLOSE, new byte[] {0x03}));
+    }
+
+    @Test
     void closesOnBinaryMessages() throws IOException {
         assertClosedWith(EditorSocket.UNSUPPORTED_DATA, frame(0x80 | EditorSocket.BINARY, new byte[] {1}));
     }
