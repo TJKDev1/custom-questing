@@ -46,10 +46,10 @@ Every package has `package-info.java` with `@NullMarked` (JSpecify). Anything th
 
 Enforced by ArchUnit tests in every module:
 
-- `common` imports only Java, vanilla Minecraft, DFU, JSpecify, fastutil and SLF4J. Never a loader, never a compat mod.
+- `common` imports only Java, vanilla Minecraft, DFU, JSpecify, JetBrains annotations, fastutil and SLF4J. Never a loader, never a compat mod.
 - `..api..` imports only `..api..` and the same list.
 - `common` never imports `common-exp`. Experimental code may import stable code. See [RELEASES.md](RELEASES.md#stable-and-experimental-features).
-- Only classes in `compat/<modid>/` reference `<modid>`'s packages. The core reaches a compat module only by loading its descriptor class by name, after checking the mod is present; no other class names it. That makes "only after the guard" structural instead of a rule to remember.
+- Only classes in `compat/<modid>/` reference `<modid>`'s packages. The core reaches a compat module only by loading its descriptor class by name, after checking the mod is present; no other class names it. That makes "only after the guard" structural instead of a rule to remember. No ArchUnit test checks this yet: the PR that adds the first `compat/<modid>/` module adds the test.
 - Client-only classes live under `..client..`. Nothing outside `..client..` imports them, so dedicated servers never load them.
 
 ### Naming
@@ -129,7 +129,7 @@ SLF4J, one logger per class. `error` means a person has to act. `warn` means som
 
 ### API
 
-Everything public in `..api..` is the API that addons build on. Public classes elsewhere are internal, even though Java lets addons reach them.
+Everything public in `..api..`, meaning `io.github.tjkdev1.customquesting.api` and its subpackages, is the API that addons build on. Public classes elsewhere are internal, even though Java lets addons reach them.
 
 - **Frozen or experimental.** Frozen parts don't break within a major version; see [DESIGN.md](DESIGN.md#api). Everything else carries `@ApiStatus.Experimental` from JetBrains annotations, a compile-only dependency.
 - **No speculative API.** An API type merges only with a user in the same PR or an open PR: the core, an official addon, or an integration.

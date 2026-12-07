@@ -19,9 +19,13 @@ val bannedMockingGroups = setOf(
     "org.jmock",
 )
 
-// As an input, the directories make the test task depend on every source set's compile task; a systemProperty string doesn't.
-class ModuleClasses(@get:Classpath val classesDirs: FileCollection) : CommandLineArgumentProvider {
-    override fun asArguments() = listOf("-Dcustomquesting.moduleClasses=${classesDirs.asPath}")
+// As an input, the directories make the test task depend on their compile tasks, and the build cache key leaves out
+// their absolute paths. A systemProperty string does neither.
+class ClassesProperty(
+    @get:Input val property: String,
+    @get:Classpath val classesDirs: FileCollection,
+) : CommandLineArgumentProvider {
+    override fun asArguments() = listOf("-D$property=${classesDirs.asPath}")
 }
 
 subprojects {
@@ -59,9 +63,11 @@ subprojects {
         }
     }
 
-    // NullAway needs @NullMarked on every package, in every source set.
+    // NullAway needs @NullMarked on every package, in every source set. API types that aren't frozen carry
+    // @ApiStatus.Experimental, and the loaders compile common's sources.
     the<SourceSetContainer>().configureEach {
         dependencies.add(compileOnlyConfigurationName, rootProject.libs.jspecify)
+        dependencies.add(compileOnlyConfigurationName, rootProject.libs.jetbrains.annotations)
     }
 
     extensions.configure<JavaPluginExtension> {
@@ -98,7 +104,10 @@ subprojects {
         // Loom points log4j at logs/ in the working directory; keep that out of the source tree.
         workingDir = temporaryDir
         val sourceSets = project.the<SourceSetContainer>()
-        systemProperty("customquesting.mainClasses", sourceSets["main"].output.classesDirs.asPath)
-        jvmArgumentProviders.add(ModuleClasses(project.files(project.provider { sourceSets.map { it.output.classesDirs } })))
+        jvmArgumentProviders.add(ClassesProperty("customquesting.mainClasses", sourceSets["main"].output.classesDirs))
+        jvmArgumentProviders.add(ClassesProperty(
+            "customquesting.moduleClasses",
+            project.files(project.provider { sourceSets.map { it.output.classesDirs } }),
+        ))
     }
 }

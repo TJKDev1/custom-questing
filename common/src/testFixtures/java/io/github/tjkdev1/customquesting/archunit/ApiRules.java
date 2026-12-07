@@ -10,7 +10,13 @@ import java.util.stream.Stream;
 // Run on main classes only: tests of API types depend on JUnit by design.
 public final class ApiRules {
     static final String[] ALLOWED_LIBRARIES = {
-        "java..", "net.minecraft..", "com.mojang..", "org.jspecify..", "it.unimi.dsi.fastutil..", "org.slf4j.."
+        "java..",
+        "net.minecraft..",
+        "com.mojang..",
+        "org.jspecify..",
+        "org.jetbrains.annotations",
+        "it.unimi.dsi.fastutil..",
+        "org.slf4j.."
     };
 
     private static final String API = "io.github.tjkdev1.customquesting..api..";

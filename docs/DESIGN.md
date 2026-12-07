@@ -31,7 +31,7 @@ The users are pack authors, so the version is the one content packs use. Modrint
 1.20.1 lists 7,429 packs but runs on legacy Forge and pre-component item NBT. Supporting it would mean a third loader and a second item format.
 
 ```
-common/        game logic and API; vanilla, DFU, JSpecify, fastutil and SLF4J only
+common/        game logic and API; vanilla, DFU, JSpecify, JetBrains annotations, fastutil and SLF4J only
 common-exp/    experimental features; see RELEASES.md
 neoforge/      ModDevGradle; event wiring
 fabric/        Fabric Loom; event wiring

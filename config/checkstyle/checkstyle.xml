@@ -9,7 +9,7 @@
 
     <module name="SuppressionSingleFilter">
         <property name="id" value="javadocOutsideApi"/>
-        <property name="files" value="[\\/]api[\\/]"/>
+        <property name="files" value="[\\/]src[\\/][^\\/]+[\\/]java[\\/]io[\\/]github[\\/]tjkdev1[\\/]customquesting[\\/]api[\\/]"/>
     </module>
 
     <module name="RegexpSingleline">
@@ -20,7 +20,7 @@
 
     <module name="RegexpSingleline">
         <property name="id" value="bannerComment"/>
-        <property name="format" value="^\s*(//|/\*|\*).*?([-=*#~_+/])\2{3,}"/>
+        <property name="format" value="^\s*(//|/\*|\*).*?([-=*#~_+/])\2{2,}"/>
         <property name="message" value="Banner comment. Delete it; split the class if it needs sections. See docs/CODE_STYLE.md#comments."/>
     </module>
 
