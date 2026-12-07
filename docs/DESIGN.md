@@ -1,6 +1,6 @@
 # Design
 
-Status: draft. Nothing is built yet. This file records decisions and the reason for each. A PR that changes a decision updates this file in the same PR.
+Status: draft. [Milestone 0](RELEASES.md#milestone-0-spikes) is in progress on `dev`, and nothing is released yet. This file records decisions and the reason for each. A PR that changes a decision updates this file in the same PR.
 
 | File | Covers |
 |---|---|

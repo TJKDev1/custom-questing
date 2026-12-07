@@ -4,7 +4,7 @@
 
 A quest book mod for NeoForge and Fabric modpacks. Quests are JSON files you can edit and preview in a browser without launching the game. Items in quests open their recipes in JEI, REI or EMI, and their Ponder scenes if Ponder is installed.
 
-Nothing is built yet. Start with [docs/DESIGN.md](docs/DESIGN.md).
+Nothing is released yet. [Milestone 0](docs/RELEASES.md#milestone-0-spikes) is in progress on the `dev` branch. Start with [docs/DESIGN.md](docs/DESIGN.md).
 
 - [Design](docs/DESIGN.md)
 - [Features](docs/FEATURES.md)
