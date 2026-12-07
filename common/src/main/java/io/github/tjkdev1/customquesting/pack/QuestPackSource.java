@@ -42,7 +42,11 @@ public final class QuestPackSource implements RepositorySource {
     private final Path folder;
 
     public QuestPackSource(Path configDirectory) {
-        this.folder = configDirectory.resolve(CustomQuesting.MOD_ID).resolve("pack");
+        this.folder = folder(configDirectory);
+    }
+
+    public static Path folder(Path configDirectory) {
+        return configDirectory.resolve(CustomQuesting.MOD_ID).resolve("pack");
     }
 
     @Override

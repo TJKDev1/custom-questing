@@ -1,14 +1,20 @@
 package io.github.tjkdev1.customquesting.neoforge;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
+import io.github.tjkdev1.customquesting.pack.QuestFiles;
 import io.github.tjkdev1.customquesting.pack.QuestPackSource;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
+import net.neoforged.neoforge.event.AddReloadListenerEvent;
 
 @Mod(CustomQuesting.MOD_ID)
 public final class CustomQuestingNeoForge {
+    // One per game: every data pack load goes through it.
+    public static final QuestFiles QUEST_FILES = new QuestFiles(FMLPaths.CONFIGDIR.get());
+
     public CustomQuestingNeoForge(IEventBus modBus) {
         CustomQuesting.init();
         // Fires for the server's data packs and the client's resource packs; the same folder serves both. The trusted
@@ -19,5 +25,6 @@ public final class CustomQuestingNeoForge {
                 event.addRepositorySource(new QuestPackSource(FMLPaths.CONFIGDIR.get()));
             }
         });
+        NeoForge.EVENT_BUS.addListener(AddReloadListenerEvent.class, event -> event.addListener(QUEST_FILES));
     }
 }
