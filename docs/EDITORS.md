@@ -85,10 +85,10 @@ Live sync and editor plugins are the two places where the mod accepts input from
 
 **Local editor server:**
 
-- Listens on 127.0.0.1 only, on a random port, while the editor session is open.
-- The session token is passed in the URL fragment, which browsers never send to servers or put in logs. Every connection must present it. The token dies when the session closes or the game exits.
-- Rejects requests whose `Host` isn't `127.0.0.1:<port>` or `localhost:<port>`. This blocks DNS rebinding.
-- Rejects requests whose `Origin` isn't the hosted editor or the local server itself, so other web pages can't reach it.
+- Listens on 127.0.0.1 only, while the editor session is open, on a port drawn with `SecureRandom` from 49152 to 65535. The operating system's own choice isn't random: Windows hands out ports in order.
+- The session token, 32 random bytes, is passed in the URL fragment, which browsers never send to servers or put in logs. The editor page hands it to the WebSocket as the `token` query parameter, because a browser's WebSocket constructor can't set headers. The server compares it with `MessageDigest.isEqual`, whose time doesn't depend on where the first differing byte is. The token dies when the session closes or the game exits.
+- Rejects requests whose `Host` isn't `127.0.0.1:<port>` or `localhost:<port>`, with status 421. This blocks DNS rebinding.
+- Rejects WebSocket handshakes whose `Origin` is missing or isn't the hosted editor or the local server itself, with status 403, so other web pages can't reach it. Browsers always send `Origin` with a WebSocket handshake. Until the [editor site's domain](DESIGN.md#open-decisions) is decided, only the local server's own origin is allowed: `EditorServer.start` takes the hosted origins, and nothing passes one yet.
 
 **Edits that grant power need a confirmation in game.** A live edit that adds or changes a `command` reward, a `loot_table` reward, or an item reward above the stack size is held until the editing player confirms it in the game client. A compromised hosted site can propose such an edit but can't apply it.
 
@@ -104,4 +104,51 @@ Live sync and editor plugins are the two places where the mod accepts input from
 - A pack's plugins are listed and need the user's approval the first time that pack is opened. The desktop app applies the same rules.
 - Plugins run only in the web editor. In game, types from a plugin are edited through their schema forms.
 
-Milestone 0 confirms that a local WebSocket server works from the game client on both loaders, and how browsers' local network access prompts treat a hosted page connecting to it.
+## Local editor server spike
+
+Milestone 0 result, from [issue #10](https://github.com/TJKDev1/custom-questing/issues/10). The code is in `common-exp/src/main/java/io/github/tjkdev1/customquesting/client/livesync/`.
+
+### Server
+
+The server is a `java.net.ServerSocket` with a virtual thread per connection, and our own HTTP request reading, handshake and RFC 6455 framing: five classes, about 530 lines. The alternatives the game already ships:
+
+| Option | Result |
+|---|---|
+| Netty's HTTP codec | Minecraft 1.21.1 ships `netty-buffer`, `netty-codec`, `netty-common`, `netty-handler`, `netty-resolver` and `netty-transport` 4.1.97, but not `netty-codec-http`, which holds the HTTP and WebSocket handlers. NeoForge 21.1.268 and Fabric Loader 0.20.1 add none. Checked in the 1.21.1 version manifest and NeoForge's Gradle module metadata |
+| `com.sun.net.httpserver` | `sun.net.httpserver.ExchangeImpl.sendResponseHeaders` in JDK 21 treats status 101 as a response without a body and closes the exchange, so the connection can't carry WebSocket frames. It's also in the `jdk.httpserver` module, which a trimmed Java runtime can leave out |
+| `java.net.ServerSocket` | In `java.base`, so every Java 21 runtime has it. Chosen |
+
+The spike echoes text messages, joined from their fragments. It closes the connection with code 1003 on binary messages, and with 1009 when a frame would take a message past 1 MiB, before reading that frame. Text isn't checked for valid UTF-8 yet, which RFC 6455 asks for with code 1007.
+
+Its threads are virtual threads, which never keep the JVM running, so the game exits with a session open and the operating system frees the port. Nothing starts the server on a dedicated server: only the client entrypoints register the command.
+
+A connection gets 10 seconds in total for its handshake, then it's closed. There's no limit on how many connections can wait for their handshake at once: anything that reaches 127.0.0.1 can open many, each holding a virtual thread for up to 10 seconds.
+
+### Commands
+
+The spike's client command is `/customquesting-editor open` and `close`, registered only in development runs. It prints the address and token in chat, and the client copies chat to `logs/latest.log`. The live sync command opens the browser instead and prints neither.
+
+It has its own root because Fabric API runs a command on the client when its first word is a client command's root, and passes it to the server only on an unknown command or a parse error (`ClientCommandInternals.isIgnoredException` in `fabric-command-api-v2` 2.2.28). Brigadier 1.3.10 throws its unknown argument error for a known root with an unknown subcommand, so with a client `/customquesting` root, Fabric would show that error for `/customquesting reload` instead of sending it. This follows from the sources and a Brigadier test; it wasn't run in game. NeoForge passes unknown arguments to the server (`ClientCommandHandler.runCommand`). So `/customquesting editor open` and `/customquesting editor export` can't be client commands under the server's root on Fabric without forwarding the server's subcommands. Milestone 1 picks the names.
+
+### Verified
+
+| Check | How |
+|---|---|
+| Each wrong `Host`, `Origin` and token is rejected, and each accepted form passes | `EditorHandshakeTest` |
+| Binds 127.0.0.1 only; nothing answers on the machine's network address | `EditorServerTest` |
+| The port comes from 49152 to 65535, and a taken port is skipped | `EditorServerTest` |
+| Framing: masking, length fields, control frames, size limit | `EditorSocketTest`, and the JDK's `java.net.http.WebSocket` client against the real server |
+| Open, close, and exit with a session open, on both loaders | Development clients for NeoForge 21.1.268 and for Fabric Loader 0.20.1 with Fabric API 0.116.19, with the command typed in game |
+| A scripted client from allowed and disallowed origins, in game on both loaders | Node 26's `WebSocket` with the server's own origin, in both host forms: echo. With `https://evil.example`, no `Origin` or a wrong token: refused. Raw requests: 101 when valid, 421 for `Host: rebind.example:<port>` and for a host without the port, 403 for a wrong or missing `Origin` or token |
+
+### Browsers
+
+Unverified: no browser ran against the server. A static test page on another origin in current Chrome, Firefox and Edge is left to [issue #132](https://github.com/TJKDev1/custom-questing/issues/132). From the vendors' documentation:
+
+| Browser | A hosted `https://` page opening `ws://127.0.0.1:<port>` |
+|---|---|
+| Chrome | Since Chrome 147, WebSocket connections to local addresses trigger the Local Network Access prompt ([release notes](https://developer.chrome.com/release-notes/147)). From a public site to loopback this is the `loopback-network` permission. It's denied without a prompt on an `http://` top-level page. `ws://` to a loopback IP literal or `localhost` is exempt from mixed content blocking. A page served from loopback connecting to loopback isn't checked ([guide](https://developer.chrome.com/docs/modern-web-guidance/guides/security/local-network-access)) |
+| Edge | Built on Chromium, so expected to behave as Chrome. No Edge documentation found |
+| Firefox | Since Firefox 154, a site opening a WebSocket to a device on the local network asks for permission first ([release notes](https://www.firefox.com/en-US/firefox/154.0/releasenotes/), [bug 2042339](https://bugzilla.mozilla.org/show_bug.cgi?id=2042339)). Whether loopback counts as the local network there, and from which version the prompts are on for everyone, isn't confirmed |
+
+So the hosted editor must be served over `https://`, address the server as `127.0.0.1` or `localhost`, and expect a permission prompt in Chrome and Edge. Chrome's guide advises opening the connection from a user action instead of on page load. The editor served by the game client is on loopback itself, so it gets no prompt.
