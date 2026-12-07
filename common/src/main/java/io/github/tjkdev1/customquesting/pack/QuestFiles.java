@@ -90,7 +90,11 @@ public final class QuestFiles extends SimplePreparableReloadListener<QuestFiles.
                 changed.add(path);
             }
         });
-        List<PackResources> packs = resources.listPacks().toList().reversed();
+        List<Layer> layers = resources
+                .listPacks()
+                .map(pack -> new Layer(pack, filter(pack)))
+                .toList()
+                .reversed();
         Map<ResourceLocation, String> updated = new HashMap<>(files);
         for (Path path : changed) {
             ResourceLocation id = fileId(path);
@@ -98,7 +102,7 @@ public final class QuestFiles extends SimplePreparableReloadListener<QuestFiles.
                 LOGGER.warn("Skipped {}: its path isn't a valid resource location", path);
                 continue;
             }
-            Optional<String> text = findTopmost(packs, id);
+            Optional<String> text = findTopmost(layers, id);
             if (text.isPresent()) {
                 updated.put(id, text.get());
             } else {
@@ -172,29 +176,26 @@ public final class QuestFiles extends SimplePreparableReloadListener<QuestFiles.
         return ResourceLocation.tryBuild(relative.getName(0).toString(), path);
     }
 
-    private static Optional<String> findTopmost(List<PackResources> packs, ResourceLocation id) {
-        for (PackResources pack : packs) {
-            IoSupplier<InputStream> resource = pack.getResource(PackType.SERVER_DATA, id);
+    private static Optional<String> findTopmost(List<Layer> layers, ResourceLocation id) {
+        for (Layer layer : layers) {
+            IoSupplier<InputStream> resource = layer.pack().getResource(PackType.SERVER_DATA, id);
             if (resource != null) {
                 return read(id, resource);
             }
-            if (filters(pack, id)) {
+            if (layer.filters(id)) {
                 return Optional.empty();
             }
         }
         return Optional.empty();
     }
 
-    // The same test MultiPackResourceManager makes: any pattern matches the namespace and any pattern the path.
-    private static boolean filters(PackResources pack, ResourceLocation id) {
-        ResourceFilterSection filter;
+    private static @Nullable ResourceFilterSection filter(PackResources pack) {
         try {
-            filter = pack.getMetadataSection(ResourceFilterSection.TYPE);
+            return pack.getMetadataSection(ResourceFilterSection.TYPE);
         } catch (IOException e) {
             LOGGER.error("Can't read the filter section of pack {}", pack.packId(), e);
-            return false;
+            return null;
         }
-        return filter != null && filter.isNamespaceFiltered(id.getNamespace()) && filter.isPathFiltered(id.getPath());
     }
 
     private static Optional<String> read(ResourceLocation id, IoSupplier<InputStream> resource) {
@@ -210,4 +211,13 @@ public final class QuestFiles extends SimplePreparableReloadListener<QuestFiles.
 
     // content is set only for a file written within TIME_STEP before it was listed.
     record Stamp(FileTime time, long size, @Nullable ByteBuffer content) {}
+
+    private record Layer(PackResources pack, @Nullable ResourceFilterSection filter) {
+        // The same test MultiPackResourceManager makes: any pattern matches the namespace and any pattern the path.
+        boolean filters(ResourceLocation id) {
+            return filter != null
+                    && filter.isNamespaceFiltered(id.getNamespace())
+                    && filter.isPathFiltered(id.getPath());
+        }
+    }
 }
