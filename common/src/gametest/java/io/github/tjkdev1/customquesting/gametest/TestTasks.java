@@ -3,23 +3,31 @@ package io.github.tjkdev1.customquesting.gametest;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
 import io.github.tjkdev1.customquesting.CustomQuesting;
+import io.github.tjkdev1.customquesting.task.CraftTask;
+import io.github.tjkdev1.customquesting.task.CraftTaskTracker;
 import io.github.tjkdev1.customquesting.task.CriterionTask;
 import io.github.tjkdev1.customquesting.task.CriterionTaskTracker;
 import net.minecraft.advancements.Criterion;
+import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Item;
 
 public final class TestTasks {
     private TestTasks() {}
 
     public static CriterionTask start(ServerPlayer player, String name, Criterion<?> criterion, int count) {
-        CriterionTask task = new CriterionTask(
-                ResourceLocation.fromNamespaceAndPath(CustomQuesting.MOD_ID, "task/gametest/" + name),
-                criterion,
-                count);
+        CriterionTask task = new CriterionTask(id(name), criterion, count);
         CriterionTaskTracker.INSTANCE.start(player.getAdvancements(), player.getUUID(), task);
+        return task;
+    }
+
+    public static CraftTask start(ServerPlayer player, String name, Item result, int count) {
+        CraftTask task =
+                new CraftTask(id(name), ItemPredicate.Builder.item().of(result).build(), count);
+        CraftTaskTracker.INSTANCE.start(player.getUUID(), task);
         return task;
     }
 
@@ -33,10 +41,20 @@ public final class TestTasks {
     }
 
     public static void assertProgress(ServerPlayer player, CriterionTask task, int expected) {
-        int actual = CriterionTaskTracker.INSTANCE.progress(player.getUUID(), task.id());
+        assertProgress(task.id(), CriterionTaskTracker.INSTANCE.progress(player.getUUID(), task.id()), expected);
+    }
+
+    public static void assertProgress(ServerPlayer player, CraftTask task, int expected) {
+        assertProgress(task.id(), CraftTaskTracker.INSTANCE.progress(player.getUUID(), task.id()), expected);
+    }
+
+    private static void assertProgress(ResourceLocation task, int actual, int expected) {
         if (actual != expected) {
-            throw new GameTestAssertException(
-                    "Expected progress " + expected + " on " + task.id() + ", but was " + actual);
+            throw new GameTestAssertException("Expected progress " + expected + " on " + task + ", but was " + actual);
         }
+    }
+
+    private static ResourceLocation id(String name) {
+        return ResourceLocation.fromNamespaceAndPath(CustomQuesting.MOD_ID, "task/gametest/" + name);
     }
 }
