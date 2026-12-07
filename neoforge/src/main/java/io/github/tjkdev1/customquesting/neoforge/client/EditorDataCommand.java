@@ -18,8 +18,8 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 
-// Client commands for the text wrapping spike (#12), registered only in development runs. NeoForge only, because
-// Fabric's client command API is part of Fabric API, which isn't a dependency yet.
+// Client commands for the text wrapping spike (#12), registered only in development runs. The spike needs one loader;
+// Fabric's client commands take FabricClientCommandSource, so sharing this class would need a second registration.
 // /customquesting editor export writes the default font's glyph widths to editor-data/glyph-widths.json.
 // /customquesting editor wrap regenerates the fixtures in editor-data/wrap.json with the game's own font.
 final class EditorDataCommand {
