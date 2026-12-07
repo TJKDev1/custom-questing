@@ -1,10 +1,10 @@
 # Editors
 
-Status: draft. How books are edited, inside and outside the game, and how that stays safe. Decisions about the quest format itself are in [DESIGN.md](DESIGN.md).
+Status: draft. How books are edited, inside and outside the game, and how that stays safe. Decisions about the quest format itself are in [FORMAT.md](FORMAT.md).
 
 ## Two editors
 
-Both editors write [canonical form](DESIGN.md#canonical-form) and test against the same fixtures.
+Both editors write [canonical form](FORMAT.md#canonical-form) and test against the same fixtures.
 
 | | Stable 1.0 | With experimental features |
 |---|---|---|

@@ -47,7 +47,7 @@ import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-// One test per trigger or hook that a generic task in docs/DESIGN.md#generic-tasks is built on. Each performs the
+// One test per trigger or hook that a generic task in docs/FORMAT.md#generic-tasks is built on. Each performs the
 // action through the code the game runs for it, from the packet handler where there is one, and never calls the
 // trigger.
 public final class GenericTaskGameTests {

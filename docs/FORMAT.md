@@ -1,0 +1,137 @@
+# File format
+
+JSON, validated by the schemas in `format/schema/`. Datapacks are already JSON, and VS Code, IntelliJ and the web editor all validate and autocomplete it from a schema. JSON has no comments; quests have a `notes` field for authors.
+
+One quest per file, so two authors editing different quests never produce a merge conflict. A quest's id is its path: `data/examplepack/customquesting/quest/getting_started/iron_pickaxe.json` is `examplepack:getting_started/iron_pickaxe`. Readable ids keep dependency lists readable. Moving a quest to another chapter changes its id; both editors rewrite every reference to it and add the old id to `previous_ids`.
+
+```json
+{
+  "title": "Better Tools",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [4, 2],
+  "dependencies": ["examplepack:getting_started/iron"],
+  "description": "Iron mines diamonds. Recipe: <item:minecraft:iron_pickaxe>.",
+  "tasks": [
+    { "id": "pickaxe", "type": "customquesting:item", "item": { "id": "minecraft:iron_pickaxe" } }
+  ],
+  "rewards": [
+    { "id": "torches", "type": "customquesting:item", "item": { "id": "minecraft:torch" }, "count": 16 }
+  ]
+}
+```
+
+## Item filters
+
+Tasks and rewards match items with our own filter, defined in the schema so the web editor can validate it and build forms for it:
+
+| Field | Matches |
+|---|---|
+| `id` | One item |
+| `tag` | Any item in a tag |
+| `components` | Items whose data components include these values |
+| `predicate` | A raw vanilla `ItemPredicate`, for cases the fields above can't express |
+
+`components` values and `predicate` use Mojang's codecs, which have no JSON Schema and change between Minecraft versions. The web editor shows them as raw JSON. The game validates them on load, and through live sync while editing.
+
+## Canonical form
+
+Every file has one canonical serialization: two-space indent, keys in schema order, default values omitted, trailing newline. Both editors write canonical form, so saving an unchanged quest produces no diff. Both implementations test against the same files in `format/fixtures/canonical/`.
+
+Files are written to a temporary file and renamed over the original, so a crash never leaves half a quest on disk.
+
+## Versions
+
+`book.json` carries `"format": 1`. When the format changes incompatibly, the number goes up and the change ships with a migration and a fixture for the old version. The mod migrates old files in memory.
+
+The editors write the format the book declares, never a newer one, so the hosted editor can't upgrade a pack past what its installed mod reads. Upgrading is a separate action the author asks for, and the editor shows which mod version it needs.
+
+## Bad data
+
+A broken quest file never blocks the rest of the book and never stops a server from starting. The loader logs the file, the JSON path and the reason, then skips that quest. Quests that depend on a skipped quest stay locked. Operators see an error node at the quest's position and a warning on each dependent; players see nothing.
+
+## Data model
+
+**Book**: chapter groups, theme, claim default, how the book opens (keybind, inventory button, optional book item).
+
+**Chapter**: book, order, title, icon, description, group, and background layers.
+
+**Quest**: title, subtitle, description, icon, position, shape, size, dependencies, visibility, tasks, rewards, and these fields:
+
+| Field | Values | Default |
+|---|---|---|
+| `visibility` | `visible`, `locked` (shown greyed), `hidden` (until dependencies are done), `secret` (until completed) | `visible` |
+| `tasks_required` | `all`, `any` | `all` |
+| `optional` | Doesn't count toward chapter completion | `false` |
+| `claim` | `manual` (the player clicks Claim) or `auto` | From book |
+| `previous_ids` | Old ids whose progress carries over after a rename or move | `[]` |
+| `notes` | Author-only notes. Never sent to players | none |
+
+Fields for experimental features, such as `repeat` and `exclusive`, are in [FEATURES.md](FEATURES.md) and marked experimental in the schema.
+
+Dependencies are a list of quest ids, all required. `{ "any": [...] }` and `{ "count": 2, "of": [...] }` express the other cases.
+
+Every task and reward has an `id`, unique within its quest. Editors generate it when the task or reward is added. Progress and claims are keyed by it, so reordering or inserting tasks never moves progress to the wrong one.
+
+## Generic tasks
+
+These work with every mod's content without compat code, because they match on registries, tags, advancement triggers and loader APIs. A dedicated integration is added only for things these can't express; see [COMPAT.md](COMPAT.md#when-a-mod-gets-a-dedicated-integration). Each task is built on one of the shapes in [COMPAT.md](COMPAT.md#task-shapes).
+
+| Type | Completes when | Built on |
+|---|---|---|
+| `item` | The player has, or hands in, matching items. `from` picks the [stores](COMPAT.md#resources-and-stores) to search | Item resource |
+| `fluid` | The player hands in a fluid amount | Fluid resource |
+| `energy` | The player hands in an amount of energy | Energy resource |
+| `xp` | The player has, or hands in, experience levels | XP resource |
+| `craft` | The player crafts a matching result with any recipe type | `ItemStack.onCraftedBy`; no trigger fits, see below |
+| `kill` | The player kills matching entities | `player_killed_entity` |
+| `tame`, `breed` | The player tames or breeds matching entities | `tame_animal`, `bred_animals` |
+| `block` | The player places or right-clicks a matching block | `placed_block`, `any_block_use` |
+| `break` | The player breaks a matching block | Loader block-break event; vanilla has no trigger |
+| `use` | The player eats or uses up a matching item | `consume_item` |
+| `interact` | The player right-clicks a matching entity, and the click does something, such as feeding or shearing it | `player_interacted_with_entity` |
+| `fish` | The player reels in a matching catch | `fishing_rod_hooked` |
+| `enchant` | The player enchants a matching item | `enchanted_item` |
+| `brew` | The player takes a matching potion from a brewing stand | `brewed_potion` |
+| `trade` | The player trades with a villager or wandering trader | `villager_trade` |
+| `location` | The player enters a dimension, biome, structure, or area | `location`, `changed_dimension` |
+| `criterion` | Any registered advancement trigger fires with matching conditions | That trigger |
+| `advancement` | The player earns an advancement | Advancement progress |
+| `stat` | A vanilla or modded statistic reaches a value | Statistics |
+| `observe` | The player looks at a matching block or entity | Raycast while the quest is tracked |
+| `checkmark` | The player clicks it | Nothing |
+
+Every counting task accepts `count` and `"distinct": true`, as in "eat 20 different foods". `criterion` conditions use the trigger's own Mojang codec; the web editor treats them like `predicate`.
+
+"Built on" names the vanilla trigger where one exists. Every trigger in the table exists in 1.21.1. GameTests in `common/src/gametest` fire each one through the code the game runs for the action, from the packet handler where there is one. What they showed:
+
+- `recipe_crafted` fires once per craft with the recipe id and the ingredients, never the amount. Shift-clicking two oak logs makes eight planks in two crafts and fires it twice. Its `recipe_id` condition is required, so a listener matches one recipe, not a result item. `inventory_changed` fires for every item that reaches the inventory, however it got there. Neither can count crafted items, so `craft` isn't a criterion task. NeoForge's `PlayerEvent.ItemCraftedEvent` fires only from the crafting grid's `ResultSlot`, with the stack's count before a shift-click moved it. Its `ItemSmeltedEvent` fires from the furnace result slot, and again with an empty stack after a shift-click. Neither fires for the stonecutter or smithing table. Fabric API for 1.21.1 has no crafting event.
+- `craft` counts in a mixin at the head of `ItemStack.onCraftedBy(Level, Player, int)`, which gets the result and the amount the player took. The result slots of the crafting grid, furnace, blast furnace, smoker, smithing table and stonecutter call it, and so do modded result slots built like them. The villager trade slot calls it too, so the mixin skips calls while a `MerchantMenu` is open. It gets an amount of 0 in two cases, which don't count until #77: a shift-click from the stonecutter or smithing table, and a number-key take from a furnace-type slot, which doesn't override `Slot.onSwapCraft`. The crafter calls `onCraftedBySystem`, which has no player, so its crafts don't count. The cartography table, loom and anvil call neither.
+- `default_block_use` fires only when the block reacts to the click without using the held item, as a note block does. `item_used_on_block` fires when the held item is used on the block, whether the block takes it, as a composter takes seeds, or the item acts, as a block item does when it places a block against it. `any_block_use` fires for both, so `block` uses it for right-clicks. Placing a block against a matching block counts as right-clicking that block.
+- `player_interacted_with_entity` fires only when the click does something. An empty hand on a cow fires nothing.
+- `location` fires every 20 ticks while the player matches, so a `count` on a location task counts seconds.
+- `consume_item` fires when food is eaten. Potions, milk, honey bottles and ominous bottles fire it from their own `finishUsingItem`, read in the source but not tested.
+- `brewed_potion` fires whenever the player takes a potion out of a brewing stand's bottle slots, whether or not it brewed there. Putting a potion in and taking it out again completes a `brew` task. NeoForge's `PlayerBrewedPotionEvent` fires from the same `onTake`, so no loader event tells them apart either.
+- `fishing_rod_hooked` fires when the player reels in during a bite, with the caught items. In the source, `FishingHook.retrieve` also fires it for a hooked entity, with no items, and fires nothing for a reel-in without a bite. The tests don't cover those two cases.
+- `bred_animals` fires when the baby spawns, for the player who fed the parents.
+- `tame_animal` fires once, when taming succeeds.
+- `player_killed_entity`, `placed_block`, `changed_dimension`, `enchanted_item` and `villager_trade` fire once per kill, placement, dimension change, enchantment at an enchanting table and trade.
+
+## Rewards
+
+`item`, `xp`, `loot_table`, `command` (permission level 2, `@s` is the player), `choice` (the player picks N), `random` (weighted), `advancement` (grants one), `effect` (a mob effect).
+
+## Quest text
+
+Descriptions use a small markup: paragraphs, `**bold**`, `*italic*`, lists, and these tags:
+
+| Tag | Renders as |
+|---|---|
+| `<item:id>` | Item chip; hover shows the tooltip, click opens recipes |
+| `<ponder:id>` | Button that opens every Ponder scene of item `id`, from the first |
+| `<ponder:id scene=id>` | Button that opens one Ponder scene of item `id`; see [COMPAT.md](COMPAT.md#ponder-links) |
+| `<guide:mod:path>` | Link into Patchouli, GuideME, Modonomicon or Lavender; see [COMPAT.md](COMPAT.md#link-schemes) |
+| `<quest:id>` | Link to another quest |
+| `<image:path width=N>` | Image from a resource pack |
+| `<key:id>` | The player's current binding for that key |
+
+Any text field also accepts `{ "translate": "key", "fallback": "text" }`. Lang files go in the pack folder's `assets/`, which reaches clients because the folder is also a resource pack. The fallback shows when a client has no translation.
