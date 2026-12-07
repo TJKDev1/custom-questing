@@ -11,6 +11,8 @@ public final class RecordingCanvas implements QuestCanvas {
 
     public record Text(String text, int x, int y, int color) implements Call {}
 
+    public record PlainText(String text, int x, int y, int color) implements Call {}
+
     public record PushScissor(int left, int top, int right, int bottom) implements Call {}
 
     public record PopScissor() implements Call {}
@@ -31,6 +33,16 @@ public final class RecordingCanvas implements QuestCanvas {
         return texts;
     }
 
+    public List<PlainText> plainTexts() {
+        List<PlainText> texts = new ArrayList<>();
+        for (Call call : calls) {
+            if (call instanceof PlainText text) {
+                texts.add(text);
+            }
+        }
+        return texts;
+    }
+
     @Override
     public void fill(int left, int top, int right, int bottom, int color) {
         calls.add(new Fill(left, top, right, bottom, color));
@@ -39,6 +51,11 @@ public final class RecordingCanvas implements QuestCanvas {
     @Override
     public void text(String text, int x, int y, int color) {
         calls.add(new Text(text, x, y, color));
+    }
+
+    @Override
+    public void plainText(String text, int start, int end, int x, int y, int color) {
+        calls.add(new PlainText(text.substring(start, end), x, y, color));
     }
 
     @Override

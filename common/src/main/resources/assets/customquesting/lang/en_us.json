@@ -8,5 +8,6 @@
   "customquesting.config.keys": "Custom Questing",
   "customquesting.config.key.ui_test": "Open UI toolkit test",
   "customquesting.screen.ui_test.title": "UI toolkit test",
-  "customquesting.screen.ui_test.draw_time": "List drawing: %s µs per frame"
+  "customquesting.screen.ui_test.draw_time": "Drawing: %s µs per frame",
+  "customquesting.screen.ui_test.sample_text": "# Getting started\n\nCraft an **iron pickaxe** and mine <item:minecraft:diamond>. Select text with the mouse or with Shift and the arrow keys, then copy, cut and paste it. Ctrl+Z undoes and Ctrl+Y redoes.\n\n- Long words such as Pneumonoultramicroscopicsilicovolcanoconiosis wrap inside the word.\n- Characters outside the Basic Multilingual Plane: 𝄞 and 😀.\n"
 }
