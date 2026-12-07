@@ -34,6 +34,8 @@ public final class EditorServer implements AutoCloseable {
     static final Duration HANDSHAKE_TIMEOUT = Duration.ofSeconds(10);
     // A pause after accept fails for another reason than close(), such as running out of file descriptors.
     private static final long ACCEPT_RETRY_NANOS = 100_000_000;
+    // The accept thread ends as soon as it's scheduled after close(); this only bounds a stuck one.
+    private static final Duration ACCEPTOR_STOP_TIMEOUT = Duration.ofSeconds(5);
 
     // Not getLoopbackAddress, which returns ::1 when the JVM prefers IPv6.
     static final InetAddress LOOPBACK = loopback();
@@ -43,13 +45,14 @@ public final class EditorServer implements AutoCloseable {
     private final EditorHandshake handshake;
     private final Duration handshakeTimeout;
     private final Set<Socket> connections = ConcurrentHashMap.newKeySet();
+    private final Thread acceptor;
 
     private EditorServer(ServerSocket socket, String token, Set<String> hostedOrigins, Duration handshakeTimeout) {
         this.socket = socket;
         this.token = token;
         this.handshake = new EditorHandshake(socket.getLocalPort(), token, hostedOrigins);
         this.handshakeTimeout = handshakeTimeout;
-        Thread.ofVirtual().name("customquesting-editor-accept").start(this::accept);
+        this.acceptor = Thread.ofVirtual().name("customquesting-editor-accept").start(this::accept);
     }
 
     // hostedOrigins: origins of the hosted web editor, such as "https://editor.example". The editor site's domain is
@@ -102,6 +105,14 @@ public final class EditorServer implements AutoCloseable {
     public void close() {
         closeQuietly(socket);
         connections.forEach(EditorServer::closeQuietly);
+        // With a virtual thread blocked in accept, ServerSocket.close only wakes it, and the socket stops listening
+        // when that thread leaves accept (NioSocketImpl.close and endAccept in JDK 21). Until then new connections
+        // still succeed.
+        try {
+            acceptor.join(ACCEPTOR_STOP_TIMEOUT);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
     private void accept() {
@@ -116,7 +127,11 @@ public final class EditorServer implements AutoCloseable {
                 }
                 Thread.ofVirtual().name("customquesting-editor-connection").start(() -> serve(connection));
             } catch (IOException failed) {
-                // After close(), the loop condition ends the loop. Any other failure pauses instead of spinning.
+                // close() waits for this thread, so it ends without the pause. Any other failure pauses instead of
+                // spinning.
+                if (socket.isClosed()) {
+                    return;
+                }
                 LockSupport.parkNanos(ACCEPT_RETRY_NANOS);
             }
         }
