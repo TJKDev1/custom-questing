@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 class EditorCommandTest {
@@ -20,6 +21,11 @@ class EditorCommandTest {
 
     EditorCommandTest() {
         EditorCommand.register(dispatcher, (source, message) -> feedback.add(message));
+    }
+
+    @AfterEach
+    void closeLeftoverSession() throws CommandSyntaxException {
+        run("customquesting-editor close");
     }
 
     @Test
