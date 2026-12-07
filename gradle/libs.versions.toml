@@ -40,6 +40,14 @@ errorprone-core = { module = "com.google.errorprone:error_prone_core", version.r
 nullaway = { module = "com.uber.nullaway:nullaway", version.ref = "nullaway" }
 archunit-junit5 = { module = "com.tngtech.archunit:archunit-junit5", version.ref = "archunit" }
 slf4j-api = { module = "org.slf4j:slf4j-api" }
+# Build scripts and scripts/check_production_server.py read these versions directly. Dependabot reads versions only
+# through a library or plugin entry, so these entries exist for its updates.
+neoforge = { module = "net.neoforged:neoforge", version.ref = "neoforge" }
+checkstyle = { module = "com.puppycrawl.tools:checkstyle", version.ref = "checkstyle" }
+pitest = { module = "org.pitest:pitest", version.ref = "pitest-core" }
+pitest-junit5-plugin = { module = "org.pitest:pitest-junit5-plugin", version.ref = "pitest-junit5" }
+palantir-java-format = { module = "com.palantir.javaformat:palantir-java-format", version.ref = "palantir-java-format" }
+fabric-installer = { module = "net.fabricmc:fabric-installer", version.ref = "fabric-installer" }
 
 [plugins]
 moddev = { id = "net.neoforged.moddev", version.ref = "moddev" }
