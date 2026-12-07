@@ -13,8 +13,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 
 // Taking a result with a number key calls Slot.onSwapCraft, then onTake. FurnaceResultSlot doesn't override
-// onSwapCraft, so its onTake passes ItemStack.onCraftedBy an amount of 0, and vanilla awards no smelting experience
-// either. This counts the stack, which is still in the slot when onSwapCraft runs. See ItemStackMixin.
+// onSwapCraft, so its onTake passes ItemStack.onCraftedBy an amount of 0. This counts the stack, which is still in the
+// slot when onSwapCraft runs. See ItemStackMixin.
 @Mixin(AbstractContainerMenu.class)
 abstract class SwapCraftMixin {
     // The handler is package-private because Error Prone reports private methods that nothing in Java calls.
