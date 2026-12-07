@@ -5,6 +5,8 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.MapLike;
+import com.mojang.serialization.RecordBuilder;
 import java.util.Optional;
 import java.util.function.Function;
 
@@ -12,6 +14,20 @@ import java.util.function.Function;
 // chain of prefixes into the JSON path it reports.
 final class Fields {
     private Fields() {}
+
+    static <A> MapCodec<A> required(String name, Codec<A> codec) {
+        return named(name, codec).fieldOf(name).mapResult(new MapCodec.ResultFunction<A>() {
+            @Override
+            public <T> DataResult<A> apply(DynamicOps<T> ops, MapLike<T> input, DataResult<A> result) {
+                return input.get(name) == null ? DataResult.error(() -> name + ": missing") : result;
+            }
+
+            @Override
+            public <T> RecordBuilder<T> coApply(DynamicOps<T> ops, A input, RecordBuilder<T> builder) {
+                return builder;
+            }
+        });
+    }
 
     static <A> MapCodec<Optional<A>> optional(String name, Codec<A> codec) {
         return named(name, codec).optionalFieldOf(name);
