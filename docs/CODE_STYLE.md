@@ -49,7 +49,7 @@ Enforced by ArchUnit tests in every module except `errorprone-checks`:
 - `common` imports only Java, vanilla Minecraft, DFU, JSpecify, JetBrains annotations, fastutil and SLF4J. Never a loader, never a compat mod.
 - `..api..` imports only `..api..` and the same list.
 - `common` never imports `common-exp`. Experimental code may import stable code. See [RELEASES.md](RELEASES.md#stable-and-experimental-features).
-- Only classes in `compat/<modid>/` reference `<modid>`'s packages. The core reaches a compat module only by loading its descriptor class by name, after checking the mod is present; no other class names it. That makes "only after the guard" structural instead of a rule to remember. `BoundaryRules.MOD_PACKAGES` lists each module's mod and its packages, and every module's ArchUnit test checks them.
+- Only classes in `compat/<modid>/` reference `<modid>`'s packages. The core reaches a compat module only by loading its descriptor class by name, after checking the mod is present; no other class names it. That makes "only after the guard" structural instead of a rule to remember. `BoundaryRules.MOD_PACKAGES` lists each module's mod and its packages, and every module's ArchUnit test checks them. fabric-permissions-api, a `compat/<modid>/` package inside the Fabric module, has a rule of its own in `BoundaryRules`.
 - Client-only classes live under `..client..`, including mixins on client classes. Nothing outside `..client..` imports them or the client packages of Minecraft, NeoForge and Fabric API that `BoundaryRules` lists, so dedicated servers never load them.
 
 ### Naming

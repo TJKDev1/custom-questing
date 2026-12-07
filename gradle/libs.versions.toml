@@ -4,6 +4,9 @@ neoform = "1.21.1-20240808.144430"
 neoforge = "21.1.268"
 fabric-loader = "0.20.1"
 fabric-api = "0.116.19+1.21.1"
+# Compile-only: used when a permissions mod provides it. The last release built for Minecraft before 1.21.2;
+# 0.3.2 and 0.3.3 call 1.21.2 methods in their Entity overloads.
+fabric-permissions-api = "0.3.1"
 # Only scripts/check_production_server.py uses it, to install a production Fabric server.
 fabric-installer = "1.1.2"
 moddev = "2.0.149"
@@ -30,6 +33,7 @@ slf4j = "2.0.9"
 minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
 fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
 fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
+fabric-permissions-api = { module = "me.lucko:fabric-permissions-api", version.ref = "fabric-permissions-api" }
 jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
 jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "jetbrains-annotations" }
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }

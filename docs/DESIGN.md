@@ -294,7 +294,9 @@ Each quest state has a node shape, an icon and a color. Shapes and icons are GUI
 
 [COMPAT.md](COMPAT.md) lists every integration and the abstraction it implements.
 
-Each integration is its own Gradle subproject in `compat/<modid>/`, compiled against that mod and against `common`. Integrations that work through a cross-loader API, like JEI's, build once for both loaders; the rest have a NeoForge or Fabric source set. Each has one descriptor class, which the core loads by name only after confirming the mod is present. Nothing outside `compat/<modid>/` references the mod, so a missing optional mod can never cause `NoClassDefFoundError`. From the first compat module on, ArchUnit enforces this in every module; see [CODE_STYLE.md](CODE_STYLE.md#boundaries).
+Each integration is its own Gradle subproject in `compat/<modid>/`, compiled against that mod and against `common`. Integrations that work through a cross-loader API, like JEI's, build once for both loaders; the rest have a NeoForge or Fabric source set. Each has one descriptor class, which the core loads by name only after confirming the mod is present. Nothing outside `compat/<modid>/` references the mod, so a missing optional mod can never cause `NoClassDefFoundError`. ArchUnit enforces this in every module; see [CODE_STYLE.md](CODE_STYLE.md#boundaries).
+
+An optional library that one loader calls, such as fabric-permissions-api for permission checks on Fabric, implements none of the abstractions in COMPAT.md. It's a `compat/<modid>/` package inside that loader's module instead of a subproject, with no descriptor and no row in COMPAT.md. The loader module loads its one class by name after checking the mod is present, and the same ArchUnit rules apply.
 
 ## API
 

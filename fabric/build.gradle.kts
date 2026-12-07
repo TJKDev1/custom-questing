@@ -10,6 +10,7 @@ dependencies {
     mappings(loom.officialMojangMappings())
     modImplementation(libs.fabric.loader)
     modImplementation(libs.fabric.api)
+    modCompileOnly(libs.fabric.permissions.api)
 }
 
 loom {
@@ -27,8 +28,18 @@ fabricApi {
     }
 }
 
+// The same GameTests with fabric-permissions-api disabled, so permission checks take the fallback to permission levels.
+loom.runs.register("gameTestWithoutPermissionsApi") {
+    inherit(loom.runs.getByName("gameTest"))
+    property("fabric.debug.disableModIds", "fabric-permissions-api-v0")
+    runDirectory = file("build/run/gameTestWithoutPermissionsApi")
+}
+
+tasks.check { dependsOn("runGameTestWithoutPermissionsApi") }
+
 dependencies {
     "modGametestImplementation"(fabricApi.module("fabric-gametest-api-v1", libs.versions.fabric.api.get()))
+    "modGametestImplementation"(libs.fabric.permissions.api)
 }
 
 val commonJava = configurations.create("commonJava") { isCanBeConsumed = false }
