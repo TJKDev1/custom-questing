@@ -41,7 +41,7 @@ editor/        web editor (TypeScript)
 docs/
 ```
 
-The layout follows MultiLoader-Template. Loader-specific calls go through interfaces in `common/.../platform/`, resolved with `ServiceLoader`. We don't use Architectury API: it would add a runtime dependency every player has to install, to save us writing a few interfaces.
+The layout follows MultiLoader-Template. Loader-specific calls go through interfaces in `common/.../platform/`, resolved with `ServiceLoader`. We don't use Architectury API: it would add a runtime dependency every player has to install, to save us writing a few interfaces. On Fabric the mod requires Fabric API, which nearly every Fabric pack has. Without it, a Fabric server prints our messages as translation keys, because only Fabric API loads mod lang files on the server.
 
 Every dependency version is pinned in `gradle/libs.versions.toml`, and Gradle downloads sources for each. That catalog is the "pinned version" CODE_STYLE and CLAUDE.md refer to.
 

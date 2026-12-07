@@ -22,7 +22,7 @@ jobs:
             25
       - uses: gradle/actions/setup-gradle@v6
       - run: ./gradlew build -Porg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64
-      # Dev runs use Mojang names and have Fabric API on the classpath; production servers don't.
+      # Dev runs use Mojang names and load the mod from build output; production servers don't.
       - name: Start each shipped jar in a production server
         run: |
           java="$JAVA_HOME_21_X64/bin/java"
