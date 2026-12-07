@@ -59,3 +59,26 @@ jobs:
           if [ "${{ github.event.action }}" = "synchronize" ]; then LABELS=""; fi
           git diff --no-renames --name-only -z "origin/$BASE_REF...$HEAD" > "$RUNNER_TEMP/changed.txt"
           python3 -I scripts/check_guardrails.py .github/CODEOWNERS "$RUNNER_TEMP/changed.txt" "$state" "$LABELS"
+
+  # Sets the dev-build status on the PR's head: failure while the build of dev fails, unless the PR links the
+  # "Build fails on dev" issue. The build workflow updates it on every open PR when the build of dev changes.
+  dev-build-status:
+    if: >-
+      github.event.pull_request.base.ref == 'dev' &&
+      contains(fromJSON('["opened", "reopened", "synchronize", "edited"]'), github.event.action)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: python3 -I scripts/dev_status.py gate "$NUMBER" "$HEAD"
