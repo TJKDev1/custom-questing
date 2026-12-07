@@ -55,7 +55,7 @@ Authors never see shapes. A file says `"type": "cobblemon:catch"`; the shape is 
 Minecraft's advancement triggers already do event matching: each trigger has a codec for its conditions, and mods register their own triggers. The `criterion` task lets a quest listen to any registered trigger, with that trigger's own conditions:
 
 ```json
-{ "type": "customquesting:criterion", "trigger": "minecraft:fishing_rod_hooked", "conditions": { "item": { "items": "#minecraft:fishes" } }, "count": 5 }
+{ "id": "fish", "type": "customquesting:criterion", "trigger": "minecraft:fishing_rod_hooked", "conditions": { "item": { "items": "#minecraft:fishes" } }, "count": 5 }
 ```
 
 How it works, checked against the 1.21.7 Mojang-mapped jar and again in the 1.21.1 sources:
@@ -123,7 +123,7 @@ A **store** holds a resource type for a player: the inventory, accessory slots, 
 `submission` tasks and give rewards are written once against these. A task lists which stores to take from, in order:
 
 ```json
-{ "type": "customquesting:item", "item": { "items": "minecraft:diamond" }, "count": 64, "from": ["inventory", "accessories", "backpacks", "networks"] }
+{ "id": "diamonds", "type": "customquesting:item", "item": { "id": "minecraft:diamond" }, "count": 64, "from": ["inventory", "accessories", "backpacks", "networks"] }
 ```
 
 Hand-ins simulate the extraction across every listed store first, then commit only if the full amount is there. Everything runs on the server thread, so nothing changes between the two steps.

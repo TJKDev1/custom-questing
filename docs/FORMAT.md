@@ -31,7 +31,7 @@ Tasks and rewards match items with our own filter, defined in the schema so the 
 | `components` | Items whose data components include these values |
 | `predicate` | A raw vanilla `ItemPredicate`, for cases the fields above can't express |
 
-`components` values and `predicate` use Mojang's codecs, which have no JSON Schema and change between Minecraft versions. The web editor shows them as raw JSON. The game validates them on load, and through live sync while editing.
+A filter sets `id` or `tag`, never both, and can leave out both only when it sets `predicate`. An item matches when it matches every field the filter sets. `components` values and `predicate` use Mojang's codecs, which have no JSON Schema and change between Minecraft versions. The web editor shows them as raw JSON. The game validates them on load, and through live sync while editing.
 
 ## Canonical form
 
