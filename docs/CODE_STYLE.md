@@ -151,6 +151,7 @@ Everything public in `..api..`, meaning `io.github.tjkdev1.customquesting.api` a
 - Messages say what happened and what to do next, and name the file or quest id: "Skipped quest examplepack:start/iron: field `title` is missing." No exclamation marks, no blame, no jokes.
 - Text in the UI is sentence case. Buttons are verbs: **Claim**, **Pin**, **Open in editor**.
 
+## TypeScript (editor)
 
 - `strict: true`, plus `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`.
 - Biome for formatting and linting, with its recommended rules as errors. knip fails the build on unused files, exports and dependencies.
