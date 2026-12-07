@@ -2,7 +2,7 @@ package io.github.tjkdev1.customquesting.client.ui;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import io.github.tjkdev1.customquesting.client.render.GlyphWidths;
+import io.github.tjkdev1.customquesting.client.render.GlyphAdvances;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -13,7 +13,7 @@ import org.junit.jupiter.api.Test;
 class TextLayoutTest {
     private static final int COMBINING_ACUTE = 0x301;
     // Letters are 6 pixels wide, spaces 4, and the combining accent 0, as in Minecraft's default font.
-    static final GlyphWidths WIDTHS = codePoint -> switch (codePoint) {
+    static final GlyphAdvances WIDTHS = codePoint -> switch (codePoint) {
         case ' ' -> 4;
         case COMBINING_ACUTE -> 0;
         default -> 6;

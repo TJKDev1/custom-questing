@@ -1,6 +1,6 @@
 package io.github.tjkdev1.customquesting.client.ui;
 
-import io.github.tjkdev1.customquesting.client.render.GlyphWidths;
+import io.github.tjkdev1.customquesting.client.render.GlyphAdvances;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 
 // Splits plain text into lines that fit a width, by the rules of vanilla's StringSplitter.splitLines: a line ends at
@@ -8,12 +8,12 @@ import it.unimi.dsi.fastutil.ints.IntArrayList;
 // belongs to neither line. Unlike vanilla, '§' is an ordinary character here, and text ending in '\n' gets an empty
 // last line for the caret.
 public final class TextLayout {
-    private final GlyphWidths widths;
+    private final GlyphAdvances widths;
     private final IntArrayList starts = new IntArrayList();
     private final IntArrayList ends = new IntArrayList();
     private String text = "";
 
-    public TextLayout(GlyphWidths widths) {
+    public TextLayout(GlyphAdvances widths) {
         this.widths = widths;
         layout("", 0);
     }

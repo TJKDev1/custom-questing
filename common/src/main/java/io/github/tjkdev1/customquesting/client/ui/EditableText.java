@@ -1,6 +1,6 @@
 package io.github.tjkdev1.customquesting.client.ui;
 
-import io.github.tjkdev1.customquesting.client.render.GlyphWidths;
+import io.github.tjkdev1.customquesting.client.render.GlyphAdvances;
 
 // Plain text with a caret, a selection, undo and wrapping. The selection runs from the anchor to the caret. The caret
 // moves by code points, so it never stops inside a surrogate pair.
@@ -16,7 +16,7 @@ public final class EditableText {
     // The x the caret returns to on each line while it moves up and down.
     private float goalX = NO_GOAL;
 
-    public EditableText(GlyphWidths widths) {
+    public EditableText(GlyphAdvances widths) {
         this.layout = new TextLayout(widths);
     }
 

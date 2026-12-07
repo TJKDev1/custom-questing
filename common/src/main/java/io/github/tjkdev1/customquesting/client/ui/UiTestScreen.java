@@ -1,7 +1,7 @@
 package io.github.tjkdev1.customquesting.client.ui;
 
 import io.github.tjkdev1.customquesting.client.render.CanvasScreen;
-import io.github.tjkdev1.customquesting.client.render.GlyphWidths;
+import io.github.tjkdev1.customquesting.client.render.GlyphAdvances;
 import io.github.tjkdev1.customquesting.client.render.QuestCanvas;
 import net.minecraft.Util;
 import net.minecraft.client.resources.language.I18n;
@@ -24,7 +24,7 @@ public final class UiTestScreen extends CanvasScreen {
     private String titleText = "";
     private String drawTimeLabel = "";
 
-    public UiTestScreen(GlyphWidths widths, TextClipboard clipboard) {
+    public UiTestScreen(GlyphAdvances widths, TextClipboard clipboard) {
         super(Component.translatable("customquesting.screen.ui_test.title"));
         for (int row = 0; row < ROW_COUNT; row++) {
             rowLabels[row] = Integer.toString(row + 1);

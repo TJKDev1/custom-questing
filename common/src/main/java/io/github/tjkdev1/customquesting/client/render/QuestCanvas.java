@@ -8,7 +8,7 @@ public interface QuestCanvas {
     // Draws a label the way vanilla draws its own: '§' formatting codes apply, and right-to-left languages are shaped.
     void text(String text, int x, int y, int color);
 
-    // Draws text.substring(start, end) exactly as stored, glyph after glyph, so x positions match GlyphWidths. For
+    // Draws text.substring(start, end) exactly as stored, glyph after glyph, so x positions match GlyphAdvances. For
     // text the player edits.
     void plainText(String text, int start, int end, int x, int y, int color);
 

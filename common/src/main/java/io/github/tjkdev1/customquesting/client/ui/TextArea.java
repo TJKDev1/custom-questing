@@ -1,7 +1,7 @@
 package io.github.tjkdev1.customquesting.client.ui;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import io.github.tjkdev1.customquesting.client.render.GlyphWidths;
+import io.github.tjkdev1.customquesting.client.render.GlyphAdvances;
 import io.github.tjkdev1.customquesting.client.render.QuestCanvas;
 import net.minecraft.Util;
 import net.minecraft.util.StringUtil;
@@ -47,7 +47,7 @@ public final class TextArea {
     // Characters outside the Basic Multilingual Plane arrive as two charTyped calls.
     private char pendingHighSurrogate = NO_SURROGATE;
 
-    public TextArea(GlyphWidths widths, TextClipboard clipboard) {
+    public TextArea(GlyphAdvances widths, TextClipboard clipboard) {
         this.text = new EditableText(widths);
         this.clipboard = clipboard;
     }

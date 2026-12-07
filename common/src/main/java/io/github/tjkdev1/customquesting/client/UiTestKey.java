@@ -1,7 +1,7 @@
 package io.github.tjkdev1.customquesting.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import io.github.tjkdev1.customquesting.client.render.FontGlyphWidths;
+import io.github.tjkdev1.customquesting.client.render.FontGlyphAdvances;
 import io.github.tjkdev1.customquesting.client.ui.TextClipboard;
 import io.github.tjkdev1.customquesting.client.ui.UiTestScreen;
 import net.minecraft.client.KeyMapping;
@@ -16,8 +16,8 @@ public final class UiTestKey {
 
     public static void openScreenOnPress(Minecraft minecraft) {
         while (KEY.consumeClick()) {
-            minecraft.setScreen(
-                    new UiTestScreen(new FontGlyphWidths(minecraft.font), TextClipboard.of(minecraft.keyboardHandler)));
+            minecraft.setScreen(new UiTestScreen(
+                    new FontGlyphAdvances(minecraft.font.getSplitter()), TextClipboard.of(minecraft.keyboardHandler)));
         }
     }
 }
