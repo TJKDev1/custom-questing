@@ -71,6 +71,8 @@ The build fails if Mockito, EasyMock, PowerMock, JMockit, MockK or jMock is a de
 
 If your change affects startup, check that the mod still loads on each loader: `./gradlew :neoforge:runClient`, `:neoforge:runServer`, `:fabric:runClient` and `:fabric:runServer`. The dedicated server stops at first start until you set `eula=true` in `<loader>/run/server/eula.txt`.
 
+Dev runs use Mojang names and have Fabric API's resource loader on the GameTest classpath. CI also starts each built jar in a clean production server, with intermediary names on Fabric and no Fabric API. A test player joins, and the script checks that every server mixin applied, the pack folder loads, and `/customquesting reload` works. A mixin whose target class the run never loads fails the check, so a new mixin may need a step in the scenario. To run it locally with JDK 21, give it an empty folder: `python -I scripts/check_production_server.py fabric fabric/build/libs/<jar> <folder> <path to java>`.
+
 ## What reviewers reject
 
 - Code or docs that break a rule in the style guides, without a suppression and a reason.
