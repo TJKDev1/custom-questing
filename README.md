@@ -7,6 +7,7 @@ A quest book mod for NeoForge and Fabric modpacks. Quests are JSON files you can
 Nothing is released yet. [Milestone 0](docs/RELEASES.md#milestone-0-spikes) is in progress on the `dev` branch. Start with [docs/DESIGN.md](docs/DESIGN.md).
 
 - [Design](docs/DESIGN.md)
+- [Quest file format](docs/FORMAT.md)
 - [Features](docs/FEATURES.md)
 - [Editors](docs/EDITORS.md)
 - [Releases](docs/RELEASES.md)

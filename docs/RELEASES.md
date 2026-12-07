@@ -13,10 +13,10 @@ One build contains both. Experimental features are off unless a book turns them 
 | | Books without `experimental` | Books with `experimental: true` |
 |---|---|---|
 | Features | Stable track in [FEATURES.md](FEATURES.md) | Stable and experimental tracks |
-| File format | Covered by [format migrations](DESIGN.md#versions); never breaks | Experimental fields may change between releases |
+| File format | Covered by [format migrations](FORMAT.md#versions); never breaks | Experimental fields may change between releases |
 | Saves | Always load in later releases | Each release migrates the previous release's data or refuses to load it with a message. Never corrupts a world |
 
-A book without the flag that uses an experimental field or type gets the [bad data](DESIGN.md#bad-data) treatment: the quest is skipped and operators are told to turn the flag on.
+A book without the flag that uses an experimental field or type gets the [bad data](FORMAT.md#bad-data) treatment: the quest is skipped and operators are told to turn the flag on.
 
 Experimental code lives in the `common-exp/` subproject and its loader counterparts. Stable code never imports it; ArchUnit enforces that. Experimental types register through `ServiceLoader` and are active only for flagged books. Experimental features still have tests before they merge, and formats and APIs may change and rough edges are acceptable.
 
@@ -43,7 +43,7 @@ Four things are versioned separately:
 |---|---|---|
 | Mod | Semantic versioning, `1.2.0+1.21.1-neoforge` | Every release; the suffix names the Minecraft version and loader |
 | API artifact | Semantic versioning | The API changes. A major bump breaks frozen parts; `@ApiStatus.Experimental` parts can change in any release |
-| File format | Integer in the book file | The format changes incompatibly; see [DESIGN.md](DESIGN.md#versions) |
+| File format | Integer in the book file | The format changes incompatibly; see [FORMAT.md](FORMAT.md#versions) |
 | Network protocol | Integer | Packets change; see [DESIGN.md](DESIGN.md#sync) |
 
 ## Publishing
@@ -71,7 +71,7 @@ From milestone 1 on, experimental features from [FEATURES.md](FEATURES.md) and t
 Each spike ends in a short written result in the relevant doc, kept or rewritten.
 
 - [Criterion tasks](COMPAT.md#proving-it), with GameTest players that own `PlayerAdvancements` on both loaders.
-- Recheck every vanilla trigger name in [DESIGN.md](DESIGN.md#generic-tasks) against 1.21.1, and whether `recipe_crafted` reports the crafted amount.
+- Recheck every vanilla trigger name in [FORMAT.md](FORMAT.md#generic-tasks) against 1.21.1, and whether `recipe_crafted` reports the crafted amount.
 - Redo the [26.x comparison](DESIGN.md#moving-to-26x) against the 1.21.1 jar.
 - Registering `config/customquesting/pack/` as an always-on datapack and resource pack on both loaders.
 - The quest-only reload over a datapack load.

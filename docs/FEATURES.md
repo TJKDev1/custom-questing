@@ -31,7 +31,7 @@ A feature that only one loader can support is marked in its notes. Every other f
 
 | Feature | Track | Notes |
 |---|---|---|
-| [Generic tasks](DESIGN.md#generic-tasks) | Stable 1.0 | |
+| [Generic tasks](FORMAT.md#generic-tasks) | Stable 1.0 | |
 | Choice and dialogue | Experimental | The player picks an answer. Also drives branch choices and NPC conversations |
 | Deliver to an entity or block | Experimental | Hand in at a specific entity, any mod's NPC included, or at a quest block |
 | Quest block hand-in | Experimental | A block that accepts items, fluids and energy from pipes and hoppers over time |
@@ -42,7 +42,7 @@ A feature that only one loader can support is marked in its notes. Every other f
 
 | Feature | Track | Notes |
 |---|---|---|
-| [Generic rewards](DESIGN.md#rewards) | Stable 1.0 | |
+| [Generic rewards](FORMAT.md#rewards) | Stable 1.0 | |
 | Claim rules | Stable 1.0 | Manual claim or automatic, set for the book and overridable per quest |
 | Team reward rules | Experimental | Each member claims, one claim for the team, or split |
 | Recipe unlocks | Experimental | Vanilla recipe book entries |

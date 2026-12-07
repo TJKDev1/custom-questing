@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 // the player took, except that the stonecutter and smithing table pass 0 after a shift-click. Modded result slots built
 // like them call it too. NeoForge's PlayerEvent.ItemCraftedEvent fires only from ResultSlot, so it misses furnaces,
 // stonecutters and smithing tables, and its stack has the count before a shift-click moved it. Fabric API for 1.21.1
-// has no crafting event. See docs/DESIGN.md#generic-tasks.
+// has no crafting event. See docs/FORMAT.md#generic-tasks.
 @Mixin(ItemStack.class)
 abstract class ItemStackMixin {
     // The handler is package-private because Error Prone reports private methods that nothing in Java calls.

@@ -6,7 +6,7 @@ Status: draft. This file lists how the mod works with other mods: what works wit
 
 Most mods need no integration code. Work through these layers in order and stop at the first one that covers the case:
 
-1. **Generic tasks and rewards.** They match on registries, tags, advancement triggers, loot predicates and loader APIs, so they cover any mod's items, blocks, entities, fluids, energy, biomes, structures and statistics. See [DESIGN.md](DESIGN.md#generic-tasks).
+1. **Generic tasks and rewards.** They match on registries, tags, advancement triggers, loot predicates and loader APIs, so they cover any mod's items, blocks, entities, fluids, energy, biomes, structures and statistics. See [FORMAT.md](FORMAT.md#generic-tasks).
 2. **Abstractions.** One small interface per kind of thing a mod adds: a resource, a store, a player value, a link, a hint. Supporting a mod usually means one class implementing one of these. See [Abstractions](#abstractions).
 3. **Dedicated task types** for events that fire no advancement trigger, such as casting an Iron's Spells spell.
 4. **The public API.** Other mods can integrate themselves; see [DESIGN.md](DESIGN.md#api).
@@ -65,7 +65,7 @@ How it works, checked against the 1.21.7 Mojang-mapped jar and again in the 1.21
 - One mixin injects at the head of `PlayerAdvancements.award`. If the holder is one of ours, it records quest progress and cancels. Vanilla advancements are untouched. Telling ours apart is one map lookup by holder id.
 - The mixin lives in each loader module, because `common` can't import Mixin. It hands everything to `CriterionTaskTracker` in `common`. NeoForge's `AdvancementEvent.AdvancementProgressEvent` can't replace it: it fires inside `award` only when progress is granted, which never happens for a task's advancement, and it can't cancel. Fabric API for 1.21.1 has no advancement module.
 
-Most generic tasks become named forms of vanilla triggers with friendlier fields: `kill` is `player_killed_entity`, `fish` is `fishing_rod_hooked`. The full mapping is in [DESIGN.md](DESIGN.md#generic-tasks). Any mod that registers its own triggers works with no code, and the `editor-data` export lists every registered trigger for autocomplete.
+Most generic tasks become named forms of vanilla triggers with friendlier fields: `kill` is `player_killed_entity`, `fish` is `fishing_rod_hooked`. The full mapping is in [FORMAT.md](FORMAT.md#generic-tasks). Any mod that registers its own triggers works with no code, and the `editor-data` export lists every registered trigger for autocomplete.
 
 Checked in the bytecode:
 
@@ -78,15 +78,15 @@ What follows from that:
 
 - **Listen only on the frontier.** Register listeners for the tasks of quests that are available and incomplete. Add them when a quest becomes available and remove them when it completes. A book of 2,000 quests then has tens of listeners per player, not thousands.
 - **Re-register on load.** The same mixin injects at the tail of `PlayerAdvancements.registerListeners(ServerAdvancementManager)` and re-adds the frontier for that player. `load` calls it from the constructor, which runs on join, and from `reload`, which runs on `/reload` after removing every listener. Leaving needs no handling.
-- **One holder per task.** `Listener` is a record compared by value, so each task gets its own synthetic holder id, `customquesting:task/<quest>/<task id>`, using the task's stable [id](DESIGN.md#data-model).
+- **One holder per task.** `Listener` is a record compared by value, so each task gets its own synthetic holder id, `customquesting:task/<quest>/<task id>`, using the task's stable [id](FORMAT.md#data-model).
 
 ### Proving it
 
-Milestone 0 tested the mechanism on both loaders in #6. It's kept as designed. `craft` is the only generic task built on a trigger that falls back, because no trigger counts crafted items; see [DESIGN.md](DESIGN.md#generic-tasks).
+Milestone 0 tested the mechanism on both loaders in #6. It's kept as designed. `craft` is the only generic task built on a trigger that falls back, because no trigger counts crafted items; see [FORMAT.md](FORMAT.md#generic-tasks).
 
 | Step | What ran | Result |
 |---|---|---|
-| 1. Each generic task | `GenericTaskGameTests`: one GameTest per trigger, through the game's own code | Every trigger fires as expected on both loaders, except `recipe_crafted` for `craft`. `block` uses `any_block_use` for right-clicks. The findings are in [DESIGN.md](DESIGN.md#generic-tasks) |
+| 1. Each generic task | `GenericTaskGameTests`: one GameTest per trigger, through the game's own code | Every trigger fires as expected on both loaders, except `recipe_crafted` for `craft`. `block` uses `any_block_use` for right-clicks. The findings are in [FORMAT.md](FORMAT.md#generic-tasks) |
 | 2. Lifecycle | `CriterionTaskGameTests`: trigger, then `/reload`, death and respawn, a dimension change, or leaving and rejoining, then trigger again | Each trigger counts once. `PlayerAdvancements` outlives death and dimension changes, and the `registerListeners` injection covers the rest |
 | 3. Coexistence | A task and `minecraft:husbandry/root` on `consume_item`, then one event | Both complete, and the saved advancements hold nothing from the task |
 | 4. Cost | `CriterionTaskBenchmark` in JMH, and a GameTest probe that timed full dispatch | Below |
@@ -304,7 +304,7 @@ If we later want an event instead of polling, the smallest upstream change is a 
 | `<ponder:id>` | Every scene of item `id`, from the first, as hold to ponder does |
 | `<ponder:id scene=id>` | Only the named scene of item `id` |
 
-Both ids are full resource locations. A scene id's namespace is the mod that registered the scene, and its path is the first argument of `SceneBuilder.title`. The `scene=` attribute follows `<image:path width=N>` in [DESIGN.md](DESIGN.md#quest-text), and naming it avoids a separator between two ids that both contain a colon.
+Both ids are full resource locations. A scene id's namespace is the mod that registered the scene, and its path is the first argument of `SceneBuilder.title`. The `scene=` attribute follows `<image:path width=N>` in [FORMAT.md](FORMAT.md#quest-text), and naming it avoids a separator between two ids that both contain a colon.
 
 How each form opens, using `PonderIndex.getSceneAccess()`, which returns the `SceneRegistryAccess`:
 

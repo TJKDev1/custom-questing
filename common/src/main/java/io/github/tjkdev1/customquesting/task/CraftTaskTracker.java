@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
 
 // Counts craft tasks per player. Each loader's mixins call craft with the result and the amount the player took from
 // a result slot. Progress is in memory only; milestone 1 replaces it with team progress in SavedData. See
-// docs/DESIGN.md#generic-tasks.
+// docs/FORMAT.md#generic-tasks.
 public final class CraftTaskTracker {
     public static final CraftTaskTracker INSTANCE = new CraftTaskTracker();
 
