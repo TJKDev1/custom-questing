@@ -42,8 +42,6 @@ jobs:
       issues: write
       pull-requests: read
       statuses: write
-    concurrency:
-      group: dev-status
     steps:
       - uses: actions/checkout@v7
         with:

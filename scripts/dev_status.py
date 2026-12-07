@@ -78,13 +78,13 @@ def numbers(repo: str, references: list[dict]) -> list[int]:
             if f"{reference['repository']['owner']['login']}/{reference['repository']['name']}".lower() == repo.lower()]
 
 
-def alert(repo: str, result: str, sha: str, run_url: str) -> None:
+def alert(repo: str, result: str, sha: str, run_url: str) -> int:
     tip = gh("api", f"repos/{repo}/branches/dev", "--jq", ".commit.sha").strip()
     current = open_alert(repo)
     action = alert_action(result, sha == tip, current)
     if action is None:
         print(f"Build result {result} for {sha}, dev tip {tip}: nothing to change")
-        return
+        return 0
     if action == "open":
         url = gh("issue", "create", "-R", repo, "--title", TITLE, "--label", LABELS, "--body", issue_body(sha, run_url))
         current = int(url.strip().rsplit("/", 1)[1])
@@ -95,22 +95,27 @@ def alert(repo: str, result: str, sha: str, run_url: str) -> None:
         current = None
     prs = json.loads(gh("pr", "list", "-R", repo, "--base", "dev", "--state", "open", "--limit", "500",
                         "--json", "number,headRefOid,closingIssuesReferences"))
+    failed = []
     for pr in prs:
-        set_status(repo, pr["headRefOid"], current, numbers(repo, pr["closingIssuesReferences"]))
+        try:
+            set_status(repo, pr["headRefOid"], current, numbers(repo, pr["closingIssuesReferences"]))
+        except subprocess.CalledProcessError as error:
+            failed.append(pr["number"])
+            print(f"#{pr['number']}: setting {CONTEXT} failed: {error.stderr}")
+    return 1 if failed else 0
 
 
-def gate(repo: str, number: str, head: str) -> None:
+def gate(repo: str, number: str, head: str) -> int:
     pr = json.loads(gh("pr", "view", number, "-R", repo, "--json", "closingIssuesReferences"))
     set_status(repo, head, open_alert(repo), numbers(repo, pr["closingIssuesReferences"]))
+    return 0
 
 
 def main() -> int:
     repo = os.environ["GITHUB_REPOSITORY"]
     if sys.argv[1] == "alert":
-        alert(repo, *sys.argv[2:5])
-    else:
-        gate(repo, *sys.argv[2:4])
-    return 0
+        return alert(repo, *sys.argv[2:5])
+    return gate(repo, *sys.argv[2:4])
 
 
 if __name__ == "__main__":
