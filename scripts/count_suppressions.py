@@ -1,8 +1,9 @@
 """Fails when a PR adds suppressions and its head commit lacks the owner's approval. See docs/CODE_STYLE.md.
 
 CI runs the copy of this script from the PR's base branch, so a PR can't loosen its own check. It reads files from
-git objects and never checks out or runs the PR's code. It counts at the merge base and at the head, so suppressions
-merged into the base branch since the PR branched aren't charged to the PR.
+git objects and never checks out or runs the PR's code. It compares the base branch's tip with the tree that merging
+the PR into it gives, so the count is what the merge would add to the base branch. Comparing with the merge base
+instead would let a PR that repeats a removal already on the base branch add a suppression for free.
 
 Approval works as for guardrail files: the owner's allow-suppression label and a successful `suppression-approval`
 commit status on the head commit, which the guardrails workflow sets when the owner adds the label.
@@ -11,7 +12,7 @@ Each marker that switches a check off counts once, and each name in a @SuppressW
 name to an existing annotation raises the count too.
 
 Usage: count_suppressions.py BASE HEAD APPROVAL_STATE LABELS
-    BASE, HEAD      commits to compare: the merge base and the PR's head
+    BASE, HEAD      the base branch's tip and the PR's head
     APPROVAL_STATE  state of the head commit's suppression-approval status, or "none"
     LABELS          comma-separated PR labels
 """
@@ -22,10 +23,11 @@ import sys
 
 SUPPRESS_WARNINGS = re.compile(r"@\s*(?:java\.lang\.)?SuppressWarnings\s*\(([^)]*)\)")
 STRING = re.compile(r'"(?:[^"\\]|\\.)*"')
-JAVA = [re.compile(r"CHECKSTYLE\s*[:.]\s*(?:OFF|SUPPRESS)", re.IGNORECASE), re.compile(r"spotless:off")]
+JAVA = [re.compile(r"CHECKSTYLE\s*[:.]\s*(?:OFF|SUPPRESS)", re.IGNORECASE), re.compile(r"spotless:off"),
+        re.compile(r"@\s*(?:org\.jspecify\.annotations\.)?NullUnmarked\b")]
 SCRIPT = [re.compile(r"biome-ignore"), re.compile(r"@ts-(?:ignore|expect-error|nocheck)\b")]
-VALE_IN_CODE = re.compile(r"\bvale\s+(?:off\b|[\w.\[\]\"']+\s*=\s*no\b)", re.IGNORECASE)
-VALE_IN_MARKDOWN = re.compile(r"<!--\s*vale\s+(?:off\b|[\w.\[\]\"']+\s*=\s*no\b)", re.IGNORECASE)
+VALE_IN_CODE = re.compile(r"\bvale\s+(?:off\b|[^=\n]*=\s*no\b)", re.IGNORECASE)
+VALE_IN_MARKDOWN = re.compile(r"<!--\s*vale\s+(?:off\b|[^=>]*=\s*no\b)", re.IGNORECASE)
 SCRIPT_EXTENSIONS = (".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs")
 
 
@@ -71,6 +73,13 @@ def counts_at(commit: str) -> dict[str, int]:
     return counts
 
 
+def merged_tree(base: str, head: str) -> str | None:
+    try:
+        return git("merge-tree", "--write-tree", base, head).split()[0].decode()
+    except subprocess.CalledProcessError:
+        return None
+
+
 def is_approved(approval_state: str, labels: list[str]) -> bool:
     return approval_state == "success" and "allow-suppression" in labels
 
@@ -78,7 +87,7 @@ def is_approved(approval_state: str, labels: list[str]) -> bool:
 def decide(base: dict[str, int], head: dict[str, int], approved: bool) -> tuple[int, str]:
     before, after = sum(base.values()), sum(head.values())
     if after <= before:
-        return 0, f"Suppressions: {before} at the merge base, {after} at the head."
+        return 0, f"Suppressions: {before} on the base branch, {after} after the merge."
     raised = sorted(f"{path}: {base.get(path, 0)} -> {found}" for path, found in head.items()
                     if found > base.get(path, 0))
     listing = f"Suppressions rise from {before} to {after}:\n  " + "\n  ".join(raised)
@@ -89,8 +98,11 @@ def decide(base: dict[str, int], head: dict[str, int], approved: bool) -> tuple[
 
 
 def main() -> int:
-    base, head = counts_at(sys.argv[1]), counts_at(sys.argv[2])
-    code, message = decide(base, head, is_approved(sys.argv[3], sys.argv[4].split(",")))
+    tree = merged_tree(sys.argv[1], sys.argv[2])
+    if tree is None:
+        print("The PR doesn't merge cleanly into its base branch. Rebase it, and the count runs again.")
+        return 1
+    code, message = decide(counts_at(sys.argv[1]), counts_at(tree), is_approved(sys.argv[3], sys.argv[4].split(",")))
     print(message)
     return code
 

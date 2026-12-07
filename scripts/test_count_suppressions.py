@@ -4,7 +4,7 @@ import tempfile
 import unittest
 
 import count_suppressions
-from count_suppressions import count, counts_at, decide, is_approved
+from count_suppressions import count, counts_at, decide, is_approved, merged_tree
 
 
 class JavaTest(unittest.TestCase):
@@ -21,15 +21,15 @@ class JavaTest(unittest.TestCase):
             with self.subTest(source=source):
                 self.assertEqual(count("A.java", source), expected)
 
-    def test_comment_markers_count(self) -> None:
+    def test_other_markers_count(self) -> None:
         for source in ("// CHECKSTYLE:OFF", "// CHECKSTYLE.OFF: TodoComment", "// CHECKSTYLE.SUPPRESS: Name",
                        "// checkstyle:off", "// spotless:off", "// vale off", "/* vale CQ = NO */",
-                       "// vale CQ.Puffery = NO"):
+                       "// vale CQ.Puffery = NO", "@NullUnmarked", "@org.jspecify.annotations.NullUnmarked"):
             with self.subTest(source=source):
                 self.assertEqual(count("src/A.java", source), 1)
 
     def test_other_code_does_not_count(self) -> None:
-        source = "// CHECKSTYLE:ON\n// spotless:on\n// vale on\n// vale CQ = YES\nString valeOff = \"x\";\n"
+        source = '// CHECKSTYLE:ON\n// spotless:on\n// vale on\n// vale CQ = YES\nString valeOff = "x";\n@NullMarked\n'
         self.assertEqual(count("A.java", source), 0)
 
 
@@ -48,7 +48,8 @@ class ScriptTest(unittest.TestCase):
 class MarkdownTest(unittest.TestCase):
     def test_every_directive_that_turns_rules_off_counts(self) -> None:
         for source in ("<!-- vale off -->", "<!-- vale CQ = NO -->", "<!-- vale CQ.Puffery = NO -->",
-                       "<!--vale CQ=NO-->", "<!-- Vale OFF -->", "<!-- vale Vale.Spelling = no -->"):
+                       "<!--vale CQ=NO-->", "<!-- Vale OFF -->", "<!-- vale Vale.Spelling = no -->",
+                       "<!-- vale my-style.Rule = NO -->", '<!-- vale CQ.Puffery["seamless", "robust"] = NO -->'):
             with self.subTest(source=source):
                 self.assertEqual(count("docs/A.md", source), 1)
 
@@ -60,27 +61,51 @@ class MarkdownTest(unittest.TestCase):
         self.assertEqual(count("scripts/check_docs.py", '"<!-- vale off -->"'), 0)
 
 
-class CountsAtTest(unittest.TestCase):
+class GitTest(unittest.TestCase):
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = pathlib.Path(tmp.name)
+        self.addCleanup(setattr, count_suppressions, "git", count_suppressions.git)
+        count_suppressions.git = self.git
+        self.git("init", "-q", "-b", "dev")
+
+    def git(self, *args: str, data: bytes | None = None) -> bytes:
+        return subprocess.run(("git", "-c", "user.name=t", "-c", "user.email=t@t", *args), input=data,
+                              cwd=self.root, check=True, capture_output=True).stdout
+
+    def commit(self, files: dict[str, str]) -> str:
+        for name, text in files.items():
+            (self.root / name).parent.mkdir(parents=True, exist_ok=True)
+            (self.root / name).write_text(text, encoding="utf-8")
+        self.git("add", ".")
+        self.git("commit", "-q", "-m", "x")
+        return self.git("rev-parse", "HEAD").decode().strip()
+
     def test_reads_files_at_a_commit(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            root = pathlib.Path(tmp)
+        self.commit({"docs/a b.md": "<!-- vale off -->\nü\n<!-- vale CQ = NO -->\n",
+                     "A.java": '@SuppressWarnings({"a", "b"})\n', "notes.txt": "<!-- vale off -->\n"})
+        self.assertEqual(counts_at("HEAD"), {"docs/a b.md": 2, "A.java": 2})
 
-            def git(*args: str, data: bytes | None = None) -> bytes:
-                return subprocess.run(("git", "-c", "user.name=t", "-c", "user.email=t@t", *args), input=data,
-                                      cwd=root, check=True, capture_output=True).stdout
+    def test_repeating_a_removal_from_the_base_branch_does_not_hide_a_new_suppression(self) -> None:
+        self.commit({"A.java": '@SuppressWarnings("a")\nclass A {}\n', "B.java": "class B {}\n"})
+        self.git("branch", "pr")
+        base = self.commit({"A.java": "class A {}\n"})
+        self.git("checkout", "-q", "pr")
+        head = self.commit({"A.java": "class A {}\n", "B.java": '@SuppressWarnings("b")\nclass B {}\n'})
+        tree = merged_tree(base, head)
+        self.assertIsNotNone(tree)
+        code, message = decide(counts_at(base), counts_at(str(tree)), approved=False)
+        self.assertEqual(code, 1)
+        self.assertIn("B.java: 0 -> 1", message)
 
-            git("init", "-q")
-            (root / "docs").mkdir()
-            (root / "docs" / "a b.md").write_text("<!-- vale off -->\nü\n<!-- vale CQ = NO -->\n", encoding="utf-8")
-            (root / "A.java").write_text('@SuppressWarnings({"a", "b"})\n', encoding="utf-8")
-            (root / "notes.txt").write_text("<!-- vale off -->\n", encoding="utf-8")
-            git("add", ".")
-            git("commit", "-q", "-m", "x")
-            original, count_suppressions.git = count_suppressions.git, git
-            try:
-                self.assertEqual(counts_at("HEAD"), {"docs/a b.md": 2, "A.java": 2})
-            finally:
-                count_suppressions.git = original
+    def test_conflicting_pr_has_no_merge_result(self) -> None:
+        self.commit({"A.java": "class A {}\n"})
+        self.git("branch", "pr")
+        base = self.commit({"A.java": "class A { int y; }\n"})
+        self.git("checkout", "-q", "pr")
+        head = self.commit({"A.java": "class A { int x; }\n"})
+        self.assertIsNone(merged_tree(base, head))
 
 
 class DecideTest(unittest.TestCase):

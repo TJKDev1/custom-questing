@@ -83,7 +83,7 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha }}
         run: python3 -I scripts/dev_status.py gate "$NUMBER" "$HEAD"
 
-  # Counts suppressions at the merge base and the head, from git objects. See scripts/count_suppressions.py.
+  # Counts suppressions on the base branch and in the merge result, from git objects. See scripts/count_suppressions.py.
   suppressions:
     runs-on: ubuntu-latest
     env:
@@ -117,12 +117,11 @@ jobs:
       - name: Remove the label after new commits, so it shows the current state
         if: github.event.action == 'synchronize'
         run: gh pr edit "$NUMBER" -R "$GITHUB_REPOSITORY" --remove-label allow-suppression || true
-      - name: Compare the suppression count with the merge base
+      - name: Compare the suppression count of the base branch with the merge result
         env:
           LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
         run: |
           state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$HEAD/status" \
             --jq '[.statuses[] | select(.context == "suppression-approval")][0].state // "none"')
           if [ "${{ github.event.action }}" = "synchronize" ]; then LABELS=""; fi
-          base=$(git merge-base "origin/$BASE_REF" "$HEAD")
-          python3 -I scripts/count_suppressions.py "$base" "$HEAD" "$state" "$LABELS"
+          python3 -I scripts/count_suppressions.py "origin/$BASE_REF" "$HEAD" "$state" "$LABELS"
