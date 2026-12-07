@@ -96,6 +96,16 @@ Clients never read quest files; see [Sync](#sync).
 
 Editors write to `config/customquesting/pack/` and call a quest-only reload. It re-reads changed files in that folder from disk, applies them to the in-memory index over the last datapack load, and sends players the affected chapters. Quests shipped by mods or other datapacks change only through `/reload`.
 
+The quest-only reload lists the folder's `data/<namespace>/customquesting/` JSON files with their modification times. It re-reads the files that changed since the last datapack load or quest-only reload, and looks each one up in the packs of the last datapack load, top first. A higher pack still overrides the folder, and a deleted file falls back to the copy in a lower pack, so a following `/reload` gives the same result. Pack filters in a `pack.mcmeta` aren't applied. Until milestone 1 brings the editors' call, `/customquesting reload` runs it, at permission level 2.
+
+| Files in the folder | Changed | Median time |
+|---|---|---|
+| 1 | 1 | 0.6 ms |
+| 1,000 | 1 | 2.3 ms |
+| 1,000 | 1,000 | 149 ms |
+
+Measured on the [reference machine](#measuring), with the folder on a Samsung 990 PRO SSD, in a NeoForge GameTest server. Each number is the median of 10 runs after 3 warm-up runs, timing the reload alone, with quest files of about 200 bytes. The spike's index keeps each file's text, so parsing and linking quests in milestone 1 add to these times.
+
 ## File format
 
 JSON, validated by the schemas in `format/schema/`. Datapacks are already JSON, and VS Code, IntelliJ and the web editor all validate and autocomplete it from a schema. JSON has no comments; quests have a `notes` field for authors.
