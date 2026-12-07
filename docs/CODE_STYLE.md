@@ -50,7 +50,7 @@ Enforced by ArchUnit tests in every module:
 - `..api..` imports only `..api..` and the same list.
 - `common` never imports `common-exp`. Experimental code may import stable code. See [RELEASES.md](RELEASES.md#stable-and-experimental-features).
 - Only classes in `compat/<modid>/` reference `<modid>`'s packages. The core reaches a compat module only by loading its descriptor class by name, after checking the mod is present; no other class names it. That makes "only after the guard" structural instead of a rule to remember. No ArchUnit test checks this yet: the PR that adds the first `compat/<modid>/` module adds the test.
-- Client-only classes live under `..client..`. Nothing outside `..client..` imports them, so dedicated servers never load them.
+- Client-only classes live under `..client..`, including mixins on client classes. Nothing outside `..client..` imports them or the client packages of Minecraft, NeoForge and Fabric API that `BoundaryRules` lists, so dedicated servers never load them.
 
 ### Naming
 
