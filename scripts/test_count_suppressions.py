@@ -16,6 +16,10 @@ class JavaTest(unittest.TestCase):
             '@java.lang.SuppressWarnings("rawtypes")': 1,
             "@SuppressWarnings(NAMES)": 1,
             '@SuppressWarnings ( "a" )': 1,
+            "@SuppressWarnings({A, B, C})": 3,
+            '@SuppressWarnings({"x)", "NullAway", "unchecked"})': 3,
+            '@SuppressWarnings(/*)*/ {"NullAway","unchecked"})': 2,
+            '@java. lang .SuppressWarnings("rawtypes")': 1,
         }
         for source, expected in cases.items():
             with self.subTest(source=source):
@@ -49,7 +53,8 @@ class MarkdownTest(unittest.TestCase):
     def test_every_directive_that_turns_rules_off_counts(self) -> None:
         for source in ("<!-- vale off -->", "<!-- vale CQ = NO -->", "<!-- vale CQ.Puffery = NO -->",
                        "<!--vale CQ=NO-->", "<!-- Vale OFF -->", "<!-- vale Vale.Spelling = no -->",
-                       "<!-- vale my-style.Rule = NO -->", '<!-- vale CQ.Puffery["seamless", "robust"] = NO -->'):
+                       "<!-- vale my-style.Rule = NO -->", '<!-- vale CQ.Puffery["seamless", "robust"] = NO -->',
+                       '<!-- vale CQ.Puffery["a=b"] = NO -->', '<!-- vale CQ.Puffery["a>b"] = NO -->'):
             with self.subTest(source=source):
                 self.assertEqual(count("docs/A.md", source), 1)
 

@@ -21,21 +21,28 @@ import re
 import subprocess
 import sys
 
-SUPPRESS_WARNINGS = re.compile(r"@\s*(?:java\.lang\.)?SuppressWarnings\s*\(([^)]*)\)")
+SUPPRESS_WARNINGS = re.compile(
+    r'@\s*(?:java\s*\.\s*lang\s*\.\s*)?SuppressWarnings\s*\(((?:"(?:[^"\\]|\\.)*"|[^)"])*)\)')
 STRING = re.compile(r'"(?:[^"\\]|\\.)*"')
+STRING_OR_COMMENT = re.compile(r"""("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|//[^\n]*|/\*.*?\*/""", re.DOTALL)
 JAVA = [re.compile(r"CHECKSTYLE\s*[:.]\s*(?:OFF|SUPPRESS)", re.IGNORECASE), re.compile(r"spotless:off"),
         re.compile(r"@\s*(?:org\.jspecify\.annotations\.)?NullUnmarked\b")]
 SCRIPT = [re.compile(r"biome-ignore"), re.compile(r"@ts-(?:ignore|expect-error|nocheck)\b")]
-VALE_IN_CODE = re.compile(r"\bvale\s+(?:off\b|[^=\n]*=\s*no\b)", re.IGNORECASE)
-VALE_IN_MARKDOWN = re.compile(r"<!--\s*vale\s+(?:off\b|[^=>]*=\s*no\b)", re.IGNORECASE)
+VALE_IN_CODE = re.compile(r'\bvale\s+(?:off\b|(?:"(?:[^"\\]|\\.)*"|[^=\n"])*=\s*no\b)', re.IGNORECASE)
+VALE_IN_MARKDOWN = re.compile(r'<!--\s*vale\s+(?:off\b|(?:"(?:[^"\\]|\\.)*"|[^=>"])*=\s*no\b)', re.IGNORECASE)
 SCRIPT_EXTENSIONS = (".ts", ".tsx", ".mts", ".cts", ".js", ".jsx", ".mjs", ".cjs")
+
+
+def names_in(arguments: str) -> int:
+    elements = STRING.sub('""', arguments).split(",")
+    return max(1, sum(1 for element in elements if element.strip(" \t\r\n{}")))
 
 
 def count(path: str, text: str) -> int:
     name = path.lower()
     if name.endswith(".java"):
-        annotations = SUPPRESS_WARNINGS.findall(text)
-        names = sum(max(1, len(STRING.findall(arguments))) for arguments in annotations)
+        code = STRING_OR_COMMENT.sub(lambda match: match.group(1) or " ", text)
+        names = sum(names_in(arguments) for arguments in SUPPRESS_WARNINGS.findall(code))
         return names + sum(len(marker.findall(text)) for marker in JAVA) + len(VALE_IN_CODE.findall(text))
     if name.endswith(SCRIPT_EXTENSIONS):
         return sum(len(marker.findall(text)) for marker in SCRIPT) + len(VALE_IN_CODE.findall(text))

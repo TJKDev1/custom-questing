@@ -10,7 +10,7 @@ VALE_OFF_ALLOWED = {"docs/DOCS_STYLE.md"}
 BANNED_HEADINGS = {"overview", "introduction", "summary", "conclusion", "in summary", "in conclusion"}
 HEADING = re.compile(r"^(#{1,6}) (.+)$")
 LINK = re.compile(r"\]\(([^)\s#]*)(?:#([^)\s]+))?\)")
-VALE_OFF = re.compile(r"<!--\s*vale\s+(?:off\b|[^=>]*=\s*no\b)", re.IGNORECASE)
+VALE_OFF = re.compile(r'<!--\s*vale\s+(?:off\b|(?:"(?:[^"\\]|\\.)*"|[^=>"])*=\s*no\b)', re.IGNORECASE)
 
 
 def slug(heading: str) -> str:
