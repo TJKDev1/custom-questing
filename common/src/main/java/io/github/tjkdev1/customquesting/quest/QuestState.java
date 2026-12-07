@@ -1,6 +1,5 @@
 package io.github.tjkdev1.customquesting.quest;
 
-import com.mojang.serialization.Codec;
 import net.minecraft.util.StringRepresentable;
 
 public enum QuestState implements StringRepresentable {
@@ -11,8 +10,6 @@ public enum QuestState implements StringRepresentable {
     COMPLETE("complete"),
     // Shown only to operators, for a quest the loader skipped. See docs/FORMAT.md#bad-data.
     ERROR("error");
-
-    public static final Codec<QuestState> CODEC = StringRepresentable.fromEnum(QuestState::values);
 
     private final String name;
 
