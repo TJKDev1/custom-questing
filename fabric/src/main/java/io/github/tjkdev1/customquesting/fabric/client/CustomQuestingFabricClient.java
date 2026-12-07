@@ -2,7 +2,7 @@ package io.github.tjkdev1.customquesting.fabric.client;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.client.UiTestKey;
-import io.github.tjkdev1.customquesting.theme.ThemeLoader;
+import io.github.tjkdev1.customquesting.client.theme.ThemeLoader;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import net.fabricmc.api.ClientModInitializer;

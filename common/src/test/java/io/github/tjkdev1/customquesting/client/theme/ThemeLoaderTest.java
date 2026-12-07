@@ -1,4 +1,4 @@
-package io.github.tjkdev1.customquesting.theme;
+package io.github.tjkdev1.customquesting.client.theme;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;

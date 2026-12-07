@@ -1,4 +1,4 @@
-package io.github.tjkdev1.customquesting.theme;
+package io.github.tjkdev1.customquesting.client.theme;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;

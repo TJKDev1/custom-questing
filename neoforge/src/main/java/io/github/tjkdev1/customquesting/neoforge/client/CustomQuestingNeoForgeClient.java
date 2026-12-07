@@ -2,7 +2,7 @@ package io.github.tjkdev1.customquesting.neoforge.client;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.client.UiTestKey;
-import io.github.tjkdev1.customquesting.theme.ThemeLoader;
+import io.github.tjkdev1.customquesting.client.theme.ThemeLoader;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
