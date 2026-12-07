@@ -1,6 +1,8 @@
 """Opens an issue when the build of a push to dev fails, and holds other PRs into dev until it passes again.
 
-The open issue titled TITLE and written by GitHub Actions is the record that dev is red. Only this script writes it:
+The open issue titled TITLE, labeled `type: bug` and written by GitHub Actions is the record that dev is red. The
+script finds it by listing open issues with that label, because gh's author filter for apps isn't documented. Only
+this script writes it:
 `alert` opens it or comments on it when the build fails, and closes it when the build passes. Each PR into dev
 gets the `dev-build` commit status, which the dev ruleset requires. It fails while that issue is open, except on a
 PR that links the issue with a closing keyword, so the fix can merge.
@@ -60,8 +62,8 @@ def gh(*args: str) -> str:
 
 
 def open_alert(repo: str) -> int | None:
-    issues = json.loads(gh("issue", "list", "-R", repo, "--state", "open", "--author", "app/github-actions",
-                           "--limit", "100", "--json", "number,title,author"))
+    issues = json.loads(gh("issue", "list", "-R", repo, "--state", "open", "--label", "type: bug", "--limit", "500",
+                           "--json", "number,title,author"))
     return find_alert(issues)
 
 
@@ -71,8 +73,9 @@ def set_status(repo: str, sha: str, alert: int | None, linked: list[int]) -> Non
        "-f", f"description={description}")
 
 
-def numbers(references: list[dict]) -> list[int]:
-    return [reference["number"] for reference in references]
+def numbers(repo: str, references: list[dict]) -> list[int]:
+    return [reference["number"] for reference in references
+            if f"{reference['repository']['owner']['login']}/{reference['repository']['name']}".lower() == repo.lower()]
 
 
 def alert(repo: str, result: str, sha: str, run_url: str) -> None:
@@ -83,8 +86,8 @@ def alert(repo: str, result: str, sha: str, run_url: str) -> None:
         print(f"Build result {result} for {sha}, dev tip {tip}: nothing to change")
         return
     if action == "open":
-        gh("issue", "create", "-R", repo, "--title", TITLE, "--label", LABELS, "--body", issue_body(sha, run_url))
-        current = open_alert(repo)
+        url = gh("issue", "create", "-R", repo, "--title", TITLE, "--label", LABELS, "--body", issue_body(sha, run_url))
+        current = int(url.strip().rsplit("/", 1)[1])
     elif action == "comment":
         gh("issue", "comment", str(current), "-R", repo, "--body", f"The build of {sha} failed too: {run_url}")
     elif action == "close":
@@ -93,12 +96,12 @@ def alert(repo: str, result: str, sha: str, run_url: str) -> None:
     prs = json.loads(gh("pr", "list", "-R", repo, "--base", "dev", "--state", "open", "--limit", "500",
                         "--json", "number,headRefOid,closingIssuesReferences"))
     for pr in prs:
-        set_status(repo, pr["headRefOid"], current, numbers(pr["closingIssuesReferences"]))
+        set_status(repo, pr["headRefOid"], current, numbers(repo, pr["closingIssuesReferences"]))
 
 
 def gate(repo: str, number: str, head: str) -> None:
     pr = json.loads(gh("pr", "view", number, "-R", repo, "--json", "closingIssuesReferences"))
-    set_status(repo, head, open_alert(repo), numbers(pr["closingIssuesReferences"]))
+    set_status(repo, head, open_alert(repo), numbers(repo, pr["closingIssuesReferences"]))
 
 
 def main() -> int:

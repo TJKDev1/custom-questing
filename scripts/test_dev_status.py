@@ -1,6 +1,6 @@
 import unittest
 
-from dev_status import TITLE, alert_action, find_alert, issue_body, pr_state
+from dev_status import TITLE, alert_action, find_alert, issue_body, numbers, pr_state
 
 
 def issue(number: int, title: str = TITLE, login: str = "app/github-actions") -> dict:
@@ -59,6 +59,13 @@ class AlertActionTest(unittest.TestCase):
         for result in ("cancelled", "skipped"):
             with self.subTest(result=result):
                 self.assertIsNone(alert_action(result, True, None))
+
+
+class NumbersTest(unittest.TestCase):
+    def test_only_issues_in_this_repository(self) -> None:
+        references = [{"number": 5, "repository": {"owner": {"login": "TJKDev1"}, "name": "custom-questing"}},
+                      {"number": 6, "repository": {"owner": {"login": "other"}, "name": "custom-questing"}}]
+        self.assertEqual(numbers("tjkdev1/Custom-Questing", references), [5])
 
 
 class IssueBodyTest(unittest.TestCase):
