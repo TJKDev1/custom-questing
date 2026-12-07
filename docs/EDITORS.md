@@ -71,7 +71,11 @@ Without live sync, the mod watches `config/customquesting/pack/` in singleplayer
 
 `command` rewards run at permission level 2, so editing pack books never goes to anyone below that level.
 
-On NeoForge, nodes are registered with its permission API. On Fabric, they go through the fabric-permissions-api library when a permissions mod provides it, and fall back to permission levels otherwise. Milestone 0 confirms both.
+A permission level default applies to the level of the command source, as for vanilla commands. A command run through `execute as <player>`, a function or a command block has that source's level, not the player's own.
+
+On NeoForge, confirmed against 21.1.268, the nodes are registered in `PermissionGatherEvent.Nodes`. Their default resolver applies the defaults to the player's own level, for other mods that query them through NeoForge's permission API. While NeoForge's default handler, `neoforge:default_handler`, is active, the mod applies the defaults to the source's level. With another handler, chosen by `permissionHandler` in NeoForge's server config, that handler answers for sources with a player, and other sources get the defaults.
+
+On Fabric, the nodes go through the fabric-permissions-api library when a permissions mod provides it, and fall back to permission levels otherwise. Milestone 0 confirms that part; until then, permission levels decide.
 
 Personal books can only use rewards on a server allowlist. The default allowlist is empty, so a personal book can track goals but can't create items.
 

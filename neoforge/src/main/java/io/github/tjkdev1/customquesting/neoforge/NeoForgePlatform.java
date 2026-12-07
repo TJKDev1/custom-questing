@@ -1,10 +1,59 @@
 package io.github.tjkdev1.customquesting.neoforge;
 
+import com.google.common.collect.Maps;
+import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.platform.Platform;
+import io.github.tjkdev1.customquesting.platform.QuestPermission;
+import java.util.Arrays;
+import java.util.Map;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.server.permission.PermissionAPI;
+import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
+import net.neoforged.neoforge.server.permission.handler.DefaultPermissionHandler;
+import net.neoforged.neoforge.server.permission.nodes.PermissionNode;
+import net.neoforged.neoforge.server.permission.nodes.PermissionTypes;
 
 public final class NeoForgePlatform implements Platform {
+    private static final Map<QuestPermission, PermissionNode<Boolean>> NODES = Arrays.stream(QuestPermission.values())
+            .collect(Maps.toImmutableEnumMap(permission -> permission, NeoForgePlatform::createNode));
+
     @Override
     public String loaderName() {
         return "NeoForge";
+    }
+
+    // NeoForge's permission API answers only for players, and its default handler judges a player by their own level.
+    // Without a permissions mod, the source's level decides instead, as on Fabric, so a command run through
+    // `execute as <player>` keeps the level it runs at.
+    @Override
+    public boolean hasPermission(CommandSourceStack source, QuestPermission permission) {
+        ServerPlayer player = source.getPlayer();
+        if (player == null || DefaultPermissionHandler.IDENTIFIER.equals(PermissionAPI.getActivePermissionHandler())) {
+            return permission.isGrantedByDefault(source);
+        }
+        return PermissionAPI.getPermission(player, node(permission));
+    }
+
+    static PermissionNode<Boolean> node(QuestPermission permission) {
+        PermissionNode<Boolean> node = NODES.get(permission);
+        if (node == null) {
+            throw new IllegalStateException("No NeoForge permission node for " + permission);
+        }
+        return node;
+    }
+
+    static void registerNodes(PermissionGatherEvent.Nodes event) {
+        NODES.values().forEach(event::addNodes);
+    }
+
+    // NeoForge passes null for an offline player. Nothing checks offline players, so they're refused.
+    private static PermissionNode<Boolean> createNode(QuestPermission permission) {
+        return new PermissionNode<>(
+                CustomQuesting.MOD_ID,
+                permission.path(),
+                PermissionTypes.BOOLEAN,
+                (player, id, context) ->
+                        player != null && permission.isGrantedByDefault(player.createCommandSourceStack()));
     }
 }
