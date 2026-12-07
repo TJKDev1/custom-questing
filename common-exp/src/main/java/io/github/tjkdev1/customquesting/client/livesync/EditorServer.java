@@ -34,7 +34,7 @@ public final class EditorServer implements AutoCloseable {
     static final Duration HANDSHAKE_TIMEOUT = Duration.ofSeconds(10);
     // A pause after accept fails for another reason than close(), such as running out of file descriptors.
     private static final long ACCEPT_RETRY_NANOS = 100_000_000;
-    // The accept thread leaves accept as soon as it's scheduled; this only bounds a stuck one.
+    // The accept thread ends as soon as it's scheduled after close(); this only bounds a stuck one.
     private static final Duration ACCEPTOR_STOP_TIMEOUT = Duration.ofSeconds(5);
 
     // Not getLoopbackAddress, which returns ::1 when the JVM prefers IPv6.
@@ -127,7 +127,11 @@ public final class EditorServer implements AutoCloseable {
                 }
                 Thread.ofVirtual().name("customquesting-editor-connection").start(() -> serve(connection));
             } catch (IOException failed) {
-                // After close(), the loop condition ends the loop. Any other failure pauses instead of spinning.
+                // close() waits for this thread, so it ends without the pause. Any other failure pauses instead of
+                // spinning.
+                if (socket.isClosed()) {
+                    return;
+                }
                 LockSupport.parkNanos(ACCEPT_RETRY_NANOS);
             }
         }
