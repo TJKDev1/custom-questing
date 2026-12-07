@@ -52,7 +52,7 @@ CI also checks your PR title and commit messages. The editor checks get added he
 
 ### Checks, tests and benchmarks
 
-`./gradlew build` runs every task in this table except `spotlessApply` and `jmh`. A task without a module prefix runs in every module. Each source set has its own compile and Checkstyle task: `main` and `test` in every module, `testFixtures` and `benchmarks` in `common`, and `gametest` in `common` and the loaders.
+`./gradlew build` runs every task in this table except `spotlessApply`, `jmh` and `jmhAllocations`. A task without a module prefix runs in every module. Each source set has its own compile and Checkstyle task: `main` and `test` in every module, `testFixtures` and `benchmarks` in `common`, and `gametest` in `common` and the loaders.
 
 | Task | Runs | Fails when |
 |---|---|---|
@@ -65,8 +65,11 @@ CI also checks your PR title and commit messages. The editor checks get added he
 | `:neoforge:runGameTest` | NeoForge GameTest server with the tests in `neoforge/src/gametest` and the shared ones in `common/src/gametest` | A required GameTest fails |
 | `:fabric:runGameTest` | Fabric API GameTest server with the tests in `fabric/src/gametest` and the shared ones in `common/src/gametest` | A required GameTest fails |
 | `:common:jmh` | JMH benchmarks in `common/src/benchmarks`, with the GC profiler | Never. Read time per operation from `ns/op` and allocations per operation from `gc.alloc.rate.norm` |
+| `:common:jmhAllocations` | The same benchmarks in one fork with three 500 ms iterations, writing `common/build/jmh/allocations.json`. Its times mean nothing | Never. `scripts/check_allocations.py` judges the output, below |
 
 `:common:jmh` takes JMH options through `--args`. For example, `./gradlew :common:jmh --args="PlatformBenchmark -f 1"` runs one benchmark class in one fork. `--args` replaces the default `-prof gc`, so add it back if you need allocations.
+
+The `allocations` CI job runs `./gradlew :common:jmhAllocations`, then `python -I scripts/check_allocations.py common/src/benchmarks/allocations.json common/build/jmh/allocations.json`. The script fails when a benchmark allocates more than 0.1 bytes per operation above its entry in `allocations.json`, when a benchmark has no entry, or when an entry has no benchmark. Run both commands after changing a hot path. `allocations.json` is a guardrail file, so adding, lowering or raising an entry needs the owner's approval. Lower an entry when your change removes allocations. Raise one only with the reason in the PR description.
 
 The build fails if Mockito, EasyMock, PowerMock, JMockit, MockK or jMock is a dependency of any configuration, declared or transitive. See [CODE_STYLE.md](docs/CODE_STYLE.md#tests).
 

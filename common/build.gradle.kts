@@ -80,12 +80,32 @@ tasks.check {
     dependsOn(tasks.pitest, benchmarks.classesTaskName, gametest.classesTaskName)
 }
 
-tasks.register<JavaExec>("jmh") {
+val jmh = tasks.register<JavaExec>("jmh") {
     description = "Runs the JMH benchmarks with the GC profiler, which reports allocations per operation."
-    classpath = benchmarks.runtimeClasspath
-    mainClass = "org.openjdk.jmh.Main"
     args("-prof", "gc")
-    // Benchmarks that bootstrap Minecraft write logs/ in the working directory, as PIT's minions do.
-    workingDir = temporaryDir
-    doFirst { workingDir.mkdirs() }
+}
+
+// Allocations per operation settle once the JIT compiles the benchmark, so short iterations measure them; time
+// doesn't settle that fast, which is why this task's ns/op numbers mean nothing. CriterionTaskBenchmark.dispatch is
+// left out: the vanilla code it copies allocates 0 or 40 B per event at the same listener count, depending on what
+// the JIT's escape analysis removes in that fork.
+val jmhAllocations = tasks.register<JavaExec>("jmhAllocations") {
+    description = "Runs the JMH benchmarks briefly and writes allocations per operation for scripts/check_allocations.py."
+    val results = layout.buildDirectory.file("jmh/allocations.json")
+    outputs.file(results)
+    args("-prof", "gc", "-f", "1", "-wi", "3", "-w", "500ms", "-i", "3", "-r", "500ms", "-rf", "json")
+    args("-e", "CriterionTaskBenchmark.dispatch")
+    argumentProviders.add { listOf("-rff", results.get().asFile.absolutePath) }
+    // A failed run must not leave an older run's results for the check to read.
+    doFirst { results.get().asFile.delete() }
+}
+
+listOf(jmh, jmhAllocations).forEach {
+    it.configure {
+        classpath = benchmarks.runtimeClasspath
+        mainClass = "org.openjdk.jmh.Main"
+        // Benchmarks that bootstrap Minecraft write logs/ in the working directory, as PIT's minions do.
+        workingDir = temporaryDir
+        doFirst { workingDir.mkdirs() }
+    }
 }
