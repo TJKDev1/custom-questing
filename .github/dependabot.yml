@@ -11,3 +11,25 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+  # gradle/ and the wrapper scripts are guardrail files too, so these updates also come as one PR a month.
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    target-branch: dev
+    commit-message:
+      prefix: build
+    groups:
+      gradle:
+        patterns: ["*"]
+    # The mod targets Minecraft 1.21.1. These versions are tied to it and change only when we move to another one.
+    ignore:
+      - dependency-name: com.mojang:minecraft
+      - dependency-name: net.neoforged:neoform
+      # NeoForm pins Minecraft's own version strictly.
+      - dependency-name: org.slf4j:slf4j-api
+      - dependency-name: net.neoforged:neoforge
+        versions: [">= 21.2"]
+      # Builds from 0.117 on are for Minecraft 1.21.4 and later; 1.21.1 builds stay on 0.116.
+      - dependency-name: net.fabricmc.fabric-api:fabric-api
+        versions: [">= 0.117"]
