@@ -21,7 +21,7 @@ class WrapFixturesTest {
                         new Case("words", "ab cd ef", 30, List.of()),
                         new Case("bold", "§lab cd", 20, List.of("stale"))));
 
-        var regenerated = fixtures.regenerate(SPLITTER);
+        WrapFixtures regenerated = fixtures.regenerate(SPLITTER);
 
         assertEquals(
                 List.of(
@@ -36,7 +36,7 @@ class WrapFixturesTest {
                 new GlyphWidths(List.of()),
                 List.of(new Case("one", "ba a", 100, List.of()), new Case("two", "cz", 100, List.of())));
 
-        var regenerated = fixtures.regenerate(SPLITTER);
+        WrapFixtures regenerated = fixtures.regenerate(SPLITTER);
 
         assertEquals(
                 List.of(new Range(' ', ' ', 4, 5), new Range('a', 'c', 6, 7), new Range('z', 'z', 6, 7)),

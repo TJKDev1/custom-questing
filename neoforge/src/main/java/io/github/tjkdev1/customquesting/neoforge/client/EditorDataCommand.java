@@ -36,7 +36,7 @@ final class EditorDataCommand {
     }
 
     private static int export(CommandSourceStack source, Path file) {
-        var widths = GlyphWidths.measure(splitter(), IntStream.rangeClosed(0, Character.MAX_CODE_POINT));
+        GlyphWidths widths = GlyphWidths.measure(splitter(), IntStream.rangeClosed(0, Character.MAX_CODE_POINT));
         // Compact, because the file has about 16,000 ranges and only the editor reads it.
         String json = GlyphWidths.CODEC
                 .encodeStart(JsonOps.INSTANCE, widths)
@@ -56,7 +56,7 @@ final class EditorDataCommand {
                     Component.translatable("customquesting.command.editor.read_failed", file.toString(), e.toString()));
             return 0;
         }
-        var regenerated = fixtures.regenerate(splitter());
+        WrapFixtures regenerated = fixtures.regenerate(splitter());
         String json = new GsonBuilder()
                 .setPrettyPrinting()
                 .disableHtmlEscaping()

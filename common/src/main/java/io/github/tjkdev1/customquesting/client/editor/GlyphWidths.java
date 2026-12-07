@@ -42,24 +42,6 @@ public record GlyphWidths(List<Range> ranges) {
         return splitter.stringWidth(FormattedCharSequence.codepoint(codePoint, style));
     }
 
-    // Has the shape of StringSplitter.WidthProvider, so a splitter built on it wraps as the measured font does.
-    public float width(int codePoint, Style style) {
-        int low = 0;
-        int high = ranges.size() - 1;
-        while (low <= high) {
-            int middle = (low + high) >>> 1;
-            Range range = ranges.get(middle);
-            if (codePoint < range.first) {
-                high = middle - 1;
-            } else if (codePoint > range.last) {
-                low = middle + 1;
-            } else {
-                return style.isBold() ? range.boldAdvance : range.advance;
-            }
-        }
-        throw new IllegalStateException("No glyph width was measured for U+" + Integer.toHexString(codePoint));
-    }
-
     public record Range(int first, int last, float advance, float boldAdvance) {
         static final Codec<Range> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                         Codec.INT.fieldOf("first").forGetter(Range::first),

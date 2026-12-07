@@ -18,7 +18,7 @@ public record WrapFixtures(GlyphWidths glyphWidths, List<Case> cases) {
 
     // Re-measures the widths and re-wraps every case with the splitter, keeping each case's text and width.
     public WrapFixtures regenerate(StringSplitter splitter) {
-        var widths = GlyphWidths.measure(
+        GlyphWidths widths = GlyphWidths.measure(
                 splitter,
                 cases.stream()
                         .flatMapToInt(wrapCase -> wrapCase.text.codePoints())

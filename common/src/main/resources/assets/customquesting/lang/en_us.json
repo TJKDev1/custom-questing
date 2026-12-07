@@ -4,7 +4,7 @@
   "customquesting.command.reload.success": "Re-read %s changed files in config/customquesting/pack in %s ms.",
   "customquesting.command.editor.success": "Wrote %s entries to %s.",
   "customquesting.command.editor.read_failed": "Couldn't read %s: %s. Check that the file exists and has glyph_widths and cases.",
-  "customquesting.command.editor.write_failed": "Couldn't write %s: %s",
+  "customquesting.command.editor.write_failed": "Couldn't write %s: %s. Check that the folder exists and isn't read-only.",
   "customquesting.config.keys": "Custom Questing",
   "customquesting.config.key.ui_test": "Open UI toolkit test",
   "customquesting.screen.ui_test.title": "UI toolkit test",
