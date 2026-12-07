@@ -145,7 +145,10 @@ final class GuiGraphicsCanvas implements QuestCanvas {
         linesPending = true;
     }
 
-    // A quad halfWidth either side of the line, in the vertex order of GuiGraphics.fill.
+    // A quad halfWidth either side of the line, in the vertex order of GuiGraphics.fill. It's moved half a screen pixel
+    // right and down: centred on a whole coordinate, a horizontal or vertical quad's edges would fall on pixel centres
+    // and its pixel row would depend on float rounding. Moved, it covers the row below the coordinate edge to edge,
+    // as fill(x, y, x2, y + 1) does at GUI scale 1.
     static void addLine(
             VertexConsumer buffer,
             PoseStack.Pose pose,
@@ -163,10 +166,14 @@ final class GuiGraphicsCanvas implements QuestCanvas {
         }
         float normalX = -dy / length * halfWidth;
         float normalY = dx / length * halfWidth;
-        buffer.addVertex(pose, toX + normalX, toY + normalY, 0).setColor(color);
-        buffer.addVertex(pose, toX - normalX, toY - normalY, 0).setColor(color);
-        buffer.addVertex(pose, fromX - normalX, fromY - normalY, 0).setColor(color);
-        buffer.addVertex(pose, fromX + normalX, fromY + normalY, 0).setColor(color);
+        float startX = fromX + halfWidth;
+        float startY = fromY + halfWidth;
+        float endX = toX + halfWidth;
+        float endY = toY + halfWidth;
+        buffer.addVertex(pose, endX + normalX, endY + normalY, 0).setColor(color);
+        buffer.addVertex(pose, endX - normalX, endY - normalY, 0).setColor(color);
+        buffer.addVertex(pose, startX - normalX, startY - normalY, 0).setColor(color);
+        buffer.addVertex(pose, startX + normalX, startY + normalY, 0).setColor(color);
     }
 
     // GuiGraphics.enableScissor doesn't flush, so pending lines would be clipped to the new area.
