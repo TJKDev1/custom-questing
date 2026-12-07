@@ -22,8 +22,12 @@ final class EditorHandshake {
     private final byte[] token;
 
     EditorHandshake(int port, String token, Set<String> hostedOrigins) {
+        // An empty token would let a request with an empty token parameter in.
+        if (token.isEmpty()) {
+            throw new IllegalArgumentException("The session token is empty");
+        }
         this.hosts = Set.of("127.0.0.1:" + port, "localhost:" + port);
-        var origins = new HashSet<>(hostedOrigins);
+        Set<String> origins = new HashSet<>(hostedOrigins);
         origins.add("http://127.0.0.1:" + port);
         origins.add("http://localhost:" + port);
         this.origins = Set.copyOf(origins);

@@ -14,7 +14,8 @@ import org.junit.jupiter.api.Test;
 class EditorRequestTest {
     @Test
     void readsRequestLineAndHeadersWithLowercaseNames() throws IOException {
-        var request = read("GET /socket?token=abc HTTP/1.1\r\nHost: 127.0.0.1:50000\r\nOrigin:  http://x \r\n\r\n");
+        EditorRequest request =
+                read("GET /socket?token=abc HTTP/1.1\r\nHost: 127.0.0.1:50000\r\nOrigin:  http://x \r\n\r\n");
 
         assertEquals("GET", request.method());
         assertEquals("/socket?token=abc", request.target());
@@ -24,7 +25,7 @@ class EditorRequestTest {
 
     @Test
     void leavesBytesAfterTheHeadUnread() throws IOException {
-        var in = stream("GET / HTTP/1.1\r\nHost: a\r\n\r\nframe");
+        ByteArrayInputStream in = stream("GET / HTTP/1.1\r\nHost: a\r\n\r\nframe");
 
         EditorRequest.read(in);
 
@@ -33,7 +34,7 @@ class EditorRequestTest {
 
     @Test
     void findsTheBlankLineAfterAStrayCarriageReturn() throws IOException {
-        var request = read("GET / HTTP/1.1\r\nA: b\r\r\n\r\n");
+        EditorRequest request = read("GET / HTTP/1.1\r\nA: b\r\r\n\r\n");
 
         assertEquals("b", request.headers().get("a"));
     }

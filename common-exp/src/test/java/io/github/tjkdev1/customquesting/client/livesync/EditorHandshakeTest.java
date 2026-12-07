@@ -1,6 +1,7 @@
 package io.github.tjkdev1.customquesting.client.livesync;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.HashMap;
 import java.util.Locale;
@@ -17,7 +18,7 @@ class EditorHandshakeTest {
 
     @Test
     void validHandshakeSwitchesProtocols() {
-        var response = handshake.answer(request(Map.of()));
+        EditorResponse response = handshake.answer(request(Map.of()));
 
         assertEquals(101, response.status());
         assertEquals("s3pPLMBiTxaQ9kYGzzhZRbK+xOo=", response.headers().get("Sec-WebSocket-Accept"));
@@ -57,7 +58,7 @@ class EditorHandshakeTest {
 
     @Test
     void rejectsAHandshakeWithoutOrigin() {
-        var headers = headers(Map.of());
+        Map<String, String> headers = headers(Map.of());
         headers.remove("Origin");
 
         assertEquals(
@@ -83,6 +84,11 @@ class EditorHandshakeTest {
     }
 
     @Test
+    void refusesAnEmptyToken() {
+        assertThrows(IllegalArgumentException.class, () -> new EditorHandshake(50000, "", Set.of()));
+    }
+
+    @Test
     void rejectsMethodsOtherThanGet() {
         assertEquals(
                 405,
@@ -93,7 +99,7 @@ class EditorHandshakeTest {
 
     @Test
     void asksForAnUpgradeWhenTheRequestIsNotOne() {
-        var response = handshake.answer(request(Map.of("Upgrade", "h2c")));
+        EditorResponse response = handshake.answer(request(Map.of("Upgrade", "h2c")));
 
         assertEquals(426, response.status());
         assertEquals("websocket", response.headers().get("Upgrade"));
@@ -107,7 +113,7 @@ class EditorHandshakeTest {
 
     @Test
     void asksForVersion13() {
-        var response = handshake.answer(request(Map.of("Sec-WebSocket-Version", "8")));
+        EditorResponse response = handshake.answer(request(Map.of("Sec-WebSocket-Version", "8")));
 
         assertEquals(426, response.status());
         assertEquals("13", response.headers().get("Sec-WebSocket-Version"));
@@ -121,7 +127,7 @@ class EditorHandshakeTest {
 
     @Test
     void rejectionsCloseTheConnection() {
-        var response = handshake.answer(request(Map.of("Host", "evil.example:50000")));
+        EditorResponse response = handshake.answer(request(Map.of("Host", "evil.example:50000")));
 
         assertEquals("close", response.headers().get("Connection"));
         assertEquals("0", response.headers().get("Content-Length"));
