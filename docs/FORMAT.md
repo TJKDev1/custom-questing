@@ -68,7 +68,7 @@ A broken quest file never blocks the rest of the book and never stops a server f
 
 Fields for experimental features, such as `repeat` and `exclusive`, are in [FEATURES.md](FEATURES.md) and marked experimental in the schema.
 
-Dependencies are a list of quest ids, all required. `{ "any": [...] }` and `{ "count": 2, "of": [...] }` express the other cases.
+Dependencies are a list of quest ids, all required. `{ "any": [...] }` and `{ "count": 2, "of": [...] }` express the other cases. `any` needs at least one id, and `count` is at least 1 and at most the number of ids in `of`.
 
 Every task and reward has an `id`, unique within its quest. Editors generate it when the task or reward is added. Progress and claims are keyed by it, so reordering or inserting tasks never moves progress to the wrong one.
 
