@@ -39,7 +39,8 @@ A PR is done when all of these hold:
 ## Before you open a PR
 
 ```sh
-vale docs/ README.md CONTRIBUTING.md CLAUDE.md   # word rules
+vale sync                                        # once: the Java and TypeScript grammars for code comments
+vale docs/ README.md CONTRIBUTING.md CLAUDE.md common common-exp neoforge fabric editor   # word rules, code comments too
 python scripts/check_docs.py                     # structure and links
 ./gradlew spotlessApply                          # formats Java
 ./gradlew build                                  # compiles, checks, tests and runs the GameTests on both loaders

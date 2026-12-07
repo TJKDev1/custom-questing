@@ -10,7 +10,7 @@ Three tools enforce these rules on every PR:
 | `scripts/check_docs.py` | Heading depth, page length, intro and summary sections, `vale off` outside this file, links to missing files and headings |
 | commitlint | Conventional Commit format and scopes |
 
-The rest is checked in review. Before pushing, run `vale docs/ README.md CONTRIBUTING.md CLAUDE.md` and `python scripts/check_docs.py`.
+The rest is checked in review. Before pushing, run `vale docs/ README.md CONTRIBUTING.md CLAUDE.md common common-exp neoforge fabric editor` and `python scripts/check_docs.py`.
 
 ## What a doc contains
 

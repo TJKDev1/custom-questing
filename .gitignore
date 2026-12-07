@@ -6,3 +6,5 @@ run/
 *.iml
 out/
 node_modules/
+# Grammars that `vale sync` installs to read code comments
+.vale/styles/config/grammars/
