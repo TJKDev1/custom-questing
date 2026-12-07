@@ -101,8 +101,9 @@ On NeoForge, confirmed against 21.1.268, the nodes are registered in `Permission
 On Fabric, confirmed against fabric-permissions-api 0.3.1, the mod asks the library only if a mod with the id `fabric-permissions-api-v0` is loaded. The library asks the permissions mod, and if no mod answers, the defaults apply to the source's level. Without the library, the defaults apply. Permissions mods ship it in their jar; LuckPerms does. We compile against it and don't ship it:
 
 - Maven Central: `me.lucko:fabric-permissions-api`, MIT license.
-- We compile against 0.3.1, whose `Entity` overloads call 1.21.1's `Entity.createCommandSourceStack()`. 0.3.2 and 0.3.3 call the 1.21.2 methods that replaced it, and 0.4.0 and later require 1.21.6. The mod calls only the `CommandSourceStack` overload, which is the same in 0.3.1 to 0.3.3.
-- Fabric runs its GameTests twice. `runGameTest` has the library and a test listener on its `PermissionCheckEvent`. `runGameTestWithoutPermissionsApi` disables the library with `-Dfabric.debug.disableModIds=fabric-permissions-api-v0`.
+- We compile against 0.3.1, whose `Entity` overloads call 1.21.1's `Entity.createCommandSourceStack()`. 0.3.2 and 0.3.3 call the 1.21.2 methods that replaced it, and 0.4.0 and later require 1.21.6. The mod calls only `Permissions.check(SharedSuggestionProvider, String, boolean)`, which is the same in 0.3.1 to 0.3.3.
+
+Fabric runs its GameTests twice. `runGameTest` has the library and a test listener on its `PermissionCheckEvent`. `runGameTestWithoutPermissionsApi` disables the library with `-Dfabric.debug.disableModIds=fabric-permissions-api-v0`.
 
 Personal books can only use rewards on a server allowlist. The default allowlist is empty, so a personal book can track goals but can't create items.
 
