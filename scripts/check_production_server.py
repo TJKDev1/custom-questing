@@ -10,7 +10,7 @@ which must be empty or missing, puts the jar in mods/ and starts the server. It 
 - a test player joins in offline mode and gets Stone Age from a /give, so PlayerAdvancements.award runs through the
   criterion task mixin;
 - /datapack list shows customquesting/pack enabled;
-- /customquesting reload re-reads a changed quest file;
+- /customquesting reload re-reads a changed quest file. On Fabric it only checks that the command ran, see #62;
 - the server stops cleanly on /stop.
 
 The installers and servers are downloaded from Fabric's and NeoForged's sites and run with JAVA. A mixin whose target
@@ -95,9 +95,9 @@ def read_varint(data: bytes, offset: int = 0) -> tuple[int, int]:
 
 
 def download(url: str, target: Path, checksum_url: str, algorithm: str) -> None:
-    with urllib.request.urlopen(url) as response:
+    with urllib.request.urlopen(url, timeout=120) as response:
         target.write_bytes(response.read())
-    with urllib.request.urlopen(checksum_url) as response:
+    with urllib.request.urlopen(checksum_url, timeout=120) as response:
         expected = response.read().decode().split()[0]
     actual = hashlib.new(algorithm, target.read_bytes()).hexdigest()
     if actual != expected:
@@ -107,8 +107,8 @@ def download(url: str, target: Path, checksum_url: str, algorithm: str) -> None:
 def install(loader: str, work: Path, java: str, pinned: dict[str, str]) -> list[str]:
     installer = work / "installer.jar"
     if loader == "fabric":
-        with urllib.request.urlopen("https://meta.fabricmc.net/v2/versions/installer") as response:
-            url = next(v["url"] for v in json.load(response) if v["stable"])
+        version = pinned["fabric-installer"]
+        url = f"https://maven.fabricmc.net/net/fabricmc/fabric-installer/{version}/fabric-installer-{version}.jar"
         download(url, installer, url + ".sha1", "sha1")
         subprocess.run([java, "-jar", str(installer), "server", "-dir", str(work), "-mcversion", pinned["minecraft"],
                         "-loader", pinned["fabric-loader"], "-downloadMinecraft"], cwd=work, check=True)
@@ -261,8 +261,10 @@ def run_scenario(loader: str, work: Path, port: int, server: Server) -> None:
     server.run(f"give {PLAYER} minecraft:cobblestone", rf"{PLAYER} has made the advancement \[Stone Age\]")
     server.run("datapack list", r"data pack\(s\) enabled: .*\[customquesting/pack\]")
     (work / QUEST_FILE).write_text('{"version": 2}')
-    # TODO(#62): Fabric's console prints the key, because a server without Fabric API loads only vanilla's lang file.
-    server.run("customquesting reload", r"Re-read 1 changed files|customquesting\.command\.reload\.success")
+    # TODO(#62): Fabric's console prints the bare key, because a server without Fabric API loads only vanilla's lang
+    # file. Until then the Fabric run shows the command ran, not how many files it re-read.
+    reloaded = {"neoforge": r"Re-read 1 changed files", "fabric": r"INFO\]: customquesting\.command\.reload\.success$"}
+    server.run("customquesting reload", reloaded[loader])
     player.close()
     server.run("stop", r"Stopping server")
     if server.process.wait(timeout=120) != 0:
