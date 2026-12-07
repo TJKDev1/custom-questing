@@ -11,6 +11,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
 
 @Mod(CustomQuesting.MOD_ID)
 public final class CustomQuestingNeoForge {
@@ -30,5 +31,6 @@ public final class CustomQuestingNeoForge {
         NeoForge.EVENT_BUS.addListener(AddReloadListenerEvent.class, event -> event.addListener(QUEST_FILES));
         NeoForge.EVENT_BUS.addListener(
                 RegisterCommandsEvent.class, event -> QuestReloadCommand.register(event.getDispatcher(), QUEST_FILES));
+        NeoForge.EVENT_BUS.addListener(PermissionGatherEvent.Nodes.class, NeoForgePlatform::registerNodes);
     }
 }
