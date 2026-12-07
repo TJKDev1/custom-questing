@@ -5,7 +5,7 @@
   "type": "object",
   "properties": {
     "format": {
-      "description": "Format version of this file and its quests.",
+      "description": "Format version of this file.",
       "type": "integer",
       "minimum": 1
     },
