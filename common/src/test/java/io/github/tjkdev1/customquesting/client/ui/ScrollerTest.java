@@ -84,4 +84,19 @@ class ScrollerTest {
         assertEquals(3, scroller.offset());
         assertEquals(0, scroller.thumbTop(4));
     }
+
+    @Test
+    void revealScrollsAsLittleAsNeeded() {
+        scroller.resize(100, 1000);
+        scroller.scrollTo(300);
+
+        scroller.reveal(350, 380);
+        assertEquals(300, scroller.offset());
+        scroller.reveal(390, 420);
+        assertEquals(320, scroller.offset());
+        scroller.reveal(310, 330);
+        assertEquals(310, scroller.offset());
+        scroller.reveal(310, 410);
+        assertEquals(310, scroller.offset());
+    }
 }

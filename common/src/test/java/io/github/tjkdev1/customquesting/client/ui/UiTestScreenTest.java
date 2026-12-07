@@ -13,7 +13,7 @@ class UiTestScreenTest {
     private static final int STRIPE = 0x20FFFFFF;
     private static final int THUMB = 0xA0FFFFFF;
 
-    private final UiTestScreen screen = new UiTestScreen();
+    private final UiTestScreen screen = new UiTestScreen(codePoint -> 6, new MemoryClipboard());
 
     UiTestScreenTest() {
         screen.width = 427;
@@ -22,12 +22,13 @@ class UiTestScreenTest {
     }
 
     // The list is 208 pixels tall: 18 rows of 12 pixels, 9 of them striped. Around them are the panel, the scissor
-    // push and pop, the scrollbar track and thumb, and the screen's two header lines.
+    // push and pop, and the scrollbar track and thumb. The unfocused text area draws its panel, scissor and the two
+    // lines its sample text wraps to, here the untranslated key. Last come the screen's two header lines.
     @Test
     void tenThousandRowListDrawsOnlyVisibleRows() {
         RecordingCanvas canvas = render();
 
-        assertEquals(34, canvas.calls().size());
+        assertEquals(39, canvas.calls().size());
         List<RecordingCanvas.Text> texts = canvas.texts();
         assertEquals(20, texts.size());
         assertEquals(new RecordingCanvas.Text("1", 12, 26, TEXT), texts.get(0));
@@ -47,11 +48,28 @@ class UiTestScreenTest {
     }
 
     @Test
-    void mouseOutsideTheListIsNotHandled() {
-        assertFalse(screen.mouseScrolled(300, 100, 0, -1));
-        assertFalse(screen.mouseClicked(300, 100, 0));
-        assertFalse(screen.mouseDragged(300, 100, 0, 0, 10));
-        assertFalse(screen.mouseReleased(300, 100, 0));
+    void textAreaDrawsBesideTheList() {
+        RecordingCanvas canvas = render();
+
+        assertEquals(
+                new RecordingCanvas.Fill(217, 24, 419, 232, 0xC0101418),
+                canvas.calls().get(32));
+        assertEquals(
+                new RecordingCanvas.PlainText("customquesting.screen.ui_test.s", 221, 28, TEXT),
+                canvas.plainTexts().get(0));
+    }
+
+    @Test
+    void wheelOverTheTextAreaIsHandledByIt() {
+        assertTrue(screen.mouseScrolled(300, 100, 0, -1));
+    }
+
+    @Test
+    void inputOutsideBothWidgetsIsNotHandled() {
+        assertFalse(screen.mouseScrolled(4, 100, 0, -1));
+        assertFalse(screen.mouseDragged(4, 100, 0, 0, 10));
+        assertFalse(screen.mouseReleased(4, 100, 0));
+        assertFalse(screen.charTyped('a', 0));
     }
 
     @Test
@@ -69,7 +87,7 @@ class UiTestScreenTest {
 
     private RecordingCanvas.Call thumb() {
         RecordingCanvas canvas = render();
-        return canvas.calls().get(canvas.calls().size() - 3);
+        return canvas.calls().get(31);
     }
 
     private RecordingCanvas render() {

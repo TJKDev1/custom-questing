@@ -35,6 +35,15 @@ public final class Scroller {
         scrollTo(offset + delta);
     }
 
+    // Scrolls as little as possible to show the content from top to bottom.
+    public void reveal(int top, int bottom) {
+        if (top < offset) {
+            scrollTo(top);
+        } else if (bottom > offset + viewportHeight) {
+            scrollTo(bottom - viewportHeight);
+        }
+    }
+
     public int thumbHeight(int trackHeight) {
         if (!canScroll()) {
             return trackHeight;
