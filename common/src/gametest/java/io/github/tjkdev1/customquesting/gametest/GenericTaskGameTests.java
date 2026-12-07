@@ -15,6 +15,7 @@ import net.minecraft.gametest.framework.TestFunction;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket;
 import net.minecraft.network.protocol.game.ServerboundInteractPacket;
+import net.minecraft.network.protocol.game.ServerboundRenameItemPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemPacket;
 import net.minecraft.server.level.ServerPlayer;
@@ -32,6 +33,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.inventory.StonecutterMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
@@ -324,6 +326,66 @@ public final class GenericTaskGameTests {
                     menu.getSlot(2).set(new ItemStack(Items.IRON_INGOT, 2));
                     menu.clicked(2, 0, ClickType.QUICK_MOVE, player);
                     assertProgress(player, task, 5);
+                    succeed(helper, player);
+                }),
+                // The number key moves the result to that hotbar slot, which must be empty.
+                test(emptyStructure, "craftcountsfurnaceresultstakenwithanumberkey", (helper, player) -> {
+                    CraftTask task = start(player, "craft_furnace_swap", Items.IRON_INGOT, 100);
+                    List<Block> furnaces = List.of(Blocks.FURNACE, Blocks.BLAST_FURNACE, Blocks.SMOKER);
+                    for (int hotbar = 0; hotbar < furnaces.size(); hotbar++) {
+                        AbstractContainerMenu menu = open(helper, player, furnaces.get(hotbar));
+                        menu.getSlot(2).set(new ItemStack(Items.IRON_INGOT, 3));
+                        menu.clicked(2, hotbar, ClickType.SWAP, player);
+                        helper.assertValueEqual(
+                                player.getInventory().getItem(hotbar).getCount(), 3, "ingots moved");
+                    }
+                    assertProgress(player, task, 9);
+                    succeed(helper, player);
+                }),
+                test(emptyStructure, "craftcountsstonecutterresults", (helper, player) -> {
+                    CraftTask task = start(player, "craft_stonecutter", Items.STONE_SLAB, 100);
+                    StonecutterMenu menu = (StonecutterMenu) open(helper, player, Blocks.STONECUTTER);
+                    menu.getSlot(0).set(new ItemStack(Items.STONE, 3));
+                    int slab = 0;
+                    while (!menu.getRecipes()
+                            .get(slab)
+                            .value()
+                            .getResultItem(player.registryAccess())
+                            .is(Items.STONE_SLAB)) {
+                        slab++;
+                    }
+                    player.connection.handleContainerButtonClick(
+                            new ServerboundContainerButtonClickPacket(menu.containerId, slab));
+                    menu.clicked(1, 0, ClickType.PICKUP, player);
+                    assertProgress(player, task, 2);
+                    menu.clicked(1, 0, ClickType.QUICK_MOVE, player);
+                    helper.assertValueEqual(player.getInventory().countItem(Items.STONE_SLAB), 4, "slabs moved");
+                    assertProgress(player, task, 6);
+                    succeed(helper, player);
+                }),
+                test(emptyStructure, "craftcountssmithingresults", (helper, player) -> {
+                    CraftTask task = start(player, "craft_smithing", Items.NETHERITE_SWORD, 100);
+                    AbstractContainerMenu menu = open(helper, player, Blocks.SMITHING_TABLE);
+                    for (ClickType click : List.of(ClickType.PICKUP, ClickType.QUICK_MOVE)) {
+                        menu.getSlot(0).set(new ItemStack(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE));
+                        menu.getSlot(1).set(new ItemStack(Items.DIAMOND_SWORD));
+                        menu.getSlot(2).set(new ItemStack(Items.NETHERITE_INGOT));
+                        menu.clicked(3, 0, click, player);
+                    }
+                    helper.assertValueEqual(player.getInventory().countItem(Items.NETHERITE_SWORD), 1, "swords moved");
+                    assertProgress(player, task, 2);
+                    succeed(helper, player);
+                }),
+                // The anvil's menu is an ItemCombinerMenu like the smithing table's.
+                test(emptyStructure, "craftignoresanvilresults", (helper, player) -> {
+                    CraftTask task = start(player, "craft_anvil", Items.DIAMOND_SWORD, 100);
+                    player.giveExperienceLevels(10);
+                    AbstractContainerMenu menu = open(helper, player, Blocks.ANVIL);
+                    menu.getSlot(0).set(new ItemStack(Items.DIAMOND_SWORD));
+                    player.connection.handleRenameItem(new ServerboundRenameItemPacket("Renamed"));
+                    menu.clicked(2, 0, ClickType.QUICK_MOVE, player);
+                    helper.assertValueEqual(player.getInventory().countItem(Items.DIAMOND_SWORD), 1, "swords moved");
+                    assertProgress(player, task, 0);
                     succeed(helper, player);
                 }),
                 test(emptyStructure, "craftcountsmoddedresultslots", (helper, player) -> {
