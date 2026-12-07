@@ -5,7 +5,7 @@
   "type": "object",
   "properties": {
     "format": {
-      "description": "Format version of this file. Chapters without their own format use it.",
+      "description": "Format version of this file.",
       "type": "integer",
       "minimum": 1
     },

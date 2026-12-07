@@ -5,7 +5,7 @@
   "type": "object",
   "properties": {
     "format": {
-      "description": "Format version of this file and its quests. Omitted: the book's format.",
+      "description": "Format version of this file and its quests.",
       "type": "integer",
       "minimum": 1
     },
@@ -45,6 +45,6 @@
       "default": []
     }
   },
-  "required": ["title"],
+  "required": ["format", "title"],
   "additionalProperties": false
 }
