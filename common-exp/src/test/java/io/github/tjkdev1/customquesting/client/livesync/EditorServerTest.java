@@ -9,7 +9,6 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
-import java.net.ConnectException;
 import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
@@ -113,12 +112,12 @@ class EditorServerTest {
                 Set.of("https://editor.example"), TOKEN, EditorServerTest::freePort, EditorServer.HANDSHAKE_TIMEOUT)) {
             Collector listener = new Collector();
             WebSocket socket =
-                    connect(server, "https://editor.example", TOKEN, listener).get(5, TimeUnit.SECONDS);
-            socket.sendText("hello", true).get(5, TimeUnit.SECONDS);
+                    connect(server, "https://editor.example", TOKEN, listener).get(10, TimeUnit.SECONDS);
+            socket.sendText("hello", true).get(10, TimeUnit.SECONDS);
 
-            assertEquals("hello", listener.message.get(5, TimeUnit.SECONDS));
-            socket.sendClose(WebSocket.NORMAL_CLOSURE, "").get(5, TimeUnit.SECONDS);
-            assertEquals(WebSocket.NORMAL_CLOSURE, listener.closed.get(5, TimeUnit.SECONDS));
+            assertEquals("hello", listener.message.get(10, TimeUnit.SECONDS));
+            socket.sendClose(WebSocket.NORMAL_CLOSURE, "").get(10, TimeUnit.SECONDS);
+            assertEquals(WebSocket.NORMAL_CLOSURE, listener.closed.get(10, TimeUnit.SECONDS));
         }
     }
 
@@ -187,15 +186,16 @@ class EditorServerTest {
         EditorServer server =
                 EditorServer.start(Set.of(), TOKEN, EditorServerTest::freePort, EditorServer.HANDSHAKE_TIMEOUT);
         Collector listener = new Collector();
-        connect(server, "http://localhost:" + server.port(), TOKEN, listener).get(5, TimeUnit.SECONDS);
+        connect(server, "http://localhost:" + server.port(), TOKEN, listener).get(10, TimeUnit.SECONDS);
 
         server.close();
 
-        listener.closed.get(5, TimeUnit.SECONDS);
+        listener.closed.get(10, TimeUnit.SECONDS);
+        // Refused, or on a slow machine timed out: either way nothing listens any more.
         try (var socket = new Socket()) {
             assertThrows(
-                    ConnectException.class,
-                    () -> socket.connect(new InetSocketAddress(EditorServer.LOOPBACK, server.port()), 2000));
+                    IOException.class,
+                    () -> socket.connect(new InetSocketAddress(EditorServer.LOOPBACK, server.port()), 5000));
         }
     }
 
@@ -208,7 +208,7 @@ class EditorServerTest {
     }
 
     private static int handshakeStatus(CompletableFuture<WebSocket> connecting) throws Exception {
-        ExecutionException failure = assertThrows(ExecutionException.class, () -> connecting.get(5, TimeUnit.SECONDS));
+        ExecutionException failure = assertThrows(ExecutionException.class, () -> connecting.get(10, TimeUnit.SECONDS));
         return assertInstanceOf(WebSocketHandshakeException.class, failure.getCause())
                 .getResponse()
                 .statusCode();

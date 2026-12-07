@@ -123,16 +123,16 @@ public final class EditorServer implements AutoCloseable {
     }
 
     private void serve(Socket connection) {
+        // A deadline for the whole handshake: a read timeout would restart with every byte a slow client sends.
+        Thread deadline = Thread.ofVirtual().start(() -> {
+            try {
+                Thread.sleep(handshakeTimeout);
+                closeQuietly(connection);
+            } catch (InterruptedException answered) {
+                // The handshake finished in time, or the connection ended first.
+            }
+        });
         try (connection) {
-            // A deadline for the whole handshake: a read timeout would restart with every byte a slow client sends.
-            Thread deadline = Thread.ofVirtual().start(() -> {
-                try {
-                    Thread.sleep(handshakeTimeout);
-                    closeQuietly(connection);
-                } catch (InterruptedException answered) {
-                    // The handshake finished in time.
-                }
-            });
             // Both readers take one byte at a time; the buffers turn that into few system calls.
             InputStream in = new BufferedInputStream(connection.getInputStream());
             OutputStream out = new BufferedOutputStream(connection.getOutputStream());
@@ -145,6 +145,7 @@ public final class EditorServer implements AutoCloseable {
         } catch (IOException dropped) {
             // A malformed request, a timeout or a closed browser tab ends only this connection.
         } finally {
+            deadline.interrupt();
             connections.remove(connection);
         }
     }
