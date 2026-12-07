@@ -13,4 +13,10 @@ public interface Platform {
     default boolean hasPermission(CommandSourceStack source, QuestPermission permission) {
         return permission.isGrantedByDefault(source);
     }
+
+    // Runs the task after the SavedData file writes queued so far, on the thread that runs them. Vanilla writes them
+    // on the thread that saves, so the task runs now. NeoForge writes them on its IO worker.
+    default void runAfterSavedDataWrites(Runnable task) {
+        task.run();
+    }
 }

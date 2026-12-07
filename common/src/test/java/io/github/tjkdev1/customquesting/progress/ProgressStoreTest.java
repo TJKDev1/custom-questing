@@ -263,6 +263,26 @@ class ProgressStoreTest {
         assertEquals("not NBT", Files.readString(file));
     }
 
+    @Test
+    void backupCopiesTheLastSave(@TempDir Path folder) throws IOException {
+        Path file = folder.resolve(ProgressStore.NAME + ".dat");
+        Path backup = folder.resolve(ProgressStore.NAME + ".dat.bak");
+        Files.writeString(backup, "older save");
+        Files.writeString(file, "last save");
+
+        ProgressStore.backUp(file);
+
+        assertEquals("last save", Files.readString(backup));
+        assertEquals("last save", Files.readString(file));
+    }
+
+    @Test
+    void firstSaveHasNothingToBackUp(@TempDir Path folder) {
+        ProgressStore.backUp(folder.resolve(ProgressStore.NAME + ".dat"));
+
+        assertFalse(Files.exists(folder.resolve(ProgressStore.NAME + ".dat.bak")));
+    }
+
     private static void assertMessageStartsWith(String prefix, Exception error) {
         String message = String.valueOf(error.getMessage());
         assertTrue(message.startsWith(prefix), message);

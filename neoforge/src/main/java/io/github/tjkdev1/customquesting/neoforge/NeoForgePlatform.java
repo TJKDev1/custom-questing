@@ -8,6 +8,7 @@ import java.util.Arrays;
 import java.util.Map;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.common.IOUtilities;
 import net.neoforged.neoforge.server.permission.PermissionAPI;
 import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
 import net.neoforged.neoforge.server.permission.handler.DefaultPermissionHandler;
@@ -55,5 +56,10 @@ public final class NeoForgePlatform implements Platform {
                 PermissionTypes.BOOLEAN,
                 (player, id, context) ->
                         player != null && permission.isGrantedByDefault(player.createCommandSourceStack()));
+    }
+
+    @Override
+    public void runAfterSavedDataWrites(Runnable task) {
+        IOUtilities.withIOWorker(task);
     }
 }

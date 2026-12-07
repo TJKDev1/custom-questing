@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.progress;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.github.tjkdev1.customquesting.platform.Platform;
 import io.github.tjkdev1.customquesting.progress.TeamProgress.QuestTasks;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
@@ -10,8 +11,11 @@ import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
+import java.io.File;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -25,7 +29,10 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraft.world.level.storage.DimensionDataStorage;
 import net.minecraft.world.level.storage.LevelResource;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 // Every team's progress and every player's reward claims, saved with the overworld as data/customquesting_progress.dat.
 //
@@ -35,6 +42,7 @@ import net.minecraft.world.level.storage.LevelResource;
 // uses lists, not maps keyed by id, because DFU's map codec decodes into an array map, which takes quadratic time.
 public final class ProgressStore extends SavedData {
     public static final String NAME = "customquesting_progress";
+    private static final Logger LOGGER = LoggerFactory.getLogger(ProgressStore.class);
     static final int FORMAT = 1;
 
     private static final MapCodec<Integer> FORMAT_CODEC =
@@ -64,14 +72,24 @@ public final class ProgressStore extends SavedData {
     ProgressStore() {}
 
     public static ProgressStore get(MinecraftServer server) {
-        Path file = DimensionType.getStorageFolder(Level.OVERWORLD, server.getWorldPath(LevelResource.ROOT))
-                .resolve("data")
-                .resolve(NAME + ".dat");
+        return get(server.overworld().getDataStorage(), file(server));
+    }
+
+    // file is where storage keeps the store, which DimensionDataStorage doesn't tell us.
+    public static ProgressStore get(DimensionDataStorage storage, Path file) {
         // Vanilla's DataFixTypes would run Minecraft's data fixers on our tag. Both loaders accept null and skip
         // them: NeoForge patches DimensionDataStorage, and Fabric API's PersistentStateManagerMixin does the same.
-        return server.overworld()
-                .getDataStorage()
-                .computeIfAbsent(new Factory<>(() -> create(file), (tag, registries) -> load(tag), null), NAME);
+        return storage.computeIfAbsent(new Factory<>(() -> create(file), (tag, registries) -> load(tag), null), NAME);
+    }
+
+    public static Path file(MinecraftServer server) {
+        return DimensionType.getStorageFolder(Level.OVERWORLD, server.getWorldPath(LevelResource.ROOT))
+                .resolve("data")
+                .resolve(NAME + ".dat");
+    }
+
+    static Path backupFile(Path file) {
+        return file.resolveSibling(file.getFileName() + ".bak");
     }
 
     // DimensionDataStorage calls this when the file is missing, and also when reading it failed, after logging why.
@@ -80,8 +98,9 @@ public final class ProgressStore extends SavedData {
     static ProgressStore create(Path file) {
         if (Files.exists(file)) {
             throw new IllegalStateException("Couldn't read quest progress from " + file
-                    + "; the reason is logged above. Fix the file or replace it with " + file.getFileName()
-                    + ".bak. Until then, progress isn't loaded or saved, so the file stays as it is.");
+                    + "; the reason is logged above. Fix the file or replace it with "
+                    + backupFile(file).getFileName()
+                    + ". Until then, progress isn't loaded or saved, so the file stays as it is.");
         }
         return new ProgressStore();
     }
@@ -122,6 +141,28 @@ public final class ProgressStore extends SavedData {
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         return (CompoundTag) CODEC.encodeStart(NbtOps.INSTANCE, toData()).getOrThrow();
+    }
+
+    // SavedData.save writes the file only if the store is dirty. The backup runs where the write runs, right before
+    // it, so a write still queued on NeoForge's IO worker is never copied half-written.
+    @Override
+    public void save(File file, HolderLookup.Provider registries) {
+        if (isDirty()) {
+            Path path = file.toPath();
+            Platform.CURRENT.runAfterSavedDataWrites(() -> backUp(path));
+        }
+        super.save(file, registries);
+    }
+
+    static void backUp(Path file) {
+        if (!Files.exists(file)) {
+            return;
+        }
+        try {
+            Files.copy(file, backupFile(file), StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            LOGGER.error("Couldn't copy {} to {}; saving quest progress without a backup", file, backupFile(file), e);
+        }
     }
 
     private Data toData() {
