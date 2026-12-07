@@ -134,4 +134,4 @@ Descriptions use a small markup: paragraphs, `**bold**`, `*italic*`, lists, and 
 | `<image:path width=N>` | Image from a resource pack |
 | `<key:id>` | The player's current binding for that key |
 
-Any text field also accepts `{ "translate": "key", "fallback": "text" }`. Lang files go in the pack folder's `assets/`, which reaches clients because the folder is also a resource pack. The fallback shows when a client has no translation.
+Any text field also accepts `{ "translate": "key", "fallback": "text" }`. Lang files go in the pack folder's `assets/`, which reaches clients because the folder is also a resource pack. The fallback shows when a client has no translation. Without a `fallback`, that client shows the key.
