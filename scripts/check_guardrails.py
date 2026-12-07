@@ -27,6 +27,8 @@ def supported(pattern: str) -> bool:
         rest = pattern[3:]
     elif pattern.startswith("/"):
         rest = pattern[1:]
+    elif pattern.startswith("*.") and "/" not in pattern:
+        rest = pattern[2:]
     else:
         return False
     return bool(rest.strip("/")) and not any(char in rest for char in "*?[]!\\")
@@ -47,6 +49,8 @@ def patterns(codeowners: str) -> list[str]:
 
 def matches(pattern: str, path: str) -> bool:
     pattern, path = pattern.lower(), path.lower()
+    if pattern.startswith("*."):
+        return any(part.endswith(pattern[1:]) for part in path.split("/"))
     if pattern.startswith("**/"):
         name = pattern[3:]
         if name.endswith("/"):
@@ -83,7 +87,7 @@ def main() -> int:
         try:
             rules = patterns(file.read())
         except UnsupportedPattern as error:
-            print(f"CODEOWNERS pattern '{error}' isn't supported by this check. Use /path, /dir/, **/name or **/dir/.")
+            print(f"CODEOWNERS pattern '{error}' isn't supported by this check. Use /path, /dir/, **/name, **/dir/ or *.ext.")
             return 1
     with open(changed_path, encoding="utf-8") as file:
         changed = [name for name in file.read().split("\0") if name]
