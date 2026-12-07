@@ -16,11 +16,13 @@ import java.net.InetSocketAddress;
 import java.net.NetworkInterface;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.net.SocketException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.WebSocket;
 import java.net.http.WebSocketHandshakeException;
 import java.nio.charset.StandardCharsets;
+import java.time.Duration;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -75,11 +77,12 @@ class EditorServerTest {
 
     @Test
     void triesAnotherPortWhenOneIsTaken() throws IOException {
-        try (var taken = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
+        try (var taken = new ServerSocket(0, 1, EditorServer.LOOPBACK)) {
             int free = freePort();
             int[] ports = new int[] {taken.getLocalPort(), free};
             int[] next = new int[] {0};
-            try (EditorServer server = EditorServer.start(Set.of(), TOKEN, () -> ports[next[0]++])) {
+            try (EditorServer server =
+                    EditorServer.start(Set.of(), TOKEN, () -> ports[next[0]++], EditorServer.HANDSHAKE_TIMEOUT)) {
                 assertEquals(free, server.port());
             }
         }
@@ -87,14 +90,18 @@ class EditorServerTest {
 
     @Test
     void givesUpWhenEveryPortItTriesIsTaken() throws IOException {
-        try (var taken = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
+        try (var taken = new ServerSocket(0, 1, EditorServer.LOOPBACK)) {
             int[] attempts = new int[] {0};
             UncheckedIOException thrown = assertThrows(
                     UncheckedIOException.class,
-                    () -> EditorServer.start(Set.of(), TOKEN, () -> {
-                        attempts[0]++;
-                        return taken.getLocalPort();
-                    }));
+                    () -> EditorServer.start(
+                            Set.of(),
+                            TOKEN,
+                            () -> {
+                                attempts[0]++;
+                                return taken.getLocalPort();
+                            },
+                            EditorServer.HANDSHAKE_TIMEOUT));
             assertTrue(String.valueOf(thrown.getMessage()).contains("127.0.0.1"));
             assertEquals(EditorServer.BIND_ATTEMPTS, attempts[0]);
         }
@@ -102,8 +109,8 @@ class EditorServerTest {
 
     @Test
     void echoesMessagesForAnAllowedOrigin() throws Exception {
-        try (EditorServer server =
-                EditorServer.start(Set.of("https://editor.example"), TOKEN, EditorServerTest::freePort)) {
+        try (EditorServer server = EditorServer.start(
+                Set.of("https://editor.example"), TOKEN, EditorServerTest::freePort, EditorServer.HANDSHAKE_TIMEOUT)) {
             Collector listener = new Collector();
             WebSocket socket =
                     connect(server, "https://editor.example", TOKEN, listener).get(5, TimeUnit.SECONDS);
@@ -117,7 +124,8 @@ class EditorServerTest {
 
     @Test
     void refusesAnotherOriginOrToken() throws Exception {
-        try (EditorServer server = EditorServer.start(Set.of(), TOKEN, EditorServerTest::freePort)) {
+        try (EditorServer server =
+                EditorServer.start(Set.of(), TOKEN, EditorServerTest::freePort, EditorServer.HANDSHAKE_TIMEOUT)) {
             String self = "http://127.0.0.1:" + server.port();
 
             assertEquals(403, handshakeStatus(connect(server, "https://evil.example", TOKEN, new Collector())));
@@ -127,7 +135,8 @@ class EditorServerTest {
 
     @Test
     void refusesAnotherHost() throws IOException {
-        try (EditorServer server = EditorServer.start(Set.of(), TOKEN, EditorServerTest::freePort)) {
+        try (EditorServer server =
+                EditorServer.start(Set.of(), TOKEN, EditorServerTest::freePort, EditorServer.HANDSHAKE_TIMEOUT)) {
             String request = "GET /?token=" + TOKEN + " HTTP/1.1\r\nHost: evil.example:" + server.port()
                     + "\r\nOrigin: http://127.0.0.1:" + server.port()
                     + "\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Version: 13"
@@ -138,15 +147,45 @@ class EditorServerTest {
     }
 
     @Test
+    void dropsAConnectionThatTakesTooLongForItsHandshake() throws Exception {
+        try (EditorServer server =
+                        EditorServer.start(Set.of(), TOKEN, EditorServerTest::freePort, Duration.ofMillis(300));
+                Socket socket = new Socket(EditorServer.LOOPBACK, server.port())) {
+            socket.setSoTimeout(5000);
+            // One byte every 50 ms for a second, as a slow client would send its handshake.
+            for (int i = 0; i < 20; i++) {
+                try {
+                    socket.getOutputStream().write('G');
+                } catch (IOException closed) {
+                    break;
+                }
+                Thread.sleep(50);
+            }
+
+            // The server closed the connection: an end of stream, or a reset because it left our bytes unread. A
+            // per-read timeout would still be waiting, and this read would time out instead.
+            int next;
+            try {
+                next = socket.getInputStream().read();
+            } catch (SocketException reset) {
+                next = -1;
+            }
+            assertEquals(-1, next);
+        }
+    }
+
+    @Test
     void closesTheConnectionAfterAMalformedRequest() throws IOException {
-        try (EditorServer server = EditorServer.start(Set.of(), TOKEN, EditorServerTest::freePort)) {
+        try (EditorServer server =
+                EditorServer.start(Set.of(), TOKEN, EditorServerTest::freePort, EditorServer.HANDSHAKE_TIMEOUT)) {
             assertEquals("", exchange(server, "not http\r\n\r\n"));
         }
     }
 
     @Test
     void closingTheSessionEndsOpenConnectionsAndStopsListening() throws Exception {
-        EditorServer server = EditorServer.start(Set.of(), TOKEN, EditorServerTest::freePort);
+        EditorServer server =
+                EditorServer.start(Set.of(), TOKEN, EditorServerTest::freePort, EditorServer.HANDSHAKE_TIMEOUT);
         Collector listener = new Collector();
         connect(server, "http://localhost:" + server.port(), TOKEN, listener).get(5, TimeUnit.SECONDS);
 
@@ -156,7 +195,7 @@ class EditorServerTest {
         try (var socket = new Socket()) {
             assertThrows(
                     ConnectException.class,
-                    () -> socket.connect(new InetSocketAddress(InetAddress.getLoopbackAddress(), server.port()), 2000));
+                    () -> socket.connect(new InetSocketAddress(EditorServer.LOOPBACK, server.port()), 2000));
         }
     }
 
@@ -176,7 +215,7 @@ class EditorServerTest {
     }
 
     private static String exchange(EditorServer server, String request) throws IOException {
-        try (var socket = new Socket(InetAddress.getLoopbackAddress(), server.port())) {
+        try (var socket = new Socket(EditorServer.LOOPBACK, server.port())) {
             socket.setSoTimeout(5000);
             socket.getOutputStream().write(request.getBytes(StandardCharsets.ISO_8859_1));
             return new String(socket.getInputStream().readAllBytes(), StandardCharsets.ISO_8859_1);
@@ -200,7 +239,7 @@ class EditorServerTest {
     }
 
     private static int freePort() {
-        try (var socket = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
+        try (var socket = new ServerSocket(0, 1, EditorServer.LOOPBACK)) {
             return socket.getLocalPort();
         } catch (IOException e) {
             throw new UncheckedIOException(e);

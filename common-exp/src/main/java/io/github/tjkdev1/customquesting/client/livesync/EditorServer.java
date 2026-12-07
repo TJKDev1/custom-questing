@@ -13,9 +13,11 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.UnknownHostException;
 import java.security.SecureRandom;
+import java.time.Duration;
 import java.util.Base64;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.locks.LockSupport;
 import java.util.function.IntSupplier;
 import java.util.random.RandomGenerator;
 
@@ -29,20 +31,24 @@ public final class EditorServer implements AutoCloseable {
     static final int BIND_ATTEMPTS = 32;
 
     // Long enough for a browser to send its handshake; a connection that sends nothing doesn't hold a thread forever.
-    private static final int HANDSHAKE_TIMEOUT_MILLIS = 10_000;
+    static final Duration HANDSHAKE_TIMEOUT = Duration.ofSeconds(10);
+    // A pause after accept fails for another reason than close(), such as running out of file descriptors.
+    private static final long ACCEPT_RETRY_NANOS = 100_000_000;
 
     // Not getLoopbackAddress, which returns ::1 when the JVM prefers IPv6.
-    private static final InetAddress LOOPBACK = loopback();
+    static final InetAddress LOOPBACK = loopback();
 
     private final ServerSocket socket;
     private final String token;
     private final EditorHandshake handshake;
+    private final Duration handshakeTimeout;
     private final Set<Socket> connections = ConcurrentHashMap.newKeySet();
 
-    private EditorServer(ServerSocket socket, String token, Set<String> hostedOrigins) {
+    private EditorServer(ServerSocket socket, String token, Set<String> hostedOrigins, Duration handshakeTimeout) {
         this.socket = socket;
         this.token = token;
         this.handshake = new EditorHandshake(socket.getLocalPort(), token, hostedOrigins);
+        this.handshakeTimeout = handshakeTimeout;
         Thread.ofVirtual().name("customquesting-editor-accept").start(this::accept);
     }
 
@@ -52,19 +58,23 @@ public final class EditorServer implements AutoCloseable {
         var random = new SecureRandom();
         byte[] token = new byte[32];
         random.nextBytes(token);
-        return start(hostedOrigins, Base64.getUrlEncoder().withoutPadding().encodeToString(token), randomPorts(random));
+        return start(
+                hostedOrigins,
+                Base64.getUrlEncoder().withoutPadding().encodeToString(token),
+                randomPorts(random),
+                HANDSHAKE_TIMEOUT);
     }
 
     static IntSupplier randomPorts(RandomGenerator random) {
         return () -> FIRST_PORT + random.nextInt(PORT_COUNT);
     }
 
-    static EditorServer start(Set<String> hostedOrigins, String token, IntSupplier ports) {
+    static EditorServer start(Set<String> hostedOrigins, String token, IntSupplier ports, Duration handshakeTimeout) {
         for (int attempt = 0; attempt < BIND_ATTEMPTS; attempt++) {
             ServerSocket socket = newServerSocket();
             try {
                 socket.bind(new InetSocketAddress(LOOPBACK, ports.getAsInt()));
-                return new EditorServer(socket, token, hostedOrigins);
+                return new EditorServer(socket, token, hostedOrigins, handshakeTimeout);
             } catch (BindException taken) {
                 closeQuietly(socket);
             } catch (IOException e) {
@@ -106,22 +116,30 @@ public final class EditorServer implements AutoCloseable {
                 }
                 Thread.ofVirtual().name("customquesting-editor-connection").start(() -> serve(connection));
             } catch (IOException failed) {
-                // Once close() has closed the server socket, accept throws and the loop condition ends the loop.
-                // Any other failure loses only the connection being accepted.
+                // After close(), the loop condition ends the loop. Any other failure pauses instead of spinning.
+                LockSupport.parkNanos(ACCEPT_RETRY_NANOS);
             }
         }
     }
 
     private void serve(Socket connection) {
         try (connection) {
-            connection.setSoTimeout(HANDSHAKE_TIMEOUT_MILLIS);
+            // A deadline for the whole handshake: a read timeout would restart with every byte a slow client sends.
+            Thread deadline = Thread.ofVirtual().start(() -> {
+                try {
+                    Thread.sleep(handshakeTimeout);
+                    closeQuietly(connection);
+                } catch (InterruptedException answered) {
+                    // The handshake finished in time.
+                }
+            });
             // Both readers take one byte at a time; the buffers turn that into few system calls.
             InputStream in = new BufferedInputStream(connection.getInputStream());
             OutputStream out = new BufferedOutputStream(connection.getOutputStream());
             EditorResponse response = handshake.answer(EditorRequest.read(in));
             response.write(out);
+            deadline.interrupt();
             if (response.isUpgrade()) {
-                connection.setSoTimeout(0);
                 EditorSocket.serve(in, out);
             }
         } catch (IOException dropped) {
@@ -151,7 +169,7 @@ public final class EditorServer implements AutoCloseable {
         try {
             closeable.close();
         } catch (Exception ignored) {
-            // Closing during shutdown; there is nothing left to release.
+            // The socket is being discarded either way, and a failed close leaves nothing to undo.
         }
     }
 }
