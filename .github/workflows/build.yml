@@ -30,3 +30,24 @@ jobs:
             "$RUNNER_TEMP/fabric-server" "$java"
           python3 -I scripts/check_production_server.py neoforge neoforge/build/libs/customquesting-*-neoforge.jar \
             "$RUNNER_TEMP/neoforge-server" "$java"
+
+  # Reports the build of each push to dev: opens or closes the "Build fails on dev" issue and sets the dev-build
+  # status that holds other PRs into dev while it's red. Runs dev's own reviewed script, never PR code.
+  dev-status:
+    needs: gradle
+    if: always() && github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+      statuses: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.gradle.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python3 -I scripts/dev_status.py alert "$RESULT" "$GITHUB_SHA" "$RUN_URL"
