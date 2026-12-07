@@ -115,7 +115,7 @@ Measured on the [reference machine](#measuring), with the folder on a Samsung 99
 
 ## File format
 
-The quest file format, from item filters to quest text, is in [FORMAT.md](FORMAT.md).
+Item filters, canonical form, format versions, bad data, the data model, generic tasks, rewards and quest text are in [FORMAT.md](FORMAT.md). A PR that changes the quest file format updates FORMAT.md in the same PR.
 
 ## Progress and teams
 
