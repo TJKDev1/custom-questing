@@ -22,3 +22,11 @@ jobs:
             25
       - uses: gradle/actions/setup-gradle@v6
       - run: ./gradlew build -Porg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64
+      # Dev runs use Mojang names and have Fabric API on the classpath; production servers don't.
+      - name: Start each shipped jar in a production server
+        run: |
+          java="$JAVA_HOME_21_X64/bin/java"
+          python3 -I scripts/check_production_server.py fabric fabric/build/libs/customquesting-*-fabric.jar \
+            "$RUNNER_TEMP/fabric-server" "$java"
+          python3 -I scripts/check_production_server.py neoforge neoforge/build/libs/customquesting-*-neoforge.jar \
+            "$RUNNER_TEMP/neoforge-server" "$java"

@@ -4,6 +4,8 @@ neoform = "1.21.1-20240808.144430"
 neoforge = "21.1.268"
 fabric-loader = "0.20.1"
 fabric-api = "0.116.19+1.21.1"
+# Only scripts/check_production_server.py uses it, to install a production Fabric server.
+fabric-installer = "1.1.2"
 moddev = "2.0.149"
 loom = "1.19.7"
 jspecify = "1.0.1"
