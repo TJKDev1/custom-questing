@@ -56,6 +56,8 @@ pnpm check                                       # tsc, Biome, knip and the test
 pnpm build                                       # production build in dist/
 ```
 
+`pnpm check` runs `biome ci`, so run `pnpm exec biome check --write .` first to fix formatting.
+
 CI also checks your PR title and commit messages.
 
 ### Checks, tests and benchmarks

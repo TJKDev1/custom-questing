@@ -12,10 +12,19 @@ assert.ok(typeof fixtures === "object" && fixtures !== null && "glyph_widths" in
 assert.ok(Array.isArray(fixtures.cases));
 const glyphs = parseGlyphWidths(fixtures.glyph_widths);
 
-for (const wrapCase of fixtures.cases) {
-	assert.ok(typeof wrapCase === "object" && wrapCase !== null);
+const cases: unknown[] = fixtures.cases;
+for (const wrapCase of cases) {
+	assert.ok(
+		typeof wrapCase === "object" &&
+			wrapCase !== null &&
+			"name" in wrapCase &&
+			"text" in wrapCase &&
+			"width" in wrapCase &&
+			"lines" in wrapCase,
+	);
 	const { name, text, width, lines } = wrapCase;
 	assert.ok(typeof name === "string" && typeof text === "string" && typeof width === "number");
+	assert.ok(Array.isArray(lines) && lines.every((line: unknown) => typeof line === "string"));
 	test(name, () => {
 		assert.deepEqual(wrap(text, width, glyphs), lines);
 	});
