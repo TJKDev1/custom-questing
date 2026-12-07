@@ -68,7 +68,8 @@ class GuardedPathsTest(unittest.TestCase):
 class RepositoryCodeownersTest(unittest.TestCase):
     def test_gradle_files_need_approval(self) -> None:
         rules = patterns(REPOSITORY_CODEOWNERS.read_text(encoding="utf-8"))
-        for path in ("build.gradle.kts", "settings.gradle.kts", "common/build.gradle.kts",
+        for path in ("build.gradle.kts", "settings.gradle.kts", "common/build.gradle.kts", "build.gradle",
+                     "settings.gradle", "common/build.gradle", "settings.gradle.dcl",
                      "common-exp/build.gradle.kts", "neoforge/build.gradle.kts", "fabric/build.gradle.kts",
                      "buildSrc/src/main/kotlin/checks.gradle.kts", "gradle/libs.versions.toml",
                      "gradle/wrapper/gradle-wrapper.properties", "gradle/wrapper/gradle-wrapper.jar",

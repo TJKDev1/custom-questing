@@ -16,7 +16,9 @@
 **/CLAUDE.md             @TJKDev1
 **/CLAUDE.local.md       @TJKDev1
 /scripts/               @TJKDev1
+*.gradle                @TJKDev1
 *.gradle.kts            @TJKDev1
+*.gradle.dcl            @TJKDev1
 /gradle/                @TJKDev1
 /gradle.properties      @TJKDev1
 /gradlew                @TJKDev1
