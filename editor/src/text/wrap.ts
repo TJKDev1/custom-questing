@@ -9,7 +9,7 @@ export interface GlyphRange {
 	readonly boldAdvance: number;
 }
 
-// Reads editor-data/glyph-widths.json, which /customquesting editor export writes.
+// Reads editor-data/glyph-widths.json, which /customquesting editor export writes with GlyphWidths.CODEC.
 export function parseGlyphWidths(json: unknown): GlyphRange[] {
 	const ranges = isRecord(json) ? json.ranges : undefined;
 	if (!Array.isArray(ranges)) {
@@ -32,11 +32,12 @@ export function parseGlyphWidths(json: unknown): GlyphRange[] {
 			throw new Error(`Glyph width range ${index} overlaps the one before it or ends before it starts`);
 		}
 		previousLast = range.last;
+		// The game stores advances as floats, so wrap's float sums need float inputs.
 		return {
 			first: range.first,
 			last: range.last,
-			advance: range.advance,
-			boldAdvance: range.bold_advance,
+			advance: Math.fround(range.advance),
+			boldAdvance: Math.fround(range.bold_advance),
 		};
 	});
 }

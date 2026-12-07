@@ -70,6 +70,12 @@ test("parseGlyphWidths reads the exported ranges", () => {
 	);
 });
 
+test("parseGlyphWidths rounds advances to floats, as Java stores them", () => {
+	const [range] = parseGlyphWidths({ ranges: [{ first: 32, last: 32, advance: 0.1, bold_advance: 1.1 }] });
+	assert.equal(range?.advance, Math.fround(0.1));
+	assert.equal(range?.boldAdvance, Math.fround(1.1));
+});
+
 test("parseGlyphWidths rejects malformed or overlapping ranges", () => {
 	assert.throws(() => parseGlyphWidths([]), /need a `ranges` list/);
 	assert.throws(
