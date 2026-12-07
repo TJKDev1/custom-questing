@@ -69,9 +69,15 @@ CI also checks your PR title and commit messages. The editor checks get added he
 
 `:common:jmh` takes JMH options through `--args`. For example, `./gradlew :common:jmh --args="PlatformBenchmark -f 1"` runs one benchmark class in one fork. `--args` replaces the default `-prof gc`, so add it back if you need allocations.
 
+The build fails if Mockito, EasyMock, PowerMock, JMockit, MockK or jMock is a dependency of any configuration, declared or transitive. See [CODE_STYLE.md](docs/CODE_STYLE.md#tests).
+
+### Allocation check
+
 The `allocations` CI job runs `./gradlew :common:jmhAllocations`, then `python -I scripts/check_allocations.py common/src/benchmarks/allocations.json common/build/jmh/allocations.json`. The script fails when a benchmark allocates more than 0.1 bytes per operation above its entry in `allocations.json`, when a benchmark has no entry, or when an entry has no benchmark. Run both commands after changing a hot path. `allocations.json` is a guardrail file, so adding, lowering or raising an entry needs the owner's approval. Lower an entry when your change removes allocations. Raise one only with the reason in the PR description.
 
-The build fails if Mockito, EasyMock, PowerMock, JMockit, MockK or jMock is a dependency of any configuration, declared or transitive. See [CODE_STYLE.md](docs/CODE_STYLE.md#tests).
+The check runs every benchmark in `common/src/benchmarks` except `CriterionTaskBenchmark.dispatch`. Every entry is 0, including `CriterionTaskTracker.award` through `awardTask` and `awardVanillaAdvancement`. In six runs on Windows and three on GitHub's runner, these measured at most 0.0006 bytes per operation: JMH's own allocations, spread over the operations of an iteration. `dispatch` is left out because the vanilla loop it copies allocated 0 or 40 B per event at the same listener count in different runs.
+
+The check covers only allocations among the counts in [DESIGN.md](docs/DESIGN.md#measuring). Exact counts in JUnit tests pin draw calls, as in `ScrollListTest`. Bytes sent, memory held, listeners registered and index nodes visited have no code to count before milestone 1. JMH's auxiliary counters can't hold such counts, because they report a total per iteration, which depends on how many operations ran.
 
 ### Running the game
 

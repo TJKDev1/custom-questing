@@ -186,7 +186,6 @@ Vanilla's own trigger dispatch allocates per event, so the allocation budget sta
 ### Measuring
 
 - **Every PR is gated on counts that don't vary between runs:** allocations per operation from JMH's GC profiler, bytes sent, listeners registered, index nodes visited, and draw calls recorded by a test implementation of `QuestCanvas`. Any increase on a hot path fails the PR.
-- **What's gated now.** The `allocations` check runs every JMH benchmark in `common/src/benchmarks` except `CriterionTaskBenchmark.dispatch`. It fails if one allocates more than 0.1 bytes per operation above its entry in `common/src/benchmarks/allocations.json`, which is 0 for every benchmark, including `CriterionTaskTracker.award`. In six runs on Windows and three on GitHub's runner, the zero paths measured at most 0.0006 bytes per operation: JMH's own allocations, spread over the operations of an iteration. `dispatch` is left out because the vanilla loop it copies allocated 0 or 40 B per event at the same listener count in different runs. Draw calls are pinned by exact counts in JUnit tests such as `ScrollListTest`. Bytes sent, memory held, listeners registered and index nodes visited wait for the milestone 1 code that produces them, and get exact counts in tests the same way. JMH's auxiliary counters don't fit, because they report a total per iteration, which depends on how many operations ran.
 - **Timing runs nightly** in two places:
 
   | Runner | Hardware | Used for |

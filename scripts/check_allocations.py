@@ -5,7 +5,7 @@ is one entry per combination, named like `pkg.Class.method listeners=10`. The ba
 directory, which CODEOWNERS guards, so changing it needs the owner's approval.
 
 TOLERANCE covers JMH's own allocations, which the GC profiler counts and spreads over the operations of an
-iteration. See docs/DESIGN.md#measuring for the runs it comes from. The smallest object on a 64-bit JVM is 16
+iteration. See CONTRIBUTING.md#allocation-check for the runs it comes from. The smallest object on a 64-bit JVM is 16
 bytes, so a path that allocates one object every 150 operations still fails.
 
 Usage: check_allocations.py BASELINE RESULTS
