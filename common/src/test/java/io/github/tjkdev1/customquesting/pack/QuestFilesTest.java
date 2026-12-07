@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.attribute.FileTime;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -67,6 +68,80 @@ class QuestFilesTest {
                 files.files());
     }
 
+    @Test
+    void reloadAppliesChangedAddedAndDeletedFilesAsAFullLoadWould() throws IOException {
+        Path changed = write(folder, "examplepack/customquesting/quest/changed.json", "{\"version\":1}");
+        Path deleted = write(folder, "examplepack/customquesting/quest/deleted.json", "{}");
+        write(folder, "examplepack/customquesting/quest/unchanged.json", "{}");
+        load(files);
+
+        modify(changed, "{\"version\":2}");
+        write(folder, "examplepack/customquesting/quest/added.json", "{\"added\":true}");
+        Files.delete(deleted);
+        try (CloseableResourceManager resources = resources()) {
+            assertEquals(3, files.reloadChanged(resources));
+        }
+
+        assertEquals(
+                Map.of(
+                        id("examplepack", "quest/changed.json"), "{\"version\":2}",
+                        id("examplepack", "quest/added.json"), "{\"added\":true}",
+                        id("examplepack", "quest/unchanged.json"), "{}"),
+                files.files());
+        QuestFiles fresh = new QuestFiles(root.resolve("config"));
+        load(fresh);
+        assertEquals(fresh.files(), files.files());
+    }
+
+    @Test
+    void reloadKeepsHigherPacksOnTopAndFallsBackToLowerPacks() throws IOException {
+        write(higher, "examplepack/customquesting/quest/overridden.json", "{\"from\":\"higher\"}");
+        Path overridden = write(folder, "examplepack/customquesting/quest/overridden.json", "{\"from\":\"folder\"}");
+        write(lower, "examplepack/customquesting/quest/shipped.json", "{\"from\":\"lower\"}");
+        Path shipped = write(folder, "examplepack/customquesting/quest/shipped.json", "{\"from\":\"folder\"}");
+        load(files);
+        assertEquals("{\"from\":\"folder\"}", files.files().get(id("examplepack", "quest/shipped.json")));
+
+        modify(overridden, "{\"from\":\"folder, changed\"}");
+        Files.delete(shipped);
+        try (CloseableResourceManager resources = resources()) {
+            assertEquals(2, files.reloadChanged(resources));
+        }
+
+        assertEquals(
+                Map.of(
+                        id("examplepack", "quest/overridden.json"), "{\"from\":\"higher\"}",
+                        id("examplepack", "quest/shipped.json"), "{\"from\":\"lower\"}"),
+                files.files());
+    }
+
+    @Test
+    void reloadSkipsFilesWhosePathIsNotAResourceLocation() throws IOException {
+        load(files);
+        write(folder, "examplepack/customquesting/quest/Iron.json", "{}");
+        try (CloseableResourceManager resources = resources()) {
+            assertEquals(1, files.reloadChanged(resources));
+        }
+        assertEquals(Map.of(), files.files());
+    }
+
+    @Test
+    void reloadWithoutChangesReadsNothing() throws IOException {
+        write(folder, "examplepack/customquesting/quest/iron.json", "{}");
+        load(files);
+        try (CloseableResourceManager resources = resources()) {
+            assertEquals(0, files.reloadChanged(resources));
+        }
+        assertEquals(Map.of(id("examplepack", "quest/iron.json"), "{}"), files.files());
+    }
+
+    @Test
+    void reloadWithoutAFolderReadsNothing() {
+        try (CloseableResourceManager resources = new MultiPackResourceManager(PackType.SERVER_DATA, List.of())) {
+            assertEquals(0, files.reloadChanged(resources));
+        }
+    }
+
     private void load(QuestFiles questFiles) {
         try (CloseableResourceManager resources = resources()) {
             questFiles.apply(
@@ -89,6 +164,13 @@ class QuestFilesTest {
         Files.createDirectories(file.getParent());
         Files.writeString(file, content);
         return file;
+    }
+
+    // Moves the modification time forward, so the change shows even on file systems with coarse timestamps.
+    private static void modify(Path file, String content) throws IOException {
+        FileTime before = Files.getLastModifiedTime(file);
+        Files.writeString(file, content);
+        Files.setLastModifiedTime(file, FileTime.fromMillis(before.toMillis() + 10_000));
     }
 
     private static ResourceLocation id(String namespace, String path) {

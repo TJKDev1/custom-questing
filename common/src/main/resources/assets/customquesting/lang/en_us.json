@@ -1,4 +1,5 @@
 {
   "customquesting.screen.pack.title": "Custom Questing pack",
-  "customquesting.screen.pack.description": "Quests, lang files and images in config/customquesting/pack"
+  "customquesting.screen.pack.description": "Quests, lang files and images in config/customquesting/pack",
+  "customquesting.command.reload.success": "Re-read %s changed files in config/customquesting/pack in %s ms."
 }
