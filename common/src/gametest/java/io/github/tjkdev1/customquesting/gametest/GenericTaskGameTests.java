@@ -4,6 +4,7 @@ import static io.github.tjkdev1.customquesting.gametest.TestTasks.assertProgress
 import static io.github.tjkdev1.customquesting.gametest.TestTasks.criterion;
 import static io.github.tjkdev1.customquesting.gametest.TestTasks.start;
 
+import io.github.tjkdev1.customquesting.task.CraftTask;
 import io.github.tjkdev1.customquesting.task.CriterionTask;
 import java.util.List;
 import java.util.function.BiConsumer;
@@ -19,15 +20,18 @@ import net.minecraft.network.protocol.game.ServerboundUseItemPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Wolf;
 import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.FishingHook;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
@@ -35,13 +39,16 @@ import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.trading.ItemCost;
 import net.minecraft.world.item.trading.MerchantOffer;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.CrafterBlockEntity;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
-// One test per trigger that a generic task in docs/DESIGN.md#generic-tasks is built on. Each performs the action
+// One test per trigger or hook that a generic task in docs/DESIGN.md#generic-tasks is built on. Each performs the
+// action
 // through the code the game runs for it, from the packet handler where there is one, and never calls the trigger.
 public final class GenericTaskGameTests {
     private static final String BATCH = "customquesting";
@@ -273,7 +280,106 @@ public final class GenericTaskGameTests {
                     menu.clicked(2, 0, ClickType.PICKUP, player);
                     assertProgress(player, task, 1);
                     succeed(helper, player);
+                }),
+                test(emptyStructure, "craftcountsthecraftingtableresulttaken", (helper, player) -> {
+                    CraftTask task = start(player, "craft_table", Items.OAK_PLANKS, 100);
+                    AbstractContainerMenu menu = open(helper, player, Blocks.CRAFTING_TABLE);
+                    menu.getSlot(1).set(new ItemStack(Items.OAK_LOG, 2));
+                    menu.clicked(0, 0, ClickType.PICKUP, player);
+                    helper.assertValueEqual(menu.getCarried().getCount(), 4, "planks taken");
+                    assertProgress(player, task, 4);
+                    succeed(helper, player);
+                }),
+                // Shift-clicking repeats the craft while the grid still makes the same item.
+                test(emptyStructure, "craftcountseverycraftofashiftclick", (helper, player) -> {
+                    CraftTask task = start(player, "craft_shift", Items.OAK_PLANKS, 100);
+                    InventoryMenu menu = player.inventoryMenu;
+                    menu.getSlot(InventoryMenu.CRAFT_SLOT_START).set(new ItemStack(Items.OAK_LOG, 2));
+                    menu.clicked(InventoryMenu.RESULT_SLOT, 0, ClickType.QUICK_MOVE, player);
+                    helper.assertValueEqual(player.getInventory().countItem(Items.OAK_PLANKS), 8, "planks crafted");
+                    assertProgress(player, task, 8);
+                    succeed(helper, player);
+                }),
+                // The crafter calls ItemStack.onCraftedBySystem, which has no player to credit.
+                test(emptyStructure, "craftignoresthecrafter", (helper, player) -> {
+                    CraftTask task = start(player, "craft_crafter", Items.OAK_PLANKS, 100);
+                    helper.setBlock(TARGET, Blocks.CRAFTER);
+                    CrafterBlockEntity crafter = helper.getBlockEntity(TARGET);
+                    crafter.setItem(0, new ItemStack(Items.OAK_LOG));
+                    helper.setBlock(TARGET.above(), Blocks.REDSTONE_BLOCK);
+                    helper.succeedWhen(() -> {
+                        helper.assertTrue(crafter.getItem(0).isEmpty(), "The crafter didn't craft");
+                        assertProgress(player, task, 0);
+                        TestPlayers.leave(player);
+                    });
+                }),
+                // A shift-click calls ItemStack.onCraftedBy twice on furnace-type result slots, the second time
+                // with an amount of 0.
+                test(emptyStructure, "craftcountsfurnaceresults", (helper, player) -> {
+                    CraftTask task = start(player, "craft_furnace", Items.IRON_INGOT, 100);
+                    AbstractContainerMenu menu = open(helper, player, Blocks.FURNACE);
+                    menu.getSlot(2).set(new ItemStack(Items.IRON_INGOT, 3));
+                    menu.clicked(2, 0, ClickType.PICKUP, player);
+                    assertProgress(player, task, 3);
+                    menu.getSlot(2).set(new ItemStack(Items.IRON_INGOT, 2));
+                    menu.clicked(2, 0, ClickType.QUICK_MOVE, player);
+                    assertProgress(player, task, 5);
+                    succeed(helper, player);
+                }),
+                test(emptyStructure, "craftcountsmoddedresultslots", (helper, player) -> {
+                    CraftTask task = start(player, "craft_modded", Items.OAK_PLANKS, 100);
+                    ModdedStationMenu menu = new ModdedStationMenu();
+                    menu.getSlot(0).set(new ItemStack(Items.OAK_PLANKS, 3));
+                    menu.clicked(0, 0, ClickType.PICKUP, player);
+                    assertProgress(player, task, 3);
+                    succeed(helper, player);
+                }),
+                // MerchantResultSlot calls ItemStack.onCraftedBy too.
+                test(emptyStructure, "craftignorestrades", (helper, player) -> {
+                    CraftTask task = start(player, "craft_trade", Items.BREAD, 100);
+                    Villager villager = helper.spawnWithNoFreeWill(EntityType.VILLAGER, TARGET);
+                    MerchantOffer offer =
+                            new MerchantOffer(new ItemCost(Items.EMERALD), new ItemStack(Items.BREAD, 2), 10, 1, 0.05F);
+                    villager.getOffers().add(offer);
+                    interact(player, villager);
+                    AbstractContainerMenu menu = player.containerMenu;
+                    menu.getSlot(0).set(new ItemStack(Items.EMERALD, 2));
+                    menu.clicked(2, 0, ClickType.PICKUP, player);
+                    menu.clicked(2, 0, ClickType.QUICK_MOVE, player);
+                    helper.assertValueEqual(offer.getUses(), 2, "trades made");
+                    assertProgress(player, task, 0);
+                    succeed(helper, player);
                 }));
+    }
+
+    // A modded station's menu whose result slot calls ItemStack.onCraftedBy, as vanilla's stonecutter slot does.
+    private static final class ModdedStationMenu extends AbstractContainerMenu {
+        ModdedStationMenu() {
+            super(null, 0);
+            addSlot(new Slot(new SimpleContainer(1), 0, 0, 0) {
+                @Override
+                public void onTake(Player player, ItemStack stack) {
+                    stack.onCraftedBy(player.level(), player, stack.getCount());
+                    super.onTake(player, stack);
+                }
+            });
+        }
+
+        @Override
+        public ItemStack quickMoveStack(Player player, int slot) {
+            return ItemStack.EMPTY;
+        }
+
+        @Override
+        public boolean stillValid(Player player) {
+            return true;
+        }
+    }
+
+    private static AbstractContainerMenu open(GameTestHelper helper, ServerPlayer player, Block block) {
+        helper.setBlock(TARGET, block);
+        useOn(helper, player, TARGET);
+        return player.containerMenu;
     }
 
     // The player stands at the structure's origin, within reach of TARGET. A real client's connection ticks its
