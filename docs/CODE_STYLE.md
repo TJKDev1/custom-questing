@@ -28,7 +28,7 @@ palantir-java-format via Spotless. Run `./gradlew spotlessApply`. Don't format b
 
 ### Static analysis
 
-These run on every build and fail it:
+These fail on any violation. Vale runs in CI, in the `vale` job of `.github/workflows/docs.yml`. The others run in every `./gradlew build`:
 
 | Tool | Checks |
 |---|---|
