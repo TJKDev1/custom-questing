@@ -1,0 +1,34 @@
+{
+  "states": {
+    "locked": {
+      "shape": "customquesting:theme/shape/square",
+      "icon": "customquesting:theme/icon/lock",
+      "color": "#6B7280"
+    },
+    "available": {
+      "shape": "customquesting:theme/shape/circle",
+      "icon": "customquesting:theme/icon/exclamation",
+      "color": "#E8A33D"
+    },
+    "in_progress": {
+      "shape": "customquesting:theme/shape/diamond",
+      "icon": "customquesting:theme/icon/dots",
+      "color": "#A9B4C2"
+    },
+    "unclaimed": {
+      "shape": "customquesting:theme/shape/hexagon",
+      "icon": "customquesting:theme/icon/star",
+      "color": "#D6DBE3"
+    },
+    "complete": {
+      "shape": "customquesting:theme/shape/rounded_square",
+      "icon": "customquesting:theme/icon/check",
+      "color": "#5E6B63"
+    },
+    "error": {
+      "shape": "customquesting:theme/shape/triangle",
+      "icon": "customquesting:theme/icon/cross",
+      "color": "#C24A4A"
+    }
+  }
+}

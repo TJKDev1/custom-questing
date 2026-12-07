@@ -2,6 +2,7 @@ package io.github.tjkdev1.customquesting.neoforge.client;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.client.UiTestKey;
+import io.github.tjkdev1.customquesting.theme.ThemeLoader;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -10,12 +11,15 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
+import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(value = CustomQuesting.MOD_ID, dist = Dist.CLIENT)
 public final class CustomQuestingNeoForgeClient {
     public CustomQuestingNeoForgeClient(IEventBus modBus) {
+        modBus.addListener(
+                RegisterClientReloadListenersEvent.class, event -> event.registerReloadListener(ThemeLoader.INSTANCE));
         if (!FMLEnvironment.production) {
             modBus.addListener(RegisterKeyMappingsEvent.class, event -> event.register(UiTestKey.KEY));
             NeoForge.EVENT_BUS.addListener(

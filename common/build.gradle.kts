@@ -30,6 +30,9 @@ neoForge {
     addModdingDependenciesTo(sourceSets.test.get())
 }
 
+// The JSON schemas in format/schema/, which the web editor reads too, as test resources: theme.json.
+sourceSets.test { resources.srcDir(rootProject.file("format/schema")) }
+
 artifacts {
     add(commonJava.name, sourceSets.main.get().java.sourceDirectories.singleFile)
     add(commonResources.name, sourceSets.main.get().resources.sourceDirectories.singleFile)
@@ -52,6 +55,7 @@ tasks.named<JavaCompile>(benchmarks.compileJavaTaskName) {
 
 dependencies {
     testImplementation(libs.junit.jupiter)
+    testImplementation(libs.json.schema.validator)
     // The test source set has Minecraft's libraries, and NeoForm pins slf4j-api strictly to Minecraft's version, but
     // ArchUnit asks for a newer one. A strict version on a direct dependency wins over both; ArchUnit runs on any 2.0.x.
     testImplementation(libs.slf4j.api) { version { strictly(libs.versions.slf4j.get()) } }
