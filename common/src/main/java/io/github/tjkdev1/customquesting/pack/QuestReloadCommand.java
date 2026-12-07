@@ -22,8 +22,9 @@ public final class QuestReloadCommand {
         long start = System.nanoTime();
         int changed = files.reloadChanged(source.getServer().getResourceManager());
         String millis = String.format(Locale.ROOT, "%.1f", (System.nanoTime() - start) / 1e6);
-        source.sendSuccess(
-                () -> Component.translatable("customquesting.command.reload.success", changed, millis), true);
+        String key =
+                changed == 1 ? "customquesting.command.reload.success.one" : "customquesting.command.reload.success";
+        source.sendSuccess(() -> Component.translatable(key, changed, millis), true);
         return changed;
     }
 }

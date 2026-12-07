@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.pack;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
@@ -10,6 +11,8 @@ import java.nio.file.Path;
 import java.nio.file.SimpleFileVisitor;
 import java.nio.file.attribute.BasicFileAttributes;
 import java.nio.file.attribute.FileTime;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -21,6 +24,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.IoSupplier;
+import net.minecraft.server.packs.resources.ResourceFilterSection;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
@@ -35,11 +39,13 @@ public final class QuestFiles extends SimplePreparableReloadListener<QuestFiles.
     private static final Logger LOGGER = LoggerFactory.getLogger(QuestFiles.class);
     private static final String DIRECTORY = CustomQuesting.MOD_ID;
     private static final String EXTENSION = ".json";
+    // Some file systems store modification times in whole seconds, FAT in steps of 2 s.
+    private static final Duration TIME_STEP = Duration.ofSeconds(2);
 
     private final Path folder;
     private final Path data;
     private Map<ResourceLocation, String> files = Map.of();
-    private Map<Path, FileTime> modified = Map.of();
+    private Map<Path, Stamp> modified = Map.of();
 
     public QuestFiles(Path configDirectory) {
         this.folder = QuestPackSource.folder(configDirectory);
@@ -58,7 +64,7 @@ public final class QuestFiles extends SimplePreparableReloadListener<QuestFiles.
     protected Loaded prepare(ResourceManager resources, ProfilerFiller profiler) {
         // Listed before the files are read, so a file written during the load counts as changed at the next
         // quest-only reload instead of being missed.
-        Map<Path, FileTime> listed = listFolder();
+        Map<Path, Stamp> listed = listFolder();
         Map<ResourceLocation, String> texts = new HashMap<>();
         resources
                 .listResources(DIRECTORY, id -> id.getPath().endsWith(EXTENSION))
@@ -73,14 +79,14 @@ public final class QuestFiles extends SimplePreparableReloadListener<QuestFiles.
     }
 
     // Each changed file is looked up in the packs of the last data pack load, top first, as /reload would: a higher
-    // pack still overrides the folder, and a deleted file falls back to a lower pack. Pack filters in pack.mcmeta are
-    // not applied. Returns the number of changed files.
+    // pack still overrides the folder, a deleted file falls back to a lower pack, and a higher pack's filter hides
+    // the copies below it. Returns the number of changed files.
     public int reloadChanged(ResourceManager resources) {
-        Map<Path, FileTime> listed = listFolder();
+        Map<Path, Stamp> listed = listFolder();
         Set<Path> changed = new HashSet<>(modified.keySet());
         changed.removeAll(listed.keySet());
-        listed.forEach((path, time) -> {
-            if (!time.equals(modified.get(path))) {
+        listed.forEach((path, stamp) -> {
+            if (!unchanged(path, modified.get(path), stamp)) {
                 changed.add(path);
             }
         });
@@ -104,8 +110,9 @@ public final class QuestFiles extends SimplePreparableReloadListener<QuestFiles.
         return changed.size();
     }
 
-    private Map<Path, FileTime> listFolder() {
-        Map<Path, FileTime> listed = new HashMap<>();
+    private Map<Path, Stamp> listFolder() {
+        FileTime recent = FileTime.from(Instant.now().minus(TIME_STEP));
+        Map<Path, Stamp> listed = new HashMap<>();
         if (!Files.isDirectory(data)) {
             return listed;
         }
@@ -121,7 +128,9 @@ public final class QuestFiles extends SimplePreparableReloadListener<QuestFiles.
                     @Override
                     public FileVisitResult visitFile(Path file, BasicFileAttributes attributes) {
                         if (attributes.isRegularFile() && file.toString().endsWith(EXTENSION)) {
-                            listed.put(file, attributes.lastModifiedTime());
+                            FileTime time = attributes.lastModifiedTime();
+                            @Nullable ByteBuffer content = time.compareTo(recent) >= 0 ? readBytes(file) : null;
+                            listed.put(file, new Stamp(time, attributes.size(), content));
                         }
                         return FileVisitResult.CONTINUE;
                     }
@@ -133,6 +142,28 @@ public final class QuestFiles extends SimplePreparableReloadListener<QuestFiles.
             return Map.of();
         }
         return listed;
+    }
+
+    // A file written within one time step before the last listing can be rewritten with the same time and size, so
+    // its content was kept then and is compared now.
+    private static boolean unchanged(Path file, @Nullable Stamp before, Stamp now) {
+        if (before == null || !before.time().equals(now.time()) || before.size() != now.size()) {
+            return false;
+        }
+        ByteBuffer kept = before.content();
+        if (kept == null) {
+            return true;
+        }
+        return kept.equals(now.content() != null ? now.content() : readBytes(file));
+    }
+
+    private static @Nullable ByteBuffer readBytes(Path file) {
+        try {
+            return ByteBuffer.wrap(Files.readAllBytes(file));
+        } catch (IOException e) {
+            LOGGER.warn("Can't read {}: {}", file, e.getMessage());
+            return null;
+        }
     }
 
     private @Nullable ResourceLocation fileId(Path file) {
@@ -147,8 +178,23 @@ public final class QuestFiles extends SimplePreparableReloadListener<QuestFiles.
             if (resource != null) {
                 return read(id, resource);
             }
+            if (filters(pack, id)) {
+                return Optional.empty();
+            }
         }
         return Optional.empty();
+    }
+
+    // The same test MultiPackResourceManager makes: any pattern matches the namespace and any pattern the path.
+    private static boolean filters(PackResources pack, ResourceLocation id) {
+        ResourceFilterSection filter;
+        try {
+            filter = pack.getMetadataSection(ResourceFilterSection.TYPE);
+        } catch (IOException e) {
+            LOGGER.error("Can't read the filter section of pack {}", pack.packId(), e);
+            return false;
+        }
+        return filter != null && filter.isNamespaceFiltered(id.getNamespace()) && filter.isPathFiltered(id.getPath());
     }
 
     private static Optional<String> read(ResourceLocation id, IoSupplier<InputStream> resource) {
@@ -160,5 +206,8 @@ public final class QuestFiles extends SimplePreparableReloadListener<QuestFiles.
         }
     }
 
-    record Loaded(Map<ResourceLocation, String> files, Map<Path, FileTime> modified) {}
+    record Loaded(Map<ResourceLocation, String> files, Map<Path, Stamp> modified) {}
+
+    // content is set only for a file written within TIME_STEP before it was listed.
+    record Stamp(FileTime time, long size, @Nullable ByteBuffer content) {}
 }
