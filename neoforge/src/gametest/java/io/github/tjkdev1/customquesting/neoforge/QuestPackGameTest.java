@@ -2,6 +2,7 @@ package io.github.tjkdev1.customquesting.neoforge;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.gametest.QuestPackGameTests;
+import io.github.tjkdev1.customquesting.gametest.QuestReloadGameTests;
 import io.github.tjkdev1.customquesting.pack.QuestPackSource;
 import java.util.List;
 import net.minecraft.gametest.framework.GameTest;
@@ -21,6 +22,11 @@ public final class QuestPackGameTest {
     @GameTestGenerator
     public static List<TestFunction> questPack() {
         return QuestPackGameTests.create(CustomQuesting.MOD_ID + ":empty");
+    }
+
+    @GameTestGenerator
+    public static List<TestFunction> questReload() {
+        return QuestReloadGameTests.create(CustomQuesting.MOD_ID + ":empty", CustomQuestingNeoForge.QUEST_FILES);
     }
 
     // Only NeoForge builds this repository without the quest pack. On Fabric, a client mixin on KnownPacksManager,
