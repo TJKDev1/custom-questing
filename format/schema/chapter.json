@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "A chapter file: data/<namespace>/customquesting/chapter/<chapter>.json. The order of properties is the canonical key order.",
+  "title": "Chapter",
+  "type": "object",
+  "properties": {
+    "format": {
+      "description": "Format version of this file and its quests. Omitted: the book's format.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "book": {
+      "description": "Id of the book this chapter belongs to. Omitted: the pack's book.",
+      "$ref": "defs.json#/$defs/resource_location"
+    },
+    "order": {
+      "description": "Position in the chapter list. Chapters sort by order, then by id.",
+      "type": "integer",
+      "default": 0
+    },
+    "title": { "$ref": "defs.json#/$defs/text" },
+    "icon": { "$ref": "defs.json#/$defs/resource_location", "description": "Item id. Omitted: no icon." },
+    "description": { "$ref": "defs.json#/$defs/text" },
+    "group": {
+      "description": "Id of a group in the book's chapter_groups. Omitted: the chapter is in no group.",
+      "$ref": "defs.json#/$defs/key"
+    },
+    "background": {
+      "description": "Background layers, drawn back to front.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "texture": { "$ref": "defs.json#/$defs/resource_location" },
+          "parallax": {
+            "description": "How far the layer moves when the map pans, as a fraction of the map's movement.",
+            "type": "number",
+            "minimum": 0,
+            "default": 1
+          }
+        },
+        "required": ["texture"],
+        "additionalProperties": false
+      },
+      "default": []
+    }
+  },
+  "required": ["title"],
+  "additionalProperties": false
+}

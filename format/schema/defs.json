@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Definitions shared by book.json, chapter.json and quest.json. In every object, the order of properties is the canonical key order. A field for an experimental feature carries \"x-cq-experimental\": true; a book without \"experimental\": true that sets it is bad data.",
+  "$defs": {
+    "resource_location": {
+      "description": "A namespaced id, such as minecraft:iron_pickaxe.",
+      "type": "string",
+      "pattern": "^[a-z0-9_.-]+:[a-z0-9_./-]+$"
+    },
+    "key": {
+      "description": "An id unique within its parent, such as a task id or a chapter group id.",
+      "type": "string",
+      "pattern": "^[a-z0-9_.-]+$"
+    },
+    "text": {
+      "description": "A literal string, or a translation key with the text a client shows when it has no translation. Without a fallback, that client shows the key.",
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "properties": {
+            "translate": { "type": "string", "minLength": 1 },
+            "fallback": { "type": "string" }
+          },
+          "required": ["translate"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "visibility": {
+      "description": "visible: shown. locked: shown greyed until available. hidden: shown once its dependencies are done. secret: shown once completed.",
+      "enum": ["visible", "locked", "hidden", "secret"]
+    },
+    "claim": {
+      "description": "manual: the player clicks Claim. auto: rewards are given when the quest completes.",
+      "enum": ["manual", "auto"]
+    },
+    "item_filter": {
+      "description": "Matches an item when the item matches every field the filter sets. Sets id or tag, never both, and leaves out both only when it sets predicate.",
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/resource_location", "description": "One item." },
+        "tag": { "$ref": "#/$defs/resource_location", "description": "Any item in this item tag. No leading #." },
+        "components": { "description": "Data components the item must include, in Mojang's codec. Any JSON value here; the game validates it on load." },
+        "predicate": { "description": "A raw vanilla ItemPredicate, in Mojang's codec. Any JSON value here; the game validates it on load." }
+      },
+      "not": { "required": ["id", "tag"] },
+      "anyOf": [{ "required": ["id"] }, { "required": ["tag"] }, { "required": ["predicate"] }],
+      "additionalProperties": false
+    },
+    "quest_ids": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/resource_location" },
+      "uniqueItems": true
+    },
+    "dependencies": {
+      "description": "A list of quest ids, all required; { \"any\": [...] }, at least one required; or { \"count\": N, \"of\": [...] }, N required. count is at most the number of ids in of; the loader checks that.",
+      "oneOf": [
+        { "$ref": "#/$defs/quest_ids" },
+        {
+          "type": "object",
+          "properties": {
+            "any": { "$ref": "#/$defs/quest_ids", "minItems": 1 }
+          },
+          "required": ["any"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "count": { "type": "integer", "minimum": 1 },
+            "of": { "$ref": "#/$defs/quest_ids", "minItems": 1 }
+          },
+          "required": ["count", "of"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "entry": {
+      "description": "Fields every task and reward has. id is unique within its quest; progress and claims are keyed by it. Editors generate it when the entry is added.",
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/key" },
+        "type": { "$ref": "#/$defs/resource_location" }
+      },
+      "required": ["id", "type"]
+    },
+    "task": {
+      "$comment": "Dispatches on type. Each type with a fragment adds { \"if\": { \"properties\": { \"type\": { \"const\": <type> } } }, \"then\": { \"$ref\": <fragment> } } to allOf. unknown_type accepts every other type.",
+      "$ref": "#/$defs/entry",
+      "allOf": [{ "$ref": "#/$defs/unknown_type" }]
+    },
+    "reward": {
+      "$comment": "Dispatches on type, the same way as task.",
+      "$ref": "#/$defs/entry",
+      "allOf": [{ "$ref": "#/$defs/unknown_type" }]
+    },
+    "unknown_type": {
+      "description": "Placeholder for a type without a schema fragment: accepts any object.",
+      "type": "object"
+    }
+  }
+}

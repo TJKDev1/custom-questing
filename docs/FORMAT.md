@@ -41,7 +41,7 @@ Files are written to a temporary file and renamed over the original, so a crash 
 
 ## Versions
 
-`book.json` carries `"format": 1`. When the format changes incompatibly, the number goes up and the change ships with a migration and a fixture for the old version. The mod migrates old files in memory.
+A book file carries `"format": 1`. A chapter file can carry its own `format`, and its quests are read with it; without one, the chapter uses the book's. A chapter a mod wrote for format 1 keeps loading after the pack's book moves to format 2. When the format changes incompatibly, the number goes up and the change ships with a migration and a fixture for the old version. The mod migrates old files in memory.
 
 The editors write the format the book declares, never a newer one, so the hosted editor can't upgrade a pack past what its installed mod reads. Upgrading is a separate action the author asks for, and the editor shows which mod version it needs.
 
@@ -51,22 +51,13 @@ A broken quest file never blocks the rest of the book and never stops a server f
 
 ## Data model
 
-**Book**: chapter groups, theme, claim default, how the book opens (keybind, inventory button, optional book item).
+The schemas list every field with its type and default: [book.json](../format/schema/book.json), [chapter.json](../format/schema/chapter.json), [quest.json](../format/schema/quest.json), and the definitions they share in [defs.json](../format/schema/defs.json). The rules below are the ones a schema can't check.
 
-**Chapter**: book, order, title, icon, description, group, and background layers.
+Without `experimental`, a pack has one book. A second book file is bad data, and it and its chapters are skipped. If no book file exists, chapters go into a book with default values. A chapter's `book` field defaults to the pack's book, so a mod can ship a chapter without knowing the pack.
 
-**Quest**: title, subtitle, description, icon, position, shape, size, dependencies, visibility, tasks, rewards, and these fields:
+A quest's chapter is its id minus the last path segment: `examplepack:getting_started/iron_pickaxe` is in chapter `examplepack:getting_started`. A quest whose chapter has no chapter file is bad data.
 
-| Field | Values | Default |
-|---|---|---|
-| `visibility` | `visible`, `locked` (shown greyed), `hidden` (until dependencies are done), `secret` (until completed) | `visible` |
-| `tasks_required` | `all`, `any` | `all` |
-| `optional` | Doesn't count toward chapter completion | `false` |
-| `claim` | `manual` (the player clicks Claim) or `auto` | From book |
-| `previous_ids` | Old ids whose progress carries over after a rename or move | `[]` |
-| `notes` | Author-only notes. Never sent to players | none |
-
-Fields for experimental features, such as `repeat` and `exclusive`, are in [FEATURES.md](FEATURES.md) and marked experimental in the schema.
+Fields for experimental features, such as `repeat` and `exclusive`, are in [FEATURES.md](FEATURES.md) and marked with `"x-cq-experimental": true` in the schema.
 
 Dependencies are a list of quest ids, all required. `{ "any": [...] }` and `{ "count": 2, "of": [...] }` express the other cases. `any` needs at least one id, and `count` is at least 1 and at most the number of ids in `of`. An id listed twice in the same list, and an object with `any` next to `count` or `of`, make the quest invalid.
 

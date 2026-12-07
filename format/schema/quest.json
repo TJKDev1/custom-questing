@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "A quest file: data/<namespace>/customquesting/quest/<chapter>/<quest>.json. The order of properties is the canonical key order.",
+  "title": "Quest",
+  "type": "object",
+  "properties": {
+    "title": { "$ref": "defs.json#/$defs/text" },
+    "subtitle": { "$ref": "defs.json#/$defs/text" },
+    "icon": { "$ref": "defs.json#/$defs/resource_location", "description": "Item id. Omitted: no icon." },
+    "position": {
+      "description": "x and y on the chapter map.",
+      "type": "array",
+      "prefixItems": [{ "type": "number" }, { "type": "number" }],
+      "items": false,
+      "minItems": 2,
+      "default": [0, 0]
+    },
+    "shape": {
+      "description": "Node shape id from the theme. Omitted: the theme's shape for the quest's state.",
+      "$ref": "defs.json#/$defs/key"
+    },
+    "size": {
+      "description": "Node size, as a multiple of the theme's node size.",
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "default": 1
+    },
+    "dependencies": {
+      "$ref": "defs.json#/$defs/dependencies",
+      "default": []
+    },
+    "visibility": {
+      "$ref": "defs.json#/$defs/visibility",
+      "default": "visible"
+    },
+    "description": {
+      "description": "Quest text, in the markup described in docs/FORMAT.md.",
+      "$ref": "defs.json#/$defs/text"
+    },
+    "tasks_required": {
+      "description": "Whether the quest needs all its tasks or any one of them.",
+      "enum": ["all", "any"],
+      "default": "all"
+    },
+    "tasks": {
+      "type": "array",
+      "items": { "$ref": "defs.json#/$defs/task" },
+      "default": []
+    },
+    "rewards": {
+      "type": "array",
+      "items": { "$ref": "defs.json#/$defs/reward" },
+      "default": []
+    },
+    "optional": {
+      "description": "An optional quest doesn't count toward chapter completion.",
+      "type": "boolean",
+      "default": false
+    },
+    "claim": {
+      "description": "Omitted: the book's claim.",
+      "$ref": "defs.json#/$defs/claim"
+    },
+    "previous_ids": {
+      "description": "Old ids of this quest. Progress under them carries over after a rename or move.",
+      "$ref": "defs.json#/$defs/quest_ids",
+      "default": []
+    },
+    "notes": {
+      "description": "Notes for authors. Never sent to players.",
+      "type": "string"
+    }
+  },
+  "required": ["title"],
+  "additionalProperties": false
+}

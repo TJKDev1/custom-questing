@@ -80,7 +80,7 @@ data/<namespace>/customquesting/chapter/<chapter>.json
 data/<namespace>/customquesting/quest/<chapter>/<quest>.json
 ```
 
-Mods can ship chapters inside their jar, and packs can override or remove any shipped file with a higher-priority datapack. A chapter names the book it belongs to and an `order` key, so a mod's shipped chapter lands in a defined place in the pack's book.
+Mods can ship chapters inside their jar, and packs can override or remove any shipped file with a higher-priority datapack. A chapter has an `order` key and can name the book it belongs to, so a mod's shipped chapter lands in a defined place in the pack's book.
 
 The mod registers `config/customquesting/pack/` as an always-on datapack and resource pack. A pack author edits one folder that applies to every world, and lang files and images in it reach clients.
 

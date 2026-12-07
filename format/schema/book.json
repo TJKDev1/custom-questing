@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "A book file: data/<namespace>/customquesting/book/<book>.json. The order of properties is the canonical key order.",
+  "title": "Book",
+  "type": "object",
+  "properties": {
+    "format": {
+      "description": "Format version of this file. Chapters without their own format use it.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "experimental": {
+      "description": "Turns on experimental features for this book.",
+      "type": "boolean",
+      "default": false
+    },
+    "theme": {
+      "description": "Theme id, from assets/<namespace>/customquesting/theme/<theme>.json. Omitted: the default theme.",
+      "$ref": "defs.json#/$defs/resource_location"
+    },
+    "claim": {
+      "description": "How rewards are claimed in quests that don't set claim.",
+      "$ref": "defs.json#/$defs/claim",
+      "default": "manual"
+    },
+    "chapter_groups": {
+      "description": "Groups chapters can name in their group field, in the order the chapter list shows them.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "$ref": "defs.json#/$defs/key" },
+          "title": { "$ref": "defs.json#/$defs/text" },
+          "icon": { "$ref": "defs.json#/$defs/resource_location", "description": "Item id. Omitted: no icon." }
+        },
+        "required": ["id", "title"],
+        "additionalProperties": false
+      },
+      "default": []
+    },
+    "keybind": {
+      "description": "Whether a keybind opens the book.",
+      "type": "boolean",
+      "default": true
+    },
+    "inventory_button": {
+      "description": "Whether a button in the inventory screen opens the book.",
+      "type": "boolean",
+      "default": true
+    },
+    "book_item": {
+      "description": "Whether the book has an item that opens it.",
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": ["format"],
+  "additionalProperties": false
+}
