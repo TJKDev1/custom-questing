@@ -16,31 +16,31 @@ class GuiGraphicsCanvasTest {
     private final VertexRecorder buffer = new VertexRecorder();
     private final PoseStack.Pose pose = new PoseStack().last();
 
-    // At GUI scale 2 a screen pixel is half a GUI pixel. The quad covers the screen pixel row from y 10 to 11, edge to
-    // edge, so exactly one row of pixel centres is inside it.
+    // At GUI scale 2 a screen pixel is half a GUI pixel. The quad covers screen pixels x 0 to 20 and y 10 to 11 edge to
+    // edge, so it holds the centres of 21 pixels in one row, ends included.
     @Test
     void horizontalLineCoversOneScreenPixelRow() {
         GuiGraphicsCanvas.addLine(buffer, pose, 0, 5, 10, 5, 0.25f, COLOR);
 
         assertEquals(4, buffer.vertices.size());
-        assertPosition(0, 10.25f, 5.5f);
-        assertPosition(1, 10.25f, 5);
-        assertPosition(2, 0.25f, 5);
-        assertPosition(3, 0.25f, 5.5f);
+        assertPosition(0, 10.5f, 5.5f);
+        assertPosition(1, 10.5f, 5);
+        assertPosition(2, 0, 5);
+        assertPosition(3, 0, 5.5f);
         for (Vertex vertex : buffer.vertices) {
             assertEquals(COLOR, vertex.color);
         }
     }
 
-    // The 3-4-5 triangle makes the normal (-0.8, 0.6), scaled here by a half pixel, and the half-pixel move adds 0.5.
+    // The 3-4-5 triangle makes the normal (-0.4, 0.3) and the cap (0.3, 0.4) at half a pixel; the move adds 0.5.
     @Test
     void diagonalLineIsWidenedAcrossItsDirection() {
         GuiGraphicsCanvas.addLine(buffer, pose, 0, 0, 3, 4, 0.5f, COLOR);
 
-        assertPosition(0, 3.1f, 4.8f);
-        assertPosition(1, 3.9f, 4.2f);
-        assertPosition(2, 0.9f, 0.2f);
-        assertPosition(3, 0.1f, 0.8f);
+        assertPosition(0, 3.4f, 5.2f);
+        assertPosition(1, 4.2f, 4.6f);
+        assertPosition(2, 0.6f, -0.2f);
+        assertPosition(3, -0.2f, 0.4f);
     }
 
     @Test
