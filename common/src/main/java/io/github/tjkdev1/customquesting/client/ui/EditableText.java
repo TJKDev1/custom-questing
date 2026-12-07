@@ -151,7 +151,6 @@ public final class EditableText {
     public void selectAll() {
         history.close();
         select(0, text.length());
-        goalX = NO_GOAL;
     }
 
     // Selects the run of non-whitespace around the index, or the whitespace there if the index is between words.
@@ -167,7 +166,6 @@ public final class EditableText {
         }
         history.close();
         select(start, end);
-        goalX = NO_GOAL;
     }
 
     private void replaceSelection(String inserted, UndoHistory.Kind kind) {
@@ -181,7 +179,6 @@ public final class EditableText {
         setContent(text.substring(0, start) + inserted + text.substring(end));
         int after = start + inserted.length();
         select(after, after);
-        goalX = NO_GOAL;
     }
 
     private void setContent(String text) {
@@ -200,6 +197,7 @@ public final class EditableText {
     private void select(int anchor, int caret) {
         this.anchor = anchor;
         this.caret = caret;
+        goalX = NO_GOAL;
     }
 
     private int previousWordStart(int index) {

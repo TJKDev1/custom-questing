@@ -145,6 +145,23 @@ class EditableTextTest {
     }
 
     @Test
+    void undoAndRedoForgetTheCaretColumn() {
+        text.setText("abcdefgh\nab\nabcdefgh");
+        text.moveTo(1, false);
+        text.type("x");
+        text.moveTo(7, false);
+        text.moveLines(1, false);
+
+        text.undo();
+        text.moveLines(1, false);
+        assertEquals(10, text.caret());
+
+        text.redo();
+        text.moveLines(1, false);
+        assertEquals(12, text.caret());
+    }
+
+    @Test
     void homeAndEndUseTheWrappedLine() {
         text.setText("hello world foo");
         text.moveTo(8, false);
