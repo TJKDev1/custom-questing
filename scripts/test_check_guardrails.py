@@ -1,3 +1,4 @@
+import pathlib
 import unittest
 
 from check_guardrails import UnsupportedPattern, decide, guarded_paths, is_approved, patterns
@@ -12,15 +13,19 @@ CODEOWNERS = """
 **/.claude/             @owner
 /format/fixtures/       @owner
 **/archunit/            @owner
+*.gradle.kts            @owner
 """
+
+REPOSITORY_CODEOWNERS = pathlib.Path(__file__).resolve().parent.parent / ".github" / "CODEOWNERS"
 
 
 class PatternsTest(unittest.TestCase):
     def test_supported_forms_load(self) -> None:
-        self.assertEqual(len(patterns(CODEOWNERS)), 8)
+        self.assertEqual(len(patterns(CODEOWNERS)), 9)
 
     def test_unsupported_forms_fail_closed(self) -> None:
-        for pattern in ("*.gradle", "docs/", "/config/*/x.yml", "README.md", "/", "**/", "/a/[bc]"):
+        for pattern in ("*.gradle/", "*.", "*.a/b", "**/*.kts", "docs/", "/config/*/x.yml", "README.md", "/", "**/",
+                        "/a/[bc]"):
             with self.subTest(pattern=pattern), self.assertRaises(UnsupportedPattern):
                 patterns(f"{pattern} @owner")
 
@@ -51,8 +56,25 @@ class GuardedPathsTest(unittest.TestCase):
         changed = [".claude", "sub/.claude", ".github", "format/fixtures"]
         self.assertEqual(guarded_paths(self.rules, changed), sorted(changed))
 
+    def test_extension_anywhere(self) -> None:
+        changed = ["build.gradle.kts", "buildSrc/src/main/kotlin/checks.gradle.kts", "x.GRADLE.KTS/notes.txt"]
+        self.assertEqual(guarded_paths(self.rules, changed), sorted(changed))
+
     def test_unguarded_file(self) -> None:
-        self.assertEqual(guarded_paths(self.rules, ["docs/DESIGN.md", "format/schema/quest.json"]), [])
+        changed = ["docs/DESIGN.md", "format/schema/quest.json", "build.gradle.kts.md", "docs/gradle.kts"]
+        self.assertEqual(guarded_paths(self.rules, changed), [])
+
+
+class RepositoryCodeownersTest(unittest.TestCase):
+    def test_gradle_files_need_approval(self) -> None:
+        rules = patterns(REPOSITORY_CODEOWNERS.read_text(encoding="utf-8"))
+        for path in ("build.gradle.kts", "settings.gradle.kts", "common/build.gradle.kts",
+                     "common-exp/build.gradle.kts", "neoforge/build.gradle.kts", "fabric/build.gradle.kts",
+                     "buildSrc/src/main/kotlin/checks.gradle.kts", "gradle/libs.versions.toml",
+                     "gradle/wrapper/gradle-wrapper.properties", "gradle/wrapper/gradle-wrapper.jar",
+                     "gradle.properties", "gradlew", "gradlew.bat"):
+            with self.subTest(path=path):
+                self.assertEqual(decide(guarded_paths(rules, [path]), approved=False)[0], 1)
 
 
 class IsApprovedTest(unittest.TestCase):
