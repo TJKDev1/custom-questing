@@ -11,8 +11,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-// Every vanilla result slot calls ItemStack.onCraftedBy with the amount the player took, and so do modded result slots
-// that follow them. NeoForge's PlayerEvent.ItemCraftedEvent fires only from ResultSlot, so it misses furnaces,
+// The crafting grid, furnace, stonecutter and smithing table result slots call ItemStack.onCraftedBy with the amount
+// the player took, except that the stonecutter and smithing table pass 0 after a shift-click. Modded result slots built
+// like them call it too. NeoForge's PlayerEvent.ItemCraftedEvent fires only from ResultSlot, so it misses furnaces,
 // stonecutters and smithing tables, and its stack has the count before a shift-click moved it. Fabric API for 1.21.1
 // has no crafting event. See docs/DESIGN.md#generic-tasks.
 @Mixin(ItemStack.class)

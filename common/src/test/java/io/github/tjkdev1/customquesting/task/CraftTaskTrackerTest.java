@@ -47,6 +47,17 @@ class CraftTaskTrackerTest {
     }
 
     @Test
+    void taskStartedTwiceCountsEachCraftOnce() {
+        CraftTask task = planks("planks", 10);
+        tracker.start(player, task);
+        tracker.start(player, task);
+
+        tracker.craft(player, new ItemStack(Items.OAK_PLANKS, 4), 4);
+
+        assertEquals(4, tracker.progress(player, task.id()));
+    }
+
+    @Test
     void craftCountsEveryMatchingTaskAndSkipsTheRest() {
         CraftTask first = planks("first", 1);
         CraftTask second = planks("second", 8);

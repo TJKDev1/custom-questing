@@ -21,8 +21,9 @@ public final class CraftTaskTracker {
     public void start(UUID player, CraftTask task) {
         Object2IntOpenHashMap<ResourceLocation> counts =
                 progress.computeIfAbsent(player, uuid -> new Object2IntOpenHashMap<>());
-        if (counts.getInt(task.id()) < task.count()) {
-            incomplete.computeIfAbsent(player, uuid -> new ArrayList<>()).add(task);
+        List<CraftTask> tasks = incomplete.computeIfAbsent(player, uuid -> new ArrayList<>());
+        if (counts.getInt(task.id()) < task.count() && !tasks.contains(task)) {
+            tasks.add(task);
         }
     }
 

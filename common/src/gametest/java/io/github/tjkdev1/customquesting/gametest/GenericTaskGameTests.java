@@ -48,8 +48,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 
 // One test per trigger or hook that a generic task in docs/DESIGN.md#generic-tasks is built on. Each performs the
-// action
-// through the code the game runs for it, from the packet handler where there is one, and never calls the trigger.
+// action through the code the game runs for it, from the packet handler where there is one, and never calls the
+// trigger.
 public final class GenericTaskGameTests {
     private static final String BATCH = "customquesting";
     private static final String FISHING_BATCH = "customquesting_fishing";
