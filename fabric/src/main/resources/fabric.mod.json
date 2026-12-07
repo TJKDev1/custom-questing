@@ -11,7 +11,8 @@
   },
   "environment": "*",
   "entrypoints": {
-    "main": ["io.github.tjkdev1.customquesting.fabric.CustomQuestingFabric"]
+    "main": ["io.github.tjkdev1.customquesting.fabric.CustomQuestingFabric"],
+    "client": ["io.github.tjkdev1.customquesting.fabric.client.CustomQuestingFabricClient"]
   },
   "mixins": ["customquesting.mixins.json"],
   "depends": {

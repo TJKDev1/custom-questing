@@ -1,0 +1,23 @@
+package io.github.tjkdev1.customquesting.neoforge.client;
+
+import io.github.tjkdev1.customquesting.CustomQuesting;
+import io.github.tjkdev1.customquesting.client.UiTestKey;
+import net.minecraft.client.Minecraft;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.common.NeoForge;
+
+@Mod(value = CustomQuesting.MOD_ID, dist = Dist.CLIENT)
+public final class CustomQuestingNeoForgeClient {
+    public CustomQuestingNeoForgeClient(IEventBus modBus) {
+        if (!FMLEnvironment.production) {
+            modBus.addListener(RegisterKeyMappingsEvent.class, event -> event.register(UiTestKey.KEY));
+            NeoForge.EVENT_BUS.addListener(
+                    ClientTickEvent.Post.class, event -> UiTestKey.openScreenOnPress(Minecraft.getInstance()));
+        }
+    }
+}
