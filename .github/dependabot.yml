@@ -43,3 +43,13 @@ updates:
       # Builds from 0.117 on are for Minecraft 1.21.4 and later; 1.21.1 builds stay on 0.116.
       - dependency-name: net.fabricmc.fabric-api:fabric-api
         versions: [">= 0.117"]
+  - package-ecosystem: npm
+    directory: /editor
+    schedule:
+      interval: monthly
+    target-branch: dev
+    commit-message:
+      prefix: build
+    groups:
+      editor:
+        patterns: ["*"]
