@@ -9,14 +9,7 @@ dependencies {
     minecraft(libs.minecraft)
     mappings(loom.officialMojangMappings())
     modImplementation(libs.fabric.loader)
-    // Only development runs register the UI test key, so players don't need Fabric API for it.
-    for (module in listOf("fabric-key-binding-api-v1", "fabric-lifecycle-events-v1")) {
-        modCompileOnly(fabricApi.module(module, libs.versions.fabric.api.get()))
-        modLocalRuntime(fabricApi.module(module, libs.versions.fabric.api.get()))
-    }
-    // Without it, Fabric reads no assets from mod jars, so the dev client would show the test screen's lang keys.
-    // See #62.
-    modLocalRuntime(fabricApi.module("fabric-resource-loader-v0", libs.versions.fabric.api.get()))
+    modImplementation(libs.fabric.api)
 }
 
 loom {
@@ -62,6 +55,7 @@ tasks.processResources {
         "version" to project.version,
         "minecraft_version" to libs.versions.minecraft.get(),
         "fabric_loader_version" to libs.versions.fabric.loader.get(),
+        "fabric_api_version" to libs.versions.fabric.api.get(),
     )
     inputs.properties(properties)
     filesMatching("fabric.mod.json") { expand(properties) }

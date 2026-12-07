@@ -1,20 +1,21 @@
 """Starts a built loader jar in a clean production server and checks that it works there.
 
-Dev runs use Mojang names and put Fabric API on the classpath. A production Fabric server runs on intermediary names
-without Fabric API, and a production NeoForge server loads the mod from its jar, so a mixin or a resource can work in
-dev and fail there. The script installs the official server for the versions in gradle/libs.versions.toml into WORK_DIR,
-which must be empty or missing, puts the jar in mods/ and starts the server. It checks that:
+Dev runs use Mojang names and load the mod from build output. A production Fabric server runs on intermediary names,
+and a production NeoForge server loads the mod from its jar, so a mixin or a resource can work in dev and fail there.
+The script installs the official server for the versions in gradle/libs.versions.toml into WORK_DIR, which must be empty
+or missing, puts the jar in mods/, on Fabric with Fabric API, and starts the server. It checks that:
 
 - the mod logs its load line and no mixin warning or error is logged;
 - every mixin in the jar's server mixin configs was applied to a class the run loaded, using -Dmixin.debug.export;
 - a test player joins in offline mode and gets Stone Age from a /give, so PlayerAdvancements.award runs through the
   criterion task mixin;
 - /datapack list shows customquesting/pack enabled;
-- /customquesting reload re-reads a changed quest file. On Fabric it only checks that the command ran, see #62;
+- /customquesting reload re-reads a changed quest file and the console prints the translated message, not its key;
 - the server stops cleanly on /stop.
 
-The installers and servers are downloaded from Fabric's and NeoForged's sites and run with JAVA. A mixin whose target
-class this run never loads fails the check; extend the scenario so it loads that class.
+The installers, servers and Fabric API are downloaded from Fabric's and NeoForged's sites, and the installers and
+servers run with JAVA. A mixin whose target class this run never loads fails the check; extend the scenario so it loads
+that class.
 
 Usage: check_production_server.py fabric|neoforge MOD_JAR WORK_DIR JAVA
 """
@@ -112,6 +113,10 @@ def install(loader: str, work: Path, java: str, pinned: dict[str, str]) -> list[
         download(url, installer, url + ".sha1", "sha1")
         subprocess.run([java, "-jar", str(installer), "server", "-dir", str(work), "-mcversion", pinned["minecraft"],
                         "-loader", pinned["fabric-loader"], "-downloadMinecraft"], cwd=work, check=True)
+        api = pinned["fabric-api"]
+        url = f"https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/{api}/fabric-api-{api}.jar"
+        (work / "mods").mkdir()
+        download(url, work / "mods" / f"fabric-api-{api}.jar", url + ".sha1", "sha1")
         command = ["-jar", "fabric-server-launch.jar"]
     else:
         version = pinned["neoforge"]
@@ -226,7 +231,7 @@ def configure(work: Path, jar: Path, port: int) -> None:
     (work / "server.properties").write_text(
         f"online-mode=false\nnetwork-compression-threshold=-1\nserver-port={port}\nlevel-type=minecraft\\:flat\n"
         "generate-structures=false\nspawn-protection=0\n")
-    (work / "mods").mkdir()
+    (work / "mods").mkdir(exist_ok=True)
     shutil.copy(jar, work / "mods" / jar.name)
     quest = work / QUEST_FILE
     quest.parent.mkdir(parents=True)
@@ -261,10 +266,7 @@ def run_scenario(loader: str, work: Path, port: int, server: Server) -> None:
     server.run(f"give {PLAYER} minecraft:cobblestone", rf"{PLAYER} has made the advancement \[Stone Age\]")
     server.run("datapack list", r"data pack\(s\) enabled: .*\[customquesting/pack\]")
     (work / QUEST_FILE).write_text('{"version": 2}')
-    # TODO(#62): Fabric's console prints the bare key, because a server without Fabric API loads only vanilla's lang
-    # file. Until then the Fabric run shows the command ran, not how many files it re-read.
-    reloaded = {"neoforge": r"Re-read 1 changed files", "fabric": r"INFO\]: customquesting\.command\.reload\.success$"}
-    server.run("customquesting reload", reloaded[loader])
+    server.run("customquesting reload", r"Re-read 1 changed files")
     player.close()
     server.run("stop", r"Stopping server")
     if server.process.wait(timeout=120) != 0:
