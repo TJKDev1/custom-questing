@@ -13,6 +13,7 @@ import java.nio.file.Path;
 import java.util.UUID;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
@@ -21,8 +22,10 @@ import org.junit.jupiter.api.io.TempDir;
 class ProgressStoreTest {
     private static final UUID TEAM = UUID.fromString("00000000-0000-0000-0000-000000000001");
     private static final UUID OTHER_TEAM = UUID.fromString("00000000-0000-0000-0000-000000000002");
+    private static final UUID PLAYER = UUID.fromString("00000000-0000-0000-0000-000000000003");
     private static final ResourceLocation QUEST = ResourceLocation.parse("examplepack:getting_started/iron");
     private static final ResourceLocation NEXT_QUEST = ResourceLocation.parse("examplepack:getting_started/diamond");
+    private static final RewardKey TORCHES = new RewardKey(QUEST, "torches");
     private static final ResourceLocation APPLE = ResourceLocation.withDefaultNamespace("apple");
 
     private final ProgressStore store = new ProgressStore();
@@ -84,11 +87,25 @@ class ProgressStoreTest {
     }
 
     @Test
+    void claimingARewardTwiceFailsTheSecondTime() {
+        PlayerClaims claims = store.claims(PLAYER);
+
+        assertTrue(claims.claim(TORCHES));
+        assertTrue(claims.isClaimed(TORCHES));
+        assertTrue(store.isDirty());
+        store.setDirty(false);
+        assertFalse(claims.claim(TORCHES));
+        assertFalse(store.isDirty());
+        assertFalse(store.claims(TEAM).isClaimed(TORCHES));
+    }
+
+    @Test
     void savedProgressLoadsBack() {
         store.team(TEAM).complete(NEXT_QUEST);
         store.team(TEAM).add(QUEST, "pickaxe", 5_000_000_000L);
         store.team(TEAM).addDistinct(QUEST, "foods", APPLE);
         store.team(OTHER_TEAM).add(QUEST, "pickaxe", 1);
+        store.claims(PLAYER).claim(TORCHES);
 
         ProgressStore loaded = ProgressStore.load(save(store));
 
@@ -100,6 +117,7 @@ class ProgressStoreTest {
         assertFalse(team.addDistinct(QUEST, "foods", APPLE));
         assertFalse(loaded.team(OTHER_TEAM).isComplete(NEXT_QUEST));
         assertEquals(1, loaded.team(OTHER_TEAM).count(QUEST, "pickaxe"));
+        assertTrue(loaded.claims(PLAYER).isClaimed(TORCHES));
         assertFalse(loaded.isDirty());
         assertEquals(save(store), save(loaded));
     }
@@ -110,6 +128,8 @@ class ProgressStoreTest {
         store.team(TEAM).add(ResourceLocation.parse(NEXT_QUEST.toString()), "pickaxe", 1);
         store.team(OTHER_TEAM).complete(ResourceLocation.parse(QUEST.toString()));
         store.team(OTHER_TEAM).add(ResourceLocation.parse(NEXT_QUEST.toString()), "pickaxe", 1);
+        store.claims(PLAYER).claim(new RewardKey(ResourceLocation.parse(QUEST.toString()), "torches"));
+        store.claims(TEAM).claim(new RewardKey(ResourceLocation.parse(QUEST.toString()), "torches"));
 
         ProgressStore loaded = ProgressStore.load(save(store));
 
@@ -120,6 +140,9 @@ class ProgressStoreTest {
         assertSame(
                 team.tasks.keySet().iterator().next(),
                 otherTeam.tasks.keySet().iterator().next());
+        RewardKey reward = loaded.claims(PLAYER).claimed.iterator().next();
+        assertSame(reward, loaded.claims(TEAM).claimed.iterator().next());
+        assertSame(quest, reward.quest());
     }
 
     // Format 1 as the first release that stores progress writes it. Later versions must keep reading it.
@@ -129,6 +152,7 @@ class ProgressStoreTest {
                 {
                   format: 1,
                   ids: ["examplepack:getting_started/diamond", "examplepack:getting_started/iron", "minecraft:apple"],
+                  rewards: [{quest: 1, reward: "torches"}],
                   teams: [{
                     id: [I; 0, 0, 0, 1],
                     completed: [I; 0],
@@ -136,7 +160,8 @@ class ProgressStoreTest {
                       {quest: 1, task: "pickaxe", count: 5000000000L},
                       {quest: 1, task: "foods", count: 1L, keys: [I; 2]}
                     ]
-                  }]
+                  }],
+                  claims: [{player: [I; 0, 0, 0, 3], rewards: [I; 0]}]
                 }"""));
 
         assertTrue(loaded.team(TEAM).isComplete(NEXT_QUEST));
@@ -144,6 +169,25 @@ class ProgressStoreTest {
         assertEquals(5_000_000_000L, loaded.team(TEAM).count(QUEST, "pickaxe"));
         assertEquals(1, loaded.team(TEAM).count(QUEST, "foods"));
         assertFalse(loaded.team(TEAM).addDistinct(QUEST, "foods", APPLE));
+        assertTrue(loaded.claims(PLAYER).isClaimed(TORCHES));
+    }
+
+    @Test
+    void indexOutsideTheTableIsRefused() throws CommandSyntaxException {
+        CompoundTag tag = TagParser.parseTag("""
+                {format: 1, ids: ["minecraft:apple"], teams: [{id: [I; 0, 0, 0, 1], completed: [I; 1]}]}""");
+
+        IllegalStateException error = assertThrows(IllegalStateException.class, () -> ProgressStore.load(tag));
+        assertEquals("Quest progress refers to entry 1 of ids, which has 1 entries", error.getMessage());
+    }
+
+    @Test
+    void negativeRewardIndexIsRefused() throws CommandSyntaxException {
+        CompoundTag tag = TagParser.parseTag("""
+                {format: 1, claims: [{player: [I; 0, 0, 0, 3], rewards: [I; -1]}]}""");
+
+        IllegalStateException error = assertThrows(IllegalStateException.class, () -> ProgressStore.load(tag));
+        assertEquals("Quest progress refers to entry -1 of rewards, which has 0 entries", error.getMessage());
     }
 
     @Test
@@ -173,6 +217,28 @@ class ProgressStoreTest {
 
         IllegalStateException error = assertThrows(IllegalStateException.class, () -> ProgressStore.load(tag));
         assertMessageStartsWith("Couldn't read quest progress: ", error);
+    }
+
+    @Test
+    void teamListedTwiceIsRefused() {
+        store.team(TEAM).complete(QUEST);
+        CompoundTag tag = save(store);
+        ListTag teams = tag.getList("teams", CompoundTag.TAG_COMPOUND);
+        teams.add(teams.getCompound(0).copy());
+
+        IllegalStateException error = assertThrows(IllegalStateException.class, () -> ProgressStore.load(tag));
+        assertEquals("Quest progress lists team " + TEAM + " twice", error.getMessage());
+    }
+
+    @Test
+    void playerListedTwiceIsRefused() {
+        store.claims(PLAYER).claim(TORCHES);
+        CompoundTag tag = save(store);
+        ListTag claims = tag.getList("claims", CompoundTag.TAG_COMPOUND);
+        claims.add(claims.getCompound(0).copy());
+
+        IllegalStateException error = assertThrows(IllegalStateException.class, () -> ProgressStore.load(tag));
+        assertEquals("Quest progress lists the claims of player " + PLAYER + " twice", error.getMessage());
     }
 
     @Test

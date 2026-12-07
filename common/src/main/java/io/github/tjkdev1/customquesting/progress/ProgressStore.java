@@ -27,12 +27,12 @@ import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.LevelResource;
 
-// Every team's progress, saved with the overworld as data/customquesting_progress.dat.
+// Every team's progress and every player's reward claims, saved with the overworld as data/customquesting_progress.dat.
 //
-// The file lists each quest id and key once, in the ids table, and teams refer to them by index in int arrays. The
-// main thread encodes the save, and for 500 teams that each completed 10,000 quests, writing one string per entry took
-// about three times as long as indexes and made a file twice the size. The file uses lists, not maps keyed by id,
-// because DFU's map codec decodes into an array map, which takes quadratic time.
+// The file lists each quest id, key and reward once, in the ids and rewards tables, and teams and players refer to
+// them by index in int arrays. The main thread encodes the save, and for 500 teams that each completed 10,000 quests,
+// writing one string per entry took about three times as long as indexes and made a file twice the size. The file
+// uses lists, not maps keyed by id, because DFU's map codec decodes into an array map, which takes quadratic time.
 public final class ProgressStore extends SavedData {
     public static final String NAME = "customquesting_progress";
     static final int FORMAT = 1;
@@ -47,10 +47,19 @@ public final class ProgressStore extends SavedData {
                             .listOf()
                             .optionalFieldOf("ids", List.of())
                             .forGetter(Data::ids),
-                    TeamData.CODEC.listOf().optionalFieldOf("teams", List.of()).forGetter(Data::teams))
+                    RewardData.CODEC
+                            .listOf()
+                            .optionalFieldOf("rewards", List.of())
+                            .forGetter(Data::rewards),
+                    TeamData.CODEC.listOf().optionalFieldOf("teams", List.of()).forGetter(Data::teams),
+                    ClaimData.CODEC
+                            .listOf()
+                            .optionalFieldOf("claims", List.of())
+                            .forGetter(Data::claims))
             .apply(instance, Data::new));
 
     private final Object2ObjectOpenHashMap<UUID, TeamProgress> teams = new Object2ObjectOpenHashMap<>();
+    private final Object2ObjectOpenHashMap<UUID, PlayerClaims> claims = new Object2ObjectOpenHashMap<>();
 
     ProgressStore() {}
 
@@ -101,6 +110,15 @@ public final class ProgressStore extends SavedData {
         return progress;
     }
 
+    public PlayerClaims claims(UUID player) {
+        PlayerClaims playerClaims = claims.get(player);
+        if (playerClaims == null) {
+            playerClaims = new PlayerClaims(this);
+            claims.put(player, playerClaims);
+        }
+        return playerClaims;
+    }
+
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         return (CompoundTag) CODEC.encodeStart(NbtOps.INSTANCE, toData()).getOrThrow();
@@ -108,6 +126,7 @@ public final class ProgressStore extends SavedData {
 
     private Data toData() {
         Table<ResourceLocation> ids = new Table<>();
+        Table<RewardKey> rewards = new Table<>();
         List<TeamData> teamData = new ArrayList<>(teams.size());
         for (Map.Entry<UUID, TeamProgress> team : teams.entrySet()) {
             IntList completed = new IntArrayList(team.getValue().completed.size());
@@ -132,32 +151,71 @@ public final class ProgressStore extends SavedData {
             }
             teamData.add(new TeamData(team.getKey(), completed, tasks));
         }
-        return new Data(FORMAT, ids.values, teamData);
+        List<ClaimData> claimData = new ArrayList<>(claims.size());
+        for (Map.Entry<UUID, PlayerClaims> player : claims.entrySet()) {
+            IntList claimed = new IntArrayList(player.getValue().claimed.size());
+            for (RewardKey reward : player.getValue().claimed) {
+                claimed.add(rewards.indexOf(reward));
+            }
+            claimData.add(new ClaimData(player.getKey(), claimed));
+        }
+        List<RewardData> rewardData = new ArrayList<>(rewards.values.size());
+        for (RewardKey reward : rewards.values) {
+            rewardData.add(new RewardData(ids.indexOf(reward.quest()), reward.reward()));
+        }
+        return new Data(FORMAT, ids.values, rewardData, teamData, claimData);
     }
 
     // Every team gets its ids from the table, so a quest's id takes memory once, not once per team.
     private static ProgressStore fromData(Data data) {
         List<ResourceLocation> ids = data.ids();
+        List<RewardKey> rewards = new ArrayList<>(data.rewards().size());
+        for (RewardData reward : data.rewards()) {
+            rewards.add(new RewardKey(entry(ids, reward.quest(), "ids"), reward.reward()));
+        }
         ProgressStore store = new ProgressStore();
         for (TeamData teamData : data.teams()) {
-            TeamProgress team = store.team(teamData.id());
-            for (int i = 0; i < teamData.completed().size(); i++) {
-                team.completed.add(ids.get(teamData.completed().getInt(i)));
+            if (store.teams.containsKey(teamData.id())) {
+                throw new IllegalStateException("Quest progress lists team " + teamData.id() + " twice");
             }
+            TeamProgress team = store.team(teamData.id());
+            team.completed.addAll(entries(ids, teamData.completed(), "ids"));
             for (TaskData task : teamData.tasks()) {
-                QuestTasks questTasks = team.questTasks(ids.get(task.quest()));
+                QuestTasks questTasks = team.questTasks(entry(ids, task.quest(), "ids"));
                 questTasks.counts.put(task.task(), task.count());
                 if (!task.keys().isEmpty()) {
-                    ObjectOpenHashSet<ResourceLocation> seen =
-                            new ObjectOpenHashSet<>(task.keys().size());
-                    for (int i = 0; i < task.keys().size(); i++) {
-                        seen.add(ids.get(task.keys().getInt(i)));
-                    }
-                    questTasks.seenKeys.put(task.task(), seen);
+                    questTasks.seenKeys.put(task.task(), new ObjectOpenHashSet<>(entries(ids, task.keys(), "ids")));
                 }
             }
         }
+        for (ClaimData claimData : data.claims()) {
+            if (store.claims.containsKey(claimData.player())) {
+                throw new IllegalStateException(
+                        "Quest progress lists the claims of player " + claimData.player() + " twice");
+            }
+            PlayerClaims playerClaims = store.claims(claimData.player());
+            playerClaims.claimed.addAll(entries(rewards, claimData.rewards(), "rewards"));
+        }
         return store;
+    }
+
+    // Adding these to a hash set all at once sizes the set first. Added one by one, in the order of the set they were
+    // saved from, they cluster while the set grows: loading 100 teams that each completed 10,000 quests took 2.6 s
+    // instead of 58 ms.
+    private static <T> List<T> entries(List<T> table, IntList indexes, String name) {
+        List<T> entries = new ArrayList<>(indexes.size());
+        for (int i = 0; i < indexes.size(); i++) {
+            entries.add(entry(table, indexes.getInt(i), name));
+        }
+        return entries;
+    }
+
+    private static <T> T entry(List<T> table, int index, String name) {
+        if (index < 0 || index >= table.size()) {
+            throw new IllegalStateException("Quest progress refers to entry " + index + " of " + name + ", which has "
+                    + table.size() + " entries");
+        }
+        return table.get(index);
     }
 
     private static final class Table<T> {
@@ -179,7 +237,19 @@ public final class ProgressStore extends SavedData {
         }
     }
 
-    private record Data(int format, List<ResourceLocation> ids, List<TeamData> teams) {}
+    private record Data(
+            int format,
+            List<ResourceLocation> ids,
+            List<RewardData> rewards,
+            List<TeamData> teams,
+            List<ClaimData> claims) {}
+
+    private record RewardData(int quest, String reward) {
+        static final Codec<RewardData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                        Codec.INT.fieldOf("quest").forGetter(RewardData::quest),
+                        Codec.STRING.fieldOf("reward").forGetter(RewardData::reward))
+                .apply(instance, RewardData::new));
+    }
 
     private record TeamData(UUID id, IntList completed, List<TaskData> tasks) {
         static final Codec<TeamData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -200,5 +270,12 @@ public final class ProgressStore extends SavedData {
                         Codec.LONG.fieldOf("count").forGetter(TaskData::count),
                         INDEXES.optionalFieldOf("keys", IntList.of()).forGetter(TaskData::keys))
                 .apply(instance, TaskData::new));
+    }
+
+    private record ClaimData(UUID player, IntList rewards) {
+        static final Codec<ClaimData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                        UUIDUtil.CODEC.fieldOf("player").forGetter(ClaimData::player),
+                        INDEXES.fieldOf("rewards").forGetter(ClaimData::rewards))
+                .apply(instance, ClaimData::new));
     }
 }
