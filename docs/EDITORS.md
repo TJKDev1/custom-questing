@@ -41,6 +41,29 @@ Run it again after changing the mod list. `editor-data/` is generated and belong
 
 The editor reimplements layout, text wrapping and theme rendering in TypeScript, which can drift from the Java version. Both implementations test against the expected node rectangles and line breaks in `format/fixtures/layout/`.
 
+### Text wrapping
+
+`editor/src/text/wrap.ts` breaks text where `Font.split` does in 1.21.1, using the widths from `/customquesting editor export`. The game's own font produced the lines in `format/fixtures/layout/wrap.json`, 72 cases, and both the Java and the TypeScript wrapping give the same lines for all of them. The spike that checked this is [#12](https://github.com/TJKDev1/custom-questing/issues/12).
+
+The export has 15,657 ranges of equal widths and is about 950 KB. The fixture file holds only the code points its cases use. The rules the game wraps by, which the port copies:
+
+- A newline always breaks. Past the width, a line breaks at its last space and drops that space. A word with no space breaks at the glyph that overflows.
+- Each line takes at least one glyph with width, so a width below 1 puts one glyph on each line.
+- No other character is a break opportunity: not a hyphen, soft hyphen, zero-width space, no-break space or ideographic space. CJK and Thai text breaks between any two code points.
+- Breaks fall between code points, not grapheme clusters. A combining mark, a Thai vowel sign, an emoji joined with U+200D, a variation selector or half of a flag can start the next line.
+- `§` and the character after it take no width, whatever that character is, so `ab§` followed by a newline doesn't break there. `§l` adds the bold offset, 1 for bitmap glyphs and 0.5 for unifont glyphs. A color code or `§r` turns bold off. Bold carries over to the next line.
+- Advances are floats, and the TypeScript sums them with `Math.fround` as Java does.
+
+What the exported widths can't match:
+
+| Case | Why |
+|---|---|
+| The **Force Unicode Font** and **Japanese Glyph Variants** options | They change which providers the default font uses. The export has the widths of the client that ran it. |
+| Resource packs that replace the font | The export has the widths of the packs loaded when it ran. |
+| Text in another font, such as `minecraft:uniform` or a mod's font | The export covers `minecraft:default` only. |
+| Arabic and other right-to-left text | The game breaks lines in logical order, then reorders each line with ICU's `Bidi` and shapes Arabic with `ArabicShaping`. The breaks match, but a shaped line draws different glyphs from the ones it was measured with, so it can be wider or narrower than its width. A preview has to reorder and shape lines the same way. |
+| Unpaired surrogates | Both read them as U+FFFD. The fixture file can't hold them because Java's UTF-8 writer rejects them, so only a TypeScript unit test covers them. |
+
 ## In-game editor
 
 Built on the [UI toolkit](DESIGN.md#screen). On a server, edits go to the server, which checks permission, validates them, writes them to `config/customquesting/pack/`, and runs the [quest-only reload](DESIGN.md#reloading).

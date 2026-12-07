@@ -1,11 +1,17 @@
 package io.github.tjkdev1.customquesting.client.editor;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.gson.JsonParser;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.JsonOps;
 import io.github.tjkdev1.customquesting.client.editor.GlyphWidths.Range;
 import java.util.List;
 import java.util.stream.IntStream;
 import net.minecraft.client.StringSplitter;
+import net.minecraft.network.chat.Style;
 import org.junit.jupiter.api.Test;
 
 class GlyphWidthsTest {
@@ -43,5 +49,42 @@ class GlyphWidthsTest {
         GlyphWidths.measure(recording, IntStream.of('§', 0xD800));
 
         assertEquals("§§\uD800\uD800", measured.toString());
+    }
+
+    @Test
+    void widthReadsPlainOrBoldAdvanceOfTheCoveringRange() {
+        GlyphWidths widths = GlyphWidths.measure(SPLITTER, IntStream.rangeClosed('a', 'f'));
+        Style bold = Style.EMPTY.withBold(true);
+
+        assertEquals(6, widths.width('a', Style.EMPTY));
+        assertEquals(7, widths.width('b', bold));
+        assertEquals(4, widths.width('c', Style.EMPTY));
+        assertEquals(5, widths.width('d', bold));
+        assertEquals(4.5f, widths.width('f', bold));
+    }
+
+    @Test
+    void widthOfAnUnmeasuredCodePointFailsLoudly() {
+        GlyphWidths widths = GlyphWidths.measure(SPLITTER, IntStream.of('c', 'd', 'g'));
+
+        assertThrows(IllegalStateException.class, () -> widths.width('b', Style.EMPTY));
+        assertThrows(IllegalStateException.class, () -> widths.width('e', Style.EMPTY));
+        assertThrows(IllegalStateException.class, () -> widths.width('h', Style.EMPTY));
+    }
+
+    @Test
+    void readingRangesThatAreOutOfOrderFails() {
+        String ordered = "{\"ranges\": [{\"first\": 1, \"last\": 2, \"advance\": 6, \"bold_advance\": 7},"
+                + " {\"first\": 3, \"last\": 3, \"advance\": 4, \"bold_advance\": 5}]}";
+        String overlapping = ordered.replace("\"first\": 3", "\"first\": 2");
+        String backwards = ordered.replace("\"last\": 2", "\"last\": 0");
+
+        assertTrue(read(ordered).isSuccess());
+        assertTrue(read(overlapping).isError());
+        assertTrue(read(backwards).isError());
+    }
+
+    private static DataResult<GlyphWidths> read(String json) {
+        return GlyphWidths.CODEC.parse(JsonOps.INSTANCE, JsonParser.parseString(json));
     }
 }

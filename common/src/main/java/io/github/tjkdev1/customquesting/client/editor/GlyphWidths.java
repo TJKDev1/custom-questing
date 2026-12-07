@@ -1,6 +1,7 @@
 package io.github.tjkdev1.customquesting.client.editor;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,7 +17,8 @@ public record GlyphWidths(List<Range> ranges) {
             .listOf()
             .fieldOf("ranges")
             .xmap(GlyphWidths::new, GlyphWidths::ranges)
-            .codec();
+            .codec()
+            .validate(GlyphWidths::checkOrder);
 
     private static final Style BOLD = Style.EMPTY.withBold(true);
 
@@ -40,6 +42,37 @@ public record GlyphWidths(List<Range> ranges) {
 
     private static float advance(StringSplitter splitter, int codePoint, Style style) {
         return splitter.stringWidth(FormattedCharSequence.codepoint(codePoint, style));
+    }
+
+    // width binary-searches the ranges, so a file whose ranges are out of order is rejected when it's read.
+    private static DataResult<GlyphWidths> checkOrder(GlyphWidths widths) {
+        int previousLast = -1;
+        for (Range range : widths.ranges) {
+            if (range.first <= previousLast || range.last < range.first) {
+                return DataResult.error(
+                        () -> "Glyph width range " + range + " overlaps the one before it or ends before it starts");
+            }
+            previousLast = range.last;
+        }
+        return DataResult.success(widths);
+    }
+
+    // Has the shape of StringSplitter.WidthProvider, so a splitter built on it wraps as the measured font does.
+    public float width(int codePoint, Style style) {
+        int low = 0;
+        int high = ranges.size() - 1;
+        while (low <= high) {
+            int middle = (low + high) >>> 1;
+            Range range = ranges.get(middle);
+            if (codePoint < range.first) {
+                high = middle - 1;
+            } else if (codePoint > range.last) {
+                low = middle + 1;
+            } else {
+                return style.isBold() ? range.boldAdvance : range.advance;
+            }
+        }
+        throw new IllegalStateException("No glyph width was measured for U+" + Integer.toHexString(codePoint));
     }
 
     public record Range(int first, int last, float advance, float boldAdvance) {
