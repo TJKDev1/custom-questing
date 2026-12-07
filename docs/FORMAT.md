@@ -41,7 +41,7 @@ Files are written to a temporary file and renamed over the original, so a crash 
 
 ## Versions
 
-A book file carries `"format": 1`. A chapter file can carry its own `format`, and its quests are read with it; without one, the chapter uses the book's. A chapter a mod wrote for format 1 keeps loading after the pack's book moves to format 2. When the format changes incompatibly, the number goes up and the change ships with a migration and a fixture for the old version. The mod migrates old files in memory.
+A book file carries `"format": 1`. A chapter file can carry its own `format`, which its quests are read with. A chapter without one uses the book's. A chapter a mod wrote for format 1 keeps loading after the pack's book moves to format 2. When the format changes incompatibly, the number goes up and the change ships with a migration and a fixture for the old version. The mod migrates old files in memory.
 
 The editors write the format the book declares, never a newer one, so the hosted editor can't upgrade a pack past what its installed mod reads. Upgrading is a separate action the author asks for, and the editor shows which mod version it needs.
 
@@ -53,7 +53,7 @@ A broken quest file never blocks the rest of the book and never stops a server f
 
 The schemas list every field with its type and default: [book.json](../format/schema/book.json), [chapter.json](../format/schema/chapter.json), [quest.json](../format/schema/quest.json), and the definitions they share in [defs.json](../format/schema/defs.json). The rules below are the ones a schema can't check.
 
-Without `experimental`, a pack has one book. A second book file is bad data, and it and its chapters are skipped. If no book file exists, chapters go into a book with default values. A chapter's `book` field defaults to the pack's book, so a mod can ship a chapter without knowing the pack.
+Without `experimental`, a pack has one book. If several book files exist, the one whose id sorts first loads. Each other book file that doesn't set `"experimental": true` is bad data, and it and its chapters are skipped. If no book file exists, chapters go into a book with default values and `"format": 1`, so an omitted format never changes meaning. A chapter's `book` field defaults to the pack's book, so a mod can ship a chapter without knowing the pack.
 
 A quest's chapter is its id minus the last path segment: `examplepack:getting_started/iron_pickaxe` is in chapter `examplepack:getting_started`. A quest whose chapter has no chapter file is bad data.
 
