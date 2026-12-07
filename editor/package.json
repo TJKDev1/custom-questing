@@ -1,0 +1,19 @@
+{
+	"name": "customquesting-editor",
+	"private": true,
+	"type": "module",
+	"packageManager": "pnpm@12.26.0",
+	"engines": {
+		"node": ">=26"
+	},
+	"scripts": {
+		"check": "tsc && biome ci --error-on-warnings && knip && node --test",
+		"test": "node --test"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.10",
+		"@types/node": "26.6.11",
+		"knip": "6.52.0",
+		"typescript": "7.0.2"
+	}
+}
