@@ -91,7 +91,7 @@ The pack stays out of one repository: the vanilla-only one a client decodes a se
 Being required matters in two more cases:
 
 - `/datapack disable customquesting/pack` reloads without the folder's files but leaves the pack selected, so the next `/reload` or restart loads them again. We keep vanilla's behavior: it's a quick way to test a world without the folder, and blocking it would need a mixin into `DataPackCommand` for no gain.
-- `--safeMode` loads only vanilla data, plus required packs, so it still loads the folder. We keep this too: safe mode recovers a world from data that stops it loading. A broken quest file never does that; see [bad data](FORMAT.md#bad-data). A broken recipe or other file in the folder can, and the fix is to edit or remove it in `config/customquesting/pack/`, outside the world.
+- `--safeMode` loads only vanilla data, plus required packs, so it still loads the folder. We keep this too: safe mode recovers a world from data that stops it loading. A broken quest file never does that; see [bad data](FORMAT.md#bad-data). Broken registry data in the folder, such as a worldgen file, can, and the fix is to edit or remove it in `config/customquesting/pack/`, outside the world.
 
 Appearance is client data: `assets/<namespace>/customquesting/theme/<theme>.json` plus textures. A player can restyle the book with a resource pack without touching quest logic.
 
@@ -114,6 +114,14 @@ Some file systems store modification times in steps of up to 2 seconds, so a fil
 | 1,000 | 1,000 | 149 ms |
 
 Measured on the [reference machine](#measuring), with the folder on a Samsung 990 PRO SSD, in a NeoForge GameTest server. Each number is the median of 10 runs after 3 warm-up runs, timing the reload alone, with quest files of about 200 bytes. The spike's index keeps each file's text, so parsing and linking quests in milestone 1 add to these times.
+
+The table predates the 2-second content check. That check reads a file modified within 2 seconds before a reload twice: once when listing it and once through its pack. An editor's write followed by a reload is that case. A JUnit run of the quest-only reload on the reference machine, with only the folder as a pack, measured the cost:
+
+| Files in the folder | Changed | Without the check | With it |
+|---|---|---|---|
+| 1 | 1 | 0.9 ms | 1.8 ms |
+| 1,000 | 1 | 3.0 ms | 5.7 ms |
+| 1,000 | 1,000 | 301 ms | 642 ms |
 
 ## File format
 

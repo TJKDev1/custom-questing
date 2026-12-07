@@ -20,7 +20,7 @@ public final class QuestReloadCommand {
 
     private static int reload(CommandSourceStack source, QuestFiles files) {
         long start = System.nanoTime();
-        int changed = files.reloadChanged(source.getServer().getResourceManager());
+        int changed = files.reloadChanged();
         String millis = String.format(Locale.ROOT, "%.1f", (System.nanoTime() - start) / 1e6);
         source.sendSuccess(() -> message(changed, millis), true);
         return changed;

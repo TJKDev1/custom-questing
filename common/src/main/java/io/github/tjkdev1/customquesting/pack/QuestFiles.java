@@ -46,6 +46,7 @@ public final class QuestFiles extends SimplePreparableReloadListener<QuestFiles.
     private final Path data;
     private Map<ResourceLocation, String> files = Map.of();
     private Map<Path, Stamp> modified = Map.of();
+    private List<Layer> layers = List.of();
 
     public QuestFiles(Path configDirectory) {
         this.folder = QuestPackSource.folder(configDirectory);
@@ -69,19 +70,26 @@ public final class QuestFiles extends SimplePreparableReloadListener<QuestFiles.
         resources
                 .listResources(DIRECTORY, id -> id.getPath().endsWith(EXTENSION))
                 .forEach((id, resource) -> read(id, resource::open).ifPresent(text -> texts.put(id, text)));
-        return new Loaded(Map.copyOf(texts), listed);
+        // Top first. Each pack's filter is read here once, not at every quest-only reload.
+        List<Layer> layers = resources
+                .listPacks()
+                .map(pack -> new Layer(pack, filter(pack)))
+                .toList()
+                .reversed();
+        return new Loaded(Map.copyOf(texts), listed, layers);
     }
 
     @Override
     protected void apply(Loaded loaded, ResourceManager resources, ProfilerFiller profiler) {
         files = loaded.files();
         modified = loaded.modified();
+        layers = loaded.layers();
     }
 
     // Each changed file is looked up in the packs of the last data pack load, top first, as /reload would: a higher
     // pack still overrides the folder, a deleted file falls back to a lower pack, and a higher pack's filter hides
     // the copies below it. Returns the number of changed files.
-    public int reloadChanged(ResourceManager resources) {
+    public int reloadChanged() {
         Map<Path, Stamp> listed = listFolder();
         Set<Path> changed = new HashSet<>(modified.keySet());
         changed.removeAll(listed.keySet());
@@ -90,11 +98,6 @@ public final class QuestFiles extends SimplePreparableReloadListener<QuestFiles.
                 changed.add(path);
             }
         });
-        List<Layer> layers = resources
-                .listPacks()
-                .map(pack -> new Layer(pack, filter(pack)))
-                .toList()
-                .reversed();
         Map<ResourceLocation, String> updated = new HashMap<>(files);
         for (Path path : changed) {
             ResourceLocation id = fileId(path);
@@ -207,12 +210,12 @@ public final class QuestFiles extends SimplePreparableReloadListener<QuestFiles.
         }
     }
 
-    record Loaded(Map<ResourceLocation, String> files, Map<Path, Stamp> modified) {}
+    record Loaded(Map<ResourceLocation, String> files, Map<Path, Stamp> modified, List<Layer> layers) {}
 
     // content is set only for a file written within TIME_STEP before it was listed.
     record Stamp(FileTime time, long size, @Nullable ByteBuffer content) {}
 
-    private record Layer(PackResources pack, @Nullable ResourceFilterSection filter) {
+    record Layer(PackResources pack, @Nullable ResourceFilterSection filter) {
         // The same test MultiPackResourceManager makes: any pattern matches the namespace and any pattern the path.
         boolean filters(ResourceLocation id) {
             return filter != null
