@@ -10,12 +10,15 @@ import org.junit.jupiter.api.io.TempDir;
 
 class HotPathCheckTest {
     @TempDir
-    Path benchmarks;
+    Path temporary;
+
+    private Path benchmarks;
 
     private CompilationTestHelper helper;
 
     @BeforeEach
     void setUp() throws IOException {
+        benchmarks = Files.createDirectory(temporary.resolve("bench marks, with spaces"));
         Files.writeString(benchmarks.resolve("FooBenchmark.java"), """
                 class FooBenchmark {
                     @Benchmark
@@ -32,7 +35,7 @@ class HotPathCheckTest {
                 }
                 """);
         helper = CompilationTestHelper.newInstance(HotPathCheck.class, getClass())
-                .setArgs("-XepOpt:HotPathCheck:BenchmarkSources=" + benchmarks)
+                .setArgs("-XepOpt:HotPathCheck:BenchmarkSources=" + benchmarks.toUri())
                 .addSourceLines(
                         "io/github/tjkdev1/customquesting/HotPath.java",
                         "package io.github.tjkdev1.customquesting;",

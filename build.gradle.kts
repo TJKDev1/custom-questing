@@ -60,11 +60,11 @@ class ClassesProperty(
 }
 
 // HotPathCheck reads which @HotPath methods the benchmarks cover from their sources, so a changed benchmark has to
-// recompile the code it covers.
+// recompile the code it covers. A URI keeps spaces out of the option, which the Error Prone plugin rejects.
 class BenchmarkSources(
-    @get:InputFiles @get:PathSensitive(PathSensitivity.RELATIVE) val directories: FileCollection,
+    @get:InputDirectory @get:PathSensitive(PathSensitivity.RELATIVE) val directory: File,
 ) : CommandLineArgumentProvider {
-    override fun asArguments() = listOf("-XepOpt:HotPathCheck:BenchmarkSources=${directories.joinToString(",")}")
+    override fun asArguments() = listOf("-XepOpt:HotPathCheck:BenchmarkSources=${directory.toURI()}")
 }
 
 subprojects {
@@ -123,7 +123,7 @@ subprojects {
             check("RequireExplicitNullMarking", CheckSeverity.ERROR)
             option("NullAway:OnlyNullMarked", "true")
             // The loaders compile common's sources, so they need common's benchmarks too.
-            errorproneArgumentProviders.add(BenchmarkSources(rootProject.files("common/src/benchmarks/java")))
+            errorproneArgumentProviders.add(BenchmarkSources(rootProject.file("common/src/benchmarks/java")))
         }
     }
 

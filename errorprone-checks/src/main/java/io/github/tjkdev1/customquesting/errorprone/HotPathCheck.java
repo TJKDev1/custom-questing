@@ -41,6 +41,7 @@ import com.sun.tools.javac.tree.JCTree.JCMethodInvocation;
 import com.sun.tools.javac.tree.JCTree.JCNewClass;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -86,7 +87,7 @@ public final class HotPathCheck extends BugChecker implements MethodTreeMatcher 
 
     @Inject
     public HotPathCheck(ErrorProneFlags flags) {
-        covered = readCovers(flags.getListOrEmpty(BENCHMARK_SOURCES));
+        covered = flags.get(BENCHMARK_SOURCES).map(HotPathCheck::readCovers).orElse(ImmutableSet.of());
     }
 
     @Override
@@ -108,18 +109,17 @@ public final class HotPathCheck extends BugChecker implements MethodTreeMatcher 
         return Description.NO_MATCH;
     }
 
-    private static ImmutableSet<String> readCovers(List<String> directories) {
+    // The directory arrives as a file: URI because Error Prone options can't hold whitespace.
+    private static ImmutableSet<String> readCovers(String directory) {
+        Path root = Path.of(URI.create(directory));
+        if (!Files.isDirectory(root)) {
+            return ImmutableSet.of();
+        }
         List<Path> files = new ArrayList<>();
-        for (String directory : directories) {
-            Path root = Path.of(directory);
-            if (!Files.isDirectory(root)) {
-                continue;
-            }
-            try (Stream<Path> paths = Files.walk(root)) {
-                paths.filter(path -> path.toString().endsWith(".java")).forEach(files::add);
-            } catch (IOException e) {
-                throw new UncheckedIOException(e);
-            }
+        try (Stream<Path> paths = Files.walk(root)) {
+            paths.filter(path -> path.toString().endsWith(".java")).forEach(files::add);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
         }
         if (files.isEmpty()) {
             return ImmutableSet.of();
