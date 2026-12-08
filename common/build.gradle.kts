@@ -35,11 +35,11 @@ neoForge {
 sourceSets.test { resources.srcDirs(rootProject.file("format/schema"), rootProject.file("format/fixtures")) }
 
 // The editor schema fragments, at the jar path COMPAT.md#editor-schema-fragments gives, with the defs.json they and
-// it refer to each other through.
+// it refer to each other through, and the book, chapter and quest schemas CanonicalWriter reads key order from.
 val schemaFragments = tasks.register<Sync>("schemaFragments") {
     into(layout.buildDirectory.dir("schemaFragments"))
     from(rootProject.file("format/schema")) {
-        include("defs.json", "task/**", "reward/**")
+        include("defs.json", "book.json", "chapter.json", "quest.json", "task/**", "reward/**")
         into("assets/customquesting/customquesting/schema")
     }
 }
@@ -66,6 +66,7 @@ tasks.named<JavaCompile>(benchmarks.compileJavaTaskName) {
 }
 
 dependencies {
+    testRuntimeOnly(files(schemaFragments))
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.json.schema.validator)
     // The test source set has Minecraft's libraries, and NeoForm pins slf4j-api strictly to Minecraft's version, but

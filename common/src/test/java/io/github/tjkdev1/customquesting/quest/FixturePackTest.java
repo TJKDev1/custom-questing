@@ -5,8 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -17,12 +15,14 @@ import com.networknt.schema.SchemaLocation;
 import com.networknt.schema.SchemaRegistry;
 import com.networknt.schema.SpecificationVersion;
 import java.io.IOException;
+import java.io.StringReader;
 import java.io.UncheckedIOException;
 import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
@@ -38,9 +38,6 @@ import org.junit.jupiter.api.TestFactory;
 class FixturePackTest {
     private static final SchemaRegistry REGISTRY =
             SchemaRegistry.withDefaultDialect(SpecificationVersion.DRAFT_2020_12);
-    // Writes what JSON.stringify(value, null, 2) writes, so the editor's writer can produce the same bytes.
-    private static final Gson GSON =
-            new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
     static final Path FIXTURES =
             Objects.requireNonNull(classpathFolder("canonical").getParent());
     static final Path PACK = FIXTURES.resolve("canonical/data/examplepack/customquesting");
@@ -106,54 +103,54 @@ class FixturePackTest {
 
     @TestFactory
     Stream<DynamicTest> everyCanonicalFileIsInCanonicalForm() {
-        var order = new SchemaKeyOrder();
+        var order = new SchemaKeyOrder(node -> {});
         return jsonFiles(PACK).stream()
                 .map(file -> DynamicTest.dynamicTest(fileName(file), () -> {
                     String text = read(file);
-                    JsonElement canonical =
-                            order.canonical(JsonParser.parseString(text), order.root(kindOf(file) + ".json"));
-                    assertEquals(GSON.toJson(canonical) + "\n", text);
+                    Object canonical = order.canonical(
+                            SchemaKeyOrder.parse(new StringReader(text)), order.root(kindOf(file) + ".json"));
+                    assertEquals(text, CanonicalWriter.text(canonical));
                 }));
     }
 
     @Test
     void canonicalPackUsesEverySchemaFileAndField() {
-        var order = new SchemaKeyOrder();
+        Set<String> used = new TreeSet<>();
+        var order = new SchemaKeyOrder(node -> used.add(node.location()));
         for (Path file : jsonFiles(PACK)) {
-            order.canonical(JsonParser.parseString(read(file)), order.root(kindOf(file) + ".json"));
+            order.canonical(SchemaKeyOrder.parse(new StringReader(read(file))), order.root(kindOf(file) + ".json"));
         }
         Set<String> declared = new TreeSet<>();
         for (String file : List.of("book.json", "chapter.json", "quest.json", "defs.json")) {
-            declare("/" + file, "", SchemaKeyOrder.load("/" + file), declared);
+            declare(SchemaKeyOrder.ROOT + file, "", SchemaKeyOrder.load(SchemaKeyOrder.ROOT + file), declared);
         }
         for (String kind : List.of("task", "reward")) {
             for (Path fragment : jsonFiles(classpathFolder(kind))) {
-                String file = "/" + kind + "/" + fragment.getFileName();
+                String file = SchemaKeyOrder.ROOT + kind + "/" + fragment.getFileName();
                 declare(file, "", SchemaKeyOrder.load(file), declared);
             }
         }
 
-        declared.removeAll(order.used);
+        declared.removeAll(used);
         assertEquals(Set.of(), declared);
     }
 
     // Adds the file and every property it declares, leaving out the const properties if dispatches on.
-    private static void declare(String file, String pointer, JsonElement schema, Set<String> declared) {
+    private static void declare(String file, String pointer, Object schema, Set<String> declared) {
         declared.add(file);
-        if (schema instanceof JsonObject object) {
-            object.entrySet().stream()
-                    .filter(entry -> !entry.getKey().equals("if"))
-                    .forEach(entry -> {
-                        String child = pointer + "/" + entry.getKey();
-                        if (entry.getKey().equals("properties")) {
-                            entry.getValue()
-                                    .getAsJsonObject()
-                                    .keySet()
-                                    .forEach(property -> declared.add(file + "#" + child + "/" + property));
-                        }
-                        declare(file, child, entry.getValue(), declared);
-                    });
-        } else if (schema instanceof JsonArray array) {
+        if (schema instanceof Map<?, ?> object) {
+            object.forEach((key, value) -> {
+                if (!key.equals("if")) {
+                    String child = pointer + "/" + key;
+                    if (key.equals("properties")) {
+                        ((Map<?, ?>) value)
+                                .keySet()
+                                .forEach(property -> declared.add(file + "#" + child + "/" + property));
+                    }
+                    declare(file, child, value, declared);
+                }
+            });
+        } else if (schema instanceof List<?> array) {
             for (int i = 0; i < array.size(); i++) {
                 declare(file, pointer + "/" + i, array.get(i), declared);
             }
