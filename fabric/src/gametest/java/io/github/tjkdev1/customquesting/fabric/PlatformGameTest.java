@@ -16,6 +16,18 @@ public final class PlatformGameTest implements FabricGameTest {
         helper.succeed();
     }
 
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void modVersionsHaveMinecraft(GameTestHelper helper) {
+        helper.assertValueEqual(Platform.CURRENT.modVersions().get("minecraft"), "1.21.1", "Minecraft's mod version");
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void versionsCompareByNumber(GameTestHelper helper) {
+        helper.assertTrue(Platform.CURRENT.compareVersions("1.9", "1.10") < 0, "1.9 should come before 1.10");
+        helper.succeed();
+    }
+
     @GameTestGenerator
     public static List<TestFunction> permissions() {
         return PermissionGameTests.create(EMPTY_STRUCTURE);

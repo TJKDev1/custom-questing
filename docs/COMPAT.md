@@ -175,9 +175,13 @@ Consumers: KubeJS, CraftTweaker, Simple Discord Link, chat announcements, toasts
 
 ### Integration descriptors
 
-Each module in `compat/<modid>/` has one descriptor class: mod id, supported version range, side, and a `register` method that receives the registrar for the abstractions above. The core loads a descriptor only when the mod is present and its version is in range. If `register` throws, the core logs it and disables that one module; the game keeps running.
+Each module in `compat/<modid>/` has one descriptor: the resource `customquesting/integrations/<modid>.properties`, and the class it names, which implements `Integration`. The resource holds `class`, `minVersion` and `maxVersion`. The range runs from `minVersion`, inclusive, to `maxVersion`, exclusive, in the loader's own version order: Maven's on NeoForge and Fabric Loader's on Fabric. No code names the class.
 
-The descriptors are the source of truth for the integration tables below. A test fails if a descriptor has no row in this file.
+The core loads a descriptor class only when the mod is present and its version is in range. On startup it looks for the resource for each loaded mod and checks the range before it loads the class. If the version is outside the range, the core logs a warning and skips the module. If loading the class or `register` throws, the core logs it and disables that one module; the game keeps running.
+
+`Integration` has no side yet. The JEI module, which is client-only, adds it. `register` takes no registrar yet, because the one abstraction that exists, `TeamProvider`, is set through `TeamChanges.useProvider`.
+
+The descriptors are the source of truth for the integration tables below. A test fails if a descriptor's mod id isn't in backticks in the first cell of a table row in this file.
 
 ### Editor schema fragments
 
@@ -365,5 +369,13 @@ Each importer writes a report listing every task or reward it couldn't convert e
 1. Check whether a generic task, a criterion task, or a `predicate` condition covers it. If so, add the mod to [Covered by generic tasks](#covered-by-generic-tasks) instead.
 2. Find the abstraction it fits. If none fits and fewer than three planned integrations would share a new one, write a dedicated task type instead of a new abstraction.
 3. Add a row to the right tier with the mod's loaders on the pinned version.
-4. Write the descriptor and code in `compat/<modid>/`, extend the contract tests for each abstraction it implements, and ship schema fragments for any new types.
-5. Add a GameTest that runs with the mod installed and one that runs without it.
+4. Copy `compat/examplemod/` to `compat/<modid>/` and include it in `settings.gradle.kts`. Put the mod's API on `compileOnly` in place of the `examplemod` source set, and add the mod's packages to `MOD_PACKAGES` in `BoundaryRules`.
+5. Write the descriptor and code, extend the contract tests for each abstraction it implements, and ship schema fragments for any new types.
+6. Add the module's sources to both loader builds the way `common-exp`'s are added, with the mod's API on each loader's compile classpath.
+7. Add a GameTest that runs with the mod installed and one that runs without it.
+
+`compat/examplemod/` is the template, and the build's tests run against it. Its mod is a stand-in in the module's own `examplemod` source set, and neither loader's jar includes the module:
+
+| Mod | Loaders | Integration |
+|---|---|---|
+| Example mod (`examplemod`) | Neither | None; the tests use it |

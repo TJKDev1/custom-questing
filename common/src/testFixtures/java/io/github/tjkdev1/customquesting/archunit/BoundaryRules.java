@@ -2,10 +2,18 @@ package io.github.tjkdev1.customquesting.archunit;
 
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 
+import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.junit.ArchTest;
 import com.tngtech.archunit.lang.ArchRule;
+import java.util.List;
+import java.util.Map;
 
 public final class BoundaryRules {
+    // The packages of each mod that has a module in compat/<modid>/, whose classes are in
+    // io.github.tjkdev1.customquesting.compat.<modid>. A new module adds its mod here.
+    private static final Map<String, List<String>> MOD_PACKAGES =
+            Map.of("examplemod", List.of("io.github.tjkdev1.examplemod.."));
+
     @ArchTest
     public static final ArchRule onlyRenderClassesUseGuiGraphics = noClasses()
             .that()
@@ -43,6 +51,26 @@ public final class BoundaryRules {
                     "net.fabricmc.fabric.api.blockrenderlayer..",
                     "net.fabricmc.fabric.api.renderer..")
             .because("dedicated servers don't have these classes; see docs/CODE_STYLE.md#boundaries");
+
+    @ArchTest
+    public static void onlyCompatModulesUseTheirMod(JavaClasses classes) {
+        MOD_PACKAGES.forEach((modId, packages) ->
+                onlyCompatModuleUses(modId, packages.toArray(String[]::new)).check(classes));
+    }
+
+    public static ArchRule onlyCompatModuleUses(String modId, String... modPackages) {
+        return noClasses()
+                .that()
+                .resideOutsideOfPackage("io.github.tjkdev1.customquesting.compat." + modId + "..")
+                .and()
+                .resideOutsideOfPackages(modPackages)
+                .should()
+                .dependOnClassesThat()
+                .resideInAnyPackage(modPackages)
+                .allowEmptyShould(true)
+                .because(
+                        "a missing optional mod must never cause NoClassDefFoundError; see docs/CODE_STYLE.md#boundaries");
+    }
 
     private BoundaryRules() {}
 }

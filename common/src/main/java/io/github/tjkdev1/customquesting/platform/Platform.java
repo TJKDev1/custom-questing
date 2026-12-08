@@ -1,5 +1,6 @@
 package io.github.tjkdev1.customquesting.platform;
 
+import java.util.Map;
 import java.util.ServiceLoader;
 import net.minecraft.commands.CommandSourceStack;
 
@@ -8,6 +9,12 @@ public interface Platform {
             ServiceLoader.load(Platform.class).findFirst().orElse(null), Platform.class);
 
     String loaderName();
+
+    // Every loaded mod's id and version.
+    Map<String, String> modVersions();
+
+    // Orders two mod versions the way the loader orders them in dependency ranges.
+    int compareVersions(String first, String second);
 
     default boolean hasPermission(CommandSourceStack source, QuestPermission permission) {
         return permission.isGrantedByDefault(source);

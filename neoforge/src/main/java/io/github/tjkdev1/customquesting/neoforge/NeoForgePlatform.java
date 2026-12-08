@@ -6,14 +6,18 @@ import io.github.tjkdev1.customquesting.platform.Platform;
 import io.github.tjkdev1.customquesting.platform.QuestPermission;
 import java.util.Arrays;
 import java.util.Map;
+import java.util.stream.Collectors;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.IOUtilities;
 import net.neoforged.neoforge.server.permission.PermissionAPI;
 import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
 import net.neoforged.neoforge.server.permission.handler.DefaultPermissionHandler;
 import net.neoforged.neoforge.server.permission.nodes.PermissionNode;
 import net.neoforged.neoforge.server.permission.nodes.PermissionTypes;
+import net.neoforged.neoforgespi.language.IModInfo;
+import org.apache.maven.artifact.versioning.DefaultArtifactVersion;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -25,6 +29,18 @@ public final class NeoForgePlatform implements Platform {
     @Override
     public String loaderName() {
         return "NeoForge";
+    }
+
+    @Override
+    public Map<String, String> modVersions() {
+        return ModList.get().getMods().stream()
+                .collect(Collectors.toUnmodifiableMap(
+                        IModInfo::getModId, mod -> mod.getVersion().toString()));
+    }
+
+    @Override
+    public int compareVersions(String first, String second) {
+        return new DefaultArtifactVersion(first).compareTo(new DefaultArtifactVersion(second));
     }
 
     // NeoForge's permission API answers only for players, and its default handler judges a player by their own level.

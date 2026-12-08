@@ -1,5 +1,6 @@
 package io.github.tjkdev1.customquesting.platform;
 
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
@@ -24,6 +25,16 @@ public class PlatformBenchmark {
         @Override
         public String loaderName() {
             return "Benchmark";
+        }
+
+        @Override
+        public Map<String, String> modVersions() {
+            return Map.of();
+        }
+
+        @Override
+        public int compareVersions(String first, String second) {
+            return first.compareTo(second);
         }
     }
 }
