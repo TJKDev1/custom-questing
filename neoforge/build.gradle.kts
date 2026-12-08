@@ -1,3 +1,5 @@
+import net.neoforged.moddevgradle.dsl.ModModel
+
 plugins {
     id("net.neoforged.moddev")
 }
@@ -10,6 +12,13 @@ val gametest = sourceSets.create("gametest") {
     runtimeClasspath += sourceSets.main.get().output
 }
 
+// A mod's id is its name in a container, so the GameTest classes join the mod through a second container that only the
+// gameTest run loads.
+val modWithGametests = objects.domainObjectContainer(ModModel::class.java).create("customquesting") {
+    sourceSet(sourceSets.main.get())
+    sourceSet(gametest)
+}
+
 neoForge {
     version = libs.versions.neoforge.get()
     addModdingDependenciesTo(gametest)
@@ -19,6 +28,7 @@ neoForge {
             sourceSet = gametest
             gameDirectory = file("build/run/gameTest")
             systemProperty("neoforge.enabledGameTestNamespaces", "customquesting")
+            loadedMods = setOf(modWithGametests)
         }
         register("client") {
             client()
@@ -32,7 +42,6 @@ neoForge {
     mods {
         register("customquesting") {
             sourceSet(sourceSets.main.get())
-            sourceSet(gametest)
         }
     }
 }
