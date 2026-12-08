@@ -3,8 +3,10 @@ package io.github.tjkdev1.customquesting.pack;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Consumer;
 import net.minecraft.FileUtil;
 import net.minecraft.network.chat.Component;
@@ -43,6 +45,14 @@ public final class QuestPackSource implements RepositorySource {
 
     public QuestPackSource(Path configDirectory) {
         this.folder = folder(configDirectory);
+    }
+
+    // For Fabric's PackRepositoryMixin. The set stays mutable because Fabric API's CreateWorldScreenMixin adds to the
+    // repository's set after the constructor.
+    public static Set<RepositorySource> appendTo(Set<RepositorySource> sources, Path configDirectory) {
+        Set<RepositorySource> result = new LinkedHashSet<>(sources);
+        result.add(new QuestPackSource(configDirectory));
+        return result;
     }
 
     public static Path folder(Path configDirectory) {

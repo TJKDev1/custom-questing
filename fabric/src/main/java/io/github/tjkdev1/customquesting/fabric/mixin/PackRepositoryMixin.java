@@ -1,6 +1,5 @@
 package io.github.tjkdev1.customquesting.fabric.mixin;
 
-import com.google.common.collect.ImmutableSet;
 import io.github.tjkdev1.customquesting.pack.QuestPackSource;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.packs.repository.PackRepository;
@@ -22,9 +21,7 @@ abstract class PackRepositoryMixin {
     @Inject(method = "<init>", at = @At("RETURN"))
     void customquesting$addQuestPack(RepositorySource[] arguments, CallbackInfo callback) {
         PackRepositoryAccessor repository = (PackRepositoryAccessor) this;
-        repository.customquesting$setSources(ImmutableSet.<RepositorySource>builder()
-                .addAll(repository.customquesting$sources())
-                .add(new QuestPackSource(FabricLoader.getInstance().getConfigDir()))
-                .build());
+        repository.customquesting$setSources(QuestPackSource.appendTo(
+                repository.customquesting$sources(), FabricLoader.getInstance().getConfigDir()));
     }
 }
