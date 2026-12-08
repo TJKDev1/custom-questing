@@ -12,7 +12,7 @@ or missing, puts the jar in mods/, on Fabric with Fabric API, and starts the ser
 - a test player with the server's protocol joins in offline mode and gets Stone Age from a /give, so
   PlayerAdvancements.award runs through the criterion task mixin;
 - /datapack list shows customquesting/pack enabled;
-- /customquesting reload re-reads a changed quest file and the console prints the translated message, not its key;
+- /customquesting reload decodes a changed quest file and the console prints the translated message, not its key;
 - the server stops cleanly on /stop.
 
 The installers, servers and Fabric API are downloaded from Fabric's and NeoForged's sites, and the installers and
@@ -43,7 +43,9 @@ ROOT = Path(__file__).resolve().parent.parent
 PLAYER = "CqTest"
 CHECK_MOD_VERSION = "0.0.0-check"
 PROTOCOL_CHANNEL = "customquesting:protocol_version"
-QUEST_FILE = "config/customquesting/pack/data/cqtest/customquesting/check.json"
+QUEST_DATA = "config/customquesting/pack/data/cqtest/customquesting"
+CHAPTER_FILE = QUEST_DATA + "/chapter/check.json"
+QUEST_FILE = QUEST_DATA + "/quest/check/check.json"
 # Protocol 767 is Minecraft 1.21.1. Packet ids are the positions in LoginProtocols, ConfigurationProtocols and
 # GameProtocols.
 PROTOCOL = 767
@@ -266,9 +268,9 @@ def configure(work: Path, jar: Path, port: int) -> None:
         "generate-structures=false\nspawn-protection=0\n")
     (work / "mods").mkdir(exist_ok=True)
     shutil.copy(jar, work / "mods" / jar.name)
-    quest = work / QUEST_FILE
-    quest.parent.mkdir(parents=True)
-    quest.write_text('{"version": 1}')
+    for file, json in ((CHAPTER_FILE, '{"format": 1, "title": "Check"}'), (QUEST_FILE, '{"title": "Check 1"}')):
+        (work / file).parent.mkdir(parents=True)
+        (work / file).write_text(json)
 
 
 def check(loader: str, jar: Path, work: Path, java: str) -> None:
@@ -305,8 +307,8 @@ def run_scenario(loader: str, work: Path, port: int, server: Server) -> None:
     server.wait_for(rf"{PLAYER} joined the game", 60)
     server.run(f"give {PLAYER} minecraft:cobblestone", rf"{PLAYER} has made the advancement \[Stone Age\]")
     server.run("datapack list", r"data pack\(s\) enabled: .*\[customquesting/pack\]")
-    (work / QUEST_FILE).write_text('{"version": 2}')
-    server.run("customquesting reload", r"Re-read 1 changed file in")
+    (work / QUEST_FILE).write_text('{"title": "Check 2"}')
+    server.run("customquesting reload", r"Reloaded config/customquesting/pack in \S+ ms: 1 chapter changed\.")
     player.close()
     server.run("stop", r"Stopping server")
     if server.process.wait(timeout=120) != 0:
