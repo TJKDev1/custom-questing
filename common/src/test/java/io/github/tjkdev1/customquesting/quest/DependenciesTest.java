@@ -124,6 +124,48 @@ class DependenciesTest {
                 error("{\"count\":3,\"of\":[\"examplepack:start/iron\",\"examplepack:start/gold\"]}"));
     }
 
+    @ParameterizedTest
+    @ValueSource(
+            strings = {
+                "[\"examplepack:start/iron\",\"examplepack:start/iron\"]",
+                "{\"any\":[\"examplepack:start/iron\",\"examplepack:start/iron\"]}",
+                "{\"count\":2,\"of\":[\"examplepack:start/iron\",\"examplepack:start/iron\"]}"
+            })
+    void duplicateIdIsRejectedNamingTheField(String json) {
+        String field = json.contains("any") ? "any: " : json.contains("of") ? "of: " : "";
+
+        assertEquals(field + "examplepack:start/iron is listed twice", error(json));
+    }
+
+    @Test
+    void duplicateIsRejectedEvenWhenCountFitsTheDistinctIds() {
+        assertEquals(
+                "of: examplepack:start/iron is listed twice",
+                error(
+                        "{\"count\":1,\"of\":[\"examplepack:start/iron\",\"examplepack:start/gold\",\"examplepack:start/iron\"]}"));
+    }
+
+    @Test
+    void duplicateAfterAMalformedIdIsNotReported() {
+        String error = error("[\"examplepack:start/iron\",\"Iron\",\"examplepack:start/iron\"]");
+
+        assertFalse(error.contains("listed twice"), error);
+    }
+
+    @ParameterizedTest
+    @ValueSource(
+            strings = {
+                "{\"any\":[\"examplepack:start/iron\"],\"count\":1}",
+                "{\"any\":[\"examplepack:start/iron\"],\"of\":[\"examplepack:start/gold\"]}",
+                "{\"any\":[\"examplepack:start/iron\"],\"count\":1,\"of\":[\"examplepack:start/gold\"]}",
+                "{\"any\":[\"examplepack:start/iron\"],\"count\":null}",
+                "{\"any\":[\"examplepack:start/iron\"],\"of\":null}",
+                "{\"any\":null,\"count\":1,\"of\":[\"examplepack:start/gold\"]}"
+            })
+    void anyMixedWithCountOrOfIsRejected(String json) {
+        assertEquals("any: can't be combined with count or of", error(json));
+    }
+
     @Test
     void textIsRejected() {
         assertTrue(error("\"examplepack:start/iron\"").startsWith("Not a json array"));
