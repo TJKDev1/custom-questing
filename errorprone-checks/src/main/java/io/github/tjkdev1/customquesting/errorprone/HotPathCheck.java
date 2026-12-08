@@ -63,6 +63,7 @@ import org.jspecify.annotations.Nullable;
 public final class HotPathCheck extends BugChecker implements MethodTreeMatcher {
     private static final String HOT_PATH = "io.github.tjkdev1.customquesting.HotPath";
     private static final String COVERS = "Covers";
+    private static final String BENCHMARK = "Benchmark";
     private static final String BENCHMARK_SOURCES = "HotPathCheck:BenchmarkSources";
     private static final ClassName STREAM = ClassName.of("java.util.stream.BaseStream");
     private static final ImmutableSet<String> STRING_BUILDERS =
@@ -147,29 +148,39 @@ public final class HotPathCheck extends BugChecker implements MethodTreeMatcher 
         }
 
         @Override
-        public @Nullable Void visitAnnotation(AnnotationTree tree, @Nullable Void unused) {
-            Tree type = tree.getAnnotationType();
-            boolean isCovers = type instanceof MemberSelectTree select
-                    ? select.getIdentifier().contentEquals(COVERS)
+        public @Nullable Void visitMethod(MethodTree tree, @Nullable Void unused) {
+            List<? extends AnnotationTree> annotations = tree.getModifiers().getAnnotations();
+            if (annotations.stream().anyMatch(annotation -> isNamed(annotation, BENCHMARK))) {
+                annotations.stream()
+                        .filter(annotation -> isNamed(annotation, COVERS))
+                        .forEach(this::addCovers);
+            }
+            return super.visitMethod(tree, null);
+        }
+
+        private static boolean isNamed(AnnotationTree annotation, String name) {
+            Tree type = annotation.getAnnotationType();
+            return type instanceof MemberSelectTree select
+                    ? select.getIdentifier().contentEquals(name)
                     : type instanceof IdentifierTree identifier
-                            && identifier.getName().contentEquals(COVERS);
-            if (isCovers) {
-                for (ExpressionTree argument : tree.getArguments()) {
-                    ExpressionTree value =
-                            argument instanceof AssignmentTree assignment ? assignment.getExpression() : argument;
-                    if (value instanceof LiteralTree literal && literal.getValue() instanceof String string) {
-                        covers.add(string);
-                    }
-                    if (value instanceof NewArrayTree array && array.getInitializers() != null) {
-                        for (ExpressionTree element : array.getInitializers()) {
-                            if (element instanceof LiteralTree literal && literal.getValue() instanceof String string) {
-                                covers.add(string);
-                            }
+                            && identifier.getName().contentEquals(name);
+        }
+
+        private void addCovers(AnnotationTree tree) {
+            for (ExpressionTree argument : tree.getArguments()) {
+                ExpressionTree value =
+                        argument instanceof AssignmentTree assignment ? assignment.getExpression() : argument;
+                if (value instanceof LiteralTree literal && literal.getValue() instanceof String string) {
+                    covers.add(string);
+                }
+                if (value instanceof NewArrayTree array && array.getInitializers() != null) {
+                    for (ExpressionTree element : array.getInitializers()) {
+                        if (element instanceof LiteralTree literal && literal.getValue() instanceof String string) {
+                            covers.add(string);
                         }
                     }
                 }
             }
-            return super.visitAnnotation(tree, null);
         }
     }
 

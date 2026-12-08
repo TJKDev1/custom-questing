@@ -25,6 +25,10 @@ class HotPathCheckTest {
                     @Benchmark
                     @io.github.tjkdev1.customquesting.Covers({"test.Foo#tick", "test.Foo#other"})
                     void tick() {}
+
+                    @Setup
+                    @Covers("test.Foo#setUp")
+                    void setUp() {}
                 }
                 """);
         helper = CompilationTestHelper.newInstance(HotPathCheck.class, getClass())
@@ -145,6 +149,10 @@ class HotPathCheckTest {
                         "    StringBuilder builder = new StringBuilder();",
                         "    // BUG: Diagnostic contains: builds a string",
                         "    text = name.concat(text);",
+                        "    // BUG: Diagnostic contains: builds a string",
+                        "    StringBuffer buffer = new StringBuffer();",
+                        "    // BUG: Diagnostic contains: builds a string",
+                        "    text = String.join(name, text);",
                         "    String constant = \"a\" + \"b\";",
                         "    return text;",
                         "  }",
@@ -194,6 +202,20 @@ class HotPathCheckTest {
                         "  @HotPath",
                         "  // BUG: Diagnostic contains: No JMH benchmark covers test.Bar#run",
                         "  void run() {}",
+                        "}")
+                .doTest();
+    }
+
+    @Test
+    void coversOutsideABenchmarkMethodDoesNotCount() {
+        helper.addSourceLines(
+                        "test/Foo.java",
+                        "package test;",
+                        "import io.github.tjkdev1.customquesting.HotPath;",
+                        "class Foo {",
+                        "  @HotPath",
+                        "  // BUG: Diagnostic contains: No JMH benchmark covers test.Foo#setUp",
+                        "  void setUp() {}",
                         "}")
                 .doTest();
     }
