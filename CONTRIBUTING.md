@@ -62,7 +62,7 @@ CI also checks your PR title and commit messages.
 
 ### Checks, tests and benchmarks
 
-`./gradlew build` runs every task in this table except `spotlessApply`, `jmh` and `jmhAllocations`. A task without a module prefix runs in every module. Each source set has its own compile and Checkstyle task: `main` and `test` in every module, `testFixtures` and `benchmarks` in `common`, and `gametest` in `common` and the loaders.
+`./gradlew build` runs every task in this table except `spotlessApply`, `jmh`, `jmhAllocations` and `scaleFixture`. A task without a module prefix runs in every module. Each source set has its own compile and Checkstyle task: `main` and `test` in every module, `testFixtures` and `benchmarks` in `common`, and `gametest` in `common` and the loaders.
 
 | Task | Runs | Fails when |
 |---|---|---|
