@@ -2,6 +2,7 @@ package io.github.tjkdev1.customquesting.neoforge.client;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.client.UiTestKey;
+import io.github.tjkdev1.customquesting.client.livesync.EditorCommand;
 import io.github.tjkdev1.customquesting.client.theme.ThemeLoader;
 import net.minecraft.client.Minecraft;
 import net.neoforged.api.distmarker.Dist;
@@ -27,6 +28,10 @@ public final class CustomQuestingNeoForgeClient {
             NeoForge.EVENT_BUS.addListener(
                     RegisterClientCommandsEvent.class,
                     event -> EditorDataCommand.register(event.getDispatcher(), FMLPaths.CONFIGDIR.get()));
+            NeoForge.EVENT_BUS.addListener(
+                    RegisterClientCommandsEvent.class,
+                    event -> EditorCommand.register(
+                            event.getDispatcher(), (source, message) -> source.sendSuccess(() -> message, false)));
         }
     }
 }
