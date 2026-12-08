@@ -1,5 +1,8 @@
 {
   "io.github.tjkdev1.customquesting.platform.PlatformBenchmark.loaderName": 0,
+  "io.github.tjkdev1.customquesting.quest.ItemFilterBenchmark.components": 0,
+  "io.github.tjkdev1.customquesting.quest.ItemFilterBenchmark.id": 0,
+  "io.github.tjkdev1.customquesting.quest.ItemFilterBenchmark.predicate": 0,
   "io.github.tjkdev1.customquesting.task.CraftTaskBenchmark.craft tasks=0": 0,
   "io.github.tjkdev1.customquesting.task.CraftTaskBenchmark.craft tasks=10": 0,
   "io.github.tjkdev1.customquesting.task.CraftTaskBenchmark.craft tasks=100": 0,
