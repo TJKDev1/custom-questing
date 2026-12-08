@@ -12,8 +12,11 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
+import java.io.File;
 import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Stream;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.DynamicTest;
@@ -89,8 +92,39 @@ class FixtureDecodeTest {
                 .getOrThrow();
     }
 
+    // Needs the other quests in the pack, so QuestIndex finds it after decoding. The quest goes into a canonical
+    // chapter under its file name.
+    private static DecodeError linkIntoCanonicalPack(Path invalidQuest) {
+        boolean experimental = bookIsExperimental();
+        Map<ResourceLocation, Book> books = new HashMap<>();
+        Map<ResourceLocation, Chapter> chapters = new HashMap<>();
+        Map<ResourceLocation, Quest> quests = new HashMap<>();
+        for (Path file : FixturePackTest.jsonFiles(FixturePackTest.PACK)) {
+            String kind = FixturePackTest.kindOf(file);
+            String path = FixturePackTest.PACK
+                    .resolve(kind)
+                    .relativize(file)
+                    .toString()
+                    .replace(File.separatorChar, '/')
+                    .replace(".json", "");
+            ResourceLocation id = ResourceLocation.fromNamespaceAndPath("examplepack", path);
+            Object decoded = decode(kind, file, experimental).getOrThrow();
+            switch (decoded) {
+                case Book book -> books.put(id, book);
+                case Chapter chapter -> chapters.put(id, chapter);
+                case Quest quest -> quests.put(id, quest);
+                default -> throw new IllegalStateException("No map for " + kind);
+            }
+        }
+        String name = invalidQuest.getFileName().toString().replace(".json", "");
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath("examplepack", "getting_started/" + name);
+        quests.put(id, (Quest) decode("quest", invalidQuest, false).getOrThrow());
+        QuestIndex index = new QuestIndex(books, chapters, quests, List.of());
+        return index.problems(index.indexOf(id)).getFirst();
+    }
+
     @TestFactory
-    Stream<DynamicTest> everyInvalidFileFailsAtItsPathOrIsLeftToTheLoader() {
+    Stream<DynamicTest> everyInvalidFileFailsAtItsPath() {
         Path invalid = FixturePackTest.FIXTURES.resolve("invalid");
         List<Path> files = FixturePackTest.jsonFiles(invalid).stream()
                 .filter(file -> !file.toString().endsWith(".expected.json"))
@@ -104,14 +138,9 @@ class FixtureDecodeTest {
                             .getAsJsonObject();
                     String reason = expected.get("reason").getAsString();
                     DataResult<?> result = decode(kind, file, false);
-                    if (reason.equals("unknown_dependency")) {
-                        // Needs the other quests in the pack, so the loader checks it after decoding.
-                        assertTrue(
-                                result.isSuccess(),
-                                () -> result.error().orElseThrow().message());
-                        return;
-                    }
-                    DecodeError error = DecodeError.of(result.error().orElseThrow());
+                    DecodeError error = reason.equals("unknown_dependency")
+                            ? linkIntoCanonicalPack(file)
+                            : DecodeError.of(result.error().orElseThrow());
                     assertEquals(expected.get("path").getAsString(), error.path());
                     // The codec doesn't tell a wrong JSON type from any other bad value; the schema does.
                     String codecReason = reason.equals("wrong_type") ? "invalid_value" : reason;

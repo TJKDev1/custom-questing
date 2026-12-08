@@ -51,6 +51,17 @@ The editors write the format the book declares, never a newer one, so the hosted
 
 A broken quest file never blocks the rest of the book and never stops a server from starting. The loader logs the file, the JSON path and the reason, then skips that quest. Quests that depend on a skipped quest stay locked. Operators see an error node at the quest's position and a warning on each dependent; players see nothing.
 
+After decoding, the mod links the quests by id:
+
+| Case | Result | Reason |
+|---|---|---|
+| The quest's chapter has no chapter file | The quest is skipped | `unknown_chapter` |
+| A dependency names no quest | Warning on the dependent | `unknown_dependency` |
+| A dependency names a skipped quest | Warning on the dependent | `skipped_dependency` |
+| Quests depend on each other in a cycle that no other dependency opens | Error on every quest in the cycle, naming them all | `dependency_cycle` |
+
+A quest that can't unlock in any order stays locked for good, and so do the quests that need it. A missing dependency in `any` or `count` locks the quest only when the remaining ids can't meet it. An error node without a position, because decoding stopped before `position`, is listed under its chapter.
+
 `format/fixtures/invalid/<kind>/` has one broken file per case. Next to each, `<name>.expected.json` gives the JSON path and the reason the loader reports. The schema rejects `missing_field` and `wrong_type`. The loader alone catches `unknown_type`, `duplicate_id`, `unknown_dependency`, checked against the canonical pack, and `newer_format`.
 
 The mod reports the same path and reason, except that it reports `wrong_type` as `invalid_value`, its reason for any value its codecs reject. It also reports `experimental_type` and `experimental_field` for an experimental type or field in a book without `"experimental": true`. Each reason has the translation key `customquesting.error.<reason>`.
