@@ -104,7 +104,12 @@ class UiTestScreenTest {
         RecordingCanvas.Item item = (RecordingCanvas.Item) calls.get(40);
         assertEquals(
                 new RecordingCanvas.Sprite(
-                        ResourceLocation.withDefaultNamespace("advancements/task_frame_obtained"), 217, 24, 26, 26),
+                        ResourceLocation.withDefaultNamespace("advancements/task_frame_obtained"),
+                        217,
+                        24,
+                        26,
+                        26,
+                        0xFFFFFFFF),
                 calls.get(39));
         assertEquals(new RecordingCanvas.Item(item.stack(), 222, 29), item);
         assertEquals(

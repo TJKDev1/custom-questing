@@ -5,14 +5,17 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;
+import io.github.tjkdev1.customquesting.client.render.RecordingCanvas;
 import io.github.tjkdev1.customquesting.quest.QuestState;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 import java.util.Objects;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 class ThemeTest {
@@ -104,6 +107,43 @@ class ThemeTest {
                                 JsonOps.INSTANCE,
                                 Theme.CODEC.encodeStart(JsonOps.INSTANCE, theme).getOrThrow())
                         .getOrThrow());
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "LOCKED, square, lock, 6B7280",
+        "AVAILABLE, circle, exclamation, E8A33D",
+        "IN_PROGRESS, diamond, dots, A9B4C2",
+        "UNCLAIMED, hexagon, star, D6DBE3",
+        "COMPLETE, rounded_square, check, 5E6B63",
+        "ERROR, triangle, cross, C24A4A"
+    })
+    void nodeDrawsTheStateShapeTintedAndItsIconCentred(QuestState state, String shape, String icon, String rgb)
+            throws IOException {
+        Theme theme = Theme.CODEC
+                .parse(JsonOps.INSTANCE, JsonParser.parseString(defaultTheme()))
+                .getOrThrow();
+        var canvas = new RecordingCanvas();
+
+        theme.style(state).draw(canvas, 100, 50);
+
+        assertEquals(
+                List.of(
+                        new RecordingCanvas.Sprite(
+                                ResourceLocation.fromNamespaceAndPath("customquesting", "theme/shape/" + shape),
+                                100,
+                                50,
+                                24,
+                                24,
+                                0xFF000000 | Integer.parseInt(rgb, 16)),
+                        new RecordingCanvas.Sprite(
+                                ResourceLocation.fromNamespaceAndPath("customquesting", "theme/icon/" + icon),
+                                104,
+                                54,
+                                16,
+                                16,
+                                0xFFFFFFFF)),
+                canvas.calls());
     }
 
     private static int color(String json) {

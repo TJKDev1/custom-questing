@@ -15,7 +15,7 @@ public final class RecordingCanvas implements QuestCanvas {
 
     public record PlainText(String text, int x, int y, int color) implements Call {}
 
-    public record Sprite(ResourceLocation sprite, int x, int y, int width, int height) implements Call {}
+    public record Sprite(ResourceLocation sprite, int x, int y, int width, int height, int color) implements Call {}
 
     public record NineSlice(ResourceLocation sprite, int x, int y, int width, int height, int border) implements Call {}
 
@@ -72,8 +72,8 @@ public final class RecordingCanvas implements QuestCanvas {
     }
 
     @Override
-    public void sprite(ResourceLocation sprite, int x, int y, int width, int height) {
-        calls.add(new Sprite(sprite, x, y, width, height));
+    public void sprite(ResourceLocation sprite, int x, int y, int width, int height, int color) {
+        calls.add(new Sprite(sprite, x, y, width, height, color));
     }
 
     @Override

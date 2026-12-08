@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.client.theme;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.github.tjkdev1.customquesting.client.render.QuestCanvas;
 import io.github.tjkdev1.customquesting.quest.Fields;
 import io.github.tjkdev1.customquesting.quest.QuestState;
 import java.util.EnumMap;
@@ -58,6 +59,10 @@ public record Theme(Map<QuestState, NodeStyle> states) {
     // Shape and icon are GUI sprite ids: customquesting:theme/shape/circle is
     // assets/customquesting/textures/gui/sprites/theme/shape/circle.png. Color is ARGB.
     public record NodeStyle(ResourceLocation shape, ResourceLocation icon, int color) {
+        // The size of the default theme's sprites.
+        static final int SIZE = 24;
+        static final int ICON_SIZE = 16;
+
         static final Codec<Integer> COLOR =
                 Codec.STRING.comapFlatMap(NodeStyle::parseColor, color -> String.format(Locale.ROOT, "#%08X", color));
 
@@ -66,6 +71,13 @@ public record Theme(Map<QuestState, NodeStyle> states) {
                         Fields.required("icon", ResourceLocation.CODEC).forGetter(NodeStyle::icon),
                         Fields.required("color", COLOR).forGetter(NodeStyle::color))
                 .apply(instance, NodeStyle::new));
+
+        // Only the shape takes the state's color. See docs/DESIGN.md#themes.
+        public void draw(QuestCanvas canvas, int x, int y) {
+            canvas.sprite(shape, x, y, SIZE, SIZE, color);
+            int inset = (SIZE - ICON_SIZE) / 2;
+            canvas.sprite(icon, x + inset, y + inset, ICON_SIZE, ICON_SIZE, 0xFFFFFFFF);
+        }
 
         // #RRGGBB is opaque; #AARRGGBB sets the alpha too.
         private static DataResult<Integer> parseColor(String text) {
