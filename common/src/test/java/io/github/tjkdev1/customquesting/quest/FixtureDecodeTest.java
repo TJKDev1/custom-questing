@@ -4,38 +4,70 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import com.mojang.datafixers.util.Unit;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
+import com.mojang.serialization.Dynamic;
+import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.MapLike;
+import com.mojang.serialization.RecordBuilder;
 import java.io.File;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Stream;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
+import org.junit.jupiter.api.io.TempDir;
 
 // No task or reward type is registered yet, so these tests register each type that has a schema fragment with a codec
-// that reads none of its fields. Each task and reward issue replaces its placeholder with the real type.
+// that keeps its fields as they were read. Each task and reward issue replaces its placeholder with the real type.
 class FixtureDecodeTest {
+    private static final Set<String> ENTRY_KEYS = Set.of("id", "type");
+    private static final MapCodec<Dynamic<?>> FIELDS = new MapCodec<>() {
+        @Override
+        public <T> Stream<T> keys(DynamicOps<T> ops) {
+            return Stream.empty();
+        }
+
+        @Override
+        public <T> DataResult<Dynamic<?>> decode(DynamicOps<T> ops, MapLike<T> input) {
+            return DataResult.success(new Dynamic<>(
+                    ops,
+                    ops.createMap(input.entries()
+                            .filter(field -> !ENTRY_KEYS.contains(
+                                    ops.getStringValue(field.getFirst()).getOrThrow())))));
+        }
+
+        @Override
+        public <T> RecordBuilder<T> encode(Dynamic<?> input, DynamicOps<T> ops, RecordBuilder<T> prefix) {
+            ops.getMapValues(input.convert(ops).getValue())
+                    .getOrThrow()
+                    .forEach(field -> prefix.add(field.getFirst(), field.getSecond()));
+            return prefix;
+        }
+    };
     private static final TypeRegistry<TaskType<?>> TASK_TYPES = new TypeRegistry<>();
     private static final TypeRegistry<RewardType<?>> REWARD_TYPES = new TypeRegistry<>();
 
     static {
         for (Path fragment : FixturePackTest.jsonFiles(FixturePackTest.classpathFolder("task"))) {
-            TASK_TYPES.register(new TaskType<>(typeId(fragment), MapCodec.unit(Unit.INSTANCE), false, List.of()));
+            TASK_TYPES.register(new TaskType<>(typeId(fragment), FIELDS, false, List.of()));
         }
         for (Path fragment : FixturePackTest.jsonFiles(FixturePackTest.classpathFolder("reward"))) {
-            REWARD_TYPES.register(new RewardType<>(typeId(fragment), MapCodec.unit(Unit.INSTANCE), false, List.of()));
+            REWARD_TYPES.register(new RewardType<>(typeId(fragment), FIELDS, false, List.of()));
         }
     }
+
+    @TempDir
+    Path folder;
 
     private static ResourceLocation typeId(Path fragment) {
         String file = fragment.getFileName().toString();
@@ -77,19 +109,23 @@ class FixtureDecodeTest {
     }
 
     @TestFactory
-    Stream<DynamicTest> canonicalBookAndChaptersEncodeBackToTheirFiles() {
+    Stream<DynamicTest> everyCanonicalFileWritesBackToItsBytes() {
+        boolean experimental = bookIsExperimental();
         return FixturePackTest.jsonFiles(FixturePackTest.PACK).stream()
-                .filter(file -> !FixturePackTest.kindOf(file).equals("quest"))
                 .map(file -> DynamicTest.dynamicTest(FixturePackTest.fileName(file), () -> {
-                    JsonElement json = JsonParser.parseString(FixturePackTest.read(file));
-                    assertEquals(json, roundTrip(codecFor(FixturePackTest.kindOf(file), true), json));
+                    String kind = FixturePackTest.kindOf(file);
+                    Path written = folder.resolve(FixturePackTest.fileName(file).replace('/', '_'));
+                    Files.copy(file, written);
+                    decodeAndWrite(codecFor(kind, experimental), kind, file, written);
+                    assertEquals(FixturePackTest.read(file), FixturePackTest.read(written));
+                    assertTrue(Files.notExists(written.resolveSibling(written.getFileName() + ".tmp")));
                 }));
     }
 
-    private static <A> JsonElement roundTrip(Codec<A> codec, JsonElement json) {
-        return codec.encodeStart(
-                        JsonOps.INSTANCE, codec.parse(JsonOps.INSTANCE, json).getOrThrow())
+    private static <A> void decodeAndWrite(Codec<A> codec, String kind, Path from, Path to) {
+        A value = codec.parse(JsonOps.INSTANCE, JsonParser.parseString(FixturePackTest.read(from)))
                 .getOrThrow();
+        CanonicalWriter.write(to, kind + ".json", codec, value);
     }
 
     // Needs the other quests in the pack, so QuestIndex finds it after decoding. The quest goes into a canonical
