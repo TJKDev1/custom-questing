@@ -5,8 +5,8 @@ import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-// The first error in a failed decode. path is a JSON pointer such as /tasks/2/item/tag. The translation takes the
-// file id, the path and value.
+// The first error in a failed decode, or a problem QuestIndex found linking the book. path is a JSON pointer such as
+// /tasks/2/item/tag. The translation takes the file id, the path and value.
 public record DecodeError(String path, Reason reason, String value) {
     // A field name or list index, as Fields and the list codecs prefix them.
     private static final Pattern SEGMENT = Pattern.compile("([a-z0-9_]+): ");
@@ -43,6 +43,11 @@ public record DecodeError(String path, Reason reason, String value) {
         NEWER_FORMAT("newer format "),
         EXPERIMENTAL_TYPE("experimental type "),
         EXPERIMENTAL_FIELD("experimental field "),
+        // Found by QuestIndex after decoding, never in a codec message.
+        UNKNOWN_CHAPTER("unknown chapter "),
+        UNKNOWN_DEPENDENCY("unknown dependency "),
+        SKIPPED_DEPENDENCY("skipped dependency "),
+        DEPENDENCY_CYCLE("dependency cycle "),
         // Any other error, such as a wrong type from DFU's codecs.
         INVALID_VALUE("");
 

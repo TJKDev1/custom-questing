@@ -23,5 +23,9 @@
   "customquesting.error.newer_format": "Skipped %1$s: it has format %3$s, which this version of Custom Questing can't read. Install a version that reads format %3$s.",
   "customquesting.error.experimental_type": "Skipped %1$s: %2$s is %3$s, an experimental type. Set \"experimental\": true in the book file to turn experimental features on.",
   "customquesting.error.experimental_field": "Skipped %1$s: %2$s is an experimental field. Set \"experimental\": true in the book file to turn experimental features on.",
-  "customquesting.error.invalid_value": "Skipped %1$s: %2$s isn't valid: %3$s"
+  "customquesting.error.invalid_value": "Skipped %1$s: %2$s isn't valid: %3$s",
+  "customquesting.error.unknown_chapter": "Skipped %1$s: no chapter file defines its chapter %3$s. Add the chapter file or move the quest into a chapter's folder.",
+  "customquesting.error.unknown_dependency": "%1$s depends on %3$s at %2$s, and no quest has that id. Add the quest or remove the dependency.",
+  "customquesting.error.skipped_dependency": "%1$s depends on %3$s at %2$s, which was skipped. Fix %3$s to unlock it.",
+  "customquesting.error.dependency_cycle": "%1$s can never unlock: its dependencies form a cycle through %3$s. Remove one dependency in the cycle."
 }
