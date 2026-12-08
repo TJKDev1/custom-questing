@@ -86,7 +86,7 @@
       "required": ["id", "type"]
     },
     "task": {
-      "$comment": "Dispatches on type. Each type with a fragment adds { \"if\": { \"properties\": { \"type\": { \"const\": <type> } } }, \"then\": { \"$ref\": <fragment> } } to allOf. unknown_type accepts every other type.",
+      "$comment": "Dispatches on type. Each type with a fragment adds { \"if\": { \"properties\": { \"type\": { \"const\": <type> } } }, \"then\": { \"$ref\": <fragment> } } to allOf. unknown_type stays in allOf and accepts any object, so a type without a fragment passes.",
       "$ref": "#/$defs/entry",
       "allOf": [{ "$ref": "#/$defs/unknown_type" }]
     },

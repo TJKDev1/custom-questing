@@ -51,7 +51,7 @@ A broken quest file never blocks the rest of the book and never stops a server f
 
 ## Data model
 
-The schemas list every field with its type and default: [book.json](../format/schema/book.json), [chapter.json](../format/schema/chapter.json), [quest.json](../format/schema/quest.json), and the definitions they share in [defs.json](../format/schema/defs.json). The rules below are the ones a schema can't check.
+The schemas list every field with its type and default: [book.json](../format/schema/book.json), [chapter.json](../format/schema/chapter.json), [quest.json](../format/schema/quest.json), and the definitions they share in [defs.json](../format/schema/defs.json).
 
 Stable allows one book per pack. A chapter's `book` field is optional, so a mod can ship a chapter without knowing the pack's book.
 
@@ -59,7 +59,7 @@ A quest's chapter is its id minus the last path segment: `examplepack:getting_st
 
 Fields for experimental features, such as `repeat` and `exclusive`, are in [FEATURES.md](FEATURES.md) and marked with `"x-cq-experimental": true` in the schema.
 
-Dependencies are a list of quest ids, all required. `{ "any": [...] }` and `{ "count": 2, "of": [...] }` express the other cases. `count` is at most the number of ids in `of`.
+Dependencies are a list of quest ids, all required. `{ "any": [...] }` and `{ "count": 2, "of": [...] }` express the other cases. `count` is at most the number of ids in `of`. An id listed twice in the same list makes the quest invalid, also when one copy leaves out `minecraft:`.
 
 Every task and reward has an `id`, unique within its quest. Editors generate it when the task or reward is added. Progress and claims are keyed by it, so reordering or inserting tasks never moves progress to the wrong one.
 
