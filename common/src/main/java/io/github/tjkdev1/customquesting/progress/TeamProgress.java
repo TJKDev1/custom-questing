@@ -1,8 +1,10 @@
 package io.github.tjkdev1.customquesting.progress;
 
+import it.unimi.dsi.fastutil.objects.Object2LongMap;
 import it.unimi.dsi.fastutil.objects.Object2LongOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
+import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
 
 public final class TeamProgress {
@@ -52,6 +54,28 @@ public final class TeamProgress {
         questTasks.counts.addTo(task, 1);
         store.setDirty();
         return true;
+    }
+
+    // Merging into an empty team copies other. A distinct task's count is the number of keys either team has seen.
+    void merge(TeamProgress other) {
+        completed.addAll(other.completed);
+        tasks.keySet().removeAll(other.completed);
+        for (Map.Entry<ResourceLocation, QuestTasks> quest : other.tasks.entrySet()) {
+            if (completed.contains(quest.getKey())) {
+                continue;
+            }
+            QuestTasks into = questTasks(quest.getKey());
+            for (Object2LongMap.Entry<String> task : quest.getValue().counts.object2LongEntrySet()) {
+                into.counts.put(task.getKey(), Math.max(into.counts.getLong(task.getKey()), task.getLongValue()));
+            }
+            for (Map.Entry<String, ObjectOpenHashSet<ResourceLocation>> keys :
+                    quest.getValue().seenKeys.entrySet()) {
+                ObjectOpenHashSet<ResourceLocation> seen =
+                        into.seenKeys.computeIfAbsent(keys.getKey(), unused -> new ObjectOpenHashSet<>());
+                seen.addAll(keys.getValue());
+                into.counts.put(keys.getKey(), seen.size());
+            }
+        }
     }
 
     QuestTasks questTasks(ResourceLocation quest) {
