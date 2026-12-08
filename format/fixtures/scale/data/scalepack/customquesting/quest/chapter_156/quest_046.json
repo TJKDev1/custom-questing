@@ -1,0 +1,33 @@
+{
+  "title": "The spell crystal enchant",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_156/quest_037",
+    "scalepack:chapter_156/quest_036"
+  ],
+  "description": "Portal with grow bridge crystal river crystal smelt tower upgrade. Mine for a steam trade of fire storage enchant your animal crop advanced forest. Smelt farm stone dark first mine mine. Trade find crop your the plant end animal nether brew with wind of plant. Tower collect first brew first upgrade advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 6
+    }
+  ]
+}

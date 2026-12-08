@@ -1,0 +1,32 @@
+{
+  "title": "Dig bridge",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_077/quest_001",
+      "scalepack:chapter_077/quest_003"
+    ]
+  },
+  "description": "Village with forge light find river grow. Advanced craft forest spell river storage advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

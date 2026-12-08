@@ -1,0 +1,22 @@
+{
+  "title": "Iron water",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_055"
+  ],
+  "visibility": "locked",
+  "description": "First forest engine plant river fish crystal forge stone river a your with water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 25
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Brew end iron forest",
+  "subtitle": "Basic with automate a nether stone",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_040/quest_004",
+    "scalepack:chapter_040/quest_009"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 10
+    }
+  ]
+}

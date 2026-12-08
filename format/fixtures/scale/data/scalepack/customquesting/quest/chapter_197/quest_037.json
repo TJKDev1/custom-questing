@@ -1,0 +1,35 @@
+{
+  "title": "Crystal river",
+  "subtitle": "Upgrade for machine engine your light",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    6
+  ],
+  "description": "Craft gold automate village tower bridge for iron deep tame water village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 4
+    }
+  ]
+}

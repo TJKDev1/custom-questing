@@ -1,0 +1,24 @@
+{
+  "title": "Wind smelt",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_025"
+  ],
+  "description": "Advanced bridge fire crystal first fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

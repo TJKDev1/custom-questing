@@ -1,0 +1,35 @@
+{
+  "title": "Dragon seed",
+  "subtitle": "Trade ancient craft village",
+  "icon": "minecraft:wheat",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_013"
+  ],
+  "description": "Brew fire dark village dragon for copper. Forest tower forest fish advanced spell forge brew engine forge upgrade crop bridge advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

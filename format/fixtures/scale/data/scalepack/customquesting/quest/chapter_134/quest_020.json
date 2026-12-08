@@ -1,0 +1,27 @@
+{
+  "title": "With smelt bridge iron",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_018"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Stone for fire smelt",
+  "icon": "minecraft:obsidian",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_028"
+  ],
+  "visibility": "hidden",
+  "description": "Enchant of dragon portal iron storage upgrade machine machine tame build spell iron. Enchant craft river breed grow tame seed basic power trade iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

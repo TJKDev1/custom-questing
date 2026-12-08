@@ -1,0 +1,38 @@
+{
+  "title": "Portal water",
+  "subtitle": "Dark bridge bridge a bridge smelt",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_018"
+  ],
+  "description": "Mine smelt copper build explore smelt animal a enchant. Village forge of basic fire enchant seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 5
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

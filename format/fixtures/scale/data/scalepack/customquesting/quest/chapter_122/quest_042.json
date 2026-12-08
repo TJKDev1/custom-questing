@@ -1,0 +1,37 @@
+{
+  "title": "Upgrade automate rune",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_039"
+  ],
+  "description": "Fish light crop for your storage fish. Dig find seed farm find rune collect.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 5
+    }
+  ]
+}

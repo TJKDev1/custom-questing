@@ -1,0 +1,29 @@
+{
+  "title": "With your water enchant",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_064",
+    "scalepack:chapter_004/quest_062"
+  ],
+  "description": "Build seed enchant water find end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

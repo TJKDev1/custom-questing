@@ -1,0 +1,18 @@
+{
+  "title": "Basic village",
+  "icon": "minecraft:obsidian",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_130/quest_016"
+  ],
+  "visibility": "hidden",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

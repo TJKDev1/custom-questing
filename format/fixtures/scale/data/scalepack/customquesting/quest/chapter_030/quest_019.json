@@ -1,0 +1,26 @@
+{
+  "title": "Stone a",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_030/quest_012",
+      "scalepack:chapter_030/quest_014",
+      "scalepack:chapter_030/quest_010"
+    ]
+  },
+  "description": "Gold first gold farm dragon steam grow rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 31
+    }
+  ]
+}

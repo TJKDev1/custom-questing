@@ -1,0 +1,30 @@
+{
+  "title": "Dragon a fire",
+  "icon": "minecraft:oak_log",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_065",
+    "scalepack:chapter_082/quest_060",
+    "scalepack:chapter_082/quest_061"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

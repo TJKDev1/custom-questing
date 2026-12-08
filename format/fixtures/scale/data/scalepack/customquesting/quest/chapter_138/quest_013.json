@@ -1,0 +1,43 @@
+{
+  "title": "Advanced plant",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_009"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 49
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 5
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

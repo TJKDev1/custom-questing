@@ -1,0 +1,22 @@
+{
+  "title": "Basic smelt deep",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_057/quest_011"
+  ],
+  "description": "Forge smelt steam automate crystal stone advanced deep fish basic forest spell find machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 9
+    }
+  ]
+}

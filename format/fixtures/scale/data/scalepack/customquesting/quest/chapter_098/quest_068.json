@@ -1,0 +1,41 @@
+{
+  "title": "Farm gold power animal",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_064"
+  ],
+  "description": "Dragon breed power dig wind enchant your nether seed water first forest village. River basic village end wind brew with crop for dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

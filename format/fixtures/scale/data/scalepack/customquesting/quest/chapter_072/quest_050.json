@@ -1,0 +1,32 @@
+{
+  "title": "Storage of",
+  "icon": "minecraft:book",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_047"
+  ],
+  "description": "Dragon water copper smelt light forest for engine animal portal. Tower with wind your grow fish power tame upgrade iron portal enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 10
+    }
+  ]
+}

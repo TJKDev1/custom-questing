@@ -1,0 +1,36 @@
+{
+  "title": "Automate collect",
+  "icon": "minecraft:diamond",
+  "position": [
+    16,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_074"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 10
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

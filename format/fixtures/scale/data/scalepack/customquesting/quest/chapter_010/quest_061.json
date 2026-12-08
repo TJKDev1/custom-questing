@@ -1,0 +1,38 @@
+{
+  "title": "Brew seed",
+  "subtitle": "Spell dark rune",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_055"
+  ],
+  "description": "Fish portal for the dragon find farm. Ancient power with animal tower explore build river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

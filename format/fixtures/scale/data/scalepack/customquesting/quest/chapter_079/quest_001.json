@@ -1,0 +1,22 @@
+{
+  "title": "Breed enchant",
+  "position": [
+    2,
+    0
+  ],
+  "description": "Trade first steam dragon basic first. Machine with advanced find water spell river machine of fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 14
+    }
+  ]
+}

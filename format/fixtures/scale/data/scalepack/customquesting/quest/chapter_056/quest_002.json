@@ -1,0 +1,32 @@
+{
+  "title": "Spell stone dig",
+  "icon": "minecraft:book",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_000"
+  ],
+  "description": "Craft stone machine tame animal of grow. Collect basic collect your enchant for iron nether trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 11
+    }
+  ]
+}

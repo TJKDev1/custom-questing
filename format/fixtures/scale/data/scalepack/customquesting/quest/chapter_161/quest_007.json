@@ -1,0 +1,37 @@
+{
+  "title": "Basic automate smelt copper",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_161/quest_004"
+  ],
+  "description": "Portal brew smelt fish farm forge build portal craft fire. Seed farm forest crop seed iron steam dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

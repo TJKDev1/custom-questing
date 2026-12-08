@@ -1,0 +1,37 @@
+{
+  "title": "First trade collect",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_024/quest_019",
+      "scalepack:chapter_024/quest_026",
+      "scalepack:chapter_024/quest_022"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

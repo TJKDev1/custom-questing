@@ -1,0 +1,37 @@
+{
+  "title": "Of crop a",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_033"
+  ],
+  "description": "Craft fish machine of light plant forge water fire dark. Nether crop brew with upgrade dark gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 15
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "End fish a",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_009"
+  ],
+  "description": "River stone tame engine build spell deep portal crystal end fish bridge. Portal plant fish gold crystal craft forge collect find dragon end for storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

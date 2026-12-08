@@ -1,0 +1,39 @@
+{
+  "title": "Of trade wind",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_050"
+  ],
+  "description": "Nether gold portal brew automate your engine village dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 40
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

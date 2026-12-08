@@ -1,0 +1,25 @@
+{
+  "title": "Find engine plant",
+  "position": [
+    10,
+    8
+  ],
+  "description": "Rune river explore smelt nether upgrade iron water. For a wind explore of light water dragon collect first water craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

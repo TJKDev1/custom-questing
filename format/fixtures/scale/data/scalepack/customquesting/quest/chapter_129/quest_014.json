@@ -1,0 +1,32 @@
+{
+  "title": "Enchant collect smelt explore",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_129/quest_009"
+  ],
+  "description": "Smelt animal farm engine advanced tower brew storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 16
+    }
+  ]
+}

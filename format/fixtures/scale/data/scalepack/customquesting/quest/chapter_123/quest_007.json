@@ -1,0 +1,38 @@
+{
+  "title": "Power for craft automate",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_123/quest_004"
+  ],
+  "visibility": "locked",
+  "description": "Brew for mine with smelt seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 16
+    }
+  ]
+}

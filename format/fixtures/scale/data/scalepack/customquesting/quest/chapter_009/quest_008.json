@@ -1,0 +1,36 @@
+{
+  "title": "Automate farm",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_009/quest_006"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 5
+    }
+  ]
+}

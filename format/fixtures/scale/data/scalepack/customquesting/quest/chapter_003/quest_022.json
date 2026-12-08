@@ -1,0 +1,24 @@
+{
+  "title": "First tower portal for",
+  "subtitle": "Mine craft engine dig storage trade",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_003/quest_017"
+  ],
+  "visibility": "hidden",
+  "description": "Crystal forge of your farm mine. Grow brew iron brew water trade mine your village basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Find deep collect end",
+  "icon": "minecraft:book",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_016"
+  ],
+  "description": "Forge crop village steam engine trade power animal farm deep iron advanced for. Forest advanced trade rune stone iron village rune grow dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 16
+    }
+  ]
+}

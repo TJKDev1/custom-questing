@@ -1,0 +1,41 @@
+{
+  "title": "River automate engine",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_051/quest_005",
+      "scalepack:chapter_051/quest_014"
+    ]
+  },
+  "description": "Village wind with automate seed explore tower. Brew gold grow a end explore smelt build enchant animal steam iron power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 28
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

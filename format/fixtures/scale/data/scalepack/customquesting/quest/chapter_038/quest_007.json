@@ -1,0 +1,28 @@
+{
+  "title": "For storage farm",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_006"
+  ],
+  "description": "Breed rune find copper water dragon portal farm breed end build crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 64
+    }
+  ]
+}

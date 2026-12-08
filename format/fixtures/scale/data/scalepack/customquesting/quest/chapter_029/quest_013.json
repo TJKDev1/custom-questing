@@ -1,0 +1,28 @@
+{
+  "title": "Machine enchant rune",
+  "icon": "minecraft:obsidian",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_029/quest_009"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

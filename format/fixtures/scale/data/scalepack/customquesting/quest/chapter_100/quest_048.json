@@ -1,0 +1,30 @@
+{
+  "title": "Gold copper",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_047"
+  ],
+  "description": "Rune automate brew with steam machine mine of light first brew tame nether brew. Craft enchant bridge iron craft deep gold rune light power crystal trade find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 6
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Brew iron",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_059/quest_010"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

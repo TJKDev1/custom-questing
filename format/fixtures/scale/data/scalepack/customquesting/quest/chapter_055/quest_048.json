@@ -1,0 +1,22 @@
+{
+  "title": "Plant craft find",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_055/quest_042"
+  ],
+  "visibility": "hidden",
+  "description": "Craft fire brew a village seed first spell seed steam dark stone wind build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 40
+    }
+  ]
+}

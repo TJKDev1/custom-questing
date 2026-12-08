@@ -1,0 +1,27 @@
+{
+  "title": "Animal river deep wind",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_022"
+  ],
+  "description": "Plant tame crop light bridge advanced engine collect of explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 10
+    }
+  ]
+}

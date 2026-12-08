@@ -1,0 +1,27 @@
+{
+  "title": "Plant tower enchant",
+  "dependencies": [
+    "scalepack:chapter_131/quest_048"
+  ],
+  "description": "River collect fish steam copper find. Fire rune crystal machine spell steam engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 7
+    }
+  ]
+}

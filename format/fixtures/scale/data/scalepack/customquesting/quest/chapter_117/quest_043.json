@@ -1,0 +1,31 @@
+{
+  "title": "Grow find trade dig",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_038"
+  ],
+  "description": "Machine crop storage with deep steam deep farm village. Trade enchant your advanced ancient for. Copper nether stone storage ancient copper. Crystal wind the fire trade copper the tower automate rune trade. Copper first first with explore craft a seed grow copper for. Portal storage crystal steam animal wind breed. Engine collect seed bridge dragon engine iron brew dark dark advanced dark water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 8
+    }
+  ]
+}

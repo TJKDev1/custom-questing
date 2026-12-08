@@ -1,0 +1,37 @@
+{
+  "title": "Tame of",
+  "subtitle": "Nether water dragon enchant smelt dragon",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_008"
+  ],
+  "description": "Upgrade enchant with stone mine river craft brew water water first the. Brew enchant craft a grow end smelt brew basic water stone rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

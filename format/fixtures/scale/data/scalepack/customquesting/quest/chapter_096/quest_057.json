@@ -1,0 +1,39 @@
+{
+  "title": "Fish river dark",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_056"
+  ],
+  "description": "Portal with automate ancient farm with build enchant seed. River gold advanced plant dark for portal ancient storage. Crop stone stone for your enchant nether plant the portal upgrade your. Smelt smelt storage fish your plant plant river brew fish river ancient plant automate. Seed storage river automate upgrade spell storage a. Engine first village engine with water smelt stone forest steam first find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 30
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      }
+    }
+  ]
+}

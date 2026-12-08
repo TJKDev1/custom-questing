@@ -1,0 +1,44 @@
+{
+  "title": "Fire farm",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_051"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

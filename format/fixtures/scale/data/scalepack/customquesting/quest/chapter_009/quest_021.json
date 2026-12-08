@@ -1,0 +1,24 @@
+{
+  "title": "Animal spell end",
+  "icon": "minecraft:oak_log",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_009/quest_014",
+    "scalepack:chapter_009/quest_016",
+    "scalepack:chapter_009/quest_011"
+  ],
+  "description": "Craft first trade rune crop stone explore end steam wind build upgrade a collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 44
+    }
+  ]
+}

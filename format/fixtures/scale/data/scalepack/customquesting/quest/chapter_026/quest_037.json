@@ -1,0 +1,47 @@
+{
+  "title": "Forge breed",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_026/quest_035",
+      "scalepack:chapter_026/quest_032",
+      "scalepack:chapter_026/quest_036"
+    ]
+  },
+  "visibility": "locked",
+  "description": "Storage dig wind spell enchant gold. Copper upgrade for tower gold smelt portal copper smelt crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 3
+    }
+  ]
+}

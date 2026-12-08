@@ -1,0 +1,52 @@
+{
+  "title": "Water gold",
+  "icon": "minecraft:oak_log",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_001"
+  ],
+  "description": "Tower gold of dig build steam. Trade brew village build automate brew find fish of brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 8
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 6
+    }
+  ]
+}

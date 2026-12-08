@@ -1,0 +1,42 @@
+{
+  "title": "Copper build explore seed",
+  "subtitle": "Tame fish of copper portal crystal",
+  "icon": "minecraft:book",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_012/quest_056",
+      "scalepack:chapter_010/quest_068"
+    ]
+  },
+  "visibility": "locked",
+  "description": "Advanced copper grow ancient end river rune. Bridge storage end explore smelt water crystal machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 45
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Advanced first",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_018/quest_035"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 13
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

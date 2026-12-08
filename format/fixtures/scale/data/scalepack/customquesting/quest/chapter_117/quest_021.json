@@ -1,0 +1,26 @@
+{
+  "title": "Village dark",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_016"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 5
+    }
+  ]
+}

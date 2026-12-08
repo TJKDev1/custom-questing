@@ -1,0 +1,26 @@
+{
+  "title": "Nether craft advanced",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_153/quest_000",
+      "scalepack:chapter_153/quest_003"
+    ]
+  },
+  "visibility": "hidden",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 60
+    }
+  ]
+}

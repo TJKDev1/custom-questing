@@ -1,0 +1,21 @@
+{
+  "title": "Advanced stone water",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_119/quest_007"
+  ],
+  "description": "Wind trade stone enchant build explore smelt ancient. Find craft your trade power the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 36
+    }
+  ]
+}

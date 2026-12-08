@@ -1,0 +1,45 @@
+{
+  "title": "Trade crop deep stone",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_008"
+  ],
+  "description": "Breed wind bridge tame breed seed. Brew machine spell fire deep the of your forge a ancient dig mine basic.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 16
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

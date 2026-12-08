@@ -1,0 +1,27 @@
+{
+  "title": "Power stone",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_065",
+    "scalepack:chapter_170/quest_062"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 16
+    }
+  ]
+}

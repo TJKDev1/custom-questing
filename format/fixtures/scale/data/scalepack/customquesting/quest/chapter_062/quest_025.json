@@ -1,0 +1,37 @@
+{
+  "title": "Fish mine for iron",
+  "icon": "minecraft:bread",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_062/quest_022"
+  ],
+  "description": "Your brew trade machine power fish fish automate collect automate forest stone of craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 38
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

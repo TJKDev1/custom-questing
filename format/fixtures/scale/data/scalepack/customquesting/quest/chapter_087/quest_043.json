@@ -1,0 +1,36 @@
+{
+  "title": "The deep explore advanced",
+  "subtitle": "Copper nether with fish the light",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_087/quest_037"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 57
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

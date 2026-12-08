@@ -1,0 +1,40 @@
+{
+  "title": "Engine smelt for",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_042"
+  ],
+  "description": "Trade fish a village animal trade explore enchant crop first light first fire dig. Dragon find a power forge light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 12
+    }
+  ],
+  "optional": true
+}

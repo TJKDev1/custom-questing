@@ -1,0 +1,31 @@
+{
+  "title": "Dark animal for breed",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_177/quest_001"
+  ],
+  "description": "Forest farm storage breed breed advanced machine portal storage plant spell a tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 38
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 5
+    }
+  ]
+}

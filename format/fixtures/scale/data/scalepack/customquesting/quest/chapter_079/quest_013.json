@@ -1,0 +1,18 @@
+{
+  "title": "First brew forge",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    2
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 31
+    }
+  ]
+}

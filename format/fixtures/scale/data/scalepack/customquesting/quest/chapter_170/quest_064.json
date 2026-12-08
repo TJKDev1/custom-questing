@@ -1,0 +1,31 @@
+{
+  "title": "Craft wind",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    8,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_170/quest_063",
+    "scalepack:chapter_170/quest_059",
+    "scalepack:chapter_170/quest_055"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      }
+    }
+  ]
+}

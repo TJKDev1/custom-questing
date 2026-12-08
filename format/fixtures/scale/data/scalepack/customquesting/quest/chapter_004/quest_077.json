@@ -1,0 +1,37 @@
+{
+  "title": "Brew enchant seed explore",
+  "subtitle": "Power portal farm breed mine",
+  "position": [
+    10,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_076"
+  ],
+  "visibility": "hidden",
+  "description": "Brew find deep nether tower explore build build iron end plant seed brew. Steam animal nether light mine rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

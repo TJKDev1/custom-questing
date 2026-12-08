@@ -1,0 +1,26 @@
+{
+  "title": "Animal fire first",
+  "icon": "minecraft:redstone",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_047/quest_001"
+  ],
+  "description": "Spell smelt of engine dark wind grow smelt copper plant. First water river copper spell dig machine mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 54
+    }
+  ]
+}

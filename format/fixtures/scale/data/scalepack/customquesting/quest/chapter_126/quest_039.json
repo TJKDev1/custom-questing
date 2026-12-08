@@ -1,0 +1,42 @@
+{
+  "title": "End dark of",
+  "subtitle": "Of a crystal",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_035"
+  ],
+  "description": "Breed fish advanced village bridge the. Breed forest craft find brew grow crystal brew grow mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 39
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

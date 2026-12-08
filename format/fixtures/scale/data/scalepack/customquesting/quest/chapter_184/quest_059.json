@@ -1,0 +1,32 @@
+{
+  "title": "End crop",
+  "subtitle": "Of trade forge",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_057"
+  ],
+  "description": "Basic machine animal machine enchant craft dark forge forge gold breed a dragon your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 10
+    }
+  ]
+}

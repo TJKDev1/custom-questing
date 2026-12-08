@@ -1,0 +1,27 @@
+{
+  "title": "Ancient explore crop",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_025/quest_021"
+  ],
+  "description": "Grow plant gold collect automate fish end tower basic with crystal a first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "For smelt crop",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_067"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 7
+    }
+  ]
+}

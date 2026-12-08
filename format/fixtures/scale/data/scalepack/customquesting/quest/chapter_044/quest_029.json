@@ -1,0 +1,39 @@
+{
+  "title": "Animal water",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_026"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 28
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

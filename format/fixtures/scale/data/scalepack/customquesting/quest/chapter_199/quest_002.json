@@ -1,0 +1,28 @@
+{
+  "title": "Collect bridge",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_199/quest_001"
+  ],
+  "description": "Forge forge spell a farm grow explore dig the mine.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 8
+    }
+  ]
+}

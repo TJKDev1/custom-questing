@@ -1,0 +1,28 @@
+{
+  "title": "Upgrade rune",
+  "icon": "minecraft:furnace",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_045"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

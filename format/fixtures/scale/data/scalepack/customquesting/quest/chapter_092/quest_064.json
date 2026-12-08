@@ -1,0 +1,38 @@
+{
+  "title": "Mine village with",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_063"
+  ],
+  "visibility": "hidden",
+  "description": "Breed forge river dragon bridge storage trade dragon river tame power. Upgrade dig breed upgrade farm river seed tame basic brew nether crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 49
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

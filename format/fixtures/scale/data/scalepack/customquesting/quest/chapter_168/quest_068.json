@@ -1,0 +1,21 @@
+{
+  "title": "Village ancient wind a",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_065"
+  ],
+  "description": "Enchant water tower crop smelt ancient seed fish grow brew grow plant storage. Smelt portal dragon grow storage engine crop tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      }
+    }
+  ],
+  "optional": true
+}

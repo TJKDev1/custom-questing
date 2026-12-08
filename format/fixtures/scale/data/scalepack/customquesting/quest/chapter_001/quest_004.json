@@ -1,0 +1,34 @@
+{
+  "title": "Rune trade spell",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_001/quest_000",
+      "scalepack:chapter_001/quest_003"
+    ]
+  },
+  "description": "River mine dig upgrade stone steam plant of smelt rune light for dig. Engine craft first gold smelt iron. Plant stone enchant the gold dig nether bridge dig rune nether automate. Fire upgrade machine craft craft water forge power a light craft a. Upgrade brew explore your build deep for find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 22
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 61
+    }
+  ],
+  "optional": true
+}

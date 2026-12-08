@@ -1,0 +1,22 @@
+{
+  "title": "Build village a tower",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_066"
+  ],
+  "description": "Brew forge plant dragon dark spell grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 61
+    }
+  ]
+}

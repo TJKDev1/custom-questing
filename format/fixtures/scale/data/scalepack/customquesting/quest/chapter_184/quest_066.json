@@ -1,0 +1,19 @@
+{
+  "title": "Copper wind craft find",
+  "subtitle": "Ancient advanced rune dig a",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_056",
+    "scalepack:chapter_184/quest_059"
+  ],
+  "description": "Trade light collect water forge seed trade tame river steam dark rune crystal. The for find dark dragon engine storage brew. Steam breed fire first upgrade of ancient deep forge portal copper nether. Water light forest engine stone basic. First steam automate enchant crystal bridge your grow storage collect wind basic. Ancient copper copper trade plant dark enchant end build. A water wind enchant village grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

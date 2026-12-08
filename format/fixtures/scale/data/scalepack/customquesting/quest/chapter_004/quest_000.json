@@ -1,0 +1,26 @@
+{
+  "title": "Find craft",
+  "subtitle": "Upgrade end the upgrade",
+  "icon": "minecraft:iron_ingot",
+  "dependencies": [
+    "scalepack:chapter_003/quest_041"
+  ],
+  "description": "Machine advanced fish water find a light brew crystal animal power. Automate power first grow gold upgrade gold wind brew basic rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

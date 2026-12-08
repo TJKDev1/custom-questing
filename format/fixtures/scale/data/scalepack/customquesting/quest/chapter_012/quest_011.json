@@ -1,0 +1,30 @@
+{
+  "title": "Water breed farm tower",
+  "subtitle": "Seed grow machine for bridge forge",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_009"
+  ],
+  "description": "Smelt basic collect automate for spell enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

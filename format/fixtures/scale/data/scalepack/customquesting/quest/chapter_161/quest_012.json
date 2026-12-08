@@ -1,0 +1,29 @@
+{
+  "title": "Iron dragon crystal first",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_161/quest_009"
+  ],
+  "description": "Smelt seed fire crystal basic craft. Copper crystal brew a dig upgrade animal tower tame a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

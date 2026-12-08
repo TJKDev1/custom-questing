@@ -1,0 +1,44 @@
+{
+  "title": "Water gold light",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_136/quest_037",
+      "scalepack:chapter_136/quest_039"
+    ]
+  },
+  "visibility": "locked",
+  "description": "Automate basic fish portal water nether gold dragon wind tame mine dig engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 63
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 5
+    }
+  ]
+}

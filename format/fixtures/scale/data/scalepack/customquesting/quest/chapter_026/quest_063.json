@@ -1,0 +1,41 @@
+{
+  "title": "Iron for",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_060"
+  ],
+  "description": "Copper your mine gold seed your trade dark smelt dig power. With build advanced river river upgrade first nether first power portal forge dig farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 63
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 7
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

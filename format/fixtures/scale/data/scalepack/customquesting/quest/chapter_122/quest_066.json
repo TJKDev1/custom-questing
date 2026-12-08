@@ -1,0 +1,38 @@
+{
+  "title": "Fish grow seed breed",
+  "subtitle": "Portal power forge ancient seed",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_065"
+  ],
+  "description": "Build storage fire the end breed copper steam gold of of dig forest portal. Collect end tower water spell light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

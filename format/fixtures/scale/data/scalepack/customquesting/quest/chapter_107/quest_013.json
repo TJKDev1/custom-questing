@@ -1,0 +1,41 @@
+{
+  "title": "Steam explore crop",
+  "subtitle": "Fire forge explore smelt your gold",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_107/quest_007"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 2
+    }
+  ]
+}

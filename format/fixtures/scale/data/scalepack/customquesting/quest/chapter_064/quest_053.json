@@ -1,0 +1,28 @@
+{
+  "title": "Portal enchant",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_049"
+  ],
+  "description": "Grow forest iron portal stone portal copper tower nether fire light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

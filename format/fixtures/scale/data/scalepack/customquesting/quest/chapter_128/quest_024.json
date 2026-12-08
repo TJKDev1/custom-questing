@@ -1,0 +1,21 @@
+{
+  "title": "Grow tame",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_021"
+  ],
+  "description": "Engine collect smelt bridge stone trade gold seed light. Stone bridge grow build spell steam breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 11
+    }
+  ]
+}

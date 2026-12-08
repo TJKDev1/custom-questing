@@ -1,0 +1,29 @@
+{
+  "title": "Rune crystal first",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_057"
+  ],
+  "description": "Collect dragon light deep fish crop your power steam engine iron seed rune. Portal village power tame explore crop craft the for portal fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

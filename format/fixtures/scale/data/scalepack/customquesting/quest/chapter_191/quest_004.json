@@ -1,0 +1,25 @@
+{
+  "title": "Steam crop collect forge",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_191/quest_002"
+  ],
+  "description": "Wind village tower upgrade bridge upgrade smelt fire with crystal for upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

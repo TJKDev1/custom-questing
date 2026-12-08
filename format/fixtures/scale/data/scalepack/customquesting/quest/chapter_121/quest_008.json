@@ -1,0 +1,32 @@
+{
+  "title": "Bridge forest village",
+  "subtitle": "Rune fish your advanced crop",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_121/quest_007",
+      "scalepack:chapter_121/quest_005"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

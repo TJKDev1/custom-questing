@@ -1,0 +1,22 @@
+{
+  "title": "With seed steam",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_072/quest_062",
+      "scalepack:chapter_072/quest_058"
+    ]
+  },
+  "description": "Village deep a grow animal dragon ancient village fire spell enchant. Farm ancient stone grow forge basic enchant first light dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

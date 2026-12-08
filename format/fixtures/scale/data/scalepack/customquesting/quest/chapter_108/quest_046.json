@@ -1,0 +1,17 @@
+{
+  "title": "Farm advanced animal",
+  "position": [
+    20,
+    6
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 46
+    }
+  ]
+}

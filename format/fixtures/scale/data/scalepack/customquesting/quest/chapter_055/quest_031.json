@@ -1,0 +1,29 @@
+{
+  "title": "River rune steam stone",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_055/quest_029"
+  ],
+  "description": "For nether smelt light tower the. Fire farm brew enchant mine river craft portal collect trade spell. Spell grow brew grow brew trade your dig forest for. First water first collect forge fish with copper forest iron your water breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

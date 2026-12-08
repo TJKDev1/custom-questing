@@ -1,0 +1,44 @@
+{
+  "title": "Enchant mine breed your",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_028"
+  ],
+  "description": "Collect dig deep automate crystal the craft dig portal village steam brew crop.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 2
+    }
+  ]
+}

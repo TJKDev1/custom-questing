@@ -1,0 +1,33 @@
+{
+  "title": "Deep automate first",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_156/quest_035",
+    "scalepack:chapter_156/quest_040",
+    "scalepack:chapter_156/quest_034"
+  ],
+  "description": "Plant for bridge forge stone dig brew engine trade. Animal nether ancient water for water craft smelt collect.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 15
+    }
+  ]
+}

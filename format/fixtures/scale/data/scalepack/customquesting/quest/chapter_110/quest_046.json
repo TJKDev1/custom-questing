@@ -1,0 +1,44 @@
+{
+  "title": "Tame smelt breed power",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_040"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 12
+    }
+  ]
+}

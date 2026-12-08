@@ -1,0 +1,29 @@
+{
+  "title": "Dig fish bridge with",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_010",
+    "scalepack:chapter_088/quest_012",
+    "scalepack:chapter_088/quest_006"
+  ],
+  "visibility": "locked",
+  "description": "Iron ancient farm iron enchant mine trade brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 8
+    }
+  ]
+}

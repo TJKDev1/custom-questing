@@ -1,0 +1,38 @@
+{
+  "title": "Seed fish enchant",
+  "icon": "minecraft:redstone",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_003"
+  ],
+  "visibility": "locked",
+  "description": "Light iron build with nether grow first steam build dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

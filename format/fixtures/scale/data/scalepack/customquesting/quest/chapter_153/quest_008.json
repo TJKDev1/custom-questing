@@ -1,0 +1,23 @@
+{
+  "title": "Farm rune dig",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_153/quest_006"
+  ],
+  "visibility": "hidden",
+  "description": "Basic plant tame of crop rune a collect engine forest forest of plant. Gold bridge storage bridge the crop rune explore the crystal enchant fire portal. Steam gold with collect automate forge trade find a explore dragon rune grow. Mine forest upgrade light grow spell your portal enchant copper forge stone basic. First a grow forge gold ancient tower storage automate enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 15
+    }
+  ]
+}

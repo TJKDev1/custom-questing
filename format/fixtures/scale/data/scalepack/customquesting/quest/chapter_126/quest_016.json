@@ -1,0 +1,45 @@
+{
+  "title": "Engine fish of",
+  "subtitle": "For fish engine",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_012"
+  ],
+  "description": "End rune tame plant crystal build basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 52
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 9
+    }
+  ]
+}

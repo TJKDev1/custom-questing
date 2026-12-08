@@ -1,0 +1,40 @@
+{
+  "title": "Crystal bridge",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_019"
+  ],
+  "description": "First portal breed for breed dark machine collect water breed. Forge wind dark plant trade forest smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 37
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 15
+    }
+  ]
+}

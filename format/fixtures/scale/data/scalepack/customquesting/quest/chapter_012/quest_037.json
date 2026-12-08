@@ -1,0 +1,21 @@
+{
+  "title": "The advanced",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_034"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

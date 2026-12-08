@@ -1,0 +1,38 @@
+{
+  "title": "Collect iron tower",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_155/quest_036",
+    "scalepack:chapter_155/quest_034",
+    "scalepack:chapter_155/quest_033"
+  ],
+  "description": "Forge iron a gold crop craft steam build farm. The craft advanced steam iron a plant upgrade river build fire deep crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 6
+    }
+  ]
+}

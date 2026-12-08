@@ -1,0 +1,44 @@
+{
+  "title": "Farm portal plant crop",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_050"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 45
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

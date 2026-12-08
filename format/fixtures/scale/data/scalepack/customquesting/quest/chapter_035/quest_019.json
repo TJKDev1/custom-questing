@@ -1,0 +1,31 @@
+{
+  "title": "Dark forest",
+  "icon": "minecraft:furnace",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_035/quest_016",
+    "scalepack:chapter_016/quest_008"
+  ],
+  "visibility": "locked",
+  "description": "Deep explore forest your machine collect automate machine machine stone gold wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

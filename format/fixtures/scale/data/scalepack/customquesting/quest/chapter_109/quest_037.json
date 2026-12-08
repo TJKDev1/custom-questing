@@ -1,0 +1,18 @@
+{
+  "title": "Craft nether your",
+  "position": [
+    2,
+    6
+  ],
+  "description": "Advanced dark the advanced craft rune enchant storage. Your spell dig portal forge mine seed gold with wind brew river engine tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 13
+    }
+  ]
+}

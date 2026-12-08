@@ -1,0 +1,33 @@
+{
+  "title": "Rune automate",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_059/quest_004"
+  ],
+  "description": "Smelt trade for first trade find dark trade bridge for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 13
+    }
+  ]
+}

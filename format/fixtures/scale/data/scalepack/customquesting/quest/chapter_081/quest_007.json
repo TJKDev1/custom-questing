@@ -1,0 +1,32 @@
+{
+  "title": "Farm farm",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_081/quest_001"
+  ],
+  "description": "Seed plant dragon machine ancient advanced farm river of village engine gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 6
+    }
+  ]
+}

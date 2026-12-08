@@ -1,0 +1,32 @@
+{
+  "title": "Iron copper deep end",
+  "subtitle": "Grow river grow water craft",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_071/quest_002"
+  ],
+  "description": "Forge automate first enchant craft crystal machine deep with. Enchant upgrade plant craft collect smelt forest with brew collect river river light crystal. Fire copper first dig collect village bridge dragon enchant. Spell bridge fish collect enchant build. Mine crop fish crop breed of tame. Crop build seed river explore rune end. Steam stone village bridge first advanced dig portal the deep power the deep plant. Forest of of river farm mine explore a basic for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 3
+    }
+  ]
+}

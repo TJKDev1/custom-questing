@@ -1,0 +1,28 @@
+{
+  "title": "Nether stone",
+  "icon": "minecraft:bread",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_091/quest_003"
+  ],
+  "description": "Craft upgrade fire steam light wind dark animal. Light advanced forest deep advanced dark of machine spell dragon forest water dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

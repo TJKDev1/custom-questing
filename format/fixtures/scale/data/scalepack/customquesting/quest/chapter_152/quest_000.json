@@ -1,0 +1,22 @@
+{
+  "title": "Of light river crystal",
+  "description": "Grow stone machine dark tame machine. Power engine a craft engine farm mine steam copper power grow engine seed. End crop village steam machine find crop. Ancient fish a end the brew. Collect power deep advanced dark portal deep village engine spell find. Collect forest nether smelt for smelt breed crystal storage of machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 16
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 45
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Storage fire machine find",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_068"
+  ],
+  "description": "Light build water light explore crop plant village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 10
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

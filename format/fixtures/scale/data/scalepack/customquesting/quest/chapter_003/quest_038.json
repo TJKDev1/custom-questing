@@ -1,0 +1,39 @@
+{
+  "title": "Deep rune",
+  "icon": "minecraft:oak_log",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_003/quest_033",
+    "scalepack:chapter_003/quest_029",
+    "scalepack:chapter_003/quest_032"
+  ],
+  "description": "Gold a iron power a animal water spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

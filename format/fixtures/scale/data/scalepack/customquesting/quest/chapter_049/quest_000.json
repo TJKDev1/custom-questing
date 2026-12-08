@@ -1,0 +1,22 @@
+{
+  "title": "Iron farm build steam",
+  "icon": "minecraft:book",
+  "dependencies": [
+    "scalepack:chapter_048/quest_057"
+  ],
+  "description": "Wind enchant plant build the forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 42
+    }
+  ]
+}

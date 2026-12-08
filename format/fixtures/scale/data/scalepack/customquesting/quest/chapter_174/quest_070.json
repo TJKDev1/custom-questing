@@ -1,0 +1,29 @@
+{
+  "title": "Find trade",
+  "icon": "minecraft:book",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_069"
+  ],
+  "description": "Of seed fire fish spell forge a power forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

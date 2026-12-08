@@ -1,0 +1,41 @@
+{
+  "title": "Iron basic",
+  "icon": "minecraft:furnace",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_120/quest_020"
+  ],
+  "description": "Storage dig animal build power steam nether power forest light bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

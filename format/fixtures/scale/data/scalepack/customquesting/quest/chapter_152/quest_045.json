@@ -1,0 +1,29 @@
+{
+  "title": "Tower steam forest river",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_039"
+  ],
+  "description": "End of crystal basic fish mine ancient explore. Basic of brew engine bridge first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

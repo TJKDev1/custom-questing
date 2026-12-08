@@ -1,0 +1,31 @@
+{
+  "title": "Breed plant water animal",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_176/quest_020"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 12
+    }
+  ]
+}

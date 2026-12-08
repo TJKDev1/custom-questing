@@ -1,0 +1,29 @@
+{
+  "title": "Forge wind",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_017",
+    "scalepack:chapter_026/quest_010"
+  ],
+  "description": "Storage with seed seed advanced machine a gold light dark power dragon automate of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

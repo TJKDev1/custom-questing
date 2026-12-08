@@ -1,0 +1,28 @@
+{
+  "title": "Village collect engine craft",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_087/quest_022",
+    "scalepack:chapter_087/quest_026"
+  ],
+  "description": "Brew rune fish for tower mine first animal collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

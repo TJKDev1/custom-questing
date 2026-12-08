@@ -1,0 +1,24 @@
+{
+  "title": "Craft build",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_020",
+    "scalepack:chapter_002/quest_019"
+  ],
+  "visibility": "locked",
+  "description": "Tame for tame tame bridge light light mine fire. Tame ancient brew trade fire grow dig automate dig grow water explore tower iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 4
+    }
+  ]
+}

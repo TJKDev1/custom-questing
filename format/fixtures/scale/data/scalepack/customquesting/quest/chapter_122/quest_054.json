@@ -1,0 +1,29 @@
+{
+  "title": "Smelt farm",
+  "subtitle": "Upgrade steam portal smelt farm iron",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_051"
+  ],
+  "description": "Animal light river gold deep find automate machine dragon spell build grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

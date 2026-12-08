@@ -1,0 +1,25 @@
+{
+  "title": "Light forge dig craft",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_020"
+  ],
+  "description": "With collect grow stone smelt breed storage your fish. Village forest crop bridge stone iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

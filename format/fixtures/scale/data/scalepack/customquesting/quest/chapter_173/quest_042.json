@@ -1,0 +1,30 @@
+{
+  "title": "Deep end automate village",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_173/quest_038"
+  ],
+  "description": "A animal explore grow water collect. Farm nether forest crop fish village bridge automate grow trade a stone.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 29
+    }
+  ]
+}

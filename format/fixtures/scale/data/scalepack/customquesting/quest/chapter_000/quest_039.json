@@ -1,0 +1,30 @@
+{
+  "title": "The portal",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_031",
+    "scalepack:chapter_000/quest_036"
+  ],
+  "description": "Storage farm farm craft explore your engine deep basic find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

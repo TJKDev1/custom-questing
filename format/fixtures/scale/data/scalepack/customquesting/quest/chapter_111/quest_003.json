@@ -1,0 +1,22 @@
+{
+  "title": "Dig fire water tame",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_111/quest_002"
+  ],
+  "description": "Village power trade dark plant dragon craft your tower copper crystal your breed for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 16
+    }
+  ]
+}

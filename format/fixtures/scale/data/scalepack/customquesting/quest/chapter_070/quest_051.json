@@ -1,0 +1,21 @@
+{
+  "title": "Stone water explore tame",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_047"
+  ],
+  "description": "The wind portal breed explore power end forest portal. Steam machine copper tower steam with spell mine copper mine crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 31
+    }
+  ]
+}

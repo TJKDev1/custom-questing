@@ -1,0 +1,36 @@
+{
+  "title": "Engine upgrade engine",
+  "subtitle": "Copper storage storage rune",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_004",
+    "scalepack:chapter_178/quest_001"
+  ],
+  "visibility": "hidden",
+  "description": "Plant mine water advanced craft of end fire of. Bridge crop engine copper dig deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 14
+    }
+  ],
+  "optional": true
+}

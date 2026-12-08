@@ -1,0 +1,50 @@
+{
+  "title": "Collect portal",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    14,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_074/quest_066"
+  ],
+  "description": "Plant of the river with rune. Your animal spell engine stone stone engine deep engine find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 62
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 50
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

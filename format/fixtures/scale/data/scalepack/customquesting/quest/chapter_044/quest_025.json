@@ -1,0 +1,21 @@
+{
+  "title": "Bridge collect engine spell",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_024"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 41
+    }
+  ]
+}

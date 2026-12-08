@@ -1,0 +1,37 @@
+{
+  "title": "A stone",
+  "subtitle": "Smelt engine upgrade",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_075/quest_002"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 16
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Gold copper",
+  "icon": "minecraft:book",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_032"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

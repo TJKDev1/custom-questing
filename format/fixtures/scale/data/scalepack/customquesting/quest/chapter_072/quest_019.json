@@ -1,0 +1,41 @@
+{
+  "title": "Enchant power",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_013"
+  ],
+  "visibility": "locked",
+  "description": "Ancient storage brew engine fire light basic trade bridge fire copper light gold dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 16
+    }
+  ]
+}

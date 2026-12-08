@@ -1,0 +1,37 @@
+{
+  "title": "Forest animal wind",
+  "subtitle": "Bridge with basic",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_042"
+  ],
+  "description": "Upgrade the rune upgrade farm brew a dark. Iron deep crystal basic automate forest village water forge river machine crystal a ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Fire portal",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_065"
+  ],
+  "visibility": "hidden",
+  "description": "Spell breed basic a forest ancient farm a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 13
+    }
+  ]
+}

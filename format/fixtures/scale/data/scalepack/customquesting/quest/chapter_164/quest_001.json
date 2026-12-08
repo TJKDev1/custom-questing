@@ -1,0 +1,29 @@
+{
+  "title": "Machine bridge fire craft",
+  "subtitle": "Water animal grow",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_000"
+  ],
+  "description": "Fish gold water dig tame mine portal animal nether fish forest advanced ancient. Tame water copper enchant grow bridge grow automate gold. Tower tame plant plant river the ancient dig. Steam collect steam seed storage plant water crystal nether gold. Tame animal forge iron end build mine. Build of brew build dragon end automate enchant crop dark portal tame stone seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

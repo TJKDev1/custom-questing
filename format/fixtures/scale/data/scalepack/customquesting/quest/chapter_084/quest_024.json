@@ -1,0 +1,51 @@
+{
+  "title": "River mine first your",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_020"
+  ],
+  "description": "Fire storage stone iron ancient collect nether bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 38
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 16
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 7
+    }
+  ]
+}

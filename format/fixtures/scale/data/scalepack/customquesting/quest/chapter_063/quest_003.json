@@ -1,0 +1,26 @@
+{
+  "title": "Basic power build deep",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_063/quest_001"
+  ],
+  "visibility": "locked",
+  "description": "Grow advanced grow forge portal breed advanced upgrade dragon fire crystal stone spell. Deep river for deep for ancient water steam gold with breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

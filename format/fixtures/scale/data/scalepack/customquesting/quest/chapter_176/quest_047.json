@@ -1,0 +1,37 @@
+{
+  "title": "Dragon ancient",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_176/quest_046"
+  ],
+  "description": "Machine iron dig upgrade copper automate end. Dark steam forge breed advanced wind craft forge explore portal for first enchant forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

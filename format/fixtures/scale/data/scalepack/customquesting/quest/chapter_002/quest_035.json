@@ -1,0 +1,36 @@
+{
+  "title": "River crystal enchant crystal",
+  "position": [
+    22,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_002/quest_027",
+    "scalepack:chapter_002/quest_032"
+  ],
+  "visibility": "locked",
+  "description": "Wind copper plant craft enchant iron of grow forest bridge your. Portal fish iron basic power dig for end steam wind. Advanced trade automate mine machine build light find river with explore. Fire tower fish breed tame mine breed farm collect iron iron collect mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

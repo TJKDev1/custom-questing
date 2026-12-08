@@ -1,0 +1,30 @@
+{
+  "title": "Steam copper automate collect",
+  "icon": "minecraft:furnace",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_047"
+  ],
+  "description": "Craft dragon crystal tower wind dragon storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 40
+    }
+  ]
+}

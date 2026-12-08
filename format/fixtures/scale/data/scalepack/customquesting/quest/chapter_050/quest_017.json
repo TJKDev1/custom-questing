@@ -1,0 +1,33 @@
+{
+  "title": "Basic dig",
+  "icon": "minecraft:wheat",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_014",
+    "scalepack:chapter_050/quest_010"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 6
+    }
+  ]
+}

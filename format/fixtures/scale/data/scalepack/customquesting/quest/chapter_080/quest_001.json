@@ -1,0 +1,42 @@
+{
+  "title": "Fire dig",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    2,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_080/quest_000"
+  ],
+  "visibility": "secret",
+  "description": "Tame basic wind dig plant machine steam bridge fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 39
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 16
+    }
+  ]
+}

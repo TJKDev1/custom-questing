@@ -1,0 +1,33 @@
+{
+  "title": "Crop craft a",
+  "icon": "minecraft:wheat",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_012"
+  ],
+  "visibility": "locked",
+  "description": "Advanced village basic automate dragon basic the plant copper explore deep. Tower crop crop plant breed seed rune dig basic a with spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 5
+    }
+  ]
+}

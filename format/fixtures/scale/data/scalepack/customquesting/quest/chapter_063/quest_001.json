@@ -1,0 +1,31 @@
+{
+  "title": "Fire engine",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_063/quest_000"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 9
+    }
+  ]
+}

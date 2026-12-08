@@ -1,0 +1,21 @@
+{
+  "title": "Build end smelt",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_010"
+  ],
+  "description": "Steam spell brew stone explore your automate wind enchant. Ancient the collect copper tame fish smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 16
+    }
+  ]
+}

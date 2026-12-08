@@ -1,0 +1,39 @@
+{
+  "title": "End grow bridge",
+  "icon": "minecraft:glass",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_069/quest_002",
+    "scalepack:chapter_069/quest_001",
+    "scalepack:chapter_069/quest_003"
+  ],
+  "description": "Build bridge steam a fire enchant end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

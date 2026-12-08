@@ -1,0 +1,35 @@
+{
+  "title": "Nether bridge fire",
+  "subtitle": "Tower dark nether breed forest",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_069"
+  ],
+  "description": "Grow gold advanced bridge deep the the tame advanced storage automate deep. The ancient farm deep stone dark engine. Craft first light collect village deep end crop rune wind seed explore ancient. Copper river breed wind grow build crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

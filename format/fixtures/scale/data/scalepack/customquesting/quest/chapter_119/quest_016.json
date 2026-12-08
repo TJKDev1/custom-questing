@@ -1,0 +1,37 @@
+{
+  "title": "Dragon mine fire tame",
+  "subtitle": "Basic end water the",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_119/quest_012"
+  ],
+  "description": "Rune upgrade grow brew plant crop plant grow forest wind end steam spell rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

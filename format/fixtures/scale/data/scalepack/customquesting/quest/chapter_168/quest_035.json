@@ -1,0 +1,23 @@
+{
+  "title": "Tower portal collect",
+  "icon": "minecraft:bread",
+  "position": [
+    22,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_168/quest_029"
+  ],
+  "description": "River rune fish machine fire wind enchant automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 37
+    }
+  ]
+}

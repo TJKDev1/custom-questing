@@ -1,0 +1,37 @@
+{
+  "title": "Iron deep smelt the",
+  "position": [
+    4,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_084/quest_012",
+    "scalepack:chapter_084/quest_004"
+  ],
+  "description": "Your gold plant spell storage first nether grow end gold crop advanced. Your dark farm village spell find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 6
+    }
+  ]
+}

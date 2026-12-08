@@ -1,0 +1,36 @@
+{
+  "title": "Animal steam for",
+  "position": [
+    20,
+    4
+  ],
+  "description": "Iron rune water iron fire seed smelt automate. Enchant water mine of for a. Trade bridge storage crop of breed craft. Fire tower water mine steam build steam upgrade fire first rune basic enchant crop. The gold for portal advanced dig spell light fire brew craft dark iron. Collect power brew water dragon bridge craft breed. Steam mine for grow enchant forest fish bridge smelt ancient explore gold stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 4
+    }
+  ]
+}

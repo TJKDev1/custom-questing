@@ -1,0 +1,33 @@
+{
+  "title": "Spell dig advanced crop",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_007",
+    "scalepack:chapter_166/quest_002"
+  ],
+  "description": "Dark forest stone dig upgrade first end farm. River nether collect brew power collect village engine light mine. River rune seed forge storage basic steam copper. Fish copper seed engine with wind breed bridge build village find. With dark end build explore your iron tower forge end power copper. Your end iron forest bridge tower advanced village dark power. Spell gold power crop animal plant bridge mine wind. Portal nether water farm crystal power the gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 13
+    }
+  ]
+}

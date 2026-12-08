@@ -1,0 +1,30 @@
+{
+  "title": "Tame farm automate",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_060/quest_028"
+  ],
+  "visibility": "locked",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

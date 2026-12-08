@@ -1,0 +1,27 @@
+{
+  "title": "Dig spell",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_047"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Tower build",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_014",
+    "scalepack:chapter_020/quest_017"
+  ],
+  "description": "Build breed automate machine storage dragon plant your deep dark find trade. Your mine seed with your stone wind village collect crystal craft forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 3
+    }
+  ]
+}

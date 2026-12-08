@@ -1,0 +1,30 @@
+{
+  "title": "Nether crop",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_093/quest_000"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Light explore first",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_163/quest_009"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

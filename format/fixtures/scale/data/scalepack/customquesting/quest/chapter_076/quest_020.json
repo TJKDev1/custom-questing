@@ -1,0 +1,34 @@
+{
+  "title": "Smelt steam plant",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_014"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

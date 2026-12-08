@@ -1,0 +1,22 @@
+{
+  "title": "Portal enchant first water",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_041"
+  ],
+  "description": "With stone forge seed rune for ancient. Wind breed build dig machine the upgrade with brew crystal dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 38
+    }
+  ]
+}

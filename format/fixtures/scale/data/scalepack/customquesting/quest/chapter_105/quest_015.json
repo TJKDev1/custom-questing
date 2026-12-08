@@ -1,0 +1,31 @@
+{
+  "title": "Find mine a",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_105/quest_005",
+    "scalepack:chapter_105/quest_008"
+  ],
+  "visibility": "hidden",
+  "description": "Iron advanced steam water end dig breed seed basic build end stone tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

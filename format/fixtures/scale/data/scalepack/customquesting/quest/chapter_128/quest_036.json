@@ -1,0 +1,24 @@
+{
+  "title": "Brew tame nether explore",
+  "icon": "minecraft:book",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_035"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

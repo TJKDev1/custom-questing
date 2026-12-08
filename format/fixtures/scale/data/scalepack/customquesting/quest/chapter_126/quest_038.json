@@ -1,0 +1,21 @@
+{
+  "title": "Dragon for steam",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_037"
+  ],
+  "description": "Nether steam smelt breed light copper forge. Find basic craft village mine gold crystal fish explore advanced portal ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 54
+    }
+  ]
+}

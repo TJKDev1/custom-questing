@@ -1,0 +1,33 @@
+{
+  "title": "Steam tower for power",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_014"
+  ],
+  "visibility": "secret",
+  "description": "Collect brew water fire ancient animal. Fish wind engine grow smelt mine animal dark the of mine bridge power fish. A craft village a crystal a bridge seed first smelt. Crystal of mine a with your grow iron fire explore engine village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Fire tower river",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_036"
+  ],
+  "description": "Grow deep animal explore smelt crystal enchant. Rune dark smelt smelt find craft plant fish for. For forest power crystal animal machine forge portal a water copper tame. Tower for crystal seed dark power smelt mine farm. Craft bridge spell dragon machine river bridge brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 14
+    }
+  ]
+}

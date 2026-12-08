@@ -1,0 +1,24 @@
+{
+  "title": "Crystal machine smelt deep",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_054"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

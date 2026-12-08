@@ -1,0 +1,29 @@
+{
+  "title": "Advanced fish",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_064"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 16
+    }
+  ]
+}

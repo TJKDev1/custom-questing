@@ -1,0 +1,25 @@
+{
+  "title": "Breed bridge a trade",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_000"
+  ],
+  "description": "Build brew wind steam gold find bridge machine smelt build. Enchant village trade light nether river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

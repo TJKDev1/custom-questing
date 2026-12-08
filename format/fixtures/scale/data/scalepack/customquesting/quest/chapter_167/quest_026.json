@@ -1,0 +1,29 @@
+{
+  "title": "Deep light copper upgrade",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_022"
+  ],
+  "description": "River breed enchant smelt plant a copper upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Explore mine nether copper",
+  "icon": "minecraft:redstone",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_040"
+  ],
+  "description": "Nether upgrade water copper rune tame wind forge enchant. Enchant with first explore tower iron explore find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Seed fish",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_182/quest_003",
+      "scalepack:chapter_182/quest_000",
+      "scalepack:chapter_182/quest_005"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

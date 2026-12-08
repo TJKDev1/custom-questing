@@ -1,0 +1,22 @@
+{
+  "title": "Explore explore",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_070"
+  ],
+  "description": "Upgrade copper dark spell craft automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 7
+    }
+  ]
+}

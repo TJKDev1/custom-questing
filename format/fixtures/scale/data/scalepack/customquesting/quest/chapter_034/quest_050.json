@@ -1,0 +1,30 @@
+{
+  "title": "Plant upgrade nether steam",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_048"
+  ],
+  "visibility": "hidden",
+  "description": "End forest engine end forge mine dark basic collect automate collect find dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Forge tame machine",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_028/quest_050",
+      "scalepack:chapter_028/quest_058"
+    ]
+  },
+  "description": "Explore fish iron of dark deep deep copper. Village collect machine collect portal forge a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Machine storage",
+  "subtitle": "Farm iron advanced ancient",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_169/quest_006"
+  ],
+  "visibility": "locked",
+  "description": "The build smelt crop plant power mine steam. Iron steam first ancient nether ancient breed a dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 13
+    }
+  ]
+}

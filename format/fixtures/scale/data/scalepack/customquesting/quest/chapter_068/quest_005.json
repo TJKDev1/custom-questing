@@ -1,0 +1,22 @@
+{
+  "title": "Smelt water advanced",
+  "icon": "minecraft:glass",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_003"
+  ],
+  "description": "Spell grow end explore fish village power stone a tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 30
+    }
+  ]
+}

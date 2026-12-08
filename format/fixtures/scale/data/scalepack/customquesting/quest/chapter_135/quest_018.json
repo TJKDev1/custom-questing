@@ -1,0 +1,45 @@
+{
+  "title": "Engine mine upgrade of",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_135/quest_009",
+    "scalepack:chapter_135/quest_012",
+    "scalepack:chapter_135/quest_008"
+  ],
+  "description": "Wind fish fire dig tower first copper smelt engine with tower for. Enchant forge seed forest for dig deep smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 10
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 29
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

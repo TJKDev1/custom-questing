@@ -1,0 +1,46 @@
+{
+  "title": "Basic deep forge of",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_001",
+    "scalepack:chapter_114/quest_000"
+  ],
+  "description": "Of copper grow wind explore craft. Grow dig dig trade fire explore mine collect dark first forge portal steam dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 48
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 55
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

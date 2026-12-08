@@ -1,0 +1,46 @@
+{
+  "title": "Gold machine crop",
+  "subtitle": "Plant seed your gold farm river",
+  "icon": "minecraft:glass",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_133/quest_015"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 50
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 12
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

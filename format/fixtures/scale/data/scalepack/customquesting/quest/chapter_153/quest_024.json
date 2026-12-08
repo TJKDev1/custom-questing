@@ -1,0 +1,50 @@
+{
+  "title": "Explore forest",
+  "icon": "minecraft:furnace",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_153/quest_018"
+  ],
+  "description": "Rune automate animal crystal steam find collect of gold breed first plant ancient your. Iron craft find find dragon village machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 47
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 10
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

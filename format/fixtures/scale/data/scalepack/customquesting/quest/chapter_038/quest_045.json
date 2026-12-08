@@ -1,0 +1,29 @@
+{
+  "title": "Bridge crystal steam your",
+  "subtitle": "A dragon forge tame grow",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_040"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

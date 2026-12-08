@@ -1,0 +1,27 @@
+{
+  "title": "A water",
+  "icon": "minecraft:oak_log",
+  "position": [
+    12,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_077",
+    "scalepack:chapter_110/quest_068"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 35
+    }
+  ]
+}

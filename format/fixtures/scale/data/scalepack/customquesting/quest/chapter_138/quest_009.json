@@ -1,0 +1,28 @@
+{
+  "title": "Spell rune portal",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_006"
+  ],
+  "description": "Animal power crop portal nether engine animal spell grow river mine spell ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

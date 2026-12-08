@@ -1,0 +1,32 @@
+{
+  "title": "Water build brew explore",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_030"
+  ],
+  "description": "Crop forest automate forge upgrade storage. Smelt first steam end of explore machine nether ancient storage smelt deep dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

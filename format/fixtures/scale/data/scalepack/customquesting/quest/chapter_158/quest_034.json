@@ -1,0 +1,34 @@
+{
+  "title": "For tame tower engine",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_024",
+    "scalepack:chapter_158/quest_030"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 18
+    }
+  ]
+}

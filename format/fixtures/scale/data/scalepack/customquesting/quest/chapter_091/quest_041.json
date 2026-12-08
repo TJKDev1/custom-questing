@@ -1,0 +1,31 @@
+{
+  "title": "Machine fish advanced",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_091/quest_033",
+    "scalepack:chapter_091/quest_040",
+    "scalepack:chapter_091/quest_032"
+  ],
+  "description": "Water smelt collect copper stone automate portal advanced trade copper iron find river for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

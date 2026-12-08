@@ -1,0 +1,39 @@
+{
+  "title": "Of the",
+  "icon": "minecraft:redstone",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_098/quest_056",
+      "scalepack:chapter_098/quest_055"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 2
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

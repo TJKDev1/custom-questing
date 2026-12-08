@@ -1,0 +1,29 @@
+{
+  "title": "Stone light forest portal",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    12,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_075"
+  ],
+  "description": "Animal mine collect end automate deep crystal fish fire automate iron crop. Storage fire machine dark iron storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

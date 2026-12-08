@@ -1,0 +1,33 @@
+{
+  "title": "The plant farm power",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_026"
+  ],
+  "description": "Explore forge end of storage water fish advanced. The basic fish animal village mine ancient enchant nether dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 50
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

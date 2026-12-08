@@ -1,0 +1,42 @@
+{
+  "title": "Fish machine craft",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_003"
+  ],
+  "description": "Ancient village enchant bridge bridge of. Storage collect first light a tame rune water dragon fire breed of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

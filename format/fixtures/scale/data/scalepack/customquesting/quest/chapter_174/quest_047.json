@@ -1,0 +1,36 @@
+{
+  "title": "Animal forge engine first",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_042"
+  ],
+  "description": "Enchant river engine a tame bridge grow steam bridge end engine end with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

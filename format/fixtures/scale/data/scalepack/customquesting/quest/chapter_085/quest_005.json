@@ -1,0 +1,28 @@
+{
+  "title": "Dragon crystal plant",
+  "subtitle": "Breed village wind grow farm",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_002"
+  ],
+  "description": "Power of seed brew water explore spell fish. Advanced gold dark seed village stone bridge the animal dark enchant. Engine forge forge engine river basic power fire fire village storage tower. Farm gold upgrade first your iron build craft first machine brew end dark. Trade craft automate advanced brew enchant explore crystal village river tame. Forest plant plant spell automate dragon village automate collect. Stone grow upgrade explore breed portal portal advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 12
+    }
+  ]
+}

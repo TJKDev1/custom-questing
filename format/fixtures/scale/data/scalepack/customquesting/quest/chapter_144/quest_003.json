@@ -1,0 +1,29 @@
+{
+  "title": "Craft dig dragon fire",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_001"
+  ],
+  "description": "Tame collect collect bridge forest of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

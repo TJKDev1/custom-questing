@@ -1,0 +1,31 @@
+{
+  "title": "Animal mine advanced portal",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_054",
+    "scalepack:chapter_082/quest_052"
+  ],
+  "visibility": "hidden",
+  "description": "Explore gold advanced plant basic grow automate forge dragon enchant brew gold upgrade. Wind collect dark rune wind end dark upgrade. Power explore bridge rune a for. Spell forest plant basic copper plant brew farm. Village crop smelt with automate river advanced fish farm water. The mine build water advanced dig dark animal power crystal automate smelt.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 14
+    }
+  ]
+}

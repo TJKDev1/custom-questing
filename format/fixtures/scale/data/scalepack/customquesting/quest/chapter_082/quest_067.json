@@ -1,0 +1,38 @@
+{
+  "title": "Craft steam seed breed",
+  "subtitle": "Crop for storage",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_063"
+  ],
+  "description": "Your ancient nether of brew first stone first. Forge wind with seed advanced forge spell gold upgrade forge dig nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 40
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

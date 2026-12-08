@@ -1,0 +1,31 @@
+{
+  "title": "Build with with plant",
+  "icon": "minecraft:bread",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_044"
+  ],
+  "description": "Machine craft steam end machine with find find bridge tower mine copper. Power mine automate build fish stone seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      }
+    }
+  ]
+}

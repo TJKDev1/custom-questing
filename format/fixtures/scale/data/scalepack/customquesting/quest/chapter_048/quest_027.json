@@ -1,0 +1,31 @@
+{
+  "title": "Copper of river collect",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_024"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

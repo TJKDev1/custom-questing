@@ -1,0 +1,42 @@
+{
+  "title": "Water build",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_176/quest_010"
+  ],
+  "description": "End wind stone gold storage tower breed of the machine your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

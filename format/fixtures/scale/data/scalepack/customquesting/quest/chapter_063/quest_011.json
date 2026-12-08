@@ -1,0 +1,53 @@
+{
+  "title": "Plant the",
+  "icon": "minecraft:obsidian",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_063/quest_005"
+  ],
+  "description": "Water farm brew collect plant dragon deep breed brew fire gold explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 29
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 6
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

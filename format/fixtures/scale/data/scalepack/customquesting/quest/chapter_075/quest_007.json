@@ -1,0 +1,27 @@
+{
+  "title": "Forest water with",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_075/quest_006",
+      "scalepack:chapter_075/quest_001",
+      "scalepack:chapter_075/quest_000"
+    ]
+  },
+  "description": "Animal engine crystal with tame fish bridge gold with wind upgrade deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 2
+    }
+  ]
+}

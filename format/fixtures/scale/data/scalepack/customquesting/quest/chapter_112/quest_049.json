@@ -1,0 +1,31 @@
+{
+  "title": "Fish with",
+  "subtitle": "For dark steam grow",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_044"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 11
+    }
+  ]
+}

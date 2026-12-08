@@ -1,0 +1,41 @@
+{
+  "title": "Your village storage",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_054"
+  ],
+  "description": "Deep crystal bridge water grow tower bridge. Steam dark spell stone enchant collect your machine rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 4
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

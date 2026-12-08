@@ -1,0 +1,33 @@
+{
+  "title": "Crop iron light",
+  "icon": "minecraft:redstone",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_033"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

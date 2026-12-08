@@ -1,0 +1,31 @@
+{
+  "title": "For light village with",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_048"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 11
+    }
+  ]
+}

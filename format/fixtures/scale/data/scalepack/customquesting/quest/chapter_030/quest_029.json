@@ -1,0 +1,34 @@
+{
+  "title": "Explore dark grow wind",
+  "icon": "minecraft:wheat",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_028"
+  ],
+  "description": "Fish wind rune a fire upgrade animal water wind copper a for. Spell river gold your brew of enchant river spell spell water machine breed storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "The light forge tame",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_043/quest_008",
+      "scalepack:chapter_043/quest_009"
+    ]
+  },
+  "description": "Village gold end collect iron dig the of portal your brew. Dark a seed fire plant machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Stone dark dig bridge",
+  "subtitle": "Iron light power ancient",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_059"
+  ],
+  "description": "With portal steam stone brew power enchant steam storage a. Deep rune gold gold iron automate enchant explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

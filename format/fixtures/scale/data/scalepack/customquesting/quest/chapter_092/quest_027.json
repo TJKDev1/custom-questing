@@ -1,0 +1,28 @@
+{
+  "title": "Stone end",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_026"
+  ],
+  "description": "Ancient your find engine deep ancient copper ancient crop the craft collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

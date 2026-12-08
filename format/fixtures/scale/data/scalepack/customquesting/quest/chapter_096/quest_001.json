@@ -1,0 +1,32 @@
+{
+  "title": "Collect of automate enchant",
+  "subtitle": "Machine crop breed spell gold mine",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_000"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 7
+    }
+  ]
+}

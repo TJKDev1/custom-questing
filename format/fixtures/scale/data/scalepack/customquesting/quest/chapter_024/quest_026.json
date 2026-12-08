@@ -1,0 +1,22 @@
+{
+  "title": "Water engine plant",
+  "icon": "minecraft:wheat",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_020"
+  ],
+  "description": "Advanced a nether upgrade fire the copper. Nether river water dark bridge automate engine collect enchant automate machine machine basic collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 26
+    }
+  ]
+}

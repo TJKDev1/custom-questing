@@ -1,0 +1,24 @@
+{
+  "title": "Storage river",
+  "icon": "minecraft:obsidian",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_005",
+    "scalepack:chapter_078/quest_006",
+    "scalepack:chapter_078/quest_012"
+  ],
+  "description": "Dark of your mine tame grow the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 44
+    }
+  ]
+}

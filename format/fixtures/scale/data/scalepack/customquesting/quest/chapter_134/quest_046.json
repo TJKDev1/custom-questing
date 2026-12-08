@@ -1,0 +1,50 @@
+{
+  "title": "Nether smelt craft bridge",
+  "subtitle": "Enchant first power",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_134/quest_037",
+      "scalepack:chapter_134/quest_043"
+    ]
+  },
+  "description": "Automate find a your mine collect with river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 38
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

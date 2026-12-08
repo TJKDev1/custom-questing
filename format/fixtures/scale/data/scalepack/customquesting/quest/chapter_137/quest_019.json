@@ -1,0 +1,23 @@
+{
+  "title": "End dragon first forest",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_015"
+  ],
+  "visibility": "locked",
+  "description": "River dragon end dark a basic machine find grow portal craft machine copper build. Crop fish iron steam collect find find rune automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 8
+    }
+  ],
+  "optional": true
+}

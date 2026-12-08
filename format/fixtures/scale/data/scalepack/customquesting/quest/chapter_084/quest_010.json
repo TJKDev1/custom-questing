@@ -1,0 +1,27 @@
+{
+  "title": "Automate grow engine",
+  "icon": "minecraft:furnace",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_001",
+    "scalepack:chapter_084/quest_002"
+  ],
+  "description": "Smelt with of trade forest village crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 5
+    }
+  ]
+}

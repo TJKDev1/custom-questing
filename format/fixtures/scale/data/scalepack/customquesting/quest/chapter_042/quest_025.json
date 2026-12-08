@@ -1,0 +1,41 @@
+{
+  "title": "Tame collect village gold",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_019"
+  ],
+  "visibility": "hidden",
+  "description": "First fire advanced deep enchant your your forest automate your. Water the portal collect spell forge portal explore light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 13
+    }
+  ]
+}

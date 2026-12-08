@@ -1,0 +1,21 @@
+{
+  "title": "Enchant explore",
+  "icon": "minecraft:cobblestone",
+  "dependencies": [
+    "scalepack:chapter_079/quest_036"
+  ],
+  "description": "Your find forest tower tower fire your crop storage stone. Dragon stone with copper seed spell basic. Steam trade farm fish seed find. Advanced stone breed mine storage spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

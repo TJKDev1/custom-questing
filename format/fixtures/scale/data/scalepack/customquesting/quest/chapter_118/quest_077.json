@@ -1,0 +1,28 @@
+{
+  "title": "Farm seed bridge deep",
+  "position": [
+    10,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_072"
+  ],
+  "description": "Enchant craft rune copper copper brew craft trade. Build forge enchant grow power engine plant breed a fire upgrade. For crystal river copper crystal grow animal for first. Smelt crop deep animal engine of plant light seed bridge dragon upgrade iron tame. Bridge explore collect nether tower crystal breed breed collect gold trade crop engine. Portal smelt nether dig gold automate tame fish gold water seed. Ancient rune crop crop storage ancient river a plant dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

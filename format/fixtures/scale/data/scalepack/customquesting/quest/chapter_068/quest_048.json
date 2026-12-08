@@ -1,0 +1,48 @@
+{
+  "title": "Deep storage copper",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_043"
+  ],
+  "description": "Water dragon dragon fire grow fish rune spell brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 60
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      }
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

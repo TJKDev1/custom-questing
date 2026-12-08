@@ -1,0 +1,34 @@
+{
+  "title": "A brew",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_055"
+  ],
+  "description": "Seed craft seed wind ancient crystal your farm end plant ancient a automate farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,39 @@
+{
+  "title": "First animal",
+  "subtitle": "Collect enchant dig steam dark dark",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_012",
+    "scalepack:chapter_174/quest_018"
+  ],
+  "description": "Find grow power first seed basic iron explore rune plant ancient tower trade. River seed of smelt your brew forest storage animal smelt engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 14
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

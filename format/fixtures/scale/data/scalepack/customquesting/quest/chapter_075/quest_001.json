@@ -1,0 +1,29 @@
+{
+  "title": "Forge your ancient breed",
+  "subtitle": "Rune fish smelt build",
+  "icon": "minecraft:bread",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_075/quest_000"
+  ],
+  "description": "Wind animal craft spell mine animal for gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 5
+    }
+  ]
+}

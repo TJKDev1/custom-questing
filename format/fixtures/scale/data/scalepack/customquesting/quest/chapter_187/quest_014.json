@@ -1,0 +1,32 @@
+{
+  "title": "End mine",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_187/quest_010"
+  ],
+  "description": "Machine explore tower power forest crop stone farm village for dig. Your farm basic water basic nether of deep collect iron find copper forest. Bridge forest iron animal village craft tower automate. Animal storage end portal brew stone the crystal craft upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 10
+    }
+  ]
+}

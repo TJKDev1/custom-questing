@@ -1,0 +1,37 @@
+{
+  "title": "Breed crop engine dragon",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_014"
+  ],
+  "description": "For tame brew tame spell for. Crop advanced iron dragon plant rune of craft spell light stone end seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

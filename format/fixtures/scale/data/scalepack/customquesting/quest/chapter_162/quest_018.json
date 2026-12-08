@@ -1,0 +1,33 @@
+{
+  "title": "Enchant breed a fire",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_016",
+    "scalepack:chapter_162/quest_009",
+    "scalepack:chapter_162/quest_011"
+  ],
+  "description": "With stone explore advanced smelt end gold collect ancient village breed craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 6
+    }
+  ]
+}

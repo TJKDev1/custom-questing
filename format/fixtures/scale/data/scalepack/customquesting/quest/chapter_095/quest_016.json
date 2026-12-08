@@ -1,0 +1,28 @@
+{
+  "title": "Tame bridge craft wind",
+  "subtitle": "Bridge ancient forge dark",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_095/quest_009",
+      "scalepack:chapter_095/quest_008"
+    ]
+  },
+  "description": "Enchant seed trade tower crystal build power. First forest gold crop craft advanced gold build craft.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 31
+    }
+  ]
+}

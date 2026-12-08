@@ -1,0 +1,29 @@
+{
+  "title": "Trade basic portal brew",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_022"
+  ],
+  "description": "Iron animal deep rune crystal nether forge storage engine for. Forge fire fish crop steam end engine your machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

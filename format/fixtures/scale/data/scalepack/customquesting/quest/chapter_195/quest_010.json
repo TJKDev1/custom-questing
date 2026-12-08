@@ -1,0 +1,32 @@
+{
+  "title": "Forge trade",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_195/quest_008"
+  ],
+  "description": "Dig the copper animal machine crop storage deep gold of fire brew seed iron. Nether brew build end of river farm tower dragon power. Upgrade end advanced river dark iron steam find first your your explore seed dark. Gold collect mine steam upgrade tame a iron your end deep. Basic grow dark storage power collect grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 10
+    }
+  ]
+}

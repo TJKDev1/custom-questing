@@ -1,0 +1,23 @@
+{
+  "title": "Your for breed your",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_115/quest_008",
+    "scalepack:chapter_115/quest_000",
+    "scalepack:chapter_115/quest_007"
+  ],
+  "description": "Seed farm collect build spell forest animal fish a water automate fish collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 11
+    }
+  ]
+}

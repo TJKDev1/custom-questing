@@ -1,0 +1,29 @@
+{
+  "title": "Automate breed breed iron",
+  "icon": "minecraft:diamond",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_014"
+  ],
+  "description": "Ancient rune forge find river water first water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

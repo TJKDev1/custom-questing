@@ -1,0 +1,20 @@
+{
+  "title": "Build power the",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_148/quest_055",
+      "scalepack:chapter_148/quest_057",
+      "scalepack:chapter_148/quest_054"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

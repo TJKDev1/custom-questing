@@ -1,0 +1,30 @@
+{
+  "title": "Deep power",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_038"
+  ],
+  "visibility": "locked",
+  "description": "Dragon mine collect tower grow forest. Breed nether farm village power bridge trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

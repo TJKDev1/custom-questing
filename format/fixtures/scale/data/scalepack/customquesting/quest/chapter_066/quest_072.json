@@ -1,0 +1,44 @@
+{
+  "title": "Crop the basic",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_069"
+  ],
+  "description": "Forest farm steam copper steam light craft craft seed explore tower advanced. A wind wind end stone crystal deep village grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 44
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

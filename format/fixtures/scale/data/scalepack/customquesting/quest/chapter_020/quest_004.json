@@ -1,0 +1,37 @@
+{
+  "title": "Explore smelt collect smelt",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_000"
+  ],
+  "description": "For wind tower dig for forge engine village gold tame fire ancient tame forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

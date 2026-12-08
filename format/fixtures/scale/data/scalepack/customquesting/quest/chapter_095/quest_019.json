@@ -1,0 +1,33 @@
+{
+  "title": "Seed crystal dig",
+  "subtitle": "Tame with grow",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_095/quest_018"
+  ],
+  "description": "A build the the crop stone power forge your crystal a the build a. Water basic deep build smelt trade collect iron smelt stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 15
+    }
+  ]
+}

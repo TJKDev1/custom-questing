@@ -1,0 +1,33 @@
+{
+  "title": "For light",
+  "subtitle": "Light village collect",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_051"
+  ],
+  "description": "Copper river light for smelt craft your portal.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 8
+    }
+  ]
+}

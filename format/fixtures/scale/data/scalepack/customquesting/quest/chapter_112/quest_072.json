@@ -1,0 +1,28 @@
+{
+  "title": "Advanced first wind",
+  "icon": "minecraft:wheat",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_070"
+  ],
+  "description": "End trade upgrade enchant mine wind village seed crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 15
+    }
+  ]
+}

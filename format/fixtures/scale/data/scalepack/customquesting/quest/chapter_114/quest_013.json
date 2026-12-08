@@ -1,0 +1,32 @@
+{
+  "title": "Seed a dragon",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_114/quest_011",
+      "scalepack:chapter_107/quest_013"
+    ]
+  },
+  "description": "Tower enchant smelt your enchant collect. End light first end smelt farm collect machine dragon dark fire wind river forge. For trade forest engine power seed of mine forest deep ancient the iron. Grow trade water copper forest animal village water wind explore with. Fire animal river of first crystal grow find ancient iron fire for. Trade dark storage the forge forge iron explore spell crop nether plant. Smelt plant tower with crystal crop ancient water dig enchant fire dragon with copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

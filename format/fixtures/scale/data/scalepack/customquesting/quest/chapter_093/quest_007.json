@@ -1,0 +1,28 @@
+{
+  "title": "Dig upgrade stone",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_093/quest_002"
+  ],
+  "description": "Dark river bridge explore basic dark basic. Seed fire iron deep iron farm steam forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

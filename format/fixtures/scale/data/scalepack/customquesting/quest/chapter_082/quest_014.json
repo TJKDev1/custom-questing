@@ -1,0 +1,29 @@
+{
+  "title": "End smelt portal",
+  "subtitle": "Smelt rune automate explore",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_010"
+  ],
+  "description": "Light dark tower animal advanced craft machine water gold. Rune storage automate crystal storage upgrade water nether enchant your animal animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 7
+    }
+  ]
+}

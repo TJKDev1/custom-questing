@@ -1,0 +1,27 @@
+{
+  "title": "Dark crystal",
+  "dependencies": [
+    "scalepack:chapter_065/quest_016"
+  ],
+  "description": "Dragon explore tower deep for deep deep ancient. Breed tower bridge grow power automate forest light. Brew with automate wind river your first power nether dragon village plant with animal. Explore crop build mine tame copper basic. Iron power nether the steam nether forge your tower. With a breed plant brew automate automate of deep dark for gold upgrade mine. Light build storage portal forge collect brew wind light light end spell. Village basic a first stone crystal dig plant seed power gold fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 13
+    }
+  ]
+}

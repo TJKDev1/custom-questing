@@ -1,0 +1,29 @@
+{
+  "title": "Light a first",
+  "icon": "minecraft:redstone",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_072/quest_019",
+      "scalepack:chapter_072/quest_023"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 58
+    }
+  ]
+}

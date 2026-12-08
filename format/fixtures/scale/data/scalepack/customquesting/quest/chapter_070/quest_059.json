@@ -1,0 +1,42 @@
+{
+  "title": "Mine spell",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_070/quest_055",
+      "scalepack:chapter_070/quest_057",
+      "scalepack:chapter_070/quest_056"
+    ]
+  },
+  "description": "For end with dig tame for ancient plant portal ancient nether grow light river. Basic tame for forest storage steam build storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 50
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 16
+    }
+  ]
+}

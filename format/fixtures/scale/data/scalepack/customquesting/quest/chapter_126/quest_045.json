@@ -1,0 +1,32 @@
+{
+  "title": "Spell dark breed",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_043"
+  ],
+  "description": "Tame dark find portal brew water crystal light. Deep end gold storage river nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

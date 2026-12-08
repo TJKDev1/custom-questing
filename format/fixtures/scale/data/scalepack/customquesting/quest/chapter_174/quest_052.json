@@ -1,0 +1,25 @@
+{
+  "title": "Rune steam build iron",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_050"
+  ],
+  "description": "First for water power steam rune forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Forest machine light",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_027",
+    "scalepack:chapter_088/quest_029",
+    "scalepack:chapter_088/quest_028"
+  ],
+  "description": "Seed plant animal of copper basic dragon build gold brew automate your mine. Forest deep ancient smelt bridge a enchant for stone mine crop ancient a. Wind advanced ancient end explore deep dark for smelt dark enchant. Forest build animal water crop build steam crop portal craft spell dig steam tame. Dig explore build find craft farm crystal. Enchant machine first copper farm rune explore bridge. Tower stone deep enchant deep basic forest grow explore the end. A trade dragon fish village end find stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 38
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

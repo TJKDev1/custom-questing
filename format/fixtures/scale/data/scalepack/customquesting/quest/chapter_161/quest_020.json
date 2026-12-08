@@ -1,0 +1,30 @@
+{
+  "title": "Iron crystal",
+  "subtitle": "Wind explore tame basic for",
+  "icon": "minecraft:diamond",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_161/quest_017"
+  ],
+  "visibility": "secret",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

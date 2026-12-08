@@ -1,0 +1,33 @@
+{
+  "title": "Ancient craft automate",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_062/quest_019"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

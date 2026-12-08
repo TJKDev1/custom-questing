@@ -1,0 +1,23 @@
+{
+  "title": "Steam village automate seed",
+  "subtitle": "Find wind deep",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_018"
+  ],
+  "description": "Build seed nether nether trade village build stone light machine build upgrade engine dragon. Copper machine forest explore nether first upgrade iron rune dragon build advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 17
+    }
+  ]
+}

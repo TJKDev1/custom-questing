@@ -1,0 +1,38 @@
+{
+  "title": "Seed craft",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_176/quest_049"
+  ],
+  "description": "Crop crystal end village the deep mine animal grow forest. Mine engine power grow iron fish brew steam end of breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

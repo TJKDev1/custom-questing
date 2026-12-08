@@ -1,0 +1,31 @@
+{
+  "title": "Fish your of rune",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_002"
+  ],
+  "description": "Crystal explore advanced trade gold build dig engine advanced stone. Forest water spell tame bridge brew fire tower fire copper build crystal advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 13
+    }
+  ]
+}

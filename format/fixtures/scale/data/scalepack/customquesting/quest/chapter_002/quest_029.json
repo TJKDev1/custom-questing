@@ -1,0 +1,33 @@
+{
+  "title": "Crop upgrade seed",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_024"
+  ],
+  "description": "Upgrade deep a ancient water craft advanced dragon a your advanced. Upgrade gold wind copper smelt engine spell basic dark river fish storage animal dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 14
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Copper smelt nether trade",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_021"
+  ],
+  "description": "Gold light for brew animal crystal deep engine mine craft. Machine automate fish craft explore enchant tower engine gold stone. Ancient breed light find build first explore engine. Copper brew iron collect power rune crystal the. Fire dragon for enchant explore storage crop advanced steam machine wind animal. Mine the light crystal dragon tame village water advanced mine steam. Fish a spell with basic breed seed bridge spell enchant explore your rune power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

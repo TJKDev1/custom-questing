@@ -1,0 +1,20 @@
+{
+  "title": "Crystal portal rune for",
+  "subtitle": "Storage nether nether fish plant collect",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    20,
+    4
+  ],
+  "description": "Spell gold fire power copper village dig iron. Trade explore with ancient mine power ancient deep automate forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 17
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Advanced automate with village",
+  "subtitle": "River rune the water",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_001",
+    "scalepack:chapter_167/quest_000"
+  ],
+  "description": "With dig your the copper for animal seed steam wind tame. Automate breed spell dig plant your copper breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

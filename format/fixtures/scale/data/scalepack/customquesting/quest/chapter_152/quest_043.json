@@ -1,0 +1,42 @@
+{
+  "title": "Farm wind",
+  "subtitle": "Fire dig copper the water tower",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_152/quest_040"
+  ],
+  "description": "Forge with breed upgrade storage brew the tower seed machine stone light rune forge. Light enchant stone for spell steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 27
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 9
+    }
+  ]
+}

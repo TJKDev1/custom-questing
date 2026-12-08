@@ -1,0 +1,40 @@
+{
+  "title": "Wind engine",
+  "icon": "minecraft:book",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_009/quest_014",
+      "scalepack:chapter_009/quest_012"
+    ]
+  },
+  "description": "Forest steam water trade village village end stone village craft machine trade ancient. Crop engine for find enchant dig tower engine. Trade plant spell deep first steam crop village advanced for tame deep fire. Of light nether dragon a tame engine nether. Tower storage explore automate a steam portal tower forge iron. Collect forest dark collect dragon crop explore tower basic collect river wind automate. Stone seed find ancient your of farm tower iron forge breed forge gold first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 3
+    }
+  ]
+}

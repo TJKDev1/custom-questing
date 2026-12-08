@@ -1,0 +1,22 @@
+{
+  "title": "Upgrade machine",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_054"
+  ],
+  "description": "Your collect explore of trade build rune dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 19
+    }
+  ]
+}

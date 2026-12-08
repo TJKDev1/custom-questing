@@ -1,0 +1,29 @@
+{
+  "title": "Forge crop enchant basic",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_105/quest_006",
+    "scalepack:chapter_089/quest_035"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Bridge mine mine",
+  "icon": "minecraft:glass",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_054"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 8
+    }
+  ]
+}

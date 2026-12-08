@@ -1,0 +1,39 @@
+{
+  "title": "Automate plant breed mine",
+  "position": [
+    6,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_007/quest_001",
+    "scalepack:chapter_007/quest_002",
+    "scalepack:chapter_007/quest_000"
+  ],
+  "description": "Animal forge portal engine crop your. River tower deep a crop gold of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 38
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Portal rune plant end",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_035"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 4
+    }
+  ]
+}

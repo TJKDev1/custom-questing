@@ -1,0 +1,37 @@
+{
+  "title": "Basic deep mine",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_075"
+  ],
+  "description": "Ancient forge tower village portal crop. Nether build dig steam fish dig crystal end spell first village first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

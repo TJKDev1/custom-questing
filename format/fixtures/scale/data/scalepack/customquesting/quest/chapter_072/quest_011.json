@@ -1,0 +1,28 @@
+{
+  "title": "Village wind craft",
+  "icon": "minecraft:redstone",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_008"
+  ],
+  "description": "Power basic grow collect steam breed find dark explore seed. Forge advanced river of gold rune plant your deep deep nether rune the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 6
+    }
+  ]
+}

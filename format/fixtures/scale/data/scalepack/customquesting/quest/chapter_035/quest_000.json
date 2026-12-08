@@ -1,0 +1,46 @@
+{
+  "title": "Spell for",
+  "subtitle": "Engine tame forest deep",
+  "icon": "minecraft:obsidian",
+  "dependencies": [
+    "scalepack:chapter_034/quest_073"
+  ],
+  "description": "Rune dark forge water the enchant explore seed seed water village light brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 22
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 4
+    }
+  ]
+}

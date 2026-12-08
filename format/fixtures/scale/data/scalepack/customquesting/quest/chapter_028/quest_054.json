@@ -1,0 +1,29 @@
+{
+  "title": "Fire machine",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_051"
+  ],
+  "description": "Collect nether collect steam trade forest forest smelt stone tower. Smelt crystal crystal portal find for plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

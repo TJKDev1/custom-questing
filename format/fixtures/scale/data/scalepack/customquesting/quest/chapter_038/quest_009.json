@@ -1,0 +1,35 @@
+{
+  "title": "Forest your the brew",
+  "icon": "minecraft:wheat",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_004"
+  ],
+  "visibility": "locked",
+  "description": "Farm a brew engine smelt ancient plant the grow first portal seed portal explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

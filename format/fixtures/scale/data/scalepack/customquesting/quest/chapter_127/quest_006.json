@@ -1,0 +1,34 @@
+{
+  "title": "Basic seed tame",
+  "subtitle": "Tower tame wind with the",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_127/quest_005",
+    "scalepack:chapter_127/quest_003",
+    "scalepack:chapter_127/quest_004"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 5
+    }
+  ]
+}

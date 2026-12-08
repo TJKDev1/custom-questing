@@ -1,0 +1,29 @@
+{
+  "title": "Forest deep enchant",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_179/quest_002"
+  ],
+  "description": "Dig grow water automate river water power the machine smelt breed bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

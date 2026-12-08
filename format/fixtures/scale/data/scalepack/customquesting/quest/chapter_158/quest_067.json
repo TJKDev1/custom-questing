@@ -1,0 +1,36 @@
+{
+  "title": "Bridge stone crop",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_061"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

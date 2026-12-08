@@ -1,0 +1,28 @@
+{
+  "title": "Bridge portal engine",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_031"
+  ],
+  "description": "Bridge water upgrade animal tame forge. Grow trade village light a brew first plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

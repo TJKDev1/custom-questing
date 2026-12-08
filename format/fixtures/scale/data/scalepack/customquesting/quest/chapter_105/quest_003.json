@@ -1,0 +1,40 @@
+{
+  "title": "Your smelt",
+  "icon": "minecraft:redstone",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_105/quest_000"
+  ],
+  "description": "Water plant forest basic dragon seed trade rune mine collect rune. Animal build the steam fish of for upgrade advanced storage with dragon iron animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 11
+    }
+  ]
+}

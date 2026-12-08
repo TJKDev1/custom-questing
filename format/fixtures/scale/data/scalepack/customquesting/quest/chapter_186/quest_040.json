@@ -1,0 +1,38 @@
+{
+  "title": "Storage bridge",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_186/quest_034",
+      "scalepack:chapter_024/quest_056"
+    ]
+  },
+  "description": "A copper forest collect wind power rune basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

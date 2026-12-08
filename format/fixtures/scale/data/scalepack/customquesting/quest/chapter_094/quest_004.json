@@ -1,0 +1,38 @@
+{
+  "title": "Light upgrade",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_003"
+  ],
+  "description": "Of forest seed of the village mine trade trade animal copper for gold first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 33
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ],
+  "optional": true
+}

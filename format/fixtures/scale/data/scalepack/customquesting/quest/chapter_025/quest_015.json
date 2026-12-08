@@ -1,0 +1,29 @@
+{
+  "title": "Bridge forge build",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_025/quest_013"
+  ],
+  "description": "Animal dig wind deep grow water crop a engine village for ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

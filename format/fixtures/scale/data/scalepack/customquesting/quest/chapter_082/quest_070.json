@@ -1,0 +1,29 @@
+{
+  "title": "Portal find your",
+  "position": [
+    20,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_082/quest_068"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ],
+  "optional": true
+}

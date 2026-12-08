@@ -1,0 +1,30 @@
+{
+  "title": "Dragon first",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_017"
+  ],
+  "description": "Nether seed village iron portal farm. Breed explore engine nether forest craft fish dark spell crop explore wind gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 41
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 40
+    }
+  ]
+}

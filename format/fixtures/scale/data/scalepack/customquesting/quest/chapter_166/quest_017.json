@@ -1,0 +1,30 @@
+{
+  "title": "Storage with stone village",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_013"
+  ],
+  "description": "Machine build dark steam basic tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

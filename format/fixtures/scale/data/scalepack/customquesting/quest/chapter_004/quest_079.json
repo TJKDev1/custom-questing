@@ -1,0 +1,36 @@
+{
+  "title": "Portal power enchant enchant",
+  "position": [
+    14,
+    12
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_004/quest_073"
+  ],
+  "description": "Tame grow river portal portal nether end power nether the collect build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 10
+    }
+  ]
+}

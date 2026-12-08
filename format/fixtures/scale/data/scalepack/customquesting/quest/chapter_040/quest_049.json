@@ -1,0 +1,38 @@
+{
+  "title": "Build crop end brew",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_040/quest_047"
+  ],
+  "visibility": "locked",
+  "description": "Of end your forest automate end dark mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

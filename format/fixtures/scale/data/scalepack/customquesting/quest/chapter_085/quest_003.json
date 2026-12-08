@@ -1,0 +1,22 @@
+{
+  "title": "Engine fish copper",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_001"
+  ],
+  "description": "With seed tame copper automate bridge build tame river light spell gold. For find fire seed water with first crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 34
+    }
+  ]
+}

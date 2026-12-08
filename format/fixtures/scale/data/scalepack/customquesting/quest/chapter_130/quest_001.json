@@ -1,0 +1,33 @@
+{
+  "title": "Wind of",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_130/quest_000"
+  ],
+  "visibility": "locked",
+  "description": "Ancient crystal explore tower your craft with water village animal steam. Automate with wind stone crop for nether smelt steam your forest the dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 10
+    }
+  ]
+}

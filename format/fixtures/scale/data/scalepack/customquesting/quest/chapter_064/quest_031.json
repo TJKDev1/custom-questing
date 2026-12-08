@@ -1,0 +1,32 @@
+{
+  "title": "Basic village fire craft",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_027"
+  ],
+  "description": "First iron explore spell ancient forest your of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 10
+    }
+  ]
+}

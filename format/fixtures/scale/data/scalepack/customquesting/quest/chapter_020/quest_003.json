@@ -1,0 +1,26 @@
+{
+  "title": "Copper craft gold",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    0
+  ],
+  "description": "Mine water river brew forge copper tame rune crop steam breed with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

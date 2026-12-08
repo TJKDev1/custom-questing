@@ -1,0 +1,32 @@
+{
+  "title": "Machine a with",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_050"
+  ],
+  "description": "Engine trade farm tame crystal fish. Animal dark steam end dragon brew village machine village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 12
+    }
+  ]
+}

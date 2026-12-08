@@ -1,0 +1,33 @@
+{
+  "title": "Grow dig fire",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_072"
+  ],
+  "visibility": "locked",
+  "description": "River brew upgrade spell collect the forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 6
+    }
+  ]
+}

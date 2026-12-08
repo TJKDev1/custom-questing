@@ -1,0 +1,29 @@
+{
+  "title": "Tame of advanced",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_039/quest_022"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

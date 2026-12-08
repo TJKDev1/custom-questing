@@ -1,0 +1,29 @@
+{
+  "title": "For of",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    22,
+    0
+  ],
+  "description": "Basic wind river power enchant forge wind collect ancient engine light your of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 6
+    }
+  ]
+}

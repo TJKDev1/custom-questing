@@ -1,0 +1,31 @@
+{
+  "title": "Seed brew stone wind",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_054/quest_032"
+  ],
+  "description": "Storage dark animal power enchant dig breed rune light. Enchant iron light engine water dig engine basic power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 9
+    }
+  ]
+}

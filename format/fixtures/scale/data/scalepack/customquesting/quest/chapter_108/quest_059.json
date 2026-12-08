@@ -1,0 +1,29 @@
+{
+  "title": "Forge forest with",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_108/quest_053"
+  ],
+  "description": "Ancient your explore steam end brew build copper spell river craft.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 10
+    }
+  ]
+}

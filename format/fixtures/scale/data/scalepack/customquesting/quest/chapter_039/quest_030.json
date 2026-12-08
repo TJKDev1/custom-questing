@@ -1,0 +1,46 @@
+{
+  "title": "The nether collect collect",
+  "icon": "minecraft:glass",
+  "position": [
+    12,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_039/quest_024"
+  ],
+  "description": "Portal automate village river basic wind ancient build. Rune grow end rune breed find collect farm dragon spell spell bridge rune crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 58
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 19
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

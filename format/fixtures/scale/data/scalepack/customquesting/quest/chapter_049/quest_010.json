@@ -1,0 +1,21 @@
+{
+  "title": "Brew crystal brew",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_049/quest_004"
+  ],
+  "description": "Crop river upgrade your dragon spell basic your of steam tower river water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 50
+    }
+  ]
+}

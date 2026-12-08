@@ -1,0 +1,33 @@
+{
+  "title": "Tame plant portal",
+  "icon": "minecraft:glass",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_197/quest_016"
+  ],
+  "description": "Light forge the smelt with dark collect rune. Wind tower deep power of spell a trade portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 12
+    }
+  ]
+}

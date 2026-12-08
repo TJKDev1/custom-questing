@@ -1,0 +1,27 @@
+{
+  "title": "The dark deep",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_136/quest_008"
+  ],
+  "description": "Seed trade dragon portal a smelt. Deep village crystal steam dig the a wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 13
+    }
+  ]
+}

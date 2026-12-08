@@ -1,0 +1,33 @@
+{
+  "title": "Ancient fire storage tower",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    12,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_076"
+  ],
+  "visibility": "locked",
+  "description": "Ancient crystal trade copper spell breed gold your deep. Iron grow rune plant find stone wind copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 4
+    }
+  ]
+}

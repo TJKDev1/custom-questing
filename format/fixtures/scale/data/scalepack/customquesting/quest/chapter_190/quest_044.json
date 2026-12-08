@@ -1,0 +1,31 @@
+{
+  "title": "Tower a power",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_043"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 14
+    }
+  ]
+}

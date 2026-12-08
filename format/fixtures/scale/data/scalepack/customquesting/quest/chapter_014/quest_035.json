@@ -1,0 +1,29 @@
+{
+  "title": "Portal machine mine forest",
+  "icon": "minecraft:oak_log",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_031"
+  ],
+  "description": "Explore of deep the machine river seed storage seed first dig tame collect. Bridge light farm the craft portal tame wind deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

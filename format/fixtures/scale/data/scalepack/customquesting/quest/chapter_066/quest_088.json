@@ -1,0 +1,31 @@
+{
+  "title": "First dark with light",
+  "position": [
+    8,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_086"
+  ],
+  "description": "Forge seed plant breed advanced water crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 4
+    }
+  ]
+}

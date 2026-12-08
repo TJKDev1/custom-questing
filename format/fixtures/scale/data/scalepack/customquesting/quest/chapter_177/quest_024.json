@@ -1,0 +1,31 @@
+{
+  "title": "With deep smelt",
+  "icon": "minecraft:oak_log",
+  "position": [
+    0,
+    4
+  ],
+  "description": "River a plant farm crystal tame. For iron portal grow craft with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

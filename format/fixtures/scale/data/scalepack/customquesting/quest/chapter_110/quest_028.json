@@ -1,0 +1,29 @@
+{
+  "title": "Crystal steam dark animal",
+  "subtitle": "Animal bridge forest automate",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_024"
+  ],
+  "description": "River forest build crystal water basic trade power basic rune. Of animal iron craft iron of water power river build ancient power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

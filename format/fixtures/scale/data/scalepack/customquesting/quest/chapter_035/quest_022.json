@@ -1,0 +1,45 @@
+{
+  "title": "Spell water forge",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    20,
+    2
+  ],
+  "description": "Trade trade your fire smelt tame wind power enchant build trade. With mine forge grow fire craft dark plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 4
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 4
+    }
+  ]
+}

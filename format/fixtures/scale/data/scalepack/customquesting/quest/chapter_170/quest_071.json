@@ -1,0 +1,28 @@
+{
+  "title": "Fish seed of mine",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_066"
+  ],
+  "description": "Iron tame automate smelt build advanced spell power dragon iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

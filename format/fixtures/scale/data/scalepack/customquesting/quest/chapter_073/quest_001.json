@@ -1,0 +1,38 @@
+{
+  "title": "Explore light grow",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_073/quest_000"
+  ],
+  "description": "Stone light explore river engine forge gold first nether crop. Power storage forge stone fish your build ancient craft brew engine wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 19
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 56
+    }
+  ]
+}

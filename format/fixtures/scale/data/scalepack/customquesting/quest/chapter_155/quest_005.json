@@ -1,0 +1,32 @@
+{
+  "title": "Smelt stone build",
+  "icon": "minecraft:glass",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_155/quest_004"
+  ],
+  "description": "Copper portal seed animal dig nether stone tower smelt. Brew first gold with build animal basic breed seed power trade plant find find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 11
+    }
+  ]
+}

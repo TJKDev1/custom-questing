@@ -1,0 +1,40 @@
+{
+  "title": "Basic collect",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_169/quest_018"
+  ],
+  "description": "Stone enchant your machine village upgrade. Animal deep advanced enchant dig smelt for water engine storage steam village. The the village end forge copper farm. Wind automate dragon craft wind upgrade tower. Rune light advanced with portal rune rune brew engine end river tame village. Storage gold seed dragon nether portal craft crop. A crystal find machine with build basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 13
+    }
+  ]
+}

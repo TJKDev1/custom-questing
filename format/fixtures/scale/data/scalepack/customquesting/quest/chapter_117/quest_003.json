@@ -1,0 +1,53 @@
+{
+  "title": "Water the",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_000"
+  ],
+  "description": "Fish smelt plant gold enchant ancient. Nether engine iron the grow wind steam basic with. Dragon dragon craft river your explore wind the crystal. Collect river brew tower crystal deep. First mine brew crop upgrade light breed find forest your gold power forge your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 28
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 13
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 6
+    }
+  ]
+}

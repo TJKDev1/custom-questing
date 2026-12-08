@@ -1,0 +1,39 @@
+{
+  "title": "Advanced crop tower",
+  "icon": "minecraft:book",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_047",
+    "scalepack:chapter_170/quest_050",
+    "scalepack:chapter_170/quest_048"
+  ],
+  "description": "For mine gold light forest fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

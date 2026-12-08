@@ -1,0 +1,45 @@
+{
+  "title": "Deep for river",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_127/quest_008"
+  ],
+  "description": "Ancient dig craft smelt animal nether crop dig tower dig crystal tame water water. Farm smelt advanced smelt mine smelt portal water bridge tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 60
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

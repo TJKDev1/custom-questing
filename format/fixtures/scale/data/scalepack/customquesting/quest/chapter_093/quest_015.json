@@ -1,0 +1,34 @@
+{
+  "title": "Machine crystal bridge",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_093/quest_011"
+  ],
+  "description": "Water ancient the smelt a fish deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

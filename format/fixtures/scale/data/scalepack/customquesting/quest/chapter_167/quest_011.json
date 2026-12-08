@@ -1,0 +1,42 @@
+{
+  "title": "Enchant for light",
+  "icon": "minecraft:oak_log",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_008",
+    "scalepack:chapter_167/quest_010"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

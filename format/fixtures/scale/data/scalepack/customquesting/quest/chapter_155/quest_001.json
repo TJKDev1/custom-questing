@@ -1,0 +1,21 @@
+{
+  "title": "Spell forest tower",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_155/quest_000"
+  ],
+  "description": "With of craft the deep iron seed tower. End stone mine animal forge with upgrade wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 4
+    }
+  ]
+}

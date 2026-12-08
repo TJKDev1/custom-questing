@@ -1,0 +1,32 @@
+{
+  "title": "Ancient collect",
+  "icon": "minecraft:glass",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_039"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 13
+    }
+  ]
+}

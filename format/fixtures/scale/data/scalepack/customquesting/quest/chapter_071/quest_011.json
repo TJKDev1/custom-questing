@@ -1,0 +1,48 @@
+{
+  "title": "Crystal bridge",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_071/quest_003",
+      "scalepack:chapter_071/quest_007",
+      "scalepack:chapter_071/quest_005"
+    ]
+  },
+  "description": "Storage find crystal dark forge water. Basic end machine engine nether wind grow rune the collect enchant first. Forest deep for seed first first animal river. Engine upgrade steam ancient tower craft your bridge dragon crystal animal light. Light river bridge trade forge tower craft collect engine animal the ancient gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 10
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 16
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "For first tower steam",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_043",
+    "scalepack:chapter_164/quest_046",
+    "scalepack:chapter_164/quest_045"
+  ],
+  "description": "Enchant copper tame dig water explore. Machine enchant tame deep plant spell basic mine smelt storage enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 50
+    }
+  ]
+}

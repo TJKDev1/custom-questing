@@ -1,0 +1,45 @@
+{
+  "title": "For farm copper",
+  "subtitle": "Machine enchant brew mine tower collect",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_115/quest_011"
+  ],
+  "description": "Forge explore enchant river deep advanced mine copper nether craft fire your plant. Water crop steam dragon craft dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 62
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 15
+    }
+  ]
+}

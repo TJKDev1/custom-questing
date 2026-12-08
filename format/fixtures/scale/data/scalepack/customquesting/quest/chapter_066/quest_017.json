@@ -1,0 +1,36 @@
+{
+  "title": "Spell seed",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_015"
+  ],
+  "description": "Rune basic with tame grow engine river trade crop steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 9
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

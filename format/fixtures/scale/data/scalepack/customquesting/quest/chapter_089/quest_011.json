@@ -1,0 +1,22 @@
+{
+  "title": "Stone automate a water",
+  "subtitle": "Enchant find ancient dig",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_089/quest_007",
+      "scalepack:chapter_089/quest_009"
+    ]
+  },
+  "description": "Steam find forge explore dark grow deep collect tame village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

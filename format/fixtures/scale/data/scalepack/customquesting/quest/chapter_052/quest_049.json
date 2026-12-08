@@ -1,0 +1,29 @@
+{
+  "title": "Tower the",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_047",
+    "scalepack:chapter_052/quest_048"
+  ],
+  "description": "Fire gold your mine machine deep light automate iron power village iron find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 11
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Dark automate",
+  "subtitle": "Seed seed plant advanced fish the",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_034"
+  ],
+  "description": "Trade forge smelt spell automate find copper seed mine. Craft explore storage forest fish spell gold dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 2
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

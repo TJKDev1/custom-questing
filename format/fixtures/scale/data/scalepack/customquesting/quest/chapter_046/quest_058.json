@@ -1,0 +1,41 @@
+{
+  "title": "Nether fish",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_056",
+    "scalepack:chapter_046/quest_053"
+  ],
+  "description": "Breed fire a wind tower stone grow water craft rune find fire fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 24
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 15
+    }
+  ]
+}

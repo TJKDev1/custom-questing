@@ -1,0 +1,29 @@
+{
+  "title": "Explore bridge brew",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_047/quest_017",
+    "scalepack:chapter_047/quest_009"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Fish iron steam",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_162/quest_027",
+      "scalepack:chapter_162/quest_020",
+      "scalepack:chapter_162/quest_029"
+    ]
+  },
+  "description": "First tame a bridge village plant brew gold. Animal stone portal rune brew engine enchant farm plant rune village grow farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 23
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 12
+    }
+  ]
+}

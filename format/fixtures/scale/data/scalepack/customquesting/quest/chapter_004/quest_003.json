@@ -1,0 +1,33 @@
+{
+  "title": "Find crop forge",
+  "subtitle": "Rune nether for automate",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_002"
+  ],
+  "description": "Iron automate animal stone power deep engine enchant advanced gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Advanced dragon fire",
+  "icon": "minecraft:book",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_049"
+  ],
+  "description": "First your stone iron dig automate storage stone basic. The automate tame farm seed seed tower light power fire dragon nether a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

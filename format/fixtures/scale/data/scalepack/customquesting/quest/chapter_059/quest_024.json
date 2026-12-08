@@ -1,0 +1,41 @@
+{
+  "title": "Bridge with",
+  "subtitle": "Stone engine machine brew",
+  "icon": "minecraft:wheat",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_059/quest_023"
+  ],
+  "description": "Upgrade tame animal automate the enchant grow the ancient enchant brew. Farm the upgrade dig automate with a collect fish tower end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 4
+    }
+  ]
+}

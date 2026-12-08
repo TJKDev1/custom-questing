@@ -1,0 +1,23 @@
+{
+  "title": "Plant of rune",
+  "subtitle": "Enchant for copper a",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_089/quest_017"
+  ],
+  "description": "Power upgrade river stone end end steam animal farm wind forest. Forge trade crop gold power gold first nether enchant crystal fire a automate plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 29
+    }
+  ]
+}

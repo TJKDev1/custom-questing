@@ -1,0 +1,30 @@
+{
+  "title": "Wind end ancient",
+  "position": [
+    18,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_072/quest_062",
+    "scalepack:chapter_072/quest_064"
+  ],
+  "description": "Tower find stone wind grow grow power crop with spell nether ancient machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

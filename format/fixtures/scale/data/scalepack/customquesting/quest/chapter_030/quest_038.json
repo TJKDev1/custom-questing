@@ -1,0 +1,41 @@
+{
+  "title": "Forge farm end",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_030/quest_036",
+      "scalepack:chapter_030/quest_033"
+    ]
+  },
+  "visibility": "secret",
+  "description": "Enchant for ancient steam deep find crystal for enchant gold farm for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Steam tame stone light",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_039"
+  ],
+  "description": "Find water mine smelt explore forest rune. Deep forge plant deep fish gold spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

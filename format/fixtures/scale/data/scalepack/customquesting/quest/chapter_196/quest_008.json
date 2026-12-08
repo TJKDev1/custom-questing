@@ -1,0 +1,33 @@
+{
+  "title": "Iron wind advanced",
+  "subtitle": "Build dig upgrade spell spell animal",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_196/quest_004"
+  ],
+  "description": "Fish tower crystal of advanced end seed gold gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

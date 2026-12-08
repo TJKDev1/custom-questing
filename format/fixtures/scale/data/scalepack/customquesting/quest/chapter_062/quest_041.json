@@ -1,0 +1,42 @@
+{
+  "title": "Upgrade fish",
+  "subtitle": "Fire bridge trade breed",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_062/quest_039"
+  ],
+  "description": "Copper the smelt build portal forge village engine basic crop iron with power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 52
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

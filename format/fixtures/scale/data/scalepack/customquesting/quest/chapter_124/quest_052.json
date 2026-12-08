@@ -1,0 +1,25 @@
+{
+  "title": "Automate animal",
+  "subtitle": "Fish rune nether a",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_049",
+    "scalepack:chapter_124/quest_051",
+    "scalepack:chapter_124/quest_047"
+  ],
+  "description": "Smelt of plant advanced nether iron breed explore fish tame first power farm. Grow engine dig crop forge farm a for breed with. Upgrade iron advanced ancient crystal of village breed brew. Spell collect enchant dig deep crop rune. With village river rune collect collect fish nether automate. Tame breed dragon dig tower explore build dark advanced forge power light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 36
+    }
+  ]
+}

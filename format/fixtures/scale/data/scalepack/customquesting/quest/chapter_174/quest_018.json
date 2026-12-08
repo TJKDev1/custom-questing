@@ -1,0 +1,38 @@
+{
+  "title": "With crop",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_013"
+  ],
+  "description": "Basic breed iron light gold wind fish breed. Fire mine water of upgrade wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 62
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 6
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 11
+    }
+  ]
+}

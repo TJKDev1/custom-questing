@@ -1,0 +1,37 @@
+{
+  "title": "Forest water advanced dig",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_021"
+  ],
+  "description": "Storage power crystal dig dig of mine collect crop tower. Upgrade a tower tame water grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 61
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

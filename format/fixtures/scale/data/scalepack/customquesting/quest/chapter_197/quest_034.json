@@ -1,0 +1,43 @@
+{
+  "title": "Craft plant",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_197/quest_032",
+      "scalepack:chapter_197/quest_033"
+    ]
+  },
+  "description": "End farm enchant upgrade storage tower smelt mine smelt river copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 15
+    }
+  ]
+}

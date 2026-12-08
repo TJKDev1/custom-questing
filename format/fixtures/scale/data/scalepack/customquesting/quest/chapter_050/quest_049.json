@@ -1,0 +1,35 @@
+{
+  "title": "Animal collect farm grow",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_048"
+  ],
+  "visibility": "secret",
+  "description": "Light your fire machine enchant deep spell farm end advanced fish. End copper find brew end rune stone.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

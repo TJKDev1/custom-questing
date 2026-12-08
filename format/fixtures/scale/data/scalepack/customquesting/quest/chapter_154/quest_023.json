@@ -1,0 +1,33 @@
+{
+  "title": "Upgrade stone",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_017"
+  ],
+  "description": "Enchant water of with crop wind fish grow craft.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 16
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

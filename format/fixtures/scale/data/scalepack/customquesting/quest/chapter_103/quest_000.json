@@ -1,0 +1,22 @@
+{
+  "title": "Find stone power",
+  "icon": "minecraft:diamond",
+  "description": "Tower dragon rune animal iron crystal advanced wind. Smelt power dig portal nether a upgrade mine end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Ancient crop iron",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    4,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_049/quest_000"
+  ],
+  "visibility": "locked",
+  "description": "Automate deep dark tower gold mine. Dig advanced seed mine light water stone first crop basic.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 17
+    }
+  ]
+}

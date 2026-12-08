@@ -1,0 +1,20 @@
+{
+  "title": "Your engine mine",
+  "position": [
+    14,
+    0
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

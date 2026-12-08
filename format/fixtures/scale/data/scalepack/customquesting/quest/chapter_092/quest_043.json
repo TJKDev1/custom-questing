@@ -1,0 +1,35 @@
+{
+  "title": "Village trade",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_036",
+    "scalepack:chapter_092/quest_040"
+  ],
+  "description": "Rune collect light basic enchant farm craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 24
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 54
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

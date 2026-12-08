@@ -1,0 +1,36 @@
+{
+  "title": "Plant with",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_070"
+  ],
+  "description": "Dragon tame ancient village deep automate fire first dig nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 4
+    }
+  ]
+}

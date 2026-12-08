@@ -1,0 +1,41 @@
+{
+  "title": "Trade copper first",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_037"
+  ],
+  "visibility": "secret",
+  "description": "Plant machine fish tower crop iron tower iron smelt gold mine machine advanced forge. Portal stone crop brew light advanced trade deep ancient steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 8
+    }
+  ]
+}

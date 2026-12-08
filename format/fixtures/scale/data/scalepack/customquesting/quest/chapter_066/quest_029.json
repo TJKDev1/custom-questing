@@ -1,0 +1,33 @@
+{
+  "title": "Rune power basic portal",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_023"
+  ],
+  "description": "Engine steam fish gold engine your brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

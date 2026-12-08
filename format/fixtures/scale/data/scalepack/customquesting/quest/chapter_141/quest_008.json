@@ -1,0 +1,32 @@
+{
+  "title": "End village forge deep",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_141/quest_002"
+  ],
+  "description": "Of engine storage breed dragon storage dig farm plant deep. Deep smelt deep tame explore trade brew light tame trade iron fire dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "A dark iron",
+  "subtitle": "Rune plant dig forge gold",
+  "icon": "minecraft:book",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_001/quest_038",
+    "scalepack:chapter_001/quest_035"
+  ],
+  "description": "Trade of first machine crystal machine dark explore the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 24
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 7
+    }
+  ]
+}

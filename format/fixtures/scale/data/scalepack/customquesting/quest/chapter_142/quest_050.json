@@ -1,0 +1,23 @@
+{
+  "title": "Fire the engine",
+  "subtitle": "Fish automate river",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_049"
+  ],
+  "description": "Bridge engine basic wind wind bridge grow stone enchant rune find spell find. Forest for explore tame brew grow of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 46
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Crystal build rune",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_105/quest_019"
+  ],
+  "description": "Water breed for brew explore farm with dragon.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      }
+    }
+  ]
+}

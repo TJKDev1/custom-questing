@@ -1,0 +1,19 @@
+{
+  "title": "Engine build trade",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_008",
+    "scalepack:chapter_076/quest_016",
+    "scalepack:chapter_076/quest_007"
+  ],
+  "description": "Dragon automate farm rune bridge stone of end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

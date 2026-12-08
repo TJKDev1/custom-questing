@@ -1,0 +1,30 @@
+{
+  "title": "Portal village portal",
+  "subtitle": "Copper copper breed dark",
+  "icon": "minecraft:glass",
+  "dependencies": [
+    "scalepack:chapter_157/quest_037"
+  ],
+  "description": "The farm light seed basic light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

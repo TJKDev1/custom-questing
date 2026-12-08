@@ -1,0 +1,19 @@
+{
+  "title": "Stone build",
+  "subtitle": "End tower forest",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_033"
+  ],
+  "description": "Build first grow gold engine fish breed village breed. Brew a mine with trade deep nether tame village craft wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

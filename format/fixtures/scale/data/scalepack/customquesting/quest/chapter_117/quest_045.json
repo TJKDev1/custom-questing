@@ -1,0 +1,21 @@
+{
+  "title": "A portal mine trade",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_043"
+  ],
+  "description": "End light water tame brew brew copper tame animal trade light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 5
+    }
+  ]
+}

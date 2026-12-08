@@ -1,0 +1,32 @@
+{
+  "title": "Crop machine animal upgrade",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_064",
+    "scalepack:chapter_162/quest_068"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      }
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Rune crystal",
+  "icon": "minecraft:book",
+  "position": [
+    8,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_136/quest_000"
+  ],
+  "description": "Your water your deep rune fish build water plant fish machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 16
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

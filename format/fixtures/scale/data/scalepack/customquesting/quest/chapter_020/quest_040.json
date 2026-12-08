@@ -1,0 +1,37 @@
+{
+  "title": "Dragon seed",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_030",
+    "scalepack:chapter_020/quest_034"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

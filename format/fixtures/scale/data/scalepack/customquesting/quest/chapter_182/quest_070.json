@@ -1,0 +1,38 @@
+{
+  "title": "First plant smelt grow",
+  "icon": "minecraft:book",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_069"
+  ],
+  "description": "Upgrade portal smelt tame river dark storage smelt plant bridge iron. Plant engine bridge crystal bridge fire basic dragon engine tame portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 56
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ],
+  "optional": true
+}

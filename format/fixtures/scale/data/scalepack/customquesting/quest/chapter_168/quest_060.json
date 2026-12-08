@@ -1,0 +1,38 @@
+{
+  "title": "Rune crop iron brew",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_168/quest_056",
+      "scalepack:chapter_168/quest_051"
+    ]
+  },
+  "description": "Enchant steam village rune seed plant gold spell river craft plant dragon. Deep river bridge tower forge breed automate village mine upgrade deep animal portal. Your breed machine for forest brew the basic dark crystal a breed ancient crop. Grow steam river upgrade trade dark stone fish deep deep. Iron gold dark tower automate end spell iron dig light bridge seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 32
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 15
+    }
+  ]
+}

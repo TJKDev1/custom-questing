@@ -1,0 +1,31 @@
+{
+  "title": "Plant village",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_007"
+  ],
+  "visibility": "locked",
+  "description": "Seed forge breed tower automate copper portal build trade portal upgrade of deep. Gold tower find tower dark village dig farm fish. Of enchant light tame fish of with brew basic a crop collect. Dig ancient fish light deep farm river copper machine engine plant stone for. Deep stone iron fish forge fire mine explore steam plant find nether forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 10
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 9
+    }
+  ]
+}

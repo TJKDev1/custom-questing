@@ -1,0 +1,18 @@
+{
+  "title": "Crop machine",
+  "subtitle": "Collect crop dragon",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_151/quest_014",
+    "scalepack:chapter_145/quest_008"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

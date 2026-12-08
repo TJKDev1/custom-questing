@@ -1,0 +1,18 @@
+{
+  "title": "Smelt basic a for",
+  "subtitle": "Portal water enchant water nether tame",
+  "icon": "minecraft:glass",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_024"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

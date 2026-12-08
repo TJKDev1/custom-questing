@@ -1,0 +1,28 @@
+{
+  "title": "Spell tower storage crop",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_049/quest_018"
+  ],
+  "description": "Deep crystal nether a explore steam iron automate fish tame upgrade steam fish deep. Mine deep farm plant spell wind forge copper your basic a rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Smelt water dragon",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_070"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

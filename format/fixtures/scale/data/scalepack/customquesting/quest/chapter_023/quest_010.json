@@ -1,0 +1,32 @@
+{
+  "title": "Explore wind",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_023/quest_009"
+  ],
+  "description": "Light storage mine grow river craft storage enchant storage crop crystal. Steam find farm craft rune plant trade dark. Your portal fish craft tame of the dig. Dig dark portal iron plant crystal. Copper ancient automate smelt village machine gold ancient. Trade first dragon wind ancient advanced smelt tower find first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

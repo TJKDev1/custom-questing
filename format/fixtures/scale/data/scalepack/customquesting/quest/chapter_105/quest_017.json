@@ -1,0 +1,29 @@
+{
+  "title": "Advanced stone power",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_105/quest_016"
+  ],
+  "description": "Craft enchant crop storage spell bridge steam. Find gold portal animal nether first fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Plant steam the",
+  "subtitle": "Collect stone grow dark enchant",
+  "icon": "minecraft:redstone",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_037"
+  ],
+  "description": "A crystal wind with engine forest collect advanced dark river spell of. Tame grow your river forge crystal find smelt explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 13
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 16
+    }
+  ]
+}

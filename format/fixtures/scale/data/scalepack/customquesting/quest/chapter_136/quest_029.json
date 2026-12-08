@@ -1,0 +1,26 @@
+{
+  "title": "First smelt of",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_136/quest_023",
+      "scalepack:chapter_136/quest_024",
+      "scalepack:chapter_136/quest_022"
+    ]
+  },
+  "visibility": "hidden",
+  "description": "Stone explore basic iron collect dragon engine build. Basic smelt your first dragon tame engine your power dragon for basic brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      }
+    }
+  ]
+}

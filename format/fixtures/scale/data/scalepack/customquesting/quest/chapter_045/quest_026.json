@@ -1,0 +1,22 @@
+{
+  "title": "Mine animal iron gold",
+  "icon": "minecraft:wheat",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_045/quest_025"
+  ],
+  "visibility": "locked",
+  "description": "Portal ancient dig seed your rune forest enchant a dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      }
+    }
+  ]
+}

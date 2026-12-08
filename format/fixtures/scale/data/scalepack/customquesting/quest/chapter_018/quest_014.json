@@ -1,0 +1,36 @@
+{
+  "title": "With with collect basic",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_013"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      }
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

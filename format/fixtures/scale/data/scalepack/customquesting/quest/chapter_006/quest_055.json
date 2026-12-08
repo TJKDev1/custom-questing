@@ -1,0 +1,37 @@
+{
+  "title": "Mine plant",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_052"
+  ],
+  "description": "End your end stone tower first advanced portal ancient. Water portal rune crystal fire first dragon light light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

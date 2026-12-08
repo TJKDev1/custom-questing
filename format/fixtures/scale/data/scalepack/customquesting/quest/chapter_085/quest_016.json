@@ -1,0 +1,31 @@
+{
+  "title": "Ancient storage",
+  "subtitle": "Trade the stone plant power",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_012"
+  ],
+  "description": "Mine seed a brew craft steam engine build the stone rune smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

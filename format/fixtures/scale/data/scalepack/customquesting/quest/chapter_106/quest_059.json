@@ -1,0 +1,28 @@
+{
+  "title": "Build tower",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    8
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 2
+    }
+  ]
+}

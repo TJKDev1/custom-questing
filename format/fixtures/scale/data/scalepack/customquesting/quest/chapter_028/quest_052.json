@@ -1,0 +1,26 @@
+{
+  "title": "First breed",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_046"
+  ],
+  "description": "Ancient spell advanced breed bridge first with dig craft crop end bridge find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 40
+    }
+  ]
+}

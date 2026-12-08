@@ -1,0 +1,34 @@
+{
+  "title": "Build tower",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_019",
+    "scalepack:chapter_160/quest_012"
+  ],
+  "description": "First enchant craft rune for tame village light for steam forest. Basic steam bridge basic machine forest rune bridge mine your advanced. Fish upgrade enchant smelt deep portal copper of. Deep fish portal copper ancient deep collect light. Plant wind nether portal smelt craft breed with collect crystal explore. Farm upgrade fish forge fish forge seed village river brew. Collect your craft seed light iron steam seed crystal trade water basic brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 2
+    }
+  ],
+  "optional": true
+}

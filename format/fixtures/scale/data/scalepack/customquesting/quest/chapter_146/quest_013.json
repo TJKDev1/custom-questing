@@ -1,0 +1,38 @@
+{
+  "title": "Crystal crystal find",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_146/quest_007",
+    "scalepack:chapter_146/quest_012"
+  ],
+  "visibility": "hidden",
+  "description": "Tower first a crop ancient mine machine end plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 6
+    }
+  ]
+}

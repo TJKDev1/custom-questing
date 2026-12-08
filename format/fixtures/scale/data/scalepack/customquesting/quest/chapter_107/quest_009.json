@@ -1,0 +1,35 @@
+{
+  "title": "Village explore",
+  "subtitle": "Fish tame spell animal the",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_107/quest_004",
+    "scalepack:chapter_107/quest_005",
+    "scalepack:chapter_107/quest_006"
+  ],
+  "description": "Light stone copper spell gold rune engine. Dig animal dragon copper ancient your your wind wind rune plant plant plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 15
+    }
+  ],
+  "optional": true
+}

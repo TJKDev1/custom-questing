@@ -1,0 +1,32 @@
+{
+  "title": "Power ancient",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_021"
+  ],
+  "description": "Steam automate with first a stone collect stone crystal basic fire spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 6
+    }
+  ]
+}

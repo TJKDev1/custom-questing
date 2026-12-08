@@ -1,0 +1,46 @@
+{
+  "title": "Fire your",
+  "subtitle": "Animal stone animal wind farm",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_049"
+  ],
+  "description": "Tower crop stone ancient smelt dig. Fish animal dark fish fish tame mine machine iron bridge brew the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 60
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 38
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

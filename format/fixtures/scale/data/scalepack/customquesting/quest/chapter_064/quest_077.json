@@ -1,0 +1,32 @@
+{
+  "title": "Fish seed",
+  "position": [
+    10,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_071",
+    "scalepack:chapter_064/quest_070"
+  ],
+  "description": "Dark animal bridge tower brew seed spell dark village portal stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Fire upgrade storage fire",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_000"
+  ],
+  "description": "Farm first steam nether fish dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 13
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Build power",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_005",
+    "scalepack:chapter_154/quest_000"
+  ],
+  "description": "Crop brew your craft seed crop light spell animal machine. Gold grow river crop crop for tame for collect craft machine. Stone animal gold village find bridge. Machine automate portal stone bridge dragon enchant smelt. Engine crystal forest smelt find machine water. With dragon smelt with collect collect. First first dark your river crop river crop build trade crystal deep animal. Machine storage upgrade collect storage build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

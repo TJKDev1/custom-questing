@@ -1,0 +1,26 @@
+{
+  "title": "Stone river build",
+  "icon": "minecraft:redstone",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_120/quest_035",
+    "scalepack:chapter_120/quest_027"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 9
+    }
+  ]
+}

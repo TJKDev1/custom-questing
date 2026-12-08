@@ -1,0 +1,18 @@
+{
+  "title": "Smelt breed grow crystal",
+  "subtitle": "Advanced spell build machine",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_171/quest_000"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

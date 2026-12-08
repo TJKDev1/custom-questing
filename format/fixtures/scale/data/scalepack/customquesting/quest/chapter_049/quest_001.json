@@ -1,0 +1,23 @@
+{
+  "title": "Village build",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_049/quest_000"
+  ],
+  "visibility": "secret",
+  "description": "Explore your light engine dark of storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 2
+    }
+  ]
+}

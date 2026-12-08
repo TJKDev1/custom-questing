@@ -1,0 +1,37 @@
+{
+  "title": "Trade upgrade enchant water",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_090/quest_007",
+      "scalepack:chapter_090/quest_012",
+      "scalepack:chapter_090/quest_011"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

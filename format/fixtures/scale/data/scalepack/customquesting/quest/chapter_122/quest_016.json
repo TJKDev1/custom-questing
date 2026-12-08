@@ -1,0 +1,27 @@
+{
+  "title": "The crystal copper deep",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_006",
+    "scalepack:chapter_122/quest_008",
+    "scalepack:chapter_122/quest_012"
+  ],
+  "description": "Power spell dark explore power fish rune mine fish gold. With collect craft collect for build plant. Bridge tower forge machine first power craft explore grow animal nether your. Crop copper stone light for smelt stone portal power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

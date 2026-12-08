@@ -1,0 +1,26 @@
+{
+  "title": "Smelt grow ancient nether",
+  "subtitle": "Your dragon crystal upgrade",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_023"
+  ],
+  "description": "Find fire nether find end fire first breed gold bridge smelt with tower. Gold fire build copper copper forest copper dig gold light water dig advanced trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

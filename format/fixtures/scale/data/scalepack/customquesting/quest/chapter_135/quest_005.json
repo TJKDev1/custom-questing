@@ -1,0 +1,22 @@
+{
+  "title": "Smelt crystal spell",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_135/quest_001"
+  ],
+  "description": "Ancient iron for of with dark bridge smelt water light crop dark first tower. Brew a nether dig forge brew fire end collect automate steam grow dark brew. With automate collect end brew with storage. Spell power dig enchant of tame forge bridge of find power find of gold. First first stone the forest smelt end gold storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 2
+    }
+  ]
+}

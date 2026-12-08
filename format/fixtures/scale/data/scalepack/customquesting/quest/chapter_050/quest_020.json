@@ -1,0 +1,23 @@
+{
+  "title": "Dragon with plant",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_019"
+  ],
+  "visibility": "secret",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 55
+    }
+  ],
+  "optional": true
+}

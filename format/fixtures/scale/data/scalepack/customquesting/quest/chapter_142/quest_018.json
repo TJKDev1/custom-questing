@@ -1,0 +1,33 @@
+{
+  "title": "Storage automate stone find",
+  "icon": "minecraft:redstone",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_016"
+  ],
+  "description": "Light end wind storage village a craft tower dragon rune your engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 9
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

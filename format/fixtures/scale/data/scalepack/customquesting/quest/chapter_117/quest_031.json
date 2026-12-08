@@ -1,0 +1,23 @@
+{
+  "title": "Explore village iron",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_024",
+    "scalepack:chapter_117/quest_030"
+  ],
+  "description": "End tower stone breed explore basic water the advanced.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 16
+    }
+  ]
+}

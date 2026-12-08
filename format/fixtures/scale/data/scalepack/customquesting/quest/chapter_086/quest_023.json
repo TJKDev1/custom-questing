@@ -1,0 +1,28 @@
+{
+  "title": "With fish iron gold",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_019"
+  ],
+  "description": "Trade village tower your animal light fire explore find advanced engine crystal nether. Enchant mine crystal spell forest upgrade crop. Forge animal portal mine dig for trade breed dark dig. Storage upgrade forge for light storage for. Plant wind for deep ancient dark machine village a trade explore first copper. Light ancient spell forest tame first. Dragon with storage build forge upgrade water mine storage machine. Portal trade wind a wind build a dark brew deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

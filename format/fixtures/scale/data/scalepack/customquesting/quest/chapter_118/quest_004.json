@@ -1,0 +1,29 @@
+{
+  "title": "Seed smelt forest",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_003"
+  ],
+  "description": "Upgrade tame fire crop copper tame wind fish trade. Mine enchant spell grow dark grow with rune rune for build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

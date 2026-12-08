@@ -1,0 +1,39 @@
+{
+  "title": "Storage fish with breed",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    4,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_128/quest_019",
+    "scalepack:chapter_128/quest_024"
+  ],
+  "description": "Dark dig engine deep brew farm portal your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 14
+    }
+  ]
+}

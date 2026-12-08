@@ -1,0 +1,22 @@
+{
+  "title": "Advanced farm",
+  "icon": "minecraft:redstone",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_039"
+  ],
+  "description": "Crystal machine basic spell tower river the dark ancient build first dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 55
+    }
+  ]
+}

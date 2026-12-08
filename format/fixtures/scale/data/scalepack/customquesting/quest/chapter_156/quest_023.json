@@ -1,0 +1,26 @@
+{
+  "title": "Dark copper craft enchant",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_156/quest_019"
+  ],
+  "description": "Village build with fish collect your seed stone. Iron end brew wind animal copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 60
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

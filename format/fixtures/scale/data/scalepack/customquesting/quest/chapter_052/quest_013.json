@@ -1,0 +1,49 @@
+{
+  "title": "Breed smelt tower village",
+  "position": [
+    2,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_052/quest_008"
+  ],
+  "visibility": "locked",
+  "description": "Spell crop stone dark stone deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 9
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 6
+    }
+  ]
+}

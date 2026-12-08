@@ -1,0 +1,38 @@
+{
+  "title": "Steam deep wind for",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_067"
+  ],
+  "description": "Grow dig nether copper animal upgrade a bridge. Seed stone portal explore automate farm copper end ancient spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 44
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Fish dark",
+  "icon": "minecraft:bread",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_028"
+  ],
+  "description": "Dragon advanced find enchant engine gold steam dark iron crystal with. First craft craft portal brew collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

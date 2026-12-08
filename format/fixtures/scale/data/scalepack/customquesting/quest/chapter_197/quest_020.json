@@ -1,0 +1,15 @@
+{
+  "title": "End dragon",
+  "position": [
+    16,
+    2
+  ],
+  "description": "Dig wind fish ancient dig storage farm craft water build mine smelt. Find stone grow power water light the explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "optional": true
+}

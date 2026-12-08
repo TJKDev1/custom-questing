@@ -1,0 +1,45 @@
+{
+  "title": "First forge mine dragon",
+  "icon": "minecraft:wheat",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_049/quest_026"
+  ],
+  "description": "Mine village power wind power deep light for tame deep nether brew for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 22
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 2
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

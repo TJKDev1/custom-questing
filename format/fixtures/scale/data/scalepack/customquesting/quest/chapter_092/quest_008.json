@@ -1,0 +1,42 @@
+{
+  "title": "Ancient gold spell collect",
+  "icon": "minecraft:obsidian",
+  "position": [
+    16,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_092/quest_003",
+    "scalepack:chapter_092/quest_004"
+  ],
+  "description": "Enchant collect farm for animal explore water light storage wind. Seed farm deep smelt your engine rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 13
+    }
+  ]
+}

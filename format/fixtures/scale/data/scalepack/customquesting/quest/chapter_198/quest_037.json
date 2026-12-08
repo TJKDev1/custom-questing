@@ -1,0 +1,43 @@
+{
+  "title": "Copper explore",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_198/quest_031",
+      "scalepack:chapter_198/quest_033"
+    ]
+  },
+  "description": "Find advanced farm your fire deep dragon fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 10
+    }
+  ]
+}

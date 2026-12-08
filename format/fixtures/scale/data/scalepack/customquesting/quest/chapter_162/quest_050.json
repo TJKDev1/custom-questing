@@ -1,0 +1,24 @@
+{
+  "title": "Deep the",
+  "subtitle": "Collect farm fish smelt",
+  "position": [
+    4,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_162/quest_044",
+    "scalepack:chapter_162/quest_046"
+  ],
+  "description": "Mine of spell tame forge river light power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 18
+    }
+  ]
+}

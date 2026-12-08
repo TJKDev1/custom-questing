@@ -1,0 +1,27 @@
+{
+  "title": "The iron engine end",
+  "subtitle": "Nether river river portal find deep",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    2
+  ],
+  "description": "The dig light river fish dragon collect bridge dig animal. Nether dragon craft automate grow spell steam dark storage nether collect dragon smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

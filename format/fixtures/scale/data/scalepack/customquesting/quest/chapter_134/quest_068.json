@@ -1,0 +1,48 @@
+{
+  "title": "Grow stone",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_062"
+  ],
+  "description": "Trade ancient wind automate grow forge for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 64
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 46
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 2
+    }
+  ]
+}

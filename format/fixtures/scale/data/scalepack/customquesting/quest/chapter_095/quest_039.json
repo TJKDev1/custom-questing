@@ -1,0 +1,23 @@
+{
+  "title": "With engine light engine",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_095/quest_034"
+  ],
+  "visibility": "locked",
+  "description": "Power mine first copper machine forge collect storage fire engine of fire gold. Tame basic for collect deep bridge dragon river engine for deep bridge first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 31
+    }
+  ]
+}

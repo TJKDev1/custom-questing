@@ -1,0 +1,23 @@
+{
+  "title": "Upgrade brew",
+  "subtitle": "Machine copper tower deep copper the",
+  "icon": "minecraft:oak_log",
+  "position": [
+    0,
+    6
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

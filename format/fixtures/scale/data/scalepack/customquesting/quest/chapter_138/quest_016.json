@@ -1,0 +1,27 @@
+{
+  "title": "Engine automate find river",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_014"
+  ],
+  "description": "Village fish tower dragon spell a. Find forge mine stone machine power explore end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 7
+    }
+  ]
+}

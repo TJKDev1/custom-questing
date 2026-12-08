@@ -1,0 +1,25 @@
+{
+  "title": "Your explore deep",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_059"
+  ],
+  "visibility": "secret",
+  "description": "Upgrade of your a first fish smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

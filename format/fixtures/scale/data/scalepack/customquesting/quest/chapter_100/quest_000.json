@@ -1,0 +1,26 @@
+{
+  "title": "Power forest build",
+  "dependencies": [
+    "scalepack:chapter_099/quest_017"
+  ],
+  "description": "Your portal crop stone crop forest crop fish grow. Ancient trade engine grow wind seed find automate your dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 5
+    }
+  ]
+}

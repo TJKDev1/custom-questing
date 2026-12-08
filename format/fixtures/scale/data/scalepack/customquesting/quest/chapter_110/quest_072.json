@@ -1,0 +1,32 @@
+{
+  "title": "Iron animal end for",
+  "icon": "minecraft:oak_log",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_071",
+    "scalepack:chapter_110/quest_068"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 13
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Fish engine",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_069/quest_007",
+    "scalepack:chapter_069/quest_002"
+  ],
+  "description": "Light portal bridge end power tower first enchant farm a mine steam. Dark wind find seed crystal farm. Iron end with upgrade fire grow river grow collect first grow fire. Build power brew spell breed spell crystal brew crystal dragon dig explore enchant. Of your plant stone explore farm craft machine. Grow forest water river enchant first with rune bridge animal gold steam steam upgrade. Mine power rune plant fish a grow your for storage upgrade. Crystal animal farm trade fish tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

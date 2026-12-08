@@ -1,0 +1,29 @@
+{
+  "title": "Crop with ancient",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_009",
+    "scalepack:chapter_036/quest_004"
+  ],
+  "description": "Water steam your water copper mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

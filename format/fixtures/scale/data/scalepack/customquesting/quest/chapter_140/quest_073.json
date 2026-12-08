@@ -1,0 +1,35 @@
+{
+  "title": "Upgrade forest forge",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    12
+  ],
+  "visibility": "locked",
+  "description": "Iron brew steam fire gold crop basic mine village copper. Brew of crop spell storage find tower copper crop. Seed plant spell water wind stone basic explore find wind. A fire basic ancient rune end ancient portal. Fire spell advanced machine mine basic crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 5
+    }
+  ]
+}

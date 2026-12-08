@@ -1,0 +1,41 @@
+{
+  "title": "Portal fire craft",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_002",
+    "scalepack:chapter_036/quest_001"
+  ],
+  "description": "Collect brew bridge animal river wind bridge forge steam. Dark collect spell breed smelt portal iron fish your breed your. Machine machine build gold river basic fire of build fire portal rune. Machine fire river trade seed nether fish spell. Upgrade gold machine deep machine deep upgrade copper the wind dark fire your. Rune ancient crop your water wind enchant animal basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 15
+    }
+  ]
+}

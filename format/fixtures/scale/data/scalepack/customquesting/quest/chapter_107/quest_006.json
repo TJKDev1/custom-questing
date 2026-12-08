@@ -1,0 +1,21 @@
+{
+  "title": "River dig",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_107/quest_000"
+  ],
+  "description": "Gold stone automate fish your tower village collect craft nether mine machine for. Spell grow nether smelt forest deep iron dark. For dark your nether ancient end. Dark tower craft steam automate light engine advanced breed bridge trade deep find ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 35
+    }
+  ]
+}

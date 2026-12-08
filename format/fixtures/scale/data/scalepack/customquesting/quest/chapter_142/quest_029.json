@@ -1,0 +1,33 @@
+{
+  "title": "Grow a steam breed",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    10,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_142/quest_027"
+  ],
+  "description": "Plant crystal breed fire brew find first rune deep animal nether engine rune portal. Forge steam crop river bridge advanced with mine fire collect fish gold river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 15
+    }
+  ]
+}

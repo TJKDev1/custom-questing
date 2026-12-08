@@ -1,0 +1,37 @@
+{
+  "title": "Spell water brew",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_190/quest_061",
+      "scalepack:chapter_190/quest_068"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 50
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 13
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

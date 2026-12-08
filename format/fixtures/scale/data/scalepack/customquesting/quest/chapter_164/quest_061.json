@@ -1,0 +1,30 @@
+{
+  "title": "End light",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_060"
+  ],
+  "description": "Crop stone fish build a crystal collect find ancient tower water plant mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 11
+    }
+  ]
+}

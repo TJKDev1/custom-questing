@@ -1,0 +1,39 @@
+{
+  "title": "Spell stone rune machine",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_061/quest_000"
+  ],
+  "visibility": "locked",
+  "description": "Smelt end bridge brew collect engine mine village tame farm. Basic steam animal animal storage bridge. Plant tame collect forest dig first. Deep explore fish dragon dragon deep. With fish copper stone spell dig fire your storage collect trade forest fish collect. End tower fish tower the machine trade.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 7
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 32
+    }
+  ]
+}

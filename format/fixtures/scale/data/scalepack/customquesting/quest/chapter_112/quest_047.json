@@ -1,0 +1,24 @@
+{
+  "title": "Rune animal",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_045"
+  ],
+  "description": "Fish village forest advanced the smelt gold light advanced forest farm brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

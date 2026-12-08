@@ -1,0 +1,39 @@
+{
+  "title": "Storage seed storage automate",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_196/quest_031",
+      "scalepack:chapter_196/quest_032",
+      "scalepack:chapter_196/quest_028",
+      "scalepack:chapter_074/quest_003"
+    ]
+  },
+  "description": "Steam tame copper stone stone spell smelt with dig craft fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 32
+    }
+  ]
+}

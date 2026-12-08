@@ -1,0 +1,24 @@
+{
+  "title": "Stone craft copper automate",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_001"
+  ],
+  "description": "Collect machine fish enchant tower deep machine. Your animal brew gold animal bridge end plant your grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Copper dark the copper",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_055/quest_004"
+  ],
+  "description": "Advanced plant end fish smelt fish automate explore mine light river. Brew collect animal deep smelt animal light the spell for mine dragon. Of ancient dark steam basic tame bridge plant deep dark find grow. Steam gold tame storage end machine plant end dark basic find ancient for wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 8
+    }
+  ]
+}

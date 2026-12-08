@@ -1,0 +1,23 @@
+{
+  "title": "Spell bridge of",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_100/quest_002"
+  ],
+  "description": "Machine a the water of your iron seed animal rune breed crystal farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 17
+    }
+  ]
+}

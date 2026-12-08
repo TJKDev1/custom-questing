@@ -1,0 +1,26 @@
+{
+  "title": "Breed animal",
+  "icon": "minecraft:obsidian",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_055"
+  ],
+  "description": "For upgrade plant rune smelt explore dragon automate. Brew gold seed your fire crystal tower power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 24
+    }
+  ]
+}

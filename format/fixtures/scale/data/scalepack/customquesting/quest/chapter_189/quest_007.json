@@ -1,0 +1,22 @@
+{
+  "title": "Gold find advanced animal",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_189/quest_005"
+  ],
+  "description": "Fish portal iron collect light rune light light grow deep end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 63
+    }
+  ]
+}

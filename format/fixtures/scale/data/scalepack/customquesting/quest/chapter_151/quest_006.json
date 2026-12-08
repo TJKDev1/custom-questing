@@ -1,0 +1,29 @@
+{
+  "title": "Portal advanced",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    12,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_151/quest_002"
+  ],
+  "description": "Automate grow light basic find find storage basic a seed. Mine dark breed tower dark build dig forest fish the craft.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      }
+    }
+  ]
+}

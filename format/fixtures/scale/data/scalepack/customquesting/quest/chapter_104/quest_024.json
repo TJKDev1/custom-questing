@@ -1,0 +1,32 @@
+{
+  "title": "Build bridge",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_104/quest_015",
+      "scalepack:chapter_104/quest_022"
+    ]
+  },
+  "description": "Nether tame ancient farm tower trade first nether brew first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 38
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "First tame wind tower",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_047"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 31
+    }
+  ]
+}

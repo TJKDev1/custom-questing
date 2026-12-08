@@ -1,0 +1,28 @@
+{
+  "title": "Crystal brew spell",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_035"
+  ],
+  "description": "Basic gold nether tower build wind upgrade portal bridge deep animal water a water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

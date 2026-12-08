@@ -1,0 +1,33 @@
+{
+  "title": "Spell for",
+  "icon": "minecraft:book",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_003"
+  ],
+  "description": "Advanced explore nether enchant nether tower storage enchant grow village dig engine village enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 13
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

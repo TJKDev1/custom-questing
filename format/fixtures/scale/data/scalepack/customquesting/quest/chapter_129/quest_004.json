@@ -1,0 +1,23 @@
+{
+  "title": "Rune dragon rune animal",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_129/quest_002"
+  ],
+  "description": "Tame collect ancient crop trade deep water rune river spell river forest for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 48
+    }
+  ]
+}

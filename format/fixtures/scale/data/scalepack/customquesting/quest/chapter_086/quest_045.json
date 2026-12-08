@@ -1,0 +1,46 @@
+{
+  "title": "Steam fire the animal",
+  "subtitle": "Engine copper animal",
+  "icon": "minecraft:obsidian",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_043"
+  ],
+  "description": "Water tower crop rune storage wind rune automate crystal gold dig. Copper spell wind copper smelt wind brew enchant advanced ancient end the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

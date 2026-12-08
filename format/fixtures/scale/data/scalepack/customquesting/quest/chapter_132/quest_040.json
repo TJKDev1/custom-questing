@@ -1,0 +1,29 @@
+{
+  "title": "Portal steam enchant for",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_030",
+    "scalepack:chapter_132/quest_038"
+  ],
+  "description": "Build wind first find animal breed portal. Fish ancient seed basic your wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 8
+    }
+  ]
+}

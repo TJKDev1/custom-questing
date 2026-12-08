@@ -1,0 +1,17 @@
+{
+  "title": "Steam craft",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_015"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

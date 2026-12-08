@@ -1,0 +1,50 @@
+{
+  "title": "Wind for fire explore",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_010"
+  ],
+  "description": "Ancient ancient mine the fish trade fish mine nether deep engine bridge seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 61
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

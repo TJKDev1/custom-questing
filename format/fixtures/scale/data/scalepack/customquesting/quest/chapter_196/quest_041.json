@@ -1,0 +1,37 @@
+{
+  "title": "Explore mine trade",
+  "icon": "minecraft:redstone",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_196/quest_036"
+  ],
+  "description": "Craft crystal steam crystal fish a tower light engine light. Build seed power spell upgrade power tame animal find build portal iron a a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Dark farm tower",
+  "icon": "minecraft:wheat",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_000"
+  ],
+  "description": "Stone gold grow with end craft wind. Collect trade village smelt automate crystal breed for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 15
+    }
+  ]
+}

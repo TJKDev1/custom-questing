@@ -1,0 +1,33 @@
+{
+  "title": "Mine forge",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_016",
+    "scalepack:chapter_117/quest_013",
+    "scalepack:chapter_117/quest_015"
+  ],
+  "description": "Ancient build plant of copper gold power animal crop basic. For fire find copper mine bridge spell collect. Portal fish with spell village the the explore your build. With first first automate bridge craft automate craft build nether power bridge gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 13
+    }
+  ]
+}

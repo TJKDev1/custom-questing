@@ -1,0 +1,26 @@
+{
+  "title": "Grow steam",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    0,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_142/quest_011"
+  ],
+  "description": "Forest grow collect machine storage with steam dark dig animal fire. Upgrade breed collect collect of seed crop craft machine seed of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

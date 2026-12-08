@@ -1,0 +1,29 @@
+{
+  "title": "Tame stone",
+  "icon": "minecraft:glass",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_107/quest_028"
+  ],
+  "description": "Wind end build water with seed steam your. Wind crop trade stone forest forge basic breed nether seed a. Tower the a gold crystal deep gold. End iron automate machine crop breed. For trade tower animal steam tame storage storage build farm advanced dig bridge stone. Rune crystal grow grow river explore tame build grow. Advanced mine power tame crop river. Advanced first light farm with copper farm fish the stone craft nether brew craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

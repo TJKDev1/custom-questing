@@ -1,0 +1,33 @@
+{
+  "title": "Crystal craft animal of",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_046/quest_002"
+  ],
+  "description": "Brew storage of gold storage seed machine crop stone. Forest explore find engine forest fish grow brew smelt farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 12
+    }
+  ]
+}

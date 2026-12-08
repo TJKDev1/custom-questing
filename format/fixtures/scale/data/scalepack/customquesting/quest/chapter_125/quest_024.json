@@ -1,0 +1,41 @@
+{
+  "title": "Collect nether fire",
+  "subtitle": "River advanced enchant grow",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_125/quest_020"
+  ],
+  "visibility": "locked",
+  "description": "Collect rune power basic wind crop storage water dark iron first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      }
+    }
+  ]
+}

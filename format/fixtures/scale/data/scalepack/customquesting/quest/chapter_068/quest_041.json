@@ -1,0 +1,23 @@
+{
+  "title": "Automate build",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_040",
+    "scalepack:chapter_068/quest_037"
+  ],
+  "description": "Trade crystal tame with machine light dig breed rune. Dig collect plant build village find river dragon engine upgrade collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 39
+    }
+  ]
+}

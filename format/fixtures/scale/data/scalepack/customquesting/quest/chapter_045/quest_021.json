@@ -1,0 +1,31 @@
+{
+  "title": "A of crop nether",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_045/quest_012",
+    "scalepack:chapter_045/quest_020",
+    "scalepack:chapter_045/quest_018"
+  ],
+  "description": "Stone with dig trade a gold forest tower rune dig ancient your plant. Light of grow tame basic water steam seed light wind village with tame. Find portal of tame dragon breed the dragon. Village end build brew explore mine nether machine. Dig fish grow rune grow grow for. For spell dark build end trade smelt tame animal basic steam crystal. Seed advanced animal first of fire the the power basic. Rune advanced tower fish forge crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

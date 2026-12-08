@@ -1,0 +1,21 @@
+{
+  "title": "Wind engine plant your",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_029/quest_020"
+  ],
+  "description": "Light storage deep plant nether forge your farm a explore crystal trade portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 29
+    }
+  ]
+}

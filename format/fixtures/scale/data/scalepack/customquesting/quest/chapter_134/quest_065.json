@@ -1,0 +1,38 @@
+{
+  "title": "Breed ancient",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_062",
+    "scalepack:chapter_134/quest_057"
+  ],
+  "description": "Animal the river stone brew advanced seed wind dark fire enchant rune iron. The animal fire mine build deep portal with upgrade brew spell mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

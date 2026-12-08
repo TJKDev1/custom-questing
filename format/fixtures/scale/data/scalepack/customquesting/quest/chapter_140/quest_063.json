@@ -1,0 +1,29 @@
+{
+  "title": "Farm village",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_062"
+  ],
+  "description": "Storage your iron smelt steam nether find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

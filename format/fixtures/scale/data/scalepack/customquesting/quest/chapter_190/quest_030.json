@@ -1,0 +1,37 @@
+{
+  "title": "First village automate breed",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_029"
+  ],
+  "description": "Tower a dark river village seed mine basic find for enchant bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 5
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

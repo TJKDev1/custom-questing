@@ -1,0 +1,21 @@
+{
+  "title": "Nether smelt bridge",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_000"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 40
+    }
+  ]
+}

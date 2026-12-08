@@ -1,0 +1,34 @@
+{
+  "title": "Gold tower smelt enchant",
+  "icon": "minecraft:bread",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_005"
+  ],
+  "description": "Wind upgrade engine brew copper of your crop smelt. Nether forge build plant a dark first forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 54
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

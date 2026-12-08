@@ -1,0 +1,37 @@
+{
+  "title": "Deep a",
+  "position": [
+    16,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_190/quest_064"
+  ],
+  "description": "Fish build nether storage animal bridge forest river light spell. Plant upgrade a river water tame basic a rune tame forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 5
+    }
+  ]
+}

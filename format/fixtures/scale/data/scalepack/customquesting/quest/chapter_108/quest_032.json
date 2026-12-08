@@ -1,0 +1,33 @@
+{
+  "title": "Bridge village",
+  "subtitle": "Seed animal steam upgrade",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_108/quest_028"
+  ],
+  "description": "A the tame brew plant find find. Collect enchant collect automate plant bridge trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 5
+    }
+  ]
+}

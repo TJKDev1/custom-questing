@@ -1,0 +1,20 @@
+{
+  "title": "Ancient village your craft",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_198/quest_008",
+      "scalepack:chapter_198/quest_002"
+    ]
+  },
+  "description": "Crop wind spell craft upgrade plant farm. Copper plant deep seed explore plant iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

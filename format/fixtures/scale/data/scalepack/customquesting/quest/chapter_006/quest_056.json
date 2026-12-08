@@ -1,0 +1,36 @@
+{
+  "title": "Collect fish basic",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_055"
+  ],
+  "description": "End light seed crystal the brew automate tower steam farm seed. Grow breed the dig with crystal fish copper light basic tower engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 52
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 3
+    }
+  ]
+}

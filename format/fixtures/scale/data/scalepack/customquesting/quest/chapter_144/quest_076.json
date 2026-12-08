@@ -1,0 +1,31 @@
+{
+  "title": "Engine portal",
+  "subtitle": "Engine build for gold iron",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_072"
+  ],
+  "description": "Your forest forest brew tame trade farm fire plant light. Breed brew wind build dragon nether dark crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ],
+  "optional": true
+}

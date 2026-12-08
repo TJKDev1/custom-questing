@@ -1,0 +1,38 @@
+{
+  "title": "Dig plant animal forge",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_006",
+    "scalepack:chapter_012/quest_002",
+    "scalepack:chapter_012/quest_001"
+  ],
+  "description": "End wind stone spell brew mine seed collect fire collect. Dark your iron deep crop advanced crop plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

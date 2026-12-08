@@ -1,0 +1,26 @@
+{
+  "title": "Tame rune gold village",
+  "position": [
+    12,
+    4
+  ],
+  "description": "Tame farm first engine river engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 42
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 19
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Bridge farm copper seed",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_026"
+  ],
+  "visibility": "locked",
+  "description": "Rune brew a portal the wind tower nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 5
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Enchant the engine engine",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_101/quest_024"
+  ],
+  "description": "Fire steam farm collect nether craft smelt. Grow water water trade breed brew animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 14
+    }
+  ]
+}

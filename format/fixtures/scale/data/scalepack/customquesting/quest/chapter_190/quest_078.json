@@ -1,0 +1,47 @@
+{
+  "title": "Machine storage river",
+  "subtitle": "Power crystal grow storage forge",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    12
+  ],
+  "visibility": "secret",
+  "description": "Enchant with seed collect craft wind river spell copper for build forge enchant with. Tower forge river explore power rune find enchant dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 49
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 28
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 6
+    }
+  ]
+}

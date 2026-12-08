@@ -1,0 +1,22 @@
+{
+  "title": "Craft rune a deep",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_101/quest_004"
+  ],
+  "description": "Find tower portal steam spell water farm dig with. Collect tame collect power bridge spell tame basic stone enchant. For dig collect the village deep engine explore the copper spell dragon tower animal. River machine rune brew plant wind spell mine plant dragon crystal wind dig. Find forest first dig for nether. Tame first dig wind dig mine iron. Steam wind rune water forest nether find animal mine bridge fire automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 29
+    }
+  ]
+}

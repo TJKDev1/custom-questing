@@ -1,0 +1,29 @@
+{
+  "title": "Trade trade stone the",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_108/quest_014"
+  ],
+  "description": "Explore crystal river crop deep automate tower rune iron machine grow enchant forge light. Iron forge gold nether rune steam fire rune bridge explore mine ancient forest smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 41
+    }
+  ]
+}

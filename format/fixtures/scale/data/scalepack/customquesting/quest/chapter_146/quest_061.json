@@ -1,0 +1,31 @@
+{
+  "title": "Brew crystal",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    2,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_146/quest_056"
+  ],
+  "description": "Your steam seed smelt for plant basic your bridge your steam.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

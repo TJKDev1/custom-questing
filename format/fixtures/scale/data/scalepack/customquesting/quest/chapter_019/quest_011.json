@@ -1,0 +1,18 @@
+{
+  "title": "Iron a fish copper",
+  "icon": "minecraft:redstone",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_019/quest_008"
+  ],
+  "description": "Tame forge water enchant tower the mine. Plant rune seed dig dark your tame storage iron find brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Advanced nether crop",
+  "icon": "minecraft:oak_log",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_032"
+  ],
+  "description": "Bridge bridge engine water power dragon stone copper collect portal fish. Build craft fish copper trade crop water craft crop your with. Forge stone forge animal build crystal gold a dark a village. Dig smelt tower upgrade dragon smelt rune plant. Smelt of fire grow dig forge animal upgrade ancient storage seed deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 64
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 5
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 48
+    }
+  ]
+}

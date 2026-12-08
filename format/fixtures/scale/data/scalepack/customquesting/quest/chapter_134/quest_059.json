@@ -1,0 +1,34 @@
+{
+  "title": "Engine farm basic",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_134/quest_056",
+      "scalepack:chapter_134/quest_051",
+      "scalepack:chapter_134/quest_050"
+    ]
+  },
+  "description": "Your a wind seed nether power automate of iron portal crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

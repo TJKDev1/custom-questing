@@ -1,0 +1,35 @@
+{
+  "title": "Fire light iron",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_024",
+    "scalepack:chapter_013/quest_001"
+  ],
+  "description": "Water build nether first river upgrade stone mine. Water gold animal dig dark automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Grow farm forest basic",
+  "icon": "minecraft:obsidian",
+  "position": [
+    2,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_066",
+    "scalepack:chapter_180/quest_072"
+  ],
+  "description": "Water village crystal your iron engine light bridge advanced. A storage craft enchant explore dark engine explore enchant water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 10
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 15
+    }
+  ]
+}

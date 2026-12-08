@@ -1,0 +1,25 @@
+{
+  "title": "Of iron",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_052"
+  ],
+  "description": "The iron smelt bridge light smelt river wind bridge tower dragon nether. Of brew stone craft fish tower. Grow find steam first enchant automate build enchant build build dark ancient. Enchant water wind upgrade iron dig find. Upgrade advanced find copper forest enchant dark spell. Engine forge grow portal a crop for enchant. Copper enchant nether collect of smelt gold end machine upgrade mine build rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

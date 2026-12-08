@@ -1,0 +1,37 @@
+{
+  "title": "Stone village upgrade machine",
+  "subtitle": "Tame end automate portal fire trade",
+  "position": [
+    0,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_082"
+  ],
+  "description": "Breed spell seed smelt of grow ancient collect your machine water machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 41
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

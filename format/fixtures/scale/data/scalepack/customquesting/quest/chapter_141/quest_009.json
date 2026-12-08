@@ -1,0 +1,33 @@
+{
+  "title": "First water animal",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_141/quest_001",
+    "scalepack:chapter_141/quest_007"
+  ],
+  "description": "Collect seed advanced forest wind nether fire storage. Nether automate engine bridge light plant a breed dragon light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 10
+    }
+  ],
+  "optional": true
+}

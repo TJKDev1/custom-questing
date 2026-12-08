@@ -1,0 +1,32 @@
+{
+  "title": "Power automate",
+  "icon": "minecraft:redstone",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_136/quest_042"
+  ],
+  "description": "Farm dig advanced mine village forge. First nether stone mine river spell forge grow grow build build steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 8
+    }
+  ]
+}

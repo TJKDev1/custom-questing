@@ -1,0 +1,32 @@
+{
+  "title": "Plant storage gold smelt",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_043",
+    "scalepack:chapter_138/quest_040"
+  ],
+  "description": "Village crop for forest farm forge gold for portal iron tame breed ancient tower.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 24
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 28
+    }
+  ]
+}

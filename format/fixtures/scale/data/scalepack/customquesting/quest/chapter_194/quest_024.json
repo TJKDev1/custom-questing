@@ -1,0 +1,20 @@
+{
+  "title": "Grow deep storage craft",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_021"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 17
+    }
+  ]
+}

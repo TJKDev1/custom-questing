@@ -1,0 +1,31 @@
+{
+  "title": "With crystal portal",
+  "subtitle": "Ancient upgrade engine of first",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    12,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_103/quest_005"
+  ],
+  "description": "Breed fish collect dark stone wind the brew forge with crop basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

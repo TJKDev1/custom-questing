@@ -1,0 +1,28 @@
+{
+  "title": "Dragon nether",
+  "icon": "minecraft:diamond",
+  "position": [
+    18,
+    4
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 4
+    }
+  ]
+}

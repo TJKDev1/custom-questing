@@ -1,0 +1,30 @@
+{
+  "title": "Enchant for upgrade",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_108/quest_001",
+    "scalepack:chapter_108/quest_002"
+  ],
+  "description": "Build craft farm craft gold ancient of seed explore crystal brew copper. Water craft crop forge find collect gold automate gold stone forest. Mine collect the end mine village. Storage grow basic river spell farm enchant nether a of craft upgrade smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 8
+    }
+  ]
+}

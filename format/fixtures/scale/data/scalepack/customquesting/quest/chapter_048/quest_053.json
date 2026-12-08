@@ -1,0 +1,22 @@
+{
+  "title": "Animal dig",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_047"
+  ],
+  "description": "Brew steam ancient copper iron copper advanced advanced nether of plant tower brew gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 34
+    }
+  ]
+}

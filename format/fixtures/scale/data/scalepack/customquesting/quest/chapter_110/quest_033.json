@@ -1,0 +1,32 @@
+{
+  "title": "Tame end",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_032"
+  ],
+  "visibility": "secret",
+  "description": "River gold build craft enchant nether dark. Find brew basic rune first trade dark water crystal plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 7
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Stone animal wind crystal",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_051"
+  ],
+  "description": "Wind wind breed ancient forest basic advanced advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 37
+    }
+  ]
+}

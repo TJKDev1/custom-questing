@@ -1,0 +1,14 @@
+{
+  "title": "Wind upgrade storage steam",
+  "description": "Dragon gold machine collect enchant engine collect. Trade bridge fish the with dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 25
+    }
+  ]
+}

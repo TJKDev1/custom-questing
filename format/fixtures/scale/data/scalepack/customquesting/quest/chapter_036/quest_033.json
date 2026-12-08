@@ -1,0 +1,21 @@
+{
+  "title": "Automate build river",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_032"
+  ],
+  "description": "Water copper of spell crystal your wind deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 29
+    }
+  ]
+}

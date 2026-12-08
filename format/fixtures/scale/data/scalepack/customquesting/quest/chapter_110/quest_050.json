@@ -1,0 +1,18 @@
+{
+  "title": "Power fire for",
+  "subtitle": "Craft build plant breed",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_048"
+  ],
+  "description": "Mine stone engine automate machine breed basic your your plant grow grow iron gold. Water fish collect crystal dark spell wind light mine trade engine storage grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

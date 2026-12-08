@@ -1,0 +1,27 @@
+{
+  "title": "Ancient automate dragon",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_021"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 15
+    }
+  ]
+}

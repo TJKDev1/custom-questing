@@ -1,0 +1,31 @@
+{
+  "title": "Explore iron storage",
+  "subtitle": "Storage fire with brew",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_018"
+  ],
+  "description": "Forge plant stone collect forest upgrade basic a crystal explore river tower end. Light crystal explore of crystal with engine forge river end the for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "The advanced portal",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_131/quest_010"
+  ],
+  "description": "Build explore machine crop fish enchant animal water grow. Seed explore steam light wind river smelt deep find smelt crop collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 6
+    }
+  ]
+}

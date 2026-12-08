@@ -1,0 +1,22 @@
+{
+  "title": "Of forge explore first",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_001",
+    "scalepack:chapter_060/quest_003"
+  ],
+  "description": "Your power engine end trade seed upgrade. Storage plant find copper water the water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

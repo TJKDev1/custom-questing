@@ -1,0 +1,32 @@
+{
+  "title": "Explore end a",
+  "subtitle": "Seed fish enchant wind fish",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_021",
+    "scalepack:chapter_102/quest_017"
+  ],
+  "description": "Collect crop tower automate build bridge smelt river machine the seed farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      }
+    }
+  ]
+}

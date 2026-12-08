@@ -1,0 +1,32 @@
+{
+  "title": "Rune fish",
+  "position": [
+    8,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_062/quest_000"
+  ],
+  "description": "Machine enchant breed basic tame smelt storage tame automate of seed bridge forest dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 3
+    }
+  ]
+}

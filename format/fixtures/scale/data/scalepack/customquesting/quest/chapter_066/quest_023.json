@@ -1,0 +1,29 @@
+{
+  "title": "Your fire copper",
+  "icon": "minecraft:book",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_019"
+  ],
+  "description": "Find power copper fire light village build rune for village. Dig smelt dragon enchant enchant tower river with light ancient tower fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Explore machine for",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_019"
+  ],
+  "description": "Plant village water brew steam end tame mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 4
+    }
+  ]
+}

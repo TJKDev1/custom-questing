@@ -1,0 +1,31 @@
+{
+  "title": "Gold rune machine",
+  "subtitle": "Dragon your animal a enchant water",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_044"
+  ],
+  "visibility": "locked",
+  "description": "Upgrade seed storage seed machine brew automate mine breed breed first fish nether fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

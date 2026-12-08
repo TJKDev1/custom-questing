@@ -1,0 +1,28 @@
+{
+  "title": "Basic tame crop",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_070"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Machine iron basic copper",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_074/quest_007",
+      "scalepack:chapter_074/quest_005"
+    ]
+  },
+  "description": "Grow dragon enchant fire steam forge find find brew animal crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 9
+    }
+  ]
+}

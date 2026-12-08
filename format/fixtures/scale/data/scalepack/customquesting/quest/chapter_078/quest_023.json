@@ -1,0 +1,33 @@
+{
+  "title": "Steam forge the automate",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_022"
+  ],
+  "description": "Farm deep wind brew dark advanced fire crop. Storage build build gold build nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

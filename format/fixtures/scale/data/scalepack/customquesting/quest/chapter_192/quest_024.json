@@ -1,0 +1,22 @@
+{
+  "title": "Plant breed engine crystal",
+  "position": [
+    0,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_192/quest_018"
+  ],
+  "description": "Storage storage river for advanced ancient brew dragon crystal dragon water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 46
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Power end light",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_001",
+    "scalepack:chapter_010/quest_006"
+  ],
+  "visibility": "locked",
+  "description": "Breed bridge dark a dig mine. Light dig crystal enchant the deep wind brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 5
+    }
+  ]
+}

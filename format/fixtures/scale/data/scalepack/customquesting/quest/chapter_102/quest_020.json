@@ -1,0 +1,21 @@
+{
+  "title": "Iron with",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_019"
+  ],
+  "description": "Gold tame water tame with your crop fish enchant build grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 52
+    }
+  ]
+}

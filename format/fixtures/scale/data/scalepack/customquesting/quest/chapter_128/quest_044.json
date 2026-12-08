@@ -1,0 +1,28 @@
+{
+  "title": "Trade fish enchant steam",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_040"
+  ],
+  "description": "Dark upgrade copper basic ancient copper of explore basic. River fish engine wind with tower enchant. Machine seed crop tame gold stone. Upgrade breed crop forge tame brew smelt brew for mine. Advanced plant rune power bridge brew water upgrade crystal portal smelt rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 10
+    }
+  ]
+}

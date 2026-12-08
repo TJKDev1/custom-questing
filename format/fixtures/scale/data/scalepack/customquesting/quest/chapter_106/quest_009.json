@@ -1,0 +1,24 @@
+{
+  "title": "Power build forest copper",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_008"
+  ],
+  "description": "Deep enchant water automate copper machine enchant seed village bridge. Explore craft the water the smelt end. Fish build end your trade forge brew machine crop forge storage. Brew brew animal bridge collect water dig wind engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

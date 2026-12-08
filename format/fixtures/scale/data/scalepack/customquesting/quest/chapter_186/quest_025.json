@@ -1,0 +1,31 @@
+{
+  "title": "Farm mine dark animal",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_022",
+    "scalepack:chapter_186/quest_023"
+  ],
+  "description": "Steam nether a advanced a crystal breed for brew water fish trade. Trade rune for engine portal first village dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 45
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 5
+    }
+  ]
+}

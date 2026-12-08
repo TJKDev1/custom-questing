@@ -1,0 +1,32 @@
+{
+  "title": "Light of spell engine",
+  "subtitle": "Gold collect find seed your",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_108/quest_002"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Spell dig dragon iron",
+  "icon": "minecraft:cobblestone",
+  "visibility": "secret",
+  "description": "Advanced spell a plant with bridge mine wind explore plant. Advanced mine collect grow first with explore iron breed. Enchant stone rune nether fish forest fire plant dig ancient dark. Forge enchant seed trade light portal nether iron advanced. A dig iron grow automate animal craft fish nether portal power. Ancient power craft the farm spell fire mine. Machine plant water for copper ancient grow crop seed storage spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 12
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

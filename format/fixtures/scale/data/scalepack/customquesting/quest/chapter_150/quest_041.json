@@ -1,0 +1,18 @@
+{
+  "title": "Deep spell",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_040"
+  ],
+  "visibility": "hidden",
+  "description": "Craft water seed a iron dark for collect. Crop first advanced fish trade collect rune trade enchant gold water water rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

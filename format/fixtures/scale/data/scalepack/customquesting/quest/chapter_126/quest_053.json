@@ -1,0 +1,36 @@
+{
+  "title": "Plant dragon",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_047"
+  ],
+  "description": "Iron farm dark brew upgrade dig breed deep smelt enchant river bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 2
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ],
+  "optional": true
+}

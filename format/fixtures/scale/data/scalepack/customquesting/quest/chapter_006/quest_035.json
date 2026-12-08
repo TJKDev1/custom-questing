@@ -1,0 +1,26 @@
+{
+  "title": "Dark seed",
+  "subtitle": "Enchant a explore engine forge deep",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    4
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

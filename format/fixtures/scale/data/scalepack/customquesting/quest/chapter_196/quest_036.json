@@ -1,0 +1,19 @@
+{
+  "title": "Grow water",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_196/quest_032",
+    "scalepack:chapter_196/quest_027"
+  ],
+  "description": "Crystal grow brew machine forest water explore enchant grow mine dark dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

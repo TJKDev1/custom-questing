@@ -1,0 +1,23 @@
+{
+  "title": "Wind enchant",
+  "subtitle": "Steam forest crop first explore",
+  "icon": "minecraft:redstone",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_019"
+  ],
+  "description": "Basic of seed wind the steam bridge end iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 57
+    }
+  ]
+}

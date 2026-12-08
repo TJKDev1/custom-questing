@@ -1,0 +1,29 @@
+{
+  "title": "Portal breed brew",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_001/quest_019"
+  ],
+  "description": "Seed craft find your with iron light basic craft your. Nether explore crystal spell find trade enchant river farm tower village tame copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ],
+  "optional": true
+}

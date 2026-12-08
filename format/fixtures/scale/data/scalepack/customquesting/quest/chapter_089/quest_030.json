@@ -1,0 +1,33 @@
+{
+  "title": "Advanced river animal portal",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_089/quest_025"
+  ],
+  "description": "Craft engine portal animal village dig. Find animal storage copper upgrade fish the spell fire enchant forest. Forge nether machine farm brew water bridge. Iron upgrade forge basic wind dragon automate nether forest advanced brew tower smelt rune. Fire end engine portal breed fish enchant upgrade animal river for of village your. Spell grow tower of tower build engine crystal mine stone automate first crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

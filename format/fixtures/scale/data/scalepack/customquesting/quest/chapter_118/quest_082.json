@@ -1,0 +1,29 @@
+{
+  "title": "River smelt upgrade",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    12
+  ],
+  "visibility": "secret",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 11
+    }
+  ]
+}

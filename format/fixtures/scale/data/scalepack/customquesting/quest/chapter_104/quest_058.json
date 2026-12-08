@@ -1,0 +1,22 @@
+{
+  "title": "Build find seed",
+  "subtitle": "Fire wind farm ancient",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_053"
+  ],
+  "description": "Ancient dig forest water bridge of the spell enchant your brew basic light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 24
+    }
+  ]
+}

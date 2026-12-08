@@ -1,0 +1,38 @@
+{
+  "title": "Portal dark breed grow",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_019"
+  ],
+  "visibility": "hidden",
+  "description": "Stone forest automate bridge deep steam ancient tame dark dark dark deep rune machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 4
+    }
+  ]
+}

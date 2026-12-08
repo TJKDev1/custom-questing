@@ -1,0 +1,33 @@
+{
+  "title": "Collect enchant",
+  "subtitle": "Forge tame breed",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_013/quest_007",
+    "scalepack:chapter_013/quest_006",
+    "scalepack:chapter_013/quest_002"
+  ],
+  "description": "Ancient steam first explore forge light stone dig grow.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

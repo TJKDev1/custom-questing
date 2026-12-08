@@ -1,0 +1,37 @@
+{
+  "title": "Village engine animal crop",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_048"
+  ],
+  "description": "Crop deep nether spell end advanced light craft mine for dig upgrade. Find with automate village dragon farm stone upgrade with plant mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 8
+    }
+  ]
+}

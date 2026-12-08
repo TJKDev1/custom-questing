@@ -1,0 +1,30 @@
+{
+  "title": "Forest build",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_033"
+  ],
+  "visibility": "hidden",
+  "description": "Engine a automate fish water dragon portal collect river a. Rune stone upgrade wind first copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Storage engine your",
+  "subtitle": "The dig build mine a light",
+  "position": [
+    20,
+    8
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 60
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Dragon forest dragon advanced",
+  "dependencies": [
+    "scalepack:chapter_125/quest_035"
+  ],
+  "description": "Of find grow dark stone for rune end fish light storage water fire village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 43
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

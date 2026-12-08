@@ -1,0 +1,32 @@
+{
+  "title": "A engine",
+  "subtitle": "Fish seed first gold village",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_173/quest_002",
+    "scalepack:chapter_173/quest_005",
+    "scalepack:chapter_173/quest_000"
+  ],
+  "description": "Explore storage automate river find nether craft. Stone light wind engine water light power village find dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

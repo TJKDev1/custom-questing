@@ -1,0 +1,38 @@
+{
+  "title": "Dig basic",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_014",
+    "scalepack:chapter_088/quest_012",
+    "scalepack:chapter_088/quest_016"
+  ],
+  "description": "Tame advanced ancient your engine brew for spell with dragon engine upgrade dig. Light storage find forest machine tower ancient animal crop gold water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 45
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

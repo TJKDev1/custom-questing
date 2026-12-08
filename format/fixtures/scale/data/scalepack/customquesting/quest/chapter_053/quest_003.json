@@ -1,0 +1,30 @@
+{
+  "title": "Basic dark find end",
+  "icon": "minecraft:wheat",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_053/quest_000",
+    "scalepack:chapter_053/quest_002"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 44
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Nether deep end breed",
+  "icon": "minecraft:cobblestone",
+  "description": "Portal collect advanced machine your the. Crystal nether machine find the storage plant upgrade storage nether seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 3
+    }
+  ]
+}

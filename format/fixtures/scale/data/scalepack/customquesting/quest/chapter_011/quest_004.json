@@ -1,0 +1,29 @@
+{
+  "title": "Copper plant craft",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_011/quest_001"
+  ],
+  "description": "Seed ancient trade dig plant mine iron trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

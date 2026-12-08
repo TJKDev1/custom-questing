@@ -1,0 +1,26 @@
+{
+  "title": "Spell first",
+  "subtitle": "Copper the tower first breed",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_075"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Of collect",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_077/quest_001"
+  ],
+  "description": "Trade brew with spell with end water with portal steam. Machine fire storage storage water dark engine engine nether forest dark spell machine ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 8
+    }
+  ]
+}

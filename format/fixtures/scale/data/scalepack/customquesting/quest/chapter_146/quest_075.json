@@ -1,0 +1,35 @@
+{
+  "title": "Plant copper",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    12
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_146/quest_071"
+  ],
+  "description": "Automate first bridge first iron wind collect automate copper. Dark the light plant seed of advanced trade build copper animal end stone brew. Light a copper a power dark a village enchant rune for end seed dragon. Plant copper first animal storage farm. Gold find advanced steam light iron enchant rune the copper breed deep water copper. Crystal power dig fire tower nether forge steam mine ancient of dragon plant. For build steam crop build deep crystal crystal brew tame spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 9
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 49
+    }
+  ]
+}

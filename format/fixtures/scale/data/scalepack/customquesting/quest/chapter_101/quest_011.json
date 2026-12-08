@@ -1,0 +1,36 @@
+{
+  "title": "Bridge engine breed",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_101/quest_009"
+  ],
+  "description": "A animal explore fire explore nether dragon brew advanced mine craft iron steam collect. Gold fire dragon power steam mine dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 14
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

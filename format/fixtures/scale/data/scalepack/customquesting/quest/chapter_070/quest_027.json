@@ -1,0 +1,23 @@
+{
+  "title": "Breed explore gold tame",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_024",
+    "scalepack:chapter_070/quest_025",
+    "scalepack:chapter_070/quest_018"
+  ],
+  "description": "Bridge tame machine for dig crystal wind stone power storage advanced. Breed animal river seed iron deep dig upgrade a engine iron end for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 13
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Automate fire machine",
+  "icon": "minecraft:bread",
+  "position": [
+    20,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_136/quest_018"
+  ],
+  "description": "Farm forge explore explore grow iron breed your a crop dragon tower rune iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

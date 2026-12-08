@@ -1,0 +1,14 @@
+{
+  "title": "The water your tame",
+  "position": [
+    10,
+    12
+  ],
+  "description": "Upgrade forest seed power advanced fire of crystal machine for. First gold first end gold power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

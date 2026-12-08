@@ -1,0 +1,46 @@
+{
+  "title": "Smelt basic find",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_059"
+  ],
+  "visibility": "hidden",
+  "description": "Dark stone portal steam deep stone storage grow nether animal upgrade upgrade ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 40
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 13
+    }
+  ],
+  "optional": true
+}

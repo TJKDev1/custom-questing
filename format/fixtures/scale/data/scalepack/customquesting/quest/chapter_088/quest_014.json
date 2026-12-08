@@ -1,0 +1,29 @@
+{
+  "title": "Advanced deep explore",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_008"
+  ],
+  "description": "First enchant mine a of build bridge breed. Dragon river storage grow build seed breed a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

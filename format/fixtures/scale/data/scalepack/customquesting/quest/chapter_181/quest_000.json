@@ -1,0 +1,23 @@
+{
+  "title": "Grow plant dark",
+  "dependencies": [
+    "scalepack:chapter_180/quest_082"
+  ],
+  "description": "Seed your grow storage forge your engine find stone stone grow tame for fire. Wind tower seed river animal spell trade light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 6
+    }
+  ]
+}

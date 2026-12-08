@@ -1,0 +1,33 @@
+{
+  "title": "Explore basic spell gold",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_015"
+  ],
+  "description": "Grow light explore animal trade deep iron fish animal dig craft find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

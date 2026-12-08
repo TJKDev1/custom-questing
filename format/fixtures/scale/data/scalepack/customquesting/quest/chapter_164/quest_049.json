@@ -1,0 +1,22 @@
+{
+  "title": "Ancient plant",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_046"
+  ],
+  "description": "Farm trade find plant bridge trade water power fire. Craft forest village portal breed of forge upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 13
+    }
+  ]
+}

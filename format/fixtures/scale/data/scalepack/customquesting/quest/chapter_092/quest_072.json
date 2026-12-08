@@ -1,0 +1,27 @@
+{
+  "title": "Light copper dragon grow",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    0,
+    12
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_092/quest_068",
+    "scalepack:chapter_092/quest_069"
+  ],
+  "description": "Farm basic forge fish power trade end end machine fish dark storage collect. Spell automate dig crop river for advanced power storage basic gold plant. Gold automate brew automate tower advanced storage nether ancient. Animal stone forge power engine iron light for automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

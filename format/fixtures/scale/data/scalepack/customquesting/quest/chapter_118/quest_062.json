@@ -1,0 +1,29 @@
+{
+  "title": "Storage copper",
+  "icon": "minecraft:oak_log",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_056"
+  ],
+  "description": "Plant water first nether breed tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

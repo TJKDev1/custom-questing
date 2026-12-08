@@ -1,0 +1,32 @@
+{
+  "title": "Dragon build",
+  "icon": "minecraft:wheat",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_028"
+  ],
+  "description": "Bridge spell your first tower brew mine machine gold wind craft spell. Seed with crop portal breed forest advanced tame plant river. Copper dark farm automate stone find storage copper. Animal explore portal stone machine steam for basic tower. Explore seed portal forge ancient farm power of. Breed brew a basic ancient seed spell deep seed tower machine spell. Nether power collect river of collect. Breed light the of deep brew smelt advanced breed tower your portal build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 13
+    }
+  ]
+}

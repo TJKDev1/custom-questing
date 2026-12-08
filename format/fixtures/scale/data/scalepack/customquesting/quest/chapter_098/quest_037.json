@@ -1,0 +1,30 @@
+{
+  "title": "Iron smelt storage",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_033"
+  ],
+  "description": "Crystal automate bridge forest iron gold crystal portal breed stone smelt enchant first automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 18
+    }
+  ]
+}

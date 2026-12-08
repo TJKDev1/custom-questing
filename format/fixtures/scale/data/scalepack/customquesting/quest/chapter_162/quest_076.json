@@ -1,0 +1,40 @@
+{
+  "title": "Craft gold iron",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_070"
+  ],
+  "description": "Forest a iron crop basic forge dark with forest river grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 15
+    }
+  ]
+}

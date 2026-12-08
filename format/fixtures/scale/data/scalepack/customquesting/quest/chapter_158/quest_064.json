@@ -1,0 +1,30 @@
+{
+  "title": "Plant engine seed",
+  "icon": "minecraft:glass",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_061"
+  ],
+  "description": "Machine the dragon upgrade rune light explore dig your. Portal iron dark dragon enchant end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

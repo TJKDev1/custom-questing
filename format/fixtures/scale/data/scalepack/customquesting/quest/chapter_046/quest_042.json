@@ -1,0 +1,29 @@
+{
+  "title": "Portal stone portal enchant",
+  "subtitle": "Farm crop animal bridge",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_037",
+    "scalepack:chapter_046/quest_034",
+    "scalepack:chapter_046/quest_035"
+  ],
+  "description": "Rune fire with engine river forest explore steam end breed. Your gold farm advanced engine automate dragon dark forest village for first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 55
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

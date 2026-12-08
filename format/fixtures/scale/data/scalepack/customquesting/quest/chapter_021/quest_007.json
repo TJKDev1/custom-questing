@@ -1,0 +1,30 @@
+{
+  "title": "Tower your brew advanced",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_021/quest_003",
+    "scalepack:chapter_021/quest_001"
+  ],
+  "description": "Enchant upgrade ancient gold engine first rune ancient spell collect farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

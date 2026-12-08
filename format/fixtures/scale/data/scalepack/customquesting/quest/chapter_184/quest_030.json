@@ -1,0 +1,42 @@
+{
+  "title": "Deep portal iron tower",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_024",
+    "scalepack:chapter_184/quest_025",
+    "scalepack:chapter_184/quest_027"
+  ],
+  "description": "Forge basic end power breed gold gold tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 13
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 3
+    }
+  ]
+}

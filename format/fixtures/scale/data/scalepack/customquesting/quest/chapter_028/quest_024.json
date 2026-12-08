@@ -1,0 +1,33 @@
+{
+  "title": "Ancient mine stone animal",
+  "subtitle": "Portal fish iron machine",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_018"
+  ],
+  "description": "Deep dig engine river trade grow enchant for end power storage. Farm smelt trade bridge mine end village steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 7
+    }
+  ]
+}

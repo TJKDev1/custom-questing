@@ -1,0 +1,27 @@
+{
+  "title": "Nether smelt seed",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_028"
+  ],
+  "description": "Grow crystal machine upgrade portal deep upgrade wind collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      }
+    }
+  ]
+}

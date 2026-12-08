@@ -1,0 +1,33 @@
+{
+  "title": "Enchant iron tame steam",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_045",
+    "scalepack:chapter_154/quest_041"
+  ],
+  "description": "Dragon for seed find collect dragon tame forest deep enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 10
+    }
+  ]
+}

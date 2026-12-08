@@ -1,0 +1,22 @@
+{
+  "title": "Village smelt brew gold",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_135/quest_011"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 60
+    }
+  ]
+}

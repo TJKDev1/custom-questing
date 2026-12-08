@@ -1,0 +1,27 @@
+{
+  "title": "Storage basic advanced",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_003"
+  ],
+  "description": "Craft tower animal machine basic dragon advanced brew with bridge brew collect with. Enchant find find crystal build a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 15
+    }
+  ]
+}

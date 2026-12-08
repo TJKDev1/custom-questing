@@ -1,0 +1,25 @@
+{
+  "title": "With ancient of",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_136/quest_033",
+    "scalepack:chapter_136/quest_034"
+  ],
+  "description": "River animal gold forest basic advanced advanced plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

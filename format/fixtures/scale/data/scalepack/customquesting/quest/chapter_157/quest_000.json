@@ -1,0 +1,17 @@
+{
+  "title": "Brew build trade dragon",
+  "dependencies": [
+    "scalepack:chapter_156/quest_061"
+  ],
+  "description": "Dark gold forest gold village mine rune end the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 14
+    }
+  ]
+}

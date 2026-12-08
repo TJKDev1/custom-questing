@@ -1,0 +1,42 @@
+{
+  "title": "Smelt a",
+  "subtitle": "Upgrade nether plant wind build",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_132/quest_011",
+      "scalepack:chapter_132/quest_010",
+      "scalepack:chapter_132/quest_017"
+    ]
+  },
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 4
+    }
+  ]
+}

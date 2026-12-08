@@ -1,0 +1,22 @@
+{
+  "title": "Craft a",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    2
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

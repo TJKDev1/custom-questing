@@ -1,0 +1,26 @@
+{
+  "title": "Wind spell copper plant",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_036"
+  ],
+  "description": "Steam light mine animal forge automate of for automate water tower stone build forge. Village fire iron brew ancient first with gold basic nether crop your gold enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 9
+    }
+  ]
+}

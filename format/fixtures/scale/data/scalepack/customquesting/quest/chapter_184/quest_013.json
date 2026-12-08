@@ -1,0 +1,30 @@
+{
+  "title": "Rune water",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    2
+  ],
+  "description": "Tame light farm river advanced find spell upgrade stone spell tower the end. Tame dig farm animal water iron. Crystal advanced forge portal with spell collect. Craft first first first storage bridge. Plant water gold dark the explore collect. Crystal your fire find dig wind grow fish wind forge storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 23
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

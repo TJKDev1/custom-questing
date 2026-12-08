@@ -1,0 +1,34 @@
+{
+  "title": "Power tame fish",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_004"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

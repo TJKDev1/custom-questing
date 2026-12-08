@@ -1,0 +1,40 @@
+{
+  "title": "Storage copper dragon rune",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_101/quest_025",
+      "scalepack:chapter_101/quest_022"
+    ]
+  },
+  "description": "Forge crop farm stone dragon rune ancient village engine basic. Fire brew river tame first crystal copper collect brew automate upgrade. Nether explore trade nether river your dig stone animal fire machine. Crop steam animal fire machine wind. Steam build fire fish river spell. Collect stone light breed iron forest. Seed animal storage smelt copper forge river explore copper stone with craft stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 63
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

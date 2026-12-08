@@ -1,0 +1,31 @@
+{
+  "title": "Upgrade find nether",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_056"
+  ],
+  "description": "Nether tower breed tower power build fire iron river. Fire water of animal brew your upgrade water.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 16
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 31
+    }
+  ]
+}

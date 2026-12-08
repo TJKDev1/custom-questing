@@ -1,0 +1,31 @@
+{
+  "title": "Ancient find machine rune",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_018/quest_009",
+      "scalepack:chapter_018/quest_003"
+    ]
+  },
+  "description": "Power rune tower fire tower steam ancient. Spell craft collect automate tower engine plant deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 15
+    }
+  ]
+}

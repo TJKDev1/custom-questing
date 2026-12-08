@@ -1,0 +1,31 @@
+{
+  "title": "Portal light river tower",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_000"
+  ],
+  "description": "Fire fire mine grow ancient iron of. Crop nether gold bridge breed forge fish collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Dig with",
+  "icon": "minecraft:glass",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_011"
+  ],
+  "description": "Machine copper build tame deep dragon spell storage river crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 11
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Explore first",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_042"
+  ],
+  "description": "Rune engine enchant power machine animal forge grow your farm dark bridge with. Plant smelt iron steam machine farm steam plant collect rune. Find brew gold of forest steam. Seed seed light end fish dig forest dark forest. Of upgrade find tame tame rune tower. First farm fish water light rune rune spell advanced spell seed. Portal machine trade tame mine advanced nether forest with. Of the bridge trade gold craft tower craft village the with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 49
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 5
+    }
+  ]
+}

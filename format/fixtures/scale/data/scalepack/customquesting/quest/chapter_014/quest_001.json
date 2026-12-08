@@ -1,0 +1,33 @@
+{
+  "title": "Explore gold",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_000"
+  ],
+  "description": "For explore rune breed ancient light portal water gold upgrade forge bridge your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 9
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

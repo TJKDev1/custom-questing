@@ -1,0 +1,30 @@
+{
+  "title": "Plant river",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_020"
+  ],
+  "visibility": "secret",
+  "description": "Grow plant upgrade end a end engine dig craft. Gold build of stone engine for steam steam copper collect tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ],
+  "optional": true
+}

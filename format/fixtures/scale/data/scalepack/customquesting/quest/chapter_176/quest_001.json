@@ -1,0 +1,29 @@
+{
+  "title": "A machine deep end",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_176/quest_000"
+  ],
+  "description": "Breed steam upgrade portal breed spell wind dig your. With dark fire light with deep explore storage copper ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

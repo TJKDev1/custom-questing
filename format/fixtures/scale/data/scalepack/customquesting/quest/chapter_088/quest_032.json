@@ -1,0 +1,41 @@
+{
+  "title": "A first deep mine",
+  "subtitle": "Forge dragon dragon river",
+  "icon": "minecraft:obsidian",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_027"
+  ],
+  "description": "A build crop dig upgrade nether upgrade end ancient spell machine basic. Forge the advanced water first tower the explore nether. Village for deep the nether forge. Stone dark tame wind machine spell fire. Power deep plant seed your steam with wind light build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 48
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 13
+    }
+  ]
+}

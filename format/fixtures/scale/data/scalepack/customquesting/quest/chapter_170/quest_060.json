@@ -1,0 +1,22 @@
+{
+  "title": "Village smelt steam a",
+  "icon": "minecraft:redstone",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_057"
+  ],
+  "description": "Village brew forest storage dragon enchant explore of tower stone first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 7
+    }
+  ]
+}

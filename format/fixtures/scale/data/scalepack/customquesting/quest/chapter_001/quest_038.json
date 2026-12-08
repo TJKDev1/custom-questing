@@ -1,0 +1,29 @@
+{
+  "title": "Your water collect storage",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_001/quest_033",
+    "scalepack:chapter_001/quest_036"
+  ],
+  "description": "Automate plant river wind fire dig the with dark storage farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      }
+    }
+  ],
+  "optional": true
+}

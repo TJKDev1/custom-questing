@@ -1,0 +1,22 @@
+{
+  "title": "Brew advanced build advanced",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_056"
+  ],
+  "description": "Engine enchant forge end tower seed with spell advanced wind seed tower deep engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 23
+    }
+  ]
+}

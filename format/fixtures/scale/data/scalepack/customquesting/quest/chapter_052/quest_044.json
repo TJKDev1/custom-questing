@@ -1,0 +1,28 @@
+{
+  "title": "Crop tame end",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_041"
+  ],
+  "description": "Smelt smelt with copper mine power village fish steam spell deep find rune. Portal tame rune farm farm ancient rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Stone the nether",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_001/quest_022",
+    "scalepack:chapter_001/quest_028",
+    "scalepack:chapter_001/quest_027"
+  ],
+  "description": "Craft tower tower wind your trade explore. Storage forge brew machine stone collect crystal for rune light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 10
+    }
+  ]
+}

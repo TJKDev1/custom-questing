@@ -1,0 +1,24 @@
+{
+  "title": "Ancient breed",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_049"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

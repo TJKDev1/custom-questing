@@ -1,0 +1,43 @@
+{
+  "title": "Mine enchant plant for",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_162/quest_012",
+      "scalepack:chapter_162/quest_014"
+    ]
+  },
+  "description": "Your collect grow dragon village your nether river trade engine animal copper. Animal a build basic mine upgrade enchant copper stone basic enchant collect a find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Nether the enchant",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_108/quest_002"
+  ],
+  "description": "Animal river fish fire of seed gold steam fish explore tame craft. Advanced automate explore forest your collect steam portal advanced portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Find tame tower dig",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_001"
+  ],
+  "description": "Ancient gold advanced dark upgrade power of spell basic power tower village. Upgrade river dark spell portal steam forge water village basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 56
+    }
+  ]
+}

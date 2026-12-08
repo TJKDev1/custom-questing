@@ -1,0 +1,33 @@
+{
+  "title": "Craft plant machine trade",
+  "icon": "minecraft:bread",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_007"
+  ],
+  "description": "Rune end craft copper power copper. Breed wind seed engine plant seed iron water end explore tower nether breed nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 42
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

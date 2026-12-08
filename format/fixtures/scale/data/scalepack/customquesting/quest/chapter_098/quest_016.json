@@ -1,0 +1,29 @@
+{
+  "title": "Engine machine upgrade",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_011"
+  ],
+  "description": "Tame forge smelt for animal crop wind river dig basic. With village wind deep power smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

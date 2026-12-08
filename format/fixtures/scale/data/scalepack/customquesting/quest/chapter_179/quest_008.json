@@ -1,0 +1,30 @@
+{
+  "title": "Find steam portal portal",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_179/quest_006"
+  ],
+  "description": "Gold upgrade collect power of power. Brew crop iron dig power engine crop power tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 31
+    }
+  ]
+}

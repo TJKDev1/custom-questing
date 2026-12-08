@@ -1,0 +1,18 @@
+{
+  "title": "Machine plant",
+  "icon": "minecraft:book",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_002"
+  ],
+  "description": "Farm tower fire of brew crop spell crystal rune dragon trade animal water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

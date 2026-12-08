@@ -1,0 +1,27 @@
+{
+  "title": "Fish copper",
+  "subtitle": "Collect fish grow engine iron nether",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_091/quest_030"
+  ],
+  "description": "Automate stone advanced forest the grow. Breed basic forest dig dark the enchant build enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

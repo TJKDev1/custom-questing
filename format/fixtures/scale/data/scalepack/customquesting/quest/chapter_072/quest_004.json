@@ -1,0 +1,26 @@
+{
+  "title": "Basic crystal",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_003"
+  ],
+  "description": "Smelt of automate dig nether wind the tame wind. Iron nether grow build steam plant. Machine wind bridge village storage rune your with dark copper automate engine. Portal breed bridge with stone first. Advanced copper explore mine brew village plant crystal deep tame steam storage. Engine forge build your trade steam first rune upgrade tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 24
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

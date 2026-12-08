@@ -1,0 +1,21 @@
+{
+  "title": "With collect fire forge",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_008"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 56
+    }
+  ]
+}

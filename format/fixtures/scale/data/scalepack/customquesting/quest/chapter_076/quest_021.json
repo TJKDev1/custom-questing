@@ -1,0 +1,28 @@
+{
+  "title": "Stone wind fish",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_019"
+  ],
+  "description": "Storage dark animal first mine breed river iron portal find copper tame breed farm. Seed automate farm stone upgrade village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

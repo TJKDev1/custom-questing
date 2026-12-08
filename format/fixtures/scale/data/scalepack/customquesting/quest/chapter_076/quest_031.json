@@ -1,0 +1,25 @@
+{
+  "title": "Gold village collect collect",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_025"
+  ],
+  "description": "Power tower rune tower fire farm with deep automate first explore dragon. The with build portal rune portal crop spell build machine fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

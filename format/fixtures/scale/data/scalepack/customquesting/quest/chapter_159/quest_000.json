@@ -1,0 +1,39 @@
+{
+  "title": "Of dig with",
+  "icon": "minecraft:obsidian",
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_158/quest_071"
+  ],
+  "visibility": "locked",
+  "description": "Plant dragon fire iron forest iron storage grow breed for copper. Dragon the with spell mine brew collect.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 26
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 3
+    }
+  ]
+}

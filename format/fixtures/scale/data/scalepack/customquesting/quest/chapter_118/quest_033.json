@@ -1,0 +1,33 @@
+{
+  "title": "Fire copper build",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_028",
+    "scalepack:chapter_074/quest_074"
+  ],
+  "description": "Stone ancient iron deep tower seed enchant dragon light. Grow forge stone first steam your advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 10
+    }
+  ]
+}

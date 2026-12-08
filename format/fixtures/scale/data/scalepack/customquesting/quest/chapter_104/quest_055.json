@@ -1,0 +1,24 @@
+{
+  "title": "Find engine collect",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    14,
+    8
+  ],
+  "description": "Fire forge collect bridge light dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 34
+    }
+  ],
+  "optional": true
+}

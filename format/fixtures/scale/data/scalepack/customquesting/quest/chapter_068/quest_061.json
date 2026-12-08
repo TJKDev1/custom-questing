@@ -1,0 +1,24 @@
+{
+  "title": "Seed dragon",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_052",
+    "scalepack:chapter_068/quest_051"
+  ],
+  "visibility": "locked",
+  "description": "Wind craft dragon bridge light fire river water. Power fire deep plant spell dark gold forest craft crop dark. Grow copper deep enchant collect brew tower deep grow bridge forest nether plant iron. Nether grow upgrade farm for first river find plant. Trade crystal advanced copper iron crop portal of forge first crop mine deep end. A spell dark tame iron end copper iron enchant automate seed your rune. Spell storage light crystal crystal plant for explore. Enchant animal smelt deep water storage engine basic fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 20
+    }
+  ]
+}

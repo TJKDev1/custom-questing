@@ -1,0 +1,37 @@
+{
+  "title": "Farm a",
+  "icon": "minecraft:furnace",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_068"
+  ],
+  "description": "Brew advanced storage enchant breed explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 10
+    }
+  ]
+}

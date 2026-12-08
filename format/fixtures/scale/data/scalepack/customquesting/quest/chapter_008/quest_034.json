@@ -1,0 +1,31 @@
+{
+  "title": "Dark a farm",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_031",
+    "scalepack:chapter_008/quest_030",
+    "scalepack:chapter_008/quest_026"
+  ],
+  "description": "Farm a crop ancient upgrade of the copper advanced power. River dragon craft collect first breed. Stone bridge crop dragon bridge forge. Deep brew for smelt power dragon machine water spell plant. Animal craft dig upgrade automate ancient river stone rune automate trade deep advanced animal. Nether with upgrade automate grow mine mine dark dark. Build steam copper for a water spell light machine plant basic iron power. Fish power machine deep rune portal upgrade machine tower power forge smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

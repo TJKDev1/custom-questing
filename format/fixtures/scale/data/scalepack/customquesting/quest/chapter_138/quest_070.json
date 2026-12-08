@@ -1,0 +1,30 @@
+{
+  "title": "Spell build with trade",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_069"
+  ],
+  "description": "Wind build end village engine power iron crop smelt.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

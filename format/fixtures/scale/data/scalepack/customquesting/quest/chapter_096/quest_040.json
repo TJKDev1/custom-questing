@@ -1,0 +1,30 @@
+{
+  "title": "Nether craft dark forge",
+  "icon": "minecraft:book",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_034"
+  ],
+  "visibility": "secret",
+  "description": "Forest bridge upgrade brew gold build find with dig brew forge explore steam light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

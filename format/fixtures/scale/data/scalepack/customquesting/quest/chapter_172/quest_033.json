@@ -1,0 +1,40 @@
+{
+  "title": "Iron first machine",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_031"
+  ],
+  "description": "Power farm explore dig upgrade breed fire mine trade basic. Fish crystal find basic storage crystal craft for forest spell dragon fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Automate steam bridge ancient",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_053/quest_044",
+    "scalepack:chapter_053/quest_036"
+  ],
+  "description": "Upgrade power your craft forge mine tower mine ancient nether forge. Iron light dig collect crop breed find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

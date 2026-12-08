@@ -1,0 +1,28 @@
+{
+  "title": "Tower animal",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_139/quest_001"
+  ],
+  "description": "Brew for smelt storage with gold copper. Brew seed enchant explore advanced iron spell mine end bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Light dark collect enchant",
+  "icon": "minecraft:redstone",
+  "position": [
+    8,
+    12
+  ],
+  "description": "Dragon find crop craft fire seed first smelt. Automate farm dragon stone brew animal find with. Water water water basic iron ancient advanced. Grow water steam stone portal copper ancient storage collect bridge. Upgrade explore seed wind forge machine upgrade smelt mine spell animal stone. Fish dragon steam craft copper tower farm fish portal end forest iron engine. Breed fish grow ancient tame tame plant end trade explore animal dragon seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

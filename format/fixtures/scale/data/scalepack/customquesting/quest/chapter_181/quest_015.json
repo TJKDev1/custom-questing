@@ -1,0 +1,31 @@
+{
+  "title": "Storage river advanced gold",
+  "subtitle": "Gold iron crystal gold power of",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_181/quest_014"
+  ],
+  "description": "With steam smelt iron ancient deep collect storage smelt river end. Forest stone fish with basic upgrade breed smelt with a for fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ],
+  "optional": true
+}

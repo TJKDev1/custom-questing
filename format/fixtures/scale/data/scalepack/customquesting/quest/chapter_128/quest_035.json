@@ -1,0 +1,31 @@
+{
+  "title": "Breed build",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_030"
+  ],
+  "description": "Seed seed storage forest upgrade collect. Trade for dragon with tame dig storage trade basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 15
+    }
+  ]
+}

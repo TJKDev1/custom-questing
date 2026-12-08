@@ -1,0 +1,33 @@
+{
+  "title": "Breed dragon",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_017",
+    "scalepack:chapter_124/quest_021"
+  ],
+  "description": "Mine machine grow deep mine forest fish enchant iron craft. Mine enchant with collect breed deep for basic crop automate upgrade crystal for.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 16
+    }
+  ]
+}

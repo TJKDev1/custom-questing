@@ -1,0 +1,23 @@
+{
+  "title": "Gold deep deep forge",
+  "icon": "minecraft:redstone",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_034",
+    "scalepack:chapter_058/quest_029"
+  ],
+  "description": "Basic tame village tame iron copper tower forest machine dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 2
+    }
+  ]
+}

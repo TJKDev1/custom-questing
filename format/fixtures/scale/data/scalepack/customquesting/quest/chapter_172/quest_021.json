@@ -1,0 +1,19 @@
+{
+  "title": "Dragon machine dark",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_015",
+    "scalepack:chapter_172/quest_016",
+    "scalepack:chapter_161/quest_016"
+  ],
+  "description": "Build forest end with seed crystal engine light copper breed. Nether ancient animal dragon forge engine mine mine trade rune smelt craft deep end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

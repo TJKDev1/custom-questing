@@ -1,0 +1,34 @@
+{
+  "title": "Ancient village wind of",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_057",
+    "scalepack:chapter_018/quest_063"
+  ],
+  "description": "End gold wind enchant tame end breed dig storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 13
+    }
+  ]
+}

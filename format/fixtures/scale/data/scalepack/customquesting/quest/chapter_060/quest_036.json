@@ -1,0 +1,29 @@
+{
+  "title": "Smelt water mine",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_032"
+  ],
+  "description": "Dark crystal end the dark ancient engine brew collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

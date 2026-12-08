@@ -1,0 +1,41 @@
+{
+  "title": "Build trade",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_030/quest_030"
+  ],
+  "description": "Crystal dig storage tame rune engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 60
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 11
+    }
+  ]
+}

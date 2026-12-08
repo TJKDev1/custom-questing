@@ -1,0 +1,21 @@
+{
+  "title": "Collect dig tame power",
+  "position": [
+    0,
+    6
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 23
+    }
+  ]
+}

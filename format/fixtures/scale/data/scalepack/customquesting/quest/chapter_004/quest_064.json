@@ -1,0 +1,34 @@
+{
+  "title": "Portal advanced",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_063"
+  ],
+  "visibility": "locked",
+  "description": "Storage collect fish enchant the rune stone iron farm deep. For dig dragon craft build brew rune fire iron automate with advanced machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

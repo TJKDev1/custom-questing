@@ -1,0 +1,26 @@
+{
+  "title": "Smelt river",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    8
+  ],
+  "description": "Iron fire with first steam crystal for the for find wind fish upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

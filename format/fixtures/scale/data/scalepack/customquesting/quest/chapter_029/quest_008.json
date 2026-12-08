@@ -1,0 +1,22 @@
+{
+  "title": "Storage water plant the",
+  "icon": "minecraft:diamond",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_029/quest_004",
+    "scalepack:chapter_029/quest_003"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 6
+    }
+  ]
+}

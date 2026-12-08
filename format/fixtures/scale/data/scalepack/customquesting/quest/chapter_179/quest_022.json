@@ -1,0 +1,27 @@
+{
+  "title": "Village trade the forest",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_179/quest_017"
+  ],
+  "description": "Crop the advanced rune grow your end fish crop iron end. Deep bridge bridge smelt seed seed first farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 5
+    }
+  ]
+}

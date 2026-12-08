@@ -1,0 +1,34 @@
+{
+  "title": "Explore a",
+  "subtitle": "Ancient basic for river first",
+  "icon": "minecraft:obsidian",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_101/quest_014",
+    "scalepack:chapter_101/quest_017",
+    "scalepack:chapter_101/quest_019"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 14
+    }
+  ]
+}

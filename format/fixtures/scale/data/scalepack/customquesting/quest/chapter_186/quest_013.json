@@ -1,0 +1,37 @@
+{
+  "title": "Village water seed",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_009"
+  ],
+  "description": "Grow light fire seed find with craft spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

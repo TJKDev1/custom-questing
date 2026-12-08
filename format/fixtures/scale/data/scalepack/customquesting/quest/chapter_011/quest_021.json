@@ -1,0 +1,36 @@
+{
+  "title": "The collect enchant",
+  "subtitle": "River collect smelt with river",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_011/quest_014",
+    "scalepack:chapter_011/quest_018",
+    "scalepack:chapter_011/quest_013"
+  ],
+  "description": "Rune machine breed animal animal wind river farm. Automate village with trade crystal steam ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 11
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

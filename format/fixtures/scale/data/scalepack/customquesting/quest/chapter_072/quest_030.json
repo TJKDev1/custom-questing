@@ -1,0 +1,42 @@
+{
+  "title": "Forest breed ancient",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_027",
+    "scalepack:chapter_072/quest_021",
+    "scalepack:chapter_072/quest_028"
+  ],
+  "description": "Nether fire build rune power dragon rune deep crystal bridge advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 12
+    }
+  ],
+  "optional": true
+}

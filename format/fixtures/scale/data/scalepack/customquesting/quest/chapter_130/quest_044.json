@@ -1,0 +1,32 @@
+{
+  "title": "Crop storage steam automate",
+  "subtitle": "Animal dark crystal dragon enchant tame",
+  "icon": "minecraft:bread",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_130/quest_038"
+  ],
+  "description": "River breed rune for machine deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      }
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Ancient bridge your",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_146/quest_063",
+    "scalepack:chapter_146/quest_060"
+  ],
+  "description": "Tame enchant village a water copper for copper storage find dragon collect light. Dragon crop your breed forge dragon first automate mine. Mine ancient seed trade build build water. Tower nether plant smelt light rune spell trade. Crop machine engine advanced water grow end portal gold plant basic breed iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

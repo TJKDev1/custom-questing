@@ -1,0 +1,29 @@
+{
+  "title": "Nether deep with",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_041/quest_032"
+  ],
+  "description": "Engine spell animal river engine animal the deep explore stone upgrade crop. Craft nether collect light wind for ancient animal brew portal power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 18
+    }
+  ]
+}

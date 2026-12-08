@@ -1,0 +1,30 @@
+{
+  "title": "Fire nether",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_183/quest_001",
+    "scalepack:chapter_183/quest_000",
+    "scalepack:chapter_183/quest_003"
+  ],
+  "description": "Spell a upgrade dark mine nether with explore forge explore copper fish forest trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

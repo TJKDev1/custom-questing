@@ -1,0 +1,33 @@
+{
+  "title": "A dark explore grow",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_003",
+    "scalepack:chapter_074/quest_005"
+  ],
+  "description": "Steam breed dark forest power collect dark engine stone build automate power copper spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 9
+    }
+  ]
+}

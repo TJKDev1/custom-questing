@@ -1,0 +1,38 @@
+{
+  "title": "Wind automate crop find",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_083/quest_000"
+  ],
+  "description": "Machine craft your bridge enchant mine portal automate bridge enchant. Dragon your grow tame craft trade spell seed ancient explore animal deep river storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ],
+  "optional": true
+}

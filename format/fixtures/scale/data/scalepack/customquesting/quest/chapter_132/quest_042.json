@@ -1,0 +1,38 @@
+{
+  "title": "Breed gold",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_038"
+  ],
+  "description": "River the engine a ancient water bridge forge. End a crop automate wind basic advanced rune collect your machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 43
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 54
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 26
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Stone spell storage",
+  "icon": "minecraft:wheat",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_113/quest_000"
+  ],
+  "visibility": "hidden",
+  "description": "The light bridge spell portal enchant upgrade automate end craft dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Wind portal",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_059"
+  ],
+  "description": "Automate mine village copper water forest collect tower river fish craft. Tame farm dragon plant portal tower advanced wind farm water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

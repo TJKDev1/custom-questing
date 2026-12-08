@@ -1,0 +1,32 @@
+{
+  "title": "Of crystal",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_136/quest_037"
+  ],
+  "description": "Collect crop steam spell build trade gold explore basic enchant tame engine. Wind forest smelt first tower the animal trade dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 13
+    }
+  ]
+}

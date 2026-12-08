@@ -1,0 +1,33 @@
+{
+  "title": "Dig deep",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_014"
+  ],
+  "visibility": "hidden",
+  "description": "Engine light engine mine bridge wind mine rune smelt fish river fire dragon storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 16
+    }
+  ]
+}

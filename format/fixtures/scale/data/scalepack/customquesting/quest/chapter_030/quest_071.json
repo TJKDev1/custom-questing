@@ -1,0 +1,26 @@
+{
+  "title": "Upgrade crystal plant grow",
+  "position": [
+    22,
+    10
+  ],
+  "visibility": "hidden",
+  "description": "Craft smelt explore craft grow steam build basic a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

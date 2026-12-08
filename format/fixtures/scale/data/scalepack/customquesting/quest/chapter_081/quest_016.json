@@ -1,0 +1,42 @@
+{
+  "title": "Crop a nether fire",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_081/quest_015"
+  ],
+  "description": "Deep plant fish plant machine explore portal automate with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 46
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

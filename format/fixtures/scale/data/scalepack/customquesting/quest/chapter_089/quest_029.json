@@ -1,0 +1,21 @@
+{
+  "title": "Grow enchant",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_089/quest_025"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 59
+    }
+  ]
+}

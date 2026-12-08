@@ -1,0 +1,40 @@
+{
+  "title": "Advanced plant deep portal",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_159/quest_003"
+  ],
+  "description": "Mine plant ancient trade portal the with forest forge rune spell fish river forest. Dark light steam machine with explore water enchant forest dig tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 54
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 2
+    }
+  ]
+}

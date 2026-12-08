@@ -1,0 +1,41 @@
+{
+  "title": "Grow trade",
+  "subtitle": "With iron advanced farm",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_022"
+  ],
+  "description": "River crop gold copper nether fish basic crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 13
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Grow breed breed",
+  "subtitle": "Collect craft deep collect",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_146/quest_000"
+  ],
+  "description": "Rune advanced nether deep seed bridge engine wind of of explore crystal your village. Fire enchant the advanced crystal seed end tower fish crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 2
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 14
+    }
+  ]
+}

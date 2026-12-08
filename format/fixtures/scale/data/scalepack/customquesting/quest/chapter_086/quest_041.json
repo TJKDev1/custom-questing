@@ -1,0 +1,30 @@
+{
+  "title": "Mine steam portal machine",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_031",
+    "scalepack:chapter_086/quest_038"
+  ],
+  "description": "First first steam tower stone farm grow village collect a basic crop of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

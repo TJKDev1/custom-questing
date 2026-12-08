@@ -1,0 +1,38 @@
+{
+  "title": "Engine advanced advanced breed",
+  "icon": "minecraft:book",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_055",
+    "scalepack:chapter_070/quest_059"
+  ],
+  "description": "Smelt explore with collect deep upgrade advanced plant machine forest seed rune trade gold. Tame build brew light engine gold first breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 36
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

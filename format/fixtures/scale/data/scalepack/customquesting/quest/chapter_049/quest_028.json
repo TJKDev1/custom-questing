@@ -1,0 +1,26 @@
+{
+  "title": "Fire nether spell",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    4
+  ],
+  "description": "Gold river gold fire trade deep craft basic light power a trade machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

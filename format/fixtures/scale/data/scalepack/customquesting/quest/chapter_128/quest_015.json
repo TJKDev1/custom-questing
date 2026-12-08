@@ -1,0 +1,37 @@
+{
+  "title": "Tower deep dark",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_014"
+  ],
+  "description": "Dig brew breed farm end mine tame river steam farm water storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

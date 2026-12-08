@@ -1,0 +1,29 @@
+{
+  "title": "Trade upgrade of forest",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_010"
+  ],
+  "description": "Bridge build stone explore fire animal first breed craft mine ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 30
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 45
+    }
+  ]
+}

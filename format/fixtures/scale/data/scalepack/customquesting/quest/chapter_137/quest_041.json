@@ -1,0 +1,29 @@
+{
+  "title": "Water forest",
+  "icon": "minecraft:book",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_035"
+  ],
+  "description": "Farm tame advanced stone crop tower crystal tower stone machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

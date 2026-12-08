@@ -1,0 +1,33 @@
+{
+  "title": "Find iron basic first",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_183/quest_000"
+  ],
+  "description": "Forge dragon steam automate iron explore for bridge craft build a bridge power enchant. Farm forge upgrade craft advanced a basic mine river smelt craft gold bridge collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 3
+    }
+  ]
+}

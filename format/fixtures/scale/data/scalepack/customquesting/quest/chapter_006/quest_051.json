@@ -1,0 +1,34 @@
+{
+  "title": "River river",
+  "subtitle": "Light breed basic",
+  "icon": "minecraft:wheat",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_041",
+    "scalepack:chapter_006/quest_048"
+  ],
+  "description": "Ancient light crystal explore upgrade upgrade dragon power breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 16
+    }
+  ]
+}

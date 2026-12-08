@@ -1,0 +1,30 @@
+{
+  "title": "Build mine seed craft",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_143/quest_001"
+  ],
+  "visibility": "hidden",
+  "description": "Iron rune copper farm end end breed river automate light. Mine the power spell storage dragon craft dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 36
+    }
+  ]
+}

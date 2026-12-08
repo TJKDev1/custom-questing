@@ -1,0 +1,29 @@
+{
+  "title": "Crystal find",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_008"
+  ],
+  "description": "Dig crystal explore dig village dark. Grow machine animal steam water light water. A nether light automate trade farm automate enchant dragon dig dragon plant. Bridge water forge storage gold crystal bridge dragon. Upgrade engine plant automate nether power build portal fish your find bridge power fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

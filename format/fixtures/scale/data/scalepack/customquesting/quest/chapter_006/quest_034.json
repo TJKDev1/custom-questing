@@ -1,0 +1,29 @@
+{
+  "title": "Brew grow forge",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_029"
+  ],
+  "description": "Ancient village build build collect find storage forest river dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

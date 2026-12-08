@@ -1,0 +1,30 @@
+{
+  "title": "Light portal craft",
+  "subtitle": "Tower find seed",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_046"
+  ],
+  "visibility": "locked",
+  "description": "Ancient your gold grow with fish dragon dig machine deep farm wind. Animal forge tower farm forge upgrade a for automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

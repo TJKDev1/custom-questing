@@ -1,0 +1,34 @@
+{
+  "title": "Crop steam",
+  "subtitle": "Your rune storage enchant",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_161/quest_009"
+  ],
+  "description": "Gold storage first forge farm your mine.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 5
+    }
+  ]
+}

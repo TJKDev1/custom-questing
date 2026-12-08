@@ -1,0 +1,35 @@
+{
+  "title": "Wind machine upgrade animal",
+  "position": [
+    4,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_184/quest_000",
+      "scalepack:chapter_184/quest_001"
+    ]
+  },
+  "visibility": "hidden",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 2
+    }
+  ]
+}

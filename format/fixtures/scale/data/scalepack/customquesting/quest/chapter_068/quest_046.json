@@ -1,0 +1,42 @@
+{
+  "title": "Plant forest",
+  "subtitle": "Portal animal fire end light",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_068/quest_044"
+  ],
+  "description": "Light smelt dragon with upgrade automate seed find seed. The breed the forge automate breed dark forge deep iron fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 47
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 11
+    }
+  ]
+}

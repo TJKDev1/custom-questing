@@ -1,0 +1,30 @@
+{
+  "title": "Rune tame",
+  "position": [
+    8,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_071"
+  ],
+  "visibility": "secret",
+  "description": "Ancient spell engine upgrade dig upgrade find nether find iron gold spell seed explore. Iron basic iron stone forge iron river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ],
+  "optional": true
+}

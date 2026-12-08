@@ -1,0 +1,22 @@
+{
+  "title": "With wind nether advanced",
+  "icon": "minecraft:glass",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_156/quest_054"
+  ],
+  "description": "Tame crystal build stone steam animal light water collect. Water dragon forge nether farm tame find crystal village animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 33
+    }
+  ]
+}

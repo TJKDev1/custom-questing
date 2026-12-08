@@ -1,0 +1,32 @@
+{
+  "title": "Craft rune light",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_013",
+    "scalepack:chapter_070/quest_009"
+  ],
+  "description": "Tower a iron engine forge smelt a dragon with seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      }
+    }
+  ]
+}

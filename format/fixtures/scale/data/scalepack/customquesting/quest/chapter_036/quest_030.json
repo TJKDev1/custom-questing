@@ -1,0 +1,44 @@
+{
+  "title": "Water basic river plant",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_025"
+  ],
+  "description": "Animal basic portal the grow collect gold power collect upgrade upgrade build deep. Craft first dark basic rune a forest iron wind animal farm water explore. Steam spell iron nether explore bridge nether first. Farm trade storage water brew river collect trade machine bridge village. Dragon grow tower fire water dragon. Rune nether steam advanced of river steam. Forest forest smelt power ancient of bridge. Steam craft gold enchant crop of iron iron smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 12
+    }
+  ]
+}

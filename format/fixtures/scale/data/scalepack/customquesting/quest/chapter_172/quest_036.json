@@ -1,0 +1,23 @@
+{
+  "title": "End basic crop",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_172/quest_034"
+  ],
+  "description": "Explore light find advanced build plant find with dragon of grow water farm the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 7
+    }
+  ]
+}

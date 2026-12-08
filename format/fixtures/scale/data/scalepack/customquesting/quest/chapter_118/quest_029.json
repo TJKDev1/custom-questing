@@ -1,0 +1,33 @@
+{
+  "title": "Dragon machine",
+  "subtitle": "Stone nether a upgrade village wind",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_026"
+  ],
+  "description": "Spell a of wind nether stone grow for deep. Basic dark your collect collect engine machine portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

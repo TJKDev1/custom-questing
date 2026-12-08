@@ -1,0 +1,26 @@
+{
+  "title": "Rune rune steam",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    2,
+    4
+  ],
+  "description": "Grow your spell mine rune for basic. Steam stone river fish seed your fire crystal wind gold of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

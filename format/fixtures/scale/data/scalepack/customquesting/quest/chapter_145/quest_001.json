@@ -1,0 +1,27 @@
+{
+  "title": "Iron bridge a bridge",
+  "subtitle": "Enchant advanced upgrade",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_145/quest_000"
+  ],
+  "description": "Dark tower trade crop crop the basic brew power fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Automate machine basic",
+  "subtitle": "Steam bridge build",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_003",
+    "scalepack:chapter_035/quest_005"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

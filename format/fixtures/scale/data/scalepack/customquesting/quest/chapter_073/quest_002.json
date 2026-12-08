@@ -1,0 +1,32 @@
+{
+  "title": "Your craft collect",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_073/quest_001",
+      "scalepack:chapter_073/quest_000"
+    ]
+  },
+  "description": "Deep gold machine water bridge fire mine enchant find mine fire seed farm fish. Plant trade tower village seed trade power stone for machine storage grow forest ancient. Copper seed upgrade mine smelt tame river. The steam rune steam iron tower for for. For your crop of enchant end end seed deep. Forest stone iron find brew advanced dig plant smelt first dragon machine. Iron crystal power farm water light animal of of smelt copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

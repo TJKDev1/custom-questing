@@ -1,0 +1,26 @@
+{
+  "title": "Collect light fire fire",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_011"
+  ],
+  "visibility": "locked",
+  "description": "Nether power of stone fish gold machine tower with upgrade. River dig dark power first crystal grow bridge light crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

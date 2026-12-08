@@ -1,0 +1,26 @@
+{
+  "title": "Explore deep end rune",
+  "icon": "minecraft:obsidian",
+  "position": [
+    20,
+    8
+  ],
+  "description": "Stone rune breed enchant for steam automate river. Forge machine your explore spell machine crop gold grow enchant explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

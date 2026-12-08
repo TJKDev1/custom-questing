@@ -1,0 +1,41 @@
+{
+  "title": "Seed basic fish",
+  "position": [
+    8,
+    12
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_182/quest_066",
+    "scalepack:chapter_182/quest_073"
+  ],
+  "description": "Tame ancient stone automate water steam dig the end crop light automate forest. Wind forest trade automate tower find forest steam advanced breed. Wind nether smelt the deep stone animal wind. Nether basic steam with engine bridge first upgrade ancient storage power plant. Steam crystal tower grow first spell steam of brew your. End machine spell find gold iron. River brew with crystal storage gold copper portal deep explore. Village tame fire crop explore wind breed for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 11
+    }
+  ]
+}

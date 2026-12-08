@@ -1,0 +1,29 @@
+{
+  "title": "Smelt spell machine dragon",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_033"
+  ],
+  "description": "Machine of seed explore ancient with with grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "title": "For mine plant the",
+  "subtitle": "Tame craft seed nether iron the",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_176/quest_036",
+      "scalepack:chapter_176/quest_031",
+      "scalepack:chapter_176/quest_033"
+    ]
+  },
+  "description": "Brew rune explore mine trade dark light animal rune trade power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 30
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

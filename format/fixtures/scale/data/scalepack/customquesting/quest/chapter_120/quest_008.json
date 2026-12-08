@@ -1,0 +1,30 @@
+{
+  "title": "Explore dig advanced",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_120/quest_006"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

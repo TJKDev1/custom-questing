@@ -1,0 +1,22 @@
+{
+  "title": "Nether seed",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_018",
+    "scalepack:chapter_114/quest_021"
+  ],
+  "description": "Fire rune craft mine deep spell basic find forest copper dig the copper grow. Dark craft fish advanced copper grow nether steam explore find engine nether brew iron. Village advanced nether steam seed upgrade a power collect basic. Bridge iron light light for machine water. A grow crop storage village copper automate river. Deep tower build find dig deep. Advanced spell collect storage plant collect plant crystal bridge tower mine collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 2
+    }
+  ]
+}

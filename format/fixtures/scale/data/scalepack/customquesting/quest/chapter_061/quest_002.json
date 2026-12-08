@@ -1,0 +1,37 @@
+{
+  "title": "End animal",
+  "subtitle": "First craft fish",
+  "position": [
+    4,
+    0
+  ],
+  "description": "Tower steam stone stone for light build tower crystal tame plant build forest forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 36
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 8
+    }
+  ]
+}

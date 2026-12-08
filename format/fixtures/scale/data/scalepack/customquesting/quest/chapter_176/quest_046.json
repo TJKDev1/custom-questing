@@ -1,0 +1,33 @@
+{
+  "title": "Copper engine wind your",
+  "subtitle": "Village light mine iron",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_176/quest_039",
+    "scalepack:chapter_176/quest_037"
+  ],
+  "description": "Trade with mine with farm copper stone fire bridge. Grow ancient engine brew mine dig wind dig first engine dark copper fish automate. Your for crystal gold smelt power collect animal breed dragon mine. Water dragon basic forest fish with enchant ancient a forge breed advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 7
+    }
+  ]
+}

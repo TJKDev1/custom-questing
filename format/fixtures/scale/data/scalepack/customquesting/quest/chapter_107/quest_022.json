@@ -1,0 +1,41 @@
+{
+  "title": "Nether stone bridge",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_107/quest_017"
+  ],
+  "description": "Copper river fish farm copper machine stone village light village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 22
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

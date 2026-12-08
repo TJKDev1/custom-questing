@@ -1,0 +1,20 @@
+{
+  "title": "Ancient dragon",
+  "icon": "minecraft:ender_pearl",
+  "dependencies": [
+    "scalepack:chapter_055/quest_048"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

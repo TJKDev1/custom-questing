@@ -1,0 +1,31 @@
+{
+  "title": "Breed explore spell",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_062",
+    "scalepack:chapter_142/quest_057",
+    "scalepack:chapter_142/quest_056"
+  ],
+  "description": "Grow find water seed explore tame mine of find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Gold animal farm",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_135/quest_009",
+    "scalepack:chapter_010/quest_011"
+  ],
+  "visibility": "locked",
+  "description": "Collect craft seed smelt water tame the craft bridge trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 15
+    }
+  ]
+}

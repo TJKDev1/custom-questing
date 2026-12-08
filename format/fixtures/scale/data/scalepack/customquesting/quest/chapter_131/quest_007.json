@@ -1,0 +1,47 @@
+{
+  "title": "Automate explore portal",
+  "subtitle": "Dark copper craft basic",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_131/quest_005"
+  ],
+  "visibility": "locked",
+  "description": "Build seed tower smelt deep first steam steam nether gold upgrade forest engine. Forest spell plant copper storage your enchant trade portal light craft steam automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 16
+    }
+  ]
+}

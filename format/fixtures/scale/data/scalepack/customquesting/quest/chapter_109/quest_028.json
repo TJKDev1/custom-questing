@@ -1,0 +1,29 @@
+{
+  "title": "Wind your gold crystal",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    4
+  ],
+  "description": "Spell a explore of steam crop. Advanced forge collect breed plant iron seed a bridge forge tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 2
+    }
+  ]
+}

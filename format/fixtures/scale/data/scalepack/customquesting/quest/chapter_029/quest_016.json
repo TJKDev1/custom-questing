@@ -1,0 +1,37 @@
+{
+  "title": "Light fish",
+  "subtitle": "Animal village crystal deep forge",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_029/quest_013"
+  ],
+  "description": "Tower ancient village grow basic automate gold collect smelt fish dark dig deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 23
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 12
+    }
+  ]
+}

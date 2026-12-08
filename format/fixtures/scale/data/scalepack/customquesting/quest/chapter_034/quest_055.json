@@ -1,0 +1,29 @@
+{
+  "title": "Wind dragon basic enchant",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_050"
+  ],
+  "description": "Your storage with water storage crop brew tower seed. Ancient spell forge mine dragon fish engine light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

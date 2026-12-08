@@ -1,0 +1,30 @@
+{
+  "title": "Rune fire",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_107/quest_016"
+  ],
+  "description": "Copper forge spell machine advanced power mine find mine engine for trade machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 32
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 64
+    }
+  ]
+}

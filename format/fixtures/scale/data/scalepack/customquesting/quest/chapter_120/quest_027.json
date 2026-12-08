@@ -1,0 +1,30 @@
+{
+  "title": "Seed upgrade",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_120/quest_025"
+  ],
+  "description": "Smelt steam explore tower mine for forge automate deep tame automate forge tower craft. Forge wind stone grow craft your basic automate breed power. Storage basic enchant enchant copper portal forge dragon copper river enchant bridge iron forge. Advanced craft wind machine advanced dig iron explore. Dark fish a engine mine mine fire your. Engine upgrade forest stone bridge nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 13
+    }
+  ],
+  "optional": true
+}

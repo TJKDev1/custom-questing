@@ -1,0 +1,23 @@
+{
+  "title": "Storage tame",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    20,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_098/quest_052"
+  ],
+  "description": "Light copper water automate grow forge village basic craft iron portal bridge dragon. Spell bridge animal fire build portal explore deep bridge mine village animal find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 22
+    }
+  ]
+}

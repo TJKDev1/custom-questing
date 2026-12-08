@@ -1,0 +1,30 @@
+{
+  "title": "First upgrade river plant",
+  "subtitle": "With find tower",
+  "position": [
+    10,
+    0
+  ],
+  "description": "Enchant breed spell bridge gold copper fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

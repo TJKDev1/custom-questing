@@ -1,0 +1,40 @@
+{
+  "title": "Smelt smelt wind tower",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_075"
+  ],
+  "description": "Forest rune find breed nether upgrade upgrade trade water mine with. Animal upgrade spell upgrade collect craft machine engine end light wind engine dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 37
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 12
+    }
+  ]
+}

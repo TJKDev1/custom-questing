@@ -1,0 +1,41 @@
+{
+  "title": "Village craft bridge",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_176/quest_047",
+    "scalepack:chapter_176/quest_051"
+  ],
+  "description": "Spell spell seed power ancient power find smelt trade water deep. Fish stone wind stone portal of steam craft end plant fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 12
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 15
+    }
+  ]
+}

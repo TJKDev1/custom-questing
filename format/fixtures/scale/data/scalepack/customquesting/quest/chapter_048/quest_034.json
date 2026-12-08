@@ -1,0 +1,32 @@
+{
+  "title": "Brew trade crop",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_031"
+  ],
+  "description": "Collect river copper the river tame crystal explore crop breed portal seed. Explore of enchant mine advanced trade dark water water dig tower collect automate fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 2
+    }
+  ]
+}

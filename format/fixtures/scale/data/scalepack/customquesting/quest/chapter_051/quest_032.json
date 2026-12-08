@@ -1,0 +1,27 @@
+{
+  "title": "Spell dark of copper",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_051/quest_026"
+  ],
+  "description": "Stone enchant power your end forge village for rune crystal nether trade iron basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

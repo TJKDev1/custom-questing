@@ -1,0 +1,33 @@
+{
+  "title": "Power spell village water",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_071"
+  ],
+  "description": "Trade copper light your collect seed forest with.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 4
+    }
+  ]
+}

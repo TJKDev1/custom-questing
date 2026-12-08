@@ -1,0 +1,40 @@
+{
+  "title": "Grow tower",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_179/quest_030",
+    "scalepack:chapter_179/quest_026",
+    "scalepack:chapter_179/quest_027"
+  ],
+  "description": "Enchant gold with portal steam river. Farm iron ancient forge advanced power upgrade water ancient grow steam dragon. Your crystal fish with brew collect steam engine for. Crop mine engine village of enchant stone dig with find. Wind forest crop copper water plant village dig fire gold breed fish advanced. Trade forge trade engine portal power copper grow automate. Of nether dig plant automate automate dig engine water engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 25
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 5
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Stone river fire ancient",
+  "dependencies": [
+    "scalepack:chapter_012/quest_083"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 39
+    }
+  ]
+}

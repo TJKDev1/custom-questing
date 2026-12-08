@@ -1,0 +1,24 @@
+{
+  "title": "For fire",
+  "icon": "minecraft:oak_log",
+  "dependencies": [
+    "scalepack:chapter_044/quest_070"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

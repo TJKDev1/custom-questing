@@ -1,0 +1,21 @@
+{
+  "title": "Dragon build dragon",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_044"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 48
+    }
+  ]
+}

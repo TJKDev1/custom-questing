@@ -1,0 +1,42 @@
+{
+  "title": "A mine nether portal",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_001"
+  ],
+  "description": "Village brew build for dragon grow engine collect advanced breed. Enchant ancient rune first storage advanced of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 21
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

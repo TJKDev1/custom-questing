@@ -1,0 +1,18 @@
+{
+  "title": "Village machine machine crystal",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_000"
+  ],
+  "description": "Steam crop water farm crop river forge upgrade water. Smelt copper advanced river mine dark seed engine animal. Crystal spell nether bridge bridge deep dragon. Grow a mine copper engine crop a steam light gold collect rune smelt breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Dragon river plant trade",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_062"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 32
+    }
+  ]
+}

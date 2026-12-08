@@ -1,0 +1,18 @@
+{
+  "title": "Explore brew dig dig",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_136/quest_031"
+  ],
+  "description": "A crystal crop rune brew river stone crop fire collect. Grow copper dark bridge build your upgrade tower first gold find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

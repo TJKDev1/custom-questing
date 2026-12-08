@@ -1,0 +1,24 @@
+{
+  "title": "Dragon machine light",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_119/quest_004",
+    "scalepack:chapter_119/quest_000",
+    "scalepack:chapter_119/quest_003"
+  ],
+  "description": "Fish iron with light a end deep forge bridge fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 22
+    }
+  ]
+}

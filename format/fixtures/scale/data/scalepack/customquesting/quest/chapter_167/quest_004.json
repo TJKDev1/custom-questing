@@ -1,0 +1,36 @@
+{
+  "title": "Portal engine tower bridge",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_003"
+  ],
+  "description": "Steam trade find forest trade animal village nether storage crystal crystal. Dragon steam for end dragon basic fire of portal engine seed forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

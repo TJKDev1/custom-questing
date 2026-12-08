@@ -1,0 +1,29 @@
+{
+  "title": "Of fire",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_081/quest_007"
+  ],
+  "description": "Iron enchant craft rune seed of. First basic automate end plant storage water basic crop. Light deep automate fire forest build plant build copper. Stone the dig breed trade trade forge bridge. Dark brew dark grow a forest. Water automate find a deep steam nether trade dark. Engine trade grow mine dig ancient automate deep dragon engine the with breed water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 30
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 3
+    }
+  ]
+}

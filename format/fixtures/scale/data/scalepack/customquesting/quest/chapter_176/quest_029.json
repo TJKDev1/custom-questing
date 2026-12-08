@@ -1,0 +1,32 @@
+{
+  "title": "Tower breed explore",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_176/quest_025"
+  ],
+  "description": "Stone farm machine advanced dragon a water forest upgrade light a stone. Tame end find tower mine with craft fire trade tame of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 7
+    }
+  ]
+}

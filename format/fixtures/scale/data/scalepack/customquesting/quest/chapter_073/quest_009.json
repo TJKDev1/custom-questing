@@ -1,0 +1,22 @@
+{
+  "title": "Craft fish a",
+  "icon": "minecraft:bread",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_073/quest_008"
+  ],
+  "description": "Plant machine water river plant machine. Mine farm tame rune craft dig engine enchant plant farm iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 18
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Craft basic portal",
+  "subtitle": "Ancient engine crystal",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_025",
+    "scalepack:chapter_032/quest_020",
+    "scalepack:chapter_032/quest_021",
+    "scalepack:chapter_017/quest_010"
+  ],
+  "visibility": "secret",
+  "description": "Advanced portal gold of with portal crop. Brew steam mine rune gold end power with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 4
+    }
+  ]
+}

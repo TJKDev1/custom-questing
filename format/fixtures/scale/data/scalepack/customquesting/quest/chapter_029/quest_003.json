@@ -1,0 +1,35 @@
+{
+  "title": "Portal dark",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_029/quest_000"
+  ],
+  "description": "Water fish plant gold dig stone enchant dig collect mine breed ancient seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "River brew the",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_123/quest_000"
+  ],
+  "description": "Steam enchant for dragon crystal forge ancient stone deep light plant light dig brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 39
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 14
+    }
+  ]
+}

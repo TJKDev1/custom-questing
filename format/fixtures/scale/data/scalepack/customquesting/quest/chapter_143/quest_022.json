@@ -1,0 +1,38 @@
+{
+  "title": "Portal smelt",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_143/quest_014",
+    "scalepack:chapter_143/quest_019"
+  ],
+  "description": "Portal tame farm dig deep light mine farm basic collect explore the crop of. End automate plant plant forge stone village tame for light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 38
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

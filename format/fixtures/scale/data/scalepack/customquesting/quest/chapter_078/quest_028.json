@@ -1,0 +1,40 @@
+{
+  "title": "Craft tame rune",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_025"
+  ],
+  "description": "Machine find of breed brew water trade automate your copper basic. Mine with iron collect crystal spell animal automate rune power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Your craft craft",
+  "icon": "minecraft:book",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_054"
+  ],
+  "description": "Smelt engine of water the forest portal machine. Village crystal power iron automate ancient basic build machine smelt stone gold nether. Breed steam trade portal build seed fish upgrade water storage brew portal engine crop. Breed explore power explore dragon build dragon storage iron tame dig with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 15
+    }
+  ]
+}

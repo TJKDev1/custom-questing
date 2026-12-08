@@ -1,0 +1,29 @@
+{
+  "title": "Rune breed enchant",
+  "subtitle": "Machine seed forge steam copper",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_035/quest_010"
+  ],
+  "description": "Portal iron your forest tame upgrade spell a mine fire enchant advanced for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Crystal plant collect the",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    12
+  ],
+  "description": "End collect a tower storage end explore forge stone copper mine. Craft dig light stone with breed crystal machine forge of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 10
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      }
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

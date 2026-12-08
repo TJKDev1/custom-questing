@@ -1,0 +1,40 @@
+{
+  "title": "Mine craft engine tower",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_127/quest_013"
+  ],
+  "visibility": "locked",
+  "description": "Breed brew brew animal power end brew the power portal portal. Crystal gold explore river for river fish advanced seed breed nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 53
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 8
+    }
+  ]
+}

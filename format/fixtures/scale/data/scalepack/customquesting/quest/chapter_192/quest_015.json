@@ -1,0 +1,22 @@
+{
+  "title": "Spell dragon enchant advanced",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_013"
+  ],
+  "description": "Village forest forest storage forge grow smelt fire smelt with craft forest. Enchant plant machine breed first collect tame farm with ancient fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 53
+    }
+  ]
+}

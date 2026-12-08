@@ -1,0 +1,28 @@
+{
+  "title": "Fish river your rune",
+  "icon": "minecraft:furnace",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_026"
+  ],
+  "description": "Copper find ancient dragon water spell breed stone brew basic advanced ancient power basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 5
+    }
+  ]
+}

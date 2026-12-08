@@ -1,0 +1,30 @@
+{
+  "title": "Water fire dragon",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_042/quest_021"
+  ],
+  "description": "Grow deep spell dig smelt a engine build. Craft steam rune crop basic mine wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

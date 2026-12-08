@@ -1,0 +1,28 @@
+{
+  "title": "Ancient fish upgrade",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_017/quest_008",
+      "scalepack:chapter_017/quest_010"
+    ]
+  },
+  "description": "Automate engine with forge machine your explore deep collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

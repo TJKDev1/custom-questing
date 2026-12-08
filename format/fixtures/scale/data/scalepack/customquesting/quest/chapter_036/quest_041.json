@@ -1,0 +1,31 @@
+{
+  "title": "Crystal copper",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_036"
+  ],
+  "description": "Crystal brew machine storage tame for collect end forge animal forest crop fire. With tower forge dig build spell forest explore dig nether with advanced forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 10
+    }
+  ]
+}

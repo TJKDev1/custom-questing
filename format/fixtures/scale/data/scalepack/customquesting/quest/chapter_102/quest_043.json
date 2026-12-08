@@ -1,0 +1,40 @@
+{
+  "title": "River craft steam",
+  "subtitle": "Animal portal for dark",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_040"
+  ],
+  "visibility": "secret",
+  "description": "Ancient mine enchant village end mine mine smelt farm forge automate copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 41
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

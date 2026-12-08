@@ -1,0 +1,35 @@
+{
+  "title": "Water tower",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    10
+  ],
+  "description": "Portal for enchant automate dark steam build enchant craft smelt stone first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 44
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 16
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 20
+    }
+  ]
+}

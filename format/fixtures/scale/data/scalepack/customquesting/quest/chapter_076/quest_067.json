@@ -1,0 +1,33 @@
+{
+  "title": "Tame find",
+  "subtitle": "Automate basic explore tower dig",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_065"
+  ],
+  "description": "First wind find of for craft gold ancient the wind find with. Dragon plant bridge fish crystal deep first craft crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 7
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "With plant",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_024"
+  ],
+  "description": "Gold trade your trade fish light crystal a plant. Crop power fire stone find portal rune smelt the steam wind stone crop forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 17
+    }
+  ]
+}

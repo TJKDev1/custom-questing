@@ -1,0 +1,35 @@
+{
+  "title": "Rune machine",
+  "subtitle": "Gold dig crystal smelt nether for",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    0
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 55
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 57
+    }
+  ]
+}

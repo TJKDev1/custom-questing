@@ -1,0 +1,21 @@
+{
+  "title": "Spell animal crop",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    22,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_082"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 31
+    }
+  ]
+}

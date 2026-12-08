@@ -1,0 +1,36 @@
+{
+  "title": "Bridge breed end",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_007/quest_023"
+  ],
+  "description": "Storage mine craft spell forge gold plant your plant craft enchant. Spell tower stone craft bridge spell animal nether crop explore engine fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 9
+    }
+  ]
+}

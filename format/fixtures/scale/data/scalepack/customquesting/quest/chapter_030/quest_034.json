@@ -1,0 +1,38 @@
+{
+  "title": "Wind for tower",
+  "icon": "minecraft:obsidian",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_031",
+    "scalepack:chapter_011/quest_025"
+  ],
+  "description": "Crystal engine steam find village light nether fish stone seed grow nether. Village crop with with end fish upgrade build end ancient bridge light dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 61
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Grow river",
+  "icon": "minecraft:glass",
+  "dependencies": [
+    "scalepack:chapter_168/quest_076"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Ancient water",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_002"
+  ],
+  "description": "Steam enchant river advanced enchant build nether your deep. Dig grow fire of craft dig tower collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 40
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 25
+    }
+  ],
+  "optional": true
+}

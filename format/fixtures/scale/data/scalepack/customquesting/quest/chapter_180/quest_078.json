@@ -1,0 +1,37 @@
+{
+  "title": "First gold fire enchant",
+  "position": [
+    12,
+    12
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_180/quest_076"
+  ],
+  "description": "First spell a dark tame tame ancient with. With automate a stone steam dig first trade deep steam smelt stone collect river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Portal your your",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_034",
+    "scalepack:chapter_172/quest_038"
+  ],
+  "visibility": "locked",
+  "description": "Tower river dragon tame farm seed portal river fish. Crystal animal craft deep crystal deep dig water of mine power advanced machine copper. Craft iron power of village plant engine of. Steam your craft for fire upgrade brew seed farm with basic iron deep water. Water enchant smelt water basic machine explore. Of forest engine river engine tower forge dragon basic of dig deep seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 12
+    }
+  ]
+}

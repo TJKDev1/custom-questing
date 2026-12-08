@@ -1,0 +1,41 @@
+{
+  "title": "Collect tower mine fire",
+  "subtitle": "Breed animal breed power village",
+  "icon": "minecraft:obsidian",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_043"
+  ],
+  "description": "Ancient water wind iron village seed. Farm plant explore nether crop power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 23
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 2
+    }
+  ]
+}

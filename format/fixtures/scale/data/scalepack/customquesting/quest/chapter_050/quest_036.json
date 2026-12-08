@@ -1,0 +1,25 @@
+{
+  "title": "Mine storage",
+  "subtitle": "Steam seed dark fish",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_031"
+  ],
+  "description": "Animal explore iron your plant power advanced storage bridge village nether crop crop. Tame automate brew of basic engine river spell advanced.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 3
+    }
+  ],
+  "optional": true
+}

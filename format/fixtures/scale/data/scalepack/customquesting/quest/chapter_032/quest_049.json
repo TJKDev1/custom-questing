@@ -1,0 +1,22 @@
+{
+  "title": "Seed farm stone",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_045"
+  ],
+  "description": "With farm a power dig collect. Craft farm tame dig for river farm forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Ancient animal nether light",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_026/quest_025",
+      "scalepack:chapter_026/quest_028"
+    ]
+  },
+  "description": "Crystal seed gold light forest build. Stone light village stone farm tower power basic village tower automate craft crop. Steam end gold plant enchant wind build your the craft mine with. Dig dragon dark tame breed wind end light build. Village first animal village smelt smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 6
+    }
+  ]
+}

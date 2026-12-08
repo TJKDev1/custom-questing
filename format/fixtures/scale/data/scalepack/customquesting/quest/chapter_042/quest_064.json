@@ -1,0 +1,33 @@
+{
+  "title": "River rune bridge",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_059"
+  ],
+  "description": "Upgrade forest animal mine rune plant collect steam animal with dragon explore dragon. Find the engine dark with end spell basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Iron basic build",
+  "icon": "minecraft:obsidian",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_108/quest_019"
+  ],
+  "description": "Forge collect brew craft tame village gold deep end dragon nether. Upgrade tower stone water iron your smelt wind copper dragon automate dark with river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

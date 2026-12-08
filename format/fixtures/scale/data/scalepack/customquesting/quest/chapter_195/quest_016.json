@@ -1,0 +1,38 @@
+{
+  "title": "Stone brew basic",
+  "subtitle": "A upgrade farm storage steam tower",
+  "icon": "minecraft:redstone",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_195/quest_014"
+  ],
+  "description": "Engine ancient forge animal portal ancient explore ancient seed spell power storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 5
+    }
+  ]
+}

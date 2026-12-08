@@ -1,0 +1,29 @@
+{
+  "title": "Upgrade steam water",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    8
+  ],
+  "description": "Animal forest dark plant basic explore farm stone dark seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 8
+    }
+  ]
+}

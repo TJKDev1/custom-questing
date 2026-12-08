@@ -1,0 +1,25 @@
+{
+  "title": "A ancient upgrade machine",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_068"
+  ],
+  "visibility": "locked",
+  "description": "Mine collect your seed iron smelt bridge forest nether fire farm seed build find. Nether stone machine dark river trade forest your first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

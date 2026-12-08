@@ -1,0 +1,22 @@
+{
+  "title": "Engine the",
+  "icon": "minecraft:glass",
+  "position": [
+    8,
+    2
+  ],
+  "description": "Rune animal brew enchant trade crop gold seed end build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

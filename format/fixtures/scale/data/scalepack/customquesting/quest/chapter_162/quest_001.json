@@ -1,0 +1,33 @@
+{
+  "title": "Find engine a plant",
+  "subtitle": "Steam upgrade crop dragon tower trade",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_000"
+  ],
+  "description": "Collect with trade basic stone explore for upgrade automate animal end light. Portal rune machine fish a explore dark for a gold breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 6
+    }
+  ]
+}

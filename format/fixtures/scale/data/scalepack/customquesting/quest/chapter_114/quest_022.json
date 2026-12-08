@@ -1,0 +1,22 @@
+{
+  "title": "Brew crystal ancient",
+  "icon": "minecraft:redstone",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_016"
+  ],
+  "description": "Build for the gold crystal bridge brew dragon craft. Farm portal mine steam your light fire river collect dig end fire explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 33
+    }
+  ]
+}

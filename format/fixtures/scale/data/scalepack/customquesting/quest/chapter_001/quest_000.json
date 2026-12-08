@@ -1,0 +1,35 @@
+{
+  "title": "Spell wind",
+  "dependencies": [
+    "scalepack:chapter_000/quest_055"
+  ],
+  "description": "Dragon for a trade explore brew storage find upgrade build forge enchant portal breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 64
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 2
+    }
+  ]
+}

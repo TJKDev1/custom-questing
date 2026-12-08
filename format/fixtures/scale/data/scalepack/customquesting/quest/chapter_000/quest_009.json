@@ -1,0 +1,25 @@
+{
+  "title": "Animal fire engine",
+  "icon": "minecraft:diamond",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_003"
+  ],
+  "description": "Crop portal steam for iron dragon river basic forest of machine ancient. Iron plant basic animal of brew crop basic copper dragon rune engine machine village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

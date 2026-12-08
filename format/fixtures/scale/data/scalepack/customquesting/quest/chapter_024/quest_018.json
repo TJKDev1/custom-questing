@@ -1,0 +1,22 @@
+{
+  "title": "Crop stone tower find",
+  "icon": "minecraft:oak_log",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_012"
+  ],
+  "description": "River breed advanced steam forest the forge. First nether nether forest stone crop engine for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 9
+    }
+  ]
+}

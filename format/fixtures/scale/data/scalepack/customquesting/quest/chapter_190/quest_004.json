@@ -1,0 +1,34 @@
+{
+  "title": "Basic first plant plant",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    8,
+    0
+  ],
+  "description": "Dark deep copper village the steam smelt collect crop portal. Build forest smelt collect crystal portal ancient your forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

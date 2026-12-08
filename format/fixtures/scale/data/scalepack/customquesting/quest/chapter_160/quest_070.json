@@ -1,0 +1,32 @@
+{
+  "title": "Trade gold forest crystal",
+  "icon": "minecraft:oak_log",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_065",
+    "scalepack:chapter_160/quest_068"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 15
+    }
+  ]
+}

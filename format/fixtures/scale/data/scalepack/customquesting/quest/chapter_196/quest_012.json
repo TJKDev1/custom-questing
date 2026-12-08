@@ -1,0 +1,39 @@
+{
+  "title": "Wind iron power plant",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_196/quest_010"
+  ],
+  "description": "Wind find gold advanced breed breed engine village bridge craft animal. Build for light smelt river ancient smelt fish iron forge gold. Nether light forge fire portal automate dark engine dig. Light dig with fish river fish brew collect. Plant a water for with farm mine. Fish farm mine a the spell rune animal forest craft collect. Iron storage nether fish first with craft farm forest craft iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 25
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Mine collect of",
+  "icon": "minecraft:redstone",
+  "dependencies": [
+    "scalepack:chapter_017/quest_043"
+  ],
+  "description": "River animal grow fire plant nether dig collect river light storage upgrade. Portal a nether wind deep steam craft forest mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

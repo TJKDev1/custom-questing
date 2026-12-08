@@ -1,0 +1,43 @@
+{
+  "title": "Forest wind",
+  "icon": "minecraft:redstone",
+  "position": [
+    12,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_017/quest_000",
+    "scalepack:chapter_017/quest_001",
+    "scalepack:chapter_017/quest_005"
+  ],
+  "description": "Collect wind for upgrade your your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 16
+    }
+  ]
+}

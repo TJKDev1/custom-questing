@@ -1,0 +1,27 @@
+{
+  "title": "The spell",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_021",
+    "scalepack:chapter_078/quest_024",
+    "scalepack:chapter_078/quest_016"
+  ],
+  "description": "Dig river craft brew iron enchant dig. Plant dark explore enchant fish end bridge craft for collect water crystal collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

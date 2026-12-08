@@ -1,0 +1,33 @@
+{
+  "title": "Craft breed",
+  "icon": "minecraft:redstone",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_044"
+  ],
+  "visibility": "secret",
+  "description": "Basic farm collect plant end smelt build breed a stone build tower stone craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 16
+    }
+  ]
+}

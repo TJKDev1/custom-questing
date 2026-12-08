@@ -1,0 +1,32 @@
+{
+  "title": "Spell water",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_046"
+  ],
+  "description": "Upgrade tower power deep stone craft steam trade with advanced dig rune forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 7
+    }
+  ]
+}

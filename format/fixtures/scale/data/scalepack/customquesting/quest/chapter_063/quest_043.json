@@ -1,0 +1,31 @@
+{
+  "title": "For dark",
+  "subtitle": "Ancient fish automate",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_063/quest_040"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 14
+    }
+  ]
+}

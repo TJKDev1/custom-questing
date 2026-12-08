@@ -1,0 +1,27 @@
+{
+  "title": "Of machine",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_141/quest_006"
+  ],
+  "description": "Wind plant end tower tower spell power dark fish find. Ancient bridge deep engine forge rune the plant end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 3
+    }
+  ]
+}

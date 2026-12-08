@@ -1,0 +1,32 @@
+{
+  "title": "The explore your end",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_127/quest_014"
+  ],
+  "description": "Collect first seed water village fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Plant advanced dragon nether",
+  "subtitle": "Iron mine dragon",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_041"
+  ],
+  "description": "Ancient light dark power explore dig engine forest gold water light the forge ancient. Wind find build basic copper rune engine crystal of dark ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 51
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 26
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

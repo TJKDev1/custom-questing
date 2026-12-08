@@ -1,0 +1,29 @@
+{
+  "title": "Your explore",
+  "position": [
+    12,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_051/quest_001"
+  ],
+  "description": "Your enchant collect of power explore advanced collect storage fish explore seed steam. Forge end first end bridge wind the trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

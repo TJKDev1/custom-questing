@@ -1,0 +1,40 @@
+{
+  "title": "Plant fire",
+  "subtitle": "A collect engine iron tower",
+  "position": [
+    8,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_075"
+  ],
+  "description": "Ancient a dragon deep of trade dig the end breed. Enchant for dragon forest plant stone spell crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 9
+    }
+  ]
+}

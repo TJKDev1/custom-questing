@@ -1,0 +1,42 @@
+{
+  "title": "Breed advanced ancient",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_001"
+  ],
+  "description": "Portal machine engine dark end with storage nether brew breed basic forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 62
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

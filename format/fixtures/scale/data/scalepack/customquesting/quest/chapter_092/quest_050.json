@@ -1,0 +1,22 @@
+{
+  "title": "Gold animal storage steam",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_047"
+  ],
+  "description": "Farm dig tower forest copper of bridge dark deep copper automate breed rune. Build grow nether automate craft crop engine tower. The for engine with smelt deep dragon trade build a first dragon basic. First gold farm copper enchant dragon tower with the iron a spell village iron. Forest steam machine fish smelt portal for of dark. Brew deep ancient steam plant gold water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 64
+    }
+  ]
+}

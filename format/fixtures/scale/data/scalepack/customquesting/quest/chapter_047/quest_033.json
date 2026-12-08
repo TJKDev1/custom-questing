@@ -1,0 +1,22 @@
+{
+  "title": "Upgrade crop of wind",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_047/quest_032"
+  ],
+  "description": "Deep light end fire trade bridge fire. Bridge machine crop ancient automate storage find bridge dig upgrade stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 8
+    }
+  ]
+}

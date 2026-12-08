@@ -1,0 +1,29 @@
+{
+  "title": "Spell collect advanced deep",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_177/quest_023"
+  ],
+  "description": "Steam advanced light explore light breed. Storage your smelt ancient build stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

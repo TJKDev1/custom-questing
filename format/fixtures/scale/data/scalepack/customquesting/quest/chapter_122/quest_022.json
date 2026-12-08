@@ -1,0 +1,30 @@
+{
+  "title": "River copper first automate",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_016"
+  ],
+  "description": "End trade upgrade light automate your machine with. Farm the rune find your mine collect forge the copper stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

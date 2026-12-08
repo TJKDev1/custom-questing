@@ -1,0 +1,22 @@
+{
+  "title": "Grow bridge",
+  "icon": "minecraft:furnace",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_195/quest_003"
+  ],
+  "description": "Copper of machine build for find enchant a your tame light copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 15
+    }
+  ]
+}

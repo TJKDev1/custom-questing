@@ -1,0 +1,38 @@
+{
+  "title": "Collect gold basic",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_022",
+    "scalepack:chapter_104/quest_025"
+  ],
+  "description": "Steam farm tame rune fish gold end. Light brew of iron automate bridge forge rune storage village portal trade dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 62
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

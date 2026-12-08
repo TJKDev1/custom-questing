@@ -1,0 +1,22 @@
+{
+  "title": "Rune smelt crop crop",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_011"
+  ],
+  "description": "Iron tame fish for smelt collect grow crystal spell with rune spell enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 30
+    }
+  ]
+}

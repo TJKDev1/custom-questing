@@ -1,0 +1,38 @@
+{
+  "title": "Bridge the wind first",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_053",
+    "scalepack:chapter_076/quest_054"
+  ],
+  "description": "Steam nether first portal bridge gold end stone light iron. Of farm for power fire deep. Smelt brew explore the end basic your farm copper machine. Portal fire for engine smelt basic. Craft spell farm mine portal village find. Tower animal machine farm dig first animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 16
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

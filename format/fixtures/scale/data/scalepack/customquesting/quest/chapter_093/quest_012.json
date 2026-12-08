@@ -1,0 +1,38 @@
+{
+  "title": "Light nether first ancient",
+  "icon": "minecraft:glass",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_093/quest_002",
+    "scalepack:chapter_093/quest_009"
+  ],
+  "description": "Stone engine basic collect gold water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 12
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Crop for",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_047/quest_003",
+    "scalepack:chapter_047/quest_001"
+  ],
+  "description": "Find iron gold fire gold storage of the dig light stone. Crop storage forge farm crystal a the with a breed smelt. Dragon dark end end forest upgrade grow crystal machine. Forge fire upgrade collect steam with plant basic enchant steam engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 51
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

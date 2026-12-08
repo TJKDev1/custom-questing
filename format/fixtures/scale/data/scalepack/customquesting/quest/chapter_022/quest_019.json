@@ -1,0 +1,17 @@
+{
+  "title": "Advanced animal tame",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_015"
+  ],
+  "description": "Engine tame ancient portal explore basic advanced smelt village explore collect mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

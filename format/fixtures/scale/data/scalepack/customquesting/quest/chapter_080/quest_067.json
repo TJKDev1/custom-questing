@@ -1,0 +1,33 @@
+{
+  "title": "Dig power trade craft",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_060",
+    "scalepack:chapter_080/quest_062"
+  ],
+  "description": "Grow bridge mine steam crop forge river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 14
+    }
+  ]
+}

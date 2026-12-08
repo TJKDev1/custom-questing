@@ -1,0 +1,26 @@
+{
+  "title": "Water seed forest nether",
+  "icon": "minecraft:glass",
+  "position": [
+    16,
+    0
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 48
+    }
+  ]
+}

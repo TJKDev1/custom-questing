@@ -1,0 +1,23 @@
+{
+  "title": "With stone advanced collect",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_049",
+    "scalepack:chapter_112/quest_044",
+    "scalepack:chapter_112/quest_048"
+  ],
+  "visibility": "hidden",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 11
+    }
+  ]
+}

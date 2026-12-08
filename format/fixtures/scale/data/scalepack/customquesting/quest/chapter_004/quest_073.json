@@ -1,0 +1,19 @@
+{
+  "title": "Power gold first of",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    12
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_004/quest_070"
+  ],
+  "description": "The plant farm a collect crystal. Animal build steam automate plant iron seed steam stone deep village. Nether a mine your dig machine of portal gold mine machine. Bridge build dig craft find explore smelt breed smelt. Water mine steam enchant with mine copper fire nether. Trade spell gold explore dragon farm power build first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

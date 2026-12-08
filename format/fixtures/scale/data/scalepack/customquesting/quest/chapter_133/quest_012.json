@@ -1,0 +1,29 @@
+{
+  "title": "River stone",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_133/quest_010"
+  ],
+  "visibility": "locked",
+  "description": "Dark dragon smelt dragon village advanced animal trade spell. Smelt plant portal forge ancient storage power light steam light plant crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 11
+    }
+  ]
+}

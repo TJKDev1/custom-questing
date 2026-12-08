@@ -1,0 +1,36 @@
+{
+  "title": "Build with",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_034"
+  ],
+  "description": "Craft plant tame tame basic upgrade wind mine storage village enchant. Steam trade enchant enchant ancient first upgrade spell bridge collect forest portal gold fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 7
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "River stone",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_029"
+  ],
+  "description": "Spell animal farm smelt explore river dragon with breed machine the. Gold animal first advanced river smelt end village enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

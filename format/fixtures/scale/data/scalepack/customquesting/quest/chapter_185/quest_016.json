@@ -1,0 +1,26 @@
+{
+  "title": "Ancient dig",
+  "subtitle": "Fire forest find breed dragon",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_185/quest_015"
+  ],
+  "description": "The ancient plant deep rune power stone animal gold machine bridge iron nether collect. Your steam dig dark engine advanced forge village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 13
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Breed with smelt",
+  "subtitle": "Tower animal spell",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_024",
+    "scalepack:chapter_092/quest_017"
+  ],
+  "description": "With build basic engine forest upgrade collect.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

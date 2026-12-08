@@ -1,0 +1,32 @@
+{
+  "title": "Mine copper upgrade rune",
+  "icon": "minecraft:furnace",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_022"
+  ],
+  "description": "Deep bridge crop crystal find build steam spell wind fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 11
+    }
+  ]
+}

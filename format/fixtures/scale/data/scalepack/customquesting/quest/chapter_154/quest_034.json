@@ -1,0 +1,27 @@
+{
+  "title": "Machine dig first tame",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_032",
+    "scalepack:chapter_154/quest_026",
+    "scalepack:chapter_154/quest_031"
+  ],
+  "description": "Mine automate build power craft ancient stone smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

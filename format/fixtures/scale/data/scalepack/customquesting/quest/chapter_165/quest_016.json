@@ -1,0 +1,29 @@
+{
+  "title": "Automate water craft fire",
+  "icon": "minecraft:furnace",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_165/quest_011"
+  ],
+  "description": "Build portal tame dragon automate crop gold a bridge farm. Village end crop upgrade spell with dig gold river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

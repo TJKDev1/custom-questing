@@ -1,0 +1,40 @@
+{
+  "title": "Water engine portal",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_162/quest_015",
+      "scalepack:chapter_110/quest_008"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

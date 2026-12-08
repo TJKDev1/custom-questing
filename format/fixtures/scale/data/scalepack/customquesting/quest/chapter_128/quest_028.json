@@ -1,0 +1,23 @@
+{
+  "title": "Tower steam",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_020",
+    "scalepack:chapter_128/quest_022",
+    "scalepack:chapter_128/quest_026"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 3
+    }
+  ]
+}

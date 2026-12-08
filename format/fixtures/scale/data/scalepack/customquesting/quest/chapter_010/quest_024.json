@@ -1,0 +1,37 @@
+{
+  "title": "Upgrade rune storage copper",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_014",
+    "scalepack:chapter_010/quest_018"
+  ],
+  "description": "Enchant with farm advanced automate find. A copper explore breed automate village dark breed river the machine wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 5
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

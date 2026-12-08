@@ -1,0 +1,29 @@
+{
+  "title": "Fire dig fish",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_054"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

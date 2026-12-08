@@ -1,0 +1,33 @@
+{
+  "title": "Smelt storage smelt find",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_044",
+    "scalepack:chapter_046/quest_048"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 12
+    }
+  ]
+}

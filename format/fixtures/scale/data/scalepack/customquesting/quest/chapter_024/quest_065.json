@@ -1,0 +1,34 @@
+{
+  "title": "Your craft",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_024/quest_061",
+      "scalepack:chapter_024/quest_058",
+      "scalepack:chapter_024/quest_059"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 15
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Your light upgrade",
+  "icon": "minecraft:diamond",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_176/quest_019"
+  ],
+  "description": "With iron storage brew grow breed automate. Water your iron breed with advanced seed crop mine forge machine. Build animal dragon dig for forest tame ancient. Animal gold basic dragon find iron portal tame iron copper. Copper enchant power dig storage iron trade explore upgrade tower crop craft trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

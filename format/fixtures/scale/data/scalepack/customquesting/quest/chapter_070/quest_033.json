@@ -1,0 +1,22 @@
+{
+  "title": "Deep fish tower",
+  "icon": "minecraft:book",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_031"
+  ],
+  "description": "Build steam crop stone forest upgrade tower forge nether. Copper tower spell automate fish craft for basic crop automate power engine collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 60
+    }
+  ]
+}

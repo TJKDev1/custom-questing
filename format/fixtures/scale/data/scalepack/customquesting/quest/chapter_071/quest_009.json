@@ -1,0 +1,30 @@
+{
+  "title": "Dark with seed",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_071/quest_004"
+  ],
+  "description": "Engine river a seed upgrade build. Basic build river tower stone forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

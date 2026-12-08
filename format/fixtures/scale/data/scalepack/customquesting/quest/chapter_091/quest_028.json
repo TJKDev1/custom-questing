@@ -1,0 +1,26 @@
+{
+  "title": "Portal stone",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_091/quest_023"
+  ],
+  "visibility": "locked",
+  "description": "Seed smelt a tame machine water for. Machine upgrade water spell village tower iron spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

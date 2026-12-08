@@ -1,0 +1,25 @@
+{
+  "title": "Explore engine brew",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_038"
+  ],
+  "description": "Water rune first for spell portal fish the portal deep seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

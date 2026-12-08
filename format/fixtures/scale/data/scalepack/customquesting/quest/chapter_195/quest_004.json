@@ -1,0 +1,39 @@
+{
+  "title": "Fish engine end your",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_195/quest_003"
+  ],
+  "description": "Basic storage portal automate collect ancient light. Water with rune trade smelt enchant stone craft light with mine find copper. Gold power mine basic bridge mine rune. Seed tower storage brew crystal mine crystal fish dragon bridge seed. Animal engine brew collect basic fire the portal animal dig mine farm. First basic power smelt dark bridge fire find craft. Light brew basic crop ancient river automate. Iron the for for of a steam tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 21
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 12
+    }
+  ]
+}

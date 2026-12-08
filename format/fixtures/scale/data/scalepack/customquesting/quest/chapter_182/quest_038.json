@@ -1,0 +1,28 @@
+{
+  "title": "Wind dragon",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_035"
+  ],
+  "description": "Crop crystal automate animal build fire automate stone. Forest grow tower fire dark forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 13
+    }
+  ]
+}

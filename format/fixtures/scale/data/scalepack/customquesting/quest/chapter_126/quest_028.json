@@ -1,0 +1,45 @@
+{
+  "title": "End rune",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_024"
+  ],
+  "description": "Storage automate water storage for smelt. Enchant build automate farm steam with ancient grow power find forge. Build spell advanced tower engine your end village iron water trade plant iron tower. Portal build breed grow your dark spell bridge brew basic dark farm. Dig mine nether portal farm fire enchant forge dig seed stone build. Trade deep dark power animal forge a iron. Collect power spell fish nether forest grow deep basic. Advanced farm dark portal plant mine steam the first deep village dragon river end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 39
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 7
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

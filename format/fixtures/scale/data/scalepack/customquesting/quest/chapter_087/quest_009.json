@@ -1,0 +1,33 @@
+{
+  "title": "Machine fish",
+  "icon": "minecraft:glass",
+  "position": [
+    18,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_087/quest_004"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 32
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

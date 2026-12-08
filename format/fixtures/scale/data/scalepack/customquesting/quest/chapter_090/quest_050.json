@@ -1,0 +1,27 @@
+{
+  "title": "Tame automate upgrade",
+  "subtitle": "Crystal dragon iron stone of",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_090/quest_049",
+    "scalepack:chapter_090/quest_047"
+  ],
+  "description": "Forest farm bridge end advanced craft crop. Dark nether collect village the engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 57
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

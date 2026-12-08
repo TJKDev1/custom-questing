@@ -1,0 +1,34 @@
+{
+  "title": "Your basic",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_197/quest_005",
+    "scalepack:chapter_197/quest_000"
+  ],
+  "visibility": "locked",
+  "description": "Dig end power iron gold enchant with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      }
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Animal advanced",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_002"
+  ],
+  "visibility": "secret",
+  "description": "Wind water crystal a spell explore storage portal water animal storage portal engine deep. Dragon crop automate with ancient stone deep fire plant enchant wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

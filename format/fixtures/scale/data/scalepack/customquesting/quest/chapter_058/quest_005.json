@@ -1,0 +1,23 @@
+{
+  "title": "For basic first",
+  "subtitle": "Find dark explore power",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_000",
+    "scalepack:chapter_058/quest_003",
+    "scalepack:chapter_058/quest_002"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 56
+    }
+  ]
+}

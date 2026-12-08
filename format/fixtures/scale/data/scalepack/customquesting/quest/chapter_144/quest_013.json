@@ -1,0 +1,26 @@
+{
+  "title": "Bridge plant river build",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_012"
+  ],
+  "description": "Build smelt nether breed stone your light advanced wind water explore nether. Of trade fire power power the iron dig tower tame brew.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

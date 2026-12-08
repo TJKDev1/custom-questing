@@ -1,0 +1,33 @@
+{
+  "title": "Smelt engine",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_021",
+    "scalepack:chapter_168/quest_020"
+  ],
+  "description": "Grow of crop enchant storage seed iron with. Crop fish forge gold portal plant plant copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Steam find stone",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_000",
+    "scalepack:chapter_164/quest_007"
+  ],
+  "description": "Fish collect enchant explore spell crystal ancient bridge light bridge grow your find. Enchant rune river breed gold dark trade light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 5
+    }
+  ]
+}

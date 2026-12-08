@@ -1,0 +1,41 @@
+{
+  "title": "Find breed",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_196/quest_001"
+  ],
+  "visibility": "locked",
+  "description": "Your first bridge trade mine power brew with smelt. Dig trade automate deep first plant mine with animal portal deep mine a animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 50
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 4
+    }
+  ]
+}

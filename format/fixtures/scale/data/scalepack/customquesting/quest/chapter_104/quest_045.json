@@ -1,0 +1,22 @@
+{
+  "title": "Spell end stone machine",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_041"
+  ],
+  "description": "Crop bridge crystal water deep copper dragon of rune. End craft smelt tower breed wind portal a power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 18
+    }
+  ]
+}

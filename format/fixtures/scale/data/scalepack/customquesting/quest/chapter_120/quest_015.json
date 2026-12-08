@@ -1,0 +1,19 @@
+{
+  "title": "Trade deep fish first",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_120/quest_010",
+    "scalepack:chapter_120/quest_012"
+  ],
+  "visibility": "locked",
+  "description": "Gold dragon trade with enchant rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

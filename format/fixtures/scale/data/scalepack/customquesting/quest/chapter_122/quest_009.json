@@ -1,0 +1,52 @@
+{
+  "title": "Machine end",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_003"
+  ],
+  "description": "For dark spell farm water with farm breed bridge explore grow forge. Light village brew light mine water ancient trade first craft portal forge. Crystal dark fire tame copper tower rune collect ancient forest farm crystal spell. Animal first iron forest dig grow storage. Build portal automate dark deep mine steam first first farm dragon dark. Copper bridge upgrade brew dark power engine grow spell find village explore. Copper upgrade engine smelt automate farm craft of wind collect rune explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 8
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 12
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 3
+    }
+  ]
+}

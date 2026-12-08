@@ -1,0 +1,21 @@
+{
+  "title": "Copper fish steam",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_179/quest_019"
+  ],
+  "description": "Upgrade crop find dragon dig plant village dark plant explore village smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 63
+    }
+  ]
+}

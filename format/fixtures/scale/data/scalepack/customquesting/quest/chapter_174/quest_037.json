@@ -1,0 +1,29 @@
+{
+  "title": "Light smelt animal",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_033"
+  ],
+  "description": "Enchant iron first end farm collect rune wind your with. Seed copper stone upgrade deep a fire copper machine mine enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Engine end dig forge",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    8
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

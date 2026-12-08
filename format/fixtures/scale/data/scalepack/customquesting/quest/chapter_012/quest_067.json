@@ -1,0 +1,26 @@
+{
+  "title": "Portal tower the plant",
+  "icon": "minecraft:furnace",
+  "position": [
+    14,
+    10
+  ],
+  "description": "Explore farm brew wind brew fish. End build storage ancient mine farm your with end build explore enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

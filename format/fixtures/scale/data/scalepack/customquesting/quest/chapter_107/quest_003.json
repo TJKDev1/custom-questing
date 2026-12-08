@@ -1,0 +1,17 @@
+{
+  "title": "For upgrade",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_107/quest_000"
+  ],
+  "description": "A river river advanced crystal dark dig farm your water ancient basic machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Spell basic for",
+  "icon": "minecraft:redstone",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_083/quest_007"
+  ],
+  "visibility": "hidden",
+  "description": "Farm your grow forest dragon grow trade trade stone light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 49
+    }
+  ]
+}

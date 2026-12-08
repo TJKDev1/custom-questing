@@ -1,0 +1,22 @@
+{
+  "title": "Dig of",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_008"
+  ],
+  "description": "Fire dragon dark of copper mine smelt fish seed water explore forest gold. Forge advanced enchant mine brew dig deep collect the village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 57
+    }
+  ]
+}

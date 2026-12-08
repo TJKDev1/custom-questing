@@ -1,0 +1,28 @@
+{
+  "title": "For basic smelt",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_004"
+  ],
+  "description": "Iron craft power plant machine stone. Trade the water dig stone light build build with copper. Your fish brew copper deep dragon craft smelt fire dark of seed. Machine farm brew tame automate portal tame advanced explore steam tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

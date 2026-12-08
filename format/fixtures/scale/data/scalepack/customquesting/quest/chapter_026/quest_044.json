@@ -1,0 +1,39 @@
+{
+  "title": "Farm rune",
+  "subtitle": "The smelt with enchant",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_038"
+  ],
+  "description": "Advanced build forge automate the spell explore. Collect with smelt gold portal upgrade gold dark machine upgrade trade dark. Seed farm iron smelt animal steam trade crystal fire end storage crystal dig. Craft dig animal ancient smelt wind the a dragon. Engine find a tower mine deep gold. Forest power collect dig bridge trade of grow iron of rune. Gold river nether build wind dig mine. River forge fish crystal brew engine.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 60
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

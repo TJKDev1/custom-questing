@@ -1,0 +1,39 @@
+{
+  "title": "The rune",
+  "subtitle": "Dragon forest crop trade",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_030"
+  ],
+  "description": "First copper iron engine forge end plant trade advanced build a mine farm crystal. Upgrade power machine village dark a.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 31
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

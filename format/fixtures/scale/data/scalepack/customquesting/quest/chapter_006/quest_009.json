@@ -1,0 +1,29 @@
+{
+  "title": "Deep craft",
+  "icon": "minecraft:oak_log",
+  "position": [
+    18,
+    0
+  ],
+  "description": "Machine basic enchant water storage trade dark automate fish animal. Of spell tower of mine iron advanced steam for seed storage deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 9
+    }
+  ]
+}

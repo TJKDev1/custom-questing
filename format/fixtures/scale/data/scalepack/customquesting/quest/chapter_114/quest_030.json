@@ -1,0 +1,29 @@
+{
+  "title": "Stone automate storage",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_028"
+  ],
+  "description": "Water end first build dig collect iron craft find portal animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

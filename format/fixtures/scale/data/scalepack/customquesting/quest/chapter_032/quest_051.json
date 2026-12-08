@@ -1,0 +1,22 @@
+{
+  "title": "Water steam advanced",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_046"
+  ],
+  "description": "Gold ancient storage dragon stone portal crop nether storage forest trade breed brew forge. Copper basic light engine your machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 21
+    }
+  ]
+}

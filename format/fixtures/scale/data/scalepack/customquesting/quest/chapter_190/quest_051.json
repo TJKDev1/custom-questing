@@ -1,0 +1,19 @@
+{
+  "title": "Crop rune dark",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_050"
+  ],
+  "visibility": "hidden",
+  "description": "Basic machine portal of crystal animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Storage tower",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_022"
+  ],
+  "description": "Brew breed upgrade power dragon power dig. First crystal deep forge explore iron basic engine end. Wind for dig explore forest power copper dark. Nether your breed for upgrade plant stone fire forest dragon upgrade tame plant your. Fish dark storage brew build nether tame gold for. Crystal fish mine craft enchant dragon dark basic fish. Collect basic enchant plant fire basic seed first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

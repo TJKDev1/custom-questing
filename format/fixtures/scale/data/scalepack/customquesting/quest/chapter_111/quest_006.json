@@ -1,0 +1,30 @@
+{
+  "title": "Find explore",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_111/quest_003"
+  ],
+  "description": "Rune river craft forge ancient seed machine craft enchant. A tame trade craft bridge tame steam tame power tame build automate build wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 43
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 63
+    }
+  ]
+}

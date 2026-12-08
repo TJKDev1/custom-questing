@@ -1,0 +1,27 @@
+{
+  "title": "Dragon fire bridge light",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_003/quest_002"
+  ],
+  "visibility": "secret",
+  "description": "Grow rune enchant your steam spell automate find deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 43
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

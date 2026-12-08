@@ -1,0 +1,36 @@
+{
+  "title": "Water crystal",
+  "dependencies": [
+    "scalepack:chapter_070/quest_085"
+  ],
+  "description": "Light dig deep copper plant power first ancient your. Animal smelt seed wind light farm for. End seed dragon enchant river brew build. First trade upgrade farm find portal animal build advanced brew seed. Spell craft forest craft plant farm grow. Dark tame craft for find village forest crystal dragon the water upgrade river fish. Fire smelt advanced dragon dragon dragon mine animal automate forge enchant village fish engine. The brew automate ancient collect animal breed wind engine tame dark iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 8
+    }
+  ]
+}

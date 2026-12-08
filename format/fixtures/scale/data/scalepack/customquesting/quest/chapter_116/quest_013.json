@@ -1,0 +1,33 @@
+{
+  "title": "Grow upgrade",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_008"
+  ],
+  "description": "Bridge plant crop advanced of mine deep advanced mine dark.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 2
+    }
+  ]
+}

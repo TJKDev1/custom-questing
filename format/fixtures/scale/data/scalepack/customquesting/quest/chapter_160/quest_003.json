@@ -1,0 +1,34 @@
+{
+  "title": "Engine of",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_000",
+    "scalepack:chapter_160/quest_001"
+  ],
+  "visibility": "hidden",
+  "description": "Craft crop fire farm rune dig iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 3
+    }
+  ]
+}

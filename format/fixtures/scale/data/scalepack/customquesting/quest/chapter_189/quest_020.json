@@ -1,0 +1,30 @@
+{
+  "title": "Dark fish brew storage",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_189/quest_014"
+  ],
+  "visibility": "secret",
+  "description": "Fish breed fire deep deep plant ancient stone dig water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

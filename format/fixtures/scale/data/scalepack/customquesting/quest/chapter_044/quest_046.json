@@ -1,0 +1,25 @@
+{
+  "title": "Dragon seed",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_044/quest_042",
+      "scalepack:chapter_044/quest_036"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 52
+    }
+  ]
+}

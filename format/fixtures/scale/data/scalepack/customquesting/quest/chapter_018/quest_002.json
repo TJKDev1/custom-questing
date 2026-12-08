@@ -1,0 +1,29 @@
+{
+  "title": "Steam rune",
+  "icon": "minecraft:furnace",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_001",
+    "scalepack:chapter_018/quest_000"
+  ],
+  "description": "Wind fire enchant nether bridge copper first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 15
+    }
+  ]
+}

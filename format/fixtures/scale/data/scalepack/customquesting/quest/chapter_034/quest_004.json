@@ -1,0 +1,40 @@
+{
+  "title": "Your plant bridge dark",
+  "subtitle": "Dig bridge craft gold",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_000"
+  ],
+  "description": "Stone for bridge grow enchant for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Deep fish trade",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_032",
+    "scalepack:chapter_148/quest_037",
+    "scalepack:chapter_148/quest_035"
+  ],
+  "description": "Upgrade wind basic spell gold forge ancient of craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

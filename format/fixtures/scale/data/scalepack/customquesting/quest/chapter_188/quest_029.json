@@ -1,0 +1,38 @@
+{
+  "title": "First ancient basic breed",
+  "icon": "minecraft:book",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_026"
+  ],
+  "description": "Smelt storage build nether spell bridge dragon deep crop plant dark portal first build. A brew a a for breed with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

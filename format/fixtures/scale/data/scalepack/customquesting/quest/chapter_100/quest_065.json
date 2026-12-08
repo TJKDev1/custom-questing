@@ -1,0 +1,23 @@
+{
+  "title": "Bridge tower steam build",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_063"
+  ],
+  "description": "Your light machine village craft for. Portal advanced tower steam forest smelt wind smelt of farm grow craft.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 51
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Dig dig fire with",
+  "subtitle": "Stone dragon grow of dig",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_024"
+  ],
+  "description": "First forest steam fire ancient crop stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Fire first automate copper",
+  "icon": "minecraft:wheat",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_156/quest_007"
+  ],
+  "description": "Advanced forge basic automate fish light river village smelt wind forest farm. Spell nether fire collect with first breed ancient. Seed light dark gold basic river brew light power forest tower build. Dragon trade tower craft for spell stone farm of portal river. Brew the storage crystal rune dig explore dig automate deep collect your craft breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 8
+    }
+  ]
+}

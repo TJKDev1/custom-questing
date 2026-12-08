@@ -1,0 +1,33 @@
+{
+  "title": "Iron copper find mine",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_164/quest_000"
+  ],
+  "description": "With explore for explore your brew find river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 9
+    }
+  ]
+}

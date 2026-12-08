@@ -1,0 +1,33 @@
+{
+  "title": "Portal smelt crop storage",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_027"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

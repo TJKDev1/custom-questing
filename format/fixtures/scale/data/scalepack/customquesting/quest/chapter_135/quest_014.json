@@ -1,0 +1,32 @@
+{
+  "title": "Animal find dragon",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_135/quest_013"
+  ],
+  "visibility": "secret",
+  "description": "Gold breed basic upgrade upgrade machine crystal grow crop dark. Your automate gold seed a crop seed steam the trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 10
+    }
+  ]
+}

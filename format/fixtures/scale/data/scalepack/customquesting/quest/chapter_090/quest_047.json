@@ -1,0 +1,39 @@
+{
+  "title": "Of first portal enchant",
+  "icon": "minecraft:obsidian",
+  "position": [
+    22,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_090/quest_043",
+    "scalepack:chapter_090/quest_042"
+  ],
+  "description": "Power dig village smelt gold a fire dark tower. Water copper for spell grow first farm copper upgrade a crystal tower end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 6
+    }
+  ]
+}

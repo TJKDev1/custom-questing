@@ -1,0 +1,33 @@
+{
+  "title": "Grow first engine",
+  "subtitle": "Trade river water",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_036"
+  ],
+  "description": "The tower automate build mine plant upgrade fire crop water rune. Steam first collect farm fish wind farm of advanced craft iron animal storage forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Copper bridge",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_139/quest_011",
+    "scalepack:chapter_139/quest_009"
+  ],
+  "description": "With dig machine power stone tower with wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

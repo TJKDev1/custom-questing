@@ -1,0 +1,26 @@
+{
+  "title": "With dark gold",
+  "position": [
+    14,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_118/quest_049",
+    "scalepack:chapter_118/quest_046",
+    "scalepack:chapter_118/quest_051"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

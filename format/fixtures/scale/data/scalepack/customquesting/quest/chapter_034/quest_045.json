@@ -1,0 +1,38 @@
+{
+  "title": "Fish explore your copper",
+  "icon": "minecraft:obsidian",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_039"
+  ],
+  "description": "Rune power trade breed fish with. With machine nether find steam storage tame spell nether trade a dragon grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 41
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 8
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 5
+    }
+  ]
+}

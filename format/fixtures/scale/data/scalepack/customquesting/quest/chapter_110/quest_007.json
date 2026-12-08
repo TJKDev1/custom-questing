@@ -1,0 +1,37 @@
+{
+  "title": "Upgrade advanced engine copper",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_004"
+  ],
+  "description": "Wind water end iron a portal first. Seed first plant build steam a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 13
+    }
+  ]
+}

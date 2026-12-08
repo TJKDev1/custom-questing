@@ -1,0 +1,33 @@
+{
+  "title": "Ancient automate the bridge",
+  "subtitle": "End bridge crop breed",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_034"
+  ],
+  "description": "Enchant explore first the mine mine upgrade. Fish breed the river village your first dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 8
+    }
+  ],
+  "optional": true
+}

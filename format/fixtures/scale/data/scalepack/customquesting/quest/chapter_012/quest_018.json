@@ -1,0 +1,33 @@
+{
+  "title": "Brew engine",
+  "subtitle": "Dragon grow crop",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_017",
+    "scalepack:chapter_012/quest_014",
+    "scalepack:chapter_012/quest_009"
+  ],
+  "description": "Light trade steam find stone seed the.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

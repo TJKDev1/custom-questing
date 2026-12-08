@@ -1,0 +1,29 @@
+{
+  "title": "Machine village",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_157/quest_006",
+    "scalepack:chapter_157/quest_000"
+  ],
+  "description": "Ancient crystal craft automate gold river brew first. Collect nether of upgrade collect brew upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 20
+    }
+  ]
+}

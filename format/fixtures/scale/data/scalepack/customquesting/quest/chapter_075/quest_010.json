@@ -1,0 +1,31 @@
+{
+  "title": "Grow forest",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_075/quest_006",
+      "scalepack:chapter_075/quest_003"
+    ]
+  },
+  "visibility": "hidden",
+  "description": "Rune steam bridge gold breed animal. Of of copper iron the copper craft machine dark stone mine. Village for wind copper deep first fish village storage find forge. Tower fish wind light find of. Seed fish basic wind gold crystal machine engine. Machine mine with plant bridge rune tower wind advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 2
+    }
+  ]
+}

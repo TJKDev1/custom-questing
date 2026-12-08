@@ -1,0 +1,29 @@
+{
+  "title": "Plant forge the",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_108/quest_008"
+  ],
+  "description": "Enchant mine power advanced machine fire the. River animal engine dig village copper end river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 21
+    }
+  ]
+}

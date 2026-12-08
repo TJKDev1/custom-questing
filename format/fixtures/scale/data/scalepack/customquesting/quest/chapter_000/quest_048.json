@@ -1,0 +1,30 @@
+{
+  "title": "Wind wind machine steam",
+  "icon": "minecraft:book",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_046"
+  ],
+  "description": "Mine storage upgrade basic portal forest of with. End with a seed brew explore village find for fish fish.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

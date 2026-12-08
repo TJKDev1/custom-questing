@@ -1,0 +1,30 @@
+{
+  "title": "Iron spell animal",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_187/quest_019",
+    "scalepack:chapter_187/quest_018"
+  ],
+  "description": "Spell trade spell engine bridge tower machine. Ancient build steam trade smelt gold brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

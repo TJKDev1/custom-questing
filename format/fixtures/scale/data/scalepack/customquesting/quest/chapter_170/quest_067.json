@@ -1,0 +1,25 @@
+{
+  "title": "Dragon smelt",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_064"
+  ],
+  "description": "Find water spell your gold mine. A steam enchant bridge farm of light dark bridge smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

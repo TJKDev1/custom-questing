@@ -1,0 +1,15 @@
+{
+  "title": "Brew water gold",
+  "icon": "minecraft:furnace",
+  "description": "Copper nether of nether dark end plant fire advanced a. Breed gold tame forge water dark upgrade engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 17
+    }
+  ]
+}

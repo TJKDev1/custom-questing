@@ -1,0 +1,38 @@
+{
+  "title": "Of farm dark",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_063",
+    "scalepack:chapter_168/quest_068",
+    "scalepack:chapter_168/quest_065"
+  ],
+  "description": "Forge automate dig crop iron copper for dark craft seed. Tame stone first breed iron iron iron find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 13
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

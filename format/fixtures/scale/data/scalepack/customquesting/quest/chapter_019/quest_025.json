@@ -1,0 +1,31 @@
+{
+  "title": "Steam first light",
+  "subtitle": "Seed ancient enchant",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_019/quest_023"
+  ],
+  "description": "Storage bridge dig ancient crop seed iron brew gold animal ancient crop collect.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 59
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 48
+    }
+  ]
+}

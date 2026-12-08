@@ -1,0 +1,26 @@
+{
+  "title": "Rune tame explore",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_060",
+    "scalepack:chapter_192/quest_056"
+  ],
+  "description": "Deep breed of iron portal dragon mine a your stone portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 31
+    }
+  ]
+}

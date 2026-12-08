@@ -1,0 +1,44 @@
+{
+  "title": "Forest brew",
+  "subtitle": "Fish basic iron",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_062/quest_006"
+  ],
+  "description": "Tame copper seed automate tame breed collect gold crop tame. Upgrade village animal river of iron crystal fish gold water smelt spell. Tower end fish upgrade your fire river dig mine of tame fish. A advanced smelt forest ancient engine. Automate water collect mine of machine forest basic grow nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 60
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 16
+    }
+  ]
+}

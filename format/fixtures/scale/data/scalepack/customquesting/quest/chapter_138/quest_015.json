@@ -1,0 +1,21 @@
+{
+  "title": "A seed",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_009"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 4
+    }
+  ]
+}

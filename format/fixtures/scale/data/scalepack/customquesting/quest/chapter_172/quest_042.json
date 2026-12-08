@@ -1,0 +1,28 @@
+{
+  "title": "Fire forge first",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_037"
+  ],
+  "description": "Enchant seed with tame steam grow bridge deep crop dragon. Automate advanced water engine stone stone build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 14
+    }
+  ]
+}

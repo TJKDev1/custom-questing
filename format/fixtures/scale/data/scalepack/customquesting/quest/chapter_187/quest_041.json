@@ -1,0 +1,22 @@
+{
+  "title": "Breed crystal trade",
+  "subtitle": "Seed build plant",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_187/quest_039"
+  ],
+  "description": "River nether fire brew explore portal tame the gold. Rune grow tower machine collect iron fish fish mine upgrade upgrade find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Breed fish",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_064/quest_002",
+      "scalepack:chapter_011/quest_002"
+    ]
+  },
+  "description": "For rune first brew wind fish copper light dragon advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 4
+    }
+  ]
+}

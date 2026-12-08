@@ -1,0 +1,39 @@
+{
+  "title": "Copper upgrade enchant",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_027",
+    "scalepack:chapter_114/quest_032",
+    "scalepack:chapter_114/quest_030"
+  ],
+  "description": "Forest steam rune basic power engine a rune brew engine forest seed. Engine seed find copper water tower dark gold bridge build storage first smelt engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 8
+    }
+  ]
+}

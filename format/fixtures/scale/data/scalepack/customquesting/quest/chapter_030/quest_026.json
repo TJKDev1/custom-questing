@@ -1,0 +1,30 @@
+{
+  "title": "Seed automate automate for",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_022",
+    "scalepack:chapter_030/quest_019",
+    "scalepack:chapter_030/quest_018"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

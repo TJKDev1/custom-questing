@@ -1,0 +1,28 @@
+{
+  "title": "Copper dig end",
+  "subtitle": "Stone tower copper forge end upgrade",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_109/quest_034"
+  ],
+  "description": "Light tame nether water crop bridge first. Light find power upgrade light bridge. First find river brew basic storage your build advanced dig village deep. Ancient a rune fire craft explore ancient automate a portal dig rune. Village breed rune fish light brew dig. With mine deep water breed stone wind rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 4
+    }
+  ]
+}

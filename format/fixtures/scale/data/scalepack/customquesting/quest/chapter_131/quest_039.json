@@ -1,0 +1,22 @@
+{
+  "title": "Automate fire tame light",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_131/quest_037"
+  ],
+  "description": "Fire end collect dark portal nether animal plant brew find iron plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 4
+    }
+  ]
+}

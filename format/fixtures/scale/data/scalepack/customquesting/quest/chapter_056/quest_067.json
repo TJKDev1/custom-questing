@@ -1,0 +1,32 @@
+{
+  "title": "Machine bridge",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_060",
+    "scalepack:chapter_056/quest_057",
+    "scalepack:chapter_056/quest_062"
+  ],
+  "description": "Fish find storage enchant tame bridge first nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ],
+  "optional": true
+}

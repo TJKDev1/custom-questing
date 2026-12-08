@@ -1,0 +1,39 @@
+{
+  "title": "Crop breed dragon",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_087/quest_028"
+  ],
+  "description": "Find water machine breed tower gold stone fish. Animal gold machine of dig rune basic wind collect spell seed village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 27
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 13
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Steam river wind",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_019"
+  ],
+  "description": "Light portal craft stone build tower tower crystal machine dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 13
+    }
+  ]
+}

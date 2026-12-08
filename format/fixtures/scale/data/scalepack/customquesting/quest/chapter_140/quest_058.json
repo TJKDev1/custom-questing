@@ -1,0 +1,31 @@
+{
+  "title": "Smelt water village",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_050",
+    "scalepack:chapter_140/quest_048",
+    "scalepack:chapter_140/quest_055"
+  ],
+  "description": "Copper smelt storage village for for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

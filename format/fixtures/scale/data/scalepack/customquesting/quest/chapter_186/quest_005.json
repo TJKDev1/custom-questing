@@ -1,0 +1,22 @@
+{
+  "title": "Village forest find",
+  "subtitle": "Spell light copper",
+  "icon": "minecraft:furnace",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_000"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 57
+    }
+  ]
+}

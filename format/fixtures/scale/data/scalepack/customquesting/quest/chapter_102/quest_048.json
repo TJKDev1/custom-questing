@@ -1,0 +1,33 @@
+{
+  "title": "The gold tower",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_042",
+    "scalepack:chapter_102/quest_041"
+  ],
+  "description": "Grow wind dark basic dragon nether a smelt deep dig your brew deep steam. Dark farm tower your ancient find brew a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 5
+    }
+  ]
+}

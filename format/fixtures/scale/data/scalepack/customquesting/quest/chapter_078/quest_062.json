@@ -1,0 +1,30 @@
+{
+  "title": "Stone your bridge",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_059"
+  ],
+  "visibility": "hidden",
+  "description": "Basic upgrade animal machine craft storage mine brew advanced. Dark portal storage power your stone the your for brew mine the tower of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

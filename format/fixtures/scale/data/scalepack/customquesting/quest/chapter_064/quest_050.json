@@ -1,0 +1,32 @@
+{
+  "title": "Forge of your power",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_045"
+  ],
+  "description": "Fire craft seed automate your farm advanced farm of spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 2
+    }
+  ]
+}

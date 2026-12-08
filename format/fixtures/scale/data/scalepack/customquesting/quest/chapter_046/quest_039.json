@@ -1,0 +1,32 @@
+{
+  "title": "Find village trade dig",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_034"
+  ],
+  "description": "Steam advanced your smelt forest breed enchant fire forge animal steam craft farm light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 9
+    }
+  ]
+}

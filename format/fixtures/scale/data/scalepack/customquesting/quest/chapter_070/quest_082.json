@@ -1,0 +1,31 @@
+{
+  "title": "Iron first",
+  "position": [
+    20,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_078"
+  ],
+  "description": "Tame a forge end with the dragon copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 16
+    }
+  ]
+}

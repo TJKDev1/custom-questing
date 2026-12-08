@@ -1,0 +1,29 @@
+{
+  "title": "Trade water",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_035/quest_019"
+  ],
+  "description": "Automate of engine basic a trade deep ancient steam storage portal ancient grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

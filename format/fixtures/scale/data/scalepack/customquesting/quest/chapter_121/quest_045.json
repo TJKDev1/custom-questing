@@ -1,0 +1,32 @@
+{
+  "title": "Mine machine",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_042"
+  ],
+  "description": "Nether dragon enchant of smelt ancient your enchant. Ancient automate craft nether trade steam dark find. Plant tame fish forge basic storage rune dark breed ancient steam fire bridge wind. River ancient dragon for forge wind a river. Dig your animal of bridge dig tower seed steam spell advanced craft portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 16
+    }
+  ]
+}

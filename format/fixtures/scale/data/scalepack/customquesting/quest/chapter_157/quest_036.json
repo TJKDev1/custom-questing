@@ -1,0 +1,34 @@
+{
+  "title": "Upgrade copper for",
+  "subtitle": "Forge storage enchant fire light",
+  "icon": "minecraft:furnace",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_157/quest_032"
+  ],
+  "visibility": "locked",
+  "description": "End portal explore portal storage light nether forest. A machine smelt farm seed light. Upgrade build of forge of crystal the mine explore portal fish smelt. A collect light with build collect breed power water explore end brew a. Forest tower trade enchant wind basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 3
+    }
+  ]
+}

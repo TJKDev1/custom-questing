@@ -1,0 +1,36 @@
+{
+  "title": "Deep village light",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_198/quest_014",
+    "scalepack:chapter_198/quest_007",
+    "scalepack:chapter_198/quest_006"
+  ],
+  "visibility": "secret",
+  "description": "Animal bridge find forge crystal upgrade find end crop. Dark fish advanced dig engine a tower wind engine tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 13
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 55
+    }
+  ]
+}

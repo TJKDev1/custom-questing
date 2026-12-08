@@ -1,0 +1,36 @@
+{
+  "title": "Dark river collect",
+  "subtitle": "Light river collect with your fish",
+  "icon": "minecraft:oak_log",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_063/quest_025",
+      "scalepack:chapter_063/quest_032"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 4
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,29 @@
+{
+  "title": "A iron forest",
+  "icon": "minecraft:wheat",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_068"
+  ],
+  "description": "Crop portal engine the copper steam of ancient find crystal. Ancient build wind upgrade farm enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

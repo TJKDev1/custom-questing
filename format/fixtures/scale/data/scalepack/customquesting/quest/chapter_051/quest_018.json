@@ -1,0 +1,30 @@
+{
+  "title": "Collect gold find river",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_012"
+  ],
+  "visibility": "locked",
+  "description": "Light the the engine rune light river engine rune crop smelt build for steam. Collect advanced seed forest animal steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

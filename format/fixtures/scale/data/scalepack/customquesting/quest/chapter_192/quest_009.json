@@ -1,0 +1,38 @@
+{
+  "title": "End for",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_007"
+  ],
+  "description": "The with fire the engine light storage village water fish deep. Ancient light explore machine enchant tame portal breed forest collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

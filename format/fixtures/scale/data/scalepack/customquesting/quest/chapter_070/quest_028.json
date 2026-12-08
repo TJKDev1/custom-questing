@@ -1,0 +1,29 @@
+{
+  "title": "Water dark plant",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_024"
+  ],
+  "description": "Fire forest trade iron end steam craft fire forge. Storage of trade dragon a nether farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 36
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 27
+    }
+  ]
+}

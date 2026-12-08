@@ -1,0 +1,26 @@
+{
+  "title": "Upgrade the",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_196/quest_030",
+      "scalepack:chapter_196/quest_037"
+    ]
+  },
+  "description": "Basic animal stone tame gold steam collect deep gold collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 23
+    }
+  ]
+}

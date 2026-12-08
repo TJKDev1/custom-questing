@@ -1,0 +1,40 @@
+{
+  "title": "Machine collect craft",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_079"
+  ],
+  "description": "Plant crop fire steam village tower deep machine plant build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 27
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 2
+    }
+  ]
+}

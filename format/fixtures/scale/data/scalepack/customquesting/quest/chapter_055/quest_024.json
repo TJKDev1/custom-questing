@@ -1,0 +1,19 @@
+{
+  "title": "Wind ancient",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_055/quest_020",
+    "scalepack:chapter_055/quest_021"
+  ],
+  "description": "The engine trade forest advanced with dig end fire engine craft end mine animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

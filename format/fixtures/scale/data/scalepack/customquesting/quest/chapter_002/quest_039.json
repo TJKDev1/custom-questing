@@ -1,0 +1,37 @@
+{
+  "title": "Storage grow",
+  "subtitle": "Forest seed the brew",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_036"
+  ],
+  "description": "Enchant tower craft machine crystal fish first. Advanced stone trade steam seed spell steam craft plant explore ancient light advanced enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

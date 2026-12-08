@@ -1,0 +1,38 @@
+{
+  "title": "Forest build",
+  "position": [
+    22,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_024/quest_027",
+    "scalepack:chapter_024/quest_032",
+    "scalepack:chapter_024/quest_025"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 5
+    }
+  ]
+}

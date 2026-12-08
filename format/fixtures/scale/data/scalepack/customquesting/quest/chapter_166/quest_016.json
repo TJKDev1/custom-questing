@@ -1,0 +1,28 @@
+{
+  "title": "Dark trade",
+  "subtitle": "Automate the brew",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_013"
+  ],
+  "description": "Farm craft storage seed forge iron mine machine steam farm animal upgrade rune. Craft spell deep crop dark fish collect dragon a end light smelt spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 6
+    }
+  ]
+}

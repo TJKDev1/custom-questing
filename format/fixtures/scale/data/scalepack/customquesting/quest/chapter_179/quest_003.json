@@ -1,0 +1,18 @@
+{
+  "title": "Farm farm",
+  "subtitle": "Basic your storage",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_179/quest_001"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

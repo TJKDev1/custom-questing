@@ -1,0 +1,37 @@
+{
+  "title": "For breed dark enchant",
+  "position": [
+    8,
+    0
+  ],
+  "description": "Dragon water steam upgrade seed rune dig iron grow. Fish forest with tower enchant stone wind smelt seed water basic stone upgrade light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 7
+    }
+  ]
+}

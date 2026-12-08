@@ -1,0 +1,29 @@
+{
+  "title": "Gold breed upgrade forest",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_034"
+  ],
+  "visibility": "locked",
+  "description": "Breed forest crop craft stone storage dragon fish deep village gold dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

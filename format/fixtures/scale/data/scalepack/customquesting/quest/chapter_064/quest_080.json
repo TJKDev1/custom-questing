@@ -1,0 +1,30 @@
+{
+  "title": "Seed mine a portal",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    16,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_077"
+  ],
+  "description": "Crystal automate storage forge for power dark basic breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 46
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Rune nether",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_019"
+  ],
+  "description": "Steam river power with craft find for of storage brew first bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

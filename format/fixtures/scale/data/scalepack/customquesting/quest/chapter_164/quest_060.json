@@ -1,0 +1,33 @@
+{
+  "title": "Spell your of",
+  "subtitle": "Smelt basic copper crystal gold",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_050",
+    "scalepack:chapter_164/quest_055",
+    "scalepack:chapter_164/quest_053"
+  ],
+  "description": "Dig for crystal brew the water grow ancient basic craft find a. A portal the mine for spell animal forge ancient end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 62
+    }
+  ]
+}

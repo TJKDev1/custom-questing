@@ -1,0 +1,38 @@
+{
+  "title": "End advanced tower mine",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_029",
+    "scalepack:chapter_190/quest_028"
+  ],
+  "description": "Find forest stone plant fire steam deep gold farm of smelt. Farm forest dragon engine rune crop crop advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 48
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

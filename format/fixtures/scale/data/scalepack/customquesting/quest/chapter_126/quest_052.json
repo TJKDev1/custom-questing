@@ -1,0 +1,30 @@
+{
+  "title": "Bridge dark steam forge",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_047",
+    "scalepack:chapter_126/quest_046"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 24
+    }
+  ]
+}

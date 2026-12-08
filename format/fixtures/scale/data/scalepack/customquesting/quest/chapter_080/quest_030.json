@@ -1,0 +1,28 @@
+{
+  "title": "The a trade power",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_029"
+  ],
+  "description": "Stone basic village brew nether spell power deep crystal find breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 6
+    }
+  ]
+}

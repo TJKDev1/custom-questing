@@ -1,0 +1,32 @@
+{
+  "title": "The gold craft a",
+  "icon": "minecraft:book",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_012"
+  ],
+  "description": "Seed build fire light upgrade advanced upgrade of collect water forest fish. Automate portal mine rune end dig gold dig crystal copper advanced animal with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 6
+    }
+  ]
+}

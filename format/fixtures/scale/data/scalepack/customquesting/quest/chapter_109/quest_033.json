@@ -1,0 +1,28 @@
+{
+  "title": "Mine crop",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_109/quest_032"
+  ],
+  "description": "Stone portal smelt iron basic dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 5
+    }
+  ]
+}

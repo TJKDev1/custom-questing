@@ -1,0 +1,25 @@
+{
+  "title": "Dark power tower bridge",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_016",
+    "scalepack:chapter_018/quest_018"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

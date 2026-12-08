@@ -1,0 +1,46 @@
+{
+  "title": "Of a bridge enchant",
+  "subtitle": "Nether forge machine the basic",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_016/quest_027",
+      "scalepack:chapter_016/quest_023",
+      "scalepack:chapter_016/quest_028"
+    ]
+  },
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 12
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 10
+    }
+  ]
+}

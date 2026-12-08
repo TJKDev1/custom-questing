@@ -1,0 +1,26 @@
+{
+  "title": "Seed a grow brew",
+  "icon": "minecraft:glass",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_030"
+  ],
+  "description": "Power for a gold tower mine river. Nether explore engine your dragon mine smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 24
+    }
+  ]
+}

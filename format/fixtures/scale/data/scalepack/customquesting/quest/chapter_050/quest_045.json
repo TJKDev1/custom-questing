@@ -1,0 +1,39 @@
+{
+  "title": "Smelt storage dig",
+  "icon": "minecraft:glass",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_039",
+    "scalepack:chapter_043/quest_017"
+  ],
+  "description": "Gold crystal basic deep farm tower breed first dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 42
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 35
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 48
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Copper first",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_054/quest_019"
+  ],
+  "description": "Deep forest basic forge crystal rune end explore village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 50
+    }
+  ]
+}

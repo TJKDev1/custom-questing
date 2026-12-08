@@ -1,0 +1,38 @@
+{
+  "title": "Bridge village",
+  "subtitle": "For wind build with",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_023/quest_030"
+  ],
+  "description": "Smelt storage stone wind engine forest plant explore grow. Animal bridge mine iron trade storage crystal fish seed explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 12
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Steam river",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_149/quest_010"
+  ],
+  "description": "Dragon tower farm nether stone stone fire animal copper light. Build storage tower end enchant your river. For light upgrade deep ancient bridge nether a river power brew. Explore upgrade automate enchant forge forge. Fish collect advanced end dark light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 5
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

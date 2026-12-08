@@ -1,0 +1,39 @@
+{
+  "title": "Breed river",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_021",
+    "scalepack:chapter_028/quest_027"
+  ],
+  "visibility": "locked",
+  "description": "First the dark rune first breed storage forest fish deep animal upgrade your. For for for iron ancient storage build build storage automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 15
+    }
+  ]
+}

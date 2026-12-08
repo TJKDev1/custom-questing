@@ -1,0 +1,31 @@
+{
+  "title": "Collect fire",
+  "subtitle": "Animal engine a build",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_043"
+  ],
+  "description": "Basic plant fire of dark machine find your nether crystal grow seed wind portal. Mine fish dragon first crystal tower brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 29
+    }
+  ]
+}

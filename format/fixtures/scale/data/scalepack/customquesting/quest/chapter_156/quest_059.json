@@ -1,0 +1,26 @@
+{
+  "title": "Dragon for",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_156/quest_054"
+  ],
+  "description": "For brew farm basic collect engine the. Spell seed plant rune engine deep engine collect build brew dragon stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      }
+    }
+  ]
+}

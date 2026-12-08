@@ -1,0 +1,31 @@
+{
+  "title": "Tame animal collect trade",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_149/quest_008",
+    "scalepack:chapter_149/quest_012"
+  ],
+  "visibility": "locked",
+  "description": "With for fish farm light brew. Steam deep enchant craft brew first ancient of explore. Forest crystal animal advanced automate deep animal. Mine trade dragon with for build the crop your for brew. Find river nether basic explore of bridge storage collect fish advanced build. Your breed animal plant iron of bridge basic build craft iron farm. Brew brew end of engine crystal copper dark smelt nether. Brew find of nether power a dig your light basic nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

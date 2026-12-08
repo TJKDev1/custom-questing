@@ -1,0 +1,33 @@
+{
+  "title": "Portal dragon",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_001",
+    "scalepack:chapter_066/quest_003"
+  ],
+  "description": "Steam deep grow grow dig the wind craft craft steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 2
+    }
+  ]
+}

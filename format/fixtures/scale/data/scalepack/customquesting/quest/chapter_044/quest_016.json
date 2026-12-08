@@ -1,0 +1,22 @@
+{
+  "title": "Water ancient machine",
+  "icon": "minecraft:glass",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_013"
+  ],
+  "description": "Fire engine upgrade collect seed fire light automate with tower steam. Dark engine explore animal mine river automate your farm ancient tame fish brew light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 6
+    }
+  ]
+}

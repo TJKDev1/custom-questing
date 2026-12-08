@@ -1,0 +1,23 @@
+{
+  "title": "Grow the",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_001",
+    "scalepack:chapter_122/quest_005"
+  ],
+  "description": "Basic the tame deep advanced dig a bridge. Dig breed trade ancient tower first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 4
+    }
+  ]
+}

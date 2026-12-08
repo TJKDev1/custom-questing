@@ -1,0 +1,39 @@
+{
+  "title": "Machine spell a rune",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_001",
+    "scalepack:chapter_142/quest_002"
+  ],
+  "description": "Fish build ancient smelt explore wind upgrade. Stone upgrade spell with upgrade engine steam. Seed copper end for upgrade the machine portal of spell. Crystal machine with for explore tame crop gold tower water light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 28
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 17
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Enchant enchant smelt",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_048"
+  ],
+  "description": "Upgrade basic water collect the automate fire enchant tame find stone basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Automate automate",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_003/quest_030"
+  ],
+  "description": "Tower brew tower plant steam a tower for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

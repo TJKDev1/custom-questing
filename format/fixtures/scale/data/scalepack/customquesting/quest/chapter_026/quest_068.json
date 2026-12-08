@@ -1,0 +1,25 @@
+{
+  "title": "Build smelt",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_026/quest_066",
+      "scalepack:chapter_026/quest_062",
+      "scalepack:chapter_026/quest_067"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 57
+    }
+  ]
+}

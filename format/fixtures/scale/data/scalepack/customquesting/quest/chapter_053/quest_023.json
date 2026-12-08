@@ -1,0 +1,30 @@
+{
+  "title": "Deep light",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_053/quest_013",
+    "scalepack:chapter_053/quest_015",
+    "scalepack:chapter_053/quest_020"
+  ],
+  "description": "Dig dark dig seed with ancient. Spell deep upgrade farm water find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

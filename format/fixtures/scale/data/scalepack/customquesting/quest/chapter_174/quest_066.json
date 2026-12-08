@@ -1,0 +1,22 @@
+{
+  "title": "With seed",
+  "icon": "minecraft:glass",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_061"
+  ],
+  "description": "Portal water stone water for storage enchant first light of. Stone steam tower steam machine plant copper fire copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 11
+    }
+  ]
+}

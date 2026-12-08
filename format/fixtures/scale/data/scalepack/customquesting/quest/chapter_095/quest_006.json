@@ -1,0 +1,22 @@
+{
+  "title": "Breed build advanced ancient",
+  "icon": "minecraft:redstone",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_095/quest_005"
+  ],
+  "description": "Basic a brew your tower a plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 13
+    }
+  ]
+}

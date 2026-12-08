@@ -1,0 +1,17 @@
+{
+  "title": "Build crystal",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_046"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

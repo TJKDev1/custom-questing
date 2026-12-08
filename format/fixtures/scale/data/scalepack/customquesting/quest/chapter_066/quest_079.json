@@ -1,0 +1,30 @@
+{
+  "title": "Enchant brew smelt",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    14,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_074"
+  ],
+  "visibility": "hidden",
+  "description": "Forest gold grow basic fish explore machine mine for gold. Water fish build upgrade fish upgrade first trade forge upgrade spell animal grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

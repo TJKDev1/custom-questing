@@ -1,0 +1,30 @@
+{
+  "title": "Basic for storage collect",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_044"
+  ],
+  "description": "Ancient copper portal of smelt mine breed animal dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 36
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 40
+    }
+  ]
+}

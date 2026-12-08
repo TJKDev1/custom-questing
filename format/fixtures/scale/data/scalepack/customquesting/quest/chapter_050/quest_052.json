@@ -1,0 +1,29 @@
+{
+  "title": "Build stone fire",
+  "icon": "minecraft:glass",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_050"
+  ],
+  "description": "Rune rune tower engine rune basic steam tower river portal portal water basic. Tower first wind water farm crop smelt basic wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

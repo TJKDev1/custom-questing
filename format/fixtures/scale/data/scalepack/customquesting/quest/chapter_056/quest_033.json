@@ -1,0 +1,39 @@
+{
+  "title": "Plant your",
+  "subtitle": "Seed automate find animal forge",
+  "icon": "minecraft:redstone",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_029"
+  ],
+  "visibility": "locked",
+  "description": "Dark water rune end spell village craft upgrade smelt automate advanced plant. Steam light iron ancient village the deep forest stone wind. Tame a gold plant smelt your grow gold upgrade enchant storage smelt with plant. Basic build craft steam river plant find spell forge mine dragon plant power forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

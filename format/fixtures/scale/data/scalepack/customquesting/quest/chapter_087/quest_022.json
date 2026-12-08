@@ -1,0 +1,34 @@
+{
+  "title": "Advanced water tower animal",
+  "icon": "minecraft:bread",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_087/quest_017"
+  ],
+  "visibility": "locked",
+  "description": "Water with engine build plant explore animal wind dig a. Upgrade trade copper nether enchant spell gold trade first enchant copper animal your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 8
+    }
+  ]
+}

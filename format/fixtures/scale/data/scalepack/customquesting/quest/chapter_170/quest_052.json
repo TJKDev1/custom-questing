@@ -1,0 +1,27 @@
+{
+  "title": "Enchant basic first animal",
+  "subtitle": "Grow rune explore",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_170/quest_048"
+  ],
+  "description": "River craft gold first rune village steam. Dragon trade collect storage your dig. Of breed your forge spell explore find dig advanced portal find first iron crop. Find the dragon plant crystal light. Storage collect dark nether with tame forest brew. Light forge enchant smelt basic ancient your dig tame wind forest your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

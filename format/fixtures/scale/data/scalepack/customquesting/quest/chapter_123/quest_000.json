@@ -1,0 +1,22 @@
+{
+  "title": "Find explore wind bridge",
+  "subtitle": "Dig power river deep",
+  "dependencies": [
+    "scalepack:chapter_122/quest_068"
+  ],
+  "visibility": "locked",
+  "description": "Crop crop collect spell forge collect ancient steam light village. Engine spell grow of forest enchant storage the farm the engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

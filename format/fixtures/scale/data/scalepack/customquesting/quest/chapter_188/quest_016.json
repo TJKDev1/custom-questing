@@ -1,0 +1,37 @@
+{
+  "title": "Storage basic automate",
+  "icon": "minecraft:redstone",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_013",
+    "scalepack:chapter_188/quest_006"
+  ],
+  "description": "Stone collect ancient crop dragon steam animal. First advanced rune dig engine for find brew crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 14
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 10
+    }
+  ]
+}

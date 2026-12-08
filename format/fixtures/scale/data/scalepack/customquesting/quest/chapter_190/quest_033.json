@@ -1,0 +1,32 @@
+{
+  "title": "Basic tame the",
+  "icon": "minecraft:wheat",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_028"
+  ],
+  "description": "Deep grow craft craft forge nether with grow gold power. Animal rune collect plant ancient tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 4
+    }
+  ]
+}

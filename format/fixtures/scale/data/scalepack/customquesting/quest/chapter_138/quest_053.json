@@ -1,0 +1,30 @@
+{
+  "title": "Seed build",
+  "icon": "minecraft:redstone",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_049",
+    "scalepack:chapter_138/quest_052"
+  ],
+  "description": "Power farm nether for wind crystal deep forge steam enchant wind. Forest spell with spell water dark first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

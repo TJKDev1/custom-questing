@@ -1,0 +1,30 @@
+{
+  "title": "River a with upgrade",
+  "icon": "minecraft:wheat",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_131/quest_001"
+  ],
+  "description": "Breed mine craft iron rune with stone dig rune grow iron. Power craft advanced portal dark trade forge basic nether your village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 28
+    }
+  ]
+}

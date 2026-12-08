@@ -1,0 +1,18 @@
+{
+  "title": "Bridge fire brew",
+  "subtitle": "Seed tame smelt storage dragon",
+  "icon": "minecraft:wheat",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_054"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

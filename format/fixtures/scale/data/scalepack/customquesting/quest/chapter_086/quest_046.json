@@ -1,0 +1,38 @@
+{
+  "title": "Plant first",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_041",
+    "scalepack:chapter_086/quest_038",
+    "scalepack:chapter_086/quest_042"
+  ],
+  "description": "Engine of power portal dark fish. Forest end a spell your gold iron trade for nether trade. Of ancient your build end river. Nether dragon engine power water trade build animal. Find your automate copper spell portal a ancient water seed. Mine tower dark copper crystal mine water stone river craft automate fire light tower. Rune upgrade collect advanced farm of dragon machine bridge grow wind portal tame tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 63
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

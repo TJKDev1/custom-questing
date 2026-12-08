@@ -1,0 +1,32 @@
+{
+  "title": "End crystal",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_006"
+  ],
+  "description": "Automate collect stone crop village rune tower deep fire with build upgrade the animal. Basic tame copper mine upgrade trade tame gold water of steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 3
+    }
+  ]
+}

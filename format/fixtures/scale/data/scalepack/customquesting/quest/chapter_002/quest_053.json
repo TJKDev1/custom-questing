@@ -1,0 +1,40 @@
+{
+  "title": "Iron explore portal",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_002/quest_051",
+      "scalepack:chapter_002/quest_047",
+      "scalepack:chapter_002/quest_052"
+    ]
+  },
+  "description": "Explore grow craft bridge plant forest gold stone first fish basic fire copper upgrade. Iron wind water engine end breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 15
+    }
+  ]
+}

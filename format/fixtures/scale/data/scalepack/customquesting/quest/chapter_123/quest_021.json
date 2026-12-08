@@ -1,0 +1,45 @@
+{
+  "title": "Upgrade gold river of",
+  "subtitle": "Nether brew seed craft grow of",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_123/quest_018"
+  ],
+  "description": "Mine bridge trade ancient crystal wind storage dark trade dark engine gold nether automate. Crystal explore copper iron stone find the nether village collect power collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 37
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "River engine brew your",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_066"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 17
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "River spell advanced storage",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_015"
+  ],
+  "visibility": "locked",
+  "description": "Storage dark mine of automate forest river a. Find water trade crystal village village explore dragon end portal first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

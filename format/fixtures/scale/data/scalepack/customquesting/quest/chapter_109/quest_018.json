@@ -1,0 +1,22 @@
+{
+  "title": "Dragon iron",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_109/quest_015"
+  ],
+  "description": "Dig stone dig wind dark ancient the machine brew iron water animal basic breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 20
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Village steam deep",
+  "subtitle": "Engine light fire water storage",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_048",
+    "scalepack:chapter_186/quest_053"
+  ],
+  "description": "Plant water power animal machine breed grow. Rune rune gold first rune advanced gold tower explore basic water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 7
+    }
+  ]
+}

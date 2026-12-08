@@ -1,0 +1,30 @@
+{
+  "title": "Forge the steam the",
+  "icon": "minecraft:redstone",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_032"
+  ],
+  "description": "For craft storage collect brew brew with first plant collect collect forge grow crystal. Explore your tower fish crop bridge your deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 38
+    }
+  ]
+}

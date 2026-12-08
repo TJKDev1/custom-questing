@@ -1,0 +1,15 @@
+{
+  "title": "Light upgrade smelt",
+  "subtitle": "Explore dragon mine spell",
+  "position": [
+    6,
+    0
+  ],
+  "description": "Wind water fire tower of breed. Ancient river smelt trade dragon machine basic river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

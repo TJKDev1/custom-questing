@@ -1,0 +1,31 @@
+{
+  "title": "Forge upgrade machine storage",
+  "subtitle": "Farm crystal light upgrade",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_123/quest_000"
+  ],
+  "description": "Light build crystal dragon forest river nether seed for spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 41
+    }
+  ]
+}

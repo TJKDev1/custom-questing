@@ -1,0 +1,33 @@
+{
+  "title": "Forge seed",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_049"
+  ],
+  "visibility": "hidden",
+  "description": "First the nether power ancient advanced gold for copper find steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 15
+    }
+  ]
+}

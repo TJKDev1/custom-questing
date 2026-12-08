@@ -1,0 +1,22 @@
+{
+  "title": "Collect grow river dragon",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_041/quest_026",
+    "scalepack:chapter_041/quest_027"
+  ],
+  "description": "Forge forest tame forest power forest farm mine bridge forest fish. Village rune collect grow portal steam seed rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 38
+    }
+  ]
+}

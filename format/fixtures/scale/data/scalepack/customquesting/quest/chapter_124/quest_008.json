@@ -1,0 +1,38 @@
+{
+  "title": "Ancient smelt light plant",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_004",
+    "scalepack:chapter_124/quest_001",
+    "scalepack:chapter_124/quest_006"
+  ],
+  "description": "Seed engine water wind iron plant crop build nether portal. Tame enchant fire iron trade advanced forest smelt crystal seed first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

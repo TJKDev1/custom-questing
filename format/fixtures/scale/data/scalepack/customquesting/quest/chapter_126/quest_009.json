@@ -1,0 +1,30 @@
+{
+  "title": "Advanced rune",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_004"
+  ],
+  "description": "Wind forest rune deep crystal enchant portal iron. Tame dragon wind river your upgrade dragon portal copper. Engine brew basic mine upgrade fish plant river forge. Farm for crop crystal with fire deep of. Mine village tower collect engine find your power breed brew of for smelt animal. Machine craft water grow collect breed deep build tower. Trade bridge collect enchant crystal copper the forge power craft crystal spell basic build. Nether stone upgrade end portal basic farm portal of wind end fish.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

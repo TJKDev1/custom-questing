@@ -1,0 +1,26 @@
+{
+  "title": "Craft animal collect",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_008"
+  ],
+  "description": "Your tame power village tower steam farm wind brew storage brew. First your portal plant smelt village farm seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 18
+    }
+  ]
+}

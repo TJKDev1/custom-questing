@@ -1,0 +1,29 @@
+{
+  "title": "River dark",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_000"
+  ],
+  "description": "Machine stone gold tame crystal craft village spell fire portal find tower gold. Deep spell mine for forest stone tame water deep power a a enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

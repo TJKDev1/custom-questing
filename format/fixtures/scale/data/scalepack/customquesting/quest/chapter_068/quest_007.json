@@ -1,0 +1,37 @@
+{
+  "title": "River crystal gold",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_004",
+    "scalepack:chapter_068/quest_001"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 16
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

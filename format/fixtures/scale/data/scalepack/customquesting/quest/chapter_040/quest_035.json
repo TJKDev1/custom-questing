@@ -1,0 +1,44 @@
+{
+  "title": "A storage",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_040/quest_029"
+  ],
+  "visibility": "locked",
+  "description": "Dig dark crystal forge power storage automate seed smelt enchant machine ancient dragon advanced. Forge animal power animal find collect forge grow enchant plant storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 63
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

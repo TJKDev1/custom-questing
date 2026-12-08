@@ -1,0 +1,42 @@
+{
+  "title": "Water gold",
+  "subtitle": "Of dragon with",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_033",
+    "scalepack:chapter_074/quest_037",
+    "scalepack:chapter_074/quest_031"
+  ],
+  "description": "Dragon explore craft copper farm copper village water copper dark animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 13
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 11
+    }
+  ]
+}

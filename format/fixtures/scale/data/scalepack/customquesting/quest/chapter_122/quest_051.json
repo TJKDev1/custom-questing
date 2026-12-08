@@ -1,0 +1,32 @@
+{
+  "title": "Find crystal explore",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_045"
+  ],
+  "description": "Advanced forest dragon deep iron machine gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 10
+    }
+  ]
+}

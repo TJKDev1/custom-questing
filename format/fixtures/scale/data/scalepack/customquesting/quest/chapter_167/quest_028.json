@@ -1,0 +1,34 @@
+{
+  "title": "First first forest of",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_023"
+  ],
+  "visibility": "secret",
+  "description": "Forge for dark steam gold forest craft crop engine the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

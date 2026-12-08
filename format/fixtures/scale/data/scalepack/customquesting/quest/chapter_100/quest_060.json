@@ -1,0 +1,30 @@
+{
+  "title": "Craft explore",
+  "subtitle": "River tower dark first dig",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_057",
+    "scalepack:chapter_100/quest_050"
+  ],
+  "description": "Light mine tower village smelt wind. Your seed automate water storage river fire dragon fire basic iron smelt animal. Find collect river power smelt crop crystal animal gold a breed plant craft. Crystal craft trade storage the tame automate fire first bridge explore crop forest. Of trade power animal advanced storage mine machine tame. Water tower wind enchant portal find grow tower engine basic your machine enchant brew. River fire crystal farm end iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

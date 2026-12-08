@@ -1,0 +1,22 @@
+{
+  "title": "Dragon light ancient",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_027"
+  ],
+  "description": "Engine enchant tower upgrade basic trade deep for animal seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 9
+    }
+  ]
+}

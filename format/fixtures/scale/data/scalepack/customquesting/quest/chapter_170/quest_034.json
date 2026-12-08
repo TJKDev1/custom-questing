@@ -1,0 +1,32 @@
+{
+  "title": "Light of",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_030"
+  ],
+  "description": "Brew explore water forge explore fire ancient portal engine. Build smelt plant storage dark engine fire explore advanced plant smelt plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 13
+    }
+  ]
+}

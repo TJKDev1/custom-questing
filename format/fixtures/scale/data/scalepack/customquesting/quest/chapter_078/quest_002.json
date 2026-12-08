@@ -1,0 +1,45 @@
+{
+  "title": "Dragon mine",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_000"
+  ],
+  "description": "Smelt brew spell water animal plant dig upgrade advanced tame. Gold explore explore breed village build basic. Storage upgrade your breed wind with farm mine deep stone crystal deep upgrade forest. Collect your wind grow grow automate spell deep upgrade tower. Spell crystal upgrade deep smelt gold for iron build bridge storage farm craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 22
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 15
+    }
+  ]
+}

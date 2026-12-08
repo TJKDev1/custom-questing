@@ -1,0 +1,41 @@
+{
+  "title": "For forge",
+  "subtitle": "Power smelt farm water",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_015"
+  ],
+  "description": "Village bridge nether brew with engine trade wind power. Deep forest brew a copper dark iron basic portal animal crop crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 2
+    }
+  ]
+}

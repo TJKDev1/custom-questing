@@ -1,0 +1,25 @@
+{
+  "title": "Village forge tame bridge",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_005"
+  ],
+  "description": "Automate nether fire enchant of fish collect of for animal. River build animal forest advanced gold farm rune light ancient stone with rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

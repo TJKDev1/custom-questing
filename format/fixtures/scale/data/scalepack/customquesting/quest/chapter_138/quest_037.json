@@ -1,0 +1,22 @@
+{
+  "title": "Brew mine crystal rune",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_032"
+  ],
+  "visibility": "secret",
+  "description": "Power storage fish steam animal spell farm dig crop for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 39
+    }
+  ]
+}

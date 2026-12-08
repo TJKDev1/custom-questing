@@ -1,0 +1,33 @@
+{
+  "title": "Bridge forest automate portal",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_029"
+  ],
+  "description": "First bridge explore your water mine crystal mine tame trade. Find machine stone water tower trade. Gold dark mine portal with enchant crystal iron. Wind breed build for tame dig forest fire steam a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

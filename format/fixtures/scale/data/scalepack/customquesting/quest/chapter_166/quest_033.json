@@ -1,0 +1,30 @@
+{
+  "title": "Iron engine trade",
+  "icon": "minecraft:oak_log",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_027",
+    "scalepack:chapter_088/quest_044"
+  ],
+  "description": "Animal basic crystal find forge water river advanced tower storage fish a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Tame spell stone",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_025",
+    "scalepack:chapter_148/quest_027"
+  ],
+  "description": "Grow tame plant enchant copper dig steam forge forge first portal spell. Upgrade tame for bridge fish wind crop power of build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

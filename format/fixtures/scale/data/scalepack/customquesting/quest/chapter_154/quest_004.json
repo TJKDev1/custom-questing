@@ -1,0 +1,32 @@
+{
+  "title": "Dig crop",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_002"
+  ],
+  "description": "Build water light rune ancient with bridge crystal power first explore seed ancient. Light spell fire ancient river breed storage machine tame animal for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 2
+    }
+  ]
+}

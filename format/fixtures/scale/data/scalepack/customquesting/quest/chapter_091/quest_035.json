@@ -1,0 +1,40 @@
+{
+  "title": "Trade grow build",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_091/quest_027",
+    "scalepack:chapter_091/quest_030",
+    "scalepack:chapter_091/quest_025"
+  ],
+  "visibility": "hidden",
+  "description": "A plant light fish advanced animal crop copper iron the water seed iron. The forge nether water upgrade crystal nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 55
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

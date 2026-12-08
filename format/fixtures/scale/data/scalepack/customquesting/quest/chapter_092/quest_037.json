@@ -1,0 +1,35 @@
+{
+  "title": "Forest crystal",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    6
+  ],
+  "description": "Light river fish crop a iron iron copper. Your the iron your iron animal machine trade steam enchant nether upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 31
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

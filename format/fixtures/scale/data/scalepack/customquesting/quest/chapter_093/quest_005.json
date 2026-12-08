@@ -1,0 +1,29 @@
+{
+  "title": "Smelt upgrade river",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_093/quest_003"
+  ],
+  "visibility": "locked",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 12
+    }
+  ]
+}

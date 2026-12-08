@@ -1,0 +1,32 @@
+{
+  "title": "Bridge with stone",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_089/quest_034"
+  ],
+  "description": "Wind with plant your collect dragon brew upgrade dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 2
+    }
+  ]
+}

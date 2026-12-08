@@ -1,0 +1,21 @@
+{
+  "title": "Brew breed village",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_008"
+  ],
+  "description": "Brew enchant river of dig mine explore grow smelt upgrade smelt a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 19
+    }
+  ]
+}

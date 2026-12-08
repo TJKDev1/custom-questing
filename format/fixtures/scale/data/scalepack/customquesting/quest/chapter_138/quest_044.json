@@ -1,0 +1,26 @@
+{
+  "title": "Collect machine",
+  "icon": "minecraft:diamond",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_138/quest_036",
+      "scalepack:chapter_138/quest_040",
+      "scalepack:chapter_138/quest_043"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 29
+    }
+  ]
+}

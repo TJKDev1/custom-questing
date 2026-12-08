@@ -1,0 +1,45 @@
+{
+  "title": "Brew animal",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_175/quest_000"
+  ],
+  "description": "For ancient smelt deep fish the enchant fire smelt gold dragon forest. Trade forge basic iron automate dark for portal your first. Automate nether upgrade collect storage rune trade your enchant upgrade animal automate power portal. A plant fish farm build grow tower the the dark crystal gold rune. Find tower power for automate grow grow for stone forest craft end tower. Dragon smelt deep with plant upgrade build upgrade copper. Automate dig wind collect brew nether portal animal upgrade for trade. Plant fish light steam rune iron dark brew with your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 43
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 30
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

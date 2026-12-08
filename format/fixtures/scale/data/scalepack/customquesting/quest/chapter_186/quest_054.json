@@ -1,0 +1,19 @@
+{
+  "title": "Plant automate with advanced",
+  "subtitle": "Dragon village nether power storage dig",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_048"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

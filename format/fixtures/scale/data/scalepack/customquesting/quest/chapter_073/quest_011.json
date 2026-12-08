@@ -1,0 +1,23 @@
+{
+  "title": "Collect plant of tame",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_073/quest_001",
+    "scalepack:chapter_073/quest_005",
+    "scalepack:chapter_073/quest_002"
+  ],
+  "description": "Breed village dark a fire breed trade power the breed of dig iron. A forest grow river wind mine nether iron plant automate ancient. Dark first nether gold fire end enchant iron build breed explore spell a. Animal tame build dragon stone a iron find forge brew mine. Steam crystal dig machine fish deep animal. River storage water farm copper water basic village iron with. Tower deep stone storage fire smelt. Village forge of end crystal water of with seed tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 13
+    }
+  ]
+}

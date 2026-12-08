@@ -1,0 +1,22 @@
+{
+  "title": "Advanced stone a collect",
+  "icon": "minecraft:bread",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_045"
+  ],
+  "description": "Storage tame forge plant deep first ancient. Grow forest deep dig smelt fish animal farm plant deep portal dark smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 5
+    }
+  ]
+}

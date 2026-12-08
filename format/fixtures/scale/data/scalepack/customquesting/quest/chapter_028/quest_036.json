@@ -1,0 +1,31 @@
+{
+  "title": "Light machine",
+  "icon": "minecraft:glass",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_033",
+    "scalepack:chapter_028/quest_028",
+    "scalepack:chapter_028/quest_032"
+  ],
+  "description": "Farm tame trade find water mine ancient farm iron. River fire advanced forge ancient dig brew advanced bridge farm mine bridge of find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

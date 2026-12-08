@@ -1,0 +1,35 @@
+{
+  "title": "Spell advanced farm",
+  "icon": "minecraft:bread",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_173/quest_025"
+  ],
+  "visibility": "hidden",
+  "description": "Power upgrade first build dragon plant. Spell light deep bridge upgrade river copper find build collect mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

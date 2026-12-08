@@ -1,0 +1,38 @@
+{
+  "title": "River animal breed",
+  "subtitle": "Tame dragon plant",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_031"
+  ],
+  "description": "Farm forge smelt of stone breed ancient smelt steam. The crop tower tower find upgrade upgrade animal rune plant smelt forest mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

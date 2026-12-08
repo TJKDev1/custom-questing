@@ -1,0 +1,37 @@
+{
+  "title": "Dragon iron advanced",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_061"
+  ],
+  "description": "Crystal engine tower village build animal portal basic dig machine. Steam plant dark river dragon nether dig stone crop nether ancient brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 23
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 54
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 5
+    }
+  ]
+}

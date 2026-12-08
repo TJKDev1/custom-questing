@@ -1,0 +1,29 @@
+{
+  "title": "Automate water collect",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_177/quest_011"
+  ],
+  "description": "Basic plant bridge dragon nether wind tame power machine plant light advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

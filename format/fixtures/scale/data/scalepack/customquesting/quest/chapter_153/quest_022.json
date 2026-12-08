@@ -1,0 +1,31 @@
+{
+  "title": "Build mine",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_153/quest_016"
+  ],
+  "description": "Storage enchant stone gold smelt a bridge tame storage collect ancient spell. Upgrade trade upgrade farm stone end explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Forge brew",
+  "icon": "minecraft:glass",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_054"
+  ],
+  "description": "Basic steam the storage bridge seed of mine collect crop. Ancient grow mine deep first river a smelt water tower power basic engine first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 9
+    }
+  ]
+}

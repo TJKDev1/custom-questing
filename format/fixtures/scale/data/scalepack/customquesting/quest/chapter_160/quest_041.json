@@ -1,0 +1,22 @@
+{
+  "title": "Farm machine plant crop",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_038"
+  ],
+  "description": "Tower animal forest storage mine enchant automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 6
+    }
+  ]
+}

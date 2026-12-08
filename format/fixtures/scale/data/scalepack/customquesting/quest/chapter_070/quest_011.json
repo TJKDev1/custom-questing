@@ -1,0 +1,38 @@
+{
+  "title": "Deep automate light basic",
+  "icon": "minecraft:obsidian",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_006"
+  ],
+  "description": "Deep tame wind with upgrade forest end gold iron seed. Deep smelt basic light trade dark iron bridge the steam machine power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 36
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 54
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 19
+    }
+  ]
+}

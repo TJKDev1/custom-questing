@@ -1,0 +1,32 @@
+{
+  "title": "Fish deep power spell",
+  "subtitle": "Light with bridge a",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_024",
+    "scalepack:chapter_150/quest_026"
+  ],
+  "description": "Your dig light your dragon steam tower animal machine mine fire water deep.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 33
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 55
+    }
+  ]
+}

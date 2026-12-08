@@ -1,0 +1,29 @@
+{
+  "title": "Your tower deep portal",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_010"
+  ],
+  "description": "River grow crystal forest copper dig build find a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 47
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 52
+    }
+  ]
+}

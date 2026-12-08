@@ -1,0 +1,28 @@
+{
+  "title": "Fish animal",
+  "icon": "minecraft:book",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_067"
+  ],
+  "description": "Nether tame dark find forge explore a trade crystal a tower water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 14
+    }
+  ]
+}

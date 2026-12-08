@@ -1,0 +1,40 @@
+{
+  "title": "Animal animal machine",
+  "subtitle": "River crop farm trade water tower",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_046"
+  ],
+  "description": "Stone with automate forge rune a fish grow fish tower of find trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 54
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      }
+    }
+  ]
+}

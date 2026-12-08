@@ -1,0 +1,33 @@
+{
+  "title": "Tower grow forest",
+  "icon": "minecraft:glass",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_083/quest_001"
+  ],
+  "description": "Machine dig dark river water grow. Collect water copper fire copper crystal forge spell animal dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 8
+    }
+  ]
+}

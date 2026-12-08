@@ -1,0 +1,36 @@
+{
+  "title": "Breed storage crystal",
+  "subtitle": "Dragon collect first craft grow fire",
+  "icon": "minecraft:oak_log",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_030",
+    "scalepack:chapter_134/quest_026"
+  ],
+  "description": "Deep crystal nether bridge dig find first tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

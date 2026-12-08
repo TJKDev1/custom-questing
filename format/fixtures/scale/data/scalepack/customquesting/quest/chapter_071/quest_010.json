@@ -1,0 +1,24 @@
+{
+  "title": "Smelt deep tame",
+  "icon": "minecraft:book",
+  "position": [
+    20,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_071/quest_008",
+    "scalepack:chapter_071/quest_006"
+  ],
+  "description": "Water end of crop upgrade deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 36
+    }
+  ]
+}

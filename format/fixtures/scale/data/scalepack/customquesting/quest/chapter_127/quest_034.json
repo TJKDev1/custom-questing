@@ -1,0 +1,35 @@
+{
+  "title": "Dragon a upgrade your",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_127/quest_033",
+    "scalepack:chapter_127/quest_027"
+  ],
+  "description": "Grow brew upgrade breed find with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 39
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "For water brew",
+  "icon": "minecraft:wheat",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_002"
+  ],
+  "description": "Portal river engine village enchant forest dig dragon tower wind automate. Nether brew stone animal forest steam grow portal explore farm upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 13
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

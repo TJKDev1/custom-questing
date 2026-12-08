@@ -1,0 +1,32 @@
+{
+  "title": "Deep bridge explore water",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_011"
+  ],
+  "description": "Nether trade build the find spell craft basic for trade bridge gold. Tame automate mine bridge upgrade fire upgrade collect forest light for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 15
+    }
+  ]
+}

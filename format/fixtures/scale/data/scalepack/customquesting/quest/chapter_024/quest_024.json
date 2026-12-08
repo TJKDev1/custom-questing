@@ -1,0 +1,32 @@
+{
+  "title": "Ancient power forest",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    4
+  ],
+  "visibility": "hidden",
+  "description": "Mine iron craft river of first water deep ancient crop smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

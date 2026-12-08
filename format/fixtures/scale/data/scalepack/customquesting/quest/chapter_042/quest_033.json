@@ -1,0 +1,23 @@
+{
+  "title": "Forge upgrade your",
+  "subtitle": "Portal steam dragon fire brew wind",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_030"
+  ],
+  "description": "Gold storage forest automate first the for build. Upgrade mine seed village smelt crop smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 49
+    }
+  ]
+}

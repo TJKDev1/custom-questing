@@ -1,0 +1,40 @@
+{
+  "title": "Dragon with storage",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_005/quest_002"
+  ],
+  "description": "Dark forge upgrade storage fire nether. End automate enchant plant mine upgrade fish water tower wind of. With storage rune tower breed with storage find advanced light smelt light fish upgrade. Stone ancient fish tame engine with gold power village storage copper a. Upgrade enchant grow build steam dig craft brew forest. Ancient breed automate advanced farm storage rune fish your. Storage seed dark craft brew fish dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 23
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 14
+    }
+  ]
+}

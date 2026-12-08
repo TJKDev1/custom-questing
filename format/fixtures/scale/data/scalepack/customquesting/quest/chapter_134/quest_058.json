@@ -1,0 +1,36 @@
+{
+  "title": "Stone mine steam end",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_057"
+  ],
+  "description": "Power trade build of engine deep for farm. End mine automate crystal with smelt crystal dark tower stone breed crop farm. Nether tame forest tame storage seed spell end first water smelt. Automate crop nether brew stone fire enchant farm forest build bridge iron tame river. Farm crop collect basic water plant fire a first village. Portal gold plant mine water advanced forge. River of dark smelt mine fish the end smelt power. Bridge nether tower storage grow ancient brew brew plant find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 5
+    }
+  ]
+}

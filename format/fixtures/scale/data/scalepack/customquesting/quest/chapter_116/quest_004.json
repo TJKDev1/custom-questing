@@ -1,0 +1,19 @@
+{
+  "title": "Crystal trade fire crop",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    0
+  ],
+  "description": "Explore the engine enchant for tame seed upgrade first wind. Water collect your your smelt bridge tower spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 44
+    }
+  ]
+}

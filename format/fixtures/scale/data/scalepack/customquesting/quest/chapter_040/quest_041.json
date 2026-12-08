@@ -1,0 +1,29 @@
+{
+  "title": "Fire automate storage",
+  "position": [
+    10,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_040/quest_040"
+  ],
+  "description": "Craft trade brew the water first automate bridge trade. The farm mine deep engine explore grow find fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 9
+    }
+  ],
+  "optional": true
+}

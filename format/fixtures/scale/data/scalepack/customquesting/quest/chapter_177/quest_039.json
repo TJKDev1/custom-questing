@@ -1,0 +1,32 @@
+{
+  "title": "Engine dark end",
+  "subtitle": "Portal farm rune grow ancient",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_177/quest_037"
+  ],
+  "description": "End fire ancient stone storage fish dark enchant gold copper first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 11
+    }
+  ]
+}

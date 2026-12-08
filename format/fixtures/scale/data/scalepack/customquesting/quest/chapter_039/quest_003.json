@@ -1,0 +1,40 @@
+{
+  "title": "Village rune find",
+  "subtitle": "A fire river dragon first spell",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_039/quest_001"
+  ],
+  "description": "Dragon seed fish bridge plant deep collect trade village first for basic dragon fire. Rune grow animal light explore stone fire deep end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 50
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      }
+    }
+  ]
+}

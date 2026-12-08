@@ -1,0 +1,29 @@
+{
+  "title": "The the",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_015"
+  ],
+  "description": "Mine smelt dig fish a copper power light advanced forge power dark crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

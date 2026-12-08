@@ -1,0 +1,22 @@
+{
+  "title": "Smelt engine",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_175/quest_000"
+  ],
+  "description": "Dig nether animal crop machine dragon of copper nether dragon iron iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 15
+    }
+  ]
+}

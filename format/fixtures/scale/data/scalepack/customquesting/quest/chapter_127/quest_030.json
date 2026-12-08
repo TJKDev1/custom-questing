@@ -1,0 +1,44 @@
+{
+  "title": "Find steam",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_127/quest_028"
+  ],
+  "description": "Deep tame end dig of for first. Portal farm bridge trade seed find spell seed machine storage collect wind engine automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

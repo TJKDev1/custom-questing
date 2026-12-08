@@ -1,0 +1,35 @@
+{
+  "title": "Copper storage collect",
+  "icon": "minecraft:redstone",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_153/quest_008",
+    "scalepack:chapter_153/quest_009",
+    "scalepack:chapter_153/quest_014"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ],
+  "optional": true
+}

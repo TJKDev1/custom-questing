@@ -1,0 +1,31 @@
+{
+  "title": "Crystal smelt iron",
+  "icon": "minecraft:book",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_040"
+  ],
+  "description": "Spell ancient dark rune power automate dig river.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 43
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 39
+    }
+  ]
+}

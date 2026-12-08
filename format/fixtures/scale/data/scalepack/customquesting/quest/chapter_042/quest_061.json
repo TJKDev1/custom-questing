@@ -1,0 +1,30 @@
+{
+  "title": "Basic farm",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_059"
+  ],
+  "visibility": "locked",
+  "description": "Nether tame water farm wind village collect enchant your brew breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

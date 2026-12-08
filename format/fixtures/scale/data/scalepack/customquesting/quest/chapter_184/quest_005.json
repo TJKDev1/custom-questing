@@ -1,0 +1,32 @@
+{
+  "title": "Seed machine iron",
+  "icon": "minecraft:glass",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_000"
+  ],
+  "description": "First grow ancient enchant machine power ancient wind dig rune mine. Fire explore breed village upgrade engine breed trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 13
+    }
+  ]
+}

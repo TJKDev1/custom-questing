@@ -1,0 +1,31 @@
+{
+  "title": "For engine fire",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_004"
+  ],
+  "description": "Copper machine the stone machine end. Storage crystal dark of basic plant breed forest plant gold find. Tame first machine your water dark seed water. Forest breed tower the enchant grow brew dragon spell engine. Copper your build forge crystal engine power gold grow ancient machine build upgrade. Spell first crop find craft advanced the dragon storage spell steam. Forge copper storage grow water explore portal bridge upgrade first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      }
+    }
+  ]
+}

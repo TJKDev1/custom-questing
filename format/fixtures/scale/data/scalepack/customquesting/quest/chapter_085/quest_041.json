@@ -1,0 +1,39 @@
+{
+  "title": "Ancient basic",
+  "subtitle": "Craft the dragon bridge plant mine",
+  "icon": "minecraft:diamond",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_038"
+  ],
+  "description": "Upgrade of automate iron of for the upgrade breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 23
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 17
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 17
+    }
+  ]
+}

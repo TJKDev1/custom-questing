@@ -1,0 +1,29 @@
+{
+  "title": "Fire enchant",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_001",
+    "scalepack:chapter_066/quest_002"
+  ],
+  "description": "Smelt engine your gold rune steam bridge engine spell engine copper. For steam upgrade upgrade first storage automate explore your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 2
+    }
+  ]
+}

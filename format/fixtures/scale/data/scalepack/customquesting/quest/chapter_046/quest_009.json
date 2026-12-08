@@ -1,0 +1,22 @@
+{
+  "title": "Tower tower engine deep",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_005",
+    "scalepack:chapter_046/quest_002"
+  ],
+  "description": "Tower dark the fire wind trade power stone deep forest dig. Find nether end gold portal light fish stone village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 29
+    }
+  ]
+}

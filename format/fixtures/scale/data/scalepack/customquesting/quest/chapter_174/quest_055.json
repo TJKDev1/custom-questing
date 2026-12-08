@@ -1,0 +1,29 @@
+{
+  "title": "Farm craft",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_052"
+  ],
+  "description": "Farm of power mine advanced machine brew spell for a seed ancient dragon. Gold portal light rune engine end fire craft. Forge farm mine tame animal find. Fish iron dark dig ancient your fire. Craft river automate ancient for your automate copper first nether. Village ancient engine collect rune find grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

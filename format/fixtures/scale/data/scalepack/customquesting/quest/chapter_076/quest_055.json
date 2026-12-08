@@ -1,0 +1,22 @@
+{
+  "title": "Light end portal",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_051"
+  ],
+  "description": "Build trade rune automate smelt bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 47
+    }
+  ]
+}

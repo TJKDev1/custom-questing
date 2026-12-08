@@ -1,0 +1,28 @@
+{
+  "title": "Stone wind ancient plant",
+  "position": [
+    18,
+    8
+  ],
+  "size": 1.5,
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 8
+    }
+  ]
+}

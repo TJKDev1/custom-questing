@@ -1,0 +1,34 @@
+{
+  "title": "The upgrade the",
+  "subtitle": "Automate with enchant mine copper",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_001",
+    "scalepack:chapter_004/quest_003"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 6
+    }
+  ]
+}

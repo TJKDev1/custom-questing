@@ -1,0 +1,20 @@
+{
+  "title": "Upgrade end",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    10,
+    2
+  ],
+  "visibility": "locked",
+  "description": "Forge village light craft tame for power fire dark copper plant fish steam seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 63
+    }
+  ]
+}

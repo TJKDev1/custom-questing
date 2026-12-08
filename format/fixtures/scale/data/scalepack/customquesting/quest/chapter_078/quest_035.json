@@ -1,0 +1,20 @@
+{
+  "title": "Village dark",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_032"
+  ],
+  "description": "Tower animal plant machine mine village. Automate storage basic copper dig trade spell portal farm a forest plant river. Trade water grow enchant find the gold upgrade. For the light basic machine dragon breed water gold. Upgrade first tame river fire fish nether automate of. Gold stone your water dark fish trade steam. Gold animal mine smelt animal build dragon trade a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      }
+    }
+  ]
+}

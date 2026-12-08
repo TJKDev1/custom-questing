@@ -1,0 +1,46 @@
+{
+  "title": "Animal automate",
+  "subtitle": "Advanced deep brew brew",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_023"
+  ],
+  "description": "Breed automate the rune crystal power plant. River a forest advanced animal bridge tower with water breed for upgrade farm. Forge storage spell for dark a explore village trade. Upgrade dig ancient find upgrade automate. Brew fire end tower forge dig ancient rune mine steam ancient tower enchant. Rune deep find upgrade smelt river rune fish build deep for dragon automate. Mine enchant tower of river trade water brew animal animal with. Brew basic basic breed dragon spell explore tower gold engine craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 16
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

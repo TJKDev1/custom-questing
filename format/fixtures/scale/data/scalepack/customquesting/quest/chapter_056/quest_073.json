@@ -1,0 +1,30 @@
+{
+  "title": "Breed find",
+  "subtitle": "Your village river",
+  "icon": "minecraft:wheat",
+  "position": [
+    2,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_071"
+  ],
+  "description": "For portal river deep trade trade iron gold iron collect find end. Trade for village mine stone storage dragon portal bridge machine dark with for tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

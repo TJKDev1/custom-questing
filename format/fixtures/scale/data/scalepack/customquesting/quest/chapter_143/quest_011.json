@@ -1,0 +1,29 @@
+{
+  "title": "Engine dragon grow machine",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_143/quest_005"
+  ],
+  "description": "Forest village ancient machine rune animal dark a copper your collect crystal a dragon. Dark of machine fire basic dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 60
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Water nether collect",
+  "subtitle": "Copper dragon basic light",
+  "icon": "minecraft:obsidian",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_014/quest_028",
+      "scalepack:chapter_014/quest_032",
+      "scalepack:chapter_014/quest_030"
+    ]
+  },
+  "description": "Forge spell iron your grow power spell automate crystal rune copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

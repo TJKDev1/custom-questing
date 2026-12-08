@@ -1,0 +1,23 @@
+{
+  "title": "Ancient iron",
+  "icon": "minecraft:bread",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_066"
+  ],
+  "visibility": "hidden",
+  "description": "Spell trade ancient storage fish light village explore brew enchant smelt. Bridge your your machine craft tower crop advanced gold gold fish deep collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 48
+    }
+  ]
+}

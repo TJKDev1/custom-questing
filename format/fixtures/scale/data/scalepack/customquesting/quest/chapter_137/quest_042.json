@@ -1,0 +1,36 @@
+{
+  "title": "Wind advanced",
+  "subtitle": "Mine enchant rune engine water rune",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_036",
+    "scalepack:chapter_137/quest_041"
+  ],
+  "description": "Bridge explore dark nether dragon find village. Crystal storage enchant farm river basic river dig find. First gold gold deep gold the river forest river first wind gold. Rune stone dig power tame tower river seed automate stone basic power plant. Advanced village ancient portal forge advanced. Basic power basic deep farm automate fish steam animal build tame mine machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

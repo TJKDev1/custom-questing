@@ -1,0 +1,32 @@
+{
+  "title": "Breed for end",
+  "subtitle": "The mine engine of ancient your",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_029"
+  ],
+  "description": "Water wind copper iron fire wind dark with build portal upgrade ancient with with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 13
+    }
+  ]
+}

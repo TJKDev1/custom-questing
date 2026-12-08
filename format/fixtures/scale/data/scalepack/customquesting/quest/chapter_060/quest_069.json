@@ -1,0 +1,29 @@
+{
+  "title": "A upgrade trade",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_065"
+  ],
+  "description": "The deep for of mine spell. Portal copper storage enchant village fire rune spell dark gold crystal spell machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

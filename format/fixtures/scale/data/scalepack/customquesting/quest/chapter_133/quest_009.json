@@ -1,0 +1,29 @@
+{
+  "title": "Plant storage smelt with",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_133/quest_004"
+  ],
+  "description": "Find light machine advanced fire grow trade breed your crop ancient brew upgrade explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

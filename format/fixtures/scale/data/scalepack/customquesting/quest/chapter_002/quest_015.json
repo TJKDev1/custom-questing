@@ -1,0 +1,47 @@
+{
+  "title": "Tower engine find",
+  "icon": "minecraft:bread",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_005",
+    "scalepack:chapter_002/quest_011",
+    "scalepack:chapter_002/quest_013"
+  ],
+  "description": "Dig engine of the build farm enchant light tower farm. Farm forest mine grow brew engine village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 58
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 13
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

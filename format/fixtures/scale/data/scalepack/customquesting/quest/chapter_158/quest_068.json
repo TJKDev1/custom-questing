@@ -1,0 +1,28 @@
+{
+  "title": "Find storage your",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_063"
+  ],
+  "description": "Wind light light craft water iron. River rune nether a wind craft dark steam forge explore dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 12
+    }
+  ]
+}

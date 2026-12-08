@@ -1,0 +1,23 @@
+{
+  "title": "Deep with",
+  "icon": "minecraft:wheat",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_001"
+  ],
+  "visibility": "hidden",
+  "description": "Bridge advanced fish river your forge fish mine automate seed wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 12
+    }
+  ]
+}

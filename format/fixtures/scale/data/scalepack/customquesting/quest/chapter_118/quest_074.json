@@ -1,0 +1,29 @@
+{
+  "title": "Your nether the dark",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_070"
+  ],
+  "description": "Copper build collect wind water collect explore basic first upgrade plant plant plant. Crop spell dig water end engine find.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

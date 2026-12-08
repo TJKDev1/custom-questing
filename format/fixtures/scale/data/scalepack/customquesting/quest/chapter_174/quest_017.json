@@ -1,0 +1,28 @@
+{
+  "title": "Machine forest forge crystal",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_016"
+  ],
+  "description": "First water iron crop first collect. Seed engine water dark machine of machine the seed a fire copper. Plant seed dig enchant find the river basic storage steam portal. Deep copper village find mine forest. Machine gold crystal basic seed stone iron the ancient trade light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

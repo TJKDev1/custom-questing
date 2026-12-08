@@ -1,0 +1,39 @@
+{
+  "title": "Explore craft stone advanced",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_034"
+  ],
+  "description": "Wind the iron spell iron light steam tame. Find machine of tame machine collect craft river your grow village your. Storage crystal copper animal water craft. Your dragon upgrade your end engine collect deep machine grow forge grow. Dark brew engine first village enchant light crop spell your. Nether explore enchant grow collect explore. Nether automate fire find portal grow forest animal your for tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 56
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 10
+    }
+  ]
+}

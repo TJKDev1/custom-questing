@@ -1,0 +1,35 @@
+{
+  "title": "Crop a copper",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_160/quest_034",
+      "scalepack:chapter_160/quest_029"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 9
+    }
+  ]
+}

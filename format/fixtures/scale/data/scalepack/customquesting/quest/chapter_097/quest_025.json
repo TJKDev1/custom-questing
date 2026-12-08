@@ -1,0 +1,22 @@
+{
+  "title": "Breed find mine basic",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_097/quest_020",
+    "scalepack:chapter_097/quest_021"
+  ],
+  "description": "Breed stone engine grow automate nether craft portal river storage of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 59
+    }
+  ]
+}

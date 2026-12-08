@@ -1,0 +1,29 @@
+{
+  "title": "Dark the brew storage",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_017"
+  ],
+  "description": "Your bridge steam crystal bridge upgrade end nether plant river water. Animal dragon water dragon breed copper storage stone a dragon a the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

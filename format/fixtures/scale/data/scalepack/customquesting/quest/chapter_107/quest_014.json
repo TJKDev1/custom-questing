@@ -1,0 +1,49 @@
+{
+  "title": "With animal",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_107/quest_007",
+      "scalepack:chapter_107/quest_008",
+      "scalepack:chapter_107/quest_004"
+    ]
+  },
+  "description": "Iron ancient fire rune brew village end copper village dragon storage light.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 16
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 5
+    }
+  ]
+}

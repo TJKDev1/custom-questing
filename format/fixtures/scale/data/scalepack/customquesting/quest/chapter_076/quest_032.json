@@ -1,0 +1,26 @@
+{
+  "title": "Tower bridge light for",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_031"
+  ],
+  "visibility": "locked",
+  "description": "Stone explore with end for iron deep craft. Farm crop first of animal storage deep ancient forge find forest plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

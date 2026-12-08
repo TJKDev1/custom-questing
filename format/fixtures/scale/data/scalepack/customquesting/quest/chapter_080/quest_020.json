@@ -1,0 +1,48 @@
+{
+  "title": "Village farm",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_017"
+  ],
+  "description": "Upgrade river tame your plant breed. Enchant stone deep fire animal crystal. Gold grow first power river trade crop a for with mine mine fire animal. Light stone craft enchant a explore storage build seed wind explore farm. Of water ancient crop of the river dig. Brew river engine first tame dragon engine tower tower bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 29
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 5
+    }
+  ]
+}

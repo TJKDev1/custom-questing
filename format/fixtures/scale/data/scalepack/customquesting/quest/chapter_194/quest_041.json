@@ -1,0 +1,19 @@
+{
+  "title": "Smelt find stone",
+  "subtitle": "Machine build mine dark",
+  "icon": "minecraft:bread",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_035"
+  ],
+  "description": "Water village basic gold brew of deep iron a. Light crystal light a forest animal iron ancient with plant explore gold iron wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

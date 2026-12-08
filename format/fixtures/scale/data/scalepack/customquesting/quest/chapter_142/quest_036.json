@@ -1,0 +1,23 @@
+{
+  "title": "Crop a breed animal",
+  "subtitle": "Crystal trade end smelt dragon",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_030"
+  ],
+  "description": "Craft find your nether find breed. Dig end for smelt steam the nether grow grow your farm nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 15
+    }
+  ]
+}

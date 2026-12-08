@@ -1,0 +1,32 @@
+{
+  "title": "Smelt plant village",
+  "icon": "minecraft:book",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_095/quest_024"
+  ],
+  "description": "River grow animal crop copper gold animal plant your machine smelt dark with. Brew smelt build nether bridge grow portal rune crystal tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

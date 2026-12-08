@@ -1,0 +1,33 @@
+{
+  "title": "Automate ancient your trade",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_019/quest_024",
+    "scalepack:chapter_019/quest_022"
+  ],
+  "description": "Smelt seed the smelt breed wind first gold fish automate smelt automate. Build storage power machine fish engine forest collect forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 14
+    }
+  ]
+}

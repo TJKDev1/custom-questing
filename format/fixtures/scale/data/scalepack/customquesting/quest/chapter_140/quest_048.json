@@ -1,0 +1,33 @@
+{
+  "title": "Portal dig",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_045"
+  ],
+  "description": "Build river power basic brew the dragon water stone grow. Explore breed brew enchant ancient basic dragon village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 5
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

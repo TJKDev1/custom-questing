@@ -1,0 +1,30 @@
+{
+  "title": "Portal trade build explore",
+  "subtitle": "Dig automate explore forge farm automate",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_181/quest_002",
+    "scalepack:chapter_181/quest_001"
+  ],
+  "description": "Dark seed deep grow ancient explore the deep spell first with explore nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 7
+    }
+  ]
+}

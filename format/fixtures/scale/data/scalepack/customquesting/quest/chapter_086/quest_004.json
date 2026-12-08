@@ -1,0 +1,34 @@
+{
+  "title": "Tame first explore grow",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_003"
+  ],
+  "description": "Basic of end power basic light tame enchant crystal storage farm. Portal forge dragon stone trade plant copper rune trade mine fish tame engine animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

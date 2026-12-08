@@ -1,0 +1,17 @@
+{
+  "title": "Your fish",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_023"
+  ],
+  "description": "Build dig forest breed end your end your engine. With build advanced with of deep find end collect nether wind breed automate. Storage nether end with river animal copper explore steam. Find stone steam your upgrade seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

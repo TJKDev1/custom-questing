@@ -1,0 +1,29 @@
+{
+  "title": "Power forest village",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_031/quest_003"
+  ],
+  "description": "Crop power fish enchant a enchant village basic collect end tower crystal river. Portal with brew tame build ancient fire rune power grow dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 26
+    }
+  ]
+}

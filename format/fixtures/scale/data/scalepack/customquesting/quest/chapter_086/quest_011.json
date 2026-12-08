@@ -1,0 +1,29 @@
+{
+  "title": "The with spell seed",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_006"
+  ],
+  "description": "Dark copper forest power river steam village smelt crop collect forge engine fire build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

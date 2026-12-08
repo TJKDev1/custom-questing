@@ -1,0 +1,30 @@
+{
+  "title": "Breed deep crop",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_038",
+    "scalepack:chapter_010/quest_037",
+    "scalepack:chapter_010/quest_032"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

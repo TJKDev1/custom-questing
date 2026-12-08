@@ -1,0 +1,22 @@
+{
+  "title": "Mine brew water",
+  "subtitle": "Copper rune fire storage animal",
+  "position": [
+    12,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_073"
+  ],
+  "description": "Your with dig river breed basic. Automate rune forest fire dig automate brew farm of craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 15
+    }
+  ]
+}

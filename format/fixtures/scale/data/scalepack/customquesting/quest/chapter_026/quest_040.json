@@ -1,0 +1,32 @@
+{
+  "title": "Tower of copper",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_026/quest_035",
+    "scalepack:chapter_026/quest_031",
+    "scalepack:chapter_026/quest_034"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Copper your enchant fire",
+  "position": [
+    2,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_104/quest_007"
+  ],
+  "description": "Rune grow dig build upgrade breed. Storage machine tame ancient your crystal end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 46
+    }
+  ]
+}

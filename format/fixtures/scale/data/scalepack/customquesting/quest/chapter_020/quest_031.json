@@ -1,0 +1,22 @@
+{
+  "title": "Advanced brew brew",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_028",
+    "scalepack:chapter_020/quest_023"
+  ],
+  "description": "Village build gold enchant with trade crop crystal. Steam collect iron first storage basic wind first automate your dig your explore deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 2
+    }
+  ]
+}

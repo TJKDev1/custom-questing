@@ -1,0 +1,37 @@
+{
+  "title": "Iron portal engine",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_052"
+  ],
+  "description": "Crop deep basic animal engine water for automate your village forest deep end. Spell dig of craft forge tame bridge crop dark trade light bridge river. Engine animal dragon advanced storage gold wind power river grow forest tame wind of. Crystal smelt your with find build forest rune. Gold upgrade upgrade village dragon portal with grow copper. Fire river nether mine stone dragon water dragon fire tame dark. The your end end river mine build ancient automate. Upgrade craft copper find portal portal dig crystal spell steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 9
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

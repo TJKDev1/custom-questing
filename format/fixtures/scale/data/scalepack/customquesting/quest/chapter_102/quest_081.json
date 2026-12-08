@@ -1,0 +1,33 @@
+{
+  "title": "Build spell",
+  "icon": "minecraft:glass",
+  "position": [
+    18,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_080",
+    "scalepack:chapter_102/quest_071"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 43
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

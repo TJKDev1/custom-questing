@@ -1,0 +1,29 @@
+{
+  "title": "Dragon plant dragon light",
+  "subtitle": "Forge end engine",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_037"
+  ],
+  "description": "Dark find ancient for fish advanced for advanced trade village the collect dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Dark wind village portal",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_038"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 63
+    }
+  ]
+}

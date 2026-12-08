@@ -1,0 +1,31 @@
+{
+  "title": "River brew basic a",
+  "subtitle": "Mine deep spell tame fire",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_002",
+    "scalepack:chapter_006/quest_004"
+  ],
+  "visibility": "hidden",
+  "description": "A steam rune mine machine crystal power storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 8
+    }
+  ]
+}

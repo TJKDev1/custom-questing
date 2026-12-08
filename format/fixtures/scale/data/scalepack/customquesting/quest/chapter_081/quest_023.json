@@ -1,0 +1,23 @@
+{
+  "title": "Power trade end stone",
+  "subtitle": "Crop spell storage engine",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_081/quest_021"
+  ],
+  "description": "Crystal dark dig smelt upgrade end wind river upgrade trade water. Wind nether machine advanced water dark copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 19
+    }
+  ]
+}

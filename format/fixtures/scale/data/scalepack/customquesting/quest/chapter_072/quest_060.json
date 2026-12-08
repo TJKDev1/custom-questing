@@ -1,0 +1,34 @@
+{
+  "title": "Deep trade",
+  "subtitle": "Brew crystal dragon",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_057"
+  ],
+  "visibility": "hidden",
+  "description": "With village smelt machine fish fire. For machine dragon a water trade with rune grow build ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 10
+    }
+  ]
+}

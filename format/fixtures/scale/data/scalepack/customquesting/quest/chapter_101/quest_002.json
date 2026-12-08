@@ -1,0 +1,33 @@
+{
+  "title": "Bridge basic river fire",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_101/quest_000"
+  ],
+  "description": "Brew dragon dark your dig machine grow plant of build copper copper copper. Grow gold spell a machine deep advanced grow forge wind craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

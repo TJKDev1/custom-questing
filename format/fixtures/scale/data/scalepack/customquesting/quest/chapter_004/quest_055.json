@@ -1,0 +1,30 @@
+{
+  "title": "Machine first",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_053"
+  ],
+  "visibility": "hidden",
+  "description": "Stone wind ancient explore farm fish deep explore smelt copper enchant build seed iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 45
+    }
+  ]
+}

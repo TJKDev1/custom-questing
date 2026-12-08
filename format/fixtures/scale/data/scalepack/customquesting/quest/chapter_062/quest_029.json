@@ -1,0 +1,34 @@
+{
+  "title": "Gold storage for",
+  "icon": "minecraft:bread",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_062/quest_027",
+      "scalepack:chapter_062/quest_023"
+    ]
+  },
+  "description": "Wind crystal iron with iron plant end dig river fish. End first collect basic seed stone tower tower crop breed stone crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      }
+    }
+  ]
+}

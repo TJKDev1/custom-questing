@@ -1,0 +1,37 @@
+{
+  "title": "Farm with",
+  "subtitle": "Steam water a dragon river",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_072/quest_044",
+      "scalepack:chapter_072/quest_047",
+      "scalepack:chapter_072/quest_045"
+    ]
+  },
+  "description": "Find grow fish automate first upgrade storage crop farm craft your light end. Village dark end automate portal seed of storage dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 13
+    }
+  ]
+}

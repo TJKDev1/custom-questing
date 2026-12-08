@@ -1,0 +1,26 @@
+{
+  "title": "Spell explore",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_003",
+    "scalepack:chapter_014/quest_002",
+    "scalepack:chapter_014/quest_001"
+  ],
+  "description": "Grow brew basic river smelt seed forge of dig your your portal a. Basic collect basic bridge upgrade mine breed copper iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

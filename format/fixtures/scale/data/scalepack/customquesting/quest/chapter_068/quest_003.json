@@ -1,0 +1,18 @@
+{
+  "title": "Copper build",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_000"
+  ],
+  "description": "Village breed end machine water village wind. Gold gold collect end ancient storage dark build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

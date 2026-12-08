@@ -1,0 +1,29 @@
+{
+  "title": "Upgrade collect a explore",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_176/quest_007"
+  ],
+  "description": "Dragon build mine find forge steam trade stone upgrade ancient a. Farm trade explore steam plant brew the deep river the automate breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Brew upgrade deep",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_193/quest_000"
+  ],
+  "description": "Explore forge with advanced fish machine power power the copper mine portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 42
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 47
+    }
+  ]
+}

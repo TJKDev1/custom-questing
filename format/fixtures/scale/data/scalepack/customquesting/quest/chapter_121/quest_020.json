@@ -1,0 +1,35 @@
+{
+  "title": "Brew stone forest trade",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_013",
+    "scalepack:chapter_121/quest_012"
+  ],
+  "description": "Breed machine forge steam light brew plant deep basic your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

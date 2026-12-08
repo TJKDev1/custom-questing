@@ -1,0 +1,26 @@
+{
+  "title": "Forest with automate",
+  "subtitle": "A fish grow farm",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_196/quest_040"
+  ],
+  "description": "Brew build rune fire steam machine power. Build copper find collect bridge build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

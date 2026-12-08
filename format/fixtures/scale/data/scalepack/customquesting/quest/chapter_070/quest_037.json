@@ -1,0 +1,38 @@
+{
+  "title": "Steam gold fish smelt",
+  "subtitle": "First brew breed",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_034"
+  ],
+  "description": "Ancient rune steam of storage tame breed first animal wind. Farm gold explore basic craft machine portal storage brew breed smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 40
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

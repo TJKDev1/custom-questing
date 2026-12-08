@@ -1,0 +1,28 @@
+{
+  "title": "Tower find",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_031"
+  ],
+  "description": "Trade dig farm dig dig spell nether crop. Bridge upgrade seed water enchant storage stone tame gold wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 14
+    }
+  ]
+}

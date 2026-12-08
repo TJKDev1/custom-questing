@@ -1,0 +1,29 @@
+{
+  "title": "Brew advanced mine your",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_045"
+  ],
+  "description": "Forest engine trade tame of the forest water steam for for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

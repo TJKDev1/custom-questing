@@ -1,0 +1,37 @@
+{
+  "title": "Wind collect",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_030/quest_000",
+      "scalepack:chapter_030/quest_001"
+    ]
+  },
+  "visibility": "locked",
+  "description": "Portal animal a basic with grow rune automate dark find copper spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 5
+    }
+  ]
+}

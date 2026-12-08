@@ -1,0 +1,32 @@
+{
+  "title": "Build grow",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_062"
+  ],
+  "description": "Portal bridge steam plant farm crystal ancient dragon enchant steam automate your collect. Advanced gold rune bridge wind the mine light fish storage village collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 11
+    }
+  ]
+}

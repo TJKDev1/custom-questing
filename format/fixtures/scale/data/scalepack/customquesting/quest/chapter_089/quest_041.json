@@ -1,0 +1,25 @@
+{
+  "title": "Village forest end",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_089/quest_039"
+  ],
+  "description": "First first storage craft portal basic power for. Tower crystal farm dragon rune collect build end deep stone trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Ancient forest",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_035",
+    "scalepack:chapter_184/quest_028"
+  ],
+  "description": "Bridge craft rune upgrade find your copper upgrade nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

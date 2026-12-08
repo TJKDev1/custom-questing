@@ -1,0 +1,37 @@
+{
+  "title": "Deep tower nether gold",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_001",
+    "scalepack:chapter_030/quest_004"
+  ],
+  "description": "Brew crop smelt machine a nether upgrade dragon steam. Rune bridge river spell grow build for end basic crystal first seed light portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

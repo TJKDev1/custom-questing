@@ -1,0 +1,39 @@
+{
+  "title": "For enchant mine",
+  "subtitle": "Engine water animal your mine",
+  "icon": "minecraft:book",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_062/quest_030"
+  ],
+  "description": "Your crop brew wind advanced machine power with tame dragon copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 55
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 35
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 63
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Farm breed farm first",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_089/quest_025",
+    "scalepack:chapter_089/quest_026"
+  ],
+  "visibility": "secret",
+  "description": "Deep fire engine collect tower seed storage storage deep basic bridge. Steam tame craft wind dark advanced storage iron. Smelt craft for breed find dark stone ancient tower bridge a your bridge fish. Power basic storage dig automate nether crop dig explore light with forest seed the. Grow first explore enchant animal dig forest water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

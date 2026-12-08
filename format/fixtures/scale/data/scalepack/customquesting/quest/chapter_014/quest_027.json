@@ -1,0 +1,25 @@
+{
+  "title": "Animal animal ancient",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_026"
+  ],
+  "description": "Advanced bridge upgrade water of mine bridge copper fish forge gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 53
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

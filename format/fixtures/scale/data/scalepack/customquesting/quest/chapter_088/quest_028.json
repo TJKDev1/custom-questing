@@ -1,0 +1,34 @@
+{
+  "title": "Upgrade enchant",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_025",
+    "scalepack:chapter_088/quest_020"
+  ],
+  "description": "Stone village smelt farm for craft deep advanced dig breed smelt fire steam. Bridge nether deep a storage fish stone craft forge. The portal stone trade upgrade light a. Your storage automate spell rune with brew tower tower forest engine build village. Power deep craft mine river your enchant upgrade nether machine stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 60
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 31
+    }
+  ]
+}

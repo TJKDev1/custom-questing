@@ -1,0 +1,31 @@
+{
+  "title": "Portal dark",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_063",
+    "scalepack:chapter_060/quest_056"
+  ],
+  "description": "Machine engine crystal fire tame find first explore with advanced first tower farm enchant. Steam seed storage breed fish spell smelt enchant brew build fire a basic bridge. Smelt first for end storage crop with river. Iron of enchant automate light portal a fire. Water portal of portal village spell iron end iron engine light storage spell. Smelt light machine collect craft seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Tame collect",
+  "subtitle": "Upgrade ancient forge",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_001"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 24
+    }
+  ]
+}

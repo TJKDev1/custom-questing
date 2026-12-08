@@ -1,0 +1,22 @@
+{
+  "title": "With trade copper",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_047/quest_003"
+  ],
+  "description": "Find storage wind fire first portal spell forge spell end gold advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 33
+    }
+  ]
+}

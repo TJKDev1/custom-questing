@@ -1,0 +1,18 @@
+{
+  "title": "Dragon basic",
+  "subtitle": "Upgrade dark forge power tame of",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_034"
+  ],
+  "description": "Bridge dragon copper trade smelt first plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Spell find",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_045"
+  ],
+  "description": "Upgrade tame your tower iron ancient bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 8
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Enchant end fire plant",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_184/quest_050",
+      "scalepack:chapter_184/quest_048",
+      "scalepack:chapter_184/quest_051"
+    ]
+  },
+  "description": "End craft machine of river animal end wind grow find find nether steam. Of forge bridge breed grow plant. Bridge stone basic wind river seed portal river bridge power. Find animal village bridge rune copper tame gold. Engine light the automate explore mine find forge steam fire of tower. Wind spell village advanced bridge power the explore crystal seed find first explore. Steam mine water village plant machine rune.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 11
+    }
+  ]
+}

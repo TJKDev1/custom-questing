@@ -1,0 +1,21 @@
+{
+  "title": "Advanced your",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_029"
+  ],
+  "description": "Your engine deep end enchant light mine steam the enchant light village. Crop upgrade mine trade power mine mine fish smelt portal advanced first find storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 58
+    }
+  ]
+}

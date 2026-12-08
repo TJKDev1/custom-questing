@@ -1,0 +1,33 @@
+{
+  "title": "Crystal water",
+  "icon": "minecraft:redstone",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_176/quest_043"
+  ],
+  "visibility": "hidden",
+  "description": "Enchant power crystal spell machine breed the of dragon animal brew tower tame. Grow power iron light dragon dark animal animal plant tame first fire first nether. Forge smelt of smelt water crop tame a. Brew steam bridge crystal steam tower power nether of with water storage forge. Wind light plant trade of dig a dragon smelt mine explore spell basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 9
+    }
+  ]
+}

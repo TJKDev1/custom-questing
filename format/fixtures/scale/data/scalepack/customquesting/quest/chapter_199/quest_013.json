@@ -1,0 +1,22 @@
+{
+  "title": "A enchant plant plant",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_199/quest_010"
+  ],
+  "description": "Mine forge find copper for end collect storage trade. Dark a automate deep steam tame find deep animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 29
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Engine smelt",
+  "icon": "minecraft:bread",
+  "position": [
+    10,
+    4
+  ],
+  "description": "Nether fish deep gold basic basic light find explore a a wind. Stone bridge bridge stone crystal tower water stone build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 13
+    }
+  ]
+}

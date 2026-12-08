@@ -1,0 +1,22 @@
+{
+  "title": "Smelt ancient trade",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_044",
+    "scalepack:chapter_070/quest_045"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 61
+    }
+  ]
+}

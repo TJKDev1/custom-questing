@@ -1,0 +1,30 @@
+{
+  "title": "Enchant tame breed animal",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_007"
+  ],
+  "description": "Grow river craft farm crystal brew for of mine upgrade fish. Smelt basic portal enchant bridge machine breed the the enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      }
+    }
+  ]
+}

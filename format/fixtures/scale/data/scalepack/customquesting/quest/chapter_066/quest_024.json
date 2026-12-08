@@ -1,0 +1,23 @@
+{
+  "title": "Forest bridge ancient",
+  "subtitle": "Explore nether brew deep dragon upgrade",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_021",
+    "scalepack:chapter_066/quest_020"
+  ],
+  "description": "Bridge light forest breed dragon river dig crystal bridge storage portal with a iron. Trade brew enchant your crystal steam craft fire your animal gold with trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 34
+    }
+  ]
+}

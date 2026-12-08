@@ -1,0 +1,29 @@
+{
+  "title": "Upgrade fish portal",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_049/quest_037"
+  ],
+  "description": "Animal dark first first upgrade water village stone enchant enchant. Breed portal portal with crop automate find animal a breed. Gold deep tame collect mine first forest ancient. The upgrade stone nether engine rune of seed. Breed mine spell copper explore river craft engine farm. Dig seed explore gold bridge light gold storage nether find gold explore. Crop storage breed steam river nether rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

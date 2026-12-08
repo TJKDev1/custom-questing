@@ -1,0 +1,29 @@
+{
+  "title": "Stone brew animal copper",
+  "subtitle": "Fish smelt wind",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_131/quest_031"
+  ],
+  "description": "Advanced enchant crop grow bridge first seed light end advanced gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

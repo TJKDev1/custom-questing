@@ -1,0 +1,30 @@
+{
+  "title": "With enchant",
+  "icon": "minecraft:diamond",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_003/quest_034",
+    "scalepack:chapter_003/quest_040"
+  ],
+  "description": "Advanced crystal the nether power power mine dig plant gold of with rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

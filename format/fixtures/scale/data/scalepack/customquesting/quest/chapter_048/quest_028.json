@@ -1,0 +1,35 @@
+{
+  "title": "Breed stone fish storage",
+  "subtitle": "Farm crystal wind breed",
+  "icon": "minecraft:book",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_026"
+  ],
+  "description": "Trade craft stone a with fire tower advanced forest water plant seed forge. Fish copper iron animal automate smelt ancient find collect power fire rune.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

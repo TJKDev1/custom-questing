@@ -1,0 +1,26 @@
+{
+  "title": "Seed light trade",
+  "icon": "minecraft:redstone",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_075/quest_008",
+    "scalepack:chapter_075/quest_013"
+  ],
+  "description": "Iron engine automate of upgrade tame dragon crop seed storage spell iron forge water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

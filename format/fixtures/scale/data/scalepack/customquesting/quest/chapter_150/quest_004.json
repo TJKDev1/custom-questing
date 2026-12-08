@@ -1,0 +1,30 @@
+{
+  "title": "Breed tower",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_002"
+  ],
+  "description": "Of wind light gold smelt trade rune nether upgrade.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

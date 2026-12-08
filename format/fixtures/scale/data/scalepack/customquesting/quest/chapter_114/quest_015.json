@@ -1,0 +1,33 @@
+{
+  "title": "Farm end end",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    2
+  ],
+  "description": "Engine fire of first engine seed crystal steam deep collect dragon a village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 60
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 9
+    }
+  ]
+}

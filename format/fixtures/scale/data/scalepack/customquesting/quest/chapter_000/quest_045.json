@@ -1,0 +1,33 @@
+{
+  "title": "Advanced stone engine",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_039",
+    "scalepack:chapter_000/quest_035"
+  ],
+  "description": "Forest collect first upgrade fire forge the crystal tower tame forge light. Crystal village enchant steam crop animal find craft water with advanced smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 6
+    }
+  ]
+}

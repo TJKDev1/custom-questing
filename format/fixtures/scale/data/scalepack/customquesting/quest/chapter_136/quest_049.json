@@ -1,0 +1,29 @@
+{
+  "title": "Ancient basic animal for",
+  "subtitle": "Steam basic machine",
+  "icon": "minecraft:bread",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_136/quest_043"
+  ],
+  "description": "Animal rune dark animal fire gold deep build build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 10
+    }
+  ]
+}

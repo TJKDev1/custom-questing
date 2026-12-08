@@ -1,0 +1,29 @@
+{
+  "title": "A first",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    2
+  ],
+  "description": "Your engine engine your storage bridge deep mine with for find engine. Village for rune wind forest engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 9
+    }
+  ]
+}

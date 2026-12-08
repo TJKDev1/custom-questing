@@ -1,0 +1,42 @@
+{
+  "title": "Craft mine portal bridge",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    4,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_151/quest_025"
+  ],
+  "description": "Rune village collect wind first brew light crop.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 47
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 7
+    }
+  ]
+}

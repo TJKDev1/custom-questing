@@ -1,0 +1,29 @@
+{
+  "title": "Iron craft dark of",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_025"
+  ],
+  "visibility": "locked",
+  "description": "Fish grow end steam village the nether brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 5
+    }
+  ]
+}

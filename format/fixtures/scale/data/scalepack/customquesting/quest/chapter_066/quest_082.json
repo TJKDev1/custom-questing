@@ -1,0 +1,45 @@
+{
+  "title": "River farm storage",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_077",
+    "scalepack:chapter_066/quest_072",
+    "scalepack:chapter_066/quest_078"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 2
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Grow bridge forge plant",
+  "icon": "minecraft:wheat",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_019/quest_012"
+  ],
+  "visibility": "hidden",
+  "description": "Tame stone basic automate gold spell crystal copper fish smelt. Tower copper find basic fire a. Water crystal collect your your smelt craft gold forest portal a deep engine. Smelt first your trade first gold with fish water power steam ancient seed. Grow copper stone storage basic a machine power portal tame stone. Farm spell tower rune animal crystal fire end tame. Farm dark portal trade for dragon portal light craft machine with a rune. Enchant animal explore find animal brew steam basic for tower upgrade farm storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 29
+    }
+  ]
+}

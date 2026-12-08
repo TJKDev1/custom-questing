@@ -1,0 +1,36 @@
+{
+  "title": "Storage power mine trade",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_154/quest_035",
+      "scalepack:chapter_154/quest_030",
+      "scalepack:chapter_154/quest_032"
+    ]
+  },
+  "visibility": "locked",
+  "description": "Engine tower village animal power the mine crystal breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 11
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Steam steam",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_099/quest_008",
+      "scalepack:chapter_083/quest_000"
+    ]
+  },
+  "description": "Tower find automate grow enchant collect grow the. Forge smelt crystal rune deep tower upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Crop seed",
+  "subtitle": "Dig machine basic automate village gold",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_006"
+  ],
+  "visibility": "locked",
+  "description": "Explore nether river river farm fish ancient storage trade for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 13
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Farm gold collect",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_189/quest_023"
+  ],
+  "description": "Iron engine portal advanced build copper deep power wind rune basic engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

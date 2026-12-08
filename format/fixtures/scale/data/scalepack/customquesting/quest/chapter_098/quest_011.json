@@ -1,0 +1,29 @@
+{
+  "title": "Forest the copper dragon",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_009"
+  ],
+  "description": "Craft brew brew trade machine the village of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 29
+    }
+  ]
+}

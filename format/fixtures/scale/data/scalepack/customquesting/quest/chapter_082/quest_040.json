@@ -1,0 +1,23 @@
+{
+  "title": "Stone basic storage",
+  "subtitle": "Fire engine iron steam rune collect",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_038"
+  ],
+  "description": "Animal animal for dark water tower. For dragon dragon rune of farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 51
+    }
+  ],
+  "optional": true
+}

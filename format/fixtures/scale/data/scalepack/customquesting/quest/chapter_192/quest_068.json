@@ -1,0 +1,26 @@
+{
+  "title": "Dragon fire water",
+  "icon": "minecraft:glass",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_192/quest_064",
+      "scalepack:chapter_192/quest_065",
+      "scalepack:chapter_192/quest_067"
+    ]
+  },
+  "description": "For crystal crop dark tame iron ancient deep advanced of end dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 13
+    }
+  ]
+}

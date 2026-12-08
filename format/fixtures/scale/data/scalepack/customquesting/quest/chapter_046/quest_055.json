@@ -1,0 +1,37 @@
+{
+  "title": "Dig gold",
+  "position": [
+    14,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_046/quest_050"
+  ],
+  "description": "First wind breed enchant light brew enchant. Portal advanced power first your gold dragon crystal with fire light enchant portal. Forge tame iron iron bridge for trade steam wind machine trade. Your explore river build ancient collect engine ancient with basic bridge engine deep tower. Dig of steam a ancient tame plant. Breed fish find river forest craft dig dig seed end forge. Gold fish advanced dark deep ancient mine with forge. Power river wind copper crystal the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 55
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

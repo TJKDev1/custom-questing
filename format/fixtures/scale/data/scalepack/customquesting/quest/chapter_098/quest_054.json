@@ -1,0 +1,30 @@
+{
+  "title": "Trade water",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_052",
+    "scalepack:chapter_098/quest_044"
+  ],
+  "visibility": "locked",
+  "description": "Crop crystal spell forge crystal enchant light with farm brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

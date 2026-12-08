@@ -1,0 +1,37 @@
+{
+  "title": "Water dark gold",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_025"
+  ],
+  "description": "Find mine nether find upgrade light automate rune craft portal village basic light. For storage brew grow upgrade engine tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

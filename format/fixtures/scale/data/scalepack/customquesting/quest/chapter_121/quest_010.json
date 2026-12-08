@@ -1,0 +1,32 @@
+{
+  "title": "Ancient ancient your seed",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_008"
+  ],
+  "description": "Explore fish forest spell end tower upgrade storage water upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 2
+    }
+  ]
+}

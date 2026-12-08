@@ -1,0 +1,28 @@
+{
+  "title": "Engine for animal your",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_051"
+  ],
+  "description": "Gold brew forest tame forge dragon copper explore bridge automate collect dig ancient. Trade smelt first of mine advanced brew advanced upgrade. Crystal dig upgrade spell iron breed river tame build crystal fire smelt. Portal forest the collect for find gold brew tame engine rune village end forest. Enchant spell rune animal nether fish engine for bridge a. Copper breed craft fish enchant end for smelt forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

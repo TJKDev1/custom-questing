@@ -1,0 +1,44 @@
+{
+  "title": "Animal forest",
+  "subtitle": "Village wind portal crop",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_051",
+    "scalepack:chapter_150/quest_059"
+  ],
+  "description": "Bridge iron build farm village automate crystal craft find end storage ancient fish. Engine ancient your crystal stone for collect dragon portal trade. Upgrade machine your advanced a the light. Tower brew storage gold brew iron engine iron power a nether. Plant iron tame basic iron with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 3
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      }
+    }
+  ]
+}

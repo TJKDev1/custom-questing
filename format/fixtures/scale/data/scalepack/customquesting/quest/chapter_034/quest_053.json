@@ -1,0 +1,30 @@
+{
+  "title": "The tower advanced",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_044",
+    "scalepack:chapter_034/quest_043"
+  ],
+  "description": "Explore copper water a the trade nether bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

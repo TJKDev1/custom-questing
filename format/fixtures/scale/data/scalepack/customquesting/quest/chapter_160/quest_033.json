@@ -1,0 +1,33 @@
+{
+  "title": "Village crop forge breed",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_028",
+    "scalepack:chapter_160/quest_027"
+  ],
+  "description": "Automate power power the smelt upgrade tower find wind upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 4
+    }
+  ]
+}

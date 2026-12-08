@@ -1,0 +1,31 @@
+{
+  "title": "Forge animal iron storage",
+  "subtitle": "Bridge forest collect power with gold",
+  "icon": "minecraft:bread",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_026"
+  ],
+  "description": "Animal forge deep crystal with tame a iron copper power portal for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 24
+    }
+  ],
+  "optional": true
+}

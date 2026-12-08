@@ -1,0 +1,38 @@
+{
+  "title": "Tame explore",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_030/quest_038",
+      "scalepack:chapter_030/quest_037",
+      "scalepack:chapter_030/quest_032"
+    ]
+  },
+  "description": "Machine a collect bridge dig automate of spell dark fire power spell crop. Stone fire crop collect iron copper seed stone automate nether copper engine bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

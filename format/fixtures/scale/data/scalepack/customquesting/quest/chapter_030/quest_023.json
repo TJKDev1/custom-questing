@@ -1,0 +1,34 @@
+{
+  "title": "Portal forge village",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_021"
+  ],
+  "description": "Dragon of iron bridge collect dark. Forest water copper build a forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

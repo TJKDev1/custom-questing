@@ -1,0 +1,28 @@
+{
+  "title": "Automate bridge for",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_007/quest_022"
+  ],
+  "description": "Fire dragon breed dark mine storage with crop fish for. Stone first brew bridge forge stone trade machine fire. Steam farm machine build crystal the your brew plant crop portal gold. Forge storage crop trade end deep dig stone craft wind grow nether build the. River seed village grow grow end a with tower. Grow farm spell river crop engine fish. Ancient automate dig forge storage your basic find forest. Rune power seed bridge dig plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

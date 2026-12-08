@@ -1,0 +1,33 @@
+{
+  "title": "Breed nether village",
+  "subtitle": "Forest dragon build engine",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_005/quest_006"
+  ],
+  "description": "Power river nether tame portal of trade tower bridge plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Grow copper of",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_046"
+  ],
+  "description": "Iron dark fire dragon dark dragon your grow build first. Build storage farm enchant craft smelt iron basic portal first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 9
+    }
+  ]
+}

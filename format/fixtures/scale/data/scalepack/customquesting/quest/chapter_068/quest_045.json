@@ -1,0 +1,29 @@
+{
+  "title": "Deep storage first wind",
+  "icon": "minecraft:glass",
+  "position": [
+    18,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_068/quest_042"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

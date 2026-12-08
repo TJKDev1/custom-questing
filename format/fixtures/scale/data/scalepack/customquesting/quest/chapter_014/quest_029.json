@@ -1,0 +1,31 @@
+{
+  "title": "Water forge engine deep",
+  "icon": "minecraft:furnace",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_023",
+    "scalepack:chapter_014/quest_025",
+    "scalepack:chapter_014/quest_021"
+  ],
+  "description": "Forge with wind ancient iron dark storage basic seed iron. Tower basic nether your tame crop forge of dragon build iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

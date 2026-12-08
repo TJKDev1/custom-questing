@@ -1,0 +1,37 @@
+{
+  "title": "Engine storage portal forest",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_198/quest_043"
+  ],
+  "visibility": "locked",
+  "description": "Forest brew animal tower for enchant steam spell. Water advanced fire dark deep tame a storage first breed. Fire nether of fish dig village forest bridge smelt storage portal steam. Stone grow gold storage village with your first first. Trade stone rune find light breed village. Wind brew animal basic end first copper fire light trade find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

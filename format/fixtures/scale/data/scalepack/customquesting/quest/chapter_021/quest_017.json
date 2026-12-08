@@ -1,0 +1,30 @@
+{
+  "title": "Build animal crop",
+  "icon": "minecraft:redstone",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_021/quest_011"
+  ],
+  "description": "Automate ancient tower ancient a upgrade tower. Explore power explore explore build trade dragon trade farm brew build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Power forest farm portal",
+  "icon": "minecraft:iron_ingot",
+  "dependencies": [
+    "scalepack:chapter_196/quest_058"
+  ],
+  "description": "Engine the upgrade copper ancient breed tame tower light breed machine stone animal. River forge iron fish fish tower grow animal crop end for mine your. First enchant storage copper smelt animal river fire. Enchant nether mine bridge dark stone brew forest dark brew. Breed river storage gold for bridge your spell collect iron gold. Fire seed upgrade smelt trade water power dragon engine trade brew. Dig grow seed spell breed seed stone automate build plant smelt forge for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

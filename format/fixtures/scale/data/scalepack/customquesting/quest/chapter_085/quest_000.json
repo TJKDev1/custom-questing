@@ -1,0 +1,22 @@
+{
+  "title": "Grow dragon machine fire",
+  "icon": "minecraft:gold_ingot",
+  "description": "The stone iron plant animal farm animal enchant for upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

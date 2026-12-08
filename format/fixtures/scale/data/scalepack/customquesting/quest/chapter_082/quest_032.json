@@ -1,0 +1,39 @@
+{
+  "title": "Of light",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_030",
+    "scalepack:chapter_082/quest_024",
+    "scalepack:chapter_056/quest_039"
+  ],
+  "description": "Your dig river crop copper fire ancient of plant wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

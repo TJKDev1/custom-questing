@@ -1,0 +1,37 @@
+{
+  "title": "For engine",
+  "icon": "minecraft:furnace",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_083/quest_016",
+      "scalepack:chapter_083/quest_011",
+      "scalepack:chapter_083/quest_015"
+    ]
+  },
+  "description": "With enchant seed a nether tower basic forge bridge tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 15
+    }
+  ]
+}

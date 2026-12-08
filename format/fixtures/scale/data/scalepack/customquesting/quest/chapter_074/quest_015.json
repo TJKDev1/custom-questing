@@ -1,0 +1,37 @@
+{
+  "title": "Rune fire advanced",
+  "icon": "minecraft:wheat",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_012"
+  ],
+  "description": "Your portal smelt spell of tame advanced advanced mine your the spell bridge. Automate enchant village farm animal for seed river portal iron find upgrade spell copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Farm fire dig",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_004"
+  ],
+  "visibility": "secret",
+  "description": "Deep brew bridge stone of rune trade copper. Advanced mine forest dragon dark fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Machine find",
+  "subtitle": "Breed of village machine forge",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_080/quest_032",
+      "scalepack:chapter_080/quest_033"
+    ]
+  },
+  "description": "Tame rune gold craft dragon smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ],
+  "optional": true
+}

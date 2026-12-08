@@ -1,0 +1,25 @@
+{
+  "title": "Tower basic",
+  "subtitle": "Iron find fire collect",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_135/quest_010",
+    "scalepack:chapter_135/quest_018"
+  ],
+  "description": "For village brew tame ancient farm dragon dig first dark. Machine tower breed crop stone village end automate portal.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 51
+    }
+  ]
+}

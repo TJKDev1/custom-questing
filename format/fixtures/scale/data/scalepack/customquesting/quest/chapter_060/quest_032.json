@@ -1,0 +1,17 @@
+{
+  "title": "Your explore fish storage",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_030"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

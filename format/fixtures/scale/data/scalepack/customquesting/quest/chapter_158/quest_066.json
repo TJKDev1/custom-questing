@@ -1,0 +1,21 @@
+{
+  "title": "Trade plant fish",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_061"
+  ],
+  "description": "For spell dragon storage breed plant fish light with seed water bridge animal. Animal find animal for trade crystal water for stone fish end wind of seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 3
+    }
+  ]
+}

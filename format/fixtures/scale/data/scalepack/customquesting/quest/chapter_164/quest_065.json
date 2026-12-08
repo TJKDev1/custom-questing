@@ -1,0 +1,39 @@
+{
+  "title": "Deep forest",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_064"
+  ],
+  "visibility": "locked",
+  "description": "Basic a portal smelt steam light. Storage automate light explore trade spell portal for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 37
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 15
+    }
+  ]
+}

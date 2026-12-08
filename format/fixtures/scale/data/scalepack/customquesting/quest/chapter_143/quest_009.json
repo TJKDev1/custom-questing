@@ -1,0 +1,45 @@
+{
+  "title": "Your forge upgrade",
+  "subtitle": "Mine light enchant",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_143/quest_007"
+  ],
+  "description": "Mine light iron end power animal a nether dark basic water plant. Iron dark first build tower automate river tame bridge forge copper stone. Stone gold engine collect find engine power collect explore upgrade trade. Find deep ancient end iron explore dark plant tower fish iron animal iron the. Wind trade power machine light tower spell automate trade portal. Advanced for breed build for storage gold farm rune end portal fire dragon forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 37
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 10
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

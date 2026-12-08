@@ -1,0 +1,36 @@
+{
+  "title": "Dig engine fire",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_023/quest_023",
+      "scalepack:chapter_023/quest_022",
+      "scalepack:chapter_023/quest_028"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 9
+    }
+  ]
+}

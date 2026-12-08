@@ -1,0 +1,36 @@
+{
+  "title": "Gold copper iron forge",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_179/quest_034"
+  ],
+  "description": "Build gold enchant wind rune craft iron of nether brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

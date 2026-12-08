@@ -1,0 +1,24 @@
+{
+  "title": "Your animal",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_002",
+    "scalepack:chapter_085/quest_005",
+    "scalepack:chapter_085/quest_000"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 14
+    }
+  ]
+}

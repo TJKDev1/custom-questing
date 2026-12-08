@@ -1,0 +1,33 @@
+{
+  "title": "Grow power the farm",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    4,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_174/quest_021"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 15
+    }
+  ]
+}

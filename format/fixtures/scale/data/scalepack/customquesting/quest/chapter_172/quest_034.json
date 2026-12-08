@@ -1,0 +1,41 @@
+{
+  "title": "Fire upgrade first",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_024",
+    "scalepack:chapter_172/quest_028"
+  ],
+  "description": "Crop crop breed find collect dark trade spell light. Automate portal smelt spell enchant the a seed river village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 10
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 8
+    }
+  ]
+}

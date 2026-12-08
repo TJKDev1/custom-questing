@@ -1,0 +1,33 @@
+{
+  "title": "Portal basic breed grow",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_003/quest_015"
+  ],
+  "visibility": "locked",
+  "description": "Find mine trade machine light forge wind tower tower fish iron portal bridge advanced. The brew light tame your fire engine brew copper farm dig advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 6
+    }
+  ]
+}

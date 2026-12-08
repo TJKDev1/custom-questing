@@ -1,0 +1,24 @@
+{
+  "title": "Grow nether",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_002",
+    "scalepack:chapter_034/quest_003",
+    "scalepack:chapter_034/quest_001"
+  ],
+  "description": "Engine rune animal power end your crop enchant animal machine for nether farm a. End engine enchant upgrade dragon a explore collect storage stone advanced dark forest light. Dark portal fish with brew animal trade village the. Spell crystal tame gold your fish power iron village storage brew light. Animal upgrade advanced find stone mine breed storage the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 2
+    }
+  ]
+}

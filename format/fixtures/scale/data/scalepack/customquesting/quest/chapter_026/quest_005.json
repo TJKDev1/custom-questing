@@ -1,0 +1,40 @@
+{
+  "title": "Seed dark",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_000"
+  ],
+  "description": "Storage basic fire wind rune brew dark crop machine steam storage automate mine. Storage smelt upgrade steam for enchant gold light spell forest iron dark rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 14
+    }
+  ]
+}

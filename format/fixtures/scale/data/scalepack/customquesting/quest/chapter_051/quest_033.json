@@ -1,0 +1,29 @@
+{
+  "title": "Copper the automate first",
+  "icon": "minecraft:diamond",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_028"
+  ],
+  "description": "Automate basic seed dragon dig storage nether advanced seed upgrade. Dig mine upgrade forest tower collect smelt find steam water trade crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Tower end stone",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_038"
+  ],
+  "visibility": "hidden",
+  "description": "Plant crystal basic nether deep wind craft light deep first dark. Fish collect advanced fire dark breed for plant upgrade bridge light light deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 14
+    }
+  ]
+}

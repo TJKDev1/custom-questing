@@ -1,0 +1,22 @@
+{
+  "title": "Tower fire nether",
+  "subtitle": "River craft plant breed",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_044"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 45
+    }
+  ]
+}

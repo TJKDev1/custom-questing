@@ -1,0 +1,24 @@
+{
+  "title": "With crystal",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_187/quest_036",
+    "scalepack:chapter_184/quest_057"
+  ],
+  "visibility": "hidden",
+  "description": "Grow spell explore brew first stone forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 17
+    }
+  ]
+}

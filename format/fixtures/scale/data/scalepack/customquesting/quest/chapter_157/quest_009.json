@@ -1,0 +1,18 @@
+{
+  "title": "Smelt fish seed trade",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_157/quest_006"
+  ],
+  "description": "Craft a dark tower basic craft forge. Fish the grow fire automate engine upgrade forge stone explore village with smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "A a light dig",
+  "subtitle": "Water power your find",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_027"
+  ],
+  "description": "Fire automate dragon collect breed wind automate dig collect farm village fish advanced for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Explore trade",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    0
+  ],
+  "size": 1.5,
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 9
+    }
+  ]
+}

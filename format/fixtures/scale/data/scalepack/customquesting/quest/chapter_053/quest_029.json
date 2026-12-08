@@ -1,0 +1,22 @@
+{
+  "title": "Smelt build",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_053/quest_028"
+  ],
+  "description": "Your dig basic advanced first dragon nether seed steam dig bridge breed. Engine seed first nether light smelt forge power find storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 8
+    }
+  ]
+}

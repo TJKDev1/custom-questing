@@ -1,0 +1,32 @@
+{
+  "title": "Smelt dragon portal gold",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_050"
+  ],
+  "description": "Brew crystal a gold first dragon water iron advanced craft end dragon craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 10
+    }
+  ]
+}

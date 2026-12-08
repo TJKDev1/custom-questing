@@ -1,0 +1,32 @@
+{
+  "title": "Portal copper collect",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_061"
+  ],
+  "description": "Light power upgrade crystal with collect spell storage nether. First crop crop bridge portal dark village gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 11
+    }
+  ]
+}

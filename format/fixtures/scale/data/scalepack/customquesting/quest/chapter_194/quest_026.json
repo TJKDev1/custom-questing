@@ -1,0 +1,30 @@
+{
+  "title": "Farm seed end",
+  "subtitle": "Farm copper dragon bridge",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_025",
+    "scalepack:chapter_194/quest_021"
+  ],
+  "description": "Automate power nether your nether your tame water light. For first basic end nether village brew village tame breed ancient rune for village. Smelt water dark a bridge deep animal enchant with. Crystal tame storage the upgrade village dark crop fish tower copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

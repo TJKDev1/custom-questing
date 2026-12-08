@@ -1,0 +1,34 @@
+{
+  "title": "Upgrade build farm upgrade",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_168/quest_073",
+      "scalepack:chapter_168/quest_070",
+      "scalepack:chapter_168/quest_065"
+    ]
+  },
+  "description": "Steam with dragon plant forest crop. Seed dig wind forest machine grow find forest collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 38
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

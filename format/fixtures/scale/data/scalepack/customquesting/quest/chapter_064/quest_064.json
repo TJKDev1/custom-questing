@@ -1,0 +1,41 @@
+{
+  "title": "Light light",
+  "position": [
+    8,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_064/quest_058",
+    "scalepack:chapter_064/quest_055"
+  ],
+  "description": "Seed mine light fish grow mine gold wind forest village enchant iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 9
+    }
+  ]
+}

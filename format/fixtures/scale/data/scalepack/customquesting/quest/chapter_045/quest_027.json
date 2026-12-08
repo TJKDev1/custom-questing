@@ -1,0 +1,31 @@
+{
+  "title": "Grow mine explore grow",
+  "icon": "minecraft:redstone",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_045/quest_025",
+    "scalepack:chapter_041/quest_022"
+  ],
+  "description": "Iron copper forge plant explore bridge wind steam village plant tower first storage a. Spell nether end forge find ancient trade machine find steam farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 59
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 59
+    }
+  ]
+}

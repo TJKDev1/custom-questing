@@ -1,0 +1,22 @@
+{
+  "title": "Forge seed",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_009"
+  ],
+  "description": "Village fire smelt craft dig wind dark fish breed enchant storage spell water power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 26
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Wind end",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_040/quest_005"
+  ],
+  "description": "Fire smelt fire grow tower of stone nether tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 5
+    }
+  ]
+}

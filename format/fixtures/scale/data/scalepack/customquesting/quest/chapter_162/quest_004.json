@@ -1,0 +1,41 @@
+{
+  "title": "Spell village gold water",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_001",
+    "scalepack:chapter_162/quest_000",
+    "scalepack:chapter_162/quest_003"
+  ],
+  "description": "Deep deep plant enchant upgrade farm smelt bridge breed gold engine your ancient. A for dig copper first end crop your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 6
+    }
+  ]
+}

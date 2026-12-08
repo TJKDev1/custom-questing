@@ -1,0 +1,43 @@
+{
+  "title": "Spell ancient",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_056",
+    "scalepack:chapter_064/quest_058",
+    "scalepack:chapter_064/quest_061"
+  ],
+  "description": "Dark iron forest fish enchant animal deep stone village stone smelt wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 14
+    }
+  ]
+}

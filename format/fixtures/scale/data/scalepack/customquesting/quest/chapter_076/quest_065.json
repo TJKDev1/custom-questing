@@ -1,0 +1,36 @@
+{
+  "title": "Mine the",
+  "icon": "minecraft:book",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_062",
+    "scalepack:chapter_076/quest_058"
+  ],
+  "description": "Trade engine rune brew deep fish dragon. Tower portal iron machine rune dig machine fire light steam storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 7
+    }
+  ]
+}

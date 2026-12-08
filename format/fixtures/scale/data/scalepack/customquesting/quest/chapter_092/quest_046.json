@@ -1,0 +1,29 @@
+{
+  "title": "With crop",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_040"
+  ],
+  "description": "Dragon tame spell storage brew basic bridge smelt tower iron storage. Wind spell bridge deep build tower plant your the collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

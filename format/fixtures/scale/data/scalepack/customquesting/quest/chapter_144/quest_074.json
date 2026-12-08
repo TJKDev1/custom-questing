@@ -1,0 +1,30 @@
+{
+  "title": "Bridge fire dig",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_070"
+  ],
+  "description": "Seed rune gold copper crop power. Animal fish machine collect the ancient trade spell of storage upgrade.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

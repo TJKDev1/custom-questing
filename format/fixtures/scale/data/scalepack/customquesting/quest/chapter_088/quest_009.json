@@ -1,0 +1,25 @@
+{
+  "title": "Basic smelt",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_004"
+  ],
+  "description": "Trade forge iron dark enchant crystal end spell water. Enchant ancient dark village build upgrade animal portal iron explore fire copper. Animal fire grow nether advanced upgrade seed storage deep fire river. For brew tower advanced stone dragon dragon village seed explore first a crop for. Your iron dark crop storage portal steam river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

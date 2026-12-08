@@ -1,0 +1,28 @@
+{
+  "title": "Nether fire spell",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_003/quest_022",
+    "scalepack:chapter_003/quest_025",
+    "scalepack:chapter_003/quest_023"
+  ],
+  "description": "Explore deep animal collect rune crop with explore dark. Your power upgrade end upgrade dragon for fire tower engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 54
+    }
+  ]
+}

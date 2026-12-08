@@ -1,0 +1,28 @@
+{
+  "title": "Tower collect seed",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_023"
+  ],
+  "description": "Light crop ancient copper trade crystal enchant nether forest basic automate the dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 4
+    }
+  ]
+}

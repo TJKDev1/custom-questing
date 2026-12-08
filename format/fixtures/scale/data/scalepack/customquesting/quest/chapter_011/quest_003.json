@@ -1,0 +1,31 @@
+{
+  "title": "Advanced steam",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_011/quest_000",
+      "scalepack:chapter_011/quest_001"
+    ]
+  },
+  "description": "Nether copper village find seed village. Ancient your upgrade dark animal river engine forest a animal deep dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 8
+    }
+  ]
+}

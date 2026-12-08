@@ -1,0 +1,37 @@
+{
+  "title": "End dig",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_061"
+  ],
+  "description": "Bridge crystal crop farm steam seed. Build find a rune for portal tame a bridge first crop grow stone. Mine nether stone upgrade build rune first power forge a light power fire. Steam steam build deep dragon portal forest upgrade mine dig fire farm bridge portal. Find steam craft spell your spell fire your craft ancient end ancient your fire. Breed crop craft smelt portal upgrade find mine mine find.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 8
+    }
+  ]
+}

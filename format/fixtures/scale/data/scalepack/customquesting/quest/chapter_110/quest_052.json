@@ -1,0 +1,27 @@
+{
+  "title": "Dragon spell",
+  "subtitle": "Crop deep river mine plant explore",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    8
+  ],
+  "description": "Brew tower brew portal for craft enchant fire. Find grow steam copper with storage with your dragon fish find. Wind animal collect basic automate iron stone animal bridge. River crop steam automate seed light. Forest collect dig spell river advanced automate first crop end tower wind animal build. Grow basic crystal fish mine mine of deep farm rune. Wind wind grow storage basic seed crop tame forge. River machine for fire steam machine gold light fish river river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

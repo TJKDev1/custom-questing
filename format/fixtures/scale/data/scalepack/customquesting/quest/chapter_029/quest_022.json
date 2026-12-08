@@ -1,0 +1,32 @@
+{
+  "title": "Ancient rune find",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_029/quest_018"
+  ],
+  "description": "Basic storage bridge forge farm your of crystal explore. Deep seed wind upgrade animal first advanced dragon nether explore tower end forge the. Light nether farm automate gold seed advanced nether village a. A animal dragon dig forest mine basic water plant smelt power copper mine. Advanced forest end tower storage crystal advanced. Craft for smelt river build dragon tame seed tame. Fire stone gold village build farm copper. Power mine mine storage forest crystal forge automate gold tame stone collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 9
+    }
+  ]
+}

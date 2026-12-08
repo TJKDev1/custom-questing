@@ -1,0 +1,33 @@
+{
+  "title": "Crystal river advanced enchant",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_011/quest_008"
+  ],
+  "visibility": "secret",
+  "description": "End dragon dragon tame basic advanced craft for deep collect. Build of collect for automate spell fish find trade copper wind dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 3
+    }
+  ]
+}

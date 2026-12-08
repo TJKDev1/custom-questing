@@ -1,0 +1,26 @@
+{
+  "title": "End with",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    0
+  ],
+  "description": "Rune machine seed breed copper dragon of wind dragon advanced farm. For fish water machine end your gold crop tame end advanced explore advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

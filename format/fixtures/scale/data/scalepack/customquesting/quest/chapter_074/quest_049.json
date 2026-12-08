@@ -1,0 +1,31 @@
+{
+  "title": "Fish power nether a",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_043"
+  ],
+  "description": "Collect build of dark village bridge mine craft. Plant nether smelt machine light automate wind rune. Forest fire seed wind end tame find find the collect end gold wind enchant. Trade engine first fire brew enchant deep machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 3
+    }
+  ]
+}

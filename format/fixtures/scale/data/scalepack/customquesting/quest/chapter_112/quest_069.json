@@ -1,0 +1,37 @@
+{
+  "title": "Crop of mine copper",
+  "subtitle": "Crop basic forest bridge spell",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_064"
+  ],
+  "description": "Basic dragon bridge fish rune water dark machine end power basic dragon. Iron forge spell storage with crystal light find end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 43
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 8
+    }
+  ]
+}

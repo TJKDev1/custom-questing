@@ -1,0 +1,28 @@
+{
+  "title": "Wind wind iron fire",
+  "icon": "minecraft:redstone",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_024"
+  ],
+  "description": "Steam craft ancient water light deep end enchant enchant storage farm smelt automate spell. Grow spell farm first power steam power basic crystal explore. Tame end crop tower automate with plant animal nether village. Fish steam tame iron trade portal seed farm craft river portal. Crop farm nether automate light engine crystal fire with fish. Fish nether forge for upgrade power. The storage with water automate nether. Trade craft river the mine dig crop mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 13
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Advanced bridge village",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_006"
+  ],
+  "description": "Find smelt nether tame tame explore forest copper tower with farm. Plant rune smelt fire smelt water rune plant gold village steam automate first steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 11
+    }
+  ]
+}

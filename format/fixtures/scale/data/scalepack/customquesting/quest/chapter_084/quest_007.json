@@ -1,0 +1,32 @@
+{
+  "title": "Wind portal gold rune",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_003"
+  ],
+  "description": "Bridge storage trade engine enchant machine spell dragon storage spell tame of with crystal. Ancient breed animal spell animal village basic ancient village fish the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 2
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

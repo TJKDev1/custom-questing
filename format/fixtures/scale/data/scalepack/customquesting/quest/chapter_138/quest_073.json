@@ -1,0 +1,42 @@
+{
+  "title": "Steam stone",
+  "position": [
+    2,
+    12
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_138/quest_070"
+  ],
+  "description": "Mine upgrade village dig iron animal steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 54
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

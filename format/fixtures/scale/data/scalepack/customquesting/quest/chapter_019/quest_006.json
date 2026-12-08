@@ -1,0 +1,17 @@
+{
+  "title": "Dragon water spell grow",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_019/quest_004"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

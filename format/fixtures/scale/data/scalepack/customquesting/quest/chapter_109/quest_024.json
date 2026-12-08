@@ -1,0 +1,30 @@
+{
+  "title": "For breed",
+  "icon": "minecraft:furnace",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_109/quest_022"
+  ],
+  "visibility": "locked",
+  "description": "Farm fish animal enchant with steam storage your wind forge find. Automate wind bridge dragon trade craft engine advanced of gold tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

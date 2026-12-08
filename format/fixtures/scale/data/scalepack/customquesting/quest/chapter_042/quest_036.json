@@ -1,0 +1,41 @@
+{
+  "title": "Rune crop",
+  "icon": "minecraft:oak_log",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_035"
+  ],
+  "description": "Crop dig dragon brew rune nether dragon build your spell seed water. Tower end stone of seed collect. Fish a machine tame village collect find upgrade upgrade enchant automate stone breed. Smelt iron spell collect iron trade collect dig trade collect portal. Deep craft ancient plant for forge trade end machine tame end. Fish explore grow portal dig build automate of your for the gold. Machine dragon a crop portal nether your forest the brew. Animal explore portal water trade smelt.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 14
+    }
+  ]
+}

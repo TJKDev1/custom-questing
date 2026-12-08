@@ -1,0 +1,35 @@
+{
+  "title": "Plant mine gold crystal",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_068"
+  ],
+  "visibility": "locked",
+  "description": "Machine with fire rune crystal tower dark engine. Engine nether bridge bridge collect village forge light. Spell dragon smelt upgrade portal grow crystal tower explore tame animal advanced wind copper. Crystal engine fish tower wind collect steam farm first upgrade rune power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

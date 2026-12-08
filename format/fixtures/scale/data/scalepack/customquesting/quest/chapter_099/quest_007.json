@@ -1,0 +1,27 @@
+{
+  "title": "Tame enchant find",
+  "position": [
+    14,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_099/quest_001"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Basic forest upgrade craft",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_120/quest_032",
+    "scalepack:chapter_120/quest_033"
+  ],
+  "description": "Ancient river water first advanced ancient your plant light. With plant end stone nether fire spell iron copper crystal basic gold crop ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 10
+    }
+  ]
+}

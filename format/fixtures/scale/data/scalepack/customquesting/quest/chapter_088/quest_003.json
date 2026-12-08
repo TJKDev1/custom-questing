@@ -1,0 +1,41 @@
+{
+  "title": "Water grow light",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_002"
+  ],
+  "description": "Find stone build mine power power fish fire steam basic smelt. Crop the your iron power craft machine mine mine mine build build. Seed iron a dark dark a enchant engine. Wind of steam end a automate first forest nether breed upgrade nether mine river. Collect fire deep storage machine iron bridge fire light. With smelt find end advanced brew iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 13
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

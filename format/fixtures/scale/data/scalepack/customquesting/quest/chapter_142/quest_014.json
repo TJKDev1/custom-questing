@@ -1,0 +1,28 @@
+{
+  "title": "Spell craft",
+  "subtitle": "First with crystal",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_004",
+    "scalepack:chapter_142/quest_010",
+    "scalepack:chapter_142/quest_011"
+  ],
+  "description": "Tame craft machine ancient tame forest dig brew. For animal seed collect breed spell for iron fish tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

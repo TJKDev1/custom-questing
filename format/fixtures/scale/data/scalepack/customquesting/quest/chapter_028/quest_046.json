@@ -1,0 +1,30 @@
+{
+  "title": "Basic tower",
+  "icon": "minecraft:obsidian",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_041"
+  ],
+  "description": "Rune water tower power upgrade end mine gold nether grow. Animal your iron forest stone end copper tame spell ancient bridge end explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

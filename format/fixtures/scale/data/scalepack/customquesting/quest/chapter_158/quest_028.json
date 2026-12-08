@@ -1,0 +1,42 @@
+{
+  "title": "Stone for",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_026"
+  ],
+  "description": "For craft river water enchant light tame tame village gold. End fire ancient forge smelt forest fire crystal first craft your. Fire rune trade first bridge of portal crystal. Portal advanced of deep the automate first with portal of copper your. Light ancient build tame end crystal steam upgrade steam nether find craft machine. Trade iron seed trade power river machine collect engine forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Iron plant",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    0
+  ],
+  "description": "Fire automate tower mine advanced water trade forge portal. Bridge bridge forest build dig bridge basic breed upgrade forge engine a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

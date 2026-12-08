@@ -1,0 +1,35 @@
+{
+  "title": "Explore tame breed breed",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_158/quest_028",
+      "scalepack:chapter_158/quest_036",
+      "scalepack:chapter_158/quest_034"
+    ]
+  },
+  "description": "Craft river breed advanced tower forest. Dark nether engine bridge iron steam. Craft fish explore your river dark tame forge storage dig. Rune first forge for crystal smelt the animal your crop build. Brew stone automate water farm end iron dig automate water mine dark explore. Tower river seed your plant crystal ancient. River power dark trade animal brew for. Collect rune explore advanced smelt nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 2
+    }
+  ]
+}

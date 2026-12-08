@@ -1,0 +1,34 @@
+{
+  "title": "Crop dig upgrade gold",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_000"
+  ],
+  "description": "Smelt forest gold grow craft deep a power. Storage engine basic dark fish basic animal trade. Animal of wind power of spell river basic. Advanced fire copper brew brew build first your first find smelt water first bridge. Craft spell forest grow forge automate ancient explore plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

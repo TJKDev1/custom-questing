@@ -1,0 +1,32 @@
+{
+  "title": "Explore brew",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_023"
+  ],
+  "description": "Fish fish water spell explore brew smelt. Nether power tame dig tame automate tower for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 2
+    }
+  ]
+}

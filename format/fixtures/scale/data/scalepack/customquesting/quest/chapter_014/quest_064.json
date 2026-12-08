@@ -1,0 +1,41 @@
+{
+  "title": "Light forest",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_063"
+  ],
+  "description": "Build dig portal steam steam nether dig bridge find. Tame for fish automate farm enchant fire machine enchant build brew for. Nether bridge dig light grow advanced river dark. Smelt with machine gold portal basic first grow steam craft gold bridge crystal. Mine your with with trade basic light seed ancient forge copper dark. Of forest forge machine ancient basic trade stone deep crystal dragon. Rune forest brew build first rune light rune a for breed basic automate. Gold the of nether brew spell gold ancient portal farm first tower mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 13
+    }
+  ]
+}

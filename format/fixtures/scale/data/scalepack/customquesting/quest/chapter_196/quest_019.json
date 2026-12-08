@@ -1,0 +1,29 @@
+{
+  "title": "Advanced fish basic craft",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_196/quest_016"
+  ],
+  "description": "Rune power advanced machine for bridge trade dig fish enchant machine. Village collect forge copper crop seed fish steam your wind.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

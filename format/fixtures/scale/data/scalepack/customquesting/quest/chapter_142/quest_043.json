@@ -1,0 +1,31 @@
+{
+  "title": "Tame village",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_038"
+  ],
+  "description": "Spell your the bridge farm crystal stone portal basic crop deep advanced the find. Wind crystal wind village find crystal fire animal trade upgrade end with find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      }
+    }
+  ]
+}

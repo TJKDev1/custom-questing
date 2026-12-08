@@ -1,0 +1,23 @@
+{
+  "title": "A with river steam",
+  "icon": "minecraft:obsidian",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_051",
+    "scalepack:chapter_050/quest_052"
+  ],
+  "description": "Basic machine power upgrade forge for brew gold. Find dragon tame brew power of advanced upgrade breed explore breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 3
+    }
+  ]
+}

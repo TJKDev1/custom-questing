@@ -1,0 +1,28 @@
+{
+  "title": "With storage",
+  "icon": "minecraft:redstone",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_021"
+  ],
+  "description": "Grow breed engine tower trade fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 9
+    }
+  ]
+}

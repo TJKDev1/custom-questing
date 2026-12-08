@@ -1,0 +1,30 @@
+{
+  "title": "Dark breed",
+  "icon": "minecraft:wheat",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_064"
+  ],
+  "description": "With craft upgrade advanced forest of. Machine stone seed collect ancient your ancient copper animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 64
+    }
+  ]
+}

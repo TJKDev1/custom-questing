@@ -1,0 +1,29 @@
+{
+  "title": "Tame grow for tame",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_087/quest_015"
+  ],
+  "description": "Crop end grow dark brew fish a copper grow forge. Water tower nether copper collect river gold collect portal fish light farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

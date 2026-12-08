@@ -1,0 +1,37 @@
+{
+  "title": "Forest animal your animal",
+  "icon": "minecraft:glass",
+  "position": [
+    16,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_076"
+  ],
+  "description": "Dig advanced advanced brew enchant crop tame river animal village explore farm. Basic nether dark find first stone water bridge spell a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

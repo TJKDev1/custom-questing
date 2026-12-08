@@ -1,0 +1,32 @@
+{
+  "title": "Dragon ancient",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_037"
+  ],
+  "description": "Water ancient crop river upgrade build. Bridge trade engine dig collect farm deep nether iron build light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 15
+    }
+  ]
+}

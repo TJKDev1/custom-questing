@@ -1,0 +1,22 @@
+{
+  "title": "Explore animal crop",
+  "icon": "minecraft:book",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_047"
+  ],
+  "description": "With explore build a a your build basic breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 54
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Dragon copper your",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_063/quest_015"
+  ],
+  "visibility": "secret",
+  "description": "Stone ancient enchant explore crop stone storage. With steam fish portal crop crystal with craft light. For your enchant ancient breed fire portal nether. Village plant tame explore first wind for forest. Fire basic upgrade brew wind plant with with crystal upgrade. Forge crystal dig with a collect crystal trade tame steam the bridge. First ancient engine fish light mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Find rune river your",
+  "icon": "minecraft:furnace",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_001"
+  ],
+  "description": "Storage engine gold basic bridge collect dig farm breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 2
+    }
+  ]
+}

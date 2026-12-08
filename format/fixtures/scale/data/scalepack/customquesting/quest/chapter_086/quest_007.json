@@ -1,0 +1,29 @@
+{
+  "title": "Plant fire animal first",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_001"
+  ],
+  "description": "Your machine upgrade bridge your craft. Tame first gold tower smelt wind advanced water water fish dark tame your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

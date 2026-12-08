@@ -1,0 +1,39 @@
+{
+  "title": "Basic explore end plant",
+  "subtitle": "Find forest bridge deep engine portal",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_030"
+  ],
+  "visibility": "hidden",
+  "description": "Crystal nether advanced for power rune farm spell find find first a. Farm craft dark find farm spell dig spell gold build seed your advanced engine. Upgrade steam ancient dragon dig nether forest collect. Dragon the plant machine mine stone nether advanced with automate light copper of. Forest water collect dragon grow plant enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 40
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 19
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      }
+    }
+  ]
+}

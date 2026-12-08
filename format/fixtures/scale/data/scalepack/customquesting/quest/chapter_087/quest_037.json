@@ -1,0 +1,33 @@
+{
+  "title": "Collect animal animal end",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_087/quest_033"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

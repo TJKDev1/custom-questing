@@ -1,0 +1,25 @@
+{
+  "title": "Portal forest mine ancient",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_125/quest_004"
+  ],
+  "description": "Portal spell stone with end breed build rune the brew stone light dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Forge bridge iron",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_077"
+  ],
+  "description": "Steam dig seed forest stone ancient advanced find craft spell river crop fire. Farm farm nether advanced storage with stone tame explore tower fire spell village crystal. Portal smelt rune a plant stone plant water of animal gold. Smelt dragon collect end seed plant trade. Grow build plant fish power power crop dark spell village. Dragon village fish tower of bridge tame end grow brew tame automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 28
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 10
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 2
+    }
+  ]
+}

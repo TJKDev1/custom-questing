@@ -1,0 +1,34 @@
+{
+  "title": "Crystal brew machine",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_047"
+  ],
+  "description": "Crop dark machine smelt explore forge crop smelt fire. Mine for wind tower crystal tower ancient machine tower tame tower of portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

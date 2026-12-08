@@ -1,0 +1,24 @@
+{
+  "title": "Power river your portal",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_010",
+    "scalepack:chapter_020/quest_019"
+  ],
+  "visibility": "secret",
+  "description": "Nether spell storage fire fire forest with fire wind. Tower forge deep tame your basic mine water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 18
+    }
+  ]
+}

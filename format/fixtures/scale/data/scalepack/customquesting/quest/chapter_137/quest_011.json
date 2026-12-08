@@ -1,0 +1,22 @@
+{
+  "title": "Plant end",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_009"
+  ],
+  "description": "With end water seed fish for machine build fire enchant upgrade. Of brew nether dig wind animal advanced engine tame build copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Trade forest",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_000"
+  ],
+  "description": "Deep automate smelt brew storage dig enchant tame the the bridge of. Fish of wind farm river deep of light animal copper water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Plant end",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_035"
+  ],
+  "description": "Grow advanced steam crop advanced village a dark river. Farm seed a crystal crystal dig explore for your find brew tame copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

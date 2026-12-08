@@ -1,0 +1,29 @@
+{
+  "title": "Upgrade forge",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_047",
+    "scalepack:chapter_002/quest_050"
+  ],
+  "description": "For rune wind with crystal stone craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

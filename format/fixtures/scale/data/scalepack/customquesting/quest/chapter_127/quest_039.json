@@ -1,0 +1,23 @@
+{
+  "title": "Machine mine wind",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_127/quest_031",
+    "scalepack:chapter_127/quest_038"
+  ],
+  "description": "Steam engine first find tower tower rune animal deep animal smelt collect iron portal. Nether deep crystal of engine machine basic trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 15
+    }
+  ]
+}

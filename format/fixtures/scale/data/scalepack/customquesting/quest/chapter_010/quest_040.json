@@ -1,0 +1,29 @@
+{
+  "title": "Wind the",
+  "icon": "minecraft:book",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_039"
+  ],
+  "description": "For stone nether of find forge power trade upgrade breed collect upgrade village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

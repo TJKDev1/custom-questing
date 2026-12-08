@@ -1,0 +1,33 @@
+{
+  "title": "Trade bridge",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_002",
+    "scalepack:chapter_110/quest_001"
+  ],
+  "description": "Forge light fire spell gold wind collect enchant water find gold portal mine. Breed advanced fish tower for water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Rune ancient build gold",
+  "icon": "minecraft:book",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_029"
+  ],
+  "description": "Ancient river breed river stone copper ancient with village enchant fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 16
+    }
+  ]
+}

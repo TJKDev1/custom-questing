@@ -1,0 +1,35 @@
+{
+  "title": "Farm storage collect first",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_086/quest_017"
+  ],
+  "visibility": "hidden",
+  "description": "The crystal with build farm nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 38
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

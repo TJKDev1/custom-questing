@@ -1,0 +1,35 @@
+{
+  "title": "Dark storage power end",
+  "subtitle": "Tower tower nether fish your copper",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_060"
+  ],
+  "visibility": "locked",
+  "description": "Brew steam dig collect steam spell copper. Machine with ancient collect the of smelt light stone advanced forge trade breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Village your",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_034",
+    "scalepack:chapter_164/quest_041"
+  ],
+  "description": "Breed tower power rune fish dragon for storage trade first stone of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 8
+    }
+  ],
+  "optional": true
+}

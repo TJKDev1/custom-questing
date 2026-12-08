@@ -1,0 +1,27 @@
+{
+  "title": "For bridge with",
+  "subtitle": "Of steam build machine your",
+  "icon": "minecraft:diamond",
+  "position": [
+    10,
+    10
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 26
+    }
+  ]
+}

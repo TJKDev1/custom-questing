@@ -1,0 +1,30 @@
+{
+  "title": "Storage with",
+  "position": [
+    16,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_044/quest_049",
+    "scalepack:chapter_044/quest_046"
+  ],
+  "description": "Upgrade dragon of your seed copper power. Brew plant engine engine enchant fire brew wind river ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

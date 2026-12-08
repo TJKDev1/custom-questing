@@ -1,0 +1,26 @@
+{
+  "title": "Seed tame a rune",
+  "icon": "minecraft:wheat",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_000"
+  ],
+  "description": "Seed mine steam craft dark fish for deep end first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

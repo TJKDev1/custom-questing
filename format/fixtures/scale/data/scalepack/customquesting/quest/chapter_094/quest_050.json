@@ -1,0 +1,29 @@
+{
+  "title": "Power of smelt",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_049",
+    "scalepack:chapter_038/quest_035"
+  ],
+  "description": "Engine wind forest mine dig upgrade brew forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

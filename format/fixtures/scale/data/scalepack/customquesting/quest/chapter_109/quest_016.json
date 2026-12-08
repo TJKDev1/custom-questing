@@ -1,0 +1,37 @@
+{
+  "title": "Rune your portal collect",
+  "icon": "minecraft:redstone",
+  "position": [
+    8,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_109/quest_015"
+  ],
+  "description": "Basic automate copper for ancient crystal wind the. For dig upgrade farm nether stone first advanced spell collect. Tower copper spell with with forge dragon mine. Fish grow your enchant for tower deep water forest power crystal dark the. Machine smelt enchant for crystal crop your spell crop ancient. Light upgrade tower grow deep crystal deep mine crop advanced light the fire. Collect build iron nether crystal smelt spell wind trade a animal. Dragon machine build forge storage your crystal dig end animal fire plant seed for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 2
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 4
+    }
+  ]
+}

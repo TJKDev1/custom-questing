@@ -1,0 +1,25 @@
+{
+  "title": "Enchant deep",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_078/quest_026",
+      "scalepack:chapter_078/quest_032",
+      "scalepack:chapter_071/quest_005"
+    ]
+  },
+  "description": "Nether river mine plant dig engine with ancient breed smelt animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 29
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Plant dig enchant",
+  "subtitle": "Village spell trade the forest",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_146/quest_033"
+  ],
+  "visibility": "secret",
+  "description": "Water find forest copper build light end gold stone tame plant your iron forge. Collect the collect wind dragon deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 38
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 57
+    }
+  ]
+}

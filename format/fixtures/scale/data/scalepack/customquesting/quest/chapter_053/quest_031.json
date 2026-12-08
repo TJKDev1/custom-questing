@@ -1,0 +1,23 @@
+{
+  "title": "Dig river trade",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_053/quest_024",
+    "scalepack:chapter_053/quest_028"
+  ],
+  "description": "Farm build machine power first enchant water deep spell river build ancient craft. With iron rune upgrade gold water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 10
+    }
+  ]
+}

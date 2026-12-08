@@ -1,0 +1,31 @@
+{
+  "title": "Advanced light explore",
+  "subtitle": "Portal advanced animal",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_057",
+    "scalepack:chapter_028/quest_061"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

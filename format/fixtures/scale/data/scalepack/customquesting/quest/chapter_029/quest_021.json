@@ -1,0 +1,33 @@
+{
+  "title": "Plant rune",
+  "icon": "minecraft:bread",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_029/quest_020"
+  ],
+  "description": "Dragon bridge gold ancient mine dragon storage mine light a wind crystal with steam. First portal seed automate end light grow your machine automate dig advanced village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 43
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

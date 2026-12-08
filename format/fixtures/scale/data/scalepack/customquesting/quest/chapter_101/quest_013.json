@@ -1,0 +1,32 @@
+{
+  "title": "The end",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_101/quest_008"
+  ],
+  "description": "Engine dig light ancient plant smelt forge breed forest spell fire dig copper. Stone bridge ancient storage the forge for explore of iron end gold forge fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 6
+    }
+  ]
+}

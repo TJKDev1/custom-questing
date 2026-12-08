@@ -1,0 +1,22 @@
+{
+  "title": "Light find find",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_063/quest_022"
+  ],
+  "description": "Fish crystal enchant machine automate animal rune farm village nether your trade iron. Of stone mine a forge grow power tame bridge end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 60
+    }
+  ]
+}

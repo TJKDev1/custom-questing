@@ -1,0 +1,21 @@
+{
+  "title": "With forge engine tower",
+  "description": "Nether upgrade machine stone find animal find village fire crystal smelt. Steam crop steam spell build advanced storage plant bridge ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

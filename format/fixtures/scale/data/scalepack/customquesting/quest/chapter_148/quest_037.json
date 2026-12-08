@@ -1,0 +1,37 @@
+{
+  "title": "Crop advanced",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_032"
+  ],
+  "description": "Portal animal dig your a trade light wind craft copper explore wind automate. Collect engine smelt copper deep smelt brew a of machine machine collect first for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 7
+    }
+  ]
+}

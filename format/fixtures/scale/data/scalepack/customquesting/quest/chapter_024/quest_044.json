@@ -1,0 +1,28 @@
+{
+  "title": "Farm explore",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_043"
+  ],
+  "description": "Tower mine machine deep a nether nether enchant with dark copper. Dark plant end dig end dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 16
+    }
+  ]
+}

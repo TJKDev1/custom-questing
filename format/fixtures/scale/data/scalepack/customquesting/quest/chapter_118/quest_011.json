@@ -1,0 +1,32 @@
+{
+  "title": "River rune",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_010"
+  ],
+  "visibility": "secret",
+  "description": "The wind rune gold nether gold collect breed brew your rune ancient crystal. Forest tame find upgrade first fire water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 10
+    }
+  ]
+}

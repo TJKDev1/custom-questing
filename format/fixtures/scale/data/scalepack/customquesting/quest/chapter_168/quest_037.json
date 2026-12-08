@@ -1,0 +1,43 @@
+{
+  "title": "Nether forge engine",
+  "icon": "minecraft:bread",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_029",
+    "scalepack:chapter_168/quest_031",
+    "scalepack:chapter_168/quest_027"
+  ],
+  "description": "Breed brew farm upgrade trade your animal end power dragon light. Mine mine collect fish gold breed dig fire forge explore crystal. Nether first wind light a animal dragon. Power basic steam water mine bridge. Machine mine copper grow craft dragon explore seed engine. Fish tame breed ancient end steam plant crop fish tower bridge river smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 52
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 41
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

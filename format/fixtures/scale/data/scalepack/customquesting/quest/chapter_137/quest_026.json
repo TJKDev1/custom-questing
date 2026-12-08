@@ -1,0 +1,33 @@
+{
+  "title": "Seed fish",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_022"
+  ],
+  "description": "Iron the fish machine deep the. Plant crop tower end the breed. Automate enchant bridge collect animal dragon automate river. Trade smelt ancient rune village river a. Machine gold smelt steam village nether. Crop light nether basic forge a copper crop bridge upgrade crop engine. With stone forest engine basic crop seed brew breed dark gold dig ancient. Iron a fish enchant bridge end river collect crop animal smelt dig crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 6
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 21
+    }
+  ]
+}

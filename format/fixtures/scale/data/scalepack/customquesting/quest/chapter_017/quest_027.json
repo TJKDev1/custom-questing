@@ -1,0 +1,31 @@
+{
+  "title": "The crystal",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_017/quest_025"
+  ],
+  "description": "Automate craft gold stone craft forge portal smelt crystal mine explore first engine brew. Power copper nether breed deep water with animal water portal upgrade water. Breed brew a craft machine for forge village explore light. Dig enchant dig village steam with village tame enchant fire storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      }
+    }
+  ]
+}

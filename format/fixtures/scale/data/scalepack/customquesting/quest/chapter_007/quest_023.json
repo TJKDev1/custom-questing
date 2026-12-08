@@ -1,0 +1,35 @@
+{
+  "title": "Dragon plant farm",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_007/quest_019"
+  ],
+  "description": "Explore explore plant crop engine the deep. Your portal trade spell fire storage copper breed crystal first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 32
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 22
+    }
+  ]
+}

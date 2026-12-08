@@ -1,0 +1,33 @@
+{
+  "title": "Nether ancient craft",
+  "subtitle": "End machine wind power",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_025"
+  ],
+  "description": "Upgrade end craft power explore light dragon water advanced collect craft dark farm fish. Of storage ancient crop grow crystal fire light automate automate light first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 16
+    }
+  ]
+}

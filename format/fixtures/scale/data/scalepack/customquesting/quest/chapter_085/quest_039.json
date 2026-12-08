@@ -1,0 +1,21 @@
+{
+  "title": "Power ancient ancient plant",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_034"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 57
+    }
+  ]
+}

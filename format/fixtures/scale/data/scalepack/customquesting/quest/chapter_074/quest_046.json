@@ -1,0 +1,35 @@
+{
+  "title": "First nether",
+  "icon": "minecraft:bread",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_043"
+  ],
+  "description": "Breed dig enchant rune copper gold tame. Rune automate farm tower your deep forge first crystal.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

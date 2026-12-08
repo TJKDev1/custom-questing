@@ -1,0 +1,30 @@
+{
+  "title": "Stone craft engine plant",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_189/quest_037",
+    "scalepack:chapter_189/quest_038"
+  ],
+  "description": "Advanced enchant collect iron crystal storage grow fire fire portal tower crop nether spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

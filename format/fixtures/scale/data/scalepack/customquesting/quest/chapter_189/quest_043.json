@@ -1,0 +1,33 @@
+{
+  "title": "For stone fire",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_189/quest_039"
+  ],
+  "description": "Bridge dig collect farm tame tower power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 7
+    }
+  ]
+}

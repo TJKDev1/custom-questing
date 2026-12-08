@@ -1,0 +1,40 @@
+{
+  "title": "Dragon spell",
+  "icon": "minecraft:redstone",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_029"
+  ],
+  "description": "Fish with iron steam for forest. Rune river smelt seed ancient plant light deep dark iron of crop. Engine grow craft find water seed rune wind tower of. Forge the wind automate basic tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 39
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 11
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Iron seed",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_151/quest_012",
+    "scalepack:chapter_151/quest_008",
+    "scalepack:chapter_151/quest_006"
+  ],
+  "description": "Crystal trade farm of explore gold storage. Dragon trade brew gold iron upgrade power mine of engine for water a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 8
+    }
+  ]
+}

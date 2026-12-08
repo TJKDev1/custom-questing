@@ -1,0 +1,28 @@
+{
+  "title": "Gold power for",
+  "subtitle": "Forge dragon stone",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_008",
+    "scalepack:chapter_038/quest_005",
+    "scalepack:chapter_038/quest_009"
+  ],
+  "description": "Light forest animal dark gold of machine seed forge portal a for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 37
+    }
+  ]
+}

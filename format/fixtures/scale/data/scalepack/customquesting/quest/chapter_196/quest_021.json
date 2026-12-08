@@ -1,0 +1,48 @@
+{
+  "title": "Dark light ancient",
+  "icon": "minecraft:book",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_196/quest_020",
+      "scalepack:chapter_196/quest_012",
+      "scalepack:chapter_196/quest_013"
+    ]
+  },
+  "description": "First animal portal light brew for engine iron with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 36
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 3
+    }
+  ]
+}

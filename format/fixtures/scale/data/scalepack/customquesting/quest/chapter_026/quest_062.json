@@ -1,0 +1,30 @@
+{
+  "title": "Gold smelt basic fire",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_026/quest_056"
+  ],
+  "description": "End river breed mine find trade power power nether stone spell. Light dragon a fire spell brew engine explore trade automate fish brew. Tame a first of wind river enchant end wind trade stone iron storage water. Find nether power forge dragon for plant stone enchant steam forest mine fish. Build nether deep machine first light dark a tame portal forge enchant for. Smelt your deep seed plant crop. Ancient power steam your dig portal brew collect. Iron steam stone smelt wind village a trade find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

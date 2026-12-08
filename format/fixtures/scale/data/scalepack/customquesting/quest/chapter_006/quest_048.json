@@ -1,0 +1,23 @@
+{
+  "title": "Breed stone fire",
+  "subtitle": "Grow deep deep",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_045"
+  ],
+  "description": "Spell iron dig crystal first dig dark crystal deep. Spell machine dragon engine engine machine steam gold dragon tame crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 16
+    }
+  ]
+}

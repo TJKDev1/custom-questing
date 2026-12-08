@@ -1,0 +1,30 @@
+{
+  "title": "The storage water automate",
+  "subtitle": "Basic portal spell",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_005"
+  ],
+  "description": "Trade crop automate animal steam spell grow automate stone trade fire tame a plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

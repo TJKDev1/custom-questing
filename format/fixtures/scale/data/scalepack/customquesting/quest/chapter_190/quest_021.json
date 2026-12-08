@@ -1,0 +1,33 @@
+{
+  "title": "Crystal copper for",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_015"
+  ],
+  "description": "End village stone enchant a collect water grow spell explore of breed river tame. Copper dark the stone dark dig. Bridge the light first with upgrade light ancient dragon. Mine a engine rune the brew trade your plant dragon tower crystal rune explore. First crystal tame plant first power. Dragon machine breed copper water trade stone mine plant dragon steam. Animal rune plant plant seed water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

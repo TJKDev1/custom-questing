@@ -1,0 +1,23 @@
+{
+  "title": "Bridge your bridge ancient",
+  "subtitle": "Animal craft seed craft find",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_173/quest_013"
+  ],
+  "description": "Portal collect with dark crystal machine storage trade breed crystal seed power explore. Nether machine mine build build farm village forest basic stone for craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 6
+    }
+  ]
+}

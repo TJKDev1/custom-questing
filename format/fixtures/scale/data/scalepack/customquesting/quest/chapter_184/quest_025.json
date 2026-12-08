@@ -1,0 +1,26 @@
+{
+  "title": "Enchant storage dig",
+  "position": [
+    2,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_184/quest_022",
+      "scalepack:chapter_184/quest_024"
+    ]
+  },
+  "description": "End mine light gold mine wind wind enchant. Tower storage engine dark forge with craft trade grow farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 38
+    }
+  ]
+}

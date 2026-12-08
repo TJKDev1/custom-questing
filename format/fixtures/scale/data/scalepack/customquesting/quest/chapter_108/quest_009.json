@@ -1,0 +1,22 @@
+{
+  "title": "Craft tower breed crystal",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_108/quest_003"
+  ],
+  "description": "Light grow breed ancient dragon tame breed rune first ancient mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 12
+    }
+  ]
+}

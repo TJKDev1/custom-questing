@@ -1,0 +1,30 @@
+{
+  "title": "Automate brew",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_062"
+  ],
+  "description": "Steam gold brew stone seed your river upgrade farm advanced collect crop for farm.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

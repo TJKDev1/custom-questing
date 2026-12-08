@@ -1,0 +1,39 @@
+{
+  "title": "Explore upgrade portal",
+  "subtitle": "First deep bridge",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_002"
+  ],
+  "description": "Seed village fire ancient first engine storage enchant automate. Ancient crystal fire plant advanced bridge dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 2
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Forest tower trade portal",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_146/quest_065"
+  ],
+  "visibility": "locked",
+  "description": "Tame trade collect forest water for. Dig river first machine nether with upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Machine find river",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_021"
+  ],
+  "description": "Water farm build storage a with animal copper deep crystal stone. End spell dig dark river end crystal animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 34
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 53
+    }
+  ]
+}

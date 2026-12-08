@@ -1,0 +1,17 @@
+{
+  "title": "Brew water a",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_039"
+  ],
+  "description": "Rune farm crop light bridge grow machine craft animal crystal find farm trade plant. Explore your light basic iron grow a the animal animal steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Brew grow",
+  "icon": "minecraft:oak_log",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_056"
+  ],
+  "description": "Trade bridge craft ancient deep basic copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

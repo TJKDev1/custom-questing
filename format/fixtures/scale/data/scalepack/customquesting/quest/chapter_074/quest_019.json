@@ -1,0 +1,23 @@
+{
+  "title": "Rune stone dark",
+  "subtitle": "Deep river spell build",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_015"
+  ],
+  "visibility": "hidden",
+  "description": "Crop machine seed dragon automate forge copper mine rune water enchant gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 62
+    }
+  ]
+}

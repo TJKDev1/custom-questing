@@ -1,0 +1,45 @@
+{
+  "title": "Power enchant",
+  "subtitle": "Collect dark engine power deep",
+  "position": [
+    6,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_006/quest_000",
+    "scalepack:chapter_006/quest_001",
+    "scalepack:chapter_006/quest_002"
+  ],
+  "description": "Automate explore ancient nether portal light tower water animal seed brew find dark gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

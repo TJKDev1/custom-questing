@@ -1,0 +1,31 @@
+{
+  "title": "Your stone plant",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_018"
+  ],
+  "description": "Steam power farm fire bridge animal end explore gold stone river gold water. Plant light explore dark craft trade dragon copper power plant machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 12
+    }
+  ]
+}

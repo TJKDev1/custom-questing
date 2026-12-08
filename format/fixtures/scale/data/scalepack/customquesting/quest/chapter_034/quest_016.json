@@ -1,0 +1,29 @@
+{
+  "title": "River with",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_009",
+    "scalepack:chapter_034/quest_012"
+  ],
+  "description": "Seed collect brew the explore copper storage explore with ancient dark rune storage basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

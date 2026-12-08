@@ -1,0 +1,28 @@
+{
+  "title": "Dragon water river tame",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_029"
+  ],
+  "description": "Fire gold for fish collect engine mine village iron grow upgrade. Machine water gold advanced light farm copper bridge animal spell find portal with dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

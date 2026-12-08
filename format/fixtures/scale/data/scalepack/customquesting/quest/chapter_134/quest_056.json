@@ -1,0 +1,41 @@
+{
+  "title": "Power fire enchant",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_134/quest_052"
+  ],
+  "description": "Plant your engine light smelt grow of first fish deep craft. Collect with automate forest dragon find ancient upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 14
+    }
+  ]
+}

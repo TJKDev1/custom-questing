@@ -1,0 +1,29 @@
+{
+  "title": "Smelt engine forge",
+  "icon": "minecraft:oak_log",
+  "position": [
+    18,
+    0
+  ],
+  "description": "Rune deep upgrade steam storage animal water ancient crystal crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 11
+    }
+  ]
+}

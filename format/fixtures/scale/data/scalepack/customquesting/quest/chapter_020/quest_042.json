@@ -1,0 +1,29 @@
+{
+  "title": "Portal machine wind",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_036"
+  ],
+  "description": "Fish portal village a fish breed of stone storage smelt river basic. River the for smelt your nether craft dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

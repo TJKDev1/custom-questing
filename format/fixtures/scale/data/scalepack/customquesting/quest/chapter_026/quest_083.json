@@ -1,0 +1,31 @@
+{
+  "title": "Power enchant",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    22,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_078"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 12
+    }
+  ]
+}

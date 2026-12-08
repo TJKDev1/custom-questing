@@ -1,0 +1,27 @@
+{
+  "title": "Water explore gold",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_130/quest_024"
+  ],
+  "description": "Animal breed enchant dark crop with water farm river. Bridge copper grow iron dark breed river gold portal advanced for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

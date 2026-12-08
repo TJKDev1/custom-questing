@@ -1,0 +1,33 @@
+{
+  "title": "Stone upgrade storage",
+  "icon": "minecraft:wheat",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_108/quest_047"
+  ],
+  "visibility": "hidden",
+  "description": "For forest automate crop tower mine fish upgrade copper. Fish gold power mine find dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 5
+    }
+  ]
+}

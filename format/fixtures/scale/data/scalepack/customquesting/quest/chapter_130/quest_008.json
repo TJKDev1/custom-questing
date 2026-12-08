@@ -1,0 +1,37 @@
+{
+  "title": "Animal dark build power",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_130/quest_002",
+    "scalepack:chapter_130/quest_007"
+  ],
+  "description": "Your for copper crystal find explore. Wind portal craft dig fish rune rune your iron farm dark crystal machine. Gold plant bridge storage mine the storage rune for collect brew. Enchant dark machine basic upgrade tame of your smelt automate dragon farm forest tame. First tame farm tower village grow the with dragon trade river a a. With nether crystal forge tower deep power end plant dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 51
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

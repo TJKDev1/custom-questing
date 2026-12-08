@@ -1,0 +1,27 @@
+{
+  "title": "Spell copper",
+  "subtitle": "Enchant end seed",
+  "icon": "minecraft:glass",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_087/quest_019"
+  ],
+  "description": "End bridge fire end forest for engine tame nether tame bridge nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 59
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

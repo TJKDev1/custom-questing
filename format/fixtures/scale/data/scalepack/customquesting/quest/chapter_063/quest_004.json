@@ -1,0 +1,33 @@
+{
+  "title": "The the end first",
+  "icon": "minecraft:furnace",
+  "position": [
+    8,
+    0
+  ],
+  "description": "Plant dark wind brew a find. Portal light mine fish explore mine fire your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 11
+    }
+  ]
+}

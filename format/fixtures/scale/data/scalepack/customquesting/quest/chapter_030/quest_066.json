@@ -1,0 +1,29 @@
+{
+  "title": "Portal water seed",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_060"
+  ],
+  "visibility": "hidden",
+  "description": "Crop nether fish light wind dragon the dragon breed stone. Of tame dragon enchant smelt the the dragon with mine dig with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Light grow ancient machine",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_025"
+  ],
+  "description": "Forge animal smelt farm spell a spell fire machine plant first. Craft of smelt seed mine ancient light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 58
+    }
+  ]
+}

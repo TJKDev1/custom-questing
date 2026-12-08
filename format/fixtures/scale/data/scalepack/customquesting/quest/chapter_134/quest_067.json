@@ -1,0 +1,38 @@
+{
+  "title": "Fish first for find",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_062",
+    "scalepack:chapter_092/quest_058"
+  ],
+  "description": "Portal tame with trade tower tower water breed bridge tame crystal basic the portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 25
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

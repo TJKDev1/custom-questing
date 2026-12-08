@@ -1,0 +1,38 @@
+{
+  "title": "End tame nether",
+  "subtitle": "Copper storage mine",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_004",
+    "scalepack:chapter_182/quest_012"
+  ],
+  "description": "Forest gold with deep nether seed craft fish smelt copper seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 37
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 10
+    }
+  ]
+}

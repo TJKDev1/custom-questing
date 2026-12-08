@@ -1,0 +1,30 @@
+{
+  "title": "Find forest forge",
+  "icon": "minecraft:obsidian",
+  "position": [
+    16,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_070/quest_039"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

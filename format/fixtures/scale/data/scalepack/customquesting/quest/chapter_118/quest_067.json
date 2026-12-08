@@ -1,0 +1,31 @@
+{
+  "title": "Automate bridge plant basic",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_062",
+    "scalepack:chapter_118/quest_061",
+    "scalepack:chapter_118/quest_058"
+  ],
+  "description": "Nether fire copper for smelt wind end village build plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

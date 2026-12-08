@@ -1,0 +1,46 @@
+{
+  "title": "Fish collect collect farm",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_175/quest_007"
+  ],
+  "description": "Trade with storage dark tower farm bridge animal bridge for machine. Engine mine ancient smelt with the crystal steam water first breed of. Upgrade iron grow ancient seed basic automate. Fish the engine tame smelt explore fire build iron crystal plant tame. Crystal dig your with ancient breed fire. Fire deep farm forge light water. Village basic basic light water stone dig for forest deep advanced spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 7
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

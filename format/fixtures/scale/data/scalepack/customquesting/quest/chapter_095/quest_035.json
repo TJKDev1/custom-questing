@@ -1,0 +1,28 @@
+{
+  "title": "Smelt farm",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_095/quest_029"
+  ],
+  "description": "Basic gold tower farm crystal trade for upgrade. Fire crop wind nether dig wind forest seed village forest iron rune. Breed tame storage fish animal craft light. Explore explore the tower automate river basic river animal forest craft tame breed build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

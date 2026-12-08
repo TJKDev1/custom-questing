@@ -1,0 +1,29 @@
+{
+  "title": "Dark of smelt ancient",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_173/quest_030"
+  ],
+  "visibility": "hidden",
+  "description": "Ancient advanced wind animal machine upgrade plant breed enchant end portal crop craft. End advanced engine smelt craft river forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 7
+    }
+  ]
+}

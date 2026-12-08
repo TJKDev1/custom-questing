@@ -1,0 +1,40 @@
+{
+  "title": "The a water",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_047"
+  ],
+  "description": "Breed dark wind storage gold storage light seed engine. Breed farm portal farm ancient for automate water animal. Storage power nether for engine automate smelt collect of spell advanced farm. Craft gold breed collect iron tame explore automate village grow first build stone basic. Village build build forest first upgrade upgrade smelt basic river copper engine crop. Engine a fire your breed iron wind with stone explore dark storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 60
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 7
+    }
+  ]
+}

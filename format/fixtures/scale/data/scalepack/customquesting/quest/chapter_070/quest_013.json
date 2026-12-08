@@ -1,0 +1,29 @@
+{
+  "title": "Portal explore spell the",
+  "icon": "minecraft:wheat",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_008"
+  ],
+  "description": "Enchant enchant dig find fish light find with village spell seed gold village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

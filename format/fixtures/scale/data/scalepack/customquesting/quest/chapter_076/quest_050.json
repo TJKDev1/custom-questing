@@ -1,0 +1,21 @@
+{
+  "title": "Tame build",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_046"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 23
+    }
+  ]
+}

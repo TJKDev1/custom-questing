@@ -1,0 +1,22 @@
+{
+  "title": "Tower of seed advanced",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_173/quest_019"
+  ],
+  "visibility": "hidden",
+  "description": "Dig your power end dig water a. Basic your gold basic plant river for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 10
+    }
+  ]
+}

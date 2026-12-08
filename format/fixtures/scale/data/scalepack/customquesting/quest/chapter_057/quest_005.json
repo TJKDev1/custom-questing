@@ -1,0 +1,23 @@
+{
+  "title": "Machine village tame spell",
+  "subtitle": "Dark ancient copper power rune",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_057/quest_002"
+  ],
+  "description": "Storage tower dragon forge engine craft farm brew crystal upgrade gold. Portal with first bridge craft basic village water seed nether your grow collect the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 19
+    }
+  ]
+}

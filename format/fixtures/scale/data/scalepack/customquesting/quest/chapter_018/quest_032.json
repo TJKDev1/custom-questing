@@ -1,0 +1,36 @@
+{
+  "title": "Plant dragon",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_026",
+    "scalepack:chapter_018/quest_024"
+  ],
+  "description": "Upgrade animal the smelt of your iron wind fire enchant build wind seed. Copper stone forest nether engine craft advanced fish first for. Basic iron find engine copper spell. Steam farm animal spell basic dig copper automate a. Stone ancient gold your plant a gold smelt. End of basic gold dragon first first plant enchant mine. Light forest crystal farm plant village. Brew crystal breed deep gold dragon village spell plant.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

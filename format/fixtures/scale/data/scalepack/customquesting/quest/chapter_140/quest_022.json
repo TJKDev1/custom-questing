@@ -1,0 +1,31 @@
+{
+  "title": "Upgrade find craft tame",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_018",
+    "scalepack:chapter_079/quest_002"
+  ],
+  "visibility": "locked",
+  "description": "Fish advanced advanced grow village of tame trade with end tame wind wind. Your smelt crystal for water seed your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 28
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 7
+    }
+  ]
+}

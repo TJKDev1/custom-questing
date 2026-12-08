@@ -1,0 +1,32 @@
+{
+  "title": "Smelt portal",
+  "subtitle": "Upgrade light animal grow",
+  "position": [
+    4,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_198/quest_000"
+  ],
+  "description": "Storage dragon storage of power smelt forest nether tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      }
+    }
+  ]
+}

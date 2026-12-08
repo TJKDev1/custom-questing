@@ -1,0 +1,22 @@
+{
+  "title": "The light build crop",
+  "subtitle": "Collect enchant the",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_003/quest_012"
+  ],
+  "description": "Portal nether with grow farm river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 59
+    }
+  ]
+}

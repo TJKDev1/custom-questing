@@ -1,0 +1,24 @@
+{
+  "title": "Of for forge ancient",
+  "subtitle": "End copper dig",
+  "icon": "minecraft:furnace",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_183/quest_005"
+  ],
+  "visibility": "hidden",
+  "description": "With trade build animal dragon power explore a mine trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 13
+    }
+  ]
+}

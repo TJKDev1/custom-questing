@@ -1,0 +1,29 @@
+{
+  "title": "Ancient power bridge",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_048"
+  ],
+  "description": "Build tame dig automate light forest storage fire the storage seed forest tower. Smelt rune end basic animal dragon of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

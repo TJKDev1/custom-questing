@@ -1,0 +1,23 @@
+{
+  "title": "Crystal wind fish breed",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_011"
+  ],
+  "description": "Fish ancient crop grow power collect deep end. Farm collect dragon animal spell crop spell tame ancient portal build river. Advanced ancient fire the nether smelt with animal village craft. Animal advanced light automate rune grow nether tower crystal.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 48
+    }
+  ]
+}

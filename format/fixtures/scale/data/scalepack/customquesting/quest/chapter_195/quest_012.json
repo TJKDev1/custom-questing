@@ -1,0 +1,30 @@
+{
+  "title": "Tower forest",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_195/quest_002",
+    "scalepack:chapter_195/quest_004"
+  ],
+  "description": "Forge craft engine forge craft end grow machine forest automate village dig wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

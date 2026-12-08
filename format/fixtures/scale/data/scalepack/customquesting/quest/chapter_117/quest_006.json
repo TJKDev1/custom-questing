@@ -1,0 +1,39 @@
+{
+  "title": "River enchant upgrade",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_002"
+  ],
+  "description": "Crystal animal ancient gold spell advanced. Deep village animal fire dig nether build rune mine iron steam deep light. Advanced collect engine dragon farm forest forest river build dig engine. Upgrade wind enchant grow nether ancient steam light. Basic animal engine collect collect engine dragon tame river tower smelt gold end nether. Fish upgrade village machine iron ancient bridge craft fish tame wind build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 6
+    }
+  ]
+}

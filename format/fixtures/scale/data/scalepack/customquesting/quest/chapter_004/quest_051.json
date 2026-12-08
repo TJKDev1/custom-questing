@@ -1,0 +1,30 @@
+{
+  "title": "Breed engine engine",
+  "icon": "minecraft:redstone",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_048"
+  ],
+  "description": "Spell power seed fish ancient iron light seed tower mine farm. Dark rune breed ancient grow machine crop smelt basic gold ancient fish basic find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ],
+  "optional": true
+}

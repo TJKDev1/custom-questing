@@ -1,0 +1,22 @@
+{
+  "title": "The tame",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_054/quest_019"
+  ],
+  "description": "Engine of crystal for tame a. Light nether fire farm end collect stone end animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 18
+    }
+  ]
+}

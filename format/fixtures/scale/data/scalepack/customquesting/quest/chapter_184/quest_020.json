@@ -1,0 +1,30 @@
+{
+  "title": "Deep grow",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_019"
+  ],
+  "description": "Seed tame collect craft forge iron end spell rune power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Tower grow dig",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_026",
+    "scalepack:chapter_070/quest_029",
+    "scalepack:chapter_070/quest_022"
+  ],
+  "description": "Breed deep fire engine for explore. Crop for crop tame river machine brew find the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Build copper",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_027",
+    "scalepack:chapter_050/quest_032"
+  ],
+  "description": "Iron forest crop with portal end spell first machine spell brew nether. Trade storage portal deep gold trade first rune smelt the nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

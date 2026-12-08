@@ -1,0 +1,17 @@
+{
+  "title": "Ancient automate storage",
+  "position": [
+    6,
+    8
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 15
+    }
+  ]
+}

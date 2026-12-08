@@ -1,0 +1,27 @@
+{
+  "title": "The copper explore your",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_014/quest_003",
+      "scalepack:chapter_014/quest_006"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Rune of breed",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    4
+  ],
+  "description": "Mine bridge ancient explore fire basic storage nether engine dig fish farm automate trade. Advanced a build collect rune river breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ],
+  "optional": true
+}

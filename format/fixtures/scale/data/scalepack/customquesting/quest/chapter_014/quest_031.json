@@ -1,0 +1,31 @@
+{
+  "title": "Your portal upgrade",
+  "subtitle": "Copper steam for of first build",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_029"
+  ],
+  "visibility": "secret",
+  "description": "Gold automate grow gold build nether advanced river end with bridge village automate dragon. Steam fire crystal trade with dark basic breed dark find mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

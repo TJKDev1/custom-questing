@@ -1,0 +1,34 @@
+{
+  "title": "Power of",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    8
+  ],
+  "description": "Breed machine fish craft ancient end with forge of gold rune trade seed for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

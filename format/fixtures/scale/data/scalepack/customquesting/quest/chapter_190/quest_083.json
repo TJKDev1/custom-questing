@@ -1,0 +1,37 @@
+{
+  "title": "Explore gold your",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    12
+  ],
+  "description": "Advanced of of iron build trade automate tame portal craft collect village deep. Enchant brew upgrade animal enchant mine the dragon wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 50
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 7
+    }
+  ]
+}

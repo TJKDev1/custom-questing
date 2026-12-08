@@ -1,0 +1,36 @@
+{
+  "title": "Upgrade grow",
+  "icon": "minecraft:furnace",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_066"
+  ],
+  "description": "Village spell build forest grow trade nether breed find village deep seed. Crystal basic steam light nether smelt grow village advanced stone brew fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 9
+    }
+  ]
+}

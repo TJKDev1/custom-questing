@@ -1,0 +1,22 @@
+{
+  "title": "Advanced steam spell storage",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_157/quest_028",
+    "scalepack:chapter_157/quest_030"
+  ],
+  "description": "Seed find explore crop end gold fish portal deep bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 3
+    }
+  ]
+}

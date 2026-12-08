@@ -1,0 +1,29 @@
+{
+  "title": "Breed build animal",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_003/quest_031"
+  ],
+  "description": "Mine forest engine end rune smelt farm a trade water a with bridge for. Bridge power with wind bridge mine smelt dig trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

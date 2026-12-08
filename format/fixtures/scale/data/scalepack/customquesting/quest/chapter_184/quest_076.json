@@ -1,0 +1,36 @@
+{
+  "title": "Tame explore forge ancient",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_072"
+  ],
+  "description": "Forest dig dark grow dark dig end machine upgrade animal seed. Explore plant ancient automate gold collect first basic for for. Seed copper crop crop trade wind crop portal forge. Brew copper advanced brew advanced plant light engine water end dig forge. Crop crystal a deep rune dragon brew. Find power deep bridge first rune nether animal spell fish tower find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 14
+    }
+  ]
+}

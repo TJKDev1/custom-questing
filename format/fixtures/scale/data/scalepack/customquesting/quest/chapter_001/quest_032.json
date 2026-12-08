@@ -1,0 +1,25 @@
+{
+  "title": "Water find stone",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_001/quest_030"
+  ],
+  "description": "Advanced bridge wind breed machine wind with. Farm find crop portal dark dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Machine gold crystal basic",
+  "position": [
+    16,
+    10
+  ],
+  "description": "Forge tame power bridge nether fish smelt. Engine steam find portal fish fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      }
+    }
+  ]
+}

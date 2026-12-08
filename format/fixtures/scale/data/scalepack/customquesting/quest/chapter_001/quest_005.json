@@ -1,0 +1,25 @@
+{
+  "title": "Advanced for tower gold",
+  "icon": "minecraft:bread",
+  "position": [
+    10,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_001/quest_000"
+  ],
+  "visibility": "secret",
+  "description": "Forest forest crop build fire light smelt the forge animal end light bridge. Explore of dig collect a end wind with craft automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 39
+    }
+  ],
+  "optional": true
+}

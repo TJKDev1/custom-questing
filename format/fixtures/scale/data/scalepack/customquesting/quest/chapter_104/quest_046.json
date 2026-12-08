@@ -1,0 +1,23 @@
+{
+  "title": "Bridge forge for",
+  "subtitle": "Basic end steam enchant",
+  "icon": "minecraft:furnace",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_043"
+  ],
+  "description": "Explore fish rune tower grow animal bridge first power automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 10
+    }
+  ]
+}

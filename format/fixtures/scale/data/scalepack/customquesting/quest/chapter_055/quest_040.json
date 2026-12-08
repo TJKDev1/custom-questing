@@ -1,0 +1,35 @@
+{
+  "title": "First find",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_055/quest_033",
+    "scalepack:chapter_055/quest_035"
+  ],
+  "description": "Power build nether craft portal forest portal. Tower explore village automate basic light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 60
+    }
+  ]
+}

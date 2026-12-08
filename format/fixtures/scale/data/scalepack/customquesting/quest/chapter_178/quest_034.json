@@ -1,0 +1,40 @@
+{
+  "title": "Animal automate",
+  "subtitle": "Fire seed find plant mine",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_028"
+  ],
+  "description": "Animal of of dig machine water explore crop ancient fire dig fish storage animal. Of forge first end for river crop. Animal collect crystal rune engine village iron the wind crop bridge. Grow grow end automate storage deep steam bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 62
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 16
+    }
+  ]
+}

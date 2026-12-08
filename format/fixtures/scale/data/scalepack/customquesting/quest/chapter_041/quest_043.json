@@ -1,0 +1,32 @@
+{
+  "title": "Tower engine explore build",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_041/quest_039"
+  ],
+  "description": "End trade animal storage crystal storage tame end portal storage animal the steam. Tame crop craft power your power build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 10
+    }
+  ]
+}

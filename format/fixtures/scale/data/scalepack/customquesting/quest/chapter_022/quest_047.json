@@ -1,0 +1,33 @@
+{
+  "title": "Crop iron smelt deep",
+  "subtitle": "Bridge animal breed",
+  "position": [
+    22,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_022/quest_043"
+  ],
+  "description": "Wind end dragon portal tame with fire dragon ancient your tower tame gold. A smelt automate explore upgrade a the end dig deep advanced first. First animal forest forest trade gold steam storage light. Mine brew find steam breed steam. Upgrade gold farm upgrade collect stone mine enchant. Wind stone water nether trade portal. Nether with find for deep dig enchant gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 9
+    }
+  ]
+}

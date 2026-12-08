@@ -1,0 +1,29 @@
+{
+  "title": "Automate advanced dragon spell",
+  "subtitle": "The for portal mine light",
+  "icon": "minecraft:glass",
+  "dependencies": [
+    "scalepack:chapter_064/quest_082"
+  ],
+  "description": "Iron a nether grow engine storage farm collect iron wind. A trade light grow of grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 12
+    }
+  ]
+}

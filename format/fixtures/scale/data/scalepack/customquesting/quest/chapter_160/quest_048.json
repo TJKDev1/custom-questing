@@ -1,0 +1,42 @@
+{
+  "title": "Nether spell spell nether",
+  "icon": "minecraft:wheat",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_045",
+    "scalepack:chapter_160/quest_046",
+    "scalepack:chapter_109/quest_013"
+  ],
+  "description": "Spell farm mine portal bridge craft dig. Advanced wind deep forge steam rune ancient stone brew first brew animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 21
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 4
+    }
+  ]
+}

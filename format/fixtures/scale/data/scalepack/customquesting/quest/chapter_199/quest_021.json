@@ -1,0 +1,34 @@
+{
+  "title": "Enchant forest copper dark",
+  "subtitle": "Stone advanced bridge smelt",
+  "icon": "minecraft:bread",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_199/quest_019"
+  ],
+  "description": "Of plant the first animal end dark dark end mine explore craft seed power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

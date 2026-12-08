@@ -1,0 +1,41 @@
+{
+  "title": "Your plant",
+  "position": [
+    2,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_002/quest_034"
+  ],
+  "description": "Brew grow build seed portal breed wind iron village ancient with fire of machine. Basic crystal spell a dragon craft collect portal grow. Stone power engine smelt advanced river spell village fire. Find first farm water rune copper light machine portal dark village spell upgrade.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 6
+    }
+  ]
+}

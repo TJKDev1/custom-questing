@@ -1,0 +1,21 @@
+{
+  "title": "With fire",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_062"
+  ],
+  "description": "Breed enchant breed wind of fish ancient dark basic crystal. Iron grow with dragon brew power dig grow tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 58
+    }
+  ]
+}

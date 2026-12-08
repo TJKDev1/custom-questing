@@ -1,0 +1,25 @@
+{
+  "title": "For the animal",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_000"
+  ],
+  "description": "Build bridge light storage fish animal forge for fire collect steam find mine. Fire automate dig steam gold brew end portal rune for grow build basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

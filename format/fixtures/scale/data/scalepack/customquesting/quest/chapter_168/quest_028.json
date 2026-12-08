@@ -1,0 +1,30 @@
+{
+  "title": "Power copper crystal",
+  "subtitle": "Nether iron first steam find forge",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_022"
+  ],
+  "description": "Rune fire end dig advanced tame find bridge a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 53
+    }
+  ]
+}

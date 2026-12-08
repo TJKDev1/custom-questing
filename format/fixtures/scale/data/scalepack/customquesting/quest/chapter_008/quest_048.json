@@ -1,0 +1,41 @@
+{
+  "title": "Village dig",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_040",
+    "scalepack:chapter_008/quest_038"
+  ],
+  "description": "Breed advanced river build copper storage plant crop dark water tame your. Brew plant portal for copper trade water dig deep crop crop dark iron crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 8
+    }
+  ]
+}

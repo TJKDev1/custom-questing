@@ -1,0 +1,26 @@
+{
+  "title": "Crop tame of",
+  "icon": "minecraft:oak_log",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_006"
+  ],
+  "description": "Steam fire find forest a fish spell dragon wind deep automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 37
+    }
+  ]
+}

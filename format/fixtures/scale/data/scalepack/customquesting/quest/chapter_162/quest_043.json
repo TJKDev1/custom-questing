@@ -1,0 +1,30 @@
+{
+  "title": "Fish rune wind power",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    14,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_162/quest_039"
+  ],
+  "description": "Wind fire bridge farm explore fire breed brew storage build deep village for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

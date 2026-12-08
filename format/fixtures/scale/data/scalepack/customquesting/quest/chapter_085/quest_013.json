@@ -1,0 +1,32 @@
+{
+  "title": "Tame smelt fish",
+  "icon": "minecraft:bread",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_012"
+  ],
+  "description": "Engine water wind brew smelt dig portal fire crystal basic bridge machine. Portal explore build breed nether light tower upgrade upgrade with find stone copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 13
+    }
+  ]
+}

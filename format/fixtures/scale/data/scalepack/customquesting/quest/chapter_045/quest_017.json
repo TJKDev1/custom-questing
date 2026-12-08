@@ -1,0 +1,23 @@
+{
+  "title": "Water crop",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_045/quest_014"
+  ],
+  "visibility": "locked",
+  "description": "Storage machine gold iron with animal rune enchant build dragon dark trade. Smelt gold rune advanced light portal the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 14
+    }
+  ]
+}

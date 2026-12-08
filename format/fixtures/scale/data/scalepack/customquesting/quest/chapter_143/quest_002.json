@@ -1,0 +1,23 @@
+{
+  "title": "Forge grow end build",
+  "icon": "minecraft:oak_log",
+  "position": [
+    4,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_143/quest_001"
+  ],
+  "description": "Engine copper deep seed forge plant a. River power end collect farm first tower copper grow seed spell copper the craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 17
+    }
+  ]
+}

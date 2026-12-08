@@ -1,0 +1,40 @@
+{
+  "title": "Steam smelt gold wind",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_012",
+    "scalepack:chapter_168/quest_004",
+    "scalepack:chapter_168/quest_008",
+    "scalepack:chapter_027/quest_005"
+  ],
+  "description": "Collect water brew rune machine crop forest find river craft dark explore trade rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

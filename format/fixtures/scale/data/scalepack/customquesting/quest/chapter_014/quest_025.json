@@ -1,0 +1,33 @@
+{
+  "title": "Village fish storage water",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_022"
+  ],
+  "description": "Dig rune portal fish village dig dragon dragon machine enchant the. Trade rune steam explore collect automate steam build breed copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

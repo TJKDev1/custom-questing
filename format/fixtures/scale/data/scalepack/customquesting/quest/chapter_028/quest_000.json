@@ -1,0 +1,28 @@
+{
+  "title": "Basic ancient brew deep",
+  "icon": "minecraft:ender_pearl",
+  "dependencies": [
+    "scalepack:chapter_027/quest_013"
+  ],
+  "description": "Ancient collect craft engine water dig crystal a animal gold with forest. Light tower seed crystal seed dragon gold build automate find engine tame crop. Deep a engine explore find mine fish gold craft nether dig. Enchant portal ancient steam engine fire bridge find grow steam fire wind. Bridge water tower automate deep engine. Seed tower forge fire copper craft copper basic storage stone. Build seed first dark nether of dragon smelt upgrade deep rune power village. Farm gold forge tower end plant steam forge copper bridge storage dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 10
+    }
+  ]
+}

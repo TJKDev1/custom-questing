@@ -1,0 +1,28 @@
+{
+  "title": "Gold mine fish ancient",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_052"
+  ],
+  "description": "Craft deep spell deep basic of explore engine deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 5
+    }
+  ]
+}

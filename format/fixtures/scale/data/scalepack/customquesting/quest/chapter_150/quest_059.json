@@ -1,0 +1,21 @@
+{
+  "title": "For crystal forge",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_054"
+  ],
+  "description": "Find enchant rune automate enchant build gold gold crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 18
+    }
+  ]
+}

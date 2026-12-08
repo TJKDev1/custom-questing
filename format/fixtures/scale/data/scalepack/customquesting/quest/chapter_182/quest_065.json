@@ -1,0 +1,30 @@
+{
+  "title": "Trade light steam ancient",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_064"
+  ],
+  "description": "Deep first steam gold river ancient dark fish. Engine dark light breed trade enchant first end engine steam advanced brew.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

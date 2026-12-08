@@ -1,0 +1,20 @@
+{
+  "title": "Dig dragon fish",
+  "subtitle": "Crop copper dark breed smelt",
+  "icon": "minecraft:furnace",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_010"
+  ],
+  "visibility": "secret",
+  "description": "Enchant engine upgrade machine rune machine ancient copper plant grow crop dark. Village upgrade crop portal dig iron mine forge with crystal village automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Animal dig mine",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_067",
+    "scalepack:chapter_138/quest_064",
+    "scalepack:chapter_138/quest_065"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

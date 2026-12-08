@@ -1,0 +1,34 @@
+{
+  "title": "Dig wind farm collect",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_015",
+    "scalepack:chapter_192/quest_013",
+    "scalepack:chapter_192/quest_017"
+  ],
+  "description": "Storage steam deep your crop seed spell with smelt tower upgrade fish. Of village stone advanced smelt smelt river steam.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 9
+    }
+  ]
+}

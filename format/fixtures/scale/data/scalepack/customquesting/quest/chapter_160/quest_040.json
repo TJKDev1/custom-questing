@@ -1,0 +1,33 @@
+{
+  "title": "Machine your upgrade of",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_160/quest_039"
+  ],
+  "description": "Storage brew smelt a stone steam light tame upgrade a explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 10
+    }
+  ]
+}

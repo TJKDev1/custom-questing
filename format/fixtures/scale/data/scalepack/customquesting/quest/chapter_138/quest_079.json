@@ -1,0 +1,22 @@
+{
+  "title": "Village machine iron",
+  "icon": "minecraft:bread",
+  "position": [
+    14,
+    12
+  ],
+  "description": "Village dragon with spell forest basic forge dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

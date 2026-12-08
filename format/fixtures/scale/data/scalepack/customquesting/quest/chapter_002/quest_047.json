@@ -1,0 +1,23 @@
+{
+  "title": "Dark mine first copper",
+  "icon": "minecraft:obsidian",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_045",
+    "scalepack:chapter_002/quest_040",
+    "scalepack:chapter_001/quest_015"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 40
+    }
+  ]
+}

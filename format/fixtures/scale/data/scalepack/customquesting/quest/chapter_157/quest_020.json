@@ -1,0 +1,30 @@
+{
+  "title": "Power ancient the basic",
+  "icon": "minecraft:bread",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_157/quest_016"
+  ],
+  "visibility": "hidden",
+  "description": "Tame your stone nether plant nether crop collect stone dark dragon machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "A deep",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_004"
+  ],
+  "description": "Build wind dragon your breed advanced tower find. Tame wind wind upgrade wind ancient dragon basic spell crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

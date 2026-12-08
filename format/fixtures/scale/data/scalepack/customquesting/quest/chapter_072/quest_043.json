@@ -1,0 +1,21 @@
+{
+  "title": "Gold tower grow fish",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_038"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 44
+    }
+  ]
+}

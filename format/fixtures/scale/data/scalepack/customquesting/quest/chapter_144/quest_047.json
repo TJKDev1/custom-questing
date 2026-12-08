@@ -1,0 +1,29 @@
+{
+  "title": "Dig end dark",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    22,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_144/quest_043"
+  ],
+  "description": "Fish wind the end of build brew river end build brew dragon nether mine. Portal village smelt tame enchant stone a tame upgrade enchant first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Collect advanced portal deep",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_063/quest_032",
+    "scalepack:chapter_063/quest_030"
+  ],
+  "description": "Find collect fish crop stone upgrade. Gold build river dig collect ancient seed river village portal tower. Power brew your with enchant light collect storage tame nether farm basic stone. Forest spell spell spell dragon advanced plant with dig a upgrade. Dragon breed dig bridge find advanced crystal craft river copper mine copper portal nether. Steam animal copper fish ancient of ancient explore mine brew craft dragon ancient tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

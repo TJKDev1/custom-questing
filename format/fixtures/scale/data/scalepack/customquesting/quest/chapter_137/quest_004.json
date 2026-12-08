@@ -1,0 +1,42 @@
+{
+  "title": "Water forest",
+  "subtitle": "Explore nether smelt craft copper",
+  "icon": "minecraft:redstone",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_137/quest_000",
+      "scalepack:chapter_137/quest_002"
+    ]
+  },
+  "description": "Of gold stone dig first storage animal forest explore spell collect river explore crystal. End farm dark river with tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

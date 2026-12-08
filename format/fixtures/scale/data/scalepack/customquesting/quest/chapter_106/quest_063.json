@@ -1,0 +1,27 @@
+{
+  "title": "Fire end power",
+  "subtitle": "Steam crystal wind of dig",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_060"
+  ],
+  "visibility": "secret",
+  "description": "River ancient the plant for tower forest farm tower brew. Gold storage village village dragon farm explore wind nether water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

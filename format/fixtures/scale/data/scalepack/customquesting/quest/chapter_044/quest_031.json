@@ -1,0 +1,31 @@
+{
+  "title": "Trade gold portal",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_026"
+  ],
+  "description": "A dark find engine breed tower first steam your animal power fish stone a. Village forest water mine grow plant. Rune crop steam grow dig fire for light your basic a seed your. The the trade with power dragon find deep river spell dragon forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 8
+    }
+  ]
+}

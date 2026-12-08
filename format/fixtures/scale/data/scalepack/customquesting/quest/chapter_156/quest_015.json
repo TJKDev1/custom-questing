@@ -1,0 +1,15 @@
+{
+  "title": "Enchant a",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    2
+  ],
+  "description": "Crop collect dark seed automate for animal fire fish forge the explore the. Mine steam your river forest farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

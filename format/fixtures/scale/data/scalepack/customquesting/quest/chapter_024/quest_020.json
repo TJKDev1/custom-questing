@@ -1,0 +1,32 @@
+{
+  "title": "Basic iron",
+  "icon": "minecraft:bread",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_016"
+  ],
+  "description": "Bridge tame ancient copper animal explore animal tame gold water end automate. Forest dig light crop steam forest tame for breed portal craft breed. A basic engine tame trade end tower bridge upgrade grow upgrade iron. Crystal animal fire upgrade tower portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 11
+    }
+  ]
+}

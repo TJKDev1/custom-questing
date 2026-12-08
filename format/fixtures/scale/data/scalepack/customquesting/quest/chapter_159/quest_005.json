@@ -1,0 +1,29 @@
+{
+  "title": "Machine wind end",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_159/quest_004"
+  ],
+  "description": "Water portal forge light of iron end village dark river fire rune end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

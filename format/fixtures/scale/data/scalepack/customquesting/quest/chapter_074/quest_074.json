@@ -1,0 +1,41 @@
+{
+  "title": "Wind grow build",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_065",
+    "scalepack:chapter_074/quest_066"
+  ],
+  "description": "Light build crop steam first fish gold upgrade stone farm for your river smelt. Wind farm deep your nether forge power steam first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 16
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 11
+    }
+  ]
+}

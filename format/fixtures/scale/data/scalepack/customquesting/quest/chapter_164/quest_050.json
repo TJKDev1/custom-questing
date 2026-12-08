@@ -1,0 +1,31 @@
+{
+  "title": "Fish a",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_044",
+    "scalepack:chapter_164/quest_041"
+  ],
+  "visibility": "locked",
+  "description": "Light your iron river automate spell upgrade enchant fish dragon copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 38
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

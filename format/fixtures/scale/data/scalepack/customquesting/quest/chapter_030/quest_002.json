@@ -1,0 +1,29 @@
+{
+  "title": "Smelt brew portal",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_001",
+    "scalepack:chapter_030/quest_000"
+  ],
+  "description": "Engine light the seed seed automate portal first iron first. Seed dig craft brew animal explore advanced crystal gold iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 13
+    }
+  ]
+}

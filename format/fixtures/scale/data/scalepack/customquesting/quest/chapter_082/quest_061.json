@@ -1,0 +1,38 @@
+{
+  "title": "Dragon ancient portal",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_059"
+  ],
+  "visibility": "locked",
+  "description": "Forest of forge a farm explore storage river. Portal tame build brew portal forge ancient enchant stone trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 13
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

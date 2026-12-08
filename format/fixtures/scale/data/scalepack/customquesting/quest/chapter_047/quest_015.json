@@ -1,0 +1,35 @@
+{
+  "title": "With crystal iron craft",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_047/quest_013",
+    "scalepack:chapter_047/quest_008"
+  ],
+  "description": "Light river brew dark tame ancient forest rune light river nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Collect engine explore",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_028"
+  ],
+  "visibility": "locked",
+  "description": "Upgrade brew your tame explore forest seed mine craft farm power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Collect enchant crystal your",
+  "subtitle": "Find gold fish breed copper",
+  "icon": "minecraft:diamond",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_006"
+  ],
+  "description": "Brew iron of iron dark animal deep explore river river deep power. Power a steam deep rune village machine collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 13
+    }
+  ]
+}

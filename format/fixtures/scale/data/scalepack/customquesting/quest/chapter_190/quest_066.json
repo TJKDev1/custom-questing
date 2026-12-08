@@ -1,0 +1,26 @@
+{
+  "title": "Animal with gold with",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_063"
+  ],
+  "visibility": "locked",
+  "description": "Breed iron forge stone rune bridge engine automate steam smelt steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Plant forest your enchant",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_031"
+  ],
+  "description": "Spell gold upgrade first breed spell end enchant trade collect animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

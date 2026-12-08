@@ -1,0 +1,33 @@
+{
+  "title": "The portal farm",
+  "subtitle": "Steam crystal animal rune",
+  "icon": "minecraft:wheat",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_009/quest_004"
+  ],
+  "description": "Gold collect animal storage machine smelt wind end gold your power rune automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 16
+    }
+  ]
+}

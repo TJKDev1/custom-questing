@@ -1,0 +1,26 @@
+{
+  "title": "Water basic tame explore",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_004",
+    "scalepack:chapter_116/quest_003",
+    "scalepack:chapter_116/quest_009"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

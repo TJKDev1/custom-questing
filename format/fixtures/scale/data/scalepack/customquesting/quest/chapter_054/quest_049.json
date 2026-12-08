@@ -1,0 +1,21 @@
+{
+  "title": "Forest with grow first",
+  "icon": "minecraft:obsidian",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_054/quest_041",
+    "scalepack:chapter_054/quest_044"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      }
+    }
+  ]
+}

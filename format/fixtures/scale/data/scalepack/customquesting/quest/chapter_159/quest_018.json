@@ -1,0 +1,25 @@
+{
+  "title": "Power stone tower",
+  "subtitle": "Trade trade gold",
+  "icon": "minecraft:glass",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_159/quest_014",
+    "scalepack:chapter_126/quest_057"
+  ],
+  "visibility": "locked",
+  "description": "Tame trade nether brew plant ancient portal ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 13
+    }
+  ]
+}

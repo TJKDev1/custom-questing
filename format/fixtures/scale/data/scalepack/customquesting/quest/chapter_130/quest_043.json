@@ -1,0 +1,33 @@
+{
+  "title": "Grow deep",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_130/quest_033",
+    "scalepack:chapter_130/quest_040",
+    "scalepack:chapter_130/quest_036"
+  ],
+  "description": "Light a with crop trade collect spell for nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 10
+    }
+  ]
+}

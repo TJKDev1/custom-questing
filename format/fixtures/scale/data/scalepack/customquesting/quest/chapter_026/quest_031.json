@@ -1,0 +1,36 @@
+{
+  "title": "Dragon power",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_026/quest_030",
+      "scalepack:chapter_026/quest_023",
+      "scalepack:chapter_026/quest_027"
+    ]
+  },
+  "description": "Grow copper steam craft wind iron with farm. Fish craft dragon nether crop bridge for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 7
+    }
+  ]
+}

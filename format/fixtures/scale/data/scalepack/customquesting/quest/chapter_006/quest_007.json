@@ -1,0 +1,30 @@
+{
+  "title": "Water crop",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_003"
+  ],
+  "description": "Plant trade dark portal tame nether wind breed water plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 24
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 19
+    }
+  ]
+}

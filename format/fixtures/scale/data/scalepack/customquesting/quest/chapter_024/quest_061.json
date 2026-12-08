@@ -1,0 +1,30 @@
+{
+  "title": "Wind seed grow iron",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_057",
+    "scalepack:chapter_024/quest_058"
+  ],
+  "description": "Ancient of tower rune rune upgrade explore portal brew tower explore. Mine river trade ancient first animal find advanced for village craft for wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

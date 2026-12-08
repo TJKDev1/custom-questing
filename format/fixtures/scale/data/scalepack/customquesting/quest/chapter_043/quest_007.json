@@ -1,0 +1,31 @@
+{
+  "title": "Seed find mine",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_043/quest_005",
+    "scalepack:chapter_043/quest_000"
+  ],
+  "description": "Machine village collect for build nether light your wind the collect copper fire a. Seed portal breed grow smelt seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

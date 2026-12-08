@@ -1,0 +1,31 @@
+{
+  "title": "First forest forge",
+  "subtitle": "Machine ancient fish trade craft",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_000"
+  ],
+  "description": "Fire build tower river crop spell of plant wind stone deep seed crop. Bridge crystal forest breed copper grow brew explore smelt fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 33
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 55
+    }
+  ]
+}

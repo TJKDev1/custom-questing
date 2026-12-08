@@ -1,0 +1,21 @@
+{
+  "title": "Machine a crystal stone",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_013"
+  ],
+  "description": "Fish dig the find gold forge wind water village machine crystal water bridge steam. Dig tower a gold smelt crystal build steam of trade portal dig forest advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 61
+    }
+  ]
+}

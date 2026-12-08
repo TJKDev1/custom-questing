@@ -1,0 +1,26 @@
+{
+  "title": "Iron tower",
+  "subtitle": "Fire smelt rune river",
+  "icon": "minecraft:book",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_064"
+  ],
+  "description": "Steam rune wind for copper engine. Upgrade forest light find deep storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

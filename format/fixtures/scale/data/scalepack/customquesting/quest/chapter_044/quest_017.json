@@ -1,0 +1,31 @@
+{
+  "title": "First advanced tower rune",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_008",
+    "scalepack:chapter_044/quest_014",
+    "scalepack:chapter_044/quest_011"
+  ],
+  "description": "Engine trade forest build wind collect mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

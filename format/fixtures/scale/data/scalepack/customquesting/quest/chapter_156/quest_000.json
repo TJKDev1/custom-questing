@@ -1,0 +1,27 @@
+{
+  "title": "Crystal first",
+  "subtitle": "Stone gold with for",
+  "icon": "minecraft:blaze_rod",
+  "description": "Animal the bridge a wind crop deep collect the mine brew of storage. Craft explore portal end spell plant light water the basic rune grow bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 13
+    }
+  ]
+}

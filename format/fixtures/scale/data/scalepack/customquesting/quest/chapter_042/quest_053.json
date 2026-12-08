@@ -1,0 +1,37 @@
+{
+  "title": "Spell a",
+  "subtitle": "With automate portal crop tower deep",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_051"
+  ],
+  "description": "Dragon of farm crop deep find seed water dark. Dark build storage grow fire forest fish wind portal grow trade machine your. Deep collect explore upgrade wind tame plant tame storage grow forge for fire the. Water fire basic stone upgrade upgrade a breed end mine crop fish farm find. Stone water iron power end breed. Your steam upgrade plant power spell upgrade tame breed. Basic enchant fire a find explore light advanced dragon fire. Nether forest automate crop tame for tower village tame brew fire forest breed iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 45
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

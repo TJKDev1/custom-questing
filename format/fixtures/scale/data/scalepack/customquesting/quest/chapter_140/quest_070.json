@@ -1,0 +1,39 @@
+{
+  "title": "Basic crop",
+  "subtitle": "End build stone craft wind",
+  "icon": "minecraft:oak_log",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_065"
+  ],
+  "description": "Smelt machine advanced craft breed smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 47
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 31
+    }
+  ]
+}

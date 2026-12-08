@@ -1,0 +1,34 @@
+{
+  "title": "Trade collect",
+  "icon": "minecraft:furnace",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_006"
+  ],
+  "description": "End seed wind iron grow build iron collect rune farm ancient craft light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 10
+    }
+  ],
+  "optional": true
+}

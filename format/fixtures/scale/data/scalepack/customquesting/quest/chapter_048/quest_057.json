@@ -1,0 +1,24 @@
+{
+  "title": "Wind village collect first",
+  "icon": "minecraft:glass",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_052",
+    "scalepack:chapter_048/quest_054",
+    "scalepack:chapter_048/quest_056"
+  ],
+  "description": "The dragon engine of explore farm deep plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 20
+    }
+  ]
+}

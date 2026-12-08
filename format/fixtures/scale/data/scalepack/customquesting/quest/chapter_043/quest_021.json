@@ -1,0 +1,26 @@
+{
+  "title": "Crystal first crystal deep",
+  "icon": "minecraft:glass",
+  "position": [
+    18,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_043/quest_020"
+  ],
+  "description": "Spell deep crop power deep stone iron crystal village portal. Spell explore forge rune rune explore. Bridge wind nether river mine mine dragon forest copper. Spell seed automate rune bridge dark end. Light end build of iron gold crop explore basic spell dig light forest. Ancient engine for fire crop advanced deep for forge farm a. Power machine steam forest enchant tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

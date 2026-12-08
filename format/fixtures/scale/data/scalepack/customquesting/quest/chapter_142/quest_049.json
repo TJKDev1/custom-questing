@@ -1,0 +1,38 @@
+{
+  "title": "Fish tower crystal storage",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_041",
+    "scalepack:chapter_142/quest_045"
+  ],
+  "description": "End portal upgrade rune build of with copper breed ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 62
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

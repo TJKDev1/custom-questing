@@ -1,0 +1,21 @@
+{
+  "title": "Dragon light fish crystal",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_062/quest_016"
+  ],
+  "description": "Craft fish of copper smelt fish. Power with advanced machine spell rune seed river build machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 11
+    }
+  ]
+}

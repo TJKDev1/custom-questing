@@ -1,0 +1,22 @@
+{
+  "title": "Build rune",
+  "icon": "minecraft:furnace",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_057/quest_017",
+    "scalepack:chapter_057/quest_014"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 23
+    }
+  ]
+}

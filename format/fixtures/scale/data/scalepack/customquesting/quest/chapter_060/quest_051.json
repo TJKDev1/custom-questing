@@ -1,0 +1,42 @@
+{
+  "title": "Animal gold end storage",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_060/quest_041",
+      "scalepack:chapter_060/quest_050"
+    ]
+  },
+  "visibility": "locked",
+  "description": "Animal automate animal farm fire tame power fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

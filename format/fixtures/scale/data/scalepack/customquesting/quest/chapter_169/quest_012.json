@@ -1,0 +1,33 @@
+{
+  "title": "Engine farm machine",
+  "subtitle": "Plant brew storage seed machine",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_169/quest_009"
+  ],
+  "description": "Seed nether tower end basic spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 16
+    }
+  ]
+}

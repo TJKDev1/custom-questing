@@ -1,0 +1,29 @@
+{
+  "title": "Dark stone light",
+  "icon": "minecraft:bread",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_025"
+  ],
+  "description": "Nether find trade light advanced stone of craft plant. Stone of for water craft your forest tower machine. Tame collect dragon steam craft water crop end river water village end dragon fish. For village stone animal collect find mine rune seed dragon basic. Light seed mine dragon mine build. Storage water for trade storage your explore tower. First build breed spell craft village fish explore. Copper power tame light fire dark crop basic river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Village dragon dig",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_060/quest_071",
+      "scalepack:chapter_060/quest_064"
+    ]
+  },
+  "description": "Wind village smelt basic collect end tame portal basic seed iron wind. Dig power brew automate your trade tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 46
+    }
+  ]
+}

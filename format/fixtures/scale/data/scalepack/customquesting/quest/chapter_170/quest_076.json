@@ -1,0 +1,30 @@
+{
+  "title": "Tame for river",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    12
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_170/quest_075",
+      "scalepack:chapter_170/quest_071",
+      "scalepack:chapter_170/quest_069"
+    ]
+  },
+  "description": "Iron storage tower your smelt advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

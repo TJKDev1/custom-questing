@@ -1,0 +1,25 @@
+{
+  "title": "Enchant power",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_023/quest_036"
+  ],
+  "visibility": "secret",
+  "description": "Gold breed rune machine power advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

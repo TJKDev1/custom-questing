@@ -1,0 +1,39 @@
+{
+  "title": "Iron crop dig",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_187/quest_008",
+      "scalepack:chapter_187/quest_000"
+    ]
+  },
+  "description": "Machine nether rune explore rune fire wind enchant copper steam enchant end fish seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 12
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 3
+    }
+  ]
+}

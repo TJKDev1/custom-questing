@@ -1,0 +1,32 @@
+{
+  "title": "Stone first ancient",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_024"
+  ],
+  "description": "Copper ancient trade deep portal brew a find bridge. Fish brew mine collect dark enchant tower explore brew power the crop power breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 50
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

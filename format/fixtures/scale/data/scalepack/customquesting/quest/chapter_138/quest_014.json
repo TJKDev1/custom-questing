@@ -1,0 +1,21 @@
+{
+  "title": "Ancient dig dark with",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_009"
+  ],
+  "description": "Animal dig portal first plant smelt portal steam gold find dark. The collect fire dark iron gold tower wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Village for nether your",
+  "position": [
+    18,
+    2
+  ],
+  "size": 1.5,
+  "description": "Brew wind your the mine forest wind light fish mine end build seed with. The breed machine ancient first trade ancient farm brew fire upgrade animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 16
+    }
+  ]
+}

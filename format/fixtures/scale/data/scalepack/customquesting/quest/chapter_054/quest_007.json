@@ -1,0 +1,22 @@
+{
+  "title": "Water smelt collect grow",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    0
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

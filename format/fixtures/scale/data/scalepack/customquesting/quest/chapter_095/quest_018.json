@@ -1,0 +1,32 @@
+{
+  "title": "Animal portal with",
+  "subtitle": "Brew dig dig bridge fish",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_095/quest_017"
+  ],
+  "description": "The seed nether seed your steam. End basic basic grow machine rune animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 11
+    }
+  ]
+}

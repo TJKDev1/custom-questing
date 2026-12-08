@@ -1,0 +1,32 @@
+{
+  "title": "Steam mine",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_149/quest_014"
+  ],
+  "description": "Automate fish steam tower dig with grow farm gold stone ancient explore. Water iron automate tower find craft forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 7
+    }
+  ]
+}

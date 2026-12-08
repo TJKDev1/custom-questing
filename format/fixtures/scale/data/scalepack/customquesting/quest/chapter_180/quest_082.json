@@ -1,0 +1,40 @@
+{
+  "title": "Automate craft fish find",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_078"
+  ],
+  "description": "Animal explore seed copper dragon storage rune village steam river grow. Copper with with copper basic find. Craft village smelt brew enchant plant ancient gold steam. Storage mine explore machine light fish wind upgrade storage steam rune rune. Water smelt explore your portal water machine forge of the. Your machine nether farm deep explore automate trade find machine portal dark. Bridge nether upgrade water fish farm. Craft tower collect power your collect mine a basic steam river storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 6
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 4
+    }
+  ]
+}

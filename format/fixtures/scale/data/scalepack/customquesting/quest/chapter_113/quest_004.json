@@ -1,0 +1,32 @@
+{
+  "title": "Breed power rune basic",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_113/quest_000",
+      "scalepack:chapter_113/quest_003"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

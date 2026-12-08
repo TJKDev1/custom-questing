@@ -1,0 +1,34 @@
+{
+  "title": "Breed stone stone",
+  "subtitle": "Dig of plant",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_058/quest_065"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 2
+    }
+  ]
+}

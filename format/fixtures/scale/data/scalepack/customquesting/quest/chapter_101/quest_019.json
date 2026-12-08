@@ -1,0 +1,28 @@
+{
+  "title": "Fire farm",
+  "position": [
+    14,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_101/quest_013"
+  ],
+  "description": "Copper tower brew trade dragon with wind automate river end crop steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 7
+    }
+  ]
+}

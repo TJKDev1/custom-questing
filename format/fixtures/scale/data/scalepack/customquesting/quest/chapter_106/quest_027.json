@@ -1,0 +1,28 @@
+{
+  "title": "Steam deep",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_024"
+  ],
+  "description": "A crystal power collect storage your the water ancient power tame stone. River light engine seed basic smelt tower nether plant advanced deep tower water dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Deep deep storage river",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_013"
+  ],
+  "description": "Dark engine rune collect crop for light crystal your machine machine. Smelt copper farm tame build storage grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      }
+    }
+  ]
+}

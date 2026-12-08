@@ -1,0 +1,32 @@
+{
+  "title": "Steam storage machine stone",
+  "subtitle": "Bridge tower of",
+  "icon": "minecraft:glass",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_112/quest_055",
+      "scalepack:chapter_107/quest_021"
+    ]
+  },
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 7
+    }
+  ]
+}

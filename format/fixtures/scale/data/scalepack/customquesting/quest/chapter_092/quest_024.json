@@ -1,0 +1,37 @@
+{
+  "title": "Dragon trade",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    4
+  ],
+  "description": "Advanced crop animal spell fish of brew tame upgrade mine dark wind storage with. Power find forest forge fish craft dragon the forge find copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 16
+    }
+  ]
+}

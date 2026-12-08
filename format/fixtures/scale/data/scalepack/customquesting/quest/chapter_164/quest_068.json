@@ -1,0 +1,32 @@
+{
+  "title": "Fire your",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_065"
+  ],
+  "description": "Find for bridge fish upgrade dragon tame gold storage first. Bridge advanced trade craft portal of explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 14
+    }
+  ]
+}

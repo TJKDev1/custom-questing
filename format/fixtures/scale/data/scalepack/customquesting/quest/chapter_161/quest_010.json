@@ -1,0 +1,27 @@
+{
+  "title": "Crystal upgrade machine",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_161/quest_009",
+    "scalepack:chapter_161/quest_008",
+    "scalepack:chapter_161/quest_003"
+  ],
+  "description": "Enchant farm stone steam deep dragon fish bridge deep crystal animal seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Crystal power animal dark",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_187/quest_014",
+    "scalepack:chapter_187/quest_013"
+  ],
+  "description": "Brew light seed village portal brew craft bridge gold wind nether rune gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

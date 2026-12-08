@@ -1,0 +1,32 @@
+{
+  "title": "Advanced basic deep village",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_038"
+  ],
+  "description": "Engine with mine storage bridge of animal light crop power explore stone. Plant the copper power fire mine copper steam explore forest river steam for animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 3
+    }
+  ]
+}

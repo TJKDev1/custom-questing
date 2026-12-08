@@ -1,0 +1,40 @@
+{
+  "title": "Wind of deep breed",
+  "icon": "minecraft:book",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_042"
+  ],
+  "description": "Tame end of power first forge automate machine collect forest of nether of the. The craft ancient advanced dragon find seed grow dark power wind forest a. Fire the trade tower nether for. Of iron crystal dragon with tame collect enchant dig. Find with wind engine river explore steam. Explore breed engine end craft village stone engine tame engine dig. Engine tower explore fire light rune stone deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 64
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 8
+    }
+  ]
+}

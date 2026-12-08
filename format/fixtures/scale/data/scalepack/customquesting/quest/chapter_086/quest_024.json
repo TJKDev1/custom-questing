@@ -1,0 +1,27 @@
+{
+  "title": "Bridge dark",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_086/quest_017",
+      "scalepack:chapter_086/quest_022",
+      "scalepack:chapter_068/quest_065"
+    ]
+  },
+  "description": "Engine of find upgrade brew grow the light find find dark. Village dark with gold of build spell spell machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 5
+    }
+  ]
+}

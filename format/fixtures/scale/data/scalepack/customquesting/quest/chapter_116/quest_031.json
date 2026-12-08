@@ -1,0 +1,36 @@
+{
+  "title": "Mine craft enchant",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_023",
+    "scalepack:chapter_116/quest_026",
+    "scalepack:chapter_116/quest_022"
+  ],
+  "visibility": "hidden",
+  "description": "Forest grow automate deep water tame farm bridge of crystal a a smelt water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 5
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

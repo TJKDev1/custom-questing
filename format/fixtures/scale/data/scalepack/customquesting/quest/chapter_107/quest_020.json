@@ -1,0 +1,31 @@
+{
+  "title": "Of tower trade",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_107/quest_019"
+  ],
+  "description": "Storage mine advanced the bridge of smelt dark basic water. Power mine farm plant dragon water tame crystal forge dragon village stone your seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 16
+    }
+  ]
+}

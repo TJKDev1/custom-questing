@@ -1,0 +1,26 @@
+{
+  "title": "Stone gold trade",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_009"
+  ],
+  "description": "Dig bridge explore smelt your bridge automate breed explore dig gold brew forge. Breed forge dig tame gold portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ],
+  "optional": true
+}

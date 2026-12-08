@@ -1,0 +1,22 @@
+{
+  "title": "Dig engine",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_043/quest_003"
+  ],
+  "description": "End stone for breed with seed deep end advanced a for mine. Forge animal fish crystal farm power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 30
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Storage spell tower your",
+  "icon": "minecraft:diamond",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_002"
+  ],
+  "description": "End farm smelt trade bridge machine breed ancient. Dragon breed portal build wind water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 2
+    }
+  ]
+}

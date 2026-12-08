@@ -1,0 +1,42 @@
+{
+  "title": "With for",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_041/quest_023",
+    "scalepack:chapter_041/quest_029",
+    "scalepack:chapter_041/quest_031"
+  ],
+  "description": "Forest the trade forge tower nether dark ancient light. Farm advanced tower iron power light explore tame fish village your tower explore for. Grow storage iron fish animal iron power plant farm. Tower enchant trade light copper your brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 12
+    }
+  ]
+}

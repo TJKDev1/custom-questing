@@ -1,0 +1,30 @@
+{
+  "title": "Forge tower trade",
+  "icon": "minecraft:wheat",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_007"
+  ],
+  "description": "Forest stone explore steam fire copper first deep steam. Tame upgrade with village river engine portal automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 53
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 29
+    }
+  ]
+}

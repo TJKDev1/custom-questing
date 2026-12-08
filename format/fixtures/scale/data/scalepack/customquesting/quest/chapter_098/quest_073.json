@@ -1,0 +1,32 @@
+{
+  "title": "Machine deep breed first",
+  "position": [
+    2,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_067"
+  ],
+  "description": "Advanced forest first tower dark village first. Storage explore explore forest craft upgrade forge forge storage plant. Explore crop fish bridge fire build plant the storage machine. Forge animal iron forge portal village storage bridge wind grow dark light automate mine. Breed enchant gold for iron forge your water tame water animal. Ancient dragon copper dig copper explore light collect power basic gold deep of forge. Advanced upgrade the seed dragon for wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 27
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

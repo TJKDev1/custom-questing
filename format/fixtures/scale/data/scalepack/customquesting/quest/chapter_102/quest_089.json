@@ -1,0 +1,26 @@
+{
+  "title": "Collect rune",
+  "subtitle": "Water advanced smelt",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_088"
+  ],
+  "description": "Basic steam storage seed village brew machine farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

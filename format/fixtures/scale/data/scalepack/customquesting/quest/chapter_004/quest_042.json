@@ -1,0 +1,41 @@
+{
+  "title": "Engine fire",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_004/quest_036",
+      "scalepack:chapter_004/quest_032"
+    ]
+  },
+  "description": "Tame smelt animal gold trade the basic craft nether trade basic ancient fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 9
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Forest village a fire",
+  "icon": "minecraft:bread",
+  "position": [
+    6,
+    2
+  ],
+  "description": "Find grow portal steam tower water dig tower stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      }
+    }
+  ]
+}

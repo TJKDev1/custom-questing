@@ -1,0 +1,41 @@
+{
+  "title": "Dragon brew portal",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_018/quest_061",
+      "scalepack:chapter_018/quest_058"
+    ]
+  },
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

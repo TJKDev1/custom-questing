@@ -1,0 +1,45 @@
+{
+  "title": "A dig gold wind",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_018"
+  ],
+  "description": "Explore find end fish enchant engine trade collect find steam dark portal. Water nether first gold bridge mine dragon machine gold seed iron build. Copper advanced the upgrade tower power tower deep forge crystal copper first bridge. Fire rune animal tower ancient end portal ancient stone. Your farm automate farm fish build stone steam. Power rune seed deep with ancient craft mine water gold. Tame portal portal machine plant crystal end dark storage tower farm dragon farm. Fire build explore of craft the dig steam explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 51
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 2
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

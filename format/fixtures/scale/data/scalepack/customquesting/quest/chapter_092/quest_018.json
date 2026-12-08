@@ -1,0 +1,32 @@
+{
+  "title": "Copper automate a",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_016"
+  ],
+  "description": "Enchant find machine breed tower engine the river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Storage your",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    6,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_100/quest_014"
+  ],
+  "visibility": "locked",
+  "description": "Gold upgrade wind crystal tame dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

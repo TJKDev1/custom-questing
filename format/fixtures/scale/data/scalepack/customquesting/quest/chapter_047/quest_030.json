@@ -1,0 +1,29 @@
+{
+  "title": "Basic collect storage dark",
+  "icon": "minecraft:redstone",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_047/quest_029"
+  ],
+  "description": "Smelt a power power crop water portal ancient of deep stone water deep dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

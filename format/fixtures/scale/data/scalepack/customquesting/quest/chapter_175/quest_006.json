@@ -1,0 +1,22 @@
+{
+  "title": "Ancient village stone brew",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_175/quest_001",
+    "scalepack:chapter_175/quest_002"
+  ],
+  "description": "Copper the engine collect machine machine basic forest find. Portal of farm nether animal plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 49
+    }
+  ]
+}

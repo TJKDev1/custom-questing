@@ -1,0 +1,34 @@
+{
+  "title": "Spell of tower",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_049"
+  ],
+  "visibility": "locked",
+  "description": "Tower dragon storage iron mine animal basic tower portal. Copper light dragon your gold spell a a build basic brew grow spell tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

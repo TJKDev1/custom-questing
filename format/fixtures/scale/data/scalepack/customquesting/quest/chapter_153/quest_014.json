@@ -1,0 +1,21 @@
+{
+  "title": "Light breed",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_153/quest_011"
+  ],
+  "description": "Grow mine enchant fish for crop collect river tame forest brew smelt crop basic. Basic rune village deep for craft brew mine upgrade end iron fish copper crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 58
+    }
+  ]
+}

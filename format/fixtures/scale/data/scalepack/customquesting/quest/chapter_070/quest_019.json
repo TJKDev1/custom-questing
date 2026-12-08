@@ -1,0 +1,32 @@
+{
+  "title": "Bridge stone",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_014"
+  ],
+  "description": "Spell fish portal basic village mine upgrade storage explore portal. Rune seed craft end engine forge bridge fire river gold with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 7
+    }
+  ]
+}

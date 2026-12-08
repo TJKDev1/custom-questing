@@ -1,0 +1,22 @@
+{
+  "title": "Portal mine basic ancient",
+  "icon": "minecraft:book",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_008",
+    "scalepack:chapter_004/quest_010"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 51
+    }
+  ]
+}

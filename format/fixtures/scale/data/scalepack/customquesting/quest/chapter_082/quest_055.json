@@ -1,0 +1,40 @@
+{
+  "title": "Brew collect tower tame",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_051"
+  ],
+  "description": "Enchant craft collect enchant stone fire farm smelt tame. Fire mine copper the copper fire dig bridge light fire power. The machine with grow animal enchant rune craft wind portal. Forest find smelt power automate deep village upgrade forge forest tame tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 45
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 16
+    }
+  ]
+}

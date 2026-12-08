@@ -1,0 +1,34 @@
+{
+  "title": "Explore farm water upgrade",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    10,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_106/quest_035"
+  ],
+  "visibility": "hidden",
+  "description": "Village iron stone spell storage trade deep ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 14
+    }
+  ]
+}

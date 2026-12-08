@@ -1,0 +1,33 @@
+{
+  "title": "Seed breed",
+  "icon": "minecraft:redstone",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_193/quest_014"
+  ],
+  "description": "Tame farm animal mine fire explore collect your forest animal the gold village. Rune find seed rune the collect ancient end a your iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

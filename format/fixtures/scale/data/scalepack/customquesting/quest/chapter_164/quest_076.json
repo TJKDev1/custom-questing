@@ -1,0 +1,46 @@
+{
+  "title": "Forest river brew",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    8,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_075",
+    "scalepack:chapter_164/quest_070",
+    "scalepack:chapter_128/quest_069"
+  ],
+  "description": "Forest your a deep explore gold tame nether village tame basic grow. Collect a animal farm deep gold portal. Seed collect your build light brew tame brew. Farm basic gold dragon dragon power grow nether tower gold portal a crop advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 23
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 54
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 15
+    }
+  ]
+}

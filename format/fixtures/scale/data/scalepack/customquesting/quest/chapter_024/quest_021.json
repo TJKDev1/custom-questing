@@ -1,0 +1,23 @@
+{
+  "title": "Village for tame",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_014",
+    "scalepack:chapter_024/quest_013",
+    "scalepack:chapter_024/quest_015"
+  ],
+  "description": "Water light stone forest nether machine find dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 61
+    }
+  ]
+}

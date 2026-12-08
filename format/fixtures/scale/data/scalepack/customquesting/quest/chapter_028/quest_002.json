@@ -1,0 +1,38 @@
+{
+  "title": "Advanced advanced",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_001",
+    "scalepack:chapter_028/quest_000"
+  ],
+  "description": "Crop crystal dark explore collect for trade water dig end. Crop iron enchant deep upgrade the fish enchant upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 16
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

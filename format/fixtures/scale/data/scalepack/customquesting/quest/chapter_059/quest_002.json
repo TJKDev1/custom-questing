@@ -1,0 +1,23 @@
+{
+  "title": "Spell plant first plant",
+  "subtitle": "Your smelt wind",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_059/quest_000"
+  ],
+  "description": "Craft seed upgrade automate for deep engine of your tower plant. Animal crystal forge bridge nether explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 35
+    }
+  ]
+}

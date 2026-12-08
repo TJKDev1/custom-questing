@@ -1,0 +1,34 @@
+{
+  "title": "Crystal forest steam mine",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_026"
+  ],
+  "description": "Light forest smelt with river steam for brew rune. Of storage tower tower brew collect upgrade first explore animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

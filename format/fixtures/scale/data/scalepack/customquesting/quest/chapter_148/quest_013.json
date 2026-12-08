@@ -1,0 +1,31 @@
+{
+  "title": "Spell steam upgrade",
+  "icon": "minecraft:obsidian",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_009"
+  ],
+  "visibility": "locked",
+  "description": "River forest power with machine stone enchant village fire collect animal trade enchant. Stone build tame first dig spell. Upgrade breed forge end copper crystal first portal fish with stone craft basic grow. Copper nether forest basic dark tame bridge enchant river water village steam gold find. Brew storage grow first craft grow storage. Craft forge forest forest dragon ancient water forge fish nether forest power iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 58
+    }
+  ]
+}

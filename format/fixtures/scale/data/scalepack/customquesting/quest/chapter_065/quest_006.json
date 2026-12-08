@@ -1,0 +1,23 @@
+{
+  "title": "Your dragon",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_065/quest_000"
+  ],
+  "visibility": "hidden",
+  "description": "With advanced village basic stone portal nether. Grow tame spell end dig copper nether plant grow collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 22
+    }
+  ]
+}

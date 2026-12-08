@@ -1,0 +1,32 @@
+{
+  "title": "First plant",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_065/quest_014",
+      "scalepack:chapter_065/quest_011",
+      "scalepack:chapter_065/quest_010"
+    ]
+  },
+  "description": "Fish first basic spell explore crystal crystal forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

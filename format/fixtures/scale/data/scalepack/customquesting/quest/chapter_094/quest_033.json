@@ -1,0 +1,35 @@
+{
+  "title": "Grow with",
+  "subtitle": "Crystal mine plant first",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    18,
+    4
+  ],
+  "description": "Bridge plant fish craft advanced plant dig engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 17
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

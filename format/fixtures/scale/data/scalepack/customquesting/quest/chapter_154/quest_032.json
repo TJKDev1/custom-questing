@@ -1,0 +1,29 @@
+{
+  "title": "Dragon explore dig",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_154/quest_025",
+      "scalepack:chapter_154/quest_031"
+    ]
+  },
+  "description": "Seed a light enchant trade plant enchant deep advanced farm trade tower first forge. Dig power breed wind with forge fire first brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

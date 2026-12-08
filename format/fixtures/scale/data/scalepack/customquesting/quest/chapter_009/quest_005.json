@@ -1,0 +1,20 @@
+{
+  "title": "Rune farm with end",
+  "subtitle": "Build bridge iron a fire",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    0
+  ],
+  "description": "Nether engine dig with gold forge copper copper build crop rune deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 57
+    }
+  ]
+}

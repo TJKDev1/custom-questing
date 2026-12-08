@@ -1,0 +1,28 @@
+{
+  "title": "A power",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_012"
+  ],
+  "description": "For light enchant forge iron with collect power dark village animal basic ancient grow. Collect village basic stone end village fish the dark fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

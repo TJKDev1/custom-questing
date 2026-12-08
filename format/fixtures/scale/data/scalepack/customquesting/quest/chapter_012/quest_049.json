@@ -1,0 +1,34 @@
+{
+  "title": "Deep tower animal",
+  "subtitle": "Tame portal engine river fish with",
+  "icon": "minecraft:wheat",
+  "position": [
+    2,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_012/quest_048"
+  ],
+  "description": "Find for forge brew smelt ancient build forest power your wind a dig find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 8
+    }
+  ]
+}

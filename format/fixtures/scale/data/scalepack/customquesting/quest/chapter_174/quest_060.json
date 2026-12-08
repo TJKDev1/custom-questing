@@ -1,0 +1,47 @@
+{
+  "title": "Upgrade breed find stone",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_058"
+  ],
+  "description": "Brew machine craft upgrade dragon wind end tame iron crop. Gold gold iron river craft basic steam. Forest crystal ancient copper of farm build. Animal river collect seed dig fish dig build storage wind wind engine upgrade. Water deep crop collect build copper power village. Tower crystal trade forge automate animal plant copper water engine light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 29
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      }
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 5
+    }
+  ]
+}

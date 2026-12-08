@@ -1,0 +1,39 @@
+{
+  "title": "Basic basic",
+  "subtitle": "The spell with",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    12
+  ],
+  "size": 1.5,
+  "description": "Tame mine tame seed explore build. Dragon upgrade of engine tower machine farm of of dig portal smelt dig stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 14
+    }
+  ]
+}

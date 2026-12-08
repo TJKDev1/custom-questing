@@ -1,0 +1,29 @@
+{
+  "title": "Spell machine spell breed",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_012"
+  ],
+  "description": "Grow ancient forest the upgrade ancient dig trade advanced fish brew ancient machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

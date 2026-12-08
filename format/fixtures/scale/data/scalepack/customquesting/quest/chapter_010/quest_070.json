@@ -1,0 +1,22 @@
+{
+  "title": "Trade craft for",
+  "icon": "minecraft:oak_log",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_066"
+  ],
+  "description": "Gold animal engine deep engine animal trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 33
+    }
+  ]
+}

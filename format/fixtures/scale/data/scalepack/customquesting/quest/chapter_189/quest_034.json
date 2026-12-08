@@ -1,0 +1,21 @@
+{
+  "title": "Storage tower spell",
+  "icon": "minecraft:redstone",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_189/quest_031"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 40
+    }
+  ]
+}

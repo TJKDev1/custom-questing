@@ -1,0 +1,32 @@
+{
+  "title": "Engine mine the enchant",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_080"
+  ],
+  "description": "Collect tame forge explore brew grow machine dragon rune with river gold dig tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 3
+    }
+  ]
+}

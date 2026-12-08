@@ -1,0 +1,35 @@
+{
+  "title": "Iron copper iron dark",
+  "icon": "minecraft:oak_log",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_031",
+    "scalepack:chapter_004/quest_030"
+  ],
+  "description": "Water steam bridge automate storage nether storage bridge tower fire. Upgrade find storage dark dig storage with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

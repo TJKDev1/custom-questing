@@ -1,0 +1,27 @@
+{
+  "title": "Tame explore machine rune",
+  "icon": "minecraft:glass",
+  "position": [
+    10,
+    4
+  ],
+  "description": "Find forge engine tame village the. Iron end rune first fire steam dragon stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 37
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 64
+    }
+  ]
+}

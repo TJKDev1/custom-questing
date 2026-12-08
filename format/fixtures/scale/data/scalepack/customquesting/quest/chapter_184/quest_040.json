@@ -1,0 +1,33 @@
+{
+  "title": "Find light power mine",
+  "subtitle": "Power seed iron advanced ancient",
+  "position": [
+    8,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_184/quest_034"
+  ],
+  "description": "For grow first trade tame with a power copper the forest end animal. Bridge craft crystal dig power forge dark crystal water build fish your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 2
+    }
+  ]
+}

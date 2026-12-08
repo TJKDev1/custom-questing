@@ -1,0 +1,34 @@
+{
+  "title": "Wind crystal with",
+  "icon": "minecraft:blaze_rod",
+  "dependencies": [
+    "scalepack:chapter_123/quest_030"
+  ],
+  "visibility": "locked",
+  "description": "Fire a breed fire iron forge find fire brew tame. Collect a for first brew a first animal rune craft collect mine power crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 52
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

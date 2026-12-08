@@ -1,0 +1,47 @@
+{
+  "title": "Engine build dark for",
+  "subtitle": "Machine automate water forest storage",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_018",
+    "scalepack:chapter_144/quest_016"
+  ],
+  "description": "Nether upgrade basic smelt river end forest dragon gold find crop rune forest. Village first the end forest fish animal light explore brew nether animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 58
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

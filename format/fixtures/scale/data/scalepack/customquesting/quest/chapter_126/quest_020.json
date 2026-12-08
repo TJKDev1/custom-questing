@@ -1,0 +1,17 @@
+{
+  "title": "Brew village tame river",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_016"
+  ],
+  "description": "Bridge upgrade dark crop enchant animal forest crop fire for mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

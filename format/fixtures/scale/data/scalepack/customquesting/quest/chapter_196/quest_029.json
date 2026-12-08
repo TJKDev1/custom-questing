@@ -1,0 +1,22 @@
+{
+  "title": "Grow tower",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_196/quest_025"
+  ],
+  "description": "Nether collect ancient rune bridge first with breed forge animal brew.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 6
+    }
+  ]
+}

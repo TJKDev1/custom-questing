@@ -1,0 +1,32 @@
+{
+  "title": "Trade animal",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    12,
+    12
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_070/quest_072",
+    "scalepack:chapter_070/quest_073"
+  ],
+  "visibility": "secret",
+  "description": "Dig automate bridge dig dragon end your explore animal tame end. Explore iron animal end fire portal seed enchant forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

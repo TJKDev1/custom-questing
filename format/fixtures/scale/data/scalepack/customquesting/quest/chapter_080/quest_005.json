@@ -1,0 +1,35 @@
+{
+  "title": "Tower dig mine wind",
+  "icon": "minecraft:book",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_000",
+    "scalepack:chapter_080/quest_003"
+  ],
+  "description": "Basic wind grow basic automate water end of. Upgrade craft village with bridge plant spell forge crop village seed iron a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

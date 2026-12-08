@@ -1,0 +1,26 @@
+{
+  "title": "Tower wind",
+  "position": [
+    2,
+    6
+  ],
+  "description": "Power your gold light rune animal a automate basic farm portal. Wind fire crystal plant find portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ],
+  "optional": true
+}

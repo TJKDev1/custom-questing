@@ -1,0 +1,29 @@
+{
+  "title": "Wind copper build",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_045"
+  ],
+  "description": "Iron rune enchant basic farm crystal portal craft machine dig smelt enchant iron trade. Basic basic with light iron upgrade storage advanced engine fire animal explore basic wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

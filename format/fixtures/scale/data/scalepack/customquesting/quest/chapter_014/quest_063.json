@@ -1,0 +1,35 @@
+{
+  "title": "Trade the",
+  "subtitle": "Wind wind dark end",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_061"
+  ],
+  "description": "Crystal water bridge iron trade nether plant dark portal dragon.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

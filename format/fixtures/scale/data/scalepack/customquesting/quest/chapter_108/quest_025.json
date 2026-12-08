@@ -1,0 +1,38 @@
+{
+  "title": "Engine copper",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_108/quest_019",
+      "scalepack:chapter_108/quest_022"
+    ]
+  },
+  "description": "Power grow plant nether dark tame advanced of copper mine village upgrade steam portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

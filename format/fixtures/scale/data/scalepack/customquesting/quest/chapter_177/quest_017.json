@@ -1,0 +1,31 @@
+{
+  "title": "Seed grow ancient trade",
+  "subtitle": "A farm build storage end",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_177/quest_008",
+      "scalepack:chapter_177/quest_010"
+    ]
+  },
+  "description": "Fire light crystal smelt crystal first storage forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 44
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

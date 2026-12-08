@@ -1,0 +1,23 @@
+{
+  "title": "Smelt crystal basic",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_147/quest_000"
+  ],
+  "description": "Of fish wind spell mine of craft plant fire power forest dark brew gold. Ancient power nether spell power mine with river smelt collect ancient upgrade grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 11
+    }
+  ],
+  "optional": true
+}

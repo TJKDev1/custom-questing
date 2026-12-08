@@ -1,0 +1,30 @@
+{
+  "title": "Dragon crystal animal farm",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    10
+  ],
+  "description": "Animal iron wind bridge advanced wind.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 5
+    }
+  ]
+}

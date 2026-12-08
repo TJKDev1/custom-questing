@@ -1,0 +1,34 @@
+{
+  "title": "The machine explore farm",
+  "subtitle": "Smelt with a nether build",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_045"
+  ],
+  "description": "Rune a nether grow fish village portal basic nether fish. Engine find breed fish find first gold crystal forest deep with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

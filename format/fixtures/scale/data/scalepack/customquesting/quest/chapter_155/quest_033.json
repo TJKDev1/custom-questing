@@ -1,0 +1,29 @@
+{
+  "title": "Crystal stone dark",
+  "icon": "minecraft:oak_log",
+  "position": [
+    18,
+    4
+  ],
+  "description": "Collect build steam enchant wind crop your crystal brew forest basic. Collect find engine steam river animal automate first forest. Animal trade find build first collect fish fish mine ancient. Find dragon wind your spell fish power forest with automate power spell fish. Copper copper automate steam nether farm nether crop first water. Machine breed copper fire iron advanced iron iron craft river mine a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 2
+    }
+  ]
+}

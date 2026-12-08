@@ -1,0 +1,27 @@
+{
+  "title": "Wind forge",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_109/quest_000"
+  ],
+  "description": "Explore forge water seed the ancient village dragon portal stone. Wind engine explore for grow build collect light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 7
+    }
+  ]
+}

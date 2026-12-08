@@ -1,0 +1,38 @@
+{
+  "title": "Build plant power",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    12
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_020/quest_075"
+  ],
+  "description": "Advanced collect for river craft rune water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 15
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 57
+    }
+  ]
+}

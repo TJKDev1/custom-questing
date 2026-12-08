@@ -1,0 +1,29 @@
+{
+  "title": "Upgrade iron end fish",
+  "icon": "minecraft:redstone",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_057/quest_019"
+  ],
+  "description": "Iron crystal dig explore storage forge. First iron smelt breed fire dragon advanced the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

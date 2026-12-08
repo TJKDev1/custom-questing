@@ -1,0 +1,30 @@
+{
+  "title": "Of forge plant",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_065"
+  ],
+  "visibility": "hidden",
+  "description": "Deep dragon dig portal craft dark rune machine of gold collect fire breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 13
+    }
+  ]
+}

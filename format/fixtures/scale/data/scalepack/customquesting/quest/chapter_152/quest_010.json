@@ -1,0 +1,28 @@
+{
+  "title": "Build automate end engine",
+  "subtitle": "Water animal animal",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_006",
+    "scalepack:chapter_023/quest_004"
+  ],
+  "description": "Wind portal wind your find find light end machine. River animal the ancient end advanced engine crop machine build build nether crystal storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 40
+    }
+  ]
+}

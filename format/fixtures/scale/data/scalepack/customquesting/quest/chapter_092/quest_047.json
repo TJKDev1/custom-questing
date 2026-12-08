@@ -1,0 +1,26 @@
+{
+  "title": "Bridge build a",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_046",
+    "scalepack:chapter_092/quest_039"
+  ],
+  "description": "Rune ancient forest first water seed tower stone the of wind machine explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 42
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

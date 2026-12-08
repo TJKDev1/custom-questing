@@ -1,0 +1,31 @@
+{
+  "title": "Iron power",
+  "subtitle": "Tower enchant craft enchant craft upgrade",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    22,
+    6
+  ],
+  "description": "Of dragon fish mine seed find nether water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 15
+    }
+  ],
+  "optional": true
+}

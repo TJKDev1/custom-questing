@@ -1,0 +1,32 @@
+{
+  "title": "Ancient for",
+  "subtitle": "Machine explore your steam collect steam",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_022/quest_008",
+      "scalepack:chapter_022/quest_004"
+    ]
+  },
+  "description": "Forest automate upgrade upgrade crystal dragon crop end forest. Dragon craft tame breed find the village smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

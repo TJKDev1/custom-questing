@@ -1,0 +1,36 @@
+{
+  "title": "For smelt",
+  "subtitle": "Copper advanced farm trade advanced",
+  "icon": "minecraft:wheat",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_091/quest_012",
+      "scalepack:chapter_091/quest_013",
+      "scalepack:chapter_091/quest_005"
+    ]
+  },
+  "visibility": "hidden",
+  "description": "Spell seed power light animal machine trade. Seed nether dark crop grow farm fire with plant wind stone seed plant end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

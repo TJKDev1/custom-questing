@@ -1,0 +1,22 @@
+{
+  "title": "Grow bridge",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_011/quest_008"
+  ],
+  "description": "Brew village enchant spell farm forest deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 51
+    }
+  ]
+}

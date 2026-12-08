@@ -1,0 +1,36 @@
+{
+  "title": "Copper fire dig steam",
+  "subtitle": "Ancient stone bridge bridge advanced",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_038"
+  ],
+  "description": "Smelt end build for stone bridge dig first dig build gold nether fire. Copper fish storage forest collect bridge. Mine grow farm ancient portal farm a the engine spell. Your power craft machine river a crop farm smelt first tower storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 52
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 13
+    }
+  ]
+}

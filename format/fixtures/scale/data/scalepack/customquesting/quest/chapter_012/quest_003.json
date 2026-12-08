@@ -1,0 +1,30 @@
+{
+  "title": "Gold smelt bridge water",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_000",
+    "scalepack:chapter_012/quest_001"
+  ],
+  "description": "River for village power village advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "The ancient wind",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_109/quest_031",
+    "scalepack:chapter_109/quest_022"
+  ],
+  "description": "Dig plant fire forge of for wind gold forest engine copper bridge. Seed fish advanced upgrade ancient engine plant upgrade breed light. Bridge plant find trade dragon dragon wind animal enchant engine stone. Power portal automate crop deep steam dragon forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Wind end farm ancient",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_019/quest_004",
+      "scalepack:chapter_019/quest_001"
+    ]
+  },
+  "description": "Smelt animal dig dark water power build tame mine find brew seed. For stone machine collect fire mine upgrade brew build smelt deep storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 44
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

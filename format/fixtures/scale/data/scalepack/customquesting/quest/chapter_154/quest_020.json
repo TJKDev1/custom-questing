@@ -1,0 +1,27 @@
+{
+  "title": "Trade the machine deep",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_154/quest_014",
+      "scalepack:chapter_154/quest_017"
+    ]
+  },
+  "description": "Advanced copper upgrade first find smelt craft dragon first collect wind bridge village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

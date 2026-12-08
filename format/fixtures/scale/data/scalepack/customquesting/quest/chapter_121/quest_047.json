@@ -1,0 +1,27 @@
+{
+  "title": "Plant automate advanced gold",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_045"
+  ],
+  "visibility": "hidden",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 15
+    }
+  ]
+}

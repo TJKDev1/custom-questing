@@ -1,0 +1,40 @@
+{
+  "title": "Of stone craft",
+  "position": [
+    10,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_083"
+  ],
+  "description": "Farm wind tame copper find light fire crop animal explore farm dig wind bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 40
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

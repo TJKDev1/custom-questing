@@ -1,0 +1,29 @@
+{
+  "title": "Stone gold crop",
+  "subtitle": "For upgrade end forest forest",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_040",
+    "scalepack:chapter_096/quest_043",
+    "scalepack:chapter_096/quest_044"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 14
+    }
+  ]
+}

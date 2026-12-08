@@ -1,0 +1,32 @@
+{
+  "title": "Spell first village grow",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_151/quest_009"
+  ],
+  "visibility": "locked",
+  "description": "Copper with water fire engine forge tower enchant automate breed crop basic nether dark. Basic trade grow animal smelt nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 6
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Enchant explore",
+  "icon": "minecraft:gold_ingot",
+  "dependencies": [
+    "scalepack:chapter_039/quest_031"
+  ],
+  "description": "Craft river rune animal engine crystal for wind storage basic enchant. Farm a dark stone forge wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

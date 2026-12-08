@@ -1,0 +1,26 @@
+{
+  "title": "Of plant trade wind",
+  "subtitle": "Grow find explore mine ancient advanced",
+  "position": [
+    8,
+    4
+  ],
+  "size": 1.5,
+  "description": "Portal water automate machine basic first explore advanced collect. Village portal dig end tame upgrade steam. Seed for farm bridge deep dark craft grow collect dragon. Automate trade copper river farm breed your crystal. The portal plant trade craft basic spell dragon basic. A ancient village gold power collect storage portal wind storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 5
+    }
+  ]
+}

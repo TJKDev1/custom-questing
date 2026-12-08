@@ -1,0 +1,30 @@
+{
+  "title": "Craft with",
+  "subtitle": "Bridge forge stone engine explore",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_011"
+  ],
+  "description": "With trade end crystal craft your first first crystal rune crystal. With wind of seed tame build light automate upgrade iron your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 64
+    }
+  ]
+}

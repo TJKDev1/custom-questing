@@ -1,0 +1,23 @@
+{
+  "title": "Enchant spell",
+  "subtitle": "Farm with wind water breed",
+  "icon": "minecraft:glass",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_029/quest_017"
+  ],
+  "description": "Grow basic with nether dig copper upgrade dragon brew of power. Upgrade of trade breed mine engine farm breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 64
+    }
+  ]
+}

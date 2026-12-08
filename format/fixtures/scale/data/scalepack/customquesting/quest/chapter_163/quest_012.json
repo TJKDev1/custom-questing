@@ -1,0 +1,43 @@
+{
+  "title": "Tower dragon machine grow",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    2
+  ],
+  "description": "Tame bridge water nether dragon portal enchant mine deep. A village portal dig basic tame find ancient with end crop. Crystal fire upgrade farm engine seed upgrade breed nether your engine of of. Automate fire forest trade river fish crop portal first mine collect. Spell collect first the crop river smelt tame breed seed farm. Of wind basic stone deep deep of end crystal nether plant. Crystal basic engine village with find automate copper for storage storage upgrade. Dragon of wind wind fire copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 16
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 26
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

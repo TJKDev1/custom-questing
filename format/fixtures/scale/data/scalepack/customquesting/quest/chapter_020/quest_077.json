@@ -1,0 +1,30 @@
+{
+  "title": "Smelt gold rune",
+  "subtitle": "Explore enchant collect animal",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_072"
+  ],
+  "description": "Smelt automate find nether gold first advanced light the for. Dig for breed a animal stone light plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

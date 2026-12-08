@@ -1,0 +1,22 @@
+{
+  "title": "Bridge farm",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_037"
+  ],
+  "description": "Stone gold grow brew village grow bridge basic river farm light village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 53
+    }
+  ]
+}

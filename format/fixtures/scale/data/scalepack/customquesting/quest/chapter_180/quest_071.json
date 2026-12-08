@@ -1,0 +1,21 @@
+{
+  "title": "Deep water portal",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_069"
+  ],
+  "description": "Forge forge iron stone storage first wind grow wind first find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 11
+    }
+  ]
+}

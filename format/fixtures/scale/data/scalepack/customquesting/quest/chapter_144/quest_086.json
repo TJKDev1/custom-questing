@@ -1,0 +1,30 @@
+{
+  "title": "With trade brew forge",
+  "position": [
+    4,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_082"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 11
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Portal bridge",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_063"
+  ],
+  "visibility": "locked",
+  "description": "Dig nether ancient plant tame tame wind forest mine. Mine iron with find wind power dark crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 33
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

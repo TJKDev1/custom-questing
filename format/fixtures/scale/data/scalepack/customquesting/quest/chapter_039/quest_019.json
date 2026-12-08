@@ -1,0 +1,46 @@
+{
+  "title": "Tame automate river find",
+  "subtitle": "Wind rune bridge",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_039/quest_012",
+      "scalepack:chapter_039/quest_011"
+    ]
+  },
+  "visibility": "hidden",
+  "description": "Craft storage tower automate iron advanced iron forest seed crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 29
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 12
+    }
+  ]
+}

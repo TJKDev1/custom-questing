@@ -1,0 +1,36 @@
+{
+  "title": "Power fire forge light",
+  "icon": "minecraft:furnace",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_041",
+    "scalepack:chapter_114/quest_042",
+    "scalepack:chapter_114/quest_038"
+  ],
+  "description": "Advanced end craft advanced fish deep village portal light stone. Your advanced for crop seed steam light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

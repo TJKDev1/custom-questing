@@ -1,0 +1,19 @@
+{
+  "title": "Dark collect river",
+  "icon": "minecraft:bread",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_173/quest_020",
+    "scalepack:chapter_173/quest_018"
+  ],
+  "description": "Copper dragon portal tower bridge build tower storage crop machine crop brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

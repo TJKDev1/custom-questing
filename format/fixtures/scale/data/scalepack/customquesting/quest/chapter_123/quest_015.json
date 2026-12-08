@@ -1,0 +1,38 @@
+{
+  "title": "Machine your bridge rune",
+  "subtitle": "Dark build animal bridge steam",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_123/quest_010"
+  ],
+  "description": "Automate crop nether light gold mine enchant gold tame bridge seed village. Farm build plant portal build machine automate portal stone fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 58
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

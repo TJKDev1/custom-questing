@@ -1,0 +1,22 @@
+{
+  "title": "Tame of plant",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_069"
+  ],
+  "description": "Explore fire steam craft tame forest find portal dig smelt fish. Mine breed seed water dragon mine your gold dig with dig of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 58
+    }
+  ]
+}

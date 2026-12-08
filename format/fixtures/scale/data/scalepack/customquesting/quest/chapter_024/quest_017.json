@@ -1,0 +1,41 @@
+{
+  "title": "With rune river dig",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_012"
+  ],
+  "description": "Craft basic collect your mine tame for a explore. A nether machine rune enchant fire fish crystal storage advanced. Dark wind farm breed engine collect dig forest farm portal fish village tower. Trade dragon smelt upgrade breed steam fish steam portal machine breed. Steam end animal iron deep grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 50
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 17
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Brew a crystal",
+  "subtitle": "Advanced tame seed steam ancient basic",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_005/quest_001"
+  ],
+  "description": "Fire enchant forge dark collect tower a stone basic dig deep crystal build. Light first forge crystal upgrade dig upgrade crystal tame a forest craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 49
+    }
+  ]
+}

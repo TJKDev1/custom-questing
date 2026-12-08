@@ -1,0 +1,19 @@
+{
+  "title": "Machine dragon crystal mine",
+  "icon": "minecraft:oak_log",
+  "position": [
+    20,
+    0
+  ],
+  "description": "Machine deep iron trade spell tower wind copper engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 14
+    }
+  ]
+}

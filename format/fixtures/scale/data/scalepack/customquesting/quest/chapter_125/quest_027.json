@@ -1,0 +1,38 @@
+{
+  "title": "A of gold smelt",
+  "position": [
+    6,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_125/quest_024"
+  ],
+  "description": "Portal power gold tower explore village build stone explore automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 12
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      }
+    }
+  ]
+}

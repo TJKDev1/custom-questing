@@ -1,0 +1,30 @@
+{
+  "title": "Copper forest",
+  "subtitle": "Fish steam the deep",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_045"
+  ],
+  "description": "Portal with trade engine grow deep ancient with rune upgrade. Village crop gold build end mine grow water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Explore nether light",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_023"
+  ],
+  "description": "Trade brew basic spell tame tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 37
+    }
+  ]
+}

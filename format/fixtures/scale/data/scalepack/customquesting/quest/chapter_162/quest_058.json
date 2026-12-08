@@ -1,0 +1,28 @@
+{
+  "title": "Copper iron find",
+  "subtitle": "Animal machine storage",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_057"
+  ],
+  "description": "Dragon animal trade with animal smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      }
+    }
+  ]
+}

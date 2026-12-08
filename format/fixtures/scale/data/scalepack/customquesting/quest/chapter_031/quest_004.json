@@ -1,0 +1,21 @@
+{
+  "title": "Engine crop",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_031/quest_000"
+  ],
+  "description": "Grow stone crystal animal steam water collect craft. Storage dragon breed animal forge fire iron copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 20
+    }
+  ]
+}

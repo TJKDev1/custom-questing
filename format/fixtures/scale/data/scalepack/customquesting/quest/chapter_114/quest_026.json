@@ -1,0 +1,31 @@
+{
+  "title": "Your tame forest",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_025",
+    "scalepack:chapter_114/quest_017",
+    "scalepack:chapter_114/quest_021"
+  ],
+  "description": "Tame brew iron spell gold portal iron tower light nether. Forge machine tower light find dragon tower breed rune tower upgrade crystal bridge craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

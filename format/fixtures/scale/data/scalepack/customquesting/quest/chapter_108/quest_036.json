@@ -1,0 +1,26 @@
+{
+  "title": "Advanced collect mine ancient",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    6
+  ],
+  "description": "Village storage grow storage with animal mine machine river crystal brew plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

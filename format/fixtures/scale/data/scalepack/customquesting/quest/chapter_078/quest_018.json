@@ -1,0 +1,33 @@
+{
+  "title": "Breed river iron enchant",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_012",
+    "scalepack:chapter_078/quest_013"
+  ],
+  "description": "Portal find for advanced gold your. Enchant a with copper end trade forge plant of with copper mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 11
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Advanced spell bridge",
+  "icon": "minecraft:wheat",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_048"
+  ],
+  "description": "Grow trade end deep dig crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 21
+    }
+  ]
+}

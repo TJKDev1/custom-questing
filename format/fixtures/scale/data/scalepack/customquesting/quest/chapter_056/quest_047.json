@@ -1,0 +1,22 @@
+{
+  "title": "Farm stone end",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_056/quest_037",
+      "scalepack:chapter_056/quest_039"
+    ]
+  },
+  "description": "Wind storage copper collect stone ancient find ancient iron engine brew light ancient river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

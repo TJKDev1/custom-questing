@@ -1,0 +1,29 @@
+{
+  "title": "End seed portal collect",
+  "icon": "minecraft:glass",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_062/quest_012"
+  ],
+  "description": "Collect deep advanced ancient dragon tower dragon a grow fish nether crystal stone end. Animal end river first forge collect animal trade portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

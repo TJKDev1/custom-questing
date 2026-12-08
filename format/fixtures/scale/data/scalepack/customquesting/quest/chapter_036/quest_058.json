@@ -1,0 +1,21 @@
+{
+  "title": "Explore build rune",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_053"
+  ],
+  "description": "Plant storage fire grow build build dragon river trade portal enchant with portal. Gold tame river the portal dragon water wind build steam iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 30
+    }
+  ]
+}

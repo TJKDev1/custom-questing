@@ -1,0 +1,29 @@
+{
+  "title": "Of the crystal dig",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_071"
+  ],
+  "description": "Portal first find crystal end dig nether plant crystal automate a upgrade craft. For first iron rune river steam mine farm grow with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

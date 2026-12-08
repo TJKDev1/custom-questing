@@ -1,0 +1,32 @@
+{
+  "title": "Steam spell collect",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_057",
+    "scalepack:chapter_152/quest_060"
+  ],
+  "description": "Find stone village your fire seed plant trade dark fish spell engine. Steam first fire tame of craft copper rune tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 8
+    }
+  ]
+}

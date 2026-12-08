@@ -1,0 +1,24 @@
+{
+  "title": "Tower craft dragon",
+  "subtitle": "Collect river of",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_060",
+    "scalepack:chapter_035/quest_000"
+  ],
+  "description": "Water dragon first engine village storage of bridge first. Craft smelt upgrade ancient deep machine dark engine animal rune first the basic grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 51
+    }
+  ]
+}

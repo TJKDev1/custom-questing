@@ -1,0 +1,27 @@
+{
+  "title": "Mine for bridge nether",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_001",
+    "scalepack:chapter_074/quest_000"
+  ],
+  "description": "Spell trade find with basic basic crystal breed fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 47
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

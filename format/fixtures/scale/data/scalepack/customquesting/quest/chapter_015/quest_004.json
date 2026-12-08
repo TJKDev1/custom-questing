@@ -1,0 +1,31 @@
+{
+  "title": "Dragon village dragon stone",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_015/quest_000"
+  ],
+  "description": "Fire the steam deep power mine ancient. Of spell crop dark storage crystal brew brew with enchant basic farm dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

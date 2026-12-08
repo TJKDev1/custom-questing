@@ -1,0 +1,32 @@
+{
+  "title": "Plant stone advanced forest",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_054"
+  ],
+  "description": "Storage iron seed power trade with. Dig steam engine end dark river upgrade explore tame of dark deep ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 4
+    }
+  ]
+}

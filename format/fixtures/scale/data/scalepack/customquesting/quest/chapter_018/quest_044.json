@@ -1,0 +1,29 @@
+{
+  "title": "Storage trade seed",
+  "icon": "minecraft:glass",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_040"
+  ],
+  "description": "River seed with light your mine grow collect river gold. Advanced basic water wind stone iron nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

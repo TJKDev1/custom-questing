@@ -1,0 +1,21 @@
+{
+  "title": "Copper storage",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_056"
+  ],
+  "description": "Storage ancient light nether storage farm nether portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 24
+    }
+  ]
+}

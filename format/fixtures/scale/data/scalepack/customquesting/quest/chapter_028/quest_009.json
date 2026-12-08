@@ -1,0 +1,37 @@
+{
+  "title": "Crystal storage plant",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_008"
+  ],
+  "visibility": "locked",
+  "description": "Forest breed gold smelt copper machine spell explore fire brew grow portal. Collect stone grow basic end spell gold seed. Portal collect tower animal trade build smelt copper your. Of steam forge dig explore upgrade village fire. Dig deep crystal bridge tame fire advanced. Grow wind fire portal breed the spell plant first craft upgrade the basic end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 4
+    }
+  ]
+}

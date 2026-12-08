@@ -1,0 +1,25 @@
+{
+  "title": "With enchant find fire",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_066",
+    "scalepack:chapter_014/quest_065"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

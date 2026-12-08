@@ -1,0 +1,30 @@
+{
+  "title": "For grow nether storage",
+  "subtitle": "For iron plant",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_107/quest_020",
+    "scalepack:chapter_107/quest_015",
+    "scalepack:chapter_107/quest_016"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 19
+    }
+  ]
+}

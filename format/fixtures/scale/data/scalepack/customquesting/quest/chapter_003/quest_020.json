@@ -1,0 +1,37 @@
+{
+  "title": "Upgrade trade storage",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_003/quest_017"
+  ],
+  "description": "A village crystal storage a dark water with build. Ancient storage deep find end trade steam light crystal a iron stone. Explore upgrade trade dragon rune grow. Grow automate enchant steam build crystal deep. Ancient rune wind automate with first forest machine mine for with. Wind portal with storage nether steam basic rune farm. Breed breed seed end grow river forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

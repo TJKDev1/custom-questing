@@ -1,0 +1,23 @@
+{
+  "title": "Ancient build",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_039",
+    "scalepack:chapter_026/quest_036"
+  ],
+  "description": "Spell bridge portal power your nether copper wind light gold wind. Tame crystal steam seed advanced grow animal collect forest explore wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 6
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Iron end",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_073"
+  ],
+  "visibility": "secret",
+  "description": "Tower portal your collect first collect storage ancient plant upgrade. Farm farm machine dragon build with water deep crystal end build brew gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 23
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 62
+    }
+  ]
+}

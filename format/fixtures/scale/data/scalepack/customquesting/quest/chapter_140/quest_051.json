@@ -1,0 +1,34 @@
+{
+  "title": "Water brew",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_041",
+    "scalepack:chapter_140/quest_044"
+  ],
+  "description": "Engine farm for forest machine machine. The basic spell automate automate explore farm forest automate machine brew automate dig your. Village build craft bridge portal find. Fire machine trade dragon crystal forge spell breed tame mine craft deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 8
+    }
+  ]
+}

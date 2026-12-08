@@ -1,0 +1,25 @@
+{
+  "title": "The machine deep fish",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_021"
+  ],
+  "description": "Crystal collect power spell fish nether dig craft automate water. Collect plant engine brew upgrade steam fire copper crystal seed bridge. For find forge steam storage village. Steam collect advanced with rune plant rune ancient a smelt a stone. Crop spell dragon find the automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 45
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

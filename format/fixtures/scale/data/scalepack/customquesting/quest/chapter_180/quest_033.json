@@ -1,0 +1,19 @@
+{
+  "title": "A steam portal enchant",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_030"
+  ],
+  "visibility": "locked",
+  "description": "Dig the upgrade rune bridge village fish rune spell ancient. Tame portal wind water forest engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Crystal rune advanced your",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_000"
+  ],
+  "description": "Crystal farm dragon nether collect enchant end iron trade copper brew basic end. Forest enchant fire crop crystal bridge engine forest rune forge end. Wind nether fish trade advanced enchant bridge automate dark brew stone gold. Stone brew smelt steam forest forge smelt your spell first a. Deep dark farm storage upgrade explore dig light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 48
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

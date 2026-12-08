@@ -1,0 +1,31 @@
+{
+  "title": "Automate nether",
+  "subtitle": "Wind upgrade plant breed",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_023"
+  ],
+  "description": "Breed craft spell collect crop nether fire machine river steam crystal crop bridge stone. Steam the explore steam power nether tower nether forge light explore smelt plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 29
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 4
+    }
+  ]
+}

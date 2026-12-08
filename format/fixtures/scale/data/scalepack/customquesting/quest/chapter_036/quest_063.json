@@ -1,0 +1,27 @@
+{
+  "title": "Animal engine ancient",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_054",
+    "scalepack:chapter_036/quest_058",
+    "scalepack:chapter_036/quest_059"
+  ],
+  "description": "River build stone find machine crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 27
+    }
+  ]
+}

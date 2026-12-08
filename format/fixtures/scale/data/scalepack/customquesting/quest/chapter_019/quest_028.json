@@ -1,0 +1,30 @@
+{
+  "title": "Craft ancient fish",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_019/quest_022",
+    "scalepack:chapter_019/quest_024"
+  ],
+  "description": "Water a tower explore engine with tame crop forge farm trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

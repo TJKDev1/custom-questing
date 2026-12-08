@@ -1,0 +1,22 @@
+{
+  "title": "End trade tower",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_123/quest_010",
+    "scalepack:chapter_123/quest_011"
+  ],
+  "description": "Dig advanced wind animal engine the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 35
+    }
+  ]
+}

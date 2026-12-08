@@ -1,0 +1,22 @@
+{
+  "title": "Water ancient nether",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_053"
+  ],
+  "description": "Seed steam seed gold iron copper fire your find wind. Forge gold dark stone plant deep dragon smelt brew. Trade smelt explore end smelt engine stone smelt power seed collect stone iron tower. Bridge tower trade deep build fish breed find brew breed first a animal. Basic basic basic fire forest basic collect steam craft grow brew machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 29
+    }
+  ]
+}

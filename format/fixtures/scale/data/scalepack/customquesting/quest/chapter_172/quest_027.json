@@ -1,0 +1,22 @@
+{
+  "title": "Deep stone dig nether",
+  "icon": "minecraft:wheat",
+  "position": [
+    6,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_172/quest_024"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 24
+    }
+  ]
+}

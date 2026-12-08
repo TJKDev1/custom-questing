@@ -1,0 +1,23 @@
+{
+  "title": "Trade mine forest your",
+  "subtitle": "The village fire tame with",
+  "icon": "minecraft:bread",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_029"
+  ],
+  "description": "River spell first crop trade deep stone tame forest tame. Stone storage seed copper portal spell tower grow fish build river steam wind upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 39
+    }
+  ]
+}

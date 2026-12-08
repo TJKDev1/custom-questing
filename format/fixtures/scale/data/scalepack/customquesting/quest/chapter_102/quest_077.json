@@ -1,0 +1,30 @@
+{
+  "title": "Seed fish tame forge",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    10,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_072"
+  ],
+  "description": "Steam dark river seed explore water river light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 14
+    }
+  ]
+}

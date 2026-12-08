@@ -1,0 +1,31 @@
+{
+  "title": "A plant end",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_044",
+    "scalepack:chapter_166/quest_051",
+    "scalepack:chapter_166/quest_052"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

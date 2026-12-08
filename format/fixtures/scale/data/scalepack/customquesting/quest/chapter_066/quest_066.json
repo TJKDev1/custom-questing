@@ -1,0 +1,32 @@
+{
+  "title": "A explore smelt dig",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_061"
+  ],
+  "description": "Forge ancient iron build portal rune trade end portal crystal trade light trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 9
+    }
+  ]
+}

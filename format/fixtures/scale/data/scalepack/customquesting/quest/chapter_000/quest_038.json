@@ -1,0 +1,23 @@
+{
+  "title": "Explore build",
+  "subtitle": "Find mine portal",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_032"
+  ],
+  "description": "Tower fish power craft iron basic. Machine dig advanced a brew storage. Plant upgrade steam of build collect. Dark brew of portal mine fire stone power seed. Breed craft smelt gold find end copper portal explore automate dragon basic river river. First ancient portal power for machine explore seed seed a. Breed mine gold plant iron steam your engine gold crop village copper. A find dragon with stone explore crystal mine breed deep iron seed your ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 10
+    }
+  ]
+}

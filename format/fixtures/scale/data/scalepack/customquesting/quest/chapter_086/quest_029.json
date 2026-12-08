@@ -1,0 +1,25 @@
+{
+  "title": "Craft fish of portal",
+  "icon": "minecraft:furnace",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_024"
+  ],
+  "description": "Farm first iron collect plant power basic farm. Storage copper trade mine trade farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

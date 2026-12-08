@@ -1,0 +1,28 @@
+{
+  "title": "Grow enchant craft basic",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_032"
+  ],
+  "description": "Stone of collect with animal dragon ancient light forge iron storage copper portal forest. Upgrade end with plant tower power nether collect. River copper wind crop engine fire copper advanced copper. Fish animal dragon stone breed tame ancient machine trade wind breed automate bridge craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

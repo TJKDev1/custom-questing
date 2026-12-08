@@ -1,0 +1,21 @@
+{
+  "title": "Dig first steam",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_047"
+  ],
+  "description": "Rune tower tame bridge build machine your for basic enchant tame copper. Mine collect water engine gold spell storage with for power plant end grow for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 36
+    }
+  ]
+}

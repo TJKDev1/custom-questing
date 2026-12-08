@@ -1,0 +1,29 @@
+{
+  "title": "Crop water water",
+  "subtitle": "Storage farm bridge",
+  "icon": "minecraft:bread",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_163/quest_006"
+  ],
+  "description": "Iron find first brew rune bridge brew trade crystal storage crystal mine. Smelt tower steam gold fish copper farm seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 9
+    }
+  ]
+}

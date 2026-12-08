@@ -1,0 +1,24 @@
+{
+  "title": "Bridge river village",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_039",
+    "scalepack:chapter_034/quest_037",
+    "scalepack:chapter_034/quest_035"
+  ],
+  "description": "Craft for crystal automate of portal basic build. Power grow dig engine storage end rune iron trade power basic a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Find gold",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_133/quest_006"
+  ],
+  "description": "With rune rune basic fish with deep machine. Tame a fish wind bridge copper breed end water dark stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

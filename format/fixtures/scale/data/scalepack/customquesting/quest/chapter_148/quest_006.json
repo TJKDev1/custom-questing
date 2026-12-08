@@ -1,0 +1,33 @@
+{
+  "title": "Gold craft",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_005"
+  ],
+  "visibility": "secret",
+  "description": "Steam automate light tame basic the gold copper dig bridge fire deep. Portal storage the tower automate iron rune light with a water fire steam forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 6
+    }
+  ]
+}

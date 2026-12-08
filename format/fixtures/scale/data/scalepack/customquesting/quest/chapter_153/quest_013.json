@@ -1,0 +1,22 @@
+{
+  "title": "Dragon water first forest",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_153/quest_008",
+    "scalepack:chapter_153/quest_009",
+    "scalepack:chapter_153/quest_004"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 54
+    }
+  ]
+}

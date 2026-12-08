@@ -1,0 +1,30 @@
+{
+  "title": "Water fire wind",
+  "icon": "minecraft:bread",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_057"
+  ],
+  "visibility": "locked",
+  "description": "Dig of tower mine automate village dig smelt nether crystal crop dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 12
+    }
+  ],
+  "optional": true
+}

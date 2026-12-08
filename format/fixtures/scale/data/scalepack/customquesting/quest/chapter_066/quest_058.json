@@ -1,0 +1,36 @@
+{
+  "title": "Power tower",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_051",
+    "scalepack:chapter_066/quest_052",
+    "scalepack:chapter_066/quest_057"
+  ],
+  "description": "Village end crystal engine seed build craft build seed machine forge fish smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

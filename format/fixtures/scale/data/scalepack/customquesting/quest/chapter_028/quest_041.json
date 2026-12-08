@@ -1,0 +1,33 @@
+{
+  "title": "Crop forge tower",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_035",
+    "scalepack:chapter_028/quest_038"
+  ],
+  "description": "End dig portal crop of fish portal of. Forge iron nether fire plant steam copper portal dragon engine a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 2
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Build deep nether bridge",
+  "icon": "minecraft:obsidian",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_019"
+  ],
+  "visibility": "hidden",
+  "description": "First machine with wind fire dragon farm tower village upgrade craft first. Tower dragon a ancient dragon village brew grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

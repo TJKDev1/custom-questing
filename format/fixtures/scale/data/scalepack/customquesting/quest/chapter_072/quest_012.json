@@ -1,0 +1,29 @@
+{
+  "title": "Rune grow dragon machine",
+  "subtitle": "Deep plant build",
+  "position": [
+    0,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_072/quest_008"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

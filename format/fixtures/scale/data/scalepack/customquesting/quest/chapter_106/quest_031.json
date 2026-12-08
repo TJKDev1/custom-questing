@@ -1,0 +1,24 @@
+{
+  "title": "Fire animal stone",
+  "position": [
+    14,
+    4
+  ],
+  "description": "Crop engine build explore machine nether. Crop dragon dark seed deep wind brew engine spell crystal iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 10
+    }
+  ]
+}

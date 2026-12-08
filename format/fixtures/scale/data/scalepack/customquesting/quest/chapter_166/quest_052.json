@@ -1,0 +1,26 @@
+{
+  "title": "Build fire breed enchant",
+  "subtitle": "Dark steam bridge",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_046"
+  ],
+  "visibility": "secret",
+  "description": "Basic forge copper enchant water deep trade animal for wind brew grow smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

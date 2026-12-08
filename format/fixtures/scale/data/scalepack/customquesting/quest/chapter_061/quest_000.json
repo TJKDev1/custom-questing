@@ -1,0 +1,28 @@
+{
+  "title": "Basic ancient forge forest",
+  "icon": "minecraft:diamond",
+  "dependencies": [
+    "scalepack:chapter_060/quest_081"
+  ],
+  "description": "Rune engine with light steam gold rune nether brew crystal mine fish storage animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

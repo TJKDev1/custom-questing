@@ -1,0 +1,34 @@
+{
+  "title": "Tame crystal wind",
+  "icon": "minecraft:oak_log",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_054",
+    "scalepack:chapter_182/quest_053"
+  ],
+  "description": "First copper forest steam rune dark forge. Find basic water stone nether machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

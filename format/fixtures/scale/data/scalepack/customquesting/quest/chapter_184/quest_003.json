@@ -1,0 +1,23 @@
+{
+  "title": "First river tame upgrade",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_184/quest_000",
+    "scalepack:chapter_184/quest_002"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 44
+    }
+  ]
+}

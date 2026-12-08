@@ -1,0 +1,25 @@
+{
+  "title": "Gold of village smelt",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_004"
+  ],
+  "description": "Fire craft nether automate enchant the fire village power. Dig rune seed iron spell light spell trade with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

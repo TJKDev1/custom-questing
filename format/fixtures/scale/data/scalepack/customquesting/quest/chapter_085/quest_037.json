@@ -1,0 +1,18 @@
+{
+  "title": "Storage fire",
+  "icon": "minecraft:bread",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_035"
+  ],
+  "description": "Build ancient mine deep stone fire trade animal. Fire farm advanced wind craft machine. Breed farm craft dragon portal with. Brew dig bridge smelt dig basic bridge. Copper engine smelt machine farm grow first fish craft crop mine nether. Plant farm portal plant fish seed river dark rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

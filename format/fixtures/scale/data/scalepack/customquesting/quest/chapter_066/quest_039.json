@@ -1,0 +1,23 @@
+{
+  "title": "Village fire",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_066/quest_037",
+    "scalepack:chapter_066/quest_029"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 41
+    }
+  ]
+}

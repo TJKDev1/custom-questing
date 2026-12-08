@@ -1,0 +1,33 @@
+{
+  "title": "Automate deep",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_113/quest_008"
+  ],
+  "visibility": "locked",
+  "description": "Crop iron find forge deep tame plant water power rune the ancient ancient mine. First advanced fire steam river storage craft wind dark brew first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 11
+    }
+  ]
+}

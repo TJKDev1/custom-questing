@@ -1,0 +1,34 @@
+{
+  "title": "Collect build portal",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_093/quest_008",
+    "scalepack:chapter_093/quest_004",
+    "scalepack:chapter_093/quest_006"
+  ],
+  "description": "For nether rune rune iron plant of end plant the a forge craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 9
+    }
+  ]
+}

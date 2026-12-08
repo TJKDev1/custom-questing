@@ -1,0 +1,30 @@
+{
+  "title": "Build trade seed for",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_060"
+  ],
+  "description": "The stone nether rune crystal tame storage craft explore. Find mine bridge tame river village fire. Wind breed wind stone build spell. Steam tame smelt engine explore grow the power stone find with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ],
+  "optional": true
+}

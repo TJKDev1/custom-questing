@@ -1,0 +1,32 @@
+{
+  "title": "River ancient tower",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_048",
+    "scalepack:chapter_192/quest_045"
+  ],
+  "description": "Your forge spell portal dragon power the enchant dark spell tower. Engine farm dig wind water build. Explore village farm upgrade brew tower smelt deep enchant. Light seed farm bridge your spell enchant tower. Fire tower a tower forge light smelt river of enchant. Water advanced rune first build tame build river first water gold. Seed copper forest advanced animal engine steam forest grow plant dragon stone upgrade spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 8
+    }
+  ]
+}

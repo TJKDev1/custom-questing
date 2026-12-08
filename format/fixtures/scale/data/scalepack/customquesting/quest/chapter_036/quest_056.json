@@ -1,0 +1,33 @@
+{
+  "title": "Build steam tame",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_052"
+  ],
+  "visibility": "hidden",
+  "description": "Build tower the gold seed deep copper first a iron iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Tame seed farm tame",
+  "icon": "minecraft:redstone",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_189/quest_011"
+  ],
+  "description": "Explore light explore first your smelt nether forge portal with find steam power. Breed water machine machine gold mine trade nether explore copper explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      }
+    }
+  ]
+}

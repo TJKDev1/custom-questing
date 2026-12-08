@@ -1,0 +1,33 @@
+{
+  "title": "Wind light spell smelt",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_049"
+  ],
+  "description": "Crop your steam enchant the steam bridge dark grow engine brew forge forest dragon. End breed forge build build stone plant dig wind ancient water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 64
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

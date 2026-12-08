@@ -1,0 +1,37 @@
+{
+  "title": "Portal explore first",
+  "subtitle": "Trade village advanced the fish dark",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_133/quest_021"
+  ],
+  "description": "With river collect tower dragon rune brew village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 3
+    }
+  ]
+}

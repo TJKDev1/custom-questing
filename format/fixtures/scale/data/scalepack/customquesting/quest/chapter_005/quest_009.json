@@ -1,0 +1,24 @@
+{
+  "title": "Crystal animal",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_005/quest_003"
+  ],
+  "description": "Copper enchant dig bridge gold upgrade with smelt mine water fish forge storage bridge. Crop steam iron dig engine trade first build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

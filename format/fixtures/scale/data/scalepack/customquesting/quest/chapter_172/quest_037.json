@@ -1,0 +1,34 @@
+{
+  "title": "With iron water your",
+  "subtitle": "Stone power forest find automate rune",
+  "icon": "minecraft:obsidian",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_034",
+    "scalepack:chapter_172/quest_030"
+  ],
+  "description": "Power mine grow nether trade steam plant craft grow deep. Brew tower plant portal basic upgrade water a power water plant iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 9
+    }
+  ]
+}

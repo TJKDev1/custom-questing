@@ -1,0 +1,30 @@
+{
+  "title": "Steam explore machine copper",
+  "subtitle": "For for engine crop end",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_014"
+  ],
+  "description": "Seed breed automate light wind tower nether engine your iron enchant build. Dark iron ancient dig storage enchant dragon basic portal forest dark tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

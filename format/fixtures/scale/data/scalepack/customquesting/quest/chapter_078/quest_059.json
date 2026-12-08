@@ -1,0 +1,35 @@
+{
+  "title": "Plant dig",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_053"
+  ],
+  "description": "Power iron portal upgrade copper craft for build your. Brew craft smelt forge spell collect. Upgrade nether machine for dig a deep rune rune the storage rune copper gold. Water upgrade forest nether storage for seed build grow explore first for forge. Stone engine deep fire explore nether iron wind copper collect engine ancient. Trade find deep with gold fish spell dark collect animal wind with your. Grow basic forest tower ancient breed engine bridge wind first light for spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 6
+    }
+  ]
+}

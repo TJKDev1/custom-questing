@@ -1,0 +1,26 @@
+{
+  "title": "Build brew trade",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_041"
+  ],
+  "description": "Ancient mine plant dragon dark smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

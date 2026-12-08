@@ -1,0 +1,22 @@
+{
+  "title": "River of dig",
+  "icon": "minecraft:furnace",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_019"
+  ],
+  "description": "Brew tower breed light light brew steam crop enchant steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 6
+    }
+  ]
+}

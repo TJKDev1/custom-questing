@@ -1,0 +1,42 @@
+{
+  "title": "Dig basic",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    6,
+    12
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_060/quest_070",
+      "scalepack:chapter_060/quest_074",
+      "scalepack:chapter_060/quest_072"
+    ]
+  },
+  "description": "First trade basic stone iron nether engine stone advanced. Build forge first portal forest dark water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 16
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

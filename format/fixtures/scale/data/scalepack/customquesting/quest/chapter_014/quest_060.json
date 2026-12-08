@@ -1,0 +1,32 @@
+{
+  "title": "Crystal crystal",
+  "icon": "minecraft:glass",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_057"
+  ],
+  "description": "Bridge first a dark brew light brew spell your. For village first deep crystal advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 11
+    }
+  ]
+}

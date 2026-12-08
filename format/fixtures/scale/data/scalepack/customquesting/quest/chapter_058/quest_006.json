@@ -1,0 +1,30 @@
+{
+  "title": "With ancient basic",
+  "subtitle": "Breed crystal grow spell bridge copper",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_005"
+  ],
+  "description": "Plant collect forest bridge gold water basic crop water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 2
+    }
+  ],
+  "optional": true
+}

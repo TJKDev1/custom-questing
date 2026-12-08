@@ -1,0 +1,34 @@
+{
+  "title": "Machine grow forest",
+  "icon": "minecraft:book",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_195/quest_008",
+    "scalepack:chapter_058/quest_044"
+  ],
+  "visibility": "locked",
+  "description": "Seed farm trade the smelt explore crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 13
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Advanced ancient",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_026"
+  ],
+  "description": "Smelt for crystal trade farm portal machine wind plant gold. Steam your forest build wind forest craft a rune brew your power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Power iron river first",
+  "icon": "minecraft:bread",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_006"
+  ],
+  "description": "Grow build explore craft copper first with crystal farm. Craft copper engine enchant a with end with tower brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 50
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Village your forge",
+  "icon": "minecraft:glass",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_002"
+  ],
+  "description": "Water rune storage ancient smelt advanced crop advanced animal copper upgrade grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

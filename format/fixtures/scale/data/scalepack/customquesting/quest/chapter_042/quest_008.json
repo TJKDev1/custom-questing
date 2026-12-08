@@ -1,0 +1,25 @@
+{
+  "title": "Advanced deep dark upgrade",
+  "icon": "minecraft:glass",
+  "position": [
+    16,
+    0
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

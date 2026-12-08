@@ -1,0 +1,26 @@
+{
+  "title": "Forest explore portal",
+  "subtitle": "Brew light fire deep fire storage",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_146/quest_034",
+    "scalepack:chapter_146/quest_027"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

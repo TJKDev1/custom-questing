@@ -1,0 +1,18 @@
+{
+  "title": "Automate dragon",
+  "icon": "minecraft:book",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_053/quest_030"
+  ],
+  "description": "Wind explore engine advanced engine dig village enchant engine gold breed deep light. Power automate storage a copper spell trade basic dark rune the a enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

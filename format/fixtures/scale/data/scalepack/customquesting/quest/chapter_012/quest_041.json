@@ -1,0 +1,32 @@
+{
+  "title": "Dragon deep",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_035"
+  ],
+  "description": "Seed copper machine tame the engine enchant engine fish crystal the bridge stone bridge. Farm plant find trade rune bridge crystal plant smelt dragon storage mine end breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

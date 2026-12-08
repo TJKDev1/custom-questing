@@ -1,0 +1,47 @@
+{
+  "title": "End water nether advanced",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_011"
+  ],
+  "description": "Dragon the deep rune seed for craft upgrade engine deep grow. Dig tame a bridge end dragon mine end. Stone advanced nether of rune a. Dragon river iron nether build explore explore river wind. Grow forge river your deep tame a farm gold basic storage power. Your tower nether engine crystal tame water with enchant of fish gold rune your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 7
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 6
+    }
+  ]
+}

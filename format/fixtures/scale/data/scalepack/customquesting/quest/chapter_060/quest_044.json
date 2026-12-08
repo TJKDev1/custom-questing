@@ -1,0 +1,29 @@
+{
+  "title": "Bridge with engine",
+  "icon": "minecraft:furnace",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_039"
+  ],
+  "description": "Tower ancient a the power crop farm collect village trade forge. Machine smelt village steam a steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

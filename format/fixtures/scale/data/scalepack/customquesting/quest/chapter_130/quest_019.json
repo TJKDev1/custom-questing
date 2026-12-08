@@ -1,0 +1,19 @@
+{
+  "title": "Crystal iron first river",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    2
+  ],
+  "description": "River river farm advanced gold automate wind copper. Craft river tame advanced find spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 4
+    }
+  ]
+}

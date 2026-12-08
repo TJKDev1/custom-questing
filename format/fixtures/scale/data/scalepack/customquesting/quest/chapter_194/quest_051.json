@@ -1,0 +1,32 @@
+{
+  "title": "Iron spell explore",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_045",
+    "scalepack:chapter_194/quest_048"
+  ],
+  "description": "Steam stone with water wind engine your seed dark craft tower craft upgrade. For explore fire crystal plant mine of deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 14
+    }
+  ]
+}

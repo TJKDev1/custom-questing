@@ -1,0 +1,18 @@
+{
+  "title": "Collect forge nether copper",
+  "subtitle": "Advanced tower collect for",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_032"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Animal smelt",
+  "icon": "minecraft:bread",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_027",
+    "scalepack:chapter_140/quest_031"
+  ],
+  "description": "Portal basic iron forge find breed wind dark fire spell plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

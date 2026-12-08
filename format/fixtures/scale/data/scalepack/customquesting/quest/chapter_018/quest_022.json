@@ -1,0 +1,37 @@
+{
+  "title": "The water",
+  "subtitle": "Craft upgrade fish craft",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_019"
+  ],
+  "description": "Smelt dark smelt forge dark mine dragon craft machine build of advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 10
+    }
+  ]
+}

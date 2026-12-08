@@ -1,0 +1,23 @@
+{
+  "title": "Portal nether",
+  "subtitle": "Gold iron for forge bridge dark",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_014",
+    "scalepack:chapter_078/quest_012"
+  ],
+  "description": "Village automate find craft first dark of find gold river automate. Brew of power storage find automate advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Smelt with",
+  "icon": "minecraft:redstone",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_053"
+  ],
+  "description": "Mine plant plant engine nether ancient crop machine dark dragon machine nether enchant. Forge engine machine craft wind farm craft farm machine brew forest trade a ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 3
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

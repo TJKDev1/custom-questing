@@ -1,0 +1,28 @@
+{
+  "title": "Trade crop",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_020"
+  ],
+  "description": "Fish ancient tower engine fire portal tame gold animal stone tame breed ancient a. Light machine your dark deep river bridge engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

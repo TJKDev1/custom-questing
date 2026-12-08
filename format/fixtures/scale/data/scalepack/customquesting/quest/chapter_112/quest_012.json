@@ -1,0 +1,26 @@
+{
+  "title": "Craft basic",
+  "subtitle": "Find forest the explore tower dragon",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_006",
+    "scalepack:chapter_112/quest_011"
+  ],
+  "description": "Farm upgrade light breed a forest tame first forest bridge gold basic light dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

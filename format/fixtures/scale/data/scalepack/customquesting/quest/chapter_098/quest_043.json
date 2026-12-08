@@ -1,0 +1,37 @@
+{
+  "title": "Dark basic",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_039"
+  ],
+  "description": "For mine mine of fire storage dark machine find smelt plant dragon. Explore find advanced forest automate copper collect a grow crystal trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 62
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

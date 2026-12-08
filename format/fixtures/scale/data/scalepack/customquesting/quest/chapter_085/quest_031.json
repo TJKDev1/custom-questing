@@ -1,0 +1,31 @@
+{
+  "title": "Forge bridge",
+  "subtitle": "Gold engine tame",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_028"
+  ],
+  "description": "Tame end grow engine light advanced dragon machine. Fire bridge breed plant copper rune tower plant machine village bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

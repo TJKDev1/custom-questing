@@ -1,0 +1,31 @@
+{
+  "title": "Grow automate",
+  "icon": "minecraft:oak_log",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_081/quest_015"
+  ],
+  "description": "Basic enchant find bridge breed rune power brew light crop. Advanced power tower end fish a grow collect fish build mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      }
+    }
+  ]
+}

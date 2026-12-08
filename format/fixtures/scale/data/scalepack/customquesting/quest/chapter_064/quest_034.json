@@ -1,0 +1,40 @@
+{
+  "title": "Upgrade iron collect build",
+  "subtitle": "Village build tame wind first",
+  "icon": "minecraft:furnace",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_064/quest_033",
+      "scalepack:chapter_064/quest_031"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

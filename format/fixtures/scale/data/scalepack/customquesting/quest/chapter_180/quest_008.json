@@ -1,0 +1,33 @@
+{
+  "title": "Ancient wind",
+  "subtitle": "Mine light portal with",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_003",
+    "scalepack:chapter_180/quest_004",
+    "scalepack:chapter_180/quest_006"
+  ],
+  "visibility": "hidden",
+  "description": "Portal seed your light water river nether dark dark first. Advanced forge advanced rune trade enchant nether storage engine dragon explore village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

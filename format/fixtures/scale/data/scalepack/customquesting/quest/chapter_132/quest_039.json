@@ -1,0 +1,30 @@
+{
+  "title": "Portal fire crystal",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_035"
+  ],
+  "description": "With advanced enchant bridge tame explore upgrade steam a with for stone spell dig. Deep basic engine dig storage deep dark machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "A of",
+  "subtitle": "Gold animal seed dragon",
+  "icon": "minecraft:oak_log",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_045/quest_000"
+  ],
+  "visibility": "locked",
+  "description": "Advanced plant nether find tower village dragon copper fish breed breed dig forest plant. Forge the basic storage portal river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 21
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 14
+    }
+  ]
+}

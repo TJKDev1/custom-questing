@@ -1,0 +1,29 @@
+{
+  "title": "Mine seed crystal for",
+  "subtitle": "Explore for fish spell upgrade farm",
+  "icon": "minecraft:obsidian",
+  "visibility": "locked",
+  "description": "Farm your of explore machine light. End gold fish dark find crop nether river seed brew steam first village. Nether tame portal basic river enchant gold. Advanced dig spell power machine first farm tame machine grow for wind water rune. Light smelt engine iron nether with the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

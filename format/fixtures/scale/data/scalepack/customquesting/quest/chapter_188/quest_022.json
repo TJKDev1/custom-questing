@@ -1,0 +1,40 @@
+{
+  "title": "Your fish seed",
+  "subtitle": "Rune brew steam gold breed of",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_018"
+  ],
+  "visibility": "locked",
+  "description": "Enchant deep steam for water animal ancient plant rune copper enchant advanced dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 59
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ],
+  "optional": true
+}

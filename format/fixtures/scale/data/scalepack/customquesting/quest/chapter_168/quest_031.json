@@ -1,0 +1,31 @@
+{
+  "title": "River seed trade",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_168/quest_026",
+      "scalepack:chapter_168/quest_023",
+      "scalepack:chapter_168/quest_025"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 8
+    }
+  ]
+}

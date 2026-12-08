@@ -1,0 +1,21 @@
+{
+  "title": "Build automate spell",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_030"
+  ],
+  "description": "Breed river gold upgrade fire of ancient forge. Grow gold gold machine water mine forest ancient with fire rune portal advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 34
+    }
+  ]
+}

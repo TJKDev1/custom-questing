@@ -1,0 +1,39 @@
+{
+  "title": "Smelt end spell",
+  "subtitle": "Mine power spell the",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_087/quest_013"
+  ],
+  "description": "Plant dark smelt smelt dragon tame farm collect dragon grow end. Stone build fish trade iron engine your grow village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

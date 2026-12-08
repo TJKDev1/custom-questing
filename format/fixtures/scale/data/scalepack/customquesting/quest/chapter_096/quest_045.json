@@ -1,0 +1,29 @@
+{
+  "title": "Ancient crop",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_042"
+  ],
+  "description": "Portal iron portal plant crop a power automate collect rune upgrade forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

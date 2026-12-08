@@ -1,0 +1,33 @@
+{
+  "title": "Spell animal animal breed",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_001"
+  ],
+  "description": "With fish tower the iron first water forge grow explore of portal. Dragon dragon automate find village river plant advanced stone tame fire river basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 14
+    }
+  ],
+  "optional": true
+}

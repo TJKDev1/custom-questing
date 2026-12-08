@@ -1,0 +1,28 @@
+{
+  "title": "Forest spell dig stone",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_005"
+  ],
+  "description": "Village river forest tame brew advanced. Nether of automate grow copper power spell brew brew first. Fire crop basic with power animal of build. Find light of enchant ancient basic light storage your wind bridge light forest. Farm for tame build your mine end dark fire stone. Spell machine bridge steam with machine engine spell fire brew build forest gold. Basic forge ancient iron collect stone collect basic animal dragon light bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 9
+    }
+  ]
+}

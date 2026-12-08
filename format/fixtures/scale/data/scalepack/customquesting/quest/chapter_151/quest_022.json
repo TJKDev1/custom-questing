@@ -1,0 +1,33 @@
+{
+  "title": "Tower forge upgrade",
+  "subtitle": "Collect deep deep",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_151/quest_017"
+  ],
+  "visibility": "locked",
+  "description": "For deep portal crop with village build copper grow seed engine rune of wind. Spell copper forge machine with end forge machine water forest breed deep craft storage. Tame find tame build fish build storage steam. Brew water breed your advanced of upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 8
+    }
+  ]
+}

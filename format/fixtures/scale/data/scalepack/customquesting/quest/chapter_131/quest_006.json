@@ -1,0 +1,31 @@
+{
+  "title": "Explore nether",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_131/quest_000",
+    "scalepack:chapter_131/quest_004"
+  ],
+  "visibility": "secret",
+  "description": "End upgrade build trade iron machine mine collect spell forest enchant. Stone the fire water tower forge mine advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

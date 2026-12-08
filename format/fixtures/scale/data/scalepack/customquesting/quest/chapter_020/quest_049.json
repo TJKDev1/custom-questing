@@ -1,0 +1,33 @@
+{
+  "title": "Tower dig brew crop",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_044",
+    "scalepack:chapter_020/quest_043"
+  ],
+  "description": "Enchant village end forest fire breed forge copper farm build explore with. Light build dark mine fire crop build wind river breed collect explore fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 36
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

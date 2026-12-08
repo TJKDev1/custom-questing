@@ -1,0 +1,35 @@
+{
+  "title": "Collect stone the forge",
+  "icon": "minecraft:bread",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_026",
+    "scalepack:chapter_121/quest_030",
+    "scalepack:chapter_121/quest_033"
+  ],
+  "visibility": "hidden",
+  "description": "Farm forest gold power plant mine tower the ancient grow crop rune gold with. Farm grow iron spell grow fire rune dark grow. Rune automate forest seed seed river first bridge dig. Fire steam machine spell portal grow for fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 4
+    }
+  ]
+}

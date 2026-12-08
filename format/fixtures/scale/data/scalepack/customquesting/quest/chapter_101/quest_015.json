@@ -1,0 +1,27 @@
+{
+  "title": "Fire animal",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_101/quest_011",
+    "scalepack:chapter_101/quest_008",
+    "scalepack:chapter_057/quest_015"
+  ],
+  "description": "Forest tame seed smelt plant collect plant power wind ancient forge. A collect automate water power spell spell brew deep grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

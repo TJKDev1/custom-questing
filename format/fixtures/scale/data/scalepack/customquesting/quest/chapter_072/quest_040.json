@@ -1,0 +1,34 @@
+{
+  "title": "Machine your",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_038",
+    "scalepack:chapter_072/quest_035",
+    "scalepack:chapter_072/quest_033"
+  ],
+  "visibility": "hidden",
+  "description": "Collect wind steam basic build dark grow tower your river find. Portal craft copper animal end bridge storage plant advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 9
+    }
+  ]
+}

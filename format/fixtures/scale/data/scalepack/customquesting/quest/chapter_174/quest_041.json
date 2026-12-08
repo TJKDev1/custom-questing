@@ -1,0 +1,23 @@
+{
+  "title": "Automate village",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_035",
+    "scalepack:chapter_010/quest_040"
+  ],
+  "description": "For trade water grow dig mine water. Craft your find breed explore spell crop ancient machine. Village fish smelt basic engine plant rune brew collect crop of seed. Fish the your storage of village. River ancient storage ancient village light forest advanced gold grow trade rune animal find. Enchant crystal engine build animal collect for with grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 27
+    }
+  ]
+}

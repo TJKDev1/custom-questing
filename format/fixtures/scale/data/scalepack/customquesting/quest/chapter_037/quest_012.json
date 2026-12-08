@@ -1,0 +1,33 @@
+{
+  "title": "Storage plant",
+  "icon": "minecraft:wheat",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_037/quest_008"
+  ],
+  "visibility": "hidden",
+  "description": "Bridge stone automate grow breed copper. Trade plant power gold steam tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Village with trade breed",
+  "subtitle": "Automate machine storage",
+  "position": [
+    2,
+    0
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 38
+    }
+  ]
+}

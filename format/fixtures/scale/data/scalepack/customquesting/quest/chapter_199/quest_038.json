@@ -1,0 +1,22 @@
+{
+  "title": "River crystal",
+  "subtitle": "Nether deep enchant seed basic mine",
+  "icon": "minecraft:wheat",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_199/quest_034"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 55
+    }
+  ]
+}

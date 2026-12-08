@@ -1,0 +1,26 @@
+{
+  "title": "Collect fish",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_047"
+  ],
+  "description": "Forest spell automate gold light seed forge find for tower your storage advanced ancient.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 21
+    }
+  ]
+}

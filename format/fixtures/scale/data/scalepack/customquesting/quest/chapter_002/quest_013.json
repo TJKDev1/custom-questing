@@ -1,0 +1,25 @@
+{
+  "title": "Animal breed collect",
+  "position": [
+    2,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_002/quest_012",
+    "scalepack:chapter_002/quest_003",
+    "scalepack:chapter_002/quest_007"
+  ],
+  "visibility": "secret",
+  "description": "Fire forge fish basic the plant find your gold forge tower fish water gold. Water find crop iron your seed of fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 18
+    }
+  ]
+}

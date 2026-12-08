@@ -1,0 +1,33 @@
+{
+  "title": "Power dig",
+  "icon": "minecraft:book",
+  "position": [
+    20,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_059/quest_008"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

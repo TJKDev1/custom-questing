@@ -1,0 +1,25 @@
+{
+  "title": "Your smelt",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_089/quest_034",
+    "scalepack:chapter_089/quest_037",
+    "scalepack:chapter_089/quest_032",
+    "scalepack:chapter_013/quest_003"
+  ],
+  "description": "Machine ancient craft advanced fish mine. A crystal brew find brew first crop village grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 13
+    }
+  ]
+}

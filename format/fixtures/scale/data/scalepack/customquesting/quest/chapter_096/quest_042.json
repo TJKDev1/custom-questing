@@ -1,0 +1,23 @@
+{
+  "title": "For stone water",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_040"
+  ],
+  "description": "Animal river smelt plant dragon gold dig light wind crop forge mine find.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

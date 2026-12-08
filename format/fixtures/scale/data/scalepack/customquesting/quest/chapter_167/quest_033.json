@@ -1,0 +1,30 @@
+{
+  "title": "Light basic forest automate",
+  "icon": "minecraft:bread",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_032",
+    "scalepack:chapter_167/quest_031"
+  ],
+  "visibility": "locked",
+  "description": "Fish ancient power trade bridge brew tower your smelt steam gold of. Portal crop light craft nether deep wind brew seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 2
+    }
+  ]
+}

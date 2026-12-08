@@ -1,0 +1,23 @@
+{
+  "title": "Collect dark deep",
+  "subtitle": "Automate machine craft light upgrade",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_029"
+  ],
+  "description": "Advanced water forge of breed crystal explore collect spell enchant trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 48
+    }
+  ]
+}

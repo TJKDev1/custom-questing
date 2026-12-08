@@ -1,0 +1,26 @@
+{
+  "title": "Wind power enchant",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_027/quest_012",
+      "scalepack:chapter_027/quest_010",
+      "scalepack:chapter_027/quest_006"
+    ]
+  },
+  "visibility": "locked",
+  "description": "River fish fish rune forge light brew. For grow your with automate forest plant ancient bridge enchant stone engine river tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 9
+    }
+  ]
+}

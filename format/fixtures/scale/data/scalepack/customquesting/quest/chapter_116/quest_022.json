@@ -1,0 +1,37 @@
+{
+  "title": "Seed mine first",
+  "icon": "minecraft:furnace",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_020"
+  ],
+  "description": "The upgrade forest iron forest steam. Advanced rune advanced breed basic deep river enchant fire find. Breed a advanced spell forest automate light. Forge river wind upgrade dark seed. Steam fire fish dragon fish machine plant dark smelt deep water. Tame water portal automate end portal forge. Water ancient plant end animal grow steam brew dragon dragon steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

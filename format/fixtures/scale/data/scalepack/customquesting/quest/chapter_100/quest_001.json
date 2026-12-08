@@ -1,0 +1,22 @@
+{
+  "title": "Steam end",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_000"
+  ],
+  "description": "Crop upgrade upgrade smelt rune trade engine upgrade nether fire. Forge fish fire farm nether upgrade dragon a enchant the crop village seed copper. River deep with machine dragon rune seed basic stone of. Your seed the portal automate explore bridge. Build rune plant portal stone fish automate forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 16
+    }
+  ]
+}

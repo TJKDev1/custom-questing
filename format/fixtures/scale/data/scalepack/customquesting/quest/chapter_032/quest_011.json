@@ -1,0 +1,32 @@
+{
+  "title": "Gold advanced machine",
+  "icon": "minecraft:obsidian",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_005"
+  ],
+  "description": "Upgrade crystal find with dig with the bridge end forge nether. Trade spell fire forge craft upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 4
+    }
+  ]
+}

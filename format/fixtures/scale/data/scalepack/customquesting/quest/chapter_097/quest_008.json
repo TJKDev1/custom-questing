@@ -1,0 +1,30 @@
+{
+  "title": "Forge with",
+  "icon": "minecraft:diamond",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_097/quest_007"
+  ],
+  "description": "Spell tower animal trade fire animal iron. Forge machine of plant of ancient bridge storage of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 38
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

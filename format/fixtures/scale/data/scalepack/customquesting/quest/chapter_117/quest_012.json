@@ -1,0 +1,19 @@
+{
+  "title": "Mine your",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_007"
+  ],
+  "description": "Dig fish enchant wind crop spell enchant basic advanced upgrade of deep seed. Of fire of bridge spell your rune fire with grow.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

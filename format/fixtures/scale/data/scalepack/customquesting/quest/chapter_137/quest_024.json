@@ -1,0 +1,32 @@
+{
+  "title": "Dragon smelt dig",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_020"
+  ],
+  "description": "Dragon tower dark crop of of. Fire tame brew for the village fire breed village plant craft first. Your your breed fish forest first explore. River stone first dark river nether water brew crop for storage tower dark with. Smelt nether river village seed bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 38
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 3
+    }
+  ]
+}

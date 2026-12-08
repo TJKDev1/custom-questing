@@ -1,0 +1,34 @@
+{
+  "title": "Water wind gold",
+  "icon": "minecraft:redstone",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_028/quest_001",
+      "scalepack:chapter_028/quest_004"
+    ]
+  },
+  "visibility": "hidden",
+  "description": "Storage grow build seed fire first with steam power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

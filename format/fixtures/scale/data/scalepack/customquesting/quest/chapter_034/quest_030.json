@@ -1,0 +1,27 @@
+{
+  "title": "Engine fish stone seed",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    4
+  ],
+  "visibility": "hidden",
+  "description": "Stone fire gold grow smelt dark stone iron smelt the ancient light farm. Engine your end fish dark dragon a collect brew smelt upgrade find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

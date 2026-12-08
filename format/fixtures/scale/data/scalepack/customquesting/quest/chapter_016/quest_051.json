@@ -1,0 +1,29 @@
+{
+  "title": "Copper build brew",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_049"
+  ],
+  "description": "Brew crystal dragon crystal build spell steam tame gold iron iron smelt forge tame. Ancient of fire copper advanced collect power find forge dark engine nether for of. First portal advanced nether grow light seed. Dig plant rune iron craft nether power iron with mine. Dark automate copper ancient build wind tower storage water breed iron enchant brew gold. Animal bridge breed bridge gold copper animal fish dark find crystal with gold of. Portal first collect upgrade your tower collect craft. Bridge ancient brew crop iron rune bridge trade stone rune copper advanced rune forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Nether advanced",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    10,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_070",
+    "scalepack:chapter_174/quest_076"
+  ],
+  "description": "A plant forge collect animal fish forge ancient steam trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 2
+    }
+  ],
+  "optional": true
+}

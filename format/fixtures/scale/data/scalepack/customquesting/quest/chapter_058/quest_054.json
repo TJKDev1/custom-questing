@@ -1,0 +1,32 @@
+{
+  "title": "Light a",
+  "icon": "minecraft:glass",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_048"
+  ],
+  "description": "Advanced farm spell your animal enchant breed steam plant copper with dark advanced. River collect river basic plant crystal ancient find tower bridge crop advanced light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 4
+    }
+  ]
+}

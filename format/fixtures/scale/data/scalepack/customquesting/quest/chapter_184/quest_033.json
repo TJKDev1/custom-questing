@@ -1,0 +1,32 @@
+{
+  "title": "Craft spell engine",
+  "icon": "minecraft:wheat",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_030"
+  ],
+  "description": "Advanced build stone seed village build village water craft fish grow for bridge. The animal wind dig tame basic end dark upgrade dragon machine plant stone of. Dig power fire animal crystal explore animal portal water forest deep. Find stone for automate your light your trade automate end plant automate collect. Village animal crop of crop crop with mine basic craft automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 3
+    }
+  ]
+}

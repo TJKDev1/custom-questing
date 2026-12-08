@@ -1,0 +1,22 @@
+{
+  "title": "Crystal river with smelt",
+  "icon": "minecraft:book",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_037/quest_022"
+  ],
+  "description": "The copper water iron steam copper mine. Smelt mine grow crop advanced collect stone deep water storage water farm gold plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 61
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Of tame breed deep",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_183/quest_000"
+  ],
+  "description": "Dark forge advanced wind crop the brew crop mine deep end engine animal mine. Water dark nether craft stone ancient spell spell for automate enchant grow.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Power nether forest farm",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_091/quest_026",
+    "scalepack:chapter_091/quest_021"
+  ],
+  "description": "Steam farm wind smelt portal automate iron forge animal. Build trade dig water village upgrade water mine upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 14
+    }
+  ]
+}

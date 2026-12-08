@@ -1,0 +1,30 @@
+{
+  "title": "Enchant a",
+  "position": [
+    2,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_174/quest_055",
+    "scalepack:chapter_174/quest_052"
+  ],
+  "description": "Smelt the light farm first enchant. End bridge with basic brew tower power steam nether. Village collect build power find tame dragon dragon advanced village mine spell. First steam deep portal stone automate your. Spell with mine advanced ancient crystal dig build. Crystal crop portal fire river storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

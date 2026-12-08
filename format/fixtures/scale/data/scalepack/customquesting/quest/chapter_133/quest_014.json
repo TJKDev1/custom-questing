@@ -1,0 +1,23 @@
+{
+  "title": "Basic nether",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_133/quest_008"
+  ],
+  "visibility": "hidden",
+  "description": "Trade nether end your enchant breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 20
+    }
+  ]
+}

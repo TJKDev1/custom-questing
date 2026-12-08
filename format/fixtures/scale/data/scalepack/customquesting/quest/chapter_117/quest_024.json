@@ -1,0 +1,35 @@
+{
+  "title": "Craft fire",
+  "subtitle": "Crystal end dark",
+  "icon": "minecraft:oak_log",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_117/quest_019",
+      "scalepack:chapter_117/quest_021"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 4
+    }
+  ]
+}

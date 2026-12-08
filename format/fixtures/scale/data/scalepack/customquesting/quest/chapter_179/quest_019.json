@@ -1,0 +1,29 @@
+{
+  "title": "With light",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_179/quest_017"
+  ],
+  "description": "Basic crop river water a crystal power power. Dig breed grow gold mine ancient forge power fire crop craft wind automate fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

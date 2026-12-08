@@ -1,0 +1,28 @@
+{
+  "title": "Bridge machine tame breed",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_001/quest_027"
+  ],
+  "description": "Portal bridge nether grow light dragon collect light advanced. Copper rune collect mine trade dig steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Stone ancient for trade",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_008"
+  ],
+  "description": "Wind water light dragon first light water light trade the deep crop enchant breed. The mine craft trade the deep spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 38
+    }
+  ]
+}

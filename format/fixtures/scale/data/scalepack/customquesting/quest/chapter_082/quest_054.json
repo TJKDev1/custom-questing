@@ -1,0 +1,33 @@
+{
+  "title": "Spell end gold",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_053"
+  ],
+  "visibility": "hidden",
+  "description": "Crop forest crop enchant with dragon crop collect. Smelt mine seed smelt light automate portal smelt end gold. End wind brew grow collect engine rune collect storage explore rune farm stone. Fire spell of of plant grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 11
+    }
+  ]
+}

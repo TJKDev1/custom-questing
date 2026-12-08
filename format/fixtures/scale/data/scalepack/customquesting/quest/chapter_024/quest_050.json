@@ -1,0 +1,29 @@
+{
+  "title": "Ancient deep craft storage",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_048"
+  ],
+  "description": "With tower forge river power steam upgrade mine collect storage storage seed mine dragon. Enchant smelt your stone advanced light rune storage craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

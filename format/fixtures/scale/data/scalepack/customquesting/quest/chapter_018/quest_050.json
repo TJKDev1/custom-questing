@@ -1,0 +1,22 @@
+{
+  "title": "Dig stone smelt",
+  "position": [
+    4,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_018/quest_045",
+    "scalepack:chapter_000/quest_039"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 48
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Smelt build breed mine",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_046"
+  ],
+  "description": "Ancient end stone dig village plant light. Power your farm basic plant dragon forest automate. Your grow dragon animal basic craft portal. Collect storage seed first smelt copper plant nether plant trade iron copper crystal. Plant portal grow nether brew iron. Wind a spell tower plant for with explore find engine of engine. The upgrade forge storage smelt tower tower forge with advanced.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 3
+    }
+  ]
+}

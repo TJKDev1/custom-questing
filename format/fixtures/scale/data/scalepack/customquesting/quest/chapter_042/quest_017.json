@@ -1,0 +1,32 @@
+{
+  "title": "Of tower dark a",
+  "subtitle": "Of end fire deep enchant steam",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_012"
+  ],
+  "description": "Forest iron for breed the plant of seed crystal breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 2
+    }
+  ]
+}

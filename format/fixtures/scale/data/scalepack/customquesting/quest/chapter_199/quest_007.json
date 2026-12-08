@@ -1,0 +1,36 @@
+{
+  "title": "Smelt deep brew",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_199/quest_002",
+      "scalepack:chapter_199/quest_004"
+    ]
+  },
+  "description": "Portal enchant tower mine plant collect dig smelt river enchant gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 15
+    }
+  ]
+}

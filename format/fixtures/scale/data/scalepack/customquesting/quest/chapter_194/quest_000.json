@@ -1,0 +1,33 @@
+{
+  "title": "Stone for crystal",
+  "icon": "minecraft:iron_ingot",
+  "dependencies": [
+    "scalepack:chapter_193/quest_016"
+  ],
+  "description": "Brew rune power wind upgrade spell copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "For your",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_019/quest_016"
+  ],
+  "description": "Gold seed trade water basic dragon. First machine build for spell build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 23
+    }
+  ]
+}

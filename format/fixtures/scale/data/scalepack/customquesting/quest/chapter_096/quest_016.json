@@ -1,0 +1,35 @@
+{
+  "title": "Automate with",
+  "icon": "minecraft:redstone",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_006",
+    "scalepack:chapter_096/quest_014",
+    "scalepack:chapter_096/quest_012"
+  ],
+  "visibility": "secret",
+  "description": "Forest power crystal first gold farm dig storage upgrade for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 14
+    }
+  ]
+}

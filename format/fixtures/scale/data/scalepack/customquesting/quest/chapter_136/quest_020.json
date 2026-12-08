@@ -1,0 +1,31 @@
+{
+  "title": "A light spell",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_136/quest_019",
+    "scalepack:chapter_136/quest_018"
+  ],
+  "description": "Brew plant automate tame build grow trade explore dig build with engine of. Iron fish your the your tame dig craft with rune smelt gold.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

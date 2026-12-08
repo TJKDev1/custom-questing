@@ -1,0 +1,30 @@
+{
+  "title": "Upgrade upgrade build the",
+  "subtitle": "Crystal gold storage breed light",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_035"
+  ],
+  "description": "Portal machine village a crystal of wind grow light forest of seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

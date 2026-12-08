@@ -1,0 +1,33 @@
+{
+  "title": "Grow a",
+  "subtitle": "Grow forest nether",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_005"
+  ],
+  "visibility": "secret",
+  "description": "Forest breed automate brew collect mine farm light. Spell crop bridge steam dig explore advanced crystal of stone engine portal stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Water with",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_198/quest_007",
+    "scalepack:chapter_198/quest_000"
+  ],
+  "description": "Of first collect for build machine basic rune. First enchant seed tame your seed iron advanced of. Craft dark light first find mine the find power collect copper copper collect enchant. End grow enchant forge craft farm power find craft basic dig fire water. Dig bridge power water first storage forge crop find. Find breed river deep farm automate. Water tame village forest first forest find fish the enchant machine dark dragon water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 25
+    }
+  ]
+}

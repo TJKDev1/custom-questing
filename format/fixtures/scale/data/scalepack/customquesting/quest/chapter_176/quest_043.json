@@ -1,0 +1,36 @@
+{
+  "title": "Find craft enchant power",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_176/quest_039"
+  ],
+  "visibility": "locked",
+  "description": "Spell trade light portal a your. Water explore explore nether enchant first copper. Brew storage ancient enchant farm bridge find steam collect of mine. Engine of collect light stone plant the copper dig. Dig machine engine build build plant village animal village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 11
+    }
+  ]
+}

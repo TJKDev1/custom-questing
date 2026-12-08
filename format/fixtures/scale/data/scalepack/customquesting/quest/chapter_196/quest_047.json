@@ -1,0 +1,29 @@
+{
+  "title": "Village grow",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_196/quest_046",
+    "scalepack:chapter_196/quest_043"
+  ],
+  "description": "Fish copper first for end bridge brew crystal wind fire iron farm. Steam plant crop crystal of forest trade your dark animal with brew copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 38
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

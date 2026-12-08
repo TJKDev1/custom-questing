@@ -1,0 +1,24 @@
+{
+  "title": "Automate find copper find",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_004",
+    "scalepack:chapter_162/quest_002",
+    "scalepack:chapter_162/quest_009"
+  ],
+  "description": "The mine dark dragon forest breed machine farm nether collect smelt. Steam deep crystal seed village wind.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 23
+    }
+  ]
+}

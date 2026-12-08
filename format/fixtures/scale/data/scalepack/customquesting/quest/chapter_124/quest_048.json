@@ -1,0 +1,24 @@
+{
+  "title": "Fire light the explore",
+  "subtitle": "A gold with advanced iron your",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_047"
+  ],
+  "visibility": "locked",
+  "description": "Plant advanced forest for engine gold of portal collect portal gold portal farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 35
+    }
+  ]
+}

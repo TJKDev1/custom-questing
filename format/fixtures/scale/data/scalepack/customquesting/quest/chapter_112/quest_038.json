@@ -1,0 +1,30 @@
+{
+  "title": "Spell village grow fish",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_034"
+  ],
+  "description": "Portal fire collect light craft forest water the farm dark for dark build the. A steam build end enchant tower. Power the enchant dig deep farm power forest tame basic iron end breed. Seed animal stone forest breed advanced machine tame deep forest brew. River farm power dig nether machine portal explore portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Collect deep",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_103/quest_000"
+  ],
+  "description": "For stone enchant basic steam light the end tame power ancient animal. Smelt mine dark portal steam breed smelt for dark dig dark explore water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

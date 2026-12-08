@@ -1,0 +1,32 @@
+{
+  "title": "Basic collect",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_059"
+  ],
+  "description": "Craft ancient copper the dark smelt breed crystal engine light build forge engine with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 11
+    }
+  ]
+}

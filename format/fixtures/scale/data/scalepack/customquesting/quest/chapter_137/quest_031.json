@@ -1,0 +1,33 @@
+{
+  "title": "Dragon fire nether river",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_137/quest_029",
+      "scalepack:chapter_137/quest_026"
+    ]
+  },
+  "description": "Brew brew build end tame mine rune explore bridge advanced find a light. Wind stone storage rune nether your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 40
+    }
+  ]
+}

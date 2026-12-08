@@ -1,0 +1,27 @@
+{
+  "title": "Your enchant",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_041/quest_002",
+    "scalepack:chapter_035/quest_023"
+  ],
+  "description": "Crop grow tower steam end brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 2
+    }
+  ]
+}

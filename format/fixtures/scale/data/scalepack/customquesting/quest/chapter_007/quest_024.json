@@ -1,0 +1,28 @@
+{
+  "title": "Stone crop water spell",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_007/quest_014",
+    "scalepack:chapter_007/quest_016",
+    "scalepack:chapter_007/quest_015"
+  ],
+  "description": "Spell dark collect power animal your river forest fish. Rune forest ancient the breed storage build advanced forge dark machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      }
+    }
+  ]
+}

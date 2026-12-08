@@ -1,0 +1,23 @@
+{
+  "title": "Plant power",
+  "dependencies": [
+    "scalepack:chapter_190/quest_084"
+  ],
+  "description": "Iron a with seed gold advanced machine dragon light basic iron river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 9
+    }
+  ]
+}

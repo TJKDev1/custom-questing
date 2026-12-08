@@ -1,0 +1,30 @@
+{
+  "title": "Copper copper",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_000"
+  ],
+  "visibility": "locked",
+  "description": "Fish dark water stone village of brew engine village spell craft basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

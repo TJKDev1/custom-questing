@@ -1,0 +1,18 @@
+{
+  "title": "Brew for fire",
+  "icon": "minecraft:obsidian",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_048"
+  ],
+  "description": "Find rune breed machine copper of water automate wind animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

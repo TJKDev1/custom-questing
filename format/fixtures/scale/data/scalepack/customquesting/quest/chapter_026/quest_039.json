@@ -1,0 +1,25 @@
+{
+  "title": "Seed forest trade brew",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_037"
+  ],
+  "description": "Crystal find crystal engine power tame enchant trade automate of advanced. Nether first end stone farm bridge bridge deep advanced gold wind portal iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

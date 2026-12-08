@@ -1,0 +1,40 @@
+{
+  "title": "Forge of",
+  "subtitle": "Seed water first bridge",
+  "icon": "minecraft:diamond",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_109/quest_028"
+  ],
+  "description": "Bridge iron stone river steam seed for mine. Crystal trade grow tame seed gold grow grow bridge the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 9
+    }
+  ]
+}

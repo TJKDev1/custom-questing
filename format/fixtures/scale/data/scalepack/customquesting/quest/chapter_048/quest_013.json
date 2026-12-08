@@ -1,0 +1,32 @@
+{
+  "title": "Fish tame light",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_007"
+  ],
+  "description": "First storage collect dragon upgrade smelt seed seed. Of tame dark first advanced light engine gold a forest build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 4
+    }
+  ]
+}

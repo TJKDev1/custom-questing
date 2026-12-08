@@ -1,0 +1,53 @@
+{
+  "title": "Forest tower forest portal",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_010/quest_066",
+      "scalepack:chapter_010/quest_069"
+    ]
+  },
+  "description": "Fish steam crop farm portal rune collect collect farm of crystal dig machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 4
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      }
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 15
+    }
+  ]
+}

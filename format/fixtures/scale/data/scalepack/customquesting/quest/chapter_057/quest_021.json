@@ -1,0 +1,22 @@
+{
+  "title": "Tower machine",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_057/quest_015"
+  ],
+  "description": "Village brew tower the copper steam fire gold. Fire end portal build for nether breed tame farm your river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 40
+    }
+  ]
+}

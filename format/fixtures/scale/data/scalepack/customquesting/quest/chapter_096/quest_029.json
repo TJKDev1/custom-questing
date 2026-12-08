@@ -1,0 +1,34 @@
+{
+  "title": "Of advanced trade",
+  "subtitle": "Dragon light farm",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_023"
+  ],
+  "visibility": "locked",
+  "description": "Tame ancient forge seed automate power village spell collect animal. Dragon first basic brew breed village crop fire village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

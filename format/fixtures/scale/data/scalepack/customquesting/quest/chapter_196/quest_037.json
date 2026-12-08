@@ -1,0 +1,17 @@
+{
+  "title": "Bridge enchant end",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_196/quest_034"
+  ],
+  "description": "A animal water trade build plant breed enchant enchant crystal your tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

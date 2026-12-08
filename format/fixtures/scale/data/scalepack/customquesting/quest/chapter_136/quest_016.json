@@ -1,0 +1,28 @@
+{
+  "title": "Forge portal spell river",
+  "icon": "minecraft:book",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_136/quest_015"
+  ],
+  "visibility": "locked",
+  "description": "First find crop upgrade wind for. Village bridge trade gold collect fish end wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "optional": true
+}

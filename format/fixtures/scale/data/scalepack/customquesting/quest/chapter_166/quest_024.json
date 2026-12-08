@@ -1,0 +1,23 @@
+{
+  "title": "For a end",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_023"
+  ],
+  "visibility": "locked",
+  "description": "Village trade of plant dark rune crystal your your animal iron of animal tame. Build grow light upgrade breed with forge animal with ancient tower fish plant storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 63
+    }
+  ]
+}

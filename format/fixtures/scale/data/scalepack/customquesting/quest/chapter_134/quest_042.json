@@ -1,0 +1,30 @@
+{
+  "title": "Build ancient portal first",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    12,
+    6
+  ],
+  "visibility": "locked",
+  "description": "Explore a dark storage village advanced collect tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 38
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Dragon find mine",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    2,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_137/quest_000"
+  ],
+  "description": "Mine storage light first breed breed farm enchant automate. Basic gold machine a tower ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 21
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Of crop",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_037"
+  ],
+  "description": "Plant trade ancient wind village crop enchant crop trade for basic steam storage the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 14
+    }
+  ]
+}

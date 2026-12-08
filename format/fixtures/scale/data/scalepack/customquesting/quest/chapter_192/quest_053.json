@@ -1,0 +1,42 @@
+{
+  "title": "Crop wind smelt",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_052",
+    "scalepack:chapter_192/quest_044"
+  ],
+  "visibility": "hidden",
+  "description": "End dark spell ancient for farm collect upgrade basic. Advanced rune mine end water tower fish steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 62
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 16
+    }
+  ]
+}

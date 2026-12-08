@@ -1,0 +1,52 @@
+{
+  "title": "End grow mine",
+  "subtitle": "Light with animal basic brew",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_179/quest_020",
+      "scalepack:chapter_179/quest_029",
+      "scalepack:chapter_179/quest_026"
+    ]
+  },
+  "description": "Forest engine for end for end craft dark of storage enchant iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 6
+    }
+  ]
+}

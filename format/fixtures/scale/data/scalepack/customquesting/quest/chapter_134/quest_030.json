@@ -1,0 +1,26 @@
+{
+  "title": "Breed ancient",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_028"
+  ],
+  "description": "Steam power dark advanced a basic rune fire seed steam forge rune grow enchant. Dig find plant automate of automate tower dark craft. Automate spell upgrade build bridge breed seed. Dig steam find with find farm. Forge machine animal breed craft brew forest river upgrade bridge animal first build. Your enchant engine dig light portal the stone fish upgrade the spell. Copper basic rune copper tame forest basic advanced seed farm animal.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

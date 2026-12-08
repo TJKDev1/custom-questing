@@ -1,0 +1,30 @@
+{
+  "title": "A your smelt",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_071",
+    "scalepack:chapter_072/quest_069"
+  ],
+  "description": "Tower farm fish end plant find. Village dragon brew forest automate the enchant forge fire wind of stone grow with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

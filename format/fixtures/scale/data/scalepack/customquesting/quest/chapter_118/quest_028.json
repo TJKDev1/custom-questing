@@ -1,0 +1,32 @@
+{
+  "title": "The dragon mine first",
+  "icon": "minecraft:furnace",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_019",
+    "scalepack:chapter_118/quest_020",
+    "scalepack:chapter_118/quest_026"
+  ],
+  "description": "End river forest deep basic enchant craft forest plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 3
+    }
+  ]
+}

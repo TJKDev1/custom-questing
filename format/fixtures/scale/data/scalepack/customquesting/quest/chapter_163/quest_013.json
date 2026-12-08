@@ -1,0 +1,29 @@
+{
+  "title": "Village fish farm enchant",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_163/quest_012"
+  ],
+  "description": "Find river automate water machine end tower upgrade portal basic nether. Trade automate dragon collect dig breed with build steam plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 44
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 9
+    }
+  ]
+}

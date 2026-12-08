@@ -1,0 +1,22 @@
+{
+  "title": "River portal",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_156/quest_055"
+  ],
+  "description": "End bridge first breed breed portal fire advanced machine dragon stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 61
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Animal fish fire",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_092/quest_054",
+      "scalepack:chapter_092/quest_056"
+    ]
+  },
+  "description": "Fire plant farm light collect iron end gold enchant of. Smelt upgrade deep a advanced trade forest plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 7
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 16
+    }
+  ]
+}

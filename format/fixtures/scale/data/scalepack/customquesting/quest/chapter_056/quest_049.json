@@ -1,0 +1,30 @@
+{
+  "title": "Collect upgrade crystal build",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_043"
+  ],
+  "description": "Your upgrade stone village copper ancient trade crystal. Tower storage deep wind storage with enchant wind of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 50
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 64
+    }
+  ]
+}

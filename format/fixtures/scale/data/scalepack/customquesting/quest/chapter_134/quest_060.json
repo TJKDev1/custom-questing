@@ -1,0 +1,23 @@
+{
+  "title": "River steam upgrade",
+  "subtitle": "Wind mine deep river tame",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_057"
+  ],
+  "visibility": "hidden",
+  "description": "Craft gold advanced for bridge advanced copper the crystal breed village grow. Forge storage farm enchant gold first water nether portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 29
+    }
+  ]
+}

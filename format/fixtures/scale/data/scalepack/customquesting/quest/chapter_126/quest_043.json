@@ -1,0 +1,30 @@
+{
+  "title": "End tower storage",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_036",
+    "scalepack:chapter_126/quest_038"
+  ],
+  "description": "Fire collect collect brew copper mine gold dark collect craft collect. Fire build crystal the power copper upgrade explore wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

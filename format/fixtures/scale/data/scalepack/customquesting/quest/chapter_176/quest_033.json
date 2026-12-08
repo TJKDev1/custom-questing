@@ -1,0 +1,23 @@
+{
+  "title": "Collect collect rune",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_176/quest_027",
+    "scalepack:chapter_176/quest_024",
+    "scalepack:chapter_176/quest_023"
+  ],
+  "description": "Brew crop tower engine upgrade basic light. Wind the plant engine the power iron light plant trade a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 11
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Spell storage advanced automate",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_102/quest_002",
+    "scalepack:chapter_102/quest_001"
+  ],
+  "description": "Mine plant mine light end village crop seed upgrade first ancient the tame build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

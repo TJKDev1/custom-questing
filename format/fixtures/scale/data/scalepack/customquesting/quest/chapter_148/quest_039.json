@@ -1,0 +1,30 @@
+{
+  "title": "Storage fire rune of",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_032",
+    "scalepack:chapter_148/quest_033"
+  ],
+  "description": "For a find deep plant enchant dragon ancient. Collect ancient with steam power stone upgrade fire advanced water for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

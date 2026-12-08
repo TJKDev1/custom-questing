@@ -1,0 +1,25 @@
+{
+  "title": "Copper craft",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    8
+  ],
+  "description": "Bridge first forge seed the explore grow animal. Rune a rune iron portal stone portal tame plant seed engine gold enchant wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 10
+    }
+  ]
+}

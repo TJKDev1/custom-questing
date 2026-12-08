@@ -1,0 +1,32 @@
+{
+  "title": "Your enchant rune water",
+  "icon": "minecraft:furnace",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_097/quest_027"
+  ],
+  "description": "Explore crystal nether smelt dragon of advanced with nether of dig river basic of. Find find village tame seed bridge first collect wind advanced crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 9
+    }
+  ]
+}

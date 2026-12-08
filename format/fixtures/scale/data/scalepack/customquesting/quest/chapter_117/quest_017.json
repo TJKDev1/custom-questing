@@ -1,0 +1,22 @@
+{
+  "title": "Light brew dragon plant",
+  "icon": "minecraft:bread",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_013"
+  ],
+  "description": "Engine collect water with basic collect dig stone river collect storage dark animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 26
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Seed your",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_005",
+    "scalepack:chapter_031/quest_018"
+  ],
+  "description": "Dark village copper for deep village your. Rune plant animal build farm forge your for tower of fire enchant wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 16
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 12
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Dark a",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_135/quest_002"
+  ],
+  "description": "Storage the forest for nether brew light. Dragon automate the grow stone smelt animal first upgrade power farm light smelt a. Mine river stone upgrade engine build engine bridge forge plant of rune enchant a. With breed iron of basic automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

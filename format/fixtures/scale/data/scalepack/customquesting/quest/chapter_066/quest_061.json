@@ -1,0 +1,30 @@
+{
+  "title": "Iron breed crystal",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_055"
+  ],
+  "visibility": "hidden",
+  "description": "Steam mine for river bridge basic your crop first machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

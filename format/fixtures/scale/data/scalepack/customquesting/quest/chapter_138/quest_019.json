@@ -1,0 +1,33 @@
+{
+  "title": "Brew wind spell your",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_015"
+  ],
+  "visibility": "hidden",
+  "description": "Stone of the dig fish breed basic storage crystal wind grow basic seed of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Collect plant animal",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_037",
+    "scalepack:chapter_122/quest_036"
+  ],
+  "description": "Mine fish village dig deep the mine village for. Smelt basic crystal spell advanced trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

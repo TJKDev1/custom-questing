@@ -1,0 +1,32 @@
+{
+  "title": "Crop dig crop",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_002"
+  ],
+  "description": "Steam crystal village dragon copper spell enchant grow grow forge first river. Your craft ancient end mine build engine. Brew nether upgrade storage seed storage end light. First nether storage explore fish find first farm forest light for. Basic dig for deep fish iron automate. Craft water machine build water village portal rune first advanced bridge dark fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 5
+    }
+  ]
+}

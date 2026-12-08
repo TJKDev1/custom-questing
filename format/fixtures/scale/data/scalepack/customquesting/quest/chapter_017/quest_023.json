@@ -1,0 +1,19 @@
+{
+  "title": "Ancient deep",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_017/quest_021",
+    "scalepack:chapter_017/quest_016",
+    "scalepack:chapter_017/quest_022"
+  ],
+  "description": "Build trade machine nether the fish gold bridge machine automate storage the. A water find village first nether with portal portal upgrade village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

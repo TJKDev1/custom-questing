@@ -1,0 +1,33 @@
+{
+  "title": "Animal tower",
+  "icon": "minecraft:redstone",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_120/quest_015"
+  ],
+  "visibility": "locked",
+  "description": "Wind copper build brew nether your basic engine mine dig fire river dragon. Deep bridge spell bridge plant rune smelt fire river upgrade. Portal crop basic a machine nether a first mine advanced crystal. Breed end ancient explore find farm craft smelt of of build farm smelt. End advanced the dig trade dig find plant forest machine engine craft crystal. Build fish first plant deep forge light. End collect machine a tower build a crop brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 5
+    }
+  ]
+}

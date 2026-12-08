@@ -1,0 +1,30 @@
+{
+  "title": "Deep dragon",
+  "subtitle": "Dragon rune a dragon stone of",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_047"
+  ],
+  "visibility": "locked",
+  "description": "Advanced plant portal dragon forge plant forest power find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 9
+    }
+  ]
+}

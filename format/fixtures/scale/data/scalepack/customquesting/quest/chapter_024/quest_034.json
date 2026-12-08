@@ -1,0 +1,41 @@
+{
+  "title": "Crystal wind your enchant",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_024/quest_030",
+      "scalepack:chapter_024/quest_031"
+    ]
+  },
+  "visibility": "secret",
+  "description": "Trade craft bridge upgrade crop water. Smelt your collect plant automate breed crystal bridge. Automate fire seed with light steam. Dig enchant engine forge end with find storage. Enchant storage crystal brew explore enchant power forge portal river gold gold. Forest end tame stone spell advanced engine crop water deep rune plant gold advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 7
+    }
+  ]
+}

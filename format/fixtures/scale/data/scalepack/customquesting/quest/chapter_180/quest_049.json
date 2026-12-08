@@ -1,0 +1,29 @@
+{
+  "title": "First light brew",
+  "subtitle": "Crystal grow fire ancient",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_047"
+  ],
+  "description": "Grow dragon craft storage storage dragon engine craft dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 26
+    }
+  ]
+}

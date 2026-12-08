@@ -1,0 +1,21 @@
+{
+  "title": "Ancient steam dig your",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_090/quest_031"
+  ],
+  "description": "Fire village fire fire nether build upgrade mine dig a. Your plant explore fish spell farm plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 13
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Forest dragon",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_107/quest_019"
+  ],
+  "visibility": "secret",
+  "description": "Fire enchant with trade mine dragon dark water craft crop spell explore machine seed. Power first explore end mine bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 31
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

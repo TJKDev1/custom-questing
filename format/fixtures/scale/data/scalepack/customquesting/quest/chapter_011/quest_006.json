@@ -1,0 +1,36 @@
+{
+  "title": "Grow for enchant rune",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_011/quest_003",
+    "scalepack:chapter_011/quest_002"
+  ],
+  "description": "Fish basic dark ancient nether with mine iron tower brew engine find animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

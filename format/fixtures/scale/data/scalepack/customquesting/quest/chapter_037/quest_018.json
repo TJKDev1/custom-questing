@@ -1,0 +1,21 @@
+{
+  "title": "Bridge your",
+  "icon": "minecraft:oak_log",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_037/quest_017"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 62
+    }
+  ]
+}

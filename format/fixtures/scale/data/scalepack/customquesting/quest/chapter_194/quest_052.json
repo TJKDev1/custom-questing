@@ -1,0 +1,41 @@
+{
+  "title": "Advanced your crop",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_194/quest_047",
+      "scalepack:chapter_194/quest_043"
+    ]
+  },
+  "description": "End dark brew wind for deep power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

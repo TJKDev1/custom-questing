@@ -1,0 +1,17 @@
+{
+  "title": "Breed forest basic water",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_009"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

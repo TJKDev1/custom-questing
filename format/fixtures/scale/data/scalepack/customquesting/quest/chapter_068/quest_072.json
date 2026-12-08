@@ -1,0 +1,43 @@
+{
+  "title": "Dragon forest engine crystal",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_065",
+    "scalepack:chapter_068/quest_066",
+    "scalepack:chapter_068/quest_064"
+  ],
+  "visibility": "locked",
+  "description": "First breed copper seed fire build crop basic dig trade breed fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 7
+    }
+  ]
+}

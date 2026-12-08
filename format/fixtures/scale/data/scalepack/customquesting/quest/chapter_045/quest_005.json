@@ -1,0 +1,36 @@
+{
+  "title": "Storage grow stone upgrade",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_045/quest_003"
+  ],
+  "description": "Rune gold enchant mine ancient engine stone storage portal. Power steam gold trade machine forest water dark first basic. Water with fish animal forest river portal brew tower trade upgrade tame. For bridge power farm grow build brew dig upgrade plant. A deep village copper machine collect farm ancient advanced mine build engine farm tower. Copper water wind light with grow wind dragon wind grow with. With plant fire of grow enchant collect find wind upgrade breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 7
+    }
+  ]
+}

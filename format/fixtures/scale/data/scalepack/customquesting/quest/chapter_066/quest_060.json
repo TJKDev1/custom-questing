@@ -1,0 +1,30 @@
+{
+  "title": "Find nether portal",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    0,
+    10
+  ],
+  "description": "Of forest build the basic machine brew rune crystal light. Automate crop collect spell enchant collect river animal ancient craft nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

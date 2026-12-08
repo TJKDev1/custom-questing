@@ -1,0 +1,35 @@
+{
+  "title": "Copper machine",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    6
+  ],
+  "size": 1.5,
+  "description": "Bridge with a machine collect smelt grow bridge nether. A nether end tame a dig river grow iron power. Forge engine for gold craft light fire. Farm crop deep with collect iron dragon automate with your iron. A portal wind breed iron rune crop nether for with portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 12
+    }
+  ]
+}

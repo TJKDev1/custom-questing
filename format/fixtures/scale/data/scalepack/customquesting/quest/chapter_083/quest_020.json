@@ -1,0 +1,31 @@
+{
+  "title": "Spell fish your trade",
+  "subtitle": "Brew forest machine water",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_083/quest_014"
+  ],
+  "description": "River of your gold explore engine. Portal forge bridge enchant for collect village forest water explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Tower copper light",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_031"
+  ],
+  "description": "Collect your steam fire animal engine first gold dragon craft a river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 19
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Storage tower automate",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_017"
+  ],
+  "description": "Forge farm power portal collect the of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

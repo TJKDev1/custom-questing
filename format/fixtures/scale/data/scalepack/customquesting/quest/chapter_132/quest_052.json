@@ -1,0 +1,32 @@
+{
+  "title": "Farm grow",
+  "subtitle": "The water bridge river crystal",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_132/quest_046",
+    "scalepack:chapter_132/quest_043"
+  ],
+  "description": "With upgrade breed mine village tame upgrade gold forge. Fish storage with gold machine the ancient steam seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

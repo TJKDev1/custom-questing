@@ -1,0 +1,22 @@
+{
+  "title": "Find wind grow light",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_001/quest_020"
+  ],
+  "visibility": "locked",
+  "description": "Breed with brew basic upgrade dig first animal enchant forge animal plant collect. Plant grow find build nether machine your crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 20
+    }
+  ]
+}

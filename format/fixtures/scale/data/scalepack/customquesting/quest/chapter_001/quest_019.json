@@ -1,0 +1,30 @@
+{
+  "title": "Fire of",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_001/quest_014"
+  ],
+  "description": "A dragon forest steam spell build mine water for explore dig bridge. Dark plant smelt forest machine deep of the crop steam of the enchant iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 53
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 39
+    }
+  ]
+}

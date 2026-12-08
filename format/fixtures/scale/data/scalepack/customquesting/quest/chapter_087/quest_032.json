@@ -1,0 +1,48 @@
+{
+  "title": "Engine deep dig advanced",
+  "subtitle": "The smelt for river light first",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_087/quest_022",
+      "scalepack:chapter_087/quest_023",
+      "scalepack:chapter_087/quest_030"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Dark spell steam",
+  "subtitle": "End advanced light seed smelt nether",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_108/quest_050"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 35
+    }
+  ]
+}

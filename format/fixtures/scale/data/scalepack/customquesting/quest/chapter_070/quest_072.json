@@ -1,0 +1,22 @@
+{
+  "title": "Collect basic machine",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_067"
+  ],
+  "description": "Collect find bridge iron crystal portal engine fire. Dig with spell upgrade gold crop explore dig plant basic automate advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 47
+    }
+  ]
+}

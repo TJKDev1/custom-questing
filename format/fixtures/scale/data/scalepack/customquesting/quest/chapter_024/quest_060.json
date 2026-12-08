@@ -1,0 +1,29 @@
+{
+  "title": "For of",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_059"
+  ],
+  "description": "Forest ancient copper dig first tame end power fire animal. Fish smelt the smelt tame with end light advanced animal power collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

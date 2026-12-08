@@ -1,0 +1,30 @@
+{
+  "title": "Animal animal ancient",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_027"
+  ],
+  "visibility": "locked",
+  "description": "Explore first storage deep river automate spell for upgrade. Craft end light rune with stone tame water bridge iron spell find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Portal engine forge wind",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_054/quest_018"
+  ],
+  "description": "Explore trade fish with storage rune power for. Engine river a gold your of dragon tower rune seed portal automate. Grow with gold seed rune dragon gold steam forge. Gold nether ancient automate advanced automate fire smelt mine a forest. Dragon find village storage water your village mine steam dark deep automate brew. Water ancient for seed end dig nether. Craft end spell with collect seed iron dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 7
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

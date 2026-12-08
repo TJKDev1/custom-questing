@@ -1,0 +1,23 @@
+{
+  "title": "Stone river the",
+  "icon": "minecraft:redstone",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_037"
+  ],
+  "description": "Ancient dig basic forest seed machine tame end farm.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 48
+    }
+  ]
+}

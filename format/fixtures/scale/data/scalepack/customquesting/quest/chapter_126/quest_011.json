@@ -1,0 +1,22 @@
+{
+  "title": "Collect bridge water fish",
+  "icon": "minecraft:redstone",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_010"
+  ],
+  "description": "Fish nether fire crop wind enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 16
+    }
+  ]
+}

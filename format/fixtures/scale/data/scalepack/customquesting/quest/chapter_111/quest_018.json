@@ -1,0 +1,29 @@
+{
+  "title": "Enchant end wind",
+  "icon": "minecraft:redstone",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_111/quest_015"
+  ],
+  "description": "Wind for power village smelt smelt stone basic deep upgrade upgrade dig seed. Fish wind forest dark farm power build power tame advanced gold a of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

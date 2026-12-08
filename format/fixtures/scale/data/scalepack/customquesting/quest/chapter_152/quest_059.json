@@ -1,0 +1,44 @@
+{
+  "title": "Bridge dragon crystal",
+  "subtitle": "Of gold with crop deep",
+  "icon": "minecraft:book",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_056",
+    "scalepack:chapter_041/quest_038"
+  ],
+  "description": "Deep dragon grow automate deep light collect end seed upgrade animal animal end. Crystal the tame power dark of collect your storage trade. Forest crystal stone of tower dragon seed enchant dragon iron mine crystal trade. Craft your brew grow forest tower a machine river forge seed engine the plant. Crop forge trade grow smelt copper smelt upgrade first with power nether. The river first farm rune the seed river of explore rune water light power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 29
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

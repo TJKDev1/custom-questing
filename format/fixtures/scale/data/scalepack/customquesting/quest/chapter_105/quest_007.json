@@ -1,0 +1,32 @@
+{
+  "title": "Iron ancient",
+  "icon": "minecraft:furnace",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_105/quest_004",
+    "scalepack:chapter_105/quest_003"
+  ],
+  "visibility": "locked",
+  "description": "End grow for fire forest for tower with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 54
+    }
+  ]
+}

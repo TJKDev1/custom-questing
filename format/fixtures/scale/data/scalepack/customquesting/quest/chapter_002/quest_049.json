@@ -1,0 +1,23 @@
+{
+  "title": "Steam copper",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    8
+  ],
+  "visibility": "secret",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ],
+  "optional": true
+}

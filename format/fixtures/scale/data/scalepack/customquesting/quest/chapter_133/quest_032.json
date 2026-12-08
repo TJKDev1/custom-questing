@@ -1,0 +1,22 @@
+{
+  "title": "Bridge spell tame",
+  "icon": "minecraft:obsidian",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_133/quest_029"
+  ],
+  "visibility": "hidden",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Collect river fish",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_005/quest_000"
+  ],
+  "description": "Enchant enchant fire fish ancient dragon engine farm of. Wind portal first the dig your advanced crop dragon seed for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

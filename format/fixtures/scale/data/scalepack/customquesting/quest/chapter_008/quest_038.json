@@ -1,0 +1,26 @@
+{
+  "title": "Your collect find village",
+  "subtitle": "Stone storage iron the crop dragon",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_034"
+  ],
+  "visibility": "locked",
+  "description": "Copper crop power deep power village find upgrade basic iron end automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      }
+    }
+  ]
+}

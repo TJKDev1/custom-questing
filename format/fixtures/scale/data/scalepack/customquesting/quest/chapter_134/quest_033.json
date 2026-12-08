@@ -1,0 +1,29 @@
+{
+  "title": "Craft steam",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_031"
+  ],
+  "description": "Steam seed grow gold upgrade stone power animal with power forest crystal machine for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

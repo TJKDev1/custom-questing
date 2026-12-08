@@ -1,0 +1,28 @@
+{
+  "title": "Forge build",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_016/quest_038",
+      "scalepack:chapter_016/quest_037"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Ancient engine brew",
+  "icon": "minecraft:book",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_014"
+  ],
+  "description": "Automate ancient brew machine wind build for first dark steam machine explore brew animal. Fire farm forest explore machine explore plant farm smelt crystal end smelt collect. Copper plant of rune river river farm the seed end. Water with farm your trade basic grow end of. Collect automate dark basic fire fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 9
+    }
+  ]
+}

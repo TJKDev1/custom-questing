@@ -1,0 +1,29 @@
+{
+  "title": "Forest water enchant of",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_155/quest_029"
+  ],
+  "description": "Village bridge tower fire first advanced engine. Copper wind explore end ancient farm breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

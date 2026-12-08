@@ -1,0 +1,33 @@
+{
+  "title": "End basic forge",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_043",
+    "scalepack:chapter_102/quest_042"
+  ],
+  "visibility": "locked",
+  "description": "Find upgrade a tower stone machine advanced nether. The trade explore dark a a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 9
+    }
+  ]
+}

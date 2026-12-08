@@ -1,0 +1,30 @@
+{
+  "title": "Water copper",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_061"
+  ],
+  "description": "River mine ancient copper your craft. A animal plant find plant dragon rune fish portal rune.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

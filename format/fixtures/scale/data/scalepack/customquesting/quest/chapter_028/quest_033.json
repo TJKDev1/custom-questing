@@ -1,0 +1,17 @@
+{
+  "title": "Deep dragon",
+  "icon": "minecraft:glass",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_027"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

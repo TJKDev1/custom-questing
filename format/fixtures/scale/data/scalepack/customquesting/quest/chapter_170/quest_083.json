@@ -1,0 +1,43 @@
+{
+  "title": "Forest mine wind plant",
+  "position": [
+    22,
+    12
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_170/quest_079",
+      "scalepack:chapter_030/quest_006"
+    ]
+  },
+  "description": "Water fish build find machine portal grow advanced dig advanced craft deep light nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 5
+    }
+  ]
+}

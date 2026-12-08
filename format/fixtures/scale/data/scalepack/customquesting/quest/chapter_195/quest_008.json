@@ -1,0 +1,23 @@
+{
+  "title": "Crystal portal",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_195/quest_004"
+  ],
+  "description": "Upgrade smelt animal village enchant smelt deep the stone steam first build. Storage water ancient river craft brew crop stone ancient portal.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 20
+    }
+  ]
+}

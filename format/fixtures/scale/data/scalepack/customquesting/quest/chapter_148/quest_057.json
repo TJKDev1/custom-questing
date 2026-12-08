@@ -1,0 +1,36 @@
+{
+  "title": "Tame river enchant power",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_051"
+  ],
+  "description": "Your mine trade find wind your wind nether. Crop crystal crystal animal portal fire spell mine smelt fish dig enchant the crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 9
+    }
+  ]
+}

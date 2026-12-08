@@ -1,0 +1,26 @@
+{
+  "title": "Nether light nether",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_101/quest_011",
+    "scalepack:chapter_101/quest_016",
+    "scalepack:chapter_101/quest_017"
+  ],
+  "description": "Power crystal grow seed grow fire a water river. Automate explore with seed the breed explore trade forest dig dig portal seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

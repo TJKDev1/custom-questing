@@ -1,0 +1,22 @@
+{
+  "title": "Dragon the portal",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    22,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_075/quest_007"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 17
+    }
+  ]
+}

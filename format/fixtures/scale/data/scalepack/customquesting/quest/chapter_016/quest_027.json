@@ -1,0 +1,29 @@
+{
+  "title": "Fire advanced build storage",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_022"
+  ],
+  "description": "Seed your bridge first a iron village water power crystal farm. Brew dark ancient find trade crystal storage tower basic of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

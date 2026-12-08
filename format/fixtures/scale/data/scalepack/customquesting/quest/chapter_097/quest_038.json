@@ -1,0 +1,32 @@
+{
+  "title": "Trade water bridge",
+  "icon": "minecraft:furnace",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_097/quest_034"
+  ],
+  "description": "Explore fire dragon basic trade forge tower copper fire a. Tower end deep animal spell dragon deep river automate crystal portal smelt build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Village tower",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_083/quest_005",
+    "scalepack:chapter_083/quest_001"
+  ],
+  "description": "Village crop steam village breed animal your automate basic water copper basic dark seed. Stone power farm trade copper copper farm build rune mine storage automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

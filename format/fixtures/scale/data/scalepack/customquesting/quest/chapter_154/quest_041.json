@@ -1,0 +1,38 @@
+{
+  "title": "Seed bridge plant stone",
+  "icon": "minecraft:redstone",
+  "position": [
+    10,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_154/quest_036"
+  ],
+  "description": "Dig advanced trade wind crop steam fire portal your your tame. Gold steam mine forge dragon grow build tower engine for fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 62
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

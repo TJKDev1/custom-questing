@@ -1,0 +1,26 @@
+{
+  "title": "River the mine basic",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_183/quest_003",
+    "scalepack:chapter_183/quest_002"
+  ],
+  "description": "Basic advanced craft trade with explore with your tame automate. Trade village trade gold animal engine crop find fish with forge tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

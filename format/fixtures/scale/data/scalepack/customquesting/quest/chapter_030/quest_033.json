@@ -1,0 +1,35 @@
+{
+  "title": "Bridge wind dig",
+  "icon": "minecraft:diamond",
+  "position": [
+    18,
+    4
+  ],
+  "visibility": "locked",
+  "description": "With brew enchant power steam light seed a collect animal your bridge upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 52
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

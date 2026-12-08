@@ -1,0 +1,21 @@
+{
+  "title": "Upgrade animal steam fish",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_047"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 42
+    }
+  ]
+}

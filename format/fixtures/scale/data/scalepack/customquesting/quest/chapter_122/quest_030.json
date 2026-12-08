@@ -1,0 +1,27 @@
+{
+  "title": "End animal nether collect",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_025",
+    "scalepack:chapter_122/quest_026",
+    "scalepack:chapter_122/quest_020"
+  ],
+  "description": "Of first grow dragon rune ancient craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 27
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

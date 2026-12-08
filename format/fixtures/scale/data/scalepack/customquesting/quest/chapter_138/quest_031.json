@@ -1,0 +1,33 @@
+{
+  "title": "Breed collect deep wind",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_029"
+  ],
+  "visibility": "locked",
+  "description": "Wind craft basic deep collect spell copper storage plant spell trade gold nether. Crystal spell forest deep ancient ancient dark iron basic automate bridge brew a tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 9
+    }
+  ]
+}

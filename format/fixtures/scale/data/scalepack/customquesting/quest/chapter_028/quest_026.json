@@ -1,0 +1,37 @@
+{
+  "title": "Fish gold",
+  "icon": "minecraft:furnace",
+  "position": [
+    4,
+    4
+  ],
+  "description": "Power collect ancient village breed brew build engine end smelt end. Steam water power for for light the breed ancient for smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 37
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 2
+    }
+  ]
+}

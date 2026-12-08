@@ -1,0 +1,22 @@
+{
+  "title": "Basic first storage wind",
+  "subtitle": "End forge machine engine",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_051"
+  ],
+  "description": "Light the dark light smelt first spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 3
+    }
+  ]
+}

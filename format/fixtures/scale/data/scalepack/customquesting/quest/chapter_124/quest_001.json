@@ -1,0 +1,33 @@
+{
+  "title": "End smelt",
+  "subtitle": "Dark of deep",
+  "icon": "minecraft:wheat",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_000"
+  ],
+  "description": "Forge crystal breed copper machine crop. Smelt nether animal upgrade craft forge dig machine smelt stone fire breed engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 11
+    }
+  ]
+}

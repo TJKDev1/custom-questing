@@ -1,0 +1,22 @@
+{
+  "title": "Light your seed",
+  "icon": "minecraft:oak_log",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_130/quest_006"
+  ],
+  "description": "Dark machine portal tame farm of crystal rune ancient machine. Light enchant breed explore automate smelt brew deep crop light water fish basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 44
+    }
+  ]
+}

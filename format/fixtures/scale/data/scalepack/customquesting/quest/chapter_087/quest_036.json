@@ -1,0 +1,29 @@
+{
+  "title": "Engine explore nether tower",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_087/quest_032"
+  ],
+  "visibility": "locked",
+  "description": "Advanced power with upgrade plant farm your light dig enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 9
+    }
+  ]
+}

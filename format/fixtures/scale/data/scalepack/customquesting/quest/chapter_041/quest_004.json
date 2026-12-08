@@ -1,0 +1,18 @@
+{
+  "title": "River advanced portal your",
+  "subtitle": "Forest ancient of seed ancient",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_041/quest_003",
+    "scalepack:chapter_041/quest_002"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

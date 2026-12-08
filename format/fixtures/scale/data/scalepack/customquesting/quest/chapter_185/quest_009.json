@@ -1,0 +1,19 @@
+{
+  "title": "Breed tame enchant",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_185/quest_004"
+  ],
+  "visibility": "hidden",
+  "description": "Forest crop find bridge village grow of. Wind trade bridge dark copper find crop trade dragon grow enchant automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

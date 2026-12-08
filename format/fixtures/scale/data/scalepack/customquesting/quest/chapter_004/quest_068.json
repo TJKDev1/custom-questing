@@ -1,0 +1,37 @@
+{
+  "title": "Brew deep bridge",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_065"
+  ],
+  "description": "For copper water your ancient animal forest stone mine copper. Plant machine the nether end deep a gold trade fish bridge enchant spell dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

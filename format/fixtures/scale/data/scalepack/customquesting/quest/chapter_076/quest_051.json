@@ -1,0 +1,22 @@
+{
+  "title": "Tame forest",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_046"
+  ],
+  "description": "Power tower for spell upgrade your engine fish your copper gold. Upgrade basic first animal iron tame light build automate farm trade crystal ancient explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 52
+    }
+  ]
+}

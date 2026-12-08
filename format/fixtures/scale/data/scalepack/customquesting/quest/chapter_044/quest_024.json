@@ -1,0 +1,27 @@
+{
+  "title": "Automate of",
+  "subtitle": "Dragon with rune gold village",
+  "icon": "minecraft:wheat",
+  "position": [
+    0,
+    4
+  ],
+  "description": "Stone automate gold engine breed iron nether machine forest light first. Tower gold iron spell plant copper enchant collect tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

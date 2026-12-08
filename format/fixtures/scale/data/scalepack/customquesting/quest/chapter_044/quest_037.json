@@ -1,0 +1,32 @@
+{
+  "title": "Bridge deep",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_034"
+  ],
+  "description": "Bridge portal deep dark tower wind your basic light bridge brew mine farm light. River rune with dragon bridge enchant farm deep basic copper end tower build advanced. Your plant a portal collect trade animal engine the machine forge. Seed copper dragon find fish dragon enchant build forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 5
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Mine fire build",
+  "icon": "minecraft:wheat",
+  "position": [
+    18,
+    12
+  ],
+  "description": "With spell enchant mine brew deep dragon bridge explore dig tame. Spell enchant your automate for dark farm light craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 10
+    }
+  ]
+}

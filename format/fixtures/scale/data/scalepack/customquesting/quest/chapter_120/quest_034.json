@@ -1,0 +1,25 @@
+{
+  "title": "Upgrade wind",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_120/quest_026",
+      "scalepack:chapter_120/quest_033",
+      "scalepack:chapter_120/quest_030"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 35
+    }
+  ],
+  "optional": true
+}

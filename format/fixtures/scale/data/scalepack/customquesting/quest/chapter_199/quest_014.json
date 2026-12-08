@@ -1,0 +1,24 @@
+{
+  "title": "Light mine with enchant",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_199/quest_011"
+  ],
+  "description": "Steam engine machine rune for build steam trade iron. Animal portal village breed fire rune tame crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

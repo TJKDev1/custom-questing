@@ -1,0 +1,32 @@
+{
+  "title": "Explore village",
+  "subtitle": "Dragon your storage",
+  "icon": "minecraft:oak_log",
+  "position": [
+    0,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_134/quest_021"
+  ],
+  "description": "Portal ancient forest of stone tame with dragon spell animal farm river find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 54
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 5
+    }
+  ]
+}

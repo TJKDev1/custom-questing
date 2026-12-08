@@ -1,0 +1,20 @@
+{
+  "title": "Deep storage",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_020",
+    "scalepack:chapter_102/quest_018"
+  ],
+  "visibility": "hidden",
+  "description": "Smelt dark dragon breed fire gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

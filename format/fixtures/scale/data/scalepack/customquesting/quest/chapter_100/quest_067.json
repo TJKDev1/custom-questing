@@ -1,0 +1,25 @@
+{
+  "title": "Brew power deep brew",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    10
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

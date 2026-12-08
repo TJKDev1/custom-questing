@@ -1,0 +1,33 @@
+{
+  "title": "Trade river your advanced",
+  "position": [
+    6,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_020/quest_061"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

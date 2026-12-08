@@ -1,0 +1,29 @@
+{
+  "title": "Crystal dig smelt",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_025/quest_015",
+    "scalepack:chapter_025/quest_020"
+  ],
+  "description": "Rune automate engine a portal ancient advanced end find automate tower ancient of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

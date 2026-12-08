@@ -1,0 +1,21 @@
+{
+  "title": "Grow seed steam",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_056"
+  ],
+  "description": "Forge a breed light your light wind bridge forge rune wind trade craft stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 24
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Dig end crop mine",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_193/quest_004",
+    "scalepack:chapter_193/quest_002"
+  ],
+  "description": "Automate find with upgrade smelt stone water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 25
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Crop gold",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_050"
+  ],
+  "description": "Spell find your forest animal storage fish end seed iron for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Ancient brew crop gold",
+  "subtitle": "Upgrade crystal copper light end",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_081/quest_020",
+    "scalepack:chapter_081/quest_019"
+  ],
+  "description": "Brew ancient wind with craft crop end explore bridge forest for enchant copper fire. Farm seed dig spell bridge tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

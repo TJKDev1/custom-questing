@@ -1,0 +1,31 @@
+{
+  "title": "Mine dig machine end",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_036"
+  ],
+  "description": "The stone mine forge advanced mine the fish enchant wind bridge a explore rune. A enchant brew grow gold crop smelt brew animal power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 11
+    }
+  ]
+}

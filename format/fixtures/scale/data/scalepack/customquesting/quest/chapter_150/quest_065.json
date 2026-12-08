@@ -1,0 +1,45 @@
+{
+  "title": "The ancient water iron",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_064"
+  ],
+  "description": "Upgrade wind stone dragon find your mine smelt storage. Power advanced nether ancient forge first village craft wind tower fire engine. Basic fire wind your copper deep. Enchant collect advanced wind dark fish. Automate your power your steam craft. Automate storage trade fish machine breed steam smelt nether water craft water. Copper ancient farm stone trade machine smelt basic rune. Bridge rune tower animal advanced spell dark of bridge your craft the breed stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 8
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

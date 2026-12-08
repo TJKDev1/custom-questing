@@ -1,0 +1,36 @@
+{
+  "title": "River farm",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_178/quest_029",
+      "scalepack:chapter_096/quest_057"
+    ]
+  },
+  "description": "Brew machine dark machine plant tame forge stone crystal your dark automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "For river ancient nether",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_057"
+  ],
+  "description": "Iron bridge stone explore fire stone build forest craft dig gold smelt village. Mine advanced enchant first nether tame dragon steam explore forge machine end farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

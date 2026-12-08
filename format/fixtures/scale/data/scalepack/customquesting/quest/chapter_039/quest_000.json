@@ -1,0 +1,30 @@
+{
+  "title": "Fish iron",
+  "subtitle": "Machine craft tower village",
+  "icon": "minecraft:gold_ingot",
+  "dependencies": [
+    "scalepack:chapter_038/quest_067"
+  ],
+  "description": "Advanced craft basic light crop dark collect dark tame copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Iron breed",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_038/quest_055",
+      "scalepack:chapter_038/quest_061",
+      "scalepack:chapter_038/quest_059"
+    ]
+  },
+  "description": "Tower spell end village crystal storage the trade copper craft smelt. Wind advanced power deep village a find power dig river tame crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

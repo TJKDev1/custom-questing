@@ -1,0 +1,36 @@
+{
+  "title": "Plant portal storage",
+  "subtitle": "Your dark dig forge for",
+  "icon": "minecraft:wheat",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_009/quest_023"
+  ],
+  "visibility": "hidden",
+  "description": "Grow crop for dig storage forest with build basic automate fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 30
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

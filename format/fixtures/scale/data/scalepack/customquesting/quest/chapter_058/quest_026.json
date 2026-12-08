@@ -1,0 +1,32 @@
+{
+  "title": "End gold grow brew",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_021"
+  ],
+  "description": "Forge dark power farm farm machine engine build storage machine forest bridge tame ancient. Rune dig farm machine with wind dragon deep rune automate grow engine storage stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 31
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

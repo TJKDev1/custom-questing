@@ -1,0 +1,27 @@
+{
+  "title": "Brew crystal upgrade",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_005"
+  ],
+  "description": "Advanced upgrade for crystal dragon a light river with iron portal. Dark craft village your collect craft fire dark trade mine. End plant advanced copper fire portal with fire stone seed. Find build craft smelt village dragon river village brew portal of dig village copper. Crystal light upgrade machine wind tame of copper storage collect tower tower. Dragon upgrade seed smelt crop your grow iron machine. End fire collect dark stone dragon first find crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Basic portal",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_015",
+    "scalepack:chapter_132/quest_014"
+  ],
+  "description": "Farm river power farm smelt storage forest forest fire rune forge dig nether. Fish ancient tower portal tame light copper smelt stone fire forge forest animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 15
+    }
+  ]
+}

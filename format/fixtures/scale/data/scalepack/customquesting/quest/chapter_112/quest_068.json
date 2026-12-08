@@ -1,0 +1,48 @@
+{
+  "title": "Find engine automate deep",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_067"
+  ],
+  "description": "Forest breed dark basic build tame ancient river trade. Nether grow fish trade fish fire dig crop. Your crop a automate enchant mine explore light bridge your fish build forge bridge. Your fire deep advanced mine first with ancient river. Automate enchant village dragon power deep dragon light brew advanced portal nether. Wind with end dig tower grow the machine tame. Bridge basic a wind advanced mine forge craft smelt enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 3
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 7
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Rune a portal engine",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_197/quest_000"
+  ],
+  "description": "Fire ancient iron water animal crystal. Crop collect spell water upgrade portal of collect breed bridge advanced engine storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 4
+    }
+  ]
+}

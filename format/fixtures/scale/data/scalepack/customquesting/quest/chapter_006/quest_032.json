@@ -1,0 +1,22 @@
+{
+  "title": "Spell the",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_027"
+  ],
+  "description": "Smelt bridge crystal breed automate basic copper plant build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 48
+    }
+  ]
+}

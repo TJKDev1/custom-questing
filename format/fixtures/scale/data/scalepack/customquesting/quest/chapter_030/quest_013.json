@@ -1,0 +1,38 @@
+{
+  "title": "Farm end",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_003",
+    "scalepack:chapter_030/quest_009"
+  ],
+  "description": "Dig dig mine smelt end advanced for a basic portal spell gold end. Grow end ancient the end plant explore iron tower. Basic dig forest plant craft farm end the animal storage farm mine engine. Dark ancient explore stone brew trade build. Tame brew automate smelt fish deep a seed collect forge smelt crystal. Machine rune your portal smelt first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 38
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

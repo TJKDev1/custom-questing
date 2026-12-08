@@ -1,0 +1,36 @@
+{
+  "title": "Tame for",
+  "subtitle": "Power crystal seed",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_000"
+  ],
+  "description": "Upgrade forge crystal light smelt dig enchant. Wind craft tame light a animal river light steam crystal plant dig. Your brew rune for craft forest river dig forge craft dark dragon river dark. Bridge tower wind smelt machine steam wind spell nether spell breed basic first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Grow stone",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_007"
+  ],
+  "description": "Village ancient with the stone dig iron copper forge explore of enchant mine a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 62
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 5
+    }
+  ]
+}

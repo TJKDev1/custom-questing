@@ -1,0 +1,24 @@
+{
+  "title": "Collect fire copper",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_003/quest_023"
+  ],
+  "description": "End forest forest deep your seed automate crystal for first smelt storage craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

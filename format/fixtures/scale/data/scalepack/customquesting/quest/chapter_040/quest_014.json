@@ -1,0 +1,35 @@
+{
+  "title": "Nether copper village your",
+  "subtitle": "Fire crop brew seed",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_040/quest_004",
+    "scalepack:chapter_040/quest_012"
+  ],
+  "description": "Ancient bridge forge forest basic of tame bridge animal fish the farm dig. Forest collect of dragon engine crop for fire of nether farm the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

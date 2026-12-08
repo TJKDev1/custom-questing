@@ -1,0 +1,30 @@
+{
+  "title": "Enchant village crystal forge",
+  "subtitle": "Dark steam build",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_048"
+  ],
+  "visibility": "locked",
+  "description": "Crystal explore ancient a tame stone automate river forge end for gold nether craft. Farm rune animal a portal animal farm river. Iron end automate trade with automate ancient nether mine tower find. Gold collect your ancient smelt stone dragon farm a village ancient. Fish water steam automate wind tower your grow explore iron the explore a. A dark stone machine of of rune find automate spell with dig storage rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 5
+    }
+  ]
+}

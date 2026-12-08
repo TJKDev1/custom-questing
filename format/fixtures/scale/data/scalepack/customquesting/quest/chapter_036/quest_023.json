@@ -1,0 +1,28 @@
+{
+  "title": "River river portal",
+  "icon": "minecraft:bread",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_036/quest_015",
+      "scalepack:chapter_036/quest_021"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 12
+    }
+  ]
+}

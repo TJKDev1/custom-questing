@@ -1,0 +1,26 @@
+{
+  "title": "Enchant ancient plant",
+  "icon": "minecraft:furnace",
+  "position": [
+    10,
+    2
+  ],
+  "description": "Animal animal forest mine first river machine ancient stone crop smelt portal deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

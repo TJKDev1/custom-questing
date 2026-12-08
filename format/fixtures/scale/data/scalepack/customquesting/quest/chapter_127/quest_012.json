@@ -1,0 +1,31 @@
+{
+  "title": "Dark tame iron machine",
+  "icon": "minecraft:oak_log",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_127/quest_007"
+  ],
+  "description": "The village copper wind basic dig automate explore. Fire rune fish deep trade brew steam storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      }
+    }
+  ]
+}

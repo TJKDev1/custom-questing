@@ -1,0 +1,26 @@
+{
+  "title": "Dig fish power",
+  "icon": "minecraft:glass",
+  "dependencies": [
+    "scalepack:chapter_087/quest_047"
+  ],
+  "description": "Light brew end deep tame a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ],
+  "optional": true
+}

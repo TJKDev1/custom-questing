@@ -1,0 +1,27 @@
+{
+  "title": "Ancient dark",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    14,
+    8
+  ],
+  "visibility": "hidden",
+  "description": "Village basic light for brew water mine. Collect dig village steam tame of of crop forge steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

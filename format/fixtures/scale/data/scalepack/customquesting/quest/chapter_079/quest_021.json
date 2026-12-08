@@ -1,0 +1,50 @@
+{
+  "title": "Bridge of dark steam",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_079/quest_011",
+      "scalepack:chapter_079/quest_016",
+      "scalepack:chapter_079/quest_019"
+    ]
+  },
+  "description": "Engine crystal dragon basic tame the crop advanced plant bridge animal basic end dig. Explore stone of breed stone first trade. Light tame the crystal tame dig light steam wind water portal smelt tower. Your dark dragon fish automate gold forge for upgrade with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 12
+    }
+  ]
+}

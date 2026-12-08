@@ -1,0 +1,42 @@
+{
+  "title": "Bridge storage collect",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    0,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_115/quest_023",
+      "scalepack:chapter_115/quest_020"
+    ]
+  },
+  "visibility": "locked",
+  "description": "Deep dig spell end breed dragon storage enchant fish basic. Iron fire collect enchant breed copper deep advanced tower bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 13
+    }
+  ]
+}

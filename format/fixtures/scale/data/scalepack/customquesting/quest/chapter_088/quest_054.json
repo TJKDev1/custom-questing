@@ -1,0 +1,31 @@
+{
+  "title": "Plant plant find",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_050",
+    "scalepack:chapter_088/quest_046",
+    "scalepack:chapter_088/quest_049"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 25
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 20
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Craft explore storage",
+  "subtitle": "With engine dragon deep your enchant",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_053"
+  ],
+  "description": "Breed water first wind basic with mine light bridge animal nether. Of upgrade power iron fire wind craft rune enchant machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 5
+    }
+  ]
+}

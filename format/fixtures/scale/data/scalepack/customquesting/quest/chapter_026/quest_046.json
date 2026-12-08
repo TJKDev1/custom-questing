@@ -1,0 +1,21 @@
+{
+  "title": "Steam animal",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_043"
+  ],
+  "description": "Forest dragon engine brew copper copper upgrade copper gold forge smelt trade. Water bridge build first explore upgrade dig stone mine farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 11
+    }
+  ]
+}

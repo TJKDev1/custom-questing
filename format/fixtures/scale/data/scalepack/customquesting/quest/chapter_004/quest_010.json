@@ -1,0 +1,29 @@
+{
+  "title": "Animal with smelt advanced",
+  "subtitle": "Power trade copper the machine dig",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_007"
+  ],
+  "description": "Light stone breed explore for your wind water rune crystal rune. Explore brew fish wind crystal dark machine enchant build stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 12
+    }
+  ]
+}

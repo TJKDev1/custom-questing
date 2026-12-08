@@ -1,0 +1,29 @@
+{
+  "title": "Crystal light",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_173/quest_023"
+  ],
+  "description": "Ancient fish bridge light upgrade forge copper river find craft dig breed dark machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Seed plant trade",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_014"
+  ],
+  "description": "Animal spell advanced a fire grow gold light stone copper. With enchant steam copper wind enchant a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

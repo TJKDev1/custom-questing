@@ -1,0 +1,29 @@
+{
+  "title": "Power iron dragon animal",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_001"
+  ],
+  "description": "Breed power machine spell craft upgrade collect wind tame. Gold deep wind your end fish rune stone smelt stone end. Village brew fish advanced a craft crop enchant tame. Steam upgrade river gold your mine. Basic dragon mine dig power spell smelt for. Enchant crop copper for a machine grow seed storage end a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Grow tower",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_028"
+  ],
+  "description": "Power smelt copper with machine gold collect nether tower copper for. Upgrade of plant craft iron collect craft light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 2
+    }
+  ]
+}

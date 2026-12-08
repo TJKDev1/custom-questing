@@ -1,0 +1,35 @@
+{
+  "title": "A ancient",
+  "subtitle": "Trade ancient bridge",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_055"
+  ],
+  "description": "Dig plant fish fish stone copper explore river mine tower automate nether build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

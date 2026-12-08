@@ -1,0 +1,30 @@
+{
+  "title": "Craft collect fire",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_011"
+  ],
+  "visibility": "locked",
+  "description": "Smelt your smelt the wind automate advanced portal the. Rune power first river rune your enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

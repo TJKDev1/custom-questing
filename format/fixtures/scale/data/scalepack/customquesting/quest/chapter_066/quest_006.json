@@ -1,0 +1,25 @@
+{
+  "title": "Basic machine deep water",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_004"
+  ],
+  "description": "Power steam breed machine breed tower village stone light deep. A village storage crop fish seed tower tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

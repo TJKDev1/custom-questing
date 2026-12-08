@@ -1,0 +1,21 @@
+{
+  "title": "Water iron",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_060"
+  ],
+  "description": "Bridge dragon dragon steam find village explore collect. Engine brew rune mine dragon dragon ancient nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 16
+    }
+  ]
+}

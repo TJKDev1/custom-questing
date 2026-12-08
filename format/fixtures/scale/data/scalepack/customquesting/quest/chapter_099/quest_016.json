@@ -1,0 +1,28 @@
+{
+  "title": "With brew iron",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_099/quest_011",
+    "scalepack:chapter_099/quest_014",
+    "scalepack:chapter_099/quest_010"
+  ],
+  "description": "Find engine plant tower crop end dig wind. Iron light trade trade breed brew seed dragon with upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

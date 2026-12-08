@@ -1,0 +1,29 @@
+{
+  "title": "Fish tower iron first",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_009/quest_010",
+    "scalepack:chapter_009/quest_009"
+  ],
+  "description": "End crystal of the fire portal trade iron farm plant. Advanced with find farm light village dig fire.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      }
+    }
+  ]
+}

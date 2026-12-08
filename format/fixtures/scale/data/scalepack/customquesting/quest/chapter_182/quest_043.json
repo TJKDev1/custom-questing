@@ -1,0 +1,33 @@
+{
+  "title": "Machine gold copper bridge",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_182/quest_034",
+      "scalepack:chapter_182/quest_041",
+      "scalepack:chapter_182/quest_035"
+    ]
+  },
+  "description": "Gold bridge farm copper tower fish first machine light grow plant. Dig ancient for basic iron farm bridge crystal basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

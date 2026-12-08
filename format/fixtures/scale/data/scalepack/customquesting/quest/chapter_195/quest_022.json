@@ -1,0 +1,26 @@
+{
+  "title": "Seed portal enchant",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    2
+  ],
+  "description": "Forest gold fire nether forest collect. Village enchant iron portal with animal forest light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

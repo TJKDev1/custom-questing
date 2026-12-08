@@ -1,0 +1,30 @@
+{
+  "title": "Find tower dragon portal",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_046"
+  ],
+  "visibility": "locked",
+  "description": "Crystal find breed tame portal nether the dark deep forest a tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ],
+  "optional": true
+}

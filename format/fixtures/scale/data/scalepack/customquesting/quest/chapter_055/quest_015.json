@@ -1,0 +1,23 @@
+{
+  "title": "Copper trade end",
+  "icon": "minecraft:bread",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_055/quest_009"
+  ],
+  "visibility": "locked",
+  "description": "Forge tame village automate power find automate dragon seed dark brew collect rune for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 26
+    }
+  ]
+}

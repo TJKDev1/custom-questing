@@ -1,0 +1,19 @@
+{
+  "title": "River iron fire",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    6,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_155/quest_036"
+  ],
+  "description": "Nether seed water nether advanced gold nether deep wind. Crystal enchant forest grow animal end dig stone water river stone find river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

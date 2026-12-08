@@ -1,0 +1,25 @@
+{
+  "title": "Build engine copper",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_125/quest_002"
+  ],
+  "description": "Tame machine find find seed your portal advanced end village. Animal plant animal mine find nether basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

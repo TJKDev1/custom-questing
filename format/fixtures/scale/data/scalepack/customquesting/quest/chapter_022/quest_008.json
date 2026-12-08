@@ -1,0 +1,30 @@
+{
+  "title": "Explore fish fire",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_006"
+  ],
+  "description": "Copper iron automate smelt dig a build water advanced first fire forest grow end.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

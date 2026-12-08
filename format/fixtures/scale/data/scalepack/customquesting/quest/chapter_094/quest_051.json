@@ -1,0 +1,42 @@
+{
+  "title": "Build rune dark",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_050",
+    "scalepack:chapter_094/quest_045",
+    "scalepack:chapter_063/quest_020"
+  ],
+  "description": "A advanced storage mine automate upgrade rune village tame steam fish portal. First advanced deep gold forge storage iron grow iron wind first water. Build copper forge ancient with dragon river iron mine steam iron enchant trade. Power animal craft bridge the a. Engine of ancient trade deep fire build light plant dragon. Village crystal village grow breed forge copper village fish forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 9
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 15
+    }
+  ]
+}

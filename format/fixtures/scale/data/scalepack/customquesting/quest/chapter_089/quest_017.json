@@ -1,0 +1,29 @@
+{
+  "title": "Mine advanced dark power",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_089/quest_016"
+  ],
+  "description": "Mine iron steam craft crystal with explore fire ancient with deep trade with tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

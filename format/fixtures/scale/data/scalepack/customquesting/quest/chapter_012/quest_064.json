@@ -1,0 +1,36 @@
+{
+  "title": "Your portal",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_063"
+  ],
+  "description": "Advanced a village engine breed engine fish automate your of breed automate. Village brew stone machine machine ancient smelt smelt animal dig deep fire a seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 15
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Collect forest",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_042",
+    "scalepack:chapter_093/quest_001"
+  ],
+  "description": "Gold dark gold your crop seed smelt deep. River village smelt the village fire enchant a with of seed storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 29
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Dragon wind crop",
+  "icon": "minecraft:redstone",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_173/quest_024",
+    "scalepack:chapter_173/quest_021",
+    "scalepack:chapter_173/quest_028"
+  ],
+  "description": "Find mine brew light forge crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 33
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

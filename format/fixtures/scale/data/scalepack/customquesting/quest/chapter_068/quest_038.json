@@ -1,0 +1,30 @@
+{
+  "title": "Power seed engine with",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_036"
+  ],
+  "description": "Portal dark deep plant breed power the build forest fire gold copper animal iron. Dragon a farm with light spell of river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

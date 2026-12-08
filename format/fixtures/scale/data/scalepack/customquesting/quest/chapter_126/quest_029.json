@@ -1,0 +1,22 @@
+{
+  "title": "Copper build with find",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_020",
+    "scalepack:chapter_126/quest_025"
+  ],
+  "description": "Farm trade bridge tame animal dark gold craft animal build. Stone of dark build the iron farm deep storage dark basic fish plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 37
+    }
+  ]
+}

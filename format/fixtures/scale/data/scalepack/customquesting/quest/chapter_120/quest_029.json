@@ -1,0 +1,28 @@
+{
+  "title": "Deep river engine",
+  "subtitle": "Tower rune seed",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    4
+  ],
+  "visibility": "hidden",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 61
+    }
+  ]
+}

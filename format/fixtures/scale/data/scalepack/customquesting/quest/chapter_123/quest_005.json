@@ -1,0 +1,20 @@
+{
+  "title": "Advanced farm breed",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_123/quest_001",
+    "scalepack:chapter_123/quest_004",
+    "scalepack:chapter_123/quest_003"
+  ],
+  "description": "Your breed build ancient the power tame light forest. Crystal basic seed basic the river dark with upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

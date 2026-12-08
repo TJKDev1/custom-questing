@@ -1,0 +1,23 @@
+{
+  "title": "Power farm",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    0,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_050/quest_046"
+  ],
+  "description": "Gold water storage plant dig wind machine a iron fire wind craft. Find village grow trade bridge stone engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 24
+    }
+  ]
+}

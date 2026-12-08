@@ -1,0 +1,27 @@
+{
+  "title": "Build deep",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_133/quest_018",
+    "scalepack:chapter_133/quest_015"
+  ],
+  "description": "Portal upgrade breed iron ancient village animal dig storage end wind machine collect water. For machine find mine stone animal fish stone of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ],
+  "optional": true
+}

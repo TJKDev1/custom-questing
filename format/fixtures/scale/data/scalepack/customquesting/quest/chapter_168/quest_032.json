@@ -1,0 +1,28 @@
+{
+  "title": "Find machine find",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_029"
+  ],
+  "description": "Trade copper build engine plant fish craft gold power smelt basic. Stone machine power advanced iron build spell wind brew with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

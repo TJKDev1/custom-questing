@@ -1,0 +1,23 @@
+{
+  "title": "Portal nether animal copper",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_062",
+    "scalepack:chapter_028/quest_062"
+  ],
+  "description": "Forest village a fish farm village breed portal power breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 25
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Wind basic copper with",
+  "icon": "minecraft:bread",
+  "position": [
+    10,
+    10
+  ],
+  "size": 1.5,
+  "description": "Rune copper grow tame farm village. Find for the copper brew for enchant with seed craft fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 15
+    }
+  ]
+}

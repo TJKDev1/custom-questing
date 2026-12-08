@@ -1,0 +1,29 @@
+{
+  "title": "Steam gold",
+  "icon": "minecraft:redstone",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_156/quest_025"
+  ],
+  "description": "Craft first trade first craft your dragon animal trade upgrade rune fish. Engine iron farm smelt dig dark rune build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

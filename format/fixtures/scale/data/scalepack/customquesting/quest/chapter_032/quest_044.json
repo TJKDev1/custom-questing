@@ -1,0 +1,31 @@
+{
+  "title": "Storage brew",
+  "subtitle": "Fish first automate",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_043",
+    "scalepack:chapter_032/quest_037",
+    "scalepack:chapter_032/quest_040"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

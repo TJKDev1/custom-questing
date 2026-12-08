@@ -1,0 +1,27 @@
+{
+  "title": "Forge nether plant",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_149/quest_007"
+  ],
+  "description": "Advanced village grow of find light automate wind upgrade. Forge steam steam farm forest fire end crop enchant power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 16
+    }
+  ]
+}

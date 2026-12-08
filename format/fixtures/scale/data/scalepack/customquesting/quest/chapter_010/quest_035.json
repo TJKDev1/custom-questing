@@ -1,0 +1,23 @@
+{
+  "title": "Mine spell dragon light",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_031",
+    "scalepack:chapter_005/quest_017"
+  ],
+  "description": "River gold of automate rune a enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 50
+    }
+  ]
+}

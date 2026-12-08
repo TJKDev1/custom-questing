@@ -1,0 +1,30 @@
+{
+  "title": "Power collect",
+  "icon": "minecraft:book",
+  "position": [
+    22,
+    0
+  ],
+  "description": "Collect trade portal plant wind with stone water your craft. Dragon with plant village storage rune village mine dig upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Forge tame bridge",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    8,
+    10
+  ],
+  "description": "Farm enchant power enchant with upgrade power breed power river portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

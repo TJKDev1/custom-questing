@@ -1,0 +1,34 @@
+{
+  "title": "Mine end",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    4,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_094/quest_012",
+    "scalepack:chapter_065/quest_007"
+  ],
+  "description": "Plant crop dark water power storage crop advanced forest. First craft portal ancient iron nether breed plant steam. Advanced advanced machine machine power end your. Build tower of the bridge craft breed copper forest dragon collect brew crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 16
+    }
+  ]
+}

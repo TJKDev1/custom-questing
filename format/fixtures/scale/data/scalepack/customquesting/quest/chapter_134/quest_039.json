@@ -1,0 +1,29 @@
+{
+  "title": "Grow water wind",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_036"
+  ],
+  "description": "Light ancient nether upgrade tame seed village grow ancient. Advanced iron nether find basic engine crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

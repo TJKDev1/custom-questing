@@ -1,0 +1,26 @@
+{
+  "title": "Explore breed mine iron",
+  "icon": "minecraft:furnace",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_063"
+  ],
+  "visibility": "locked",
+  "description": "Dragon enchant copper find forest tower the fish tower basic end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

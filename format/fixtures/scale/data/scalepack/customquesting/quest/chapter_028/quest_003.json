@@ -1,0 +1,25 @@
+{
+  "title": "Fire seed light",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_001"
+  ],
+  "description": "Automate of breed advanced trade dark village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

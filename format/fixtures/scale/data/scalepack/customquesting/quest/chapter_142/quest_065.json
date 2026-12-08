@@ -1,0 +1,31 @@
+{
+  "title": "Advanced a build basic",
+  "subtitle": "River animal crystal",
+  "icon": "minecraft:bread",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_063"
+  ],
+  "visibility": "hidden",
+  "description": "Fire stone dark bridge ancient advanced grow your rune animal engine dark craft tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

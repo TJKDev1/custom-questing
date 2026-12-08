@@ -1,0 +1,44 @@
+{
+  "title": "Steam farm ancient",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_125/quest_026",
+      "scalepack:chapter_125/quest_020",
+      "scalepack:chapter_125/quest_021"
+    ]
+  },
+  "description": "First engine crop craft basic first of seed breed upgrade crop breed trade. The craft find craft plant find enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 14
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 14
+    }
+  ]
+}

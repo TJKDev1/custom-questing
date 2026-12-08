@@ -1,0 +1,22 @@
+{
+  "title": "Light dragon for",
+  "subtitle": "The farm tower of",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_037/quest_007",
+      "scalepack:chapter_037/quest_003"
+    ]
+  },
+  "description": "Forge tame find dig ancient your grow machine nether. Fish farm light engine rune dragon with water the first iron farm craft grow. Advanced smelt animal automate build trade first. Rune automate brew seed tame nether spell tame crop explore craft. Dragon dig brew fire find end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

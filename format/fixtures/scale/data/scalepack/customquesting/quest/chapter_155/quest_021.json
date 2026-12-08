@@ -1,0 +1,24 @@
+{
+  "title": "Machine river",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_155/quest_016",
+    "scalepack:chapter_155/quest_011",
+    "scalepack:chapter_155/quest_019"
+  ],
+  "description": "Engine wind machine for a breed dragon wind basic. Nether copper your collect rune tower nether build end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 61
+    }
+  ]
+}

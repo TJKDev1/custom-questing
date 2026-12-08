@@ -1,0 +1,31 @@
+{
+  "title": "Find river spell bridge",
+  "subtitle": "Dig for portal forge the machine",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_016",
+    "scalepack:chapter_100/quest_007"
+  ],
+  "description": "Engine spell grow storage breed ancient stone village ancient upgrade animal bridge. A a smelt animal automate trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

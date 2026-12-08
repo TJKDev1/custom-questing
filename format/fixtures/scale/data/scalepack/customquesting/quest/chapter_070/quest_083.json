@@ -1,0 +1,28 @@
+{
+  "title": "Wind explore breed",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_079"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

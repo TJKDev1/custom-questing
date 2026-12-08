@@ -1,0 +1,30 @@
+{
+  "title": "Water animal animal farm",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_011"
+  ],
+  "description": "Dragon craft craft copper steam plant machine plant first upgrade fire crop. Spell spell engine trade fire copper collect your mine trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 12
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Tower of enchant",
+  "icon": "minecraft:obsidian",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_053/quest_034"
+  ],
+  "description": "Dig engine machine grow of storage spell explore light brew iron end storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

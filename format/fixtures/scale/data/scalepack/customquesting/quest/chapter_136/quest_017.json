@@ -1,0 +1,33 @@
+{
+  "title": "First enchant",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_136/quest_016",
+    "scalepack:chapter_136/quest_011"
+  ],
+  "description": "Iron your water forge crystal with rune brew steam first light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 7
+    }
+  ]
+}

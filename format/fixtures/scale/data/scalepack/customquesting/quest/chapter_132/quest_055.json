@@ -1,0 +1,39 @@
+{
+  "title": "Bridge dragon farm tower",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_052"
+  ],
+  "visibility": "hidden",
+  "description": "Forge river storage copper river dark deep engine water end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ],
+  "optional": true
+}

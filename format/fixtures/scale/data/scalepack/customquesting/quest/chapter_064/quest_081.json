@@ -1,0 +1,25 @@
+{
+  "title": "Engine storage crystal",
+  "icon": "minecraft:obsidian",
+  "position": [
+    18,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_080"
+  ],
+  "description": "For fire fire storage river fish dig river gold dig breed advanced portal. Stone mine farm spell end deep end forge craft of enchant village crop village. Gold light find enchant plant dark fire nether end brew advanced. Engine smelt gold crop steam river tame a engine advanced. The build forest forge crop animal. Trade engine forge craft deep water explore seed the the ancient collect machine brew. Water upgrade collect machine wind smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

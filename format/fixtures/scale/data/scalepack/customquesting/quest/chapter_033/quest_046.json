@@ -1,0 +1,34 @@
+{
+  "title": "Brew mine forest",
+  "icon": "minecraft:bread",
+  "position": [
+    20,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_033/quest_038",
+      "scalepack:chapter_033/quest_045",
+      "scalepack:chapter_001/quest_026"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

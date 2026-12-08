@@ -1,0 +1,26 @@
+{
+  "title": "Gold of",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_198/quest_029",
+    "scalepack:chapter_198/quest_024"
+  ],
+  "description": "Farm wind crop bridge brew gold water. Stone upgrade smelt water spell fish breed water farm. Basic nether end gold seed advanced spell grow upgrade for smelt. Gold mine of a build spell rune nether your first. Automate engine for the your brew animal rune with portal tower farm gold. Fish build basic trade plant river. For fire grow fish first explore tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 28
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Upgrade automate",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_048/quest_041",
+      "scalepack:chapter_048/quest_035"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "optional": true
+}

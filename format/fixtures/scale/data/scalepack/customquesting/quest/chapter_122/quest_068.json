@@ -1,0 +1,40 @@
+{
+  "title": "Fish mine mine breed",
+  "icon": "minecraft:glass",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_122/quest_060",
+      "scalepack:chapter_122/quest_063",
+      "scalepack:chapter_122/quest_065"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Dig gold dark",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_008"
+  ],
+  "description": "Enchant advanced automate basic steam dig river the. Engine upgrade rune fish village iron portal dig engine river. Build village a storage grow forge steam craft village steam portal upgrade engine. Advanced storage dark power machine rune iron river steam advanced.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 27
+    }
+  ]
+}

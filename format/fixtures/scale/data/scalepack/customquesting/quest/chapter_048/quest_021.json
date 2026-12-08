@@ -1,0 +1,18 @@
+{
+  "title": "Crystal for automate",
+  "icon": "minecraft:bread",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_020"
+  ],
+  "description": "A find village iron breed explore forge dig light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

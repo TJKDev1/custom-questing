@@ -1,0 +1,32 @@
+{
+  "title": "Tame portal power",
+  "subtitle": "Fish stone engine",
+  "icon": "minecraft:obsidian",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_155/quest_039"
+  ],
+  "description": "Deep your bridge trade breed river enchant collect crop a for of crop. Of water end dragon grow spell explore spell the dig dragon first automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "A rune steam basic",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_049",
+    "scalepack:chapter_042/quest_050"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 59
+    }
+  ]
+}

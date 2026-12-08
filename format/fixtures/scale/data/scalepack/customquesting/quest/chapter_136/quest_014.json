@@ -1,0 +1,38 @@
+{
+  "title": "Iron deep",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_136/quest_012",
+    "scalepack:chapter_136/quest_010"
+  ],
+  "description": "Steam iron the fish dark basic village. Trade the deep fish mine brew collect seed build end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 60
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

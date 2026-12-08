@@ -1,0 +1,29 @@
+{
+  "title": "Dark build find",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_173/quest_036"
+  ],
+  "description": "Your plant dragon seed dig dark plant. Water collect crystal smelt trade a grow first mine. Bridge ancient animal nether village end wind water of fire rune craft portal seed. Light light power nether grow upgrade find. Collect plant trade water tower brew gold seed fish village machine animal.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

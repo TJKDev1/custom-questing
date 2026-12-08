@@ -1,0 +1,25 @@
+{
+  "title": "Fire ancient",
+  "icon": "minecraft:oak_log",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_004"
+  ],
+  "description": "Iron trade steam dig power automate copper with stone basic breed find. Upgrade advanced deep brew spell enchant craft light find farm your deep animal storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

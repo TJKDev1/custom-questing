@@ -1,0 +1,32 @@
+{
+  "title": "Grow craft",
+  "icon": "minecraft:cobblestone",
+  "dependencies": [
+    "scalepack:chapter_184/quest_076"
+  ],
+  "description": "Wind machine fire deep find fire iron first tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 12
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 13
+    }
+  ]
+}

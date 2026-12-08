@@ -1,0 +1,41 @@
+{
+  "title": "Iron engine automate",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    6,
+    12
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_012/quest_074",
+      "scalepack:chapter_012/quest_067"
+    ]
+  },
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 56
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

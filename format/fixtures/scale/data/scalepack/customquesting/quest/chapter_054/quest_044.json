@@ -1,0 +1,29 @@
+{
+  "title": "Grow river",
+  "subtitle": "Wind fire fire build automate explore",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_054/quest_040",
+      "scalepack:chapter_054/quest_036"
+    ]
+  },
+  "description": "Ancient basic dark dark farm copper crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

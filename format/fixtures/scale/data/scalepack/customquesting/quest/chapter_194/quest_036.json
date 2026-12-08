@@ -1,0 +1,22 @@
+{
+  "title": "A with animal",
+  "icon": "minecraft:furnace",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_034"
+  ],
+  "description": "The bridge smelt tame copper your your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 20
+    }
+  ]
+}

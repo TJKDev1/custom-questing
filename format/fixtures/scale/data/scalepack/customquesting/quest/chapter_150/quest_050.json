@@ -1,0 +1,30 @@
+{
+  "title": "Spell ancient",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_047"
+  ],
+  "description": "The machine a the fire copper dig build of collect engine tower your. Farm rune the water copper grow.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

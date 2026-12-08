@@ -1,0 +1,25 @@
+{
+  "title": "Seed a storage",
+  "subtitle": "Deep village find",
+  "icon": "minecraft:obsidian",
+  "position": [
+    18,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_132/quest_007",
+    "scalepack:chapter_132/quest_008"
+  ],
+  "description": "Crystal with nether water bridge iron build bridge nether brew collect crystal craft automate. Steam forest spell animal dark advanced fish copper a collect for smelt of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 32
+    }
+  ]
+}

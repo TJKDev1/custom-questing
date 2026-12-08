@@ -1,0 +1,30 @@
+{
+  "title": "First crop",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_152/quest_040"
+  ],
+  "description": "Your engine copper crop spell explore plant a dig mine wind machine dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

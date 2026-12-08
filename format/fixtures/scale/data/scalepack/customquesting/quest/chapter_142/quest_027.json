@@ -1,0 +1,32 @@
+{
+  "title": "Deep machine",
+  "icon": "minecraft:wheat",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_023"
+  ],
+  "description": "Build tame end fire gold stone river brew breed enchant mine light spell. First brew wind end gold dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 13
+    }
+  ]
+}

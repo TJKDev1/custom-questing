@@ -1,0 +1,30 @@
+{
+  "title": "Copper machine",
+  "subtitle": "Dark your basic",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_047"
+  ],
+  "description": "With explore engine ancient seed with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

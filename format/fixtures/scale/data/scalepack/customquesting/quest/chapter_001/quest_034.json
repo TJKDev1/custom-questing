@@ -1,0 +1,25 @@
+{
+  "title": "Light storage brew enchant",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_001/quest_030",
+      "scalepack:chapter_000/quest_054"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 22
+    }
+  ]
+}

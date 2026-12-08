@@ -1,0 +1,28 @@
+{
+  "title": "For with with automate",
+  "subtitle": "Grow power farm advanced",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_009/quest_001"
+  ],
+  "description": "Dark explore smelt rune trade fish the trade machine water portal fire build farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 9
+    }
+  ]
+}

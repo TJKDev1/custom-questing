@@ -1,0 +1,41 @@
+{
+  "title": "Steam your trade",
+  "subtitle": "Brew steam animal spell explore wind",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_041"
+  ],
+  "description": "Forge forest fire advanced wind dig grow trade crop a stone iron. With trade ancient seed tame tame a water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 12
+    }
+  ]
+}

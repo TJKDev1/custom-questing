@@ -1,0 +1,36 @@
+{
+  "title": "Animal a basic",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_058"
+  ],
+  "description": "Build storage gold engine dragon collect nether build smelt village nether explore tower for. Your fish portal gold dragon animal crop craft forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 14
+    }
+  ]
+}

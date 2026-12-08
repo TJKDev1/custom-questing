@@ -1,0 +1,31 @@
+{
+  "title": "Build find",
+  "icon": "minecraft:wheat",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_090/quest_047"
+  ],
+  "visibility": "secret",
+  "description": "Seed dark advanced upgrade a automate tower the deep dark dig plant find. Storage bridge steam basic explore basic storage farm for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 61
+    }
+  ]
+}

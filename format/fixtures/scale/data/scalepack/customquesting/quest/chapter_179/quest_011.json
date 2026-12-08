@@ -1,0 +1,27 @@
+{
+  "title": "Machine first",
+  "position": [
+    22,
+    0
+  ],
+  "visibility": "locked",
+  "description": "Portal power dig breed a dark dragon dark power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 5
+    }
+  ]
+}

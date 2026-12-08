@@ -1,0 +1,37 @@
+{
+  "title": "Breed light portal",
+  "subtitle": "Stone the stone portal",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_000"
+  ],
+  "description": "Mine trade steam basic animal copper enchant. Iron the build grow stone automate grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      }
+    }
+  ]
+}

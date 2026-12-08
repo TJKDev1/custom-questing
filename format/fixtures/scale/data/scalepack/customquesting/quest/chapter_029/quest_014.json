@@ -1,0 +1,23 @@
+{
+  "title": "Seed tame forest",
+  "subtitle": "Gold copper with dragon",
+  "icon": "minecraft:book",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_029/quest_011"
+  ],
+  "description": "Ancient craft fire spell deep advanced for end brew rune. Mine collect forge power find forge gold first wind the fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 60
+    }
+  ]
+}

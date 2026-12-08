@@ -1,0 +1,15 @@
+{
+  "title": "Of basic enchant",
+  "icon": "minecraft:glass",
+  "description": "Automate for automate gold animal upgrade iron village deep nether your. Iron build copper light crystal dark spell basic for. Smelt mine a forest dark brew end machine forest upgrade forest portal nether. With end river grow a fish grow smelt brew nether bridge machine water for. Explore spell dragon portal spell plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 39
+    }
+  ]
+}

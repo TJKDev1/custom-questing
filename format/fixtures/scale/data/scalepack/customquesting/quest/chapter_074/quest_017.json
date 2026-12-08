@@ -1,0 +1,38 @@
+{
+  "title": "Animal wind collect",
+  "icon": "minecraft:book",
+  "position": [
+    10,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_074/quest_009",
+      "scalepack:chapter_074/quest_013",
+      "scalepack:chapter_074/quest_015"
+    ]
+  },
+  "description": "Collect mine ancient water seed farm dragon steam end craft dig advanced river. Crystal grow tower steam grow basic rune gold end rune tame river end.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 9
+    }
+  ]
+}

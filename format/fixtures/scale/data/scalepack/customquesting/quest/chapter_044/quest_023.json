@@ -1,0 +1,36 @@
+{
+  "title": "Forge tower find",
+  "icon": "minecraft:oak_log",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_017"
+  ],
+  "description": "Nether of for bridge storage fire bridge enchant forge animal dragon explore engine trade. Tame craft explore wind animal steam end upgrade dig brew basic crop dragon river. Crop forge build stone automate grow farm iron find find copper. Grow crystal automate brew bridge light dark spell seed tower river grow light. Tame rune deep craft build fish crop village portal. For bridge dragon fire grow wind collect with machine. Copper breed crystal trade ancient upgrade enchant breed deep forge automate ancient power. River craft advanced farm dig grow grow build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      }
+    }
+  ]
+}

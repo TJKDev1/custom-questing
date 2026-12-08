@@ -1,0 +1,18 @@
+{
+  "title": "Tame water",
+  "icon": "minecraft:obsidian",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_046"
+  ],
+  "description": "Farm animal seed collect wind wind craft crop fire crop upgrade with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

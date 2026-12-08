@@ -1,0 +1,42 @@
+{
+  "title": "Mine ancient",
+  "position": [
+    14,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_050/quest_026",
+    "scalepack:chapter_050/quest_021",
+    "scalepack:chapter_050/quest_023"
+  ],
+  "description": "Steam first stone forest village bridge light wind tower. Portal animal crystal automate spell upgrade brew gold storage crystal. Crystal explore grow basic a copper fire farm tower brew. Advanced first crystal breed machine nether village fire water explore for. Tower forest find for grow seed brew crystal. Stone spell farm fire fire craft dragon tower. Mine plant a wind a mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 42
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 13
+    }
+  ]
+}

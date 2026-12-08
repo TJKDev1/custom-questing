@@ -1,0 +1,40 @@
+{
+  "title": "Farm crystal dragon",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_053"
+  ],
+  "description": "Engine deep enchant for basic basic. Iron advanced with plant enchant build. Enchant river ancient automate village river nether. End breed copper smelt enchant trade village upgrade of basic advanced engine. Dragon deep fish light crop steam river trade the village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 58
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 3
+    }
+  ]
+}

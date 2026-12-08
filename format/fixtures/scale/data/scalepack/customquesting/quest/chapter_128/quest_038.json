@@ -1,0 +1,34 @@
+{
+  "title": "Dragon tame",
+  "position": [
+    4,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_128/quest_037"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      }
+    }
+  ]
+}

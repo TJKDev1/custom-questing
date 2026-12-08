@@ -1,0 +1,17 @@
+{
+  "title": "For rune",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_041/quest_011"
+  ],
+  "description": "Farm the fire for mine storage light dig animal dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

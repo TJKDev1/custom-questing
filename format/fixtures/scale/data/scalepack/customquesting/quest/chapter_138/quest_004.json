@@ -1,0 +1,22 @@
+{
+  "title": "Collect the animal for",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_000"
+  ],
+  "description": "Forest first brew for enchant build mine seed animal a. Dark spell water basic plant first collect forge engine with for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 5
+    }
+  ]
+}

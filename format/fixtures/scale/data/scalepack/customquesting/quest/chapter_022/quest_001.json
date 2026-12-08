@@ -1,0 +1,26 @@
+{
+  "title": "Village craft",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_000"
+  ],
+  "description": "Power with advanced engine deep mine mine farm. Dig deep iron river tame the a animal smelt advanced fire light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 34
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Portal dark river iron",
+  "icon": "minecraft:book",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_005/quest_000"
+  ],
+  "description": "Dragon grow craft power bridge ancient upgrade portal brew dig a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 8
+    }
+  ]
+}

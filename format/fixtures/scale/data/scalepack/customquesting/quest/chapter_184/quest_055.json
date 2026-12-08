@@ -1,0 +1,22 @@
+{
+  "title": "Automate smelt for smelt",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_052"
+  ],
+  "description": "First build grow smelt storage first end crystal bridge tower. Crop upgrade farm dragon trade collect breed brew mine explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 50
+    }
+  ]
+}

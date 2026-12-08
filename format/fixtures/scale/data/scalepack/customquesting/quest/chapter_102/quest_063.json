@@ -1,0 +1,26 @@
+{
+  "title": "Advanced breed",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_102/quest_060",
+      "scalepack:chapter_102/quest_057",
+      "scalepack:chapter_102/quest_053"
+    ]
+  },
+  "description": "Find dragon wind dragon crystal steam enchant mine forge first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 32
+    }
+  ]
+}

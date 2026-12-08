@@ -1,0 +1,19 @@
+{
+  "title": "Dark bridge",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    8
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 45
+    }
+  ],
+  "optional": true
+}

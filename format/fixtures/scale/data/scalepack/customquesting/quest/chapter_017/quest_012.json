@@ -1,0 +1,25 @@
+{
+  "title": "For forest light",
+  "icon": "minecraft:book",
+  "position": [
+    0,
+    2
+  ],
+  "description": "Forest for light dig plant bridge dragon light forest with tower tower mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 15
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Crop enchant breed bridge",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_173/quest_032"
+  ],
+  "description": "Forge smelt farm basic smelt trade dark animal spell explore find. For gold trade tame the bridge seed basic dig advanced mine light.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 20
+    }
+  ]
+}

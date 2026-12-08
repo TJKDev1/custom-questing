@@ -1,0 +1,33 @@
+{
+  "title": "Mine rune tame",
+  "subtitle": "Iron tower stone",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_025"
+  ],
+  "description": "Light the first grow first engine. Automate advanced for river breed farm explore your steam explore upgrade smelt engine gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 5
+    }
+  ]
+}

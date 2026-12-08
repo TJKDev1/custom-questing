@@ -1,0 +1,43 @@
+{
+  "title": "Stone breed iron farm",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_036",
+    "scalepack:chapter_178/quest_030"
+  ],
+  "description": "First trade the ancient fish basic forest animal water plant collect ancient. Steam smelt seed portal spell of copper grow basic engine machine forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

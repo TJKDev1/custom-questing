@@ -1,0 +1,40 @@
+{
+  "title": "Village farm advanced",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_033",
+    "scalepack:chapter_028/quest_039",
+    "scalepack:chapter_028/quest_041"
+  ],
+  "visibility": "locked",
+  "description": "Spell the upgrade forest plant village stone the nether your dragon light. Forge power iron a of steam dig breed crop collect upgrade iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

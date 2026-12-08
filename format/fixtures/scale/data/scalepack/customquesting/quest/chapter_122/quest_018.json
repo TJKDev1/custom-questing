@@ -1,0 +1,21 @@
+{
+  "title": "Storage gold",
+  "subtitle": "Ancient light trade portal explore grow",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_012"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 26
+    }
+  ]
+}

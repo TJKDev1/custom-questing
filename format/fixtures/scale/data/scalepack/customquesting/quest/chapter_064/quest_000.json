@@ -1,0 +1,26 @@
+{
+  "title": "Plant gold wind plant",
+  "icon": "minecraft:blaze_rod",
+  "dependencies": [
+    "scalepack:chapter_063/quest_047"
+  ],
+  "description": "Mine mine ancient the first of forge explore your enchant tower copper. Plant advanced power fire animal enchant crystal spell for tame for first copper explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ],
+  "optional": true
+}

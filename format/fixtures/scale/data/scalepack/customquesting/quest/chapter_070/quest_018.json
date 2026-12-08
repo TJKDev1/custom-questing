@@ -1,0 +1,23 @@
+{
+  "title": "Water for",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_009",
+    "scalepack:chapter_070/quest_012"
+  ],
+  "description": "Enchant storage river steam engine plant mine forge build end fire collect of water. Rune village engine river crystal tame farm farm plant crop copper forest. Dragon grow spell dragon forest engine gold find. Mine river advanced smelt animal machine. Enchant trade animal with steam spell mine forest your brew trade farm. Crop fire nether crop machine explore seed. Fire find crystal fire automate advanced tame grow breed light mine. Dark nether light forge a river advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 37
+    }
+  ]
+}

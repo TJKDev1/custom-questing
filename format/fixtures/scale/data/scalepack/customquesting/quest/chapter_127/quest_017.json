@@ -1,0 +1,25 @@
+{
+  "title": "Upgrade gold deep dark",
+  "position": [
+    10,
+    2
+  ],
+  "description": "Machine explore wind craft river upgrade find.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

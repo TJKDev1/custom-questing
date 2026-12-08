@@ -1,0 +1,37 @@
+{
+  "title": "Machine plant nether",
+  "icon": "minecraft:glass",
+  "position": [
+    10,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_133/quest_011"
+  ],
+  "description": "Trade fish copper tower wind the explore breed village basic tower bridge smelt fire. Steam trade for engine end craft. Tame automate nether animal for engine village light tame explore. Explore upgrade craft crop water for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 16
+    }
+  ]
+}

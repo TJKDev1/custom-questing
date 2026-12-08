@@ -1,0 +1,30 @@
+{
+  "title": "Storage basic crop deep",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_056",
+    "scalepack:chapter_114/quest_061"
+  ],
+  "description": "Grow your wind dragon grow craft nether fish stone fish dark. Gold fire wind fire forge stone water trade tame. Farm first iron fish the power gold end dig. Enchant rune end storage advanced forge crystal dark light dig tame. Stone collect farm forest power iron automate for dragon smelt steam plant. Smelt find deep stone dragon copper farm ancient end find breed spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

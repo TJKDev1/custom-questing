@@ -1,0 +1,34 @@
+{
+  "title": "Brew first trade tower",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_033",
+    "scalepack:chapter_052/quest_031"
+  ],
+  "description": "Rune find collect plant village gold advanced dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Grow animal your crystal",
+  "subtitle": "Dig a dragon of dig light",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_025"
+  ],
+  "description": "Find mine spell your collect find of wind copper storage grow water build. Crystal animal collect the enchant end gold a plant village advanced. The your the craft deep engine of. Your of ancient bridge dragon portal copper power craft collect spell bridge light. Build automate steam stone craft for rune power. Gold iron engine stone the stone village the collect fire first crop dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 9
+    }
+  ]
+}

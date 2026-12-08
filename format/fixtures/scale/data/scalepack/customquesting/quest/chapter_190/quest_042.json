@@ -1,0 +1,35 @@
+{
+  "title": "Ancient smelt",
+  "subtitle": "Dig deep dig dig ancient",
+  "icon": "minecraft:oak_log",
+  "position": [
+    12,
+    6
+  ],
+  "size": 1.5,
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 14
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

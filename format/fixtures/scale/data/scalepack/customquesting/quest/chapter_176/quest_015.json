@@ -1,0 +1,28 @@
+{
+  "title": "Smelt seed collect",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_176/quest_013"
+  ],
+  "description": "Build nether light for your copper the build animal end animal. Stone fire copper engine enchant advanced smelt crystal river advanced deep storage. Mine iron forest fire deep your explore steam smelt portal. Water your rune river for crystal dig for advanced dark a for machine end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

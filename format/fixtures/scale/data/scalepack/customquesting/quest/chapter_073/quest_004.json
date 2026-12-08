@@ -1,0 +1,32 @@
+{
+  "title": "Machine breed breed fish",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_073/quest_003",
+    "scalepack:chapter_073/quest_000"
+  ],
+  "description": "Advanced machine tower build trade river seed grow upgrade wind bridge animal. Enchant upgrade tame steam seed the fish find explore build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 13
+    }
+  ]
+}

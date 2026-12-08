@@ -1,0 +1,32 @@
+{
+  "title": "Animal tower iron",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_107/quest_025",
+    "scalepack:chapter_107/quest_021"
+  ],
+  "description": "Enchant crystal smelt enchant forge machine animal. Dark spell steam end plant advanced fire ancient storage grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 38
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 2
+    }
+  ]
+}

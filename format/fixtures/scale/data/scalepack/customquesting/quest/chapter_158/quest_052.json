@@ -1,0 +1,40 @@
+{
+  "title": "Of copper",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_046",
+    "scalepack:chapter_158/quest_049",
+    "scalepack:chapter_158/quest_051"
+  ],
+  "description": "Crop find mine mine first bridge plant explore forge craft automate iron. Find river dark for basic iron enchant basic copper dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

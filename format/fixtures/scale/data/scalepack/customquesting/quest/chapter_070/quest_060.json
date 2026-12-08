@@ -1,0 +1,26 @@
+{
+  "title": "Storage river",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_059",
+    "scalepack:chapter_070/quest_051"
+  ],
+  "description": "Tame fire find your fire build of fish crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

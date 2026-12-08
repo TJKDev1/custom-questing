@@ -1,0 +1,38 @@
+{
+  "title": "Upgrade wind gold copper",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_036"
+  ],
+  "visibility": "locked",
+  "description": "Seed brew water storage seed for dark bridge farm of river enchant farm end. Engine mine basic portal iron spell stone for dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

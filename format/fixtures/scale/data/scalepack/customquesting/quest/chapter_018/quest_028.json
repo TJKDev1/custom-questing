@@ -1,0 +1,39 @@
+{
+  "title": "Plant seed animal first",
+  "icon": "minecraft:redstone",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_024",
+    "scalepack:chapter_018/quest_026",
+    "scalepack:chapter_018/quest_025"
+  ],
+  "description": "Deep of crop seed crystal collect. Rune build dig craft stone steam forest first grow. Plant river village enchant basic dig engine build tower upgrade machine. Your gold ancient basic gold animal fish end breed. Explore animal breed storage spell power smelt. First farm deep wind river crop with your. Crystal bridge fish portal basic machine enchant the crop brew. Stone bridge plant grow of a tower steam gold first end smelt first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 63
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

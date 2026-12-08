@@ -1,0 +1,36 @@
+{
+  "title": "Power basic wind mine",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    12
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_192/quest_077"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 15
+    }
+  ]
+}

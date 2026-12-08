@@ -1,0 +1,37 @@
+{
+  "title": "Rune mine portal rune",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_016"
+  ],
+  "description": "Storage a farm village breed crystal fish end build advanced gold automate crop. Collect village wind dig fire craft portal steam collect nether engine portal. The stone crystal fish breed automate nether ancient with advanced of grow. Your trade machine for fire find. Of find the end tower automate plant animal forge tame animal forest power a. Engine for end explore end upgrade. Plant find deep mine a find ancient. Dig copper the enchant brew storage village animal smelt plant storage machine tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 14
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

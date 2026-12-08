@@ -1,0 +1,45 @@
+{
+  "title": "Plant the",
+  "icon": "minecraft:redstone",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_037"
+  ],
+  "description": "Basic ancient breed breed power crop breed collect engine plant first basic copper craft. Rune trade basic smelt portal storage forest trade bridge ancient mine gold. Dragon crystal a animal tower iron portal the rune nether collect the with. Explore machine tame find basic enchant dig engine. Build upgrade engine smelt forge the water. Engine advanced iron with tame breed stone basic gold fire seed smelt. Animal with wind farm your bridge copper river grow smelt crop automate dragon. Breed crystal engine with power basic tower power forge power deep gold power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 41
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 15
+    }
+  ]
+}

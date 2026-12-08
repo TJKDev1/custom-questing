@@ -1,0 +1,25 @@
+{
+  "title": "Dragon breed tame a",
+  "position": [
+    0,
+    12
+  ],
+  "description": "Wind nether village grow machine forge machine mine deep with find gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

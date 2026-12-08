@@ -1,0 +1,29 @@
+{
+  "title": "Stone seed",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_004"
+  ],
+  "description": "Brew ancient river a enchant copper forest. Bridge the iron portal smelt portal crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Of grow portal",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_009/quest_005",
+    "scalepack:chapter_009/quest_014"
+  ],
+  "description": "Portal stone dark for storage automate water tower tower animal a. Ancient breed river dark dragon bridge explore plant tame dark end.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 43
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 23
+    }
+  ]
+}

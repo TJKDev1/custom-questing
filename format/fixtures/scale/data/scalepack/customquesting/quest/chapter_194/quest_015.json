@@ -1,0 +1,22 @@
+{
+  "title": "Deep for",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_013"
+  ],
+  "description": "Gold advanced dig mine collect animal dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 55
+    }
+  ]
+}

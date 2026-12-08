@@ -1,0 +1,27 @@
+{
+  "title": "Tower mine",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    12,
+    10
+  ],
+  "description": "Copper plant fire for stone your deep grow dig forest portal. Basic seed for spell wind advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 26
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 16
+    }
+  ]
+}

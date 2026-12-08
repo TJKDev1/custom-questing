@@ -1,0 +1,26 @@
+{
+  "title": "Dark rune end of",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_070/quest_060",
+      "scalepack:chapter_070/quest_055",
+      "scalepack:chapter_070/quest_053"
+    ]
+  },
+  "description": "Farm rune deep dig village brew for. Fire breed plant end river dragon of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 43
+    }
+  ]
+}

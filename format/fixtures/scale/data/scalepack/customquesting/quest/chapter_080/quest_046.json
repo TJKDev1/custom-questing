@@ -1,0 +1,30 @@
+{
+  "title": "Advanced for collect advanced",
+  "icon": "minecraft:oak_log",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_043"
+  ],
+  "description": "Advanced a end for upgrade of of fish animal smelt steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 32
+    }
+  ]
+}

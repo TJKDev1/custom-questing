@@ -1,0 +1,17 @@
+{
+  "title": "Forge collect",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_007"
+  ],
+  "description": "Machine animal animal crop end village forest fire storage. Build village fish breed trade with grow spell gold power animal river seed advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

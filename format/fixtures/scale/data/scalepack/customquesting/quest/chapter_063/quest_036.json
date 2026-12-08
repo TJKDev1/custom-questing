@@ -1,0 +1,30 @@
+{
+  "title": "Bridge light find",
+  "subtitle": "River fish fish advanced iron deep",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_063/quest_035"
+  ],
+  "description": "Fish smelt plant engine ancient the storage bridge light gold forest. Gold wind trade portal dragon steam fire ancient nether rune storage smelt find enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Tower village grow tame",
+  "subtitle": "Iron first crystal build",
+  "icon": "minecraft:furnace",
+  "dependencies": [
+    "scalepack:chapter_144/quest_089"
+  ],
+  "description": "Power bridge ancient trade farm farm first smelt fire for. Engine farm gold for tame steam crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

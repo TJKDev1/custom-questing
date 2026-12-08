@@ -1,0 +1,30 @@
+{
+  "title": "Wind trade forge seed",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_059"
+  ],
+  "description": "Rune for plant wind craft explore basic enchant stone of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 20
+    }
+  ]
+}

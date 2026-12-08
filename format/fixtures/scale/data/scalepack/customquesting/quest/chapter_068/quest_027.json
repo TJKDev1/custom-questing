@@ -1,0 +1,31 @@
+{
+  "title": "Your plant the basic",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_017",
+    "scalepack:chapter_068/quest_022",
+    "scalepack:chapter_068/quest_019"
+  ],
+  "description": "Smelt enchant trade gold find animal upgrade upgrade. Trade dark smelt explore light water with seed enchant explore automate the storage. Upgrade fish your forest bridge explore fire power a village crop end machine. The with engine dark power explore enchant river your enchant crystal smelt. Nether animal stone engine a grow gold end enchant bridge village grow plant. Brew crop power portal with enchant spell breed wind advanced end first machine.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

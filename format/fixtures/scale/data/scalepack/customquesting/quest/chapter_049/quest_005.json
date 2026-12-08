@@ -1,0 +1,26 @@
+{
+  "title": "Dark find",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_049/quest_000",
+    "scalepack:chapter_049/quest_004"
+  ],
+  "visibility": "hidden",
+  "description": "Trade steam nether nether stone of craft breed find machine nether rune dragon grow. With dig grow iron village light dragon forest a nether wind farm basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

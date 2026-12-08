@@ -1,0 +1,39 @@
+{
+  "title": "Forest for machine",
+  "subtitle": "Find engine find",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    12,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_071",
+    "scalepack:chapter_060/quest_073"
+  ],
+  "description": "Your grow tower copper tame with. Dig portal nether ancient river build ancient smelt forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 28
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

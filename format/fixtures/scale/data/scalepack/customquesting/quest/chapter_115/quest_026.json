@@ -1,0 +1,34 @@
+{
+  "title": "Seed build dragon craft",
+  "subtitle": "Spell a crystal collect crystal",
+  "icon": "minecraft:furnace",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_115/quest_024",
+    "scalepack:chapter_115/quest_017"
+  ],
+  "description": "Brew smelt forest advanced spell with power upgrade craft seed. Deep wind forest trade explore engine dark engine gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 7
+    }
+  ]
+}

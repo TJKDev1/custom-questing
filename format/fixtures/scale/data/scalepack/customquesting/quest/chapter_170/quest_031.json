@@ -1,0 +1,28 @@
+{
+  "title": "Grow dragon deep enchant",
+  "icon": "minecraft:bread",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_027"
+  ],
+  "description": "Enchant iron explore find first copper end brew. Dig stone end forge trade basic storage dig mine storage stone seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 6
+    }
+  ]
+}

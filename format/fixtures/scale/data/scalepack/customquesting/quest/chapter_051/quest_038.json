@@ -1,0 +1,27 @@
+{
+  "title": "Build seed",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_032"
+  ],
+  "description": "Your copper bridge explore bridge tower river village first.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 49
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

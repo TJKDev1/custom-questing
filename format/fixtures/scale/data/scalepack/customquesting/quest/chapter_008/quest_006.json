@@ -1,0 +1,27 @@
+{
+  "title": "Find wind forge",
+  "icon": "minecraft:book",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_002",
+    "scalepack:chapter_008/quest_000"
+  ],
+  "description": "A brew copper the advanced power portal advanced farm village of build power. Find smelt engine storage collect build forest first enchant grow ancient. Fire village storage nether find rune farm find plant breed spell breed. Deep crop iron plant end end. Machine advanced forge wind ancient dig trade of tame grow light. Village rune of seed end storage. Portal seed bridge tame dig enchant dig fire farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 56
+    }
+  ]
+}

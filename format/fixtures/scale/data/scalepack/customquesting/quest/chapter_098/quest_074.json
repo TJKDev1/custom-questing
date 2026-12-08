@@ -1,0 +1,32 @@
+{
+  "title": "Bridge for portal first",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_068"
+  ],
+  "description": "Gold forest iron build with the enchant village tower machine explore seed advanced. A upgrade deep fire forest a tower find advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 2
+    }
+  ]
+}

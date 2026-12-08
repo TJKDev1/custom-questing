@@ -1,0 +1,20 @@
+{
+  "title": "Enchant water",
+  "subtitle": "First storage dark mine",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_029"
+  ],
+  "visibility": "locked",
+  "description": "Fire fire build rune storage basic plant end plant the. Gold seed advanced a forge crystal.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

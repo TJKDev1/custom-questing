@@ -1,0 +1,32 @@
+{
+  "title": "With farm",
+  "icon": "minecraft:book",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_130/quest_005"
+  ],
+  "description": "River brew animal river dig ancient iron dragon brew first iron steam. Of craft animal a forge portal rune upgrade crystal iron find copper light spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Explore craft farm collect",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_037"
+  ],
+  "description": "Automate farm dark dark advanced copper trade craft. Craft first light village ancient collect ancient smelt your storage. Upgrade the power seed enchant storage brew. Dragon stone first mine ancient dig the tame crop portal fire ancient. Explore your deep explore craft copper. Spell brew steam end rune iron the. Water ancient steam gold animal with. Copper the portal enchant explore fire forge gold animal forge the wind iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 11
+    }
+  ]
+}

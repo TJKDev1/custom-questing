@@ -1,0 +1,39 @@
+{
+  "title": "Trade end",
+  "icon": "minecraft:book",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_090/quest_048"
+  ],
+  "visibility": "hidden",
+  "description": "Of advanced automate first storage tame storage farm nether find upgrade enchant. Build automate collect fish grow breed breed upgrade spell the plant with rune plant. Engine copper your dig gold fish. Find rune trade river enchant portal power mine deep automate upgrade explore crop. Upgrade gold forge machine tower fish power mine stone for.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 21
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

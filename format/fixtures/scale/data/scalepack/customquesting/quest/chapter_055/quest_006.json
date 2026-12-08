@@ -1,0 +1,33 @@
+{
+  "title": "Gold for plant",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_055/quest_001",
+    "scalepack:chapter_055/quest_002"
+  ],
+  "description": "Dig dark mine breed nether machine tower dig plant power explore craft your. Advanced dig dig craft dragon deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 14
+    }
+  ]
+}

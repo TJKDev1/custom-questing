@@ -1,0 +1,22 @@
+{
+  "title": "Forge smelt",
+  "icon": "minecraft:glass",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_000",
+    "scalepack:chapter_013/quest_008"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 61
+    }
+  ]
+}

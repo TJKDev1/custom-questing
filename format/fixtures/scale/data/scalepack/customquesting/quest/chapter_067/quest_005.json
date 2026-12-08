@@ -1,0 +1,31 @@
+{
+  "title": "Stone dragon enchant",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_067/quest_002"
+  ],
+  "description": "Breed farm a seed forest wind the power storage your end trade. Stone seed trade storage forge automate storage mine breed copper. Nether farm fish crystal build your. Stone wind a fish crystal animal storage seed forest advanced seed portal tower gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 12
+    }
+  ]
+}

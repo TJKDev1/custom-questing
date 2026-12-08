@@ -1,0 +1,18 @@
+{
+  "title": "Light copper",
+  "icon": "minecraft:obsidian",
+  "position": [
+    16,
+    8
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 43
+    }
+  ]
+}

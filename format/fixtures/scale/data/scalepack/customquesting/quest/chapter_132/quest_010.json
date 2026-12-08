@@ -1,0 +1,42 @@
+{
+  "title": "Brew village find",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_009"
+  ],
+  "description": "Fish upgrade a for spell storage trade trade first village breed. Machine light steam iron automate water. Grow mine find first advanced brew forge explore gold mine craft. Smelt first copper rune crop brew trade rune fish forest engine copper for collect. Deep seed tame village deep animal. Mine dark river trade basic upgrade. Of gold steam crystal seed first for copper power explore. Village machine mine fire brew with ancient crystal of enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 57
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Forest iron of fish",
+  "subtitle": "Stone water river",
+  "icon": "minecraft:oak_log",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_036",
+    "scalepack:chapter_030/quest_039"
+  ],
+  "description": "End machine deep wind a trade explore iron animal collect. Plant power dragon mine animal mine wind build stone explore copper grow collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

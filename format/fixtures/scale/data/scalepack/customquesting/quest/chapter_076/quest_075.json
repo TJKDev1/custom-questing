@@ -1,0 +1,28 @@
+{
+  "title": "Dig advanced nether",
+  "position": [
+    6,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_074"
+  ],
+  "description": "Portal of river explore with mine explore dragon forest crystal a. Dig village grow breed mine rune seed automate of of tower your the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

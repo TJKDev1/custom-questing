@@ -1,0 +1,35 @@
+{
+  "title": "Spell mine fish forge",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_023",
+    "scalepack:chapter_190/quest_024"
+  ],
+  "description": "Deep deep trade for copper advanced brew engine copper water. Mine seed power portal dig the basic crop brew water for first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 11
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 8
+    }
+  ]
+}

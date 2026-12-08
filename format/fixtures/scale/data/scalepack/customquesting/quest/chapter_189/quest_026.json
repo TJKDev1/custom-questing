@@ -1,0 +1,22 @@
+{
+  "title": "Dig deep",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_189/quest_022"
+  ],
+  "visibility": "locked",
+  "description": "Village power advanced explore rune enchant forge collect portal portal. Wind dark rune automate explore light a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 36
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Stone smelt portal",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_115/quest_025"
+  ],
+  "description": "End mine bridge fish deep breed rune steam craft river deep. Fire engine enchant crop first dragon fish ancient your find dark fish fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

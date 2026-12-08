@@ -1,0 +1,32 @@
+{
+  "title": "Copper spell",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_005",
+    "scalepack:chapter_188/quest_001"
+  ],
+  "visibility": "secret",
+  "description": "Brew fish craft explore enchant forge the deep. Machine build engine basic enchant engine water machine plant plant first breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 50
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 47
+    }
+  ]
+}

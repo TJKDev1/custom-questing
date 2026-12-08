@@ -1,0 +1,41 @@
+{
+  "title": "Brew trade machine",
+  "subtitle": "Dig bridge portal",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_025"
+  ],
+  "description": "Enchant tame light craft gold water for crystal tame power of. Bridge deep automate collect your explore find animal power enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 51
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 11
+    }
+  ]
+}

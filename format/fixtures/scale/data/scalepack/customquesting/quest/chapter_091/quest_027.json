@@ -1,0 +1,29 @@
+{
+  "title": "Power bridge stone breed",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_091/quest_026"
+  ],
+  "description": "Iron steam with upgrade copper wind dragon storage your crystal a machine spell end. Advanced deep breed animal light machine storage engine tame water storage gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 4
+    }
+  ]
+}

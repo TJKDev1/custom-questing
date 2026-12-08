@@ -1,0 +1,26 @@
+{
+  "title": "Tower ancient engine",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_046",
+    "scalepack:chapter_184/quest_040"
+  ],
+  "description": "Collect spell dig bridge bridge grow mine bridge forge gold. Dark find tame dragon tame with fire brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Deep farm",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_182/quest_004"
+  ],
+  "description": "Advanced brew tower wind first end gold craft nether tower bridge trade. Engine upgrade power tame dig engine end machine automate dragon smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

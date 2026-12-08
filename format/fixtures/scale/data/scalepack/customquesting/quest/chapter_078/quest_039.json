@@ -1,0 +1,32 @@
+{
+  "title": "With storage first seed",
+  "subtitle": "Dig upgrade for tower tame ancient",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    6
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Ancient forest",
+  "icon": "minecraft:diamond",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_129/quest_004",
+    "scalepack:chapter_013/quest_002"
+  ],
+  "description": "Seed power engine water of a iron water forge animal. Forest tower advanced farm breed the nether of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 14
+    }
+  ]
+}

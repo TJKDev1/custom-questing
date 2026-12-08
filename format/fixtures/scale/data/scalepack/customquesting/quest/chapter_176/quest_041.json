@@ -1,0 +1,27 @@
+{
+  "title": "Your plant",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_176/quest_040"
+  ],
+  "visibility": "locked",
+  "description": "A village build craft dark rune craft crop the bridge light copper. Deep forge grow wind animal water fish mine end grow engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 6
+    }
+  ]
+}

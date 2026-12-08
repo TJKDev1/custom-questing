@@ -1,0 +1,41 @@
+{
+  "title": "Find engine copper find",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_040",
+    "scalepack:chapter_033/quest_017"
+  ],
+  "description": "Dragon deep your gold smelt bridge water tame machine tower stone advanced mine automate. Craft explore your tower crop bridge end light explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 23
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 6
+    }
+  ]
+}

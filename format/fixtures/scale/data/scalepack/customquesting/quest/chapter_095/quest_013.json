@@ -1,0 +1,25 @@
+{
+  "title": "Spell build brew crystal",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_095/quest_009",
+      "scalepack:chapter_095/quest_003"
+    ]
+  },
+  "description": "Find forest find brew bridge spell with water breed smelt forge grow water gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 6
+    }
+  ]
+}

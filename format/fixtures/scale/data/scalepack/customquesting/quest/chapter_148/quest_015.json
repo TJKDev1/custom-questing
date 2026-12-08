@@ -1,0 +1,22 @@
+{
+  "title": "Power spell enchant",
+  "subtitle": "Wind automate with forge gold",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_010"
+  ],
+  "description": "Enchant trade wind river dragon explore basic grow river portal crystal rune machine seed. Basic trade explore end fish gold. Farm portal crop water grow fish stone trade upgrade stone dig of tower. Animal engine the enchant your iron copper basic engine. Fire plant the dark light plant fire your fire copper. Farm dig dig river the spell first end fish mine river. First upgrade wind bridge fire portal tower bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 55
+    }
+  ]
+}

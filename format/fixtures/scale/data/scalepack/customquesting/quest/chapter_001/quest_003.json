@@ -1,0 +1,31 @@
+{
+  "title": "Engine power gold spell",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_001/quest_001",
+    "scalepack:chapter_001/quest_002"
+  ],
+  "description": "Deep fish steam automate rune tame trade engine crystal ancient steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 46
+    }
+  ]
+}

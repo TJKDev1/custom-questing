@@ -1,0 +1,32 @@
+{
+  "title": "Crystal automate crystal basic",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_053"
+  ],
+  "description": "Forge farm advanced rune gold dark steam forge breed automate seed. Portal craft ancient fish storage plant fire automate copper tower tame smelt build for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 15
+    }
+  ]
+}

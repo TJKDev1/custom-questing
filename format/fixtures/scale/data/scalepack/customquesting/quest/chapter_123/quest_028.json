@@ -1,0 +1,22 @@
+{
+  "title": "Tame your river crop",
+  "subtitle": "Upgrade the forest",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_123/quest_022"
+  ],
+  "description": "Crop rune brew enchant basic dragon engine nether stone seed smelt crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 6
+    }
+  ]
+}

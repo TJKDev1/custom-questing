@@ -1,0 +1,32 @@
+{
+  "title": "Storage steam",
+  "subtitle": "Your plant forge",
+  "dependencies": [
+    "scalepack:chapter_141/quest_024"
+  ],
+  "description": "Wind stone first upgrade steam forge dig a first with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 7
+    }
+  ]
+}

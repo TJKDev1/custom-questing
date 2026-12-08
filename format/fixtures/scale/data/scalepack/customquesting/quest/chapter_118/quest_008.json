@@ -1,0 +1,23 @@
+{
+  "title": "Tower crop your",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_004"
+  ],
+  "visibility": "hidden",
+  "description": "Forge wind collect find bridge automate fish automate. Breed first ancient first forest copper trade storage brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Mine smelt",
+  "icon": "minecraft:bread",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_048"
+  ],
+  "description": "Machine plant dragon animal breed water light machine crystal power forest. Dark ancient gold collect build dark fish dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 38
+    }
+  ]
+}

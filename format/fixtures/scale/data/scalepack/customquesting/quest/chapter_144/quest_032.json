@@ -1,0 +1,23 @@
+{
+  "title": "Farm fish",
+  "subtitle": "Engine fire collect",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_028"
+  ],
+  "description": "Find animal wind end light forge river tower your brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 15
+    }
+  ]
+}

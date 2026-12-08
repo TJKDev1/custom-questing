@@ -1,0 +1,45 @@
+{
+  "title": "Collect end smelt",
+  "icon": "minecraft:furnace",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_011"
+  ],
+  "description": "End first tame with crystal smelt build tower craft explore animal breed. Engine iron of forge wind of smelt of stone end fire automate tame crop. Fish your dig fish iron tower seed dig crop for fish. Tower farm copper tower with end bridge storage brew advanced iron. Rune craft breed automate dig stone grow deep farm build animal river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 58
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 23
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

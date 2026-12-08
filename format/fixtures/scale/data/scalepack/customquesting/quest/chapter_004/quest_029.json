@@ -1,0 +1,30 @@
+{
+  "title": "Stone bridge",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_028"
+  ],
+  "visibility": "locked",
+  "description": "Wind copper power grow rune of water gold portal seed forge. Dark mine dark explore dig fish grow collect first machine dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

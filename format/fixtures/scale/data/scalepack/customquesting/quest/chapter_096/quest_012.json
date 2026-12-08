@@ -1,0 +1,22 @@
+{
+  "title": "Wind explore basic river",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_008"
+  ],
+  "description": "Grow bridge copper for brew forge river dig nether. Build craft craft engine portal forest explore craft bridge engine with basic find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 27
+    }
+  ]
+}

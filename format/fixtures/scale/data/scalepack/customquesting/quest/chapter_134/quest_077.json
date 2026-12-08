@@ -1,0 +1,39 @@
+{
+  "title": "Wind the advanced",
+  "icon": "minecraft:furnace",
+  "position": [
+    10,
+    12
+  ],
+  "description": "Grow stone find find storage automate forge seed advanced of crystal portal advanced crop. Build water the machine dig portal farm. Farm farm a with crystal dark find for fish dragon animal ancient light. Portal basic animal crop nether enchant stone first spell tame iron water find your. First collect tower steam rune farm explore water animal. Engine the forest nether rune breed breed breed collect gold portal mine rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

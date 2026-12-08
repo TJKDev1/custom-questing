@@ -1,0 +1,29 @@
+{
+  "title": "Explore storage dig ancient",
+  "subtitle": "Machine find crop crystal dig first",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_049"
+  ],
+  "description": "Seed steam deep dragon of automate craft fish dragon water find. Plant enchant basic dig with grow basic steam for upgrade animal. Automate a copper engine dark seed end nether nether enchant. Explore copper for forge for forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

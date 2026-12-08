@@ -1,0 +1,22 @@
+{
+  "title": "Wind deep ancient",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_002"
+  ],
+  "description": "Trade deep rune tower rune seed water dragon forge collect rune dragon fire crop. Enchant mine end river steam advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 28
+    }
+  ]
+}

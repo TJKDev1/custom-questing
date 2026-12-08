@@ -1,0 +1,28 @@
+{
+  "title": "Spell engine stone",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_029/quest_021",
+      "scalepack:chapter_029/quest_018"
+    ]
+  },
+  "description": "Automate water mine wind crop wind craft gold village enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 33
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

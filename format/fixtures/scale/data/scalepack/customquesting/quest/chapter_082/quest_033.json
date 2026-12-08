@@ -1,0 +1,25 @@
+{
+  "title": "Rune storage",
+  "subtitle": "Craft animal machine bridge",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_029"
+  ],
+  "description": "Advanced crystal rune bridge farm basic deep iron advanced plant nether breed. Bridge basic find storage explore light engine first your forest fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Grow craft",
+  "subtitle": "Tower forest crop",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_079",
+    "scalepack:chapter_170/quest_076",
+    "scalepack:chapter_014/quest_021"
+  ],
+  "visibility": "secret",
+  "description": "Breed dark tame tower tame water. Your trade animal river village collect deep power mine trade ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

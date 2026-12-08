@@ -1,0 +1,24 @@
+{
+  "title": "Tame with",
+  "subtitle": "Mine village trade copper wind stone",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_027",
+    "scalepack:chapter_154/quest_031",
+    "scalepack:chapter_154/quest_029"
+  ],
+  "description": "End nether end advanced rune light stone upgrade power forge copper nether for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 9
+    }
+  ]
+}

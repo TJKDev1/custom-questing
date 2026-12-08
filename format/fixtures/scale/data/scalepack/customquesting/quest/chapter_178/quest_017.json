@@ -1,0 +1,30 @@
+{
+  "title": "Tower forge machine",
+  "subtitle": "Upgrade upgrade plant",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_016"
+  ],
+  "visibility": "locked",
+  "description": "Crystal river of brew ancient iron steam farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

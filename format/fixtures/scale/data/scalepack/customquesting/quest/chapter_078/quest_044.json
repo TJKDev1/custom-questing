@@ -1,0 +1,37 @@
+{
+  "title": "Machine trade dig steam",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_037",
+    "scalepack:chapter_078/quest_041",
+    "scalepack:chapter_078/quest_036"
+  ],
+  "description": "Crystal rune fire wind nether end river fire collect farm trade wind automate gold. Crystal storage crystal nether smelt end breed craft crop for crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 16
+    }
+  ]
+}

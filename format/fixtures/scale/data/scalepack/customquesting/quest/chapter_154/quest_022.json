@@ -1,0 +1,34 @@
+{
+  "title": "Iron gold mine",
+  "position": [
+    20,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_154/quest_020",
+    "scalepack:chapter_154/quest_015",
+    "scalepack:chapter_154/quest_019"
+  ],
+  "description": "Water spell breed basic bridge village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 6
+    }
+  ]
+}

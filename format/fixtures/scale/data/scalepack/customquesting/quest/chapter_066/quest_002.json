@@ -1,0 +1,18 @@
+{
+  "title": "Engine collect water",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_000",
+    "scalepack:chapter_043/quest_016"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

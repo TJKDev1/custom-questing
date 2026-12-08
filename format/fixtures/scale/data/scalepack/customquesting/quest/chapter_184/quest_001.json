@@ -1,0 +1,31 @@
+{
+  "title": "Advanced animal",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_000"
+  ],
+  "visibility": "locked",
+  "description": "Upgrade explore animal fire find find crystal first mine dig animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 18
+    }
+  ]
+}

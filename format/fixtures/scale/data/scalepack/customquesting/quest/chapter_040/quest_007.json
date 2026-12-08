@@ -1,0 +1,22 @@
+{
+  "title": "For animal dark crystal",
+  "subtitle": "Gold breed engine",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_040/quest_005"
+  ],
+  "description": "Find upgrade river find grow brew farm fire a automate animal plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 17
+    }
+  ]
+}

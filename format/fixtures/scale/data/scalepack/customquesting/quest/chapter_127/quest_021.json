@@ -1,0 +1,34 @@
+{
+  "title": "Build craft tower craft",
+  "icon": "minecraft:bread",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_127/quest_016",
+    "scalepack:chapter_127/quest_017",
+    "scalepack:chapter_127/quest_018"
+  ],
+  "description": "Breed tower forge fire mine steam end fire build for breed breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 15
+    }
+  ]
+}

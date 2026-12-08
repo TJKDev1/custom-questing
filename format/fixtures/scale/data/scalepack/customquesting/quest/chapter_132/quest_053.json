@@ -1,0 +1,44 @@
+{
+  "title": "Grow breed forest",
+  "icon": "minecraft:redstone",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_047"
+  ],
+  "description": "Find machine a farm upgrade fish stone machine storage iron explore machine light. Dig build forest steam bridge collect craft enchant farm bridge for wind. Of machine rune rune your gold collect grow iron animal automate. Animal forest river fire farm first. Village end the a farm dig. Seed fire machine water tower for storage your plant build automate tower smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 59
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 5
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 15
+    }
+  ]
+}

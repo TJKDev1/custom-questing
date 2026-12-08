@@ -1,0 +1,30 @@
+{
+  "title": "Farm water spell explore",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    10,
+    12
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_060/quest_072"
+  ],
+  "description": "Steam trade with wind engine storage smelt crystal animal animal gold. Of forest build upgrade farm advanced breed village build bridge dig copper enchant collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

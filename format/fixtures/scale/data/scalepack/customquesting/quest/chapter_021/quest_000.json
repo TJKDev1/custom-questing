@@ -1,0 +1,15 @@
+{
+  "title": "With wind enchant",
+  "icon": "minecraft:blaze_rod",
+  "description": "Spell light crystal brew portal mine fish find farm forge wind portal animal storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 54
+    }
+  ]
+}

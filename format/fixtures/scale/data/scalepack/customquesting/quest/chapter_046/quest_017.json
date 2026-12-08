@@ -1,0 +1,25 @@
+{
+  "title": "Ancient tame rune enchant",
+  "position": [
+    10,
+    2
+  ],
+  "description": "River river upgrade plant nether your animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

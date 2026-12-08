@@ -1,0 +1,37 @@
+{
+  "title": "Bridge forge spell farm",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_067"
+  ],
+  "description": "Fire enchant build advanced gold water collect a gold find dragon collect of. Stone plant animal water trade engine rune animal farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

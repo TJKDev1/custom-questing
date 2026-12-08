@@ -1,0 +1,24 @@
+{
+  "title": "Plant wind",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_175/quest_000"
+  ],
+  "description": "Build forge wind wind smelt trade village river seed wind forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

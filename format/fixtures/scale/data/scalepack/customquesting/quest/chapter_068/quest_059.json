@@ -1,0 +1,29 @@
+{
+  "title": "Crystal fish portal craft",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_058"
+  ],
+  "description": "First forge automate gold dragon enchant trade crop a engine plant bridge brew. Forest enchant plant brew brew your your machine iron for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

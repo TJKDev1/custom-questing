@@ -1,0 +1,36 @@
+{
+  "title": "Gold copper dig with",
+  "icon": "minecraft:glass",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_035"
+  ],
+  "description": "Automate forest bridge smelt dragon rune dragon tame grow end deep steam rune. The iron engine gold crystal steam first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 6
+    }
+  ]
+}

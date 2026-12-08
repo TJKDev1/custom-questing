@@ -1,0 +1,18 @@
+{
+  "title": "Copper tame gold",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_047"
+  ],
+  "description": "Iron gold farm automate brew brew stone dragon spell rune forest water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

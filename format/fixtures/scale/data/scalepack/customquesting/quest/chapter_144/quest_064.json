@@ -1,0 +1,32 @@
+{
+  "title": "Fish wind with for",
+  "icon": "minecraft:redstone",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_062"
+  ],
+  "description": "Animal tame tame power portal collect light first. Enchant fish breed trade first portal craft river enchant brew farm smelt steam. Breed stone mine fire animal enchant crystal portal mine automate collect upgrade. Nether ancient iron rune trade power for smelt trade first water. The collect dragon basic light upgrade with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 5
+    }
+  ]
+}

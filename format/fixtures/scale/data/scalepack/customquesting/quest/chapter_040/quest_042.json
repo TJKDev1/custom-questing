@@ -1,0 +1,42 @@
+{
+  "title": "Forge dig enchant",
+  "subtitle": "Mine for rune forest",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_040/quest_035",
+    "scalepack:chapter_040/quest_038"
+  ],
+  "description": "Fish crop explore rune forge bridge seed power dig collect upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 6
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 10
+    }
+  ]
+}

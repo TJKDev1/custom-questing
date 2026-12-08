@@ -1,0 +1,26 @@
+{
+  "title": "Upgrade trade village",
+  "icon": "minecraft:glass",
+  "position": [
+    0,
+    4
+  ],
+  "description": "Smelt with seed storage crop collect nether the upgrade iron brew enchant iron. Village end dig gold farm craft steam forest ancient crop. Steam bridge dark village gold machine crop the wind fire plant rune copper rune. Deep build breed mine automate crystal tower nether dragon enchant copper. Wind explore automate copper farm copper end nether advanced forge rune. Steam plant water steam trade breed of first water upgrade mine upgrade. For village end storage trade wind your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

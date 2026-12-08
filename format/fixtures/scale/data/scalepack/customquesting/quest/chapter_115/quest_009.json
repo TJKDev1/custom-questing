@@ -1,0 +1,22 @@
+{
+  "title": "Engine village gold",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_115/quest_003",
+    "scalepack:chapter_115/quest_008"
+  ],
+  "description": "Trade enchant tower enchant automate of village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 44
+    }
+  ]
+}

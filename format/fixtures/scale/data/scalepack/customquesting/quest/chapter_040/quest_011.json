@@ -1,0 +1,26 @@
+{
+  "title": "Steam stone your",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_040/quest_010",
+    "scalepack:chapter_009/quest_016"
+  ],
+  "description": "Spell automate water advanced forge fire. Mine end wind river bridge rune forest forge seed end dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

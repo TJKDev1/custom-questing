@@ -1,0 +1,32 @@
+{
+  "title": "Plant brew",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_152/quest_001",
+      "scalepack:chapter_152/quest_000"
+    ]
+  },
+  "description": "Find breed your build dragon dragon end stone collect.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 16
+    }
+  ]
+}

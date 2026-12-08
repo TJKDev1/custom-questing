@@ -1,0 +1,40 @@
+{
+  "title": "Crystal dark nether build",
+  "subtitle": "Breed animal tower river",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_027",
+    "scalepack:chapter_132/quest_030",
+    "scalepack:chapter_132/quest_022"
+  ],
+  "description": "Collect find engine forge trade enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

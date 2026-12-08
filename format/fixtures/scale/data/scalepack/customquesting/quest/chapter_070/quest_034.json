@@ -1,0 +1,34 @@
+{
+  "title": "River stone",
+  "subtitle": "Plant village deep collect",
+  "icon": "minecraft:book",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_028"
+  ],
+  "visibility": "secret",
+  "description": "Trade ancient craft plant forest first animal crystal animal. Steam explore bridge stone animal brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 15
+    }
+  ]
+}

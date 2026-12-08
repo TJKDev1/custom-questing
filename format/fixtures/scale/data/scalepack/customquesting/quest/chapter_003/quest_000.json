@@ -1,0 +1,25 @@
+{
+  "title": "Deep crystal tame",
+  "icon": "minecraft:iron_pickaxe",
+  "dependencies": [
+    "scalepack:chapter_002/quest_057"
+  ],
+  "visibility": "locked",
+  "description": "Plant water explore for of dig copper dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 15
+    }
+  ]
+}

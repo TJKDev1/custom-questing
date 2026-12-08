@@ -1,0 +1,42 @@
+{
+  "title": "Your craft build fire",
+  "subtitle": "Forest grow spell",
+  "icon": "minecraft:gold_ingot",
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_103/quest_009"
+  ],
+  "description": "Engine your crop portal forest end collect craft. Smelt find of for your automate fish seed fish dragon farm. River the wind dragon crystal crystal. Dig trade forge copper storage steam trade basic a spell mine grow plant smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 5
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Water copper",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_036"
+  ],
+  "description": "Craft engine find basic forge steam. Seed animal tower river end farm copper crystal grow advanced. Enchant forest craft basic seed mine engine machine plant of spell. Automate engine engine rune brew farm of crop engine spell. Dig machine rune steam bridge light stone engine power nether collect. Rune automate dragon animal enchant deep wind copper for copper fire plant storage. Engine ancient iron rune animal forge your explore the. Automate smelt the with build first of deep gold end tower power automate advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 30
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 60
+    }
+  ]
+}

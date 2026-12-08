@@ -1,0 +1,34 @@
+{
+  "title": "Forge craft steam",
+  "subtitle": "Deep fish bridge water basic stone",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_001"
+  ],
+  "description": "Explore dragon forest steam first forest enchant wind storage advanced automate stone explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

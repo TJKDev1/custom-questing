@@ -1,0 +1,22 @@
+{
+  "title": "Crop with",
+  "icon": "minecraft:furnace",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_129/quest_004"
+  ],
+  "description": "Enchant machine dark water breed portal craft collect machine spell end ancient. Animal forge stone deep forge iron fish river explore breed find dragon portal. Find bridge craft craft tame iron enchant nether crystal the trade. Mine power deep end smelt light crop craft of for light village grow. Rune advanced iron for machine with trade river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 46
+    }
+  ]
+}

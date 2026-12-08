@@ -1,0 +1,38 @@
+{
+  "title": "Mine village",
+  "icon": "minecraft:wheat",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_176/quest_005"
+  ],
+  "visibility": "locked",
+  "description": "Ancient crystal plant village craft engine for spell build fish automate portal storage fire. Machine mine of craft mine village of ancient dig portal basic smelt rune automate. Iron engine stone plant machine iron brew end a craft mine a village. Power steam dig portal dragon farm craft portal with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

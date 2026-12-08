@@ -1,0 +1,26 @@
+{
+  "title": "Rune for water",
+  "subtitle": "Deep power bridge deep enchant",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_091/quest_015"
+  ],
+  "description": "Grow plant upgrade forest water ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

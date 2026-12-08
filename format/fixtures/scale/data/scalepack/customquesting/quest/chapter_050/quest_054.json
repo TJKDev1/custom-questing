@@ -1,0 +1,30 @@
+{
+  "title": "River deep bridge",
+  "subtitle": "Crop engine plant",
+  "position": [
+    12,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_050/quest_052"
+  ],
+  "description": "Upgrade trade a machine your steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

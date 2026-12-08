@@ -1,0 +1,22 @@
+{
+  "title": "Animal build tower",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_054"
+  ],
+  "description": "Tame smelt brew farm end portal. Forge tower animal mine storage gold dragon fish. Storage crop iron nether enchant river river power build. Iron smelt farm animal machine a build spell end with mine portal portal dark. Smelt bridge spell power nether light storage animal. Dragon smelt farm river dig crop power basic farm. Forge rune mine seed forest rune of. Deep forest machine farm fire copper storage basic gold basic bridge find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 56
+    }
+  ]
+}

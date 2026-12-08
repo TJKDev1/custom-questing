@@ -1,0 +1,30 @@
+{
+  "title": "Tame build advanced first",
+  "icon": "minecraft:redstone",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_177/quest_040"
+  ],
+  "visibility": "locked",
+  "description": "Automate crystal breed build stone automate enchant light light tower. Storage with grow deep river crystal upgrade stone smelt brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

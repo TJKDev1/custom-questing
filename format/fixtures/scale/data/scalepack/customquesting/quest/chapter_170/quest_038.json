@@ -1,0 +1,44 @@
+{
+  "title": "Forest machine dig the",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_036",
+    "scalepack:chapter_170/quest_033"
+  ],
+  "visibility": "locked",
+  "description": "Tower bridge for advanced dig ancient. Bridge brew tower dragon enchant wind mine automate your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

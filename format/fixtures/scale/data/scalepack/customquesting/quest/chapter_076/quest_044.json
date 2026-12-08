@@ -1,0 +1,31 @@
+{
+  "title": "Deep fish nether",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_042"
+  ],
+  "description": "Stone dark dig gold dragon tame trade a plant machine seed. Seed automate deep enchant farm dig collect mine your dig gold craft craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 16
+    }
+  ]
+}

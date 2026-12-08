@@ -1,0 +1,29 @@
+{
+  "title": "Ancient seed",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    18,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_010/quest_065"
+  ],
+  "description": "Light ancient build copper power copper portal brew trade wind. Smelt light seed build village trade enchant light a stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 5
+    }
+  ]
+}

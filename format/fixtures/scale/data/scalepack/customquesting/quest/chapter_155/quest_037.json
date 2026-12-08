@@ -1,0 +1,24 @@
+{
+  "title": "Engine seed find fire",
+  "subtitle": "Forge animal dig iron",
+  "position": [
+    2,
+    6
+  ],
+  "size": 1.5,
+  "description": "Light the water a brew mine. Water engine crop deep deep with brew tower bridge automate build portal with engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 2
+    }
+  ]
+}

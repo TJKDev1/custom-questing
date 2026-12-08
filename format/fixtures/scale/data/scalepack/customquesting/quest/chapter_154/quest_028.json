@@ -1,0 +1,33 @@
+{
+  "title": "Village bridge fire rune",
+  "subtitle": "For gold automate portal",
+  "position": [
+    8,
+    4
+  ],
+  "description": "Fish a craft engine copper plant forge crystal ancient farm nether dig farm dark. End wind breed forest for nether your advanced portal engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      }
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

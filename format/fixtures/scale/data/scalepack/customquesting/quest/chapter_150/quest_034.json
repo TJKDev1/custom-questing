@@ -1,0 +1,35 @@
+{
+  "title": "Engine first",
+  "icon": "minecraft:bread",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_150/quest_024",
+      "scalepack:chapter_150/quest_028"
+    ]
+  },
+  "description": "Portal farm forge river a smelt plant plant crop bridge. The farm light steam power wind ancient tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 3
+    }
+  ]
+}

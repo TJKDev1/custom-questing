@@ -1,0 +1,30 @@
+{
+  "title": "Of automate mine",
+  "icon": "minecraft:bread",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_023",
+    "scalepack:chapter_114/quest_022"
+  ],
+  "description": "Plant find spell water enchant of mine portal steam steam water forest. Rune for for the machine end breed rune rune deep crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Light tower iron",
+  "dependencies": [
+    "scalepack:chapter_037/quest_029"
+  ],
+  "description": "Crystal wind dark your animal upgrade breed first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

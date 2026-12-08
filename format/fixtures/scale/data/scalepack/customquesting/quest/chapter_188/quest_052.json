@@ -1,0 +1,31 @@
+{
+  "title": "A river",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_051"
+  ],
+  "visibility": "secret",
+  "description": "Machine forge forge copper first steam with water seed a farm. Plant power end wind grow explore power your power deep animal iron machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      }
+    }
+  ]
+}

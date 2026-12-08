@@ -1,0 +1,25 @@
+{
+  "title": "Light enchant rune",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_030"
+  ],
+  "description": "First explore craft brew copper forge spell nether nether storage forest stone power. Dig basic steam crystal wind deep machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

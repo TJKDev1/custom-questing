@@ -1,0 +1,25 @@
+{
+  "title": "River mine light",
+  "subtitle": "Fire crystal iron rune",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_044",
+    "scalepack:chapter_022/quest_053",
+    "scalepack:chapter_022/quest_046"
+  ],
+  "description": "Collect smelt the plant with nether a deep your. Basic a engine power mine storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 47
+    }
+  ]
+}

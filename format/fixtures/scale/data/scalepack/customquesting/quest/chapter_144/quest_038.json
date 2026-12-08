@@ -1,0 +1,38 @@
+{
+  "title": "Mine forge gold dark",
+  "icon": "minecraft:furnace",
+  "position": [
+    4,
+    6
+  ],
+  "description": "Rune fish plant water crop power iron the build forge copper. Light upgrade explore a power tower engine mine crop the river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 23
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

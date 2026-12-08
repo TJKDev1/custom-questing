@@ -1,0 +1,33 @@
+{
+  "title": "Plant smelt",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_056/quest_046"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

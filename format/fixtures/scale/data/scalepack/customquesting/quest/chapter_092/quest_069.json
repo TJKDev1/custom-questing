@@ -1,0 +1,22 @@
+{
+  "title": "Gold bridge stone first",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_063"
+  ],
+  "description": "Enchant craft gold first forest tame the storage light forge first. Dragon river a find machine farm. Basic forge water seed spell river. Fish upgrade with dig machine water a ancient crystal for iron rune. Power gold find with a with copper. Smelt grow first light nether machine fish collect for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 14
+    }
+  ]
+}

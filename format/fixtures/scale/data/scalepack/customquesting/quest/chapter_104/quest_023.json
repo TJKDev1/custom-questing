@@ -1,0 +1,28 @@
+{
+  "title": "Build light",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_021"
+  ],
+  "description": "Nether tame your trade spell smelt fire brew basic wind the advanced. Forest fire dragon fish stone portal enchant trade storage steam with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

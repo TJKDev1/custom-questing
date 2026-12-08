@@ -1,0 +1,26 @@
+{
+  "title": "Upgrade storage copper",
+  "icon": "minecraft:diamond",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_010",
+    "scalepack:chapter_092/quest_018"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 50
+    }
+  ]
+}

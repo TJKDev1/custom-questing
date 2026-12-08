@@ -1,0 +1,31 @@
+{
+  "title": "Engine iron water crop",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_111/quest_006",
+    "scalepack:chapter_111/quest_007",
+    "scalepack:chapter_111/quest_009"
+  ],
+  "description": "Wind fish stone upgrade the first your. Engine fish storage deep tame engine crop of forest craft light gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

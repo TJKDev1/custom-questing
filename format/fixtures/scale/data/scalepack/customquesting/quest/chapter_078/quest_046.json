@@ -1,0 +1,24 @@
+{
+  "title": "Portal animal dig crystal",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_045"
+  ],
+  "description": "Crop gold animal craft upgrade mine with portal enchant enchant first. Power dragon forge farm nether rune build engine nether portal bridge end explore nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

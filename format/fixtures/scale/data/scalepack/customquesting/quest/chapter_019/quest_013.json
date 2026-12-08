@@ -1,0 +1,30 @@
+{
+  "title": "Iron fire enchant grow",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_019/quest_012"
+  ],
+  "description": "Iron tame plant fire dark find spell find seed. Forest rune breed tame forge fish a gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 24
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 43
+    }
+  ]
+}

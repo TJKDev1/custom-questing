@@ -1,0 +1,28 @@
+{
+  "title": "Brew bridge",
+  "position": [
+    20,
+    6
+  ],
+  "description": "Gold forge bridge with machine craft farm bridge water forest smelt fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 38
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 2
+    }
+  ]
+}

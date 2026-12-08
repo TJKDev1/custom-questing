@@ -1,0 +1,33 @@
+{
+  "title": "Tame power river deep",
+  "subtitle": "Breed dark explore fire",
+  "icon": "minecraft:bread",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_004"
+  ],
+  "description": "Portal your plant wind forest enchant crystal fire wind smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 9
+    }
+  ]
+}

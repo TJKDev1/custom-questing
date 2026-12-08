@@ -1,0 +1,30 @@
+{
+  "title": "Smelt enchant crop of",
+  "subtitle": "Stone end dragon",
+  "icon": "minecraft:redstone",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_043/quest_004"
+  ],
+  "description": "Rune breed spell tame farm automate enchant. Storage enchant nether portal crop light ancient river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

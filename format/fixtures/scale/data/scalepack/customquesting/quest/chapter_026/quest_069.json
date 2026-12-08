@@ -1,0 +1,30 @@
+{
+  "title": "River gold farm of",
+  "subtitle": "River gold river copper plant",
+  "icon": "minecraft:glass",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_064"
+  ],
+  "description": "Dragon spell steam enchant engine bridge nether your automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      }
+    }
+  ]
+}

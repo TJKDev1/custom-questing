@@ -1,0 +1,44 @@
+{
+  "title": "Tower fire crop build",
+  "subtitle": "Machine seed of for",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    0
+  ],
+  "visibility": "locked",
+  "description": "Engine stone end wind the rune basic craft machine dig bridge crop brew with. Basic a nether for water your automate portal end ancient enchant storage of upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 10
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 8
+    }
+  ]
+}

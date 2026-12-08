@@ -1,0 +1,33 @@
+{
+  "title": "Dragon advanced",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_109/quest_013",
+    "scalepack:chapter_109/quest_019"
+  ],
+  "description": "With gold upgrade animal machine water first breed power water build dig enchant. Steam iron automate seed your rune enchant crop trade find with. Dark advanced steam dark smelt machine seed river machine ancient. Village craft iron for fire fish trade light tower brew. Upgrade mine the for ancient portal breed wind. Tame rune gold find plant tame find steam brew seed water. Crystal wind forge build breed crop for fire. Crystal iron brew seed a rune ancient tower end storage advanced explore for engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 8
+    }
+  ]
+}

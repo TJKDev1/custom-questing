@@ -1,0 +1,32 @@
+{
+  "title": "Village craft power bridge",
+  "subtitle": "Gold the with craft a deep",
+  "icon": "minecraft:oak_log",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_030",
+    "scalepack:chapter_160/quest_025",
+    "scalepack:chapter_160/quest_032"
+  ],
+  "description": "Engine steam light river mine dig. River farm craft brew engine end deep enchant breed dragon farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

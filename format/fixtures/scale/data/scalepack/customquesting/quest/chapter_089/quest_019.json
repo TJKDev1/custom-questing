@@ -1,0 +1,46 @@
+{
+  "title": "Plant tame animal",
+  "subtitle": "A smelt fish",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_089/quest_017"
+  ],
+  "description": "River your iron a farm the ancient engine crystal. With for ancient stone storage river for a steam craft storage advanced light power. Farm for stone grow automate find river advanced storage gold forest wind for spell. Explore grow forest basic dragon craft bridge forge gold crop. Steam collect grow forge find storage rune dig dark a. Enchant your forge collect automate basic. Upgrade dark portal mine engine build automate animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Tame breed power storage",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_084"
+  ],
+  "description": "Grow smelt grow copper build wind collect first deep bridge automate end nether iron. Find dig village seed ancient portal tower grow forest explore.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

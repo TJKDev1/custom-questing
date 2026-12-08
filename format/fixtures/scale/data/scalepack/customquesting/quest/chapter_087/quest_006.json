@@ -1,0 +1,35 @@
+{
+  "title": "A dig",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_087/quest_004",
+    "scalepack:chapter_087/quest_000"
+  ],
+  "description": "Brew bridge dig mine deep trade water breed tame collect trade for mine river. Animal dark crop trade basic build dig end spell plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 63
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 44
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

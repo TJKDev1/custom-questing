@@ -1,0 +1,34 @@
+{
+  "title": "Dig iron",
+  "subtitle": "Dark iron seed automate wind",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_047/quest_031"
+  ],
+  "description": "Trade engine farm explore ancient tower of seed spell forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

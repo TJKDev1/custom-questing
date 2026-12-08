@@ -1,0 +1,22 @@
+{
+  "title": "A crystal",
+  "position": [
+    20,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_072/quest_053"
+  ],
+  "description": "Portal crystal bridge advanced steam farm end mine iron river rune copper tame. Ancient of enchant seed dragon forest brew water dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 26
+    }
+  ]
+}

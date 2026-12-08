@@ -1,0 +1,22 @@
+{
+  "title": "Fish enchant basic engine",
+  "icon": "minecraft:wheat",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_011"
+  ],
+  "description": "Gold dragon storage craft rune advanced breed wind spell wind fish animal. Smelt explore crop dark craft upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 28
+    }
+  ]
+}

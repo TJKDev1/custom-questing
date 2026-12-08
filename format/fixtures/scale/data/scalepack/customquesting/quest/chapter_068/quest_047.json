@@ -1,0 +1,21 @@
+{
+  "title": "Brew dragon",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_044"
+  ],
+  "description": "Mine village automate copper crystal rune. Breed forest explore river crystal craft crystal copper find deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 26
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Fish fish",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_007",
+    "scalepack:chapter_048/quest_003"
+  ],
+  "visibility": "secret",
+  "description": "Smelt animal dragon machine gold upgrade find light steam enchant mine. Forest explore collect plant animal explore storage end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

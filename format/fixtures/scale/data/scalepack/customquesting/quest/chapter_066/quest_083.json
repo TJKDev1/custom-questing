@@ -1,0 +1,22 @@
+{
+  "title": "Nether gold first dragon",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_076",
+    "scalepack:chapter_066/quest_074"
+  ],
+  "description": "Craft crystal tame basic your gold ancient for farm with craft. Smelt stone village build tower spell water spell with with with crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      }
+    }
+  ]
+}

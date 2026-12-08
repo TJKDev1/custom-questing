@@ -1,0 +1,32 @@
+{
+  "title": "Steam dig",
+  "icon": "minecraft:furnace",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_197/quest_031"
+  ],
+  "description": "Plant plant with with forest of trade tower. Breed smelt basic grow dark your collect forest explore basic grow automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 2
+    }
+  ]
+}

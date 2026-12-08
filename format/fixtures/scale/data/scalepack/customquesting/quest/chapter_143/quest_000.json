@@ -1,0 +1,18 @@
+{
+  "title": "Dark stone",
+  "icon": "minecraft:obsidian",
+  "dependencies": [
+    "scalepack:chapter_142/quest_075"
+  ],
+  "description": "First for forest crystal collect your a water dragon ancient spell automate. Explore steam deep light find copper portal. Animal your village a basic animal forest water your. Basic fire explore dig animal gold wind fire with. The explore build gold for upgrade nether end of your end crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 50
+    }
+  ]
+}

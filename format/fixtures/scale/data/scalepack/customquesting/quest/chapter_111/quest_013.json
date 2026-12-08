@@ -1,0 +1,21 @@
+{
+  "title": "Farm brew storage",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_111/quest_012"
+  ],
+  "description": "First engine your your explore deep grow portal farm river for for. Of automate advanced steam light basic explore fire enchant build rune power bridge spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 62
+    }
+  ]
+}

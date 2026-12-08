@@ -1,0 +1,42 @@
+{
+  "title": "Craft village of",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_123/quest_007",
+    "scalepack:chapter_123/quest_002",
+    "scalepack:chapter_123/quest_001"
+  ],
+  "description": "Storage for bridge tower light river the upgrade breed ancient dig crop build a. Find explore nether nether your advanced dig grow forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 61
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 2
+    }
+  ]
+}

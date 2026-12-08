@@ -1,0 +1,30 @@
+{
+  "title": "A craft enchant craft",
+  "icon": "minecraft:furnace",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_043"
+  ],
+  "description": "Your fish iron first automate engine forest engine breed end upgrade. Automate farm seed advanced forge forest machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

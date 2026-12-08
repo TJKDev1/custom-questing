@@ -1,0 +1,22 @@
+{
+  "title": "Rune for for",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_054"
+  ],
+  "description": "Fire advanced crop for stone forest wind explore fish. Forest dig forest forge dark mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Explore grow",
+  "icon": "minecraft:wheat",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_032"
+  ],
+  "description": "Storage craft collect steam iron gold nether village the dig seed for dig. Tower with copper bridge end upgrade first gold trade. Portal water smelt brew tame iron iron brew portal copper village tower. Your seed the of power for portal light water crop farm. Village grow find forest first dark tower brew river. Animal stone craft dark tower steam first your ancient. Forest bridge portal iron rune bridge upgrade breed craft. Dark enchant with copper advanced animal enchant stone of power machine seed crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 13
+    }
+  ]
+}

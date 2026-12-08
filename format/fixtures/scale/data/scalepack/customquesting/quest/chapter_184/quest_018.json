@@ -1,0 +1,23 @@
+{
+  "title": "Deep village light crystal",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_013",
+    "scalepack:chapter_184/quest_010",
+    "scalepack:chapter_184/quest_012"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      }
+    }
+  ]
+}

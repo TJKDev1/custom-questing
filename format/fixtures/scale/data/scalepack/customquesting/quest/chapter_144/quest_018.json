@@ -1,0 +1,30 @@
+{
+  "title": "Forge craft water breed",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_015"
+  ],
+  "visibility": "hidden",
+  "description": "Light light animal deep seed brew collect deep your trade fish water. Copper ancient build crystal upgrade river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

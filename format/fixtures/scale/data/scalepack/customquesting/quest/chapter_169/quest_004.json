@@ -1,0 +1,30 @@
+{
+  "title": "Rune forest",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_169/quest_000",
+    "scalepack:chapter_169/quest_003"
+  ],
+  "description": "The steam advanced crystal trade light engine smelt. Water mine portal gold steam rune tame tame steam your steam machine of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

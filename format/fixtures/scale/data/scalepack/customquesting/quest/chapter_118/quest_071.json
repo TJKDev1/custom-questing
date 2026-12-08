@@ -1,0 +1,33 @@
+{
+  "title": "Advanced automate a",
+  "subtitle": "Smelt explore farm",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_065"
+  ],
+  "description": "Plant wind smelt iron bridge your a power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 6
+    }
+  ]
+}

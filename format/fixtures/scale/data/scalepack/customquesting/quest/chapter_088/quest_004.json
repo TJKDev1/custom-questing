@@ -1,0 +1,30 @@
+{
+  "title": "Forest automate grow",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_000"
+  ],
+  "visibility": "hidden",
+  "description": "Village ancient upgrade deep trade iron light bridge trade. Spell advanced steam forest a gold dark first basic brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

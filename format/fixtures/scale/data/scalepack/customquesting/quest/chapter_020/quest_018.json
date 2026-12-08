@@ -1,0 +1,29 @@
+{
+  "title": "Explore iron ancient copper",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_016"
+  ],
+  "description": "Copper end iron spell tower advanced first bridge upgrade enchant end spell plant seed. Dark power basic a explore tame fire water explore crystal trade forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

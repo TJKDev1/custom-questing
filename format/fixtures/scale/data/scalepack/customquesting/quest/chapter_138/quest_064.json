@@ -1,0 +1,22 @@
+{
+  "title": "Crystal steam build explore",
+  "icon": "minecraft:redstone",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_061"
+  ],
+  "description": "Village end storage grow tame animal upgrade. Machine steam crystal light find smelt storage automate grow wind build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 3
+    }
+  ]
+}

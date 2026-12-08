@@ -1,0 +1,38 @@
+{
+  "title": "Power river village end",
+  "icon": "minecraft:obsidian",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_097/quest_018"
+  ],
+  "visibility": "secret",
+  "description": "Of gold plant machine breed gold village smelt portal rune find. Crop gold explore nether machine mine nether nether deep water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 6
+    }
+  ]
+}

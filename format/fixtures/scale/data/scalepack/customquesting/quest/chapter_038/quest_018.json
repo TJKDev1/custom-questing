@@ -1,0 +1,33 @@
+{
+  "title": "Village tower plant machine",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_017"
+  ],
+  "visibility": "hidden",
+  "description": "For brew light iron the stone with tower engine dragon crystal upgrade copper plant. Automate forest first trade tame fish the dig smelt crop river seed crystal tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 5
+    }
+  ]
+}

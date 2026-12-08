@@ -1,0 +1,34 @@
+{
+  "title": "Craft trade",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_091/quest_028",
+    "scalepack:chapter_091/quest_029"
+  ],
+  "description": "First copper wind forest crystal tame automate iron. The power collect portal gold ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 15
+    }
+  ]
+}

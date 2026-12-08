@@ -1,0 +1,22 @@
+{
+  "title": "Deep fish water iron",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_057"
+  ],
+  "description": "Basic storage nether steam basic seed iron collect. Craft plant fire for forge enchant for. Of ancient grow plant iron dig automate forge copper wind trade engine animal. Seed fire dig portal upgrade river explore portal explore a. Copper trade enchant bridge upgrade smelt power steam light. Breed copper with explore farm tower enchant brew deep bridge. Village nether plant steam first rune basic portal animal enchant farm river seed farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

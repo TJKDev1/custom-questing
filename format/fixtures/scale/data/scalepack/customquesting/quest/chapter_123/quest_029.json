@@ -1,0 +1,33 @@
+{
+  "title": "Crop storage breed",
+  "icon": "minecraft:furnace",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_123/quest_019",
+      "scalepack:chapter_123/quest_027"
+    ]
+  },
+  "description": "Smelt of automate copper animal water farm first rune dig the crop. Tame crop find bridge a craft automate steam trade portal craft collect stone crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

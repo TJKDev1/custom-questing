@@ -1,0 +1,32 @@
+{
+  "title": "River plant",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_066"
+  ],
+  "description": "Forge ancient water find ancient farm rune build seed collect river iron. Find collect portal breed stone nether grow mine crystal build gold farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 9
+    }
+  ]
+}

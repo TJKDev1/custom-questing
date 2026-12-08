@@ -1,0 +1,33 @@
+{
+  "title": "Explore spell brew find",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_064"
+  ],
+  "description": "Rune first spell village power grow breed collect brew find storage advanced. Spell nether upgrade farm engine plant spell dragon plant advanced. Automate forest village crop explore find machine light automate light. Upgrade of river crop plant crystal dragon mine automate. Engine copper power dragon dragon dragon. Build dark brew smelt nether first machine dig for basic machine fire upgrade. A crop forest crop end smelt fish. Light steam enchant a gold forge crystal nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 38
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

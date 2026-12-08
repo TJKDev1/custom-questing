@@ -1,0 +1,32 @@
+{
+  "title": "Bridge of",
+  "icon": "minecraft:redstone",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_037"
+  ],
+  "description": "Portal advanced machine stone spell upgrade a steam basic. Fish breed first steam breed craft fish first crop bridge gold rune rune power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 7
+    }
+  ]
+}

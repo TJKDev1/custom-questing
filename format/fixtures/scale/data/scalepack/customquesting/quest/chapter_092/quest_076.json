@@ -1,0 +1,42 @@
+{
+  "title": "Engine grow fish",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_075"
+  ],
+  "visibility": "hidden",
+  "description": "Water water collect crystal gold end village a wind tower. Trade dig village for grow advanced crop craft steam copper storage explore. Tower upgrade find gold river crop mine portal storage upgrade automate. Machine dragon steam find fire tame. Brew plant ancient dragon breed stone dragon plant fire. Gold storage portal ancient spell crystal with engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 58
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 16
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

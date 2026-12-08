@@ -1,0 +1,38 @@
+{
+  "title": "With water storage machine",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_018",
+    "scalepack:chapter_158/quest_016",
+    "scalepack:chapter_158/quest_013"
+  ],
+  "description": "Seed engine engine storage a wind forest storage. A forge automate craft farm forge deep first animal power dark animal river dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Fire wind the",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_054"
+  ],
+  "description": "Explore craft machine dragon machine seed fish animal advanced. Nether light basic grow of machine fish farm first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 4
+    }
+  ]
+}

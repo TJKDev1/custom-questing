@@ -1,0 +1,25 @@
+{
+  "title": "Fire dragon tame engine",
+  "icon": "minecraft:book",
+  "description": "Collect first find first bridge storage forest trade upgrade portal crop plant water crop. Forest steam smelt end dig nether tower enchant iron brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 2
+    }
+  ]
+}

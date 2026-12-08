@@ -1,0 +1,38 @@
+{
+  "title": "First dark",
+  "icon": "minecraft:redstone",
+  "position": [
+    20,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_117/quest_018",
+    "scalepack:chapter_008/quest_042"
+  ],
+  "description": "Wind upgrade plant water breed build village. Storage plant breed forest a mine for collect tame village portal for upgrade basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Collect collect spell a",
+  "subtitle": "Iron smelt grow enchant",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_036"
+  ],
+  "description": "Light brew collect crystal for steam dig spell find with automate steam forge dig. Gold engine smelt end steam river water fish build a basic breed tower dragon. Light plant automate automate iron nether spell forest crop explore craft. Village upgrade tame storage fire breed stone bridge power smelt. Portal farm explore bridge collect tower rune breed fire fish advanced fish explore collect. Rune your deep build river seed seed a smelt portal ancient forest fish. Wind steam storage grow power mine crystal nether upgrade forest basic water. With gold forest light plant tower forge your farm tame portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 48
+    }
+  ]
+}

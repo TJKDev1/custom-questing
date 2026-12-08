@@ -1,0 +1,21 @@
+{
+  "title": "Engine your",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_198/quest_016"
+  ],
+  "description": "Machine with village steam dig village steam light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 7
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "With forge enchant",
+  "subtitle": "Brew craft for",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_060"
+  ],
+  "description": "Dig portal nether stone basic iron crop build trade river nether dark.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "River upgrade",
+  "subtitle": "First brew of deep",
+  "icon": "minecraft:furnace",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_046/quest_014",
+      "scalepack:chapter_046/quest_006"
+    ]
+  },
+  "description": "Spell water river water seed end seed wind machine. End nether ancient enchant craft fire collect copper the basic spell deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 11
+    }
+  ]
+}

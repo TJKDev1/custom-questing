@@ -1,0 +1,38 @@
+{
+  "title": "Enchant water",
+  "subtitle": "Spell explore advanced village",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_003/quest_001",
+      "scalepack:chapter_003/quest_003",
+      "scalepack:chapter_003/quest_000"
+    ]
+  },
+  "description": "Explore engine copper basic trade dig ancient dig collect. Deep storage power portal farm forest automate machine dig craft a farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 15
+    }
+  ]
+}

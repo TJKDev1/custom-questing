@@ -1,0 +1,21 @@
+{
+  "title": "Smelt crop of seed",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_020"
+  ],
+  "description": "Smelt ancient engine trade gold deep copper. Power farm light smelt explore the dig animal deep mine bridge farm plant water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 14
+    }
+  ]
+}

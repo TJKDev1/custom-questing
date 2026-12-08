@@ -1,0 +1,23 @@
+{
+  "title": "Machine farm build",
+  "icon": "minecraft:obsidian",
+  "dependencies": [
+    "scalepack:chapter_115/quest_029"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 7
+    }
+  ]
+}

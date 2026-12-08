@@ -1,0 +1,40 @@
+{
+  "title": "The end",
+  "icon": "minecraft:furnace",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_043"
+  ],
+  "description": "Power river basic tower forest explore. Crop dig ancient engine wind breed crop light. Engine a ancient nether animal forge explore deep smelt farm. Light dragon upgrade storage a advanced ancient craft copper. Explore a gold gold machine crystal of stone mine tower crop explore with crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 15
+    }
+  ]
+}

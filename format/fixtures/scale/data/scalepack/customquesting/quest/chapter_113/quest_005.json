@@ -1,0 +1,22 @@
+{
+  "title": "Forest plant fish bridge",
+  "icon": "minecraft:diamond",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_113/quest_003"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 18
+    }
+  ]
+}

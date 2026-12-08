@@ -1,0 +1,41 @@
+{
+  "title": "Storage tower seed",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_106/quest_045",
+      "scalepack:chapter_106/quest_048",
+      "scalepack:chapter_106/quest_049"
+    ]
+  },
+  "description": "Mine mine animal a fire end spell upgrade copper wind crystal portal. A basic craft deep portal crystal storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 6
+    }
+  ]
+}

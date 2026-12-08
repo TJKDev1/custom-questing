@@ -1,0 +1,41 @@
+{
+  "title": "Collect find first advanced",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_026"
+  ],
+  "description": "River water fire wind rune iron dark village explore find forge. Storage tower fish deep seed dark dig build wind. Iron seed river machine tower automate upgrade collect a stone find machine craft trade. Explore tame smelt wind forge smelt deep crop machine river fish. Water water machine machine tower village craft. Trade dig tame plant water fish rune. Brew grow gold build the steam fire storage smelt. Steam fire explore tame end a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

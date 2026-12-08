@@ -1,0 +1,29 @@
+{
+  "title": "Forge deep crystal",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_147/quest_004"
+  ],
+  "description": "Machine crystal dark with basic crystal of breed stone bridge. Storage stone copper light for stone machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

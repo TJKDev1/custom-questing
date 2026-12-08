@@ -1,0 +1,37 @@
+{
+  "title": "Trade seed nether",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_059",
+    "scalepack:chapter_026/quest_057"
+  ],
+  "description": "Tower enchant dragon stone first end tower ancient deep storage craft. Automate village first basic farm animal storage fire brew engine steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

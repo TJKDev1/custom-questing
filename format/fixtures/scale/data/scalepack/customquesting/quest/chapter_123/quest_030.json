@@ -1,0 +1,36 @@
+{
+  "title": "Crop forge forge",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_123/quest_029"
+  ],
+  "description": "Rune forest collect machine ancient smelt storage basic nether iron smelt forest wind. Trade brew portal engine craft power light find animal plant machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 10
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "First engine portal of",
+  "icon": "minecraft:bread",
+  "position": [
+    14,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_069/quest_014"
+  ],
+  "description": "Storage light first tower gold fish with wind build dragon trade farm village farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 29
+    }
+  ]
+}

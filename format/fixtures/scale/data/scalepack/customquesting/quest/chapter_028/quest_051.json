@@ -1,0 +1,29 @@
+{
+  "title": "Dark grow iron tame",
+  "subtitle": "Find crop with seed gold",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_049"
+  ],
+  "description": "Copper portal forest craft upgrade animal farm crystal wind. Forest dark tame find gold nether gold tame tame explore trade the crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

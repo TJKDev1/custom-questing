@@ -1,0 +1,48 @@
+{
+  "title": "Village storage smelt",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_012/quest_053",
+      "scalepack:chapter_012/quest_049"
+    ]
+  },
+  "description": "Water craft engine spell mine trade of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 21
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 13
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

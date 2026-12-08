@@ -1,0 +1,30 @@
+{
+  "title": "Rune dark",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_199/quest_001",
+    "scalepack:chapter_199/quest_007",
+    "scalepack:chapter_199/quest_004"
+  ],
+  "description": "Dragon advanced brew upgrade of storage fire your dark engine with. Power collect deep automate rune basic. Deep trade engine automate the collect copper dragon portal mine engine. The iron build animal machine end river steam fire steam automate for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 13
+    }
+  ]
+}

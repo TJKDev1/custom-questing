@@ -1,0 +1,31 @@
+{
+  "title": "Dragon upgrade",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_001",
+    "scalepack:chapter_050/quest_002"
+  ],
+  "description": "Crop river mine crop village dark. Forge gold deep upgrade portal steam machine mine trade advanced dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 46
+    }
+  ]
+}

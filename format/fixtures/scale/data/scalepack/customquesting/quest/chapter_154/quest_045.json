@@ -1,0 +1,30 @@
+{
+  "title": "Water ancient wind machine",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_044"
+  ],
+  "description": "A with seed nether copper village upgrade power forge enchant river for portal. Copper seed dig a tower light explore brew forest.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

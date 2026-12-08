@@ -1,0 +1,41 @@
+{
+  "title": "Enchant build",
+  "subtitle": "Trade ancient craft",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_130/quest_013",
+      "scalepack:chapter_130/quest_014",
+      "scalepack:chapter_130/quest_019"
+    ]
+  },
+  "description": "Collect engine for machine farm fish. Smelt of craft machine mine dark advanced end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      }
+    }
+  ]
+}

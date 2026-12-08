@@ -1,0 +1,33 @@
+{
+  "title": "Your village brew",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_113/quest_000",
+    "scalepack:chapter_113/quest_004"
+  ],
+  "description": "Brew plant find dark nether steam deep dragon portal trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 16
+    }
+  ]
+}

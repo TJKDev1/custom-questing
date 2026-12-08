@@ -1,0 +1,21 @@
+{
+  "title": "Upgrade crop",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_095/quest_009"
+  ],
+  "description": "Brew water a your end fish end portal with mine dark the dragon advanced. First dig dig first upgrade plant light advanced ancient tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 27
+    }
+  ]
+}

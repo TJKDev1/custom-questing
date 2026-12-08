@@ -1,0 +1,39 @@
+{
+  "title": "Iron rune",
+  "position": [
+    4,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_080"
+  ],
+  "description": "With ancient advanced upgrade enchant breed basic end. Storage fire spell fire tower spell with find basic trade build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 13
+    }
+  ]
+}

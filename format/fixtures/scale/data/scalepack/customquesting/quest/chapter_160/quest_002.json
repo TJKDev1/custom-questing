@@ -1,0 +1,28 @@
+{
+  "title": "Plant wind trade",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_000"
+  ],
+  "description": "Find farm nether fire trade of with explore with brew crop explore gold. Copper bridge trade collect basic village tower find explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 15
+    }
+  ]
+}

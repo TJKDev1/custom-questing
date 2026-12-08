@@ -1,0 +1,26 @@
+{
+  "title": "Your village",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_000"
+  ],
+  "description": "Rune tame machine crystal smelt crop craft explore automate dragon river mine village. For trade water deep stone steam farm tame gold upgrade your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 43
+    }
+  ]
+}

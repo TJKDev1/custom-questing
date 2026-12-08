@@ -1,0 +1,21 @@
+{
+  "title": "Trade light breed stone",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_027"
+  ],
+  "description": "Light collect a your forest mine rune water. Storage engine mine dark dragon tower crystal upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 16
+    }
+  ]
+}

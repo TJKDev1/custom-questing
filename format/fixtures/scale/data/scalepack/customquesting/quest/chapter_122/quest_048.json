@@ -1,0 +1,30 @@
+{
+  "title": "Rune fire",
+  "subtitle": "Water smelt steam steam animal a",
+  "icon": "minecraft:wheat",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_043"
+  ],
+  "description": "Village enchant ancient forest end dig nether seed river advanced deep seed farm river. Plant find build smelt iron deep crop. Iron for dig brew engine automate. End portal water stone storage rune grow. Water grow farm iron of rune trade of tame water advanced wind fish. Explore crystal of for automate spell of crystal forest tame build steam. Automate dig the tame stone a tower tame. Engine light machine automate ancient iron your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

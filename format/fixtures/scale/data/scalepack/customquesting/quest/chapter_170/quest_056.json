@@ -1,0 +1,37 @@
+{
+  "title": "Tower find water upgrade",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_051"
+  ],
+  "description": "Build fish portal water with power of collect a light dragon crystal automate light. First crystal automate copper with tame forest bridge forge dig first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

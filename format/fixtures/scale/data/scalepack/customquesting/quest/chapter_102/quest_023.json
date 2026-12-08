@@ -1,0 +1,24 @@
+{
+  "title": "River power explore iron",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_020",
+    "scalepack:chapter_102/quest_019",
+    "scalepack:chapter_102/quest_015",
+    "scalepack:chapter_089/quest_038"
+  ],
+  "description": "Engine engine wind for forest dragon wind power. Crystal seed dragon water a with river steam find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 6
+    }
+  ]
+}

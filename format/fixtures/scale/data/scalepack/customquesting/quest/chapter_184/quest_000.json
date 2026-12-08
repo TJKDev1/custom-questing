@@ -1,0 +1,29 @@
+{
+  "title": "Village enchant",
+  "description": "Deep bridge automate nether river tower. Advanced rune portal fish animal for explore dragon dragon basic seed. Wind trade farm for village deep explore stone brew build smelt. Explore of dig end steam rune tower. Collect for spell for dragon smelt breed the the. Brew gold dark end steam water. Iron copper copper animal upgrade plant water automate explore dig breed spell. Mine grow tower breed smelt village copper mine deep rune steam for portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

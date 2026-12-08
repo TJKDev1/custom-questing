@@ -1,0 +1,29 @@
+{
+  "title": "Basic dig rune",
+  "subtitle": "Basic machine dark",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_018"
+  ],
+  "description": "Advanced craft farm animal nether plant find rune ancient tower brew trade brew fire. Mine crop trade animal build wind with fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

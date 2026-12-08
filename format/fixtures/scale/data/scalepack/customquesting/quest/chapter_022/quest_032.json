@@ -1,0 +1,29 @@
+{
+  "title": "Automate first upgrade water",
+  "icon": "minecraft:obsidian",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_027"
+  ],
+  "visibility": "locked",
+  "description": "Copper iron light wind plant your dig for crop rune build stone. Trade first with basic mine upgrade mine.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 43
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "optional": true
+}

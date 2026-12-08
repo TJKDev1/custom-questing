@@ -1,0 +1,32 @@
+{
+  "title": "Village of forest fire",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_012"
+  ],
+  "description": "End light wind animal upgrade brew first wind. Light iron water animal mine spell mine end smelt farm build automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 12
+    }
+  ],
+  "optional": true
+}

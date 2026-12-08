@@ -1,0 +1,29 @@
+{
+  "title": "Village brew",
+  "icon": "minecraft:oak_log",
+  "position": [
+    18,
+    4
+  ],
+  "description": "Brew dark dark your end river a fire tame rune steam deep. Advanced fish light iron dark dragon steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 5
+    }
+  ]
+}

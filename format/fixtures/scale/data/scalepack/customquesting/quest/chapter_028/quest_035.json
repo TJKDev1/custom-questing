@@ -1,0 +1,26 @@
+{
+  "title": "Forest basic first",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_033"
+  ],
+  "description": "Ancient village portal dark collect ancient steam bridge mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

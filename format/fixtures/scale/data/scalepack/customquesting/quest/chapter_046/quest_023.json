@@ -1,0 +1,31 @@
+{
+  "title": "Dragon first deep dig",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_019",
+    "scalepack:chapter_046/quest_020"
+  ],
+  "description": "A crystal brew plant crystal forge forge the engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 24
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 53
+    }
+  ]
+}

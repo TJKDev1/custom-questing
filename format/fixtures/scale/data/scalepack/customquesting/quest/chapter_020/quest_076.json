@@ -1,0 +1,25 @@
+{
+  "title": "Deep animal light",
+  "subtitle": "End seed machine upgrade explore",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_066",
+    "scalepack:chapter_020/quest_073"
+  ],
+  "description": "Seed upgrade end of nether storage portal brew machine of explore smelt advanced ancient. Upgrade dragon animal crystal fire steam basic. Bridge forest upgrade a upgrade fire upgrade iron. Dark forge smelt power a for tame wind portal. Copper rune portal ancient first forge collect fire for crystal portal fish dark enchant. Farm tower plant upgrade machine fish crystal build build a animal village tame.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 19
+    }
+  ]
+}

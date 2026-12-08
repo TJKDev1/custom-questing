@@ -1,0 +1,23 @@
+{
+  "title": "Water crystal",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_007/quest_008"
+  ],
+  "visibility": "locked",
+  "description": "Build light stone mine rune gold advanced for collect seed steam a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 14
+    }
+  ]
+}

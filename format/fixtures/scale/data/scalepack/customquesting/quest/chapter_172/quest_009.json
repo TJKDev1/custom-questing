@@ -1,0 +1,28 @@
+{
+  "title": "Machine river steam",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_004"
+  ],
+  "description": "Upgrade dark dig water dragon dig seed storage automate forest river bridge stone river. Your trade of rune seed advanced grow spell automate explore copper for deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

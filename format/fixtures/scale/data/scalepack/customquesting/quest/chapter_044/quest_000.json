@@ -1,0 +1,31 @@
+{
+  "title": "Dragon fish grow mine",
+  "icon": "minecraft:redstone",
+  "size": 1.5,
+  "description": "Fish water end deep breed fire animal end end stone river machine power rune. Breed craft bridge find rune end end deep nether mine with enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 10
+    }
+  ]
+}

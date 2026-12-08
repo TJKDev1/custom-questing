@@ -1,0 +1,40 @@
+{
+  "title": "Of wind copper iron",
+  "icon": "minecraft:glass",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_003"
+  ],
+  "description": "Trade dragon seed for dragon your breed gold smelt first forest fire. Tame explore village build crystal seed farm water. Advanced machine automate grow gold wind. Storage fish farm dragon crop advanced portal. Village automate water breed engine machine fire spell advanced a. Iron grow of basic end dragon. Grow power find first deep village seed grow animal spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 8
+    }
+  ]
+}

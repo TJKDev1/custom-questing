@@ -1,0 +1,22 @@
+{
+  "title": "Iron with",
+  "icon": "minecraft:glass",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_027/quest_008"
+  ],
+  "description": "Iron enchant deep explore power light crystal engine gold water tower wind a dig. Automate trade find fire a storage trade craft automate mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 36
+    }
+  ]
+}

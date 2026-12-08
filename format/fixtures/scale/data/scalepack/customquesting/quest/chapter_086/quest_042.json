@@ -1,0 +1,22 @@
+{
+  "title": "Automate machine fire light",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_037"
+  ],
+  "description": "Storage smelt deep for engine forest. Water river dark ancient portal fire engine build grow machine. End find copper dig build fire bridge collect with with forest village tame. End light crystal dig breed a find advanced crop iron forge. River end upgrade power light copper animal a tower engine deep explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 48
+    }
+  ]
+}

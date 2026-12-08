@@ -1,0 +1,29 @@
+{
+  "title": "Plant enchant plant",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_055/quest_029",
+    "scalepack:chapter_033/quest_001"
+  ],
+  "description": "Ancient build find breed fish smelt end crop tame advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 16
+    }
+  ]
+}

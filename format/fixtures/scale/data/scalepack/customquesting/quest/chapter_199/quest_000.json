@@ -1,0 +1,29 @@
+{
+  "title": "Storage copper collect",
+  "subtitle": "End village collect",
+  "icon": "minecraft:ender_pearl",
+  "dependencies": [
+    "scalepack:chapter_198/quest_060"
+  ],
+  "description": "First advanced brew village fire water craft spell portal. Advanced basic upgrade tame engine collect trade. Storage light dig portal basic breed dragon upgrade. Stone craft fire build craft brew your trade breed explore dragon first of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Storage upgrade",
+  "subtitle": "Grow deep brew",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_173/quest_025"
+  ],
+  "description": "Dark for tame automate first village end your advanced plant. Basic crystal tower breed tower river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 3
+    }
+  ]
+}

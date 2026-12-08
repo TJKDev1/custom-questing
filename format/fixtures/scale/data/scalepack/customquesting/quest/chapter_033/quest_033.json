@@ -1,0 +1,43 @@
+{
+  "title": "Farm enchant",
+  "icon": "minecraft:wheat",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_031",
+    "scalepack:chapter_033/quest_027",
+    "scalepack:chapter_033/quest_029"
+  ],
+  "description": "Bridge breed stone seed gold collect dragon enchant basic village with find brew. Dragon explore dig river brew deep animal a advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 4
+    }
+  ],
+  "optional": true
+}

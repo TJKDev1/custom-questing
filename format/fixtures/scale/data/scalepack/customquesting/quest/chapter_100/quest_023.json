@@ -1,0 +1,26 @@
+{
+  "title": "Dragon rune",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    22,
+    2
+  ],
+  "description": "Fish portal light with gold tower rune farm stone tame. Build smelt a tame trade dark. Gold machine dragon stone enchant your dragon iron portal. Copper iron find with grow gold machine. Tower build dark basic farm tower collect craft village basic a. Tame dragon engine bridge portal the craft for smelt dig the nether first a. Deep the engine portal breed crop smelt end crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

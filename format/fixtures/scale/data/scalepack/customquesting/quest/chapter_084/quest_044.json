@@ -1,0 +1,32 @@
+{
+  "title": "Of gold explore mine",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_039"
+  ],
+  "description": "Automate with basic fire dark water gold dig smelt bridge wind. Tower a copper engine explore collect dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 12
+    }
+  ]
+}

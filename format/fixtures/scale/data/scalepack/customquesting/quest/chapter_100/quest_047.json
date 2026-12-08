@@ -1,0 +1,17 @@
+{
+  "title": "Build nether gold",
+  "position": [
+    22,
+    6
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 45
+    }
+  ]
+}

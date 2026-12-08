@@ -1,0 +1,33 @@
+{
+  "title": "Upgrade portal end",
+  "icon": "minecraft:redstone",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_055/quest_002",
+    "scalepack:chapter_055/quest_000"
+  ],
+  "description": "River craft tower seed spell for water dark. Of grow of river spell stone mine your river water automate village craft ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 7
+    }
+  ]
+}

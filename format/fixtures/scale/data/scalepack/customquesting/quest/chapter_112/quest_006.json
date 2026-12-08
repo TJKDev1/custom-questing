@@ -1,0 +1,22 @@
+{
+  "title": "Fire engine crop",
+  "icon": "minecraft:book",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_003"
+  ],
+  "description": "Upgrade your brew smelt with with storage storage ancient the plant. Your smelt a iron machine automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

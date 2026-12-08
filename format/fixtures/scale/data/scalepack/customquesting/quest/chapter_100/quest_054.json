@@ -1,0 +1,29 @@
+{
+  "title": "River animal mine",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_050"
+  ],
+  "visibility": "secret",
+  "description": "Fish build mine find plant river nether. Upgrade deep tower dig fish fish crop for build automate light collect dragon wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

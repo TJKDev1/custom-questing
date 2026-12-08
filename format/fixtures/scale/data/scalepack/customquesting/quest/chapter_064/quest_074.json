@@ -1,0 +1,29 @@
+{
+  "title": "Brew plant",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_073"
+  ],
+  "description": "Storage first iron mine steam explore automate river enchant bridge water forge crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

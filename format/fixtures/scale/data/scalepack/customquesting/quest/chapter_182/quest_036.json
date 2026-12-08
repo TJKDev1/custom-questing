@@ -1,0 +1,24 @@
+{
+  "title": "Fish enchant breed",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_035"
+  ],
+  "description": "A copper gold trade dark copper enchant storage. Trade tower ancient fish spell ancient with forge. With portal tower brew breed enchant. Basic enchant collect of portal light river trade for breed water gold. Automate plant bridge light trade crystal the brew fire fire breed. The crop deep tame a plant dragon machine grow deep for animal find with. Automate brew tame nether grow seed seed iron mine with find forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

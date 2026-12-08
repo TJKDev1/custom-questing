@@ -1,0 +1,32 @@
+{
+  "title": "Dragon farm upgrade plant",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_065"
+  ],
+  "description": "Farm machine seed gold portal farm craft fish portal collect collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 10
+    }
+  ]
+}

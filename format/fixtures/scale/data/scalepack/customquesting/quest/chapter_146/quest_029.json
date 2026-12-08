@@ -1,0 +1,21 @@
+{
+  "title": "Engine build power steam",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_146/quest_025"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 24
+    }
+  ]
+}

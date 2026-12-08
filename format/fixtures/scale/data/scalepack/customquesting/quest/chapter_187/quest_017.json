@@ -1,0 +1,25 @@
+{
+  "title": "Farm find",
+  "position": [
+    10,
+    2
+  ],
+  "description": "Bridge nether water smelt your bridge smelt find wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

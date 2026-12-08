@@ -1,0 +1,25 @@
+{
+  "title": "Find animal enchant fish",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_156/quest_018"
+  ],
+  "description": "Breed mine ancient dark iron craft end. Mine enchant iron find portal explore portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

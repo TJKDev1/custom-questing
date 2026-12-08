@@ -1,0 +1,30 @@
+{
+  "title": "With your tame",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_047"
+  ],
+  "description": "River brew upgrade end forge animal wind seed of steam. Farm wind mine crop river tower grow steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 25
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 19
+    }
+  ]
+}

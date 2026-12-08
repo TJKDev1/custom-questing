@@ -1,0 +1,24 @@
+{
+  "title": "Village copper steam",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_039"
+  ],
+  "description": "Crop forge enchant brew build gold deep. Tower ancient tame machine wind steam plant smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

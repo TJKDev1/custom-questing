@@ -1,0 +1,22 @@
+{
+  "title": "Storage steam ancient tame",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_001"
+  ],
+  "description": "Forest dragon gold dark nether power bridge dragon plant explore dark storage nether a. End village power basic explore mine river gold upgrade water trade explore. Water power grow dig upgrade first. Trade fish forge village plant stone fire crystal power machine dig enchant brew advanced. Farm light brew engine tower with wind crop fish build for advanced farm tame. For of a deep power river dark crystal light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 45
+    }
+  ]
+}

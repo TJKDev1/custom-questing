@@ -1,0 +1,30 @@
+{
+  "title": "Fire farm light explore",
+  "icon": "minecraft:bread",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_026",
+    "scalepack:chapter_019/quest_027"
+  ],
+  "visibility": "locked",
+  "description": "River steam light water explore build. Gold smelt smelt nether for fire machine brew fire dark. Water with portal craft collect tower dark machine deep rune storage find. Explore fish river light with for end tame trade end your forest forge. Forge a of enchant steam enchant fish gold village advanced. Fish for plant gold spell farm tower tower collect portal. Advanced smelt dark upgrade tame dark power wind automate basic your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 16
+    }
+  ]
+}

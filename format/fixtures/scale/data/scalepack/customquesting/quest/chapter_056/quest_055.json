@@ -1,0 +1,44 @@
+{
+  "title": "Collect crop power",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_056/quest_053",
+      "scalepack:chapter_056/quest_045"
+    ]
+  },
+  "description": "Dragon spell craft end automate tower mine seed. With gold copper spell farm crop stone tame animal collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 16
+    }
+  ]
+}

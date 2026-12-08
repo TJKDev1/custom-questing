@@ -1,0 +1,38 @@
+{
+  "title": "Automate portal",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_040/quest_002",
+    "scalepack:chapter_040/quest_001",
+    "scalepack:chapter_040/quest_000"
+  ],
+  "description": "Tower end explore spell automate river craft for enchant basic of. Bridge for grow build grow dragon plant dig deep crystal find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

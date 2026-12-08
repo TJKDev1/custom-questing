@@ -1,0 +1,39 @@
+{
+  "title": "Engine end forge",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_019/quest_008",
+    "scalepack:chapter_019/quest_014",
+    "scalepack:chapter_019/quest_015"
+  ],
+  "description": "Explore explore crop trade farm automate forest river light spell smelt. Explore steam basic nether forge dig automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

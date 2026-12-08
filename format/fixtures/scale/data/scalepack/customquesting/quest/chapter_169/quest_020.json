@@ -1,0 +1,33 @@
+{
+  "title": "For iron",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_169/quest_018"
+  ],
+  "visibility": "locked",
+  "description": "First enchant fire explore grow basic light automate of spell engine dragon. Trade collect brew ancient fish water copper dragon forge crystal farm mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 9
+    }
+  ]
+}

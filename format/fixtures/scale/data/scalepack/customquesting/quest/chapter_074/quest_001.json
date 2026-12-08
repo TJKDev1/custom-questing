@@ -1,0 +1,30 @@
+{
+  "title": "Rune end",
+  "icon": "minecraft:bread",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_000"
+  ],
+  "visibility": "locked",
+  "description": "Explore trade collect deep advanced wind water grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

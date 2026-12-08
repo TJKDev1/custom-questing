@@ -1,0 +1,22 @@
+{
+  "title": "A find for",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_022"
+  ],
+  "description": "Dragon dragon enchant forge smelt crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 58
+    }
+  ]
+}

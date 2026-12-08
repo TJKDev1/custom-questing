@@ -1,0 +1,26 @@
+{
+  "title": "Steam craft explore",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_017/quest_013"
+  ],
+  "visibility": "hidden",
+  "description": "Machine fish storage power power tower water trade plant farm forest crystal ancient. Rune water dragon river ancient a deep storage mine craft end. Steam dragon farm copper steam crop animal portal. Brew trade trade machine farm plant gold your trade a end your. Ancient light wind machine explore fire power engine dig light. Stone trade storage gold tame steam nether upgrade light engine iron gold iron nether. Plant tame enchant breed tower with mine for. Tame enchant storage a end trade animal rune crystal animal forge end build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

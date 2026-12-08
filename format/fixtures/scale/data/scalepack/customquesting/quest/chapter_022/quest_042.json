@@ -1,0 +1,36 @@
+{
+  "title": "Iron river",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_037"
+  ],
+  "description": "Dark tower stone copper dark forge engine with. Forge advanced dig explore build upgrade crop advanced wind ancient nether automate smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ],
+  "optional": true
+}

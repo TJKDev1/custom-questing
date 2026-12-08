@@ -1,0 +1,25 @@
+{
+  "title": "Of for the",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_044"
+  ],
+  "description": "Steam the with power village a storage tower steam farm fish power. River river of upgrade power stone steam machine bridge collect dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 24
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

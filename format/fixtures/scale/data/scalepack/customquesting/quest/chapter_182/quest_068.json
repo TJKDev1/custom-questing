@@ -1,0 +1,19 @@
+{
+  "title": "Crystal end a wind",
+  "position": [
+    16,
+    10
+  ],
+  "visibility": "locked",
+  "description": "Light storage copper bridge your spell your first machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 64
+    }
+  ]
+}

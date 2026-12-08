@@ -1,0 +1,32 @@
+{
+  "title": "End portal",
+  "position": [
+    2,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_067"
+  ],
+  "visibility": "locked",
+  "description": "Collect breed the dig build automate collect the. Seed fish for the power fire dark deep collect find tame collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 2
+    }
+  ]
+}

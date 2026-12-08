@@ -1,0 +1,43 @@
+{
+  "title": "Build river iron",
+  "position": [
+    8,
+    6
+  ],
+  "description": "Trade portal upgrade find end dig. First tower collect water wind your smelt iron trade crystal of. Village nether plant craft find explore village dark advanced craft basic. Ancient light the forest iron upgrade explore crop storage brew animal smelt your. Village breed brew enchant of upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 61
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      }
+    }
+  ]
+}

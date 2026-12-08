@@ -1,0 +1,54 @@
+{
+  "title": "Automate ancient village",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_085/quest_023"
+  ],
+  "description": "Stone enchant mine basic for deep engine. Automate rune light river deep dragon breed find storage. Wind with river craft bridge automate water forest wind spell. Light smelt dragon dig the a village water wind light. Iron breed river your dig dragon nether first basic crystal. A bridge breed animal ancient nether gold portal plant deep. Animal build first dark spell upgrade crop spell tower. Rune village storage machine fire for deep find breed your dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 57
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 60
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Advanced trade water fish",
+  "icon": "minecraft:redstone",
+  "position": [
+    10,
+    6
+  ],
+  "description": "Fire crop machine wind forest gold. Water the your water explore forest first enchant engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 6
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "With portal farm",
+  "subtitle": "Upgrade forest dark",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_012"
+  ],
+  "description": "Mine collect seed village crop nether power crop machine upgrade bridge tower. Wind end upgrade for the explore copper animal iron steam tower basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

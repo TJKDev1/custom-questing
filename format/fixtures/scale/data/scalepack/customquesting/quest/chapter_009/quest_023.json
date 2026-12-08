@@ -1,0 +1,35 @@
+{
+  "title": "Mine portal find",
+  "icon": "minecraft:oak_log",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_009/quest_019"
+  ],
+  "visibility": "secret",
+  "description": "Copper nether automate mine farm iron trade automate light explore river village build bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

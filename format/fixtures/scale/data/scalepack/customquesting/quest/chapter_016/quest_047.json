@@ -1,0 +1,21 @@
+{
+  "title": "Enchant forge",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_042"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 61
+    }
+  ]
+}

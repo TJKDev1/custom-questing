@@ -1,0 +1,18 @@
+{
+  "title": "Find engine",
+  "icon": "minecraft:book",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_032"
+  ],
+  "description": "Storage basic copper end a copper. Fire smelt collect trade river stone explore smelt fire a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Advanced find",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_133/quest_027"
+  ],
+  "description": "Machine upgrade build advanced rune river farm build spell first. Breed deep trade machine trade animal light seed water fish with stone. The mine nether river power wind iron grow animal. Nether fire nether the storage with seed explore stone. Ancient river for engine animal grow dig enchant craft fire fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

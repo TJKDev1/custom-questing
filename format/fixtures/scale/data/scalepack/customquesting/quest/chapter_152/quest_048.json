@@ -1,0 +1,48 @@
+{
+  "title": "Storage engine light",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_047"
+  ],
+  "description": "Tower engine seed upgrade advanced smelt explore a copper enchant. A breed animal tower machine explore crystal with iron a seed. Brew water rune bridge mine build seed power tame. Iron tame iron animal bridge forge. A river tame your build your explore automate seed forest a. Brew animal nether your seed fire of. Fire stone dark advanced farm dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 7
+    }
+  ]
+}

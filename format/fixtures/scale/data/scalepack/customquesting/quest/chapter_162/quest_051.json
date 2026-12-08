@@ -1,0 +1,29 @@
+{
+  "title": "Smelt dragon storage",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_046"
+  ],
+  "description": "Brew ancient the upgrade smelt copper fish fish spell engine of breed crystal steam. Storage nether wind crop wind build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

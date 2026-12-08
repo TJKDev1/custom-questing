@@ -1,0 +1,36 @@
+{
+  "title": "Gold end",
+  "subtitle": "Tower crystal ancient",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_045"
+  ],
+  "description": "Animal trade mine engine the breed iron find village smelt storage wind. Steam enchant rune wind animal the fire farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 12
+    }
+  ]
+}

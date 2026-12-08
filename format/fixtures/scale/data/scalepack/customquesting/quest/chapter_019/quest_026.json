@@ -1,0 +1,22 @@
+{
+  "title": "Brew collect gold",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_019/quest_024"
+  ],
+  "description": "Trade animal first gold find forge farm smelt of with fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 48
+    }
+  ]
+}

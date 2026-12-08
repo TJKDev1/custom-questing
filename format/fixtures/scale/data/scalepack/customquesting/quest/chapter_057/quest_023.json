@@ -1,0 +1,36 @@
+{
+  "title": "Bridge deep",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    22,
+    2
+  ],
+  "description": "Tame breed portal nether light tame tame automate. Power seed bridge first the portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      }
+    }
+  ]
+}

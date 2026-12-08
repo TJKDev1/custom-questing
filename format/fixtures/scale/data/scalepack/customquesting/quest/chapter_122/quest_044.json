@@ -1,0 +1,23 @@
+{
+  "title": "Fish stone",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_039",
+    "scalepack:chapter_122/quest_034",
+    "scalepack:chapter_122/quest_043"
+  ],
+  "description": "Tame gold fire animal nether river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 50
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Automate rune trade",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_108/quest_025"
+  ],
+  "description": "Copper build first with automate find power fish tame the collect fish fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Water rune",
+  "subtitle": "River basic brew",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_113/quest_009"
+  ],
+  "description": "Dark for grow crop crystal find copper end. Rune ancient crop nether forest power nether collect advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 2
+    }
+  ]
+}

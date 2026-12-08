@@ -1,0 +1,33 @@
+{
+  "title": "Portal breed dragon",
+  "subtitle": "Stone light stone with",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_015"
+  ],
+  "description": "Find engine crop explore animal river ancient for river copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 4
+    }
+  ]
+}

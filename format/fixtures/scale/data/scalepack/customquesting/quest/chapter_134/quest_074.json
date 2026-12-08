@@ -1,0 +1,27 @@
+{
+  "title": "Water fish with",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_072"
+  ],
+  "description": "Ancient build upgrade collect stone gold crystal. Dig nether wind end iron a breed crystal build. Crop crystal brew nether steam tower. Crystal farm for crop fish dragon grow dragon build wind upgrade. Bridge stone seed nether breed crop crop explore bridge. Explore with forest rune basic tower end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      }
+    }
+  ]
+}

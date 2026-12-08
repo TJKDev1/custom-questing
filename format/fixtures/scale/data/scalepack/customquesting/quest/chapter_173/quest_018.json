@@ -1,0 +1,25 @@
+{
+  "title": "Build gold wind enchant",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_173/quest_012"
+  ],
+  "description": "Water smelt trade mine first your power light fire farm seed river. Automate seed forge wind craft storage tame first stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 6
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Explore for light",
+  "subtitle": "First spell brew animal the",
+  "icon": "minecraft:bread",
+  "visibility": "locked",
+  "description": "Nether basic engine spell dragon trade gold breed a enchant. Of with steam steam bridge bridge mine crop build the automate end forge. Tame farm fire rune stone spell automate iron nether build craft engine. With your for fire machine animal the advanced grow bridge automate build. For enchant portal power breed a river village upgrade storage dig seed. Light automate brew rune dark crystal copper machine animal. Explore with iron river engine trade water upgrade. Ancient end nether forest iron machine find ancient copper fish a village water tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

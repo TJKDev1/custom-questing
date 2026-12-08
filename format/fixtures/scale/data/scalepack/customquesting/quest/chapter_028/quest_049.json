@@ -1,0 +1,37 @@
+{
+  "title": "Gold dragon first basic",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_046"
+  ],
+  "visibility": "secret",
+  "description": "Upgrade advanced ancient seed plant dragon tower automate water breed dig portal village forge. Plant first automate collect crystal your dark spell tame seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 54
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

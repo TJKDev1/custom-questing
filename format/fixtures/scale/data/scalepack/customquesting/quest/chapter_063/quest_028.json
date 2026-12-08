@@ -1,0 +1,51 @@
+{
+  "title": "Your tame seed trade",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_063/quest_021",
+      "scalepack:chapter_063/quest_026",
+      "scalepack:chapter_063/quest_024"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 64
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 43
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 10
+    }
+  ]
+}

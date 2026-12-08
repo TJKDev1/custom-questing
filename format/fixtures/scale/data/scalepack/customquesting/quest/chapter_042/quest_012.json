@@ -1,0 +1,33 @@
+{
+  "title": "Dig fire",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    0,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_042/quest_003",
+    "scalepack:chapter_042/quest_009"
+  ],
+  "visibility": "locked",
+  "description": "Storage seed mine light crystal forge of mine. Iron steam for plant bridge seed forge mine upgrade portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 8
+    }
+  ]
+}

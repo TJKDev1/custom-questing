@@ -1,0 +1,38 @@
+{
+  "title": "Trade crop",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_038",
+    "scalepack:chapter_052/quest_035"
+  ],
+  "description": "Upgrade tame rune forge trade farm for plant basic. Basic build trade rune for nether a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

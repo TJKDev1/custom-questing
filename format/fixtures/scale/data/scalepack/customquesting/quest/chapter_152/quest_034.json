@@ -1,0 +1,38 @@
+{
+  "title": "Fish dig",
+  "subtitle": "Tower tower of automate water upgrade",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_027",
+    "scalepack:chapter_152/quest_030",
+    "scalepack:chapter_152/quest_024"
+  ],
+  "description": "Stone tame tower iron automate plant bridge craft first animal water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 59
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Breed machine upgrade",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_085/quest_009",
+      "scalepack:chapter_085/quest_013",
+      "scalepack:chapter_085/quest_010"
+    ]
+  },
+  "description": "Of forge automate seed explore enchant advanced with explore forest ancient. Mine forge basic forest with your copper crystal forest collect your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Grow mine",
+  "dependencies": [
+    "scalepack:chapter_152/quest_068"
+  ],
+  "description": "For village breed storage collect portal bridge bridge deep dragon light ancient enchant. Automate light for engine grow mine craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

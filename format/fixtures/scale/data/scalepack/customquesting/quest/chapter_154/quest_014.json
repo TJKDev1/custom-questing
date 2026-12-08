@@ -1,0 +1,28 @@
+{
+  "title": "Breed water fish",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_012"
+  ],
+  "description": "Copper animal forest with trade seed rune power nether of of water. Craft advanced collect plant river machine stone basic collect nether automate power. Ancient craft nether copper stone grow wind deep. Wind explore spell dig storage with spell ancient dark dark. Tower nether of engine ancient crop animal collect tame stone with smelt. Dark brew automate crop dark iron collect plant find. Explore nether ancient with dig collect light brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 13
+    }
+  ]
+}

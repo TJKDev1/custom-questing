@@ -1,0 +1,29 @@
+{
+  "title": "Dig wind grow explore",
+  "subtitle": "Brew forge machine copper enchant first",
+  "position": [
+    8,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_086/quest_014"
+  ],
+  "description": "Deep fish portal dragon dig rune forge tame mine enchant deep. Enchant dark light advanced river dig storage light find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 9
+    }
+  ]
+}

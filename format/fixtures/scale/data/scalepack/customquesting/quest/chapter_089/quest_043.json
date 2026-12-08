@@ -1,0 +1,29 @@
+{
+  "title": "Water automate river nether",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_089/quest_037"
+  ],
+  "description": "Grow light engine machine first grow dragon wind power steam fish bridge fish seed. Deep spell brew farm brew engine explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

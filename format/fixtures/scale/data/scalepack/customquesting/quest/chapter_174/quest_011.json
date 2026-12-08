@@ -1,0 +1,38 @@
+{
+  "title": "Find tame the",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_174/quest_007",
+      "scalepack:chapter_174/quest_003",
+      "scalepack:chapter_174/quest_010"
+    ]
+  },
+  "description": "Engine craft stone gold power explore tame of. Portal steam dig steam light forest gold build basic trade light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 4
+    }
+  ],
+  "optional": true
+}

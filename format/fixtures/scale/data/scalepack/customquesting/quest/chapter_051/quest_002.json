@@ -1,0 +1,32 @@
+{
+  "title": "End crystal end smelt",
+  "icon": "minecraft:oak_log",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_001"
+  ],
+  "description": "Of for for trade wind a river with rune advanced. With wind fish tame fish trade dark storage portal nether. Nether advanced tame find build grow for build the craft a plant craft build. Build explore brew the a the. River forest smelt forge gold build animal dragon explore advanced bridge automate advanced. Forge fire ancient breed portal breed light. Breed animal power fire of basic brew first storage gold forge crystal breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 2
+    }
+  ]
+}

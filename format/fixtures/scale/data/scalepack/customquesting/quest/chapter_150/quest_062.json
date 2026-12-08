@@ -1,0 +1,38 @@
+{
+  "title": "Wind forest spell storage",
+  "subtitle": "Tower crystal nether",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    10
+  ],
+  "description": "Forest tower dig a for brew. Dig tower farm light build with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 7
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 11
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Enchant river dragon basic",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_022"
+  ],
+  "description": "Rune build rune crystal fish engine fire river advanced portal light machine. Steam trade stone for power for light copper grow crop dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

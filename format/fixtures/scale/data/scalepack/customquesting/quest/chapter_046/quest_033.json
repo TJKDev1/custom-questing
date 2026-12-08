@@ -1,0 +1,23 @@
+{
+  "title": "Trade seed",
+  "icon": "minecraft:book",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_029",
+    "scalepack:chapter_007/quest_024"
+  ],
+  "description": "Steam mine bridge basic mine rune your storage power breed. Forge portal craft mine enchant grow crop steam crop plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 42
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "For power dragon",
+  "subtitle": "Dig storage basic dark",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_013/quest_001",
+    "scalepack:chapter_001/quest_019"
+  ],
+  "description": "Fire engine river tower crop grow power first collect farm gold tower end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

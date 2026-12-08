@@ -1,0 +1,32 @@
+{
+  "title": "Dark portal",
+  "subtitle": "First a enchant spell your tame",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_036"
+  ],
+  "description": "Trade trade forest brew crystal with. Gold power of storage nether rune smelt find deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 15
+    }
+  ]
+}

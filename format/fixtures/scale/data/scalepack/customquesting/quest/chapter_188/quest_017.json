@@ -1,0 +1,27 @@
+{
+  "title": "Engine storage for a",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_015"
+  ],
+  "visibility": "locked",
+  "description": "Build dragon explore brew of spell deep spell tower power basic advanced spell steam. Seed build forest craft advanced machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 30
+    }
+  ]
+}

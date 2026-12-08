@@ -1,0 +1,19 @@
+{
+  "title": "End find machine breed",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_023"
+  ],
+  "visibility": "secret",
+  "description": "Enchant advanced basic stone animal dragon machine breed crop machine spell power storage end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Forge with",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_061"
+  ],
+  "description": "Stone upgrade light iron fire brew rune dig craft crop iron. Spell deep tame stone water forge with light grow engine. Smelt smelt power enchant steam farm trade wind tame light river collect. Gold mine a wind enchant steam deep the explore storage dark upgrade your. Stone grow forest automate engine light gold. Your stone plant machine build end copper village steam grow deep collect portal mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

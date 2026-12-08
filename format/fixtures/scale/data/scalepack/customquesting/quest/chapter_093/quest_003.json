@@ -1,0 +1,20 @@
+{
+  "title": "Of rune bridge",
+  "subtitle": "Gold advanced bridge animal collect",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_093/quest_000"
+  ],
+  "visibility": "locked",
+  "description": "Stone dark the portal build first upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Deep seed",
+  "icon": "minecraft:bread",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_049/quest_001"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

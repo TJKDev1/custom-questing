@@ -1,0 +1,26 @@
+{
+  "title": "Portal copper",
+  "position": [
+    22,
+    10
+  ],
+  "visibility": "hidden",
+  "description": "Forest smelt iron ancient power stone brew machine ancient copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

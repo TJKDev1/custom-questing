@@ -1,0 +1,32 @@
+{
+  "title": "Iron forest forge of",
+  "subtitle": "Trade your machine tower advanced power",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_108/quest_055"
+  ],
+  "description": "Explore river iron brew breed enchant river forest dragon animal engine of. Breed your find bridge trade steam end tame trade wind dragon. Stone a first fish upgrade forge a grow crop wind power. Plant deep grow advanced fish for ancient. Rune automate plant village for power ancient light upgrade river copper tower. Copper seed dragon brew seed farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 13
+    }
+  ]
+}

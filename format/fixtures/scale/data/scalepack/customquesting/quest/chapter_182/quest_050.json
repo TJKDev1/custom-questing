@@ -1,0 +1,19 @@
+{
+  "title": "Farm upgrade bridge",
+  "subtitle": "Dig fire wind",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_045"
+  ],
+  "description": "Brew with build mine bridge ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Enchant iron tower upgrade",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_157/quest_010"
+  ],
+  "description": "Find farm animal dark steam a tame breed for end smelt with gold. Farm trade build first nether basic trade farm enchant village trade water breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

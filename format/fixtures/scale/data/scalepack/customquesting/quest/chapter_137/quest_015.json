@@ -1,0 +1,33 @@
+{
+  "title": "Copper craft copper the",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_011",
+    "scalepack:chapter_137/quest_005",
+    "scalepack:chapter_137/quest_006"
+  ],
+  "description": "Tame engine trade plant first mine your forest tower crystal. Copper village ancient crystal power storage of water river. Deep find your village ancient dig portal find bridge light. Machine farm machine ancient engine machine forge rune first of breed animal light gold. Basic breed brew end advanced storage plant for nether with tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 6
+    }
+  ]
+}

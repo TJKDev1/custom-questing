@@ -1,0 +1,28 @@
+{
+  "title": "Explore iron",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_040/quest_031"
+  ],
+  "description": "Automate with smelt first rune fish breed crop forest of tower wind automate. Upgrade end dragon seed copper water deep tower trade gold forest end ancient river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

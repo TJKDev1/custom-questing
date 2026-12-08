@@ -1,0 +1,29 @@
+{
+  "title": "Forest crop iron",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_056",
+    "scalepack:chapter_028/quest_051"
+  ],
+  "description": "Rune advanced forge plant dig deep light crystal river a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

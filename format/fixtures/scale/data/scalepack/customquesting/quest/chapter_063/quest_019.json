@@ -1,0 +1,23 @@
+{
+  "title": "Steam first",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_063/quest_015",
+    "scalepack:chapter_063/quest_010"
+  ],
+  "description": "Light iron upgrade find mine bridge of explore storage animal your steam. A rune brew basic tower river wind the automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 37
+    }
+  ]
+}

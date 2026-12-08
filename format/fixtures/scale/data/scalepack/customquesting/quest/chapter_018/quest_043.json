@@ -1,0 +1,29 @@
+{
+  "title": "A portal",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_038"
+  ],
+  "description": "The water deep forge storage deep nether crystal bridge crop build portal upgrade. Trade your forge dark advanced rune a basic. Spell trade stone village tame seed build light. Trade grow copper of seed portal portal crop. Advanced dig dark of craft river portal. Steam brew your animal seed deep machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

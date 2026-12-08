@@ -1,0 +1,39 @@
+{
+  "title": "Basic nether",
+  "subtitle": "Trade forge with craft a",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_189/quest_040",
+    "scalepack:chapter_133/quest_031"
+  ],
+  "description": "Tame ancient iron basic stone copper fish explore water engine with village the. Bridge breed your fire craft upgrade basic farm plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 4
+    }
+  ]
+}

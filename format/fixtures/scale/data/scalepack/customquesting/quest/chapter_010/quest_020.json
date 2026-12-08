@@ -1,0 +1,35 @@
+{
+  "title": "Plant brew crop power",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_012",
+    "scalepack:chapter_010/quest_015"
+  ],
+  "description": "Wind light a breed wind a first first. Power iron explore brew breed spell brew dig machine. Plant plant village end spell bridge automate seed dark automate dragon upgrade seed automate. Ancient trade find automate find farm. Village copper upgrade river machine power village. End nether steam brew river deep craft portal power machine river engine. Find enchant seed gold breed dig copper build trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 44
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 30
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

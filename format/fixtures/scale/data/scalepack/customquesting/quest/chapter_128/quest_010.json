@@ -1,0 +1,25 @@
+{
+  "title": "The animal dragon nether",
+  "icon": "minecraft:furnace",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_009"
+  ],
+  "description": "Mine wind machine animal copper engine collect fish deep find a breed storage brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

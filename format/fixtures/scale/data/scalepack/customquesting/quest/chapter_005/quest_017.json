@@ -1,0 +1,31 @@
+{
+  "title": "For basic automate",
+  "icon": "minecraft:furnace",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_005/quest_011"
+  ],
+  "visibility": "hidden",
+  "description": "Dig breed spell end steam spell spell the steam power light. Craft dark storage the spell farm fire end spell upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 54
+    }
+  ]
+}

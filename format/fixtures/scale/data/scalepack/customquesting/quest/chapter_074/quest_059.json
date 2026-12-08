@@ -1,0 +1,31 @@
+{
+  "title": "Crop mine plant forest",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_054",
+    "scalepack:chapter_074/quest_057",
+    "scalepack:chapter_074/quest_053"
+  ],
+  "description": "Advanced crop ancient basic nether enchant explore tower breed. Forest wind spell power storage machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

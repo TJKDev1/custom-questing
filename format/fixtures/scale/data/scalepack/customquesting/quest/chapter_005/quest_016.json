@@ -1,0 +1,32 @@
+{
+  "title": "Build steam a portal",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_005/quest_014"
+  ],
+  "visibility": "hidden",
+  "description": "Breed dragon engine seed fish iron dark power plant machine find fire crop. Grow automate fire light deep water mine breed with advanced light machine build wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 6
+    }
+  ]
+}

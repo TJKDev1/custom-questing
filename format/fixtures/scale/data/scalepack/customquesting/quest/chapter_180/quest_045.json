@@ -1,0 +1,25 @@
+{
+  "title": "Advanced enchant dark",
+  "icon": "minecraft:obsidian",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_041"
+  ],
+  "description": "Build forge smelt ancient dig trade mine find basic dig end river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

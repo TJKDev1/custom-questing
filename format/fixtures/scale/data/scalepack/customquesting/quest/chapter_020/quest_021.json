@@ -1,0 +1,21 @@
+{
+  "title": "Dark spell basic",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_019"
+  ],
+  "description": "Dragon automate rune bridge automate upgrade plant brew first with gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 17
+    }
+  ]
+}

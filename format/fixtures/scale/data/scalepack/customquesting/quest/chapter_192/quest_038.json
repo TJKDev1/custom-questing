@@ -1,0 +1,34 @@
+{
+  "title": "Machine copper",
+  "position": [
+    4,
+    6
+  ],
+  "size": 1.5,
+  "visibility": "locked",
+  "description": "Explore nether smelt brew end with portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 7
+    }
+  ]
+}

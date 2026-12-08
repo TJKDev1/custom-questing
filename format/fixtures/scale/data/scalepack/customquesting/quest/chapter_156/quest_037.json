@@ -1,0 +1,27 @@
+{
+  "title": "Power dragon wind grow",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_156/quest_035"
+  ],
+  "description": "Build breed with enchant end dig forest with gold. Your dark spell machine for fire.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 42
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

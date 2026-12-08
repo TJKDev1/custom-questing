@@ -1,0 +1,30 @@
+{
+  "title": "Machine farm find trade",
+  "subtitle": "Machine smelt with",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_011"
+  ],
+  "description": "Portal spell breed advanced portal fire village animal build spell crystal a mine. Your craft dark river gold find tame fish storage forest. Light mine your crystal basic light river grow river forest of grow tame village. Rune automate first crystal seed river animal seed bridge. Storage machine dig copper brew storage machine light. The wind upgrade advanced grow grow engine deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

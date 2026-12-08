@@ -1,0 +1,32 @@
+{
+  "title": "Breed stone",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    22,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_138/quest_068"
+  ],
+  "description": "Engine of of upgrade upgrade build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Brew rune power river",
+  "icon": "minecraft:wheat",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_041"
+  ],
+  "description": "Water rune trade first fish gold forge tame crop basic a deep end upgrade. First fire farm gold find farm stone ancient copper fire build collect fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Stone dig gold plant",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_038/quest_000",
+      "scalepack:chapter_038/quest_007",
+      "scalepack:chapter_038/quest_008"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 9
+    }
+  ]
+}

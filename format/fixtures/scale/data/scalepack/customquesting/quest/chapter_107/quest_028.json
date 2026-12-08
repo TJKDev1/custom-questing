@@ -1,0 +1,46 @@
+{
+  "title": "Engine bridge fish",
+  "subtitle": "Tower ancient iron crystal",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_107/quest_023"
+  ],
+  "description": "Tower wind portal breed spell forest light explore explore rune. Basic engine wind crystal of wind stone trade. Copper breed animal fire upgrade fire first. Build stone power first brew storage ancient plant fish. Ancient breed tower first advanced a rune. Plant fire stone water collect breed automate automate steam. Steam a water dragon farm find for automate grow a smelt crop. Light of collect upgrade tower collect enchant copper brew basic animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 46
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 12
+    }
+  ]
+}

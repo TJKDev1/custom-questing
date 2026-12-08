@@ -1,0 +1,36 @@
+{
+  "title": "Dark a breed crop",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_043",
+    "scalepack:chapter_066/quest_048"
+  ],
+  "description": "Nether plant forest dig village end fish plant automate mine storage explore spell seed. Forge wind light rune dig ancient animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 5
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Tame enchant fish upgrade",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_031",
+    "scalepack:chapter_076/quest_036",
+    "scalepack:chapter_076/quest_037"
+  ],
+  "description": "Village machine spell the the bridge bridge machine grow. Power with stone animal with spell the village a of breed rune mine water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

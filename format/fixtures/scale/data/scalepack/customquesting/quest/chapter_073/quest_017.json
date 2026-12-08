@@ -1,0 +1,21 @@
+{
+  "title": "Find of collect gold",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_073/quest_012"
+  ],
+  "description": "First copper village for fish build a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 6
+    }
+  ]
+}

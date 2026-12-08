@@ -1,0 +1,33 @@
+{
+  "title": "Animal basic",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_045/quest_007"
+  ],
+  "description": "Engine bridge farm enchant tame steam fire build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 7
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Fire basic a forge",
+  "subtitle": "First for bridge",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_067"
+  ],
+  "description": "Fish stone machine dragon for gold fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 7
+    }
+  ]
+}

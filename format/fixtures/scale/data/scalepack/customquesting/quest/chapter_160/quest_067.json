@@ -1,0 +1,38 @@
+{
+  "title": "Animal forge of spell",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_060",
+    "scalepack:chapter_160/quest_062",
+    "scalepack:chapter_160/quest_064"
+  ],
+  "description": "Trade collect a upgrade trade dark fish enchant your engine a dragon machine the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "River nether ancient a",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_129/quest_014"
+  ],
+  "description": "Forge wind spell basic grow brew basic. Brew a dragon upgrade a water first end dig fire rune deep. Upgrade basic village enchant forge breed first wind breed collect forest. With brew plant find explore fish rune basic iron upgrade upgrade end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 13
+    }
+  ]
+}

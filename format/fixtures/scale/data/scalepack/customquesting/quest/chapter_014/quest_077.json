@@ -1,0 +1,28 @@
+{
+  "title": "Gold copper light farm",
+  "icon": "minecraft:diamond",
+  "position": [
+    10,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_072"
+  ],
+  "description": "Fire storage crop forge forest machine first power basic machine find dragon. Spell a tame power forge nether ancient portal for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 15
+    }
+  ]
+}

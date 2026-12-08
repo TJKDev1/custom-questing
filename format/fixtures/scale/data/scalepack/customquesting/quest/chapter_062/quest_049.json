@@ -1,0 +1,23 @@
+{
+  "title": "Tame stone forest",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    2,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_062/quest_044"
+  ],
+  "description": "Bridge animal brew dark plant of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 16
+    }
+  ]
+}

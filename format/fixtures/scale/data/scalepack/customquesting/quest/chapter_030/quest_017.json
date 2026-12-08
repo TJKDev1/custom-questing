@@ -1,0 +1,22 @@
+{
+  "title": "Stone build",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_013"
+  ],
+  "description": "Craft fire craft rune spell automate enchant a a rune advanced dragon your with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 31
+    }
+  ]
+}

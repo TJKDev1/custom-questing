@@ -1,0 +1,32 @@
+{
+  "title": "Smelt tower forge breed",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_024",
+    "scalepack:chapter_158/quest_021"
+  ],
+  "description": "Forge rune deep fire stone seed portal a advanced smelt explore. Seed crystal explore enchant river craft portal first engine gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 4
+    }
+  ]
+}

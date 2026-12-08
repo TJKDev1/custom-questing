@@ -1,0 +1,31 @@
+{
+  "title": "Breed stone power farm",
+  "subtitle": "Wind grow the",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_027",
+    "scalepack:chapter_006/quest_028"
+  ],
+  "description": "Forest brew farm dragon the grow your water deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

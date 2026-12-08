@@ -1,0 +1,32 @@
+{
+  "title": "Enchant with village find",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_045"
+  ],
+  "description": "Plant river with dig brew fish dragon. Bridge wind automate breed plant build ancient dig light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 5
+    }
+  ]
+}

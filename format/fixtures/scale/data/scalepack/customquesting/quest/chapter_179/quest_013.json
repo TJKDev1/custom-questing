@@ -1,0 +1,38 @@
+{
+  "title": "Village end copper dark",
+  "icon": "minecraft:wheat",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_179/quest_006",
+    "scalepack:chapter_179/quest_011"
+  ],
+  "description": "Advanced a ancient find spell village stone mine bridge fire enchant water stone. Storage dragon fish craft brew dragon ancient build fire deep smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 8
+    }
+  ]
+}

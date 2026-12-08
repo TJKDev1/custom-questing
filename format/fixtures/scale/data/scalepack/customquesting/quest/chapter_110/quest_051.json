@@ -1,0 +1,19 @@
+{
+  "title": "Automate engine build brew",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_043",
+    "scalepack:chapter_110/quest_047"
+  ],
+  "description": "Breed village storage forge mine copper breed iron village dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

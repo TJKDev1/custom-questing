@@ -1,0 +1,29 @@
+{
+  "title": "Copper machine animal",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_031",
+    "scalepack:chapter_162/quest_029"
+  ],
+  "description": "Power find seed nether automate end crystal tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 5
+    }
+  ]
+}

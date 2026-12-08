@@ -1,0 +1,18 @@
+{
+  "title": "Upgrade fish dragon stone",
+  "subtitle": "Build with storage water",
+  "icon": "minecraft:oak_log",
+  "dependencies": [
+    "scalepack:chapter_187/quest_042"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 4
+    }
+  ]
+}

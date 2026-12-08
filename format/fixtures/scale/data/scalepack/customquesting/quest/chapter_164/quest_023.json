@@ -1,0 +1,21 @@
+{
+  "title": "Crystal trade",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_017"
+  ],
+  "description": "Fish collect enchant find enchant iron basic steam with mine. Automate build your fire copper spell first iron your the. Wind plant smelt automate light fire portal wind wind engine copper. Craft fire the iron machine spell with plant farm spell. Light smelt machine engine smelt plant the storage wind forest find engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 21
+    }
+  ]
+}

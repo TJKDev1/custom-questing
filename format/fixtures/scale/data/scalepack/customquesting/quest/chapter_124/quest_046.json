@@ -1,0 +1,18 @@
+{
+  "title": "With fish nether spell",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_041"
+  ],
+  "description": "Mine ancient smelt nether forest fire grow tame craft. Your the automate a grow engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Tower rune a",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    0
+  ],
+  "description": "Machine fire plant trade dragon wind brew. Breed ancient advanced power power the plant first animal copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

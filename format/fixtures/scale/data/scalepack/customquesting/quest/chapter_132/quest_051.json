@@ -1,0 +1,34 @@
+{
+  "title": "Dragon crop enchant seed",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_042",
+    "scalepack:chapter_132/quest_050",
+    "scalepack:chapter_132/quest_041"
+  ],
+  "description": "Basic with water explore mine explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

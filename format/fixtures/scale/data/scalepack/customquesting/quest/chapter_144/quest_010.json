@@ -1,0 +1,33 @@
+{
+  "title": "Upgrade steam deep",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_007",
+    "scalepack:chapter_144/quest_005"
+  ],
+  "description": "Rune dragon crystal of automate tame enchant trade river water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 8
+    }
+  ]
+}

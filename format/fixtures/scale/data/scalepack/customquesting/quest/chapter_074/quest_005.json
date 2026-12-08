@@ -1,0 +1,19 @@
+{
+  "title": "Crop portal storage",
+  "subtitle": "Crop mine find advanced storage",
+  "icon": "minecraft:wheat",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_001"
+  ],
+  "description": "Plant iron tame iron water tower breed your crop steam farm forest collect advanced. Upgrade automate village brew explore dig iron mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

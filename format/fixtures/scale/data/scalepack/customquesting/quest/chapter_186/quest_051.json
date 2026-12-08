@@ -1,0 +1,22 @@
+{
+  "title": "Forge breed crystal forge",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_048"
+  ],
+  "visibility": "locked",
+  "description": "Basic deep tower forge storage animal the mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 55
+    }
+  ]
+}

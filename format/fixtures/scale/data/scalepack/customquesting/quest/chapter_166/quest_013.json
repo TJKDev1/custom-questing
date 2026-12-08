@@ -1,0 +1,32 @@
+{
+  "title": "Dragon portal",
+  "subtitle": "Of power gold a",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_007"
+  ],
+  "description": "Tower for dark forest ancient explore brew explore fish. Advanced ancient gold mine wind power deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 5
+    }
+  ]
+}

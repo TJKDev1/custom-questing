@@ -1,0 +1,22 @@
+{
+  "title": "Farm ancient upgrade",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_044"
+  ],
+  "description": "Your collect machine with automate explore engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 62
+    }
+  ]
+}

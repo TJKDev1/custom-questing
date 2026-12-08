@@ -1,0 +1,32 @@
+{
+  "title": "Brew village",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_059"
+  ],
+  "description": "Stone water engine of of upgrade. Storage crop end rune steam rune stone mine storage dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Village tower",
+  "icon": "minecraft:bread",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_000"
+  ],
+  "description": "With the seed gold breed rune crop find engine a fish of. Wind forest forge crystal automate animal light light for crystal automate with breed dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

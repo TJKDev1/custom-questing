@@ -1,0 +1,33 @@
+{
+  "title": "Tower explore craft",
+  "icon": "minecraft:obsidian",
+  "dependencies": [
+    "scalepack:chapter_041/quest_047"
+  ],
+  "description": "Explore a rune mine smelt animal storage storage bridge forge find rune river light. Grow the plant your explore spell the end. Animal mine animal fire machine steam smelt. Forge wind engine ancient water plant tame collect nether water copper. Craft trade of water end craft basic grow basic tower deep breed. Collect forge tame wind deep advanced end collect ancient. Deep power for find plant nether for ancient with advanced storage. Explore light dragon fish of forge stone forge water dig craft power animal grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 58
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      }
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 40
+    }
+  ]
+}

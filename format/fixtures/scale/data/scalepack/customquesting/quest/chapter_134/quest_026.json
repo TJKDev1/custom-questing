@@ -1,0 +1,33 @@
+{
+  "title": "Craft a",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_022",
+    "scalepack:chapter_132/quest_018"
+  ],
+  "visibility": "locked",
+  "description": "Basic craft trade rune upgrade river portal brew explore plant explore. Collect iron explore rune basic trade forest fire animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 10
+    }
+  ]
+}

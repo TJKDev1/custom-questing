@@ -1,0 +1,27 @@
+{
+  "title": "Breed trade craft",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_001",
+    "scalepack:chapter_082/quest_000"
+  ],
+  "description": "First smelt village grow forest dragon fire end water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 25
+    }
+  ]
+}

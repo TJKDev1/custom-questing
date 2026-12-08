@@ -1,0 +1,30 @@
+{
+  "title": "Of trade steam copper",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_005",
+    "scalepack:chapter_070/quest_011"
+  ],
+  "description": "First mine smelt fire of plant light dark water your crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Stone dig",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    0
+  ],
+  "description": "Plant crop find with collect with iron dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 10
+    }
+  ],
+  "optional": true
+}

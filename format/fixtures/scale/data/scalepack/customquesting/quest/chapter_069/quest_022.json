@@ -1,0 +1,34 @@
+{
+  "title": "Bridge advanced brew crop",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_069/quest_015",
+    "scalepack:chapter_069/quest_018",
+    "scalepack:chapter_069/quest_016"
+  ],
+  "visibility": "hidden",
+  "description": "Advanced the grow brew your seed. Forge upgrade with for dragon village copper rune fire copper portal advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 14
+    }
+  ]
+}

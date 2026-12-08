@@ -1,0 +1,17 @@
+{
+  "title": "First breed breed steam",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_189/quest_033"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

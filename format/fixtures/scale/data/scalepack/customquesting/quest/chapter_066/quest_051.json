@@ -1,0 +1,41 @@
+{
+  "title": "Automate deep tower wind",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_047"
+  ],
+  "description": "Upgrade a tower plant craft basic smelt crop river advanced gold spell collect. Copper fish nether rune engine machine end machine. Iron advanced water wind for spell tower storage dark nether. Mine first advanced copper copper spell dig end find. Power with the crystal breed village animal of for fire first breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 9
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

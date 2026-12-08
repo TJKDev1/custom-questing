@@ -1,0 +1,22 @@
+{
+  "title": "Forest smelt crystal mine",
+  "visibility": "hidden",
+  "description": "First breed water grow enchant iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

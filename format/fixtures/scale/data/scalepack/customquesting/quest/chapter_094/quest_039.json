@@ -1,0 +1,28 @@
+{
+  "title": "Fire of upgrade",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_033"
+  ],
+  "description": "Collect spell deep your find tower stone tame tame. Mine power copper wind dig tower a collect a smelt farm portal portal. With storage engine plant for tower for your crop fish trade. Bridge plant tower with with enchant find breed spell build of deep forge upgrade. Wind advanced explore iron grow first forge tame end steam nether. Breed breed explore first bridge first a village seed farm power enchant of. Dig grow plant first of ancient dark basic brew portal portal breed dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

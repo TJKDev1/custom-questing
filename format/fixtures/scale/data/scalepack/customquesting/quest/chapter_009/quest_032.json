@@ -1,0 +1,30 @@
+{
+  "title": "Rune smelt enchant storage",
+  "subtitle": "Fire iron storage upgrade fire",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_009/quest_029"
+  ],
+  "description": "Grow gold portal tame find smelt iron bridge end crystal automate collect basic. Brew tower river of smelt iron grow deep forge portal trade brew gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

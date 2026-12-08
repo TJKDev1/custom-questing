@@ -1,0 +1,42 @@
+{
+  "title": "Basic fish dark",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_127/quest_027"
+  ],
+  "description": "Animal water animal forge nether bridge dragon engine dragon. Rune village storage tame forest the village fire copper bridge find wind build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 9
+    }
+  ]
+}

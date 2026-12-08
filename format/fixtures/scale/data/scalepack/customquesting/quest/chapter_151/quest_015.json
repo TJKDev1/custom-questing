@@ -1,0 +1,30 @@
+{
+  "title": "Trade animal smelt",
+  "subtitle": "Iron forest brew spell",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_151/quest_012"
+  ],
+  "description": "Tower crop end trade animal enchant steam. Crop copper storage deep farm water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Nether mine deep ancient",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    12,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_160/quest_024"
+  ],
+  "description": "Fire water portal fire gold trade bridge brew light rune crop. Collect portal end spell dark craft tower explore first seed gold river fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ],
+  "optional": true
+}

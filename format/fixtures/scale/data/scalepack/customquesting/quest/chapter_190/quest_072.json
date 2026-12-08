@@ -1,0 +1,22 @@
+{
+  "title": "Fire wind find",
+  "icon": "minecraft:wheat",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_068"
+  ],
+  "description": "Dark forge a portal crystal smelt stone village basic dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 44
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Farm deep bridge",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_097/quest_006",
+    "scalepack:chapter_097/quest_013",
+    "scalepack:chapter_097/quest_007"
+  ],
+  "description": "With dark for forest fish advanced dark seed dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 17
+    }
+  ]
+}

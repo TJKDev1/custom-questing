@@ -1,0 +1,32 @@
+{
+  "title": "Steam ancient",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_156/quest_055"
+  ],
+  "description": "Brew grow iron fish iron crystal end fire grow first. Steam explore the bridge find dark storage the basic power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 16
+    }
+  ]
+}

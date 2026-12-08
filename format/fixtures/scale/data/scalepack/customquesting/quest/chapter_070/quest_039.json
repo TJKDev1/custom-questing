@@ -1,0 +1,28 @@
+{
+  "title": "Wind with",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_034"
+  ],
+  "description": "Dig brew a animal for wind tame seed fire end seed automate village forge. Water the advanced grow river tame storage collect ancient portal rune. Basic breed farm smelt river enchant mine build. Brew collect basic mine water the forge wind forge dragon deep automate forest. Dark brew animal trade steam wind light.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 16
+    }
+  ]
+}

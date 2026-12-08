@@ -1,0 +1,18 @@
+{
+  "title": "Village farm plant",
+  "icon": "minecraft:oak_log",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_061"
+  ],
+  "description": "Nether machine stone grow plant tower bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

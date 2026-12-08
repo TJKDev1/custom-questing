@@ -1,0 +1,22 @@
+{
+  "title": "Copper fire storage breed",
+  "icon": "minecraft:obsidian",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_004"
+  ],
+  "description": "Explore rune grow rune deep machine smelt forest basic gold machine your portal village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 49
+    }
+  ]
+}

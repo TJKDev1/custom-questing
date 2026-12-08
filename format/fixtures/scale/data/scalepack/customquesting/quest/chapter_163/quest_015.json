@@ -1,0 +1,28 @@
+{
+  "title": "First explore",
+  "position": [
+    6,
+    2
+  ],
+  "description": "Brew crystal farm crop explore upgrade forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 7
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Bridge spell farm portal",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_137/quest_038"
+  ],
+  "description": "Brew light of the the mine automate gold your upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

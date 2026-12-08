@@ -1,0 +1,32 @@
+{
+  "title": "Tower your of dragon",
+  "subtitle": "Stone farm basic collect",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_050"
+  ],
+  "visibility": "locked",
+  "description": "Iron find fish smelt water portal iron engine ancient steam forge engine stone light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 25
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 13
+    }
+  ]
+}

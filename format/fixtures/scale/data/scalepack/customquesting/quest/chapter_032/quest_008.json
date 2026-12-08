@@ -1,0 +1,35 @@
+{
+  "title": "Automate ancient of grow",
+  "icon": "minecraft:bread",
+  "position": [
+    16,
+    0
+  ],
+  "description": "Rune power advanced upgrade water storage water trade crop nether river advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 29
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 9
+    }
+  ]
+}

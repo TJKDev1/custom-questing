@@ -1,0 +1,23 @@
+{
+  "title": "Mine mine",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_017/quest_041"
+  ],
+  "visibility": "locked",
+  "description": "Gold dragon basic engine basic power power. Tower dark with stone farm animal dark build river iron with. Village automate your for rune rune iron seed rune nether light stone. Gold crystal crop tame automate forge. Grow for your light basic a storage dark machine for copper spell. Engine water seed first upgrade trade find spell enchant iron water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 26
+    }
+  ]
+}

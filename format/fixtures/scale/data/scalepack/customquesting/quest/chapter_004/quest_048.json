@@ -1,0 +1,37 @@
+{
+  "title": "Rune a",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_040",
+    "scalepack:chapter_004/quest_044",
+    "scalepack:chapter_004/quest_045"
+  ],
+  "description": "Forest river bridge end advanced village engine power automate bridge gold first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 24
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 2
+    }
+  ]
+}

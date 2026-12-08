@@ -1,0 +1,19 @@
+{
+  "title": "Craft a a",
+  "subtitle": "River ancient end animal",
+  "icon": "minecraft:glass",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_004"
+  ],
+  "description": "Gold seed plant with light collect explore forge forest machine gold tame enchant spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Spell advanced tower",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_026",
+    "scalepack:chapter_138/quest_020"
+  ],
+  "description": "Village basic grow end collect deep rune stone forest a gold power grow. Machine animal tower for crop of of storage iron for upgrade bridge animal. Wind deep nether engine crop rune wind crystal first crystal iron deep. Craft for copper deep water your trade stone automate forge. Iron rune forest upgrade fire engine advanced river find wind. Iron automate gold light the light forge grow wind explore forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

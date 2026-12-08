@@ -1,0 +1,39 @@
+{
+  "title": "Nether dig forest",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_002"
+  ],
+  "description": "Trade trade water grow stone rune gold deep end light wind engine water deep. Tame build your bridge crop seed deep plant brew gold forest end rune. Grow forge dark tame of steam steam machine tower craft power of. Build copper rune crystal seed trade trade dragon village fire the dig animal. Brew seed forge plant village with build forest crop light farm end fire. Power tower water first grow wind end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 16
+    }
+  ]
+}

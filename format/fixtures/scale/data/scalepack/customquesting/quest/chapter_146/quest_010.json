@@ -1,0 +1,38 @@
+{
+  "title": "Dragon advanced first",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_146/quest_003",
+      "scalepack:chapter_146/quest_005",
+      "scalepack:chapter_146/quest_002"
+    ]
+  },
+  "description": "Crystal deep mine copper grow craft light breed the for with fire village. Nether forest spell iron portal fish copper water upgrade breed explore advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      }
+    }
+  ]
+}

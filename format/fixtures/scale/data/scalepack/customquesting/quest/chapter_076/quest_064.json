@@ -1,0 +1,26 @@
+{
+  "title": "Plant the your",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_060"
+  ],
+  "visibility": "hidden",
+  "description": "Seed forge the upgrade the power mine river grow engine a crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

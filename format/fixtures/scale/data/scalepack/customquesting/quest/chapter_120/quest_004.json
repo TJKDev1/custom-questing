@@ -1,0 +1,43 @@
+{
+  "title": "Explore machine for",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_120/quest_000",
+    "scalepack:chapter_120/quest_003"
+  ],
+  "description": "Automate automate gold river water fish your. Gold the enchant craft enchant gold advanced end with the storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ],
+  "optional": true
+}

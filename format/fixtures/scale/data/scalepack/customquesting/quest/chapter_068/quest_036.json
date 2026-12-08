@@ -1,0 +1,17 @@
+{
+  "title": "For fire",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_032"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

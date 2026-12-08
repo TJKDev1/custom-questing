@@ -1,0 +1,30 @@
+{
+  "title": "Copper explore",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_036"
+  ],
+  "description": "Wind crystal enchant end dark mine dragon with forge your. Smelt dark brew nether your storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 22
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 33
+    }
+  ]
+}
