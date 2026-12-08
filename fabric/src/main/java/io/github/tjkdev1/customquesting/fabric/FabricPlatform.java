@@ -1,13 +1,26 @@
 package io.github.tjkdev1.customquesting.fabric;
 
+import io.github.tjkdev1.customquesting.CustomQuesting;
+import io.github.tjkdev1.customquesting.network.ProtocolCheck;
+import io.github.tjkdev1.customquesting.network.ProtocolVersion;
 import io.github.tjkdev1.customquesting.platform.Platform;
 import java.util.Map;
+import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.Version;
 import net.fabricmc.loader.api.VersionParsingException;
 import net.fabricmc.loader.api.metadata.ModMetadata;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.ServerConfigurationPacketListenerImpl;
 
 public final class FabricPlatform implements Platform {
     @Override
@@ -31,5 +44,52 @@ public final class FabricPlatform implements Platform {
         } catch (VersionParsingException e) {
             throw new IllegalArgumentException("Can't compare versions " + first + " and " + second, e);
         }
+    }
+
+    @Override
+    public String modVersion() {
+        return FabricLoader.getInstance()
+                .getModContainer(CustomQuesting.MOD_ID)
+                .orElseThrow(() -> new IllegalStateException(CustomQuesting.MOD_ID + " isn't in Fabric's mod list"))
+                .getMetadata()
+                .getVersion()
+                .getFriendlyString();
+    }
+
+    // Fabric API calls play handlers on the server thread.
+    @Override
+    public <T extends CustomPacketPayload> void registerServerBound(
+            CustomPacketPayload.Type<T> type,
+            StreamCodec<? super RegistryFriendlyByteBuf, T> codec,
+            BiConsumer<T, ServerPlayer> handler) {
+        PayloadTypeRegistry.playC2S().register(type, codec);
+        ServerPlayNetworking.registerGlobalReceiver(
+                type, (payload, context) -> handler.accept(payload, context.player()));
+    }
+
+    static void registerProtocolCheck() {
+        PayloadTypeRegistry.configurationS2C().register(ProtocolVersion.TYPE, ProtocolVersion.STREAM_CODEC);
+        PayloadTypeRegistry.configurationC2S().register(ProtocolVersion.TYPE, ProtocolVersion.STREAM_CODEC);
+        // CONFIGURE fires once the client has listed its channels, or has shown by its silence that it has none.
+        ServerConfigurationConnectionEvents.CONFIGURE.register((listener, server) -> {
+            if (ServerConfigurationNetworking.canSend(listener, ProtocolVersion.TYPE)) {
+                listener.addTask(new ProtocolCheck(listener));
+            } else {
+                listener.disconnect(ProtocolVersion.missingModRefusal(Platform.CURRENT.modVersion()));
+            }
+        });
+        // Fabric API calls configuration handlers on the network thread.
+        ServerConfigurationNetworking.registerGlobalReceiver(
+                ProtocolVersion.TYPE,
+                (client, context) -> context.server().execute(() -> checkProtocol(client, context.networkHandler())));
+    }
+
+    private static void checkProtocol(ProtocolVersion client, ServerConfigurationPacketListenerImpl listener) {
+        if (!ProtocolCheck.takeAnswer(listener)) {
+            listener.disconnect(ProtocolVersion.unaskedRefusal());
+            return;
+        }
+        client.refusal(ProtocolVersion.current())
+                .ifPresentOrElse(listener::disconnect, () -> listener.completeTask(ProtocolCheck.TYPE));
     }
 }

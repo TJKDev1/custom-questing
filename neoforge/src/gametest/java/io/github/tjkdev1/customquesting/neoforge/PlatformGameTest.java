@@ -1,6 +1,7 @@
 package io.github.tjkdev1.customquesting.neoforge;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
+import io.github.tjkdev1.customquesting.gametest.NetworkGameTests;
 import io.github.tjkdev1.customquesting.gametest.PermissionGameTests;
 import io.github.tjkdev1.customquesting.platform.Platform;
 import java.util.List;
@@ -48,6 +49,18 @@ public final class PlatformGameTest {
 
         helper.assertTrue(laterWriteRan.get(), "a SavedData write queued after a failed task should run");
         helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void modVersionIsTheNeoForgeJarVersion(GameTestHelper helper) {
+        String version = Platform.CURRENT.modVersion();
+        helper.assertTrue(version.endsWith("+1.21.1-neoforge"), "Expected a NeoForge mod version, got " + version);
+        helper.succeed();
+    }
+
+    @GameTestGenerator
+    public static List<TestFunction> network() {
+        return NetworkGameTests.create(CustomQuesting.MOD_ID + ":empty");
     }
 
     @GameTestGenerator

@@ -4,6 +4,7 @@ import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.client.UiTestKey;
 import io.github.tjkdev1.customquesting.client.livesync.EditorCommand;
 import io.github.tjkdev1.customquesting.client.theme.ThemeLoader;
+import io.github.tjkdev1.customquesting.network.ProtocolVersion;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import net.fabricmc.api.ClientModInitializer;
@@ -11,6 +12,7 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking;
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.loader.api.FabricLoader;
@@ -42,6 +44,11 @@ public final class CustomQuestingFabricClient implements ClientModInitializer {
                                 barrier, resources, prepareProfiler, applyProfiler, prepareExecutor, applyExecutor);
                     }
                 });
+        // Fabric API calls configuration handlers on the network thread.
+        ClientConfigurationNetworking.registerGlobalReceiver(
+                ProtocolVersion.TYPE,
+                (server, context) ->
+                        context.client().execute(() -> context.responseSender().sendPacket(ProtocolVersion.current())));
         if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
             KeyBindingHelper.registerKeyBinding(UiTestKey.KEY);
             ClientTickEvents.END_CLIENT_TICK.register(UiTestKey::openScreenOnPress);

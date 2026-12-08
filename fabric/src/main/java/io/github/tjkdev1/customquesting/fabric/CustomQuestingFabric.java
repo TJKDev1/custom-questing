@@ -25,6 +25,7 @@ public final class CustomQuestingFabric implements ModInitializer {
     @Override
     public void onInitialize() {
         CustomQuesting.init();
+        FabricPlatform.registerProtocolCheck();
         // Fabric API registers only listeners with an id. QuestFiles is in common, which can't import Fabric API.
         ResourceManagerHelper.get(PackType.SERVER_DATA)
                 .registerReloadListener(new IdentifiableResourceReloadListener() {

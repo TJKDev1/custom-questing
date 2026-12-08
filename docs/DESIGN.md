@@ -169,7 +169,7 @@ Progress is sent per open chapter, plus changes to the frontier and pinned quest
 
 Search runs on the client, in the player's language. On the first search, the server sends an index of every quest the team can see: ids, title keys and the item ids in its tasks. The client resolves names from its own lang data.
 
-The network protocol has its own version number. A client whose protocol differs from the server's is refused at join with a message naming both mod versions.
+The network protocol has its own version number. A client whose protocol differs from the server's is refused at join with a message naming both mod versions. A client without the mod is refused too, on both loaders, with a message naming the server's mod version: the book is the only way to see quests and claim manual rewards. Both checks run in the configuration phase. On NeoForge every payload is registered as optional, so NeoForge's own negotiation lets these clients through to our check, whose message names the mod versions.
 
 ### Client
 

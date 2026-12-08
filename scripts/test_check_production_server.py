@@ -4,7 +4,8 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from check_production_server import MIXIN_PROBLEM, mixin_classes, read_varint, unapplied_mixins, varint, versions
+from check_production_server import (MIXIN_PROBLEM, mixin_classes, read_string, read_varint, string, unapplied_mixins,
+                                     varint, versions)
 
 CONFIG = {
     "package": "example.mixin",
@@ -54,6 +55,12 @@ class VarintTest(unittest.TestCase):
 
     def test_writes_negative_numbers_in_five_bytes(self) -> None:
         self.assertEqual(varint(-1), b"\xff\xff\xff\xff\x0f")
+
+
+class StringTest(unittest.TestCase):
+    def test_round_trips_after_an_offset(self) -> None:
+        data = bytes([0]) + string("customquesting:protocol_version") + bytes([1])
+        self.assertEqual(read_string(data, 1), ("customquesting:protocol_version", len(data) - 1))
 
 
 if __name__ == "__main__":
