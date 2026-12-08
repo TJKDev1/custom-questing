@@ -39,8 +39,8 @@ import net.minecraft.world.level.storage.LevelResource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-// Every team's progress, every player's reward claims and last known team, saved with the overworld as
-// data/customquesting_progress.dat.
+// Every team's progress, every player's reward claims and last known team, saved with the overworld
+// as data/customquesting_progress.dat.
 //
 // The file lists each quest id, key and reward once, in the ids and rewards tables, and teams and players refer to
 // them by index in int arrays. The main thread encodes the save, and for 500 teams that each completed 10,000 quests,
