@@ -223,6 +223,8 @@ A theme JSON sets nine-slice panel textures, node shapes, dependency line styles
 The default theme is `assets/customquesting/customquesting/theme/default.json`, and its values live only in that file. A book selects a theme by id. Themes load on every client resource reload:
 
 - Each pack's copy of a theme file applies over the copies in lower packs, so a resource pack can change one value of a theme, including the default theme.
+- The default theme's copy in the mod's jar is always the lowest copy, even if a pack's filter hides it.
+- Keys the mod doesn't know are ignored, and the schema allows them.
 - Every other theme applies over the default theme, so a value it leaves out comes from the default theme.
 - If a copy is broken, the loader logs a `warn` with the file, the pack, the JSON path and the reason, and skips that copy.
 - A book naming a theme that no pack ships gets the default theme.

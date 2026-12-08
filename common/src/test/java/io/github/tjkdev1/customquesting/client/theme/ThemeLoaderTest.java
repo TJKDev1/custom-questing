@@ -116,10 +116,21 @@ class ThemeLoaderTest {
     }
 
     @Test
-    void missingDefaultThemeIsABug() throws IOException {
-        Files.delete(mod.resolve("assets").resolve(DEFAULT_FILE));
+    void packThatFiltersOutTheDefaultThemeGetsTheCopyInTheModsJar() throws IOException {
+        Files.writeString(
+                pack.resolve("pack.mcmeta"),
+                "{\"filter\":{\"block\":[{\"namespace\":\"customquesting\",\"path\":\"customquesting/theme/default.json\"}]}}");
+        write(pack, DEFAULT_FILE, "{\"states\":{\"locked\":{\"color\":\"#111111\"}}}");
+        write(
+                pack,
+                "examplepack/customquesting/theme/dark.json",
+                "{\"states\":{\"complete\":{\"color\":\"#222222\"}}}");
+        load();
 
-        assertThrows(IllegalStateException.class, this::load);
+        assertEquals(0xFF111111, color(ThemeLoader.DEFAULT, QuestState.LOCKED));
+        assertEquals(0xFFE8A33D, color(ThemeLoader.DEFAULT, QuestState.AVAILABLE));
+        assertEquals(0xFF222222, color(DARK, QuestState.COMPLETE));
+        assertEquals(0xFF111111, color(DARK, QuestState.LOCKED));
     }
 
     @Test

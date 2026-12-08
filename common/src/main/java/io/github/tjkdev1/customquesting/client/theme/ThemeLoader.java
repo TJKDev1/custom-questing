@@ -6,7 +6,11 @@ import com.mojang.serialization.JavaOps;
 import com.mojang.serialization.JsonOps;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.io.Reader;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -18,7 +22,6 @@ import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.GsonHelper;
 import net.minecraft.util.profiling.ProfilerFiller;
-import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -52,19 +55,13 @@ public final class ThemeLoader extends SimplePreparableReloadListener<Map<Resour
     protected Map<ResourceLocation, Theme> prepare(ResourceManager resources, ProfilerFiller profiler) {
         Map<ResourceLocation, List<Resource>> stacks = FILES.listMatchingResourceStacks(resources);
         ResourceLocation defaultFile = FILES.idToFile(DEFAULT);
-        Loaded base = merge(defaultFile, stacks.getOrDefault(defaultFile, List.of()), null);
-        if (base == null) {
-            throw new IllegalStateException("No pack has a valid " + defaultFile + ", not even the mod's own");
-        }
+        // The jar's copy is the base even though the mod's pack lists it too: a pack's filter can hide that one.
+        Loaded base = merge(defaultFile, stacks.getOrDefault(defaultFile, List.of()), readModDefault(defaultFile));
         var loaded = new HashMap<ResourceLocation, Theme>();
         loaded.put(DEFAULT, base.theme());
         stacks.forEach((file, stack) -> {
             if (!file.equals(defaultFile)) {
-                Loaded theme = merge(file, stack, base);
-                if (theme == null) {
-                    throw new IllegalStateException("Merging over the default theme gave no theme for " + file);
-                }
-                loaded.put(FILES.fileToId(file), theme.theme());
+                loaded.put(FILES.fileToId(file), merge(file, stack, base).theme());
             }
         });
         return loaded;
@@ -73,16 +70,17 @@ public final class ThemeLoader extends SimplePreparableReloadListener<Map<Resour
     @Override
     protected void apply(Map<ResourceLocation, Theme> loaded, ResourceManager resources, ProfilerFiller profiler) {
         themes = Map.copyOf(loaded);
+        LOGGER.info("Loaded {} themes", themes.size());
     }
 
-    private static @Nullable Loaded merge(ResourceLocation file, List<Resource> stack, @Nullable Loaded base) {
+    private static Loaded merge(ResourceLocation file, List<Resource> stack, Loaded base) {
         Loaded merged = base;
         for (Resource resource : stack) {
             Optional<Dynamic<Object>> json = read(file, resource);
             if (json.isEmpty()) {
                 continue;
             }
-            Dynamic<Object> combined = merged == null ? json.get() : overlay(merged.json(), json.get());
+            Dynamic<Object> combined = overlay(merged.json(), json.get());
             DataResult<Theme> theme = Theme.CODEC.parse(combined);
             Optional<DataResult.Error<Theme>> error = theme.error();
             if (error.isPresent()) {
@@ -101,12 +99,30 @@ public final class ThemeLoader extends SimplePreparableReloadListener<Map<Resour
     // Converted to plain Java values right away: common doesn't depend on Gson. See docs/CODE_STYLE.md#boundaries.
     private static Optional<Dynamic<Object>> read(ResourceLocation file, Resource resource) {
         try (Reader reader = resource.openAsReader()) {
-            return Optional.of(new Dynamic<>(JsonOps.INSTANCE, GsonHelper.parse(reader)).convert(JavaOps.INSTANCE));
+            return Optional.of(parse(reader));
         } catch (IOException | RuntimeException e) {
             // The RuntimeException is Gson's JsonParseException, for a file that isn't a JSON object.
             LOGGER.warn("Skipped {} in pack {}: {}", file, resource.sourcePackId(), e.getMessage());
         }
         return Optional.empty();
+    }
+
+    private static Loaded readModDefault(ResourceLocation file) {
+        String path = "/assets/" + file.getNamespace() + "/" + file.getPath();
+        InputStream stream = ThemeLoader.class.getResourceAsStream(path);
+        if (stream == null) {
+            throw new IllegalStateException("The mod's jar has no " + path);
+        }
+        try (Reader reader = new InputStreamReader(stream, StandardCharsets.UTF_8)) {
+            Dynamic<Object> json = parse(reader);
+            return new Loaded(json, Theme.CODEC.parse(json).getOrThrow());
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private static Dynamic<Object> parse(Reader reader) {
+        return new Dynamic<>(JsonOps.INSTANCE, GsonHelper.parse(reader)).convert(JavaOps.INSTANCE);
     }
 
     // Objects merge key by key; any other value replaces the one below it.

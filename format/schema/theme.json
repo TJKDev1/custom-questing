@@ -2,14 +2,12 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/TJKDev1/custom-questing/blob/dev/format/schema/theme.json",
   "title": "Custom Questing theme",
-  "description": "assets/<namespace>/customquesting/theme/<theme>.json. Every value is optional: a missing value comes from the copy of the file in a lower resource pack, then from customquesting:default.",
+  "description": "assets/<namespace>/customquesting/theme/<theme>.json. Every value is optional: a missing value comes from the copy of the file in a lower resource pack, then from customquesting:default. The game ignores keys it doesn't know.",
   "type": "object",
-  "additionalProperties": false,
   "properties": {
     "states": {
       "description": "How the quest map draws a quest in each state.",
       "type": "object",
-      "additionalProperties": false,
       "properties": {
         "locked": { "$ref": "#/$defs/node", "description": "A dependency isn't complete." },
         "available": { "$ref": "#/$defs/node", "description": "The player can start the quest now." },
@@ -23,7 +21,6 @@
   "$defs": {
     "node": {
       "type": "object",
-      "additionalProperties": false,
       "properties": {
         "shape": { "$ref": "#/$defs/sprite", "description": "Drawn tinted with color." },
         "icon": { "$ref": "#/$defs/sprite", "description": "Drawn over the shape." },

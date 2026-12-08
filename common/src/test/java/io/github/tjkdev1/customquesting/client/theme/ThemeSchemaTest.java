@@ -47,14 +47,12 @@ class ThemeSchemaTest {
                         .toList());
     }
 
+    // The codec ignores keys it doesn't know, so the schema accepts them too.
     @Test
-    void schemaRejectsAnUnknownState() {
-        List<Error> errors = schema.validate("{\"states\":{\"hidden\":{}}}", InputFormat.JSON);
-
+    void schemaAcceptsUnknownKeys() {
         assertEquals(
-                List.of("/states"),
-                errors.stream()
-                        .map(error -> error.getInstanceLocation().toString())
-                        .toList());
+                List.of(),
+                schema.validate(
+                        "{\"panel\":\"a\",\"states\":{\"hidden\":{},\"locked\":{\"glow\":true}}}", InputFormat.JSON));
     }
 }
