@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.quest;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import java.util.Collections;
 import java.util.Optional;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.core.Holder;
@@ -31,8 +32,23 @@ public record ItemFilter(
                     .apply(
                             instance,
                             (id, tag, components, predicate) -> new ItemFilter(
-                                    id.orElse(null), tag.orElse(null), components, predicate.orElse(null)))),
+                                    id.orElse(null),
+                                    tag.orElse(null),
+                                    components,
+                                    predicate
+                                            .map(ItemFilter::shareEmptySubPredicates)
+                                            .orElse(null)))),
             ItemFilter::validate);
+
+    // Vanilla's codec defaults a missing "predicates" field to Map.of(). ItemPredicate.test iterates its values,
+    // and that iterator is allocated on every call unless escape analysis removes it. Collections.emptyMap()
+    // returns a shared iterator.
+    private static ItemPredicate shareEmptySubPredicates(ItemPredicate predicate) {
+        if (!predicate.subPredicates().isEmpty()) {
+            return predicate;
+        }
+        return new ItemPredicate(predicate.items(), predicate.count(), predicate.components(), Collections.emptyMap());
+    }
 
     private static DataResult<ItemFilter> validate(ItemFilter filter) {
         if (filter.id != null && filter.tag != null) {
