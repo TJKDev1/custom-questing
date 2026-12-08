@@ -151,7 +151,7 @@ Progress is saved through `SavedData`. A copy of the previous save is kept as `c
 
 ## Scale
 
-Target: a book of 10,000 quests in 200 chapters plays and edits without visible stalls. `format/fixtures/scale/` holds a generated book of that size.
+Target: a book of 10,000 quests in 200 chapters plays and edits without visible stalls. `format/fixtures/scale/` holds a generated book of that size, written by `./gradlew :common:scaleFixture` from a fixed seed. Chapters hold 10 to 90 quests. Most quests depend on one to three of the few before them, some through `any` or `count`, and 3% on a quest in an earlier chapter. One description in ten runs to several sentences.
 
 **Server.** The loaded book is an index by id with forward and reverse dependency edges. Nothing iterates the whole book per tick or per event. Each team has a frontier: the quests that are available and incomplete. Only frontier tasks listen for events; see [COMPAT.md](COMPAT.md#criterion-tasks).
 
@@ -193,6 +193,15 @@ Performance is a feature of this mod, not a cleanup task. Budgets apply to the s
 | Web editor opening the scale fixture | Under 1 s to an interactive map | Nightly |
 
 Vanilla's own trigger dispatch allocates per event, so the allocation budget starts where our listener is called.
+
+The quest-only reload and the memory budget wait for the quest loader. Until then, `ScaleBenchmark` times the two steps of a load that exist, on one thread, for the whole scale fixture:
+
+| Step | Time | Allocated |
+|---|---|---|
+| Decode every file from its text | 77 ms | 152 MB |
+| Link the decoded quests into a `QuestIndex` | 6.8 ms | 4.2 MB |
+
+Measured on the [reference machine](#measuring) with `./gradlew :common:jmh --args="ScaleBenchmark -prof gc -f 3"`: the mean of 3 forks of 5 two-second iterations, after 5 warm-up iterations. The task and reward types are stand-ins that read only the fields the fixture uses.
 
 ### Measuring
 
