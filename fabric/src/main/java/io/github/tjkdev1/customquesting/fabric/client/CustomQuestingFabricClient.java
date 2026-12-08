@@ -1,14 +1,44 @@
 package io.github.tjkdev1.customquesting.fabric.client;
 
+import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.client.UiTestKey;
+import io.github.tjkdev1.customquesting.client.theme.ThemeLoader;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executor;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.resources.ResourceManager;
+import net.minecraft.util.profiling.ProfilerFiller;
 
 public final class CustomQuestingFabricClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        // Fabric API registers only listeners with an id. ThemeLoader is in common, which can't import Fabric API.
+        ResourceManagerHelper.get(PackType.CLIENT_RESOURCES)
+                .registerReloadListener(new IdentifiableResourceReloadListener() {
+                    @Override
+                    public ResourceLocation getFabricId() {
+                        return ResourceLocation.fromNamespaceAndPath(CustomQuesting.MOD_ID, "themes");
+                    }
+
+                    @Override
+                    public CompletableFuture<Void> reload(
+                            PreparationBarrier barrier,
+                            ResourceManager resources,
+                            ProfilerFiller prepareProfiler,
+                            ProfilerFiller applyProfiler,
+                            Executor prepareExecutor,
+                            Executor applyExecutor) {
+                        return ThemeLoader.INSTANCE.reload(
+                                barrier, resources, prepareProfiler, applyProfiler, prepareExecutor, applyExecutor);
+                    }
+                });
         if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
             KeyBindingHelper.registerKeyBinding(UiTestKey.KEY);
             ClientTickEvents.END_CLIENT_TICK.register(UiTestKey::openScreenOnPress);

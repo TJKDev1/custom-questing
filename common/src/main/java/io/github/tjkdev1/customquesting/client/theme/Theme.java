@@ -1,0 +1,81 @@
+package io.github.tjkdev1.customquesting.client.theme;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.github.tjkdev1.customquesting.quest.Fields;
+import io.github.tjkdev1.customquesting.quest.QuestState;
+import java.util.EnumMap;
+import java.util.HexFormat;
+import java.util.Locale;
+import java.util.Map;
+import net.minecraft.resources.ResourceLocation;
+
+public record Theme(Map<QuestState, NodeStyle> states) {
+    private static final Codec<Map<QuestState, NodeStyle>> STATES =
+            RecordCodecBuilder.create(instance -> instance.group(
+                            state(QuestState.LOCKED),
+                            state(QuestState.AVAILABLE),
+                            state(QuestState.IN_PROGRESS),
+                            state(QuestState.UNCLAIMED),
+                            state(QuestState.COMPLETE),
+                            state(QuestState.ERROR))
+                    .apply(instance, (locked, available, inProgress, unclaimed, complete, error) -> {
+                        var states = new EnumMap<QuestState, NodeStyle>(QuestState.class);
+                        states.put(QuestState.LOCKED, locked);
+                        states.put(QuestState.AVAILABLE, available);
+                        states.put(QuestState.IN_PROGRESS, inProgress);
+                        states.put(QuestState.UNCLAIMED, unclaimed);
+                        states.put(QuestState.COMPLETE, complete);
+                        states.put(QuestState.ERROR, error);
+                        return states;
+                    }));
+
+    public static final Codec<Theme> CODEC = RecordCodecBuilder.create(
+            instance -> instance.group(Fields.required("states", STATES).forGetter(Theme::states))
+                    .apply(instance, Theme::new));
+
+    public Theme {
+        states = Map.copyOf(states);
+    }
+
+    public NodeStyle style(QuestState state) {
+        return style(states, state);
+    }
+
+    private static RecordCodecBuilder<Map<QuestState, NodeStyle>, NodeStyle> state(QuestState state) {
+        return Fields.required(state.getSerializedName(), NodeStyle.CODEC).forGetter(states -> style(states, state));
+    }
+
+    private static NodeStyle style(Map<QuestState, NodeStyle> states, QuestState state) {
+        NodeStyle style = states.get(state);
+        if (style == null) {
+            throw new IllegalStateException("The theme codec requires every quest state, but " + state + " is missing");
+        }
+        return style;
+    }
+
+    // Shape and icon are GUI sprite ids: customquesting:theme/shape/circle is
+    // assets/customquesting/textures/gui/sprites/theme/shape/circle.png. Color is ARGB.
+    public record NodeStyle(ResourceLocation shape, ResourceLocation icon, int color) {
+        static final Codec<Integer> COLOR =
+                Codec.STRING.comapFlatMap(NodeStyle::parseColor, color -> String.format(Locale.ROOT, "#%08X", color));
+
+        static final Codec<NodeStyle> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                        Fields.required("shape", ResourceLocation.CODEC).forGetter(NodeStyle::shape),
+                        Fields.required("icon", ResourceLocation.CODEC).forGetter(NodeStyle::icon),
+                        Fields.required("color", COLOR).forGetter(NodeStyle::color))
+                .apply(instance, NodeStyle::new));
+
+        // #RRGGBB is opaque; #AARRGGBB sets the alpha too.
+        private static DataResult<Integer> parseColor(String text) {
+            String digits = text.startsWith("#") ? text.substring(1) : "";
+            if ((digits.length() != 6 && digits.length() != 8)
+                    || !digits.chars().allMatch(HexFormat::isHexDigit)) {
+                return DataResult.error(() -> "Not a color, write #RRGGBB or #AARRGGBB: " + text);
+            }
+            int color = Integer.parseUnsignedInt(digits, 16);
+            return DataResult.success(digits.length() == 6 ? 0xFF000000 | color : color);
+        }
+    }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/TJKDev1/custom-questing/blob/dev/format/schema/theme.json",
+  "title": "Custom Questing theme",
+  "description": "assets/<namespace>/customquesting/theme/<theme>.json. Every value is optional: a missing value comes from the copy of the file in a lower resource pack, then from customquesting:default. The game ignores keys it doesn't know.",
+  "type": "object",
+  "properties": {
+    "states": {
+      "description": "How the quest map draws a quest in each state.",
+      "type": "object",
+      "properties": {
+        "locked": { "$ref": "#/$defs/node", "description": "A dependency isn't complete." },
+        "available": { "$ref": "#/$defs/node", "description": "The player can start the quest now." },
+        "in_progress": { "$ref": "#/$defs/node", "description": "At least one task has progress." },
+        "unclaimed": { "$ref": "#/$defs/node", "description": "Complete, with rewards the player hasn't claimed." },
+        "complete": { "$ref": "#/$defs/node", "description": "Complete, with every reward claimed." },
+        "error": { "$ref": "#/$defs/node", "description": "The loader skipped the quest file. Only operators see it." }
+      }
+    }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "properties": {
+        "shape": { "$ref": "#/$defs/sprite", "description": "Drawn tinted with color." },
+        "icon": { "$ref": "#/$defs/sprite", "description": "Drawn over the shape." },
+        "color": {
+          "description": "#RRGGBB, or #AARRGGBB with alpha.",
+          "type": "string",
+          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+        }
+      }
+    },
+    "sprite": {
+      "description": "A GUI sprite id: namespace:path names assets/<namespace>/textures/gui/sprites/<path>.png.",
+      "type": "string",
+      "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+    }
+  }
+}

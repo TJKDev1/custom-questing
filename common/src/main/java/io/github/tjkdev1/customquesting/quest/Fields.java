@@ -12,10 +12,10 @@ import java.util.function.Function;
 
 // DFU names a field only when it's missing. These prefix every error with the field name, so the loader can turn a
 // chain of prefixes into the JSON path it reports.
-final class Fields {
+public final class Fields {
     private Fields() {}
 
-    static <A> MapCodec<A> required(String name, Codec<A> codec) {
+    public static <A> MapCodec<A> required(String name, Codec<A> codec) {
         return named(name, codec).fieldOf(name).mapResult(new MapCodec.ResultFunction<A>() {
             @Override
             public <T> DataResult<A> apply(DynamicOps<T> ops, MapLike<T> input, DataResult<A> result) {

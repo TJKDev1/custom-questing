@@ -59,7 +59,7 @@ The table compares the 1.21.1 jar we build against (NeoForm `1.21.1-20240808.144
 | Jar | No obfuscation, under Mojang's names. Class files are version 69 (Java 25); 1.21.1's are 65 (Java 21) | Toolchain bump. No renaming beyond Mojang's own, since every module uses Mojang mappings |
 | Renames | `ResourceLocation` is `Identifier`. Package `advancements.critereon` is `advancements.criterion`. `net.minecraft.FileUtil` is `net.minecraft.util.FileUtil`. `DimensionTransition` is `TeleportTransition`, and `ServerPlayer.changeDimension` is `teleport`. `ClickType` is `ContainerInput`. `Cow`, `Wolf` and `Villager` moved into subpackages | Find and replace |
 | Criterion hooks | Unchanged: `PlayerAdvancements.award`, `registerListeners(ServerAdvancementManager)` and the `player` field, `CriterionTrigger.addPlayerListener`, `removePlayerListener` and `Listener`, `Criterion`, the `Advancement` constructor and `AdvancementHolder` | None. Both loaders' `PlayerAdvancements` mixins apply as written |
-| Packs and reload | Unchanged: the `PackRepository` constructor and `sources` field, `RepositorySource`, the `Pack`, `Pack.Metadata`, `PackLocationInfo` and `PackSelectionConfig` constructors, `PathResourcesSupplier`, the `KnownPacksManager` constructor's call to `createVanillaTrustedRepository`, and `SimplePreparableReloadListener.prepare` and `apply`. `PreparableReloadListener.reload` takes a `SharedState`, an `Executor`, the `PreparationBarrier` and an `Executor`, instead of the barrier, a `ResourceManager`, two `ProfilerFiller`s and two `Executor`s | The Fabric mixins apply as written. The reload listener `CustomQuestingFabric` registers with Fabric API overrides `reload`, so it changes |
+| Packs and reload | Unchanged: the `PackRepository` constructor and `sources` field, `RepositorySource`, the `Pack`, `Pack.Metadata`, `PackLocationInfo` and `PackSelectionConfig` constructors, `PathResourcesSupplier`, the `KnownPacksManager` constructor's call to `createVanillaTrustedRepository`, and `SimplePreparableReloadListener.prepare` and `apply`. `PreparableReloadListener.reload` takes a `SharedState`, an `Executor`, the `PreparationBarrier` and an `Executor`, instead of the barrier, a `ResourceManager`, two `ProfilerFiller`s and two `Executor`s | The Fabric mixins apply as written. The reload listeners `CustomQuestingFabric` and `CustomQuestingFabricClient` register with Fabric API override `reload`, so they change |
 | Command permissions | `Commands.LEVEL_GAMEMASTERS` and the other levels are `PermissionCheck` objects, not `int`. `CommandSourceStack.hasPermission(int)` is gone, and `Commands.hasPermission(PermissionCheck)` builds the `requires` predicate | One line per command |
 | Screen drawing | `Screen.render(GuiGraphics, ...)` is `extractRenderState(GuiGraphicsExtractor, ...)`. Drawing adds elements to a `GuiRenderState` instead of writing to a buffer source, and `flush` is gone. `drawString` is `text`, `renderItem` is `item`, `renderTooltip` is `setTooltipForNextFrame`, `blitSprite` takes a `RenderPipeline`, and `pose()` is a 2D `Matrix3x2fStack` instead of a `PoseStack`. `fill`, `enableScissor` and `disableScissor` keep their signatures | `GuiGraphicsCanvas`, `CanvasScreen` and the ArchUnit rule that names `GuiGraphics`, if the drawing rule in [CODE_STYLE.md](CODE_STYLE.md#porting) holds |
 | Screen input | `mouseClicked`, `mouseReleased` and `mouseDragged` take a `MouseButtonEvent` instead of coordinates and a button. `keyPressed` takes a `KeyEvent`, and `charTyped` a `CharacterEvent`. `mouseScrolled` is unchanged. The `KeyMapping` constructor takes a `KeyMapping.Category`, made from an `Identifier`, instead of a category translation key | The input handlers of every screen, which the drawing rule doesn't cover. Today that's `UiTestScreen` and `UiTestKey` |
@@ -267,7 +267,27 @@ Modern and flat:
 
 ### Themes
 
-A theme JSON sets nine-slice panel textures, node shapes, dependency line styles, colors per quest state, and background layers with a parallax factor each. Every value has a default; a theme overrides only what it changes. The web editor reads the same theme files so its preview matches the game.
+A theme JSON sets nine-slice panel textures, node shapes, dependency line styles, colors per quest state, and background layers with a parallax factor each. Every value has a default; a theme overrides only what it changes. The web editor reads the same theme files so its preview matches the game. `format/schema/theme.json` describes the file.
+
+The default theme is `assets/customquesting/customquesting/theme/default.json`, and its values live only in that file. A book selects a theme by id. Themes load on every client resource reload:
+
+- Each pack's copy of a theme file applies over the copies in lower packs, so a resource pack can change one value of a theme, including the default theme.
+- The default theme's copy in the mod's jar is always the lowest copy, even if a pack's filter hides it.
+- Keys the mod doesn't know are ignored, and the schema allows them.
+- Every other theme applies over the default theme, so a value it leaves out comes from the default theme.
+- If a copy is broken, the loader logs a `warn` with the file, the pack, the JSON path and the reason, and skips that copy.
+- A book naming a theme that no pack ships gets the default theme.
+
+Each quest state has a node shape, an icon and a color. Shapes and icons are GUI sprites, and the default theme's shapes are white so the state's color tints them.
+
+| State | Key | Meaning | Default shape and icon |
+|---|---|---|---|
+| Locked | `locked` | A dependency isn't complete | Square, lock |
+| Available | `available` | The player can start the quest now. The only state in the accent color | Circle, exclamation mark |
+| In progress | `in_progress` | At least one task has progress | Diamond, three dots |
+| Complete with unclaimed rewards | `unclaimed` | Every task is done, and a reward is unclaimed | Hexagon, star |
+| Complete | `complete` | Every task is done and every reward claimed | Rounded square, check mark |
+| Error | `error` | The loader skipped the quest file. Only operators see it; see [bad data](FORMAT.md#bad-data) | Triangle, cross |
 
 ## Mod integrations
 

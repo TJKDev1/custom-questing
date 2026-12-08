@@ -22,6 +22,7 @@ errorprone = "2.53.0"
 nullaway = "0.14.4"
 checkstyle = "14.5.0"
 archunit = "1.5.1"
+json-schema-validator = "3.0.9"
 # Minecraft 1.21.1's own version, which NeoForm pins strictly.
 slf4j = "2.0.9"
 
@@ -39,6 +40,7 @@ jmh-generator = { module = "org.openjdk.jmh:jmh-generator-annprocess", version.r
 errorprone-core = { module = "com.google.errorprone:error_prone_core", version.ref = "errorprone" }
 nullaway = { module = "com.uber.nullaway:nullaway", version.ref = "nullaway" }
 archunit-junit5 = { module = "com.tngtech.archunit:archunit-junit5", version.ref = "archunit" }
+json-schema-validator = { module = "com.networknt:json-schema-validator", version.ref = "json-schema-validator" }
 slf4j-api = { module = "org.slf4j:slf4j-api" }
 
 [plugins]
