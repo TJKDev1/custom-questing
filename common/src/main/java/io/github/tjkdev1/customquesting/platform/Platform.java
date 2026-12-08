@@ -4,9 +4,8 @@ import java.util.ServiceLoader;
 import net.minecraft.commands.CommandSourceStack;
 
 public interface Platform {
-    Platform CURRENT = ServiceLoader.load(Platform.class)
-            .findFirst()
-            .orElseThrow(() -> new IllegalStateException("No " + Platform.class.getName() + " in META-INF/services"));
+    Platform CURRENT = ServiceLookup.required(
+            ServiceLoader.load(Platform.class).findFirst().orElse(null), Platform.class);
 
     String loaderName();
 
