@@ -1,4 +1,4 @@
-package io.github.tjkdev1.customquesting.fabric.mixin;
+package io.github.tjkdev1.customquesting.mixin;
 
 import io.github.tjkdev1.customquesting.task.CriterionTaskTracker;
 import net.minecraft.advancements.AdvancementHolder;

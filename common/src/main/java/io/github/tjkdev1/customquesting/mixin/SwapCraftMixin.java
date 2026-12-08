@@ -1,4 +1,4 @@
-package io.github.tjkdev1.customquesting.fabric.mixin;
+package io.github.tjkdev1.customquesting.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;

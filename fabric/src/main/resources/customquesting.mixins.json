@@ -3,8 +3,7 @@
   "minVersion": "0.8",
   "package": "io.github.tjkdev1.customquesting.fabric.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["ItemStackMixin", "PlayerAdvancementsAccessor", "PlayerAdvancementsMixin", "PackRepositoryAccessor",
-    "PackRepositoryMixin", "QuickCraftMixin", "SwapCraftMixin"],
+  "mixins": ["PackRepositoryAccessor", "PackRepositoryMixin"],
   "client": ["client.KnownPacksManagerMixin"],
   "injectors": {
     "defaultRequire": 1

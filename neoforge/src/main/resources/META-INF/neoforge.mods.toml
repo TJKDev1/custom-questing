@@ -24,4 +24,4 @@ ordering = "NONE"
 side = "BOTH"
 
 [[mixins]]
-config = "customquesting.mixins.json"
+config = "customquesting-common.mixins.json"

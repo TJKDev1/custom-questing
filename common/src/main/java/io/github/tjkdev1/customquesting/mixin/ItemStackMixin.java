@@ -1,4 +1,4 @@
-package io.github.tjkdev1.customquesting.neoforge.mixin;
+package io.github.tjkdev1.customquesting.mixin;
 
 import io.github.tjkdev1.customquesting.task.CraftTaskTracker;
 import net.minecraft.server.level.ServerPlayer;

@@ -10,8 +10,19 @@ neoForge {
     neoFormVersion = libs.versions.neoform.get()
 }
 
+repositories {
+    maven("https://maven.fabricmc.net") {
+        name = "Fabric"
+        content { includeGroup("net.fabricmc") }
+    }
+}
+
 dependencies {
     testFixturesImplementation(libs.archunit.junit5)
+    // The mixins in ..mixin.. target only vanilla classes. Both loaders ship Mixin and MixinExtras and compile these
+    // sources into their own jar.
+    compileOnly(libs.sponge.mixin)
+    compileOnly(libs.mixinextras.common)
 }
 
 val commonJava = configurations.consumable("commonJava")
@@ -88,6 +99,8 @@ pitest {
     mutationThreshold = 80
     // ArchUnit reads class files from disk, so it never sees PIT's in-memory mutants.
     excludedTestClasses = setOf("io.github.tjkdev1.customquesting.archunit.*")
+    // Mixins run only inside a loader, so the GameTests cover them.
+    excludedClasses = setOf("io.github.tjkdev1.customquesting.mixin.*")
     timestampedReports = false
 }
 
