@@ -15,8 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
 
 public sealed interface Dependencies {
-    // Picks the form by the JSON shape and keys instead of trying each, so an error describes the form the author
-    // wrote.
+    // Picks the form by the JSON shape and keys instead of trying each, so errors describe the form the author wrote.
     Codec<Dependencies> CODEC = new Codec<>() {
         @Override
         public <T> DataResult<Pair<Dependencies, T>> decode(DynamicOps<T> ops, T input) {

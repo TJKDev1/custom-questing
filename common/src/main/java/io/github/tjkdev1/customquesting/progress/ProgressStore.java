@@ -206,8 +206,7 @@ public final class ProgressStore extends SavedData {
     }
 
     // Vanilla, which Fabric runs, writes the file in place, so a failed write can leave it cut short. Only a file that
-    // reads as NBT is copied, and the copy goes to a synced temporary file that then replaces the backup in one move,
-    // so
+    // reads as NBT is copied. The copy goes to a synced temporary file that then replaces the backup in one move, so
     // the backup always holds a whole earlier save. Nothing is thrown: on NeoForge it would stop the IO worker's chain.
     static void backUp(Path file) {
         if (!Files.exists(file)) {
