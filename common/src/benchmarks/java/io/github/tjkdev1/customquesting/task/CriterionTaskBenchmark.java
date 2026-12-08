@@ -41,7 +41,8 @@ import org.openjdk.jmh.annotations.Warmup;
 // The cost of criterion task listeners per event, without a server. A player has one task per listener on
 // inventory_changed, each waiting for a different item, and picks up an item that one of them waits for.
 // dispatch repeats the listener loop of SimpleCriterionTrigger.trigger, minus the LootContext it builds once per
-// event, and passes the match to CriterionTaskTracker.award as the loader mixin does. See docs/COMPAT.md#proving-it.
+// event, and passes the match to CriterionTaskTracker.award as PlayerAdvancementsMixin does. See
+// docs/COMPAT.md#proving-it.
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(TimeUnit.NANOSECONDS)
 @Fork(1)

@@ -178,7 +178,7 @@ class CriterionTaskTrackerTest {
     }
 
     // Stores listeners the way SimpleCriterionTrigger does. fire stands in for vanilla running each listener and the
-    // loader mixin passing the award on to the tracker.
+    // mixin passing the award on to the tracker.
     private final class RecordingTrigger implements CriterionTrigger<Conditions> {
         private final IdentityHashMap<PlayerAdvancements, Set<Listener<Conditions>>> listeners =
                 new IdentityHashMap<>();
