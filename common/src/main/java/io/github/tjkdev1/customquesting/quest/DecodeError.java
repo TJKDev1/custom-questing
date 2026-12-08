@@ -25,7 +25,7 @@ public record DecodeError(String path, Reason reason, String value) {
         int end = leaf.indexOf("; ");
         String first = end < 0 ? leaf : leaf.substring(0, end);
         for (Reason reason : Reason.values()) {
-            if (reason != Reason.INVALID_VALUE && first.startsWith(reason.lead)) {
+            if (reason != Reason.INVALID_VALUE && reason.matches(first)) {
                 return new DecodeError(path.toString(), reason, first.substring(reason.lead.length()));
             }
         }
@@ -50,6 +50,11 @@ public record DecodeError(String path, Reason reason, String value) {
 
         Reason(String lead) {
             this.lead = lead;
+        }
+
+        // A lead without a trailing space is the whole message, so an id that starts with it doesn't match.
+        private boolean matches(String message) {
+            return lead.endsWith(" ") ? message.startsWith(lead) : message.equals(lead);
         }
 
         String message(String value) {

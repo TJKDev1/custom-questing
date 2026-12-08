@@ -48,6 +48,13 @@ class DecodeErrorTest {
                 of("of: examplepack:start/iron is listed twice"));
     }
 
+    @Test
+    void idThatStartsWithMissingIsNotAMissingField() {
+        assertEquals(
+                new DecodeError("/previous_ids", DecodeError.Reason.INVALID_VALUE, "missingno:a is listed twice"),
+                of("previous_ids: missingno:a is listed twice"));
+    }
+
     @ParameterizedTest
     @EnumSource(DecodeError.Reason.class)
     void everyReasonHasATranslation(DecodeError.Reason reason) throws IOException {
