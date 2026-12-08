@@ -32,7 +32,11 @@ neoForge {
 
 // Files the web editor reads too, as test resources: the JSON schemas in format/schema/ (theme.json) and the shared
 // fixtures in format/fixtures/ (layout/wrap.json).
-sourceSets.test { resources.srcDirs(rootProject.file("format/schema"), rootProject.file("format/fixtures")) }
+// The scale fixture's 10,000 files are read from format/fixtures/scale/ by the benchmarks, never by tests.
+sourceSets.test {
+    resources.srcDirs(rootProject.file("format/schema"), rootProject.file("format/fixtures"))
+    resources.exclude("scale/**")
+}
 
 // The editor schema fragments, at the jar path COMPAT.md#editor-schema-fragments gives, with the defs.json they and
 // it refer to each other through, and the book, chapter and quest schemas CanonicalWriter reads key order from.
