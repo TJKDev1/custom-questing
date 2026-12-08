@@ -3,9 +3,9 @@
   "$comment": "Definitions shared by book.json, chapter.json and quest.json. In every object, the order of properties is the canonical key order. A field for an experimental feature carries \"x-cq-experimental\": true; a book without \"experimental\": true that sets it is bad data.",
   "$defs": {
     "resource_location": {
-      "description": "A namespaced id, such as minecraft:iron_pickaxe.",
+      "description": "An id, such as minecraft:iron_pickaxe. Without a namespace, the game reads it as minecraft:, as ResourceLocation.CODEC does.",
       "type": "string",
-      "pattern": "^[a-z0-9_.-]+:[a-z0-9_./-]+$"
+      "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
     },
     "key": {
       "description": "An id unique within its parent, such as a task id or a chapter group id.",
