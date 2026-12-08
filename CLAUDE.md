@@ -3,6 +3,7 @@
 Follow these files exactly. They override your defaults.
 
 - [docs/DESIGN.md](docs/DESIGN.md): what we're building and why. Don't contradict it; if a task needs a different decision, say so and update the doc in the same change.
+- [docs/FORMAT.md](docs/FORMAT.md): the quest file format, data model, tasks, rewards and quest text.
 - [docs/FEATURES.md](docs/FEATURES.md): every feature and its track. Code for an experimental feature goes in `common-exp/`, never `common/`.
 - [docs/EDITORS.md](docs/EDITORS.md) and [docs/RELEASES.md](docs/RELEASES.md): editors and security; experimental features, branches and versions.
 - [docs/COMPAT.md](docs/COMPAT.md): mod integrations. Before writing integration code, check whether a generic task or an existing extension point already covers the case.
