@@ -114,7 +114,7 @@ Some file systems store modification times in steps of up to 2 seconds, so a fil
 | 1,000 | 1 | 2.3 ms |
 | 1,000 | 1,000 | 149 ms |
 
-Measured on the [reference machine](#measuring), with the folder on a Samsung 990 PRO SSD, in a NeoForge GameTest server. Each number is the median of 10 runs after 3 warm-up runs, timing the reload alone, with quest files of about 200 bytes. The spike's index keeps each file's text, so parsing and linking quests in milestone 1 add to these times.
+Measured on the [reference machine](#measuring), with the folder on a Samsung 990 PRO SSD, in a NeoForge GameTest server. Each number is the median of 10 runs after 3 warm-up runs, timing the reload alone, with quest files of about 200 bytes. The spike's index kept each file's text. The quest loader decodes each changed file and links the whole book again, which adds to these times.
 
 The table predates the 2-second content check. That check reads a file modified within 2 seconds before a reload twice: once when listing it and once through its pack. An editor's write followed by a reload is that case. A JUnit run of the quest-only reload on the reference machine, with only the folder as a pack, measured the cost:
 

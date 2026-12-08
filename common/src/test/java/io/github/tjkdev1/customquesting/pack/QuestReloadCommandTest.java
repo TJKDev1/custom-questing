@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 
 class QuestReloadCommandTest {
     @Test
-    void messageUsesTheSingularKeyForOneFileOnly() {
+    void messageUsesTheSingularKeyForOneChapterOnly() {
         assertEquals("customquesting.command.reload.success", key(0));
         assertEquals("customquesting.command.reload.success.one", key(1));
         assertEquals("customquesting.command.reload.success", key(2));
