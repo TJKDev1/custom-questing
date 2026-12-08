@@ -10,6 +10,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
 
@@ -23,11 +24,15 @@ public sealed interface Dependencies {
             if (map.isError()) {
                 return All.CODEC.decode(ops, input).map(pair -> pair.mapFirst(dependencies -> dependencies));
             }
-            MapLike<T> keys = map.getOrThrow();
-            if (keys.get("any") != null && (keys.get("count") != null || keys.get("of") != null)) {
+            // MapLike.get treats a null value as absent, so a key written as null is found through the entries.
+            Set<String> keys = map.getOrThrow()
+                    .entries()
+                    .map(entry -> ops.getStringValue(entry.getFirst()).result().orElse(""))
+                    .collect(Collectors.toSet());
+            if (keys.contains("any") && (keys.contains("count") || keys.contains("of"))) {
                 return DataResult.error(() -> "any: can't be combined with count or of");
             }
-            if (keys.get("any") != null) {
+            if (keys.contains("any")) {
                 return Any.CODEC.decode(ops, input).map(pair -> pair.mapFirst(dependencies -> dependencies));
             }
             return CountOf.CODEC.decode(ops, input).map(pair -> pair.mapFirst(dependencies -> dependencies));

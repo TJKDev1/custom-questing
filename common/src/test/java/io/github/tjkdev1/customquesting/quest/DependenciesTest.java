@@ -138,6 +138,14 @@ class DependenciesTest {
     }
 
     @Test
+    void duplicateIsRejectedEvenWhenCountFitsTheDistinctIds() {
+        assertEquals(
+                "of: examplepack:start/iron is listed twice",
+                error(
+                        "{\"count\":1,\"of\":[\"examplepack:start/iron\",\"examplepack:start/gold\",\"examplepack:start/iron\"]}"));
+    }
+
+    @Test
     void duplicateAfterAMalformedIdIsNotReported() {
         String error = error("[\"examplepack:start/iron\",\"Iron\",\"examplepack:start/iron\"]");
 
@@ -148,7 +156,11 @@ class DependenciesTest {
     @ValueSource(
             strings = {
                 "{\"any\":[\"examplepack:start/iron\"],\"count\":1}",
-                "{\"any\":[\"examplepack:start/iron\"],\"of\":[\"examplepack:start/gold\"]}"
+                "{\"any\":[\"examplepack:start/iron\"],\"of\":[\"examplepack:start/gold\"]}",
+                "{\"any\":[\"examplepack:start/iron\"],\"count\":1,\"of\":[\"examplepack:start/gold\"]}",
+                "{\"any\":[\"examplepack:start/iron\"],\"count\":null}",
+                "{\"any\":[\"examplepack:start/iron\"],\"of\":null}",
+                "{\"any\":null,\"count\":1,\"of\":[\"examplepack:start/gold\"]}"
             })
     void anyMixedWithCountOrOfIsRejected(String json) {
         assertEquals("any: can't be combined with count or of", error(json));
