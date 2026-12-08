@@ -16,6 +16,7 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.FastColor;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.FormattedCharSink;
 import net.minecraft.world.item.ItemStack;
@@ -71,12 +72,19 @@ final class GuiGraphicsCanvas implements QuestCanvas {
 
     // GuiGraphics.blitSprite leaves blending to the caller, as vanilla widgets do.
     @Override
-    public void sprite(ResourceLocation sprite, int x, int y, int width, int height) {
+    public void sprite(ResourceLocation sprite, int x, int y, int width, int height, int color) {
         flushLines();
+        GuiGraphics target = graphics();
+        target.setColor(
+                FastColor.ARGB32.red(color) / 255f,
+                FastColor.ARGB32.green(color) / 255f,
+                FastColor.ARGB32.blue(color) / 255f,
+                FastColor.ARGB32.alpha(color) / 255f);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        graphics().blitSprite(sprite, x, y, width, height);
+        target.blitSprite(sprite, x, y, width, height);
         RenderSystem.disableBlend();
+        target.setColor(1, 1, 1, 1);
     }
 
     // GuiGraphics nine-slices only by the sprite's .mcmeta, so this draws the nine quads itself, the way

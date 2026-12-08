@@ -86,7 +86,7 @@ public final class UiTestScreen extends CanvasScreen {
 
     // One of each QuestCanvas operation, to check by eye at every GUI scale.
     private void renderDemo(QuestCanvas canvas, int mouseX, int mouseY) {
-        canvas.sprite(FRAME_SPRITE, demoLeft, HEADER_HEIGHT, FRAME_SIZE, FRAME_SIZE);
+        canvas.sprite(FRAME_SPRITE, demoLeft, HEADER_HEIGHT, FRAME_SIZE, FRAME_SIZE, 0xFFFFFFFF);
         int itemX = demoLeft + ITEM_INSET;
         int itemY = HEADER_HEIGHT + ITEM_INSET;
         canvas.item(item, itemX, itemY);

@@ -16,8 +16,9 @@ public interface QuestCanvas {
     // text the player edits.
     void plainText(String text, int start, int end, int x, int y, int color);
 
-    // Scales the sprite as its .mcmeta says: stretched by default, or tiled or nine-sliced.
-    void sprite(ResourceLocation sprite, int x, int y, int width, int height);
+    // Scales the sprite as its .mcmeta says: stretched by default, or tiled or nine-sliced. Each pixel is multiplied by
+    // the color, so 0xFFFFFFFF draws the sprite as it is.
+    void sprite(ResourceLocation sprite, int x, int y, int width, int height, int color);
 
     // Draws the corners unscaled and stretches the edges and middle, ignoring any scaling in the sprite's .mcmeta, so
     // a theme file can set the border. The border is in sprite pixels and less than half the sprite's size.
