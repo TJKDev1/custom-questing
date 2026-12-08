@@ -33,9 +33,20 @@ neoForge {
 // The JSON schemas in format/schema/, which the web editor reads too, as test resources: theme.json.
 sourceSets.test { resources.srcDir(rootProject.file("format/schema")) }
 
+// The editor schema fragments, at the jar path COMPAT.md#editor-schema-fragments gives. defs.json goes where the
+// fragments' ../../defs.json refs point.
+val schemaFragments = tasks.register<Sync>("schemaFragments") {
+    into(layout.buildDirectory.dir("schemaFragments"))
+    into("assets/customquesting/customquesting") {
+        from(rootProject.file("format/schema/defs.json"))
+        into("schema") { from(rootProject.file("format/schema/type")) }
+    }
+}
+
 artifacts {
     add(commonJava.name, sourceSets.main.get().java.sourceDirectories.singleFile)
     add(commonResources.name, sourceSets.main.get().resources.sourceDirectories.singleFile)
+    add(commonResources.name, layout.buildDirectory.dir("schemaFragments")) { builtBy(schemaFragments) }
     add(commonGametestJava.name, gametest.java.sourceDirectories.singleFile)
 }
 
