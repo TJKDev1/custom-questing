@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customquesting:choice reward",
+  "description": "The player picks some of the rewards.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../defs.json#/$defs/entry"
+    }
+  ],
+  "properties": {
+    "rewards": {
+      "type": "array",
+      "items": {
+        "$ref": "../defs.json#/$defs/reward"
+      },
+      "minItems": 2
+    },
+    "picks": {
+      "description": "How many rewards the player picks. At most the number of rewards; the loader checks that.",
+      "type": "integer",
+      "minimum": 1,
+      "default": 1
+    }
+  },
+  "required": [
+    "rewards"
+  ],
+  "unevaluatedProperties": false
+}

@@ -185,7 +185,7 @@ The descriptors are the source of truth for the integration tables below. A test
 
 ### Editor schema fragments
 
-Every registered type ships a JSON Schema fragment at `assets/<namespace>/customquesting/schema/<kind>/<type>.json`, where `<kind>` is `task` or `reward`. Task and reward types share names such as `item`, so they need a folder each. The mod's own fragments are in `format/schema/type/`, and the build copies them into the jar along with `format/schema/defs.json`, which goes to `assets/customquesting/customquesting/defs.json` so the fragments' `../../defs.json` refs resolve. Fields that need autocomplete name a list, such as `"x-cq-list": "cobblemon:species"`, and the integration supplies that list to the `editor-data` export. A test checks that every registered type has a fragment, and that its fixtures pass both the Java codec and the schema.
+Every registered type ships a JSON Schema fragment at `assets/<namespace>/customquesting/schema/<kind>/<type>.json`, where `<kind>` is `task` or `reward`. Task and reward types share names such as `item`, so they need a folder each. The mod's own fragments are in `format/schema/task/` and `format/schema/reward/`. The build copies those folders and `defs.json`, which the fragments and `defs.json` refer to each other through, into the jar's `schema/` folder, so the relative refs resolve there as they do in the source tree. Fields that need autocomplete name a list, such as `"x-cq-list": "cobblemon:species"`, and the integration supplies that list to the `editor-data` export. A test checks that every registered type has a fragment, and that its fixtures pass both the Java codec and the schema.
 
 ### Contract tests
 

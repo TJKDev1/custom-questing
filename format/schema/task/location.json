@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customquesting:location task",
+  "description": "The player is in a matching place. Built on the minecraft:location trigger, which fires every 20 ticks while the player matches, so count counts seconds, and the minecraft:changed_dimension trigger. The fields map onto its LocationPredicate: dimension, biomes, structures and position.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../defs.json#/$defs/entry"
+    },
+    {
+      "$ref": "../defs.json#/$defs/counter"
+    }
+  ],
+  "properties": {
+    "dimension": {
+      "$ref": "../defs.json#/$defs/resource_location",
+      "description": "Dimension id, such as minecraft:the_nether."
+    },
+    "biome": {
+      "$ref": "../defs.json#/$defs/id_or_tag",
+      "description": "A biome, or a biome tag."
+    },
+    "structure": {
+      "$ref": "../defs.json#/$defs/id_or_tag",
+      "description": "A structure, or a structure tag. The player must be inside one of its pieces."
+    },
+    "area": {
+      "description": "A box of block positions, both corners included.",
+      "type": "object",
+      "properties": {
+        "from": {
+          "$ref": "../defs.json#/$defs/block_pos"
+        },
+        "to": {
+          "$ref": "../defs.json#/$defs/block_pos"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "predicate": {
+      "description": "A raw vanilla LocationPredicate, in Mojang's codec. Any JSON value here; the game validates it on load."
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "dimension"
+      ]
+    },
+    {
+      "required": [
+        "biome"
+      ]
+    },
+    {
+      "required": [
+        "structure"
+      ]
+    },
+    {
+      "required": [
+        "area"
+      ]
+    },
+    {
+      "required": [
+        "predicate"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false
+}

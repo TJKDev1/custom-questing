@@ -33,13 +33,13 @@ neoForge {
 // The JSON schemas in format/schema/, which the web editor reads too, as test resources: theme.json.
 sourceSets.test { resources.srcDir(rootProject.file("format/schema")) }
 
-// The editor schema fragments, at the jar path COMPAT.md#editor-schema-fragments gives. defs.json goes where the
-// fragments' ../../defs.json refs point.
+// The editor schema fragments, at the jar path COMPAT.md#editor-schema-fragments gives, with the defs.json they and
+// it refer to each other through.
 val schemaFragments = tasks.register<Sync>("schemaFragments") {
     into(layout.buildDirectory.dir("schemaFragments"))
-    into("assets/customquesting/customquesting") {
-        from(rootProject.file("format/schema/defs.json"))
-        into("schema") { from(rootProject.file("format/schema/type")) }
+    from(rootProject.file("format/schema")) {
+        include("defs.json", "task/**", "reward/**")
+        into("assets/customquesting/customquesting/schema")
     }
 }
 

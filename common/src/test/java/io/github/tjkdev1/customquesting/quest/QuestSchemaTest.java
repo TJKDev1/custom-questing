@@ -123,7 +123,7 @@ class QuestSchemaTest {
 
     private static List<String> fragmentNames(String kind) throws IOException, URISyntaxException {
         URL folder =
-                Objects.requireNonNull(QuestSchemaTest.class.getClassLoader().getResource("type/" + kind));
+                Objects.requireNonNull(QuestSchemaTest.class.getClassLoader().getResource(kind));
         try (Stream<Path> files = Files.list(Path.of(folder.toURI()))) {
             return files.map(file -> file.getFileName().toString().replace(".json", ""))
                     .sorted()
@@ -311,7 +311,7 @@ class QuestSchemaTest {
     @ParameterizedTest(name = "{0} {1}")
     @MethodSource("samples")
     void validSampleMatchesItsFragmentAndTheQuestSchema(String kind, String type, String valid, String invalid) {
-        assertEquals(List.of(), errorPaths("type/" + kind + "/" + type + ".json", entry(type, valid)));
+        assertEquals(List.of(), errorPaths(kind + "/" + type + ".json", entry(type, valid)));
         assertEquals(List.of(), errorPaths("quest.json", questWith(kind, type, valid)));
     }
 
