@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "book": "examplepack:main",
+  "order": 1,
+  "title": {
+    "translate": "examplepack.chapter.farming"
+  },
+  "group": "basics",
+  "background": [
+    {
+      "texture": "examplepack:textures/gui/fields.png",
+      "parallax": 0.5
+    },
+    {
+      "texture": "examplepack:textures/gui/fence.png"
+    }
+  ]
+}

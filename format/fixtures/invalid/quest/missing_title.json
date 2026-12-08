@@ -1,0 +1,8 @@
+{
+  "tasks": [
+    {
+      "id": "ready",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Better Tools",
+  "subtitle": "Iron mines diamonds",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    4,
+    2
+  ],
+  "shape": "diamond",
+  "size": 1.5,
+  "dependencies": [
+    "examplepack:getting_started/wood"
+  ],
+  "description": "Bring two **undamaged** iron pickaxes, or spend five levels.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "pickaxes",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe",
+        "components": {
+          "minecraft:damage": 0
+        }
+      },
+      "count": 2,
+      "consume": true,
+      "from": [
+        "inventory",
+        "examplepack:backpack"
+      ]
+    },
+    {
+      "id": "levels",
+      "type": "customquesting:xp",
+      "levels": 5,
+      "consume": true
+    }
+  ],
+  "rewards": [
+    {
+      "id": "points",
+      "type": "customquesting:xp",
+      "points": 100
+    },
+    {
+      "id": "sword",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_sword",
+        "components": {
+          "minecraft:enchantment_glint_override": true
+        }
+      }
+    }
+  ],
+  "claim": "manual"
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Unknown Type",
+  "tasks": [
+    {
+      "id": "teleport",
+      "type": "customquesting:teleport"
+    }
+  ]
+}

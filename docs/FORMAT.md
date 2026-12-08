@@ -35,7 +35,9 @@ A filter sets `id` or `tag`, never both, and can leave out both only when it set
 
 ## Canonical form
 
-Every file has one canonical serialization: two-space indent, keys in schema order, default values omitted, trailing newline. Both editors write canonical form, so saving an unchanged quest produces no diff. Both implementations test against the same files in `format/fixtures/canonical/`.
+Every file has one canonical serialization: two-space indent, keys in schema order, default values omitted, trailing newline. Arrays and objects put each element on its own line, as `JSON.stringify(value, null, 2)` writes them. Both editors write canonical form, so saving an unchanged quest produces no diff. Both implementations test against the same files in `format/fixtures/canonical/`, a pack that uses every schema field and every task and reward type.
+
+Schema order is the order in which the schema first names a key. The schema is read through `$ref` first, then `properties`, then the members of `allOf`, `anyOf` and `oneOf`, then the `then` of each `if` that matches. A task therefore starts with `id` and `type`, then its type's own fields, then `count`, `distinct` and `automation`. Keys the schema doesn't name, such as those inside `components` or `predicate`, keep the order they were written in.
 
 Files are written to a temporary file and renamed over the original, so a crash never leaves half a quest on disk.
 
@@ -48,6 +50,8 @@ The editors write the format the book declares, never a newer one, so the hosted
 ## Bad data
 
 A broken quest file never blocks the rest of the book and never stops a server from starting. The loader logs the file, the JSON path and the reason, then skips that quest. Quests that depend on a skipped quest stay locked. Operators see an error node at the quest's position and a warning on each dependent; players see nothing.
+
+`format/fixtures/invalid/<kind>/` has one broken file per case. Next to each, `<name>.expected.json` gives the JSON path and the reason the loader reports. The schema rejects `missing_field` and `wrong_type`. The loader alone catches `unknown_type`, `duplicate_id`, `unknown_dependency`, checked against the canonical pack, and `newer_format`.
 
 ## Data model
 

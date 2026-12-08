@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "experimental": true,
+  "theme": "examplepack:stone",
+  "claim": "auto",
+  "chapter_groups": [
+    {
+      "id": "basics",
+      "title": "Basics",
+      "icon": "minecraft:crafting_table"
+    },
+    {
+      "id": "beyond",
+      "title": {
+        "translate": "examplepack.group.beyond",
+        "fallback": "Beyond the Overworld"
+      }
+    }
+  ],
+  "keybind": false,
+  "inventory_button": false,
+  "book_item": true
+}

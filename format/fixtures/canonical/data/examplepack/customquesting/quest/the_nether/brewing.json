@@ -1,0 +1,29 @@
+{
+  "title": "Brewing",
+  "icon": "minecraft:brewing_stand",
+  "dependencies": [
+    "examplepack:the_nether/portal"
+  ],
+  "tasks": [
+    {
+      "id": "swiftness",
+      "type": "customquesting:brew",
+      "potion": "minecraft:swiftness"
+    },
+    {
+      "id": "sword",
+      "type": "customquesting:enchant",
+      "item": {
+        "tag": "minecraft:enchantable/sword"
+      },
+      "min_levels": 30
+    },
+    {
+      "id": "water",
+      "type": "customquesting:fluid",
+      "fluid": {
+        "id": "minecraft:water"
+      }
+    }
+  ]
+}
