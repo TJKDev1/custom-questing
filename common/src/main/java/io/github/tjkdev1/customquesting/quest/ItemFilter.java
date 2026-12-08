@@ -3,9 +3,9 @@ package io.github.tjkdev1.customquesting.quest;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import java.util.Collections;
 import java.util.Optional;
 import net.minecraft.advancements.critereon.ItemPredicate;
+import net.minecraft.advancements.critereon.ItemSubPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentPredicate;
 import net.minecraft.core.registries.Registries;
@@ -32,23 +32,8 @@ public record ItemFilter(
                     .apply(
                             instance,
                             (id, tag, components, predicate) -> new ItemFilter(
-                                    id.orElse(null),
-                                    tag.orElse(null),
-                                    components,
-                                    predicate
-                                            .map(ItemFilter::shareEmptySubPredicates)
-                                            .orElse(null)))),
+                                    id.orElse(null), tag.orElse(null), components, predicate.orElse(null)))),
             ItemFilter::validate);
-
-    // Vanilla's codec defaults a missing "predicates" field to Map.of(). ItemPredicate.test iterates its values,
-    // and that iterator is allocated on every call unless escape analysis removes it. Collections.emptyMap()
-    // returns a shared iterator.
-    private static ItemPredicate shareEmptySubPredicates(ItemPredicate predicate) {
-        if (!predicate.subPredicates().isEmpty()) {
-            return predicate;
-        }
-        return new ItemPredicate(predicate.items(), predicate.count(), predicate.components(), Collections.emptyMap());
-    }
 
     private static DataResult<ItemFilter> validate(ItemFilter filter) {
         if (filter.id != null && filter.tag != null) {
@@ -64,7 +49,32 @@ public record ItemFilter(
     public boolean test(ItemStack stack) {
         return (id == null || stack.is(id))
                 && (tag == null || stack.is(tag))
-                && components.test(stack)
-                && (predicate == null || predicate.test(stack));
+                && (components.alwaysMatches() || components.test(stack))
+                && (predicate == null || matches(predicate, stack));
+    }
+
+    // ItemPredicate.test, except that it skips empty components and sub-predicates. Iterating them allocates an
+    // iterator on every call unless escape analysis removes it: DataComponentPredicate.EMPTY holds List.of(), and
+    // decoded and built predicates hold Map.of() or Guava's ImmutableMap. Being a copy, it misses other mods' mixins
+    // on ItemPredicate.test, and the 26.x port has to compare it with vanilla again.
+    public static boolean matches(ItemPredicate predicate, ItemStack stack) {
+        if (predicate.items().isPresent() && !stack.is(predicate.items().get())) {
+            return false;
+        }
+        if (!predicate.count().matches(stack.getCount())) {
+            return false;
+        }
+        if (!predicate.components().alwaysMatches() && !predicate.components().test(stack)) {
+            return false;
+        }
+        if (predicate.subPredicates().isEmpty()) {
+            return true;
+        }
+        for (ItemSubPredicate subPredicate : predicate.subPredicates().values()) {
+            if (!subPredicate.matches(stack)) {
+                return false;
+            }
+        }
+        return true;
     }
 }

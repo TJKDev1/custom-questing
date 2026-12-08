@@ -2,9 +2,19 @@ package io.github.tjkdev1.customquesting.task;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
+import com.mojang.serialization.DynamicOps;
+import com.mojang.serialization.JsonOps;
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Stream;
 import net.minecraft.SharedConstants;
 import net.minecraft.advancements.critereon.ItemPredicate;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.world.item.ItemStack;
@@ -84,6 +94,37 @@ class CraftTaskTrackerTest {
 
         assertEquals(0, tracker.progress(other, task.id()));
         assertEquals(0, tracker.progress(player, task.id()));
+    }
+
+    @Test
+    void craftMatchesResultsAsVanillasItemPredicateDoes() {
+        DynamicOps<JsonElement> ops = RegistryOps.create(
+                JsonOps.INSTANCE, HolderLookup.Provider.create(Stream.of(BuiltInRegistries.ITEM.asLookup())));
+        ItemStack damagedSword = new ItemStack(Items.IRON_SWORD);
+        damagedSword.set(DataComponents.DAMAGE, 5);
+        List<ItemStack> stacks = List.of(
+                new ItemStack(Items.OAK_PLANKS, 1),
+                new ItemStack(Items.OAK_PLANKS, 2),
+                damagedSword,
+                new ItemStack(Items.IRON_SWORD));
+
+        for (String json : List.of(
+                "{\"items\":\"minecraft:oak_planks\"}",
+                "{\"count\":{\"min\":2}}",
+                "{\"components\":{\"minecraft:damage\":5}}",
+                "{\"predicates\":{\"minecraft:damage\":{\"damage\":5}}}")) {
+            ItemPredicate result =
+                    ItemPredicate.CODEC.parse(ops, JsonParser.parseString(json)).getOrThrow();
+            for (ItemStack stack : stacks) {
+                CraftTaskTracker fresh = new CraftTaskTracker();
+                CraftTask task = new CraftTask(id("predicate"), result, 1);
+                fresh.start(player, task);
+
+                fresh.craft(player, stack, 1);
+
+                assertEquals(result.test(stack) ? 1 : 0, fresh.progress(player, task.id()), json + " on " + stack);
+            }
+        }
     }
 
     private static CraftTask planks(String name, int count) {

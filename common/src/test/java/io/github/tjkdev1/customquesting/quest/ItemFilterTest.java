@@ -2,7 +2,6 @@ package io.github.tjkdev1.customquesting.quest;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonElement;
@@ -10,10 +9,8 @@ import com.google.gson.JsonParser;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.JsonOps;
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.stream.Stream;
 import net.minecraft.SharedConstants;
 import net.minecraft.advancements.critereon.ItemPredicate;
@@ -111,19 +108,28 @@ class ItemFilterTest {
         assertFalse(filter.test(new ItemStack(Items.GOLD_ORE, 2)));
     }
 
-    @Test
-    void predicateWithoutSubPredicatesHoldsTheSharedEmptyMap() {
-        String predicateJson = "{\"items\":\"minecraft:diamond\",\"count\":{\"min\":2}}";
+    @ParameterizedTest
+    @ValueSource(
+            strings = {
+                "{\"items\":\"minecraft:oak_planks\"}",
+                "{\"count\":{\"min\":2}}",
+                "{\"components\":{\"minecraft:damage\":5}}",
+                "{\"predicates\":{\"minecraft:damage\":{\"damage\":5}}}"
+            })
+    void predicateMatchesAsVanillasItemPredicateDoes(String predicateJson) {
         ItemPredicate vanilla = ItemPredicate.CODEC
                 .parse(OPS, JsonParser.parseString(predicateJson))
                 .getOrThrow();
-        ItemPredicate decoded = Objects.requireNonNull(
-                parse("{\"predicate\":" + predicateJson + "}").predicate());
+        ItemFilter filter = parse("{\"predicate\":" + predicateJson + "}");
+        ItemStack damagedSword = new ItemStack(Items.IRON_SWORD);
+        damagedSword.set(DataComponents.DAMAGE, 5);
 
-        assertSame(Collections.emptyMap(), decoded.subPredicates());
         for (ItemStack stack : List.of(
-                new ItemStack(Items.DIAMOND, 2), new ItemStack(Items.DIAMOND, 1), new ItemStack(Items.EMERALD, 2))) {
-            assertEquals(vanilla.test(stack), decoded.test(stack));
+                new ItemStack(Items.OAK_PLANKS, 1),
+                new ItemStack(Items.OAK_PLANKS, 2),
+                damagedSword,
+                new ItemStack(Items.IRON_SWORD))) {
+            assertEquals(vanilla.test(stack), filter.test(stack), predicateJson + " on " + stack);
         }
     }
 

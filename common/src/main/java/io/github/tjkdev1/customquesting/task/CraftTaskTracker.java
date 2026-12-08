@@ -1,5 +1,6 @@
 package io.github.tjkdev1.customquesting.task;
 
+import io.github.tjkdev1.customquesting.quest.ItemFilter;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -39,7 +40,7 @@ public final class CraftTaskTracker {
         // Backwards, so removing a completed task doesn't skip the next one.
         for (int i = tasks.size() - 1; i >= 0; i--) {
             CraftTask task = tasks.get(i);
-            if (task.result().test(result)) {
+            if (ItemFilter.matches(task.result(), result)) {
                 int count = Math.min(counts.getInt(task.id()) + amount, task.count());
                 counts.put(task.id(), count);
                 if (count == task.count()) {
