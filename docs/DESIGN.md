@@ -36,6 +36,7 @@ common/        game logic and API; vanilla, DFU, JSpecify, JetBrains annotations
 common-exp/    experimental features; see RELEASES.md
 neoforge/      ModDevGradle; event wiring
 fabric/        Fabric Loom; event wiring
+errorprone-checks/  build-time Error Prone checks, such as HotPathCheck
 compat/<mod>/  one subproject per integration; see Mod integrations
 format/        JSON Schema and fixture packs: the contract between mod and editor
 editor/        web editor (TypeScript)

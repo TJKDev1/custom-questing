@@ -1,5 +1,6 @@
 package io.github.tjkdev1.customquesting.task;
 
+import io.github.tjkdev1.customquesting.Covers;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -99,17 +100,20 @@ public class CriterionTaskBenchmark {
 
     // What the mixin adds to an award call for a task's listener.
     @Benchmark
+    @Covers("io.github.tjkdev1.customquesting.task.CriterionTaskTracker#award")
     public boolean awardTask() {
         return tracker.award(advancements, player, taskHolder);
     }
 
     // What the mixin adds to every award call for a vanilla advancement.
     @Benchmark
+    @Covers("io.github.tjkdev1.customquesting.task.CriterionTaskTracker#award")
     public boolean awardVanillaAdvancement() {
         return tracker.award(advancements, player, vanillaHolder);
     }
 
     @Benchmark
+    @Covers("io.github.tjkdev1.customquesting.task.CriterionTaskTracker#award")
     public int dispatch() {
         int awarded = 0;
         for (CriterionTrigger.Listener<InventoryChangeTrigger.TriggerInstance> listener : listenerSet) {
