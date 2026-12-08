@@ -90,8 +90,8 @@ The pack stays out of one repository: the vanilla-only one a client decodes a se
 
 Being required matters in two more cases:
 
-- `/datapack disable customquesting/pack` reloads without the folder's files but leaves the pack selected, so the next `/reload` or restart loads them again.
-- `--safeMode` loads only vanilla data, plus required packs, so it still loads the folder.
+- `/datapack disable customquesting/pack` reloads without the folder's files but leaves the pack selected, so the next `/reload` or restart loads them again. We keep vanilla's behavior: it's a quick way to test a world without the folder, and blocking it would need a mixin into `DataPackCommand` for no gain.
+- `--safeMode` loads only vanilla data, plus required packs, so it still loads the folder. We keep this too: safe mode recovers a world from data that stops it loading. A broken quest file never does that; see [bad data](FORMAT.md#bad-data). Broken registry data in the folder, such as a worldgen file, can, and the fix is to edit or remove it in `config/customquesting/pack/`, outside the world.
 
 Appearance is client data: `assets/<namespace>/customquesting/theme/<theme>.json` plus textures. A player can restyle the book with a resource pack without touching quest logic.
 
@@ -103,7 +103,9 @@ Clients never read quest files; see [Sync](#sync).
 
 Editors write to `config/customquesting/pack/` and call a quest-only reload. It re-reads changed files in that folder from disk, applies them to the in-memory index over the last datapack load, and sends players the affected chapters. Quests shipped by mods or other datapacks change only through `/reload`.
 
-The quest-only reload lists the folder's `data/<namespace>/customquesting/` JSON files with their modification times. It re-reads the files that changed since the last datapack load or quest-only reload, and looks each one up in the packs of the last datapack load, top first. A higher pack still overrides the folder, and a deleted file falls back to the copy in a lower pack, so a following `/reload` gives the same result. Pack filters in a `pack.mcmeta` aren't applied. Until milestone 1 brings the editors' call, `/customquesting reload` runs it, at permission level 2.
+The quest-only reload lists the folder's `data/<namespace>/customquesting/` JSON files with their modification times and sizes. It re-reads the files that changed since the last datapack load or quest-only reload, and looks each one up in the packs of the last datapack load, top first. A higher pack still overrides the folder, a deleted file falls back to the copy in a lower pack, and a higher pack's `filter` in its `pack.mcmeta` hides the copies below it, so a following `/reload` gives the same result.
+
+Some file systems store modification times in steps of up to 2 seconds, so a file rewritten within one step can keep its time and size. The listing keeps the content of each file modified within 2 seconds before it, and the next reload compares that content. Until milestone 1 brings the editors' call, `/customquesting reload` runs the quest-only reload, at permission level 2.
 
 | Files in the folder | Changed | Median time |
 |---|---|---|
@@ -112,6 +114,14 @@ The quest-only reload lists the folder's `data/<namespace>/customquesting/` JSON
 | 1,000 | 1,000 | 149 ms |
 
 Measured on the [reference machine](#measuring), with the folder on a Samsung 990 PRO SSD, in a NeoForge GameTest server. Each number is the median of 10 runs after 3 warm-up runs, timing the reload alone, with quest files of about 200 bytes. The spike's index keeps each file's text, so parsing and linking quests in milestone 1 add to these times.
+
+The table predates the 2-second content check. That check reads a file modified within 2 seconds before a reload twice: once when listing it and once through its pack. An editor's write followed by a reload is that case. A JUnit run of the quest-only reload on the reference machine, with only the folder as a pack, measured the cost:
+
+| Files in the folder | Changed | Without the check | With it |
+|---|---|---|---|
+| 1 | 1 | 0.9 ms | 1.8 ms |
+| 1,000 | 1 | 3.0 ms | 5.7 ms |
+| 1,000 | 1,000 | 301 ms | 642 ms |
 
 ## File format
 

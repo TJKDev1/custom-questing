@@ -20,10 +20,15 @@ public final class QuestReloadCommand {
 
     private static int reload(CommandSourceStack source, QuestFiles files) {
         long start = System.nanoTime();
-        int changed = files.reloadChanged(source.getServer().getResourceManager());
+        int changed = files.reloadChanged();
         String millis = String.format(Locale.ROOT, "%.1f", (System.nanoTime() - start) / 1e6);
-        source.sendSuccess(
-                () -> Component.translatable("customquesting.command.reload.success", changed, millis), true);
+        source.sendSuccess(() -> message(changed, millis), true);
         return changed;
+    }
+
+    static Component message(int changed, String millis) {
+        String key =
+                changed == 1 ? "customquesting.command.reload.success.one" : "customquesting.command.reload.success";
+        return Component.translatable(key, changed, millis);
     }
 }

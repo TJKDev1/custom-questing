@@ -2,6 +2,7 @@
   "customquesting.screen.pack.title": "Custom Questing pack",
   "customquesting.screen.pack.description": "Quests, lang files and images in config/customquesting/pack",
   "customquesting.command.reload.success": "Re-read %s changed files in config/customquesting/pack in %s ms.",
+  "customquesting.command.reload.success.one": "Re-read %s changed file in config/customquesting/pack in %s ms.",
   "customquesting.command.editor.success": "Wrote %s entries to %s.",
   "customquesting.command.editor.read_failed": "Couldn't read %s: %s. Check that the file exists and has glyph_widths and cases.",
   "customquesting.command.editor.write_failed": "Couldn't write %s: %s. Check that the folder exists and isn't read-only.",

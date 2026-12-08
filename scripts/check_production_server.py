@@ -266,7 +266,7 @@ def run_scenario(loader: str, work: Path, port: int, server: Server) -> None:
     server.run(f"give {PLAYER} minecraft:cobblestone", rf"{PLAYER} has made the advancement \[Stone Age\]")
     server.run("datapack list", r"data pack\(s\) enabled: .*\[customquesting/pack\]")
     (work / QUEST_FILE).write_text('{"version": 2}')
-    server.run("customquesting reload", r"Re-read 1 changed files")
+    server.run("customquesting reload", r"Re-read 1 changed file in")
     player.close()
     server.run("stop", r"Stopping server")
     if server.process.wait(timeout=120) != 0:

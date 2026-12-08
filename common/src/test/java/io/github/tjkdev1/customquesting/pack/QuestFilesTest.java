@@ -6,6 +6,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.attribute.FileTime;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -78,9 +80,7 @@ class QuestFilesTest {
         modify(changed, "{\"version\":2}");
         write(folder, "examplepack/customquesting/quest/added.json", "{\"added\":true}");
         Files.delete(deleted);
-        try (CloseableResourceManager resources = resources()) {
-            assertEquals(3, files.reloadChanged(resources));
-        }
+        assertEquals(3, files.reloadChanged());
 
         assertEquals(
                 Map.of(
@@ -104,9 +104,7 @@ class QuestFilesTest {
 
         modify(overridden, "{\"from\":\"folder, changed\"}");
         Files.delete(shipped);
-        try (CloseableResourceManager resources = resources()) {
-            assertEquals(2, files.reloadChanged(resources));
-        }
+        assertEquals(2, files.reloadChanged());
 
         assertEquals(
                 Map.of(
@@ -116,12 +114,57 @@ class QuestFilesTest {
     }
 
     @Test
+    void reloadFindsAFileRewrittenWithTheSameTimeAndSize() throws IOException {
+        Path file = write(folder, "examplepack/customquesting/quest/iron.json", "{\"version\":1}");
+        load(files);
+
+        FileTime time = Files.getLastModifiedTime(file);
+        Files.writeString(file, "{\"version\":2}");
+        Files.setLastModifiedTime(file, time);
+        assertEquals(1, files.reloadChanged());
+        assertEquals(Map.of(id("examplepack", "quest/iron.json"), "{\"version\":2}"), files.files());
+    }
+
+    @Test
+    void reloadFindsAnOlderFileRewrittenWithTheSameTime() throws IOException {
+        Path file = write(folder, "examplepack/customquesting/quest/iron.json", "{\"version\":1}");
+        FileTime hourAgo = FileTime.from(Instant.now().minus(Duration.ofHours(1)));
+        Files.setLastModifiedTime(file, hourAgo);
+        load(files);
+
+        Files.writeString(file, "{\"version\":10}");
+        Files.setLastModifiedTime(file, hourAgo);
+        assertEquals(1, files.reloadChanged());
+        assertEquals(Map.of(id("examplepack", "quest/iron.json"), "{\"version\":10}"), files.files());
+    }
+
+    @Test
+    void reloadAppliesAHigherPacksFilterAsAFullLoadWould() throws IOException {
+        Files.createDirectories(higher);
+        Files.writeString(
+                higher.resolve("pack.mcmeta"),
+                "{\"filter\":{\"block\":[{\"namespace\":\"examplepack\",\"path\":\"customquesting/quest/hidden.*\"}]}}");
+        write(lower, "examplepack/customquesting/quest/hidden.json", "{\"from\":\"lower\"}");
+        Path hidden = write(folder, "examplepack/customquesting/quest/hidden.json", "{\"from\":\"folder\"}");
+        Path shown = write(folder, "examplepack/customquesting/quest/shown.json", "{\"version\":1}");
+        load(files);
+        assertEquals(Map.of(id("examplepack", "quest/shown.json"), "{\"version\":1}"), files.files());
+
+        modify(hidden, "{\"from\":\"folder, changed\"}");
+        modify(shown, "{\"version\":2}");
+        assertEquals(2, files.reloadChanged());
+
+        assertEquals(Map.of(id("examplepack", "quest/shown.json"), "{\"version\":2}"), files.files());
+        QuestFiles fresh = new QuestFiles(root.resolve("config"));
+        load(fresh);
+        assertEquals(fresh.files(), files.files());
+    }
+
+    @Test
     void reloadSkipsFilesWhosePathIsNotAResourceLocation() throws IOException {
         load(files);
         write(folder, "examplepack/customquesting/quest/Iron.json", "{}");
-        try (CloseableResourceManager resources = resources()) {
-            assertEquals(1, files.reloadChanged(resources));
-        }
+        assertEquals(1, files.reloadChanged());
         assertEquals(Map.of(), files.files());
     }
 
@@ -129,17 +172,13 @@ class QuestFilesTest {
     void reloadWithoutChangesReadsNothing() throws IOException {
         write(folder, "examplepack/customquesting/quest/iron.json", "{}");
         load(files);
-        try (CloseableResourceManager resources = resources()) {
-            assertEquals(0, files.reloadChanged(resources));
-        }
+        assertEquals(0, files.reloadChanged());
         assertEquals(Map.of(id("examplepack", "quest/iron.json"), "{}"), files.files());
     }
 
     @Test
     void reloadWithoutAFolderReadsNothing() {
-        try (CloseableResourceManager resources = new MultiPackResourceManager(PackType.SERVER_DATA, List.of())) {
-            assertEquals(0, files.reloadChanged(resources));
-        }
+        assertEquals(0, files.reloadChanged());
     }
 
     private void load(QuestFiles questFiles) {
