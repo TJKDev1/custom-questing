@@ -1,8 +1,9 @@
 package io.github.tjkdev1.customquesting.fabric;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
-import io.github.tjkdev1.customquesting.pack.QuestFiles;
+import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.pack.QuestReloadCommand;
+import io.github.tjkdev1.customquesting.quest.TypeRegistry;
 import io.github.tjkdev1.customquesting.team.TeamChanges;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
@@ -19,14 +20,15 @@ import net.minecraft.util.profiling.ProfilerFiller;
 
 public final class CustomQuestingFabric implements ModInitializer {
     // One per game: every data pack load and every quest-only reload goes through it.
-    public static final QuestFiles QUEST_FILES =
-            new QuestFiles(FabricLoader.getInstance().getConfigDir());
+    // No task or reward type is registered yet, so every task and reward is skipped as unknown_type.
+    public static final QuestLoader QUEST_LOADER =
+            new QuestLoader(FabricLoader.getInstance().getConfigDir(), new TypeRegistry<>(), new TypeRegistry<>());
 
     @Override
     public void onInitialize() {
         CustomQuesting.init();
         FabricPlatform.registerProtocolCheck();
-        // Fabric API registers only listeners with an id. QuestFiles is in common, which can't import Fabric API.
+        // Fabric API registers only listeners with an id. QuestLoader is in common, which can't import Fabric API.
         ResourceManagerHelper.get(PackType.SERVER_DATA)
                 .registerReloadListener(new IdentifiableResourceReloadListener() {
                     @Override
@@ -42,12 +44,12 @@ public final class CustomQuestingFabric implements ModInitializer {
                             ProfilerFiller applyProfiler,
                             Executor prepareExecutor,
                             Executor applyExecutor) {
-                        return QUEST_FILES.reload(
+                        return QUEST_LOADER.reload(
                                 barrier, resources, prepareProfiler, applyProfiler, prepareExecutor, applyExecutor);
                     }
                 });
         CommandRegistrationCallback.EVENT.register(
-                (dispatcher, context, selection) -> QuestReloadCommand.register(dispatcher, QUEST_FILES));
+                (dispatcher, context, selection) -> QuestReloadCommand.register(dispatcher, QUEST_LOADER));
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
                 TeamChanges.of(server).loggedIn(handler.getPlayer().getUUID()));
     }

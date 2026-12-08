@@ -1,8 +1,10 @@
 package io.github.tjkdev1.customquesting.quest;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.JavaOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import net.minecraft.resources.ResourceLocation;
 import org.jspecify.annotations.Nullable;
@@ -41,6 +43,9 @@ public record Book(
                                             keybind,
                                             inventoryButton,
                                             bookItem))));
+    // The book a pack without a book file gets: every field at its default.
+    public static final Book DEFAULT = CODEC.parse(JavaOps.INSTANCE, Map.of("format", FormatVersion.CURRENT))
+            .getOrThrow();
 
     public record ChapterGroup(
             String id, QuestText title, @Nullable ResourceLocation icon) {

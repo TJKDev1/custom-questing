@@ -11,6 +11,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
 import net.minecraft.server.packs.repository.PackRepository;
 import net.minecraft.server.packs.repository.ServerPacksSource;
+import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -26,7 +27,8 @@ public final class QuestPackGameTest {
 
     @GameTestGenerator
     public static List<TestFunction> questReload() {
-        return QuestReloadGameTests.create(CustomQuesting.MOD_ID + ":empty", CustomQuestingNeoForge.QUEST_FILES);
+        return QuestReloadGameTests.create(
+                CustomQuesting.MOD_ID + ":empty", CustomQuestingNeoForge.QUEST_LOADER, FMLPaths.CONFIGDIR.get());
     }
 
     // Only NeoForge builds this repository without the quest pack. On Fabric, a client mixin on KnownPacksManager,

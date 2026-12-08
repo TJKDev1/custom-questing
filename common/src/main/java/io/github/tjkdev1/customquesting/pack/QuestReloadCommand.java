@@ -11,16 +11,16 @@ import net.minecraft.network.chat.Component;
 public final class QuestReloadCommand {
     private QuestReloadCommand() {}
 
-    public static void register(CommandDispatcher<CommandSourceStack> dispatcher, QuestFiles files) {
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher, QuestLoader loader) {
         dispatcher.register(Commands.literal(CustomQuesting.MOD_ID)
                 .then(Commands.literal("reload")
                         .requires(source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                        .executes(context -> reload(context.getSource(), files))));
+                        .executes(context -> reload(context.getSource(), loader))));
     }
 
-    private static int reload(CommandSourceStack source, QuestFiles files) {
+    private static int reload(CommandSourceStack source, QuestLoader loader) {
         long start = System.nanoTime();
-        int changed = files.reloadChanged();
+        int changed = loader.reloadChanged().size();
         String millis = String.format(Locale.ROOT, "%.1f", (System.nanoTime() - start) / 1e6);
         source.sendSuccess(() -> message(changed, millis), true);
         return changed;

@@ -1,0 +1,356 @@
+package io.github.tjkdev1.customquesting.pack;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+
+import com.mojang.datafixers.util.Unit;
+import com.mojang.serialization.MapCodec;
+import io.github.tjkdev1.customquesting.quest.DecodeError;
+import io.github.tjkdev1.customquesting.quest.Quest;
+import io.github.tjkdev1.customquesting.quest.QuestIndex;
+import io.github.tjkdev1.customquesting.quest.RewardType;
+import io.github.tjkdev1.customquesting.quest.TaskType;
+import io.github.tjkdev1.customquesting.quest.TypeRegistry;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.attribute.FileTime;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackLocationInfo;
+import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.PathPackResources;
+import net.minecraft.server.packs.repository.PackSource;
+import net.minecraft.server.packs.resources.CloseableResourceManager;
+import net.minecraft.server.packs.resources.MultiPackResourceManager;
+import net.minecraft.util.profiling.InactiveProfiler;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+class QuestLoaderTest {
+    private static final String CHAPTER = "{\"format\":1,\"title\":\"Chapter\"}";
+    private static final TypeRegistry<TaskType<?>> TASK_TYPES = new TypeRegistry<>();
+
+    static {
+        TASK_TYPES.register(new TaskType<>(
+                ResourceLocation.fromNamespaceAndPath("customquesting", "experimental"),
+                MapCodec.unit(Unit.INSTANCE),
+                true,
+                List.of()));
+    }
+
+    @TempDir
+    Path root;
+
+    // The quest folder sits between a lower pack, such as a mod jar, and a higher data pack, as on a server.
+    private Path lower;
+    private Path folder;
+    private Path higher;
+    private QuestLoader loader;
+
+    @BeforeEach
+    void createPacks() {
+        lower = root.resolve("lower");
+        higher = root.resolve("higher");
+        loader = newLoader();
+        folder = loader.folder();
+    }
+
+    private QuestLoader newLoader() {
+        return new QuestLoader(root.resolve("config"), TASK_TYPES, new TypeRegistry<RewardType<?>>());
+    }
+
+    @Test
+    void loadDecodesBookChapterAndQuestFilesUnderCustomquestingOnly() throws IOException {
+        write(folder, "examplepack/customquesting/book/main.json", "{\"format\":1}");
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        write(folder, "examplepack/customquesting/quest/start/iron.json", "{\"title\":\"Iron\"}");
+        write(folder, "examplepack/customquesting/notes.json", "{}");
+        write(folder, "examplepack/customquesting/quest/start/notes.txt", "not json");
+        write(folder, "examplepack/recipe/iron.json", "{}");
+        write(lower, "othermod/customquesting/chapter/start.json", CHAPTER);
+        write(lower, "othermod/customquesting/quest/start/gold.json", "{\"title\":\"Gold\"}");
+        load(loader);
+        assertEquals(Map.of(id("examplepack", "start/iron"), "Iron", id("othermod", "start/gold"), "Gold"), titles());
+        assertEquals(
+                List.of(id("examplepack", "start"), id("othermod", "start")),
+                loader.index().chaptersOf(id("examplepack", "main")));
+        assertEquals(Map.of(), loader.errors());
+    }
+
+    @Test
+    void loadGivesAPackWithoutABookFileTheDefaultBook() throws IOException {
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        load(loader);
+        assertEquals(List.of(id("examplepack", "start")), loader.index().chaptersOf(id("customquesting", "default")));
+    }
+
+    @Test
+    void loadKeepsTheTopmostCopyOfEachFile() throws IOException {
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        write(lower, "examplepack/customquesting/quest/start/shipped.json", "{\"title\":\"lower\"}");
+        write(folder, "examplepack/customquesting/quest/start/shipped.json", "{\"title\":\"folder\"}");
+        write(folder, "examplepack/customquesting/quest/start/overridden.json", "{\"title\":\"folder\"}");
+        write(higher, "examplepack/customquesting/quest/start/overridden.json", "{\"title\":\"higher\"}");
+        load(loader);
+        assertEquals(
+                Map.of(
+                        id("examplepack", "start/shipped"), "folder",
+                        id("examplepack", "start/overridden"), "higher"),
+                titles());
+    }
+
+    @Test
+    void loadSkipsEachBadFileWithItsPathAndReason() throws IOException {
+        write(folder, "examplepack/customquesting/book/newer.json", "{\"format\":99}");
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        write(folder, "examplepack/customquesting/quest/start/untitled.json", "{}");
+        write(folder, "examplepack/customquesting/quest/start/broken.json", "{\"title\":");
+        write(folder, "examplepack/customquesting/quest/start/good.json", "{\"title\":\"Good\"}");
+        write(folder, "examplepack/customquesting/quest/elsewhere/lost.json", "{\"title\":\"Lost\"}");
+        load(loader);
+
+        assertEquals(Map.of(id("examplepack", "start/good"), "Good"), titles());
+        Map<ResourceLocation, DecodeError.Reason> reasons = new HashMap<>();
+        loader.errors().forEach((file, error) -> reasons.put(file, error.reason()));
+        assertEquals(
+                Map.of(
+                        file("book/newer"), DecodeError.Reason.NEWER_FORMAT,
+                        file("quest/start/untitled"), DecodeError.Reason.MISSING_FIELD,
+                        file("quest/start/broken"), DecodeError.Reason.INVALID_VALUE),
+                reasons);
+        assertEquals(
+                "/title",
+                Objects.requireNonNull(loader.errors().get(file("quest/start/untitled")))
+                        .path());
+        assertEquals(
+                Set.of(id("examplepack", "start/untitled"), id("examplepack", "start/broken")),
+                Set.copyOf(loader.index().skipped(id("examplepack", "start")).stream()
+                        .map(QuestIndex.Skipped::quest)
+                        .toList()));
+        assertEquals(
+                DecodeError.Reason.UNKNOWN_CHAPTER,
+                loader.index()
+                        .skipped(id("examplepack", "elsewhere"))
+                        .getFirst()
+                        .error()
+                        .reason());
+    }
+
+    @Test
+    void reloadDecodesQuestsAgainWhenTheirBooksExperimentalFlagChanges() throws IOException {
+        Path book = write(folder, "examplepack/customquesting/book/main.json", "{\"format\":1}");
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        write(
+                folder,
+                "examplepack/customquesting/quest/start/new.json",
+                "{\"title\":\"New\",\"tasks\":[{\"id\":\"a\",\"type\":\"customquesting:experimental\"}]}");
+        load(loader);
+        assertEquals(
+                DecodeError.Reason.EXPERIMENTAL_TYPE,
+                Objects.requireNonNull(loader.errors().get(file("quest/start/new")))
+                        .reason());
+
+        modify(book, "{\"format\":1,\"experimental\":true}");
+        assertEquals(Set.of(id("examplepack", "start")), loader.reloadChanged());
+        assertEquals(Map.of(id("examplepack", "start/new"), "New"), titles());
+        assertEquals(Map.of(), loader.errors());
+    }
+
+    @Test
+    void reloadAppliesChangedAddedAndDeletedFilesAsAFullLoadWould() throws IOException {
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        Path changed = write(folder, "examplepack/customquesting/quest/start/changed.json", "{\"title\":\"1\"}");
+        Path deleted = write(folder, "examplepack/customquesting/quest/start/deleted.json", "{\"title\":\"D\"}");
+        write(folder, "examplepack/customquesting/quest/start/unchanged.json", "{\"title\":\"U\"}");
+        load(loader);
+
+        modify(changed, "{\"title\":\"2\"}");
+        write(folder, "examplepack/customquesting/quest/start/added.json", "{}");
+        Files.delete(deleted);
+        assertEquals(Set.of(id("examplepack", "start")), loader.reloadChanged());
+
+        assertEquals(
+                Map.of(id("examplepack", "start/changed"), "2", id("examplepack", "start/unchanged"), "U"), titles());
+        assertEquals(Set.of(file("quest/start/added")), loader.errors().keySet());
+        assertMatchesAFreshLoad();
+    }
+
+    @Test
+    void reloadReportsOnlyTheChaptersOfChangedFiles() throws IOException {
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        write(folder, "examplepack/customquesting/chapter/later.json", CHAPTER);
+        Path edited = write(folder, "examplepack/customquesting/quest/start/edited.json", "{\"title\":\"1\"}");
+        write(folder, "examplepack/customquesting/quest/later/kept.json", "{\"title\":\"K\"}");
+        load(loader);
+        Quest kept = questAt("later/kept");
+
+        modify(edited, "{\"title\":\"2\"}");
+        assertEquals(Set.of(id("examplepack", "start")), loader.reloadChanged());
+        assertEquals("2", questAt("start/edited").title().toComponent().getString());
+        assertSame(kept, questAt("later/kept"));
+    }
+
+    @Test
+    void reloadKeepsHigherPacksOnTopAndFallsBackToLowerPacks() throws IOException {
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        write(higher, "examplepack/customquesting/quest/start/overridden.json", "{\"title\":\"higher\"}");
+        Path overridden =
+                write(folder, "examplepack/customquesting/quest/start/overridden.json", "{\"title\":\"folder\"}");
+        write(lower, "examplepack/customquesting/quest/start/shipped.json", "{\"title\":\"lower\"}");
+        Path shipped = write(folder, "examplepack/customquesting/quest/start/shipped.json", "{\"title\":\"folder\"}");
+        load(loader);
+        assertEquals("folder", titles().get(id("examplepack", "start/shipped")));
+
+        modify(overridden, "{\"title\":\"folder, changed\"}");
+        Files.delete(shipped);
+        assertEquals(Set.of(id("examplepack", "start")), loader.reloadChanged());
+
+        assertEquals(
+                Map.of(
+                        id("examplepack", "start/overridden"), "higher",
+                        id("examplepack", "start/shipped"), "lower"),
+                titles());
+    }
+
+    @Test
+    void reloadFindsAFileRewrittenWithTheSameTimeAndSize() throws IOException {
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        Path file = write(folder, "examplepack/customquesting/quest/start/iron.json", "{\"title\":\"1\"}");
+        load(loader);
+
+        FileTime time = Files.getLastModifiedTime(file);
+        Files.writeString(file, "{\"title\":\"2\"}");
+        Files.setLastModifiedTime(file, time);
+        assertEquals(Set.of(id("examplepack", "start")), loader.reloadChanged());
+        assertEquals(Map.of(id("examplepack", "start/iron"), "2"), titles());
+    }
+
+    @Test
+    void reloadFindsAnOlderFileRewrittenWithTheSameTime() throws IOException {
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        Path file = write(folder, "examplepack/customquesting/quest/start/iron.json", "{\"title\":\"1\"}");
+        FileTime hourAgo = FileTime.from(Instant.now().minus(Duration.ofHours(1)));
+        Files.setLastModifiedTime(file, hourAgo);
+        load(loader);
+
+        Files.writeString(file, "{\"title\":\"10\"}");
+        Files.setLastModifiedTime(file, hourAgo);
+        assertEquals(Set.of(id("examplepack", "start")), loader.reloadChanged());
+        assertEquals(Map.of(id("examplepack", "start/iron"), "10"), titles());
+    }
+
+    @Test
+    void reloadAppliesAHigherPacksFilterAsAFullLoadWould() throws IOException {
+        Files.createDirectories(higher);
+        Files.writeString(
+                higher.resolve("pack.mcmeta"),
+                "{\"filter\":{\"block\":[{\"namespace\":\"examplepack\",\"path\":\"customquesting/quest/start/hidden.*\"}]}}");
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        write(lower, "examplepack/customquesting/quest/start/hidden.json", "{\"title\":\"lower\"}");
+        Path hidden = write(folder, "examplepack/customquesting/quest/start/hidden.json", "{\"title\":\"folder\"}");
+        Path shown = write(folder, "examplepack/customquesting/quest/start/shown.json", "{\"title\":\"1\"}");
+        load(loader);
+        assertEquals(Map.of(id("examplepack", "start/shown"), "1"), titles());
+
+        modify(hidden, "{\"title\":\"folder, changed\"}");
+        modify(shown, "{\"title\":\"2\"}");
+        assertEquals(Set.of(id("examplepack", "start")), loader.reloadChanged());
+
+        assertEquals(Map.of(id("examplepack", "start/shown"), "2"), titles());
+        assertMatchesAFreshLoad();
+    }
+
+    @Test
+    void reloadSkipsFilesWhosePathIsNotAResourceLocation() throws IOException {
+        load(loader);
+        write(folder, "examplepack/customquesting/quest/start/Iron.json", "{}");
+        assertEquals(Set.of(), loader.reloadChanged());
+        assertEquals(Map.of(), titles());
+    }
+
+    @Test
+    void reloadWithoutChangesReadsNothing() throws IOException {
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        write(folder, "examplepack/customquesting/quest/start/iron.json", "{\"title\":\"Iron\"}");
+        load(loader);
+        assertEquals(Set.of(), loader.reloadChanged());
+        assertEquals(Map.of(id("examplepack", "start/iron"), "Iron"), titles());
+    }
+
+    @Test
+    void reloadWithoutAFolderReadsNothing() {
+        assertEquals(Set.of(), loader.reloadChanged());
+    }
+
+    private void assertMatchesAFreshLoad() {
+        Map<ResourceLocation, String> titles = titles();
+        Map<ResourceLocation, DecodeError> errors = loader.errors();
+        loader = newLoader();
+        load(loader);
+        assertEquals(titles, titles());
+        assertEquals(errors, loader.errors());
+    }
+
+    private Map<ResourceLocation, String> titles() {
+        QuestIndex index = loader.index();
+        Map<ResourceLocation, String> titles = new HashMap<>();
+        for (int quest = 0; quest < index.size(); quest++) {
+            titles.put(index.id(quest), index.quest(quest).title().toComponent().getString());
+        }
+        return titles;
+    }
+
+    private Quest questAt(String path) {
+        QuestIndex index = loader.index();
+        return index.quest(index.indexOf(id("examplepack", path)));
+    }
+
+    private void load(QuestLoader questLoader) {
+        try (CloseableResourceManager resources = resources()) {
+            questLoader.apply(
+                    questLoader.prepare(resources, InactiveProfiler.INSTANCE), resources, InactiveProfiler.INSTANCE);
+        }
+    }
+
+    private CloseableResourceManager resources() {
+        return new MultiPackResourceManager(
+                PackType.SERVER_DATA, List.of(pack("lower", lower), pack("folder", folder), pack("higher", higher)));
+    }
+
+    private static PathPackResources pack(String id, Path directory) {
+        return new PathPackResources(
+                new PackLocationInfo(id, Component.literal(id), PackSource.DEFAULT, Optional.empty()), directory);
+    }
+
+    private static Path write(Path pack, String path, String content) throws IOException {
+        Path file = pack.resolve("data").resolve(path);
+        Files.createDirectories(file.getParent());
+        Files.writeString(file, content);
+        return file;
+    }
+
+    // Moves the modification time forward, so the change shows even on file systems with coarse timestamps.
+    private static void modify(Path file, String content) throws IOException {
+        FileTime before = Files.getLastModifiedTime(file);
+        Files.writeString(file, content);
+        Files.setLastModifiedTime(file, FileTime.fromMillis(before.toMillis() + 10_000));
+    }
+
+    private static ResourceLocation id(String namespace, String path) {
+        return ResourceLocation.fromNamespaceAndPath(namespace, path);
+    }
+
+    private static ResourceLocation file(String path) {
+        return ResourceLocation.fromNamespaceAndPath("examplepack", "customquesting/" + path + ".json");
+    }
+}

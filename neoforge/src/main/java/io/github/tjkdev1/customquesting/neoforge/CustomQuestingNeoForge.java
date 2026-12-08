@@ -1,9 +1,10 @@
 package io.github.tjkdev1.customquesting.neoforge;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
-import io.github.tjkdev1.customquesting.pack.QuestFiles;
+import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.pack.QuestPackSource;
 import io.github.tjkdev1.customquesting.pack.QuestReloadCommand;
+import io.github.tjkdev1.customquesting.quest.TypeRegistry;
 import io.github.tjkdev1.customquesting.team.TeamChanges;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
@@ -21,7 +22,9 @@ import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
 @Mod(CustomQuesting.MOD_ID)
 public final class CustomQuestingNeoForge {
     // One per game: every data pack load and every quest-only reload goes through it.
-    public static final QuestFiles QUEST_FILES = new QuestFiles(FMLPaths.CONFIGDIR.get());
+    // No task or reward type is registered yet, so every task and reward is skipped as unknown_type.
+    public static final QuestLoader QUEST_LOADER =
+            new QuestLoader(FMLPaths.CONFIGDIR.get(), new TypeRegistry<>(), new TypeRegistry<>());
 
     public CustomQuestingNeoForge(IEventBus modBus) {
         CustomQuesting.init();
@@ -33,9 +36,9 @@ public final class CustomQuestingNeoForge {
                 event.addRepositorySource(new QuestPackSource(FMLPaths.CONFIGDIR.get()));
             }
         });
-        NeoForge.EVENT_BUS.addListener(AddReloadListenerEvent.class, event -> event.addListener(QUEST_FILES));
+        NeoForge.EVENT_BUS.addListener(AddReloadListenerEvent.class, event -> event.addListener(QUEST_LOADER));
         NeoForge.EVENT_BUS.addListener(
-                RegisterCommandsEvent.class, event -> QuestReloadCommand.register(event.getDispatcher(), QUEST_FILES));
+                RegisterCommandsEvent.class, event -> QuestReloadCommand.register(event.getDispatcher(), QUEST_LOADER));
         NeoForge.EVENT_BUS.addListener(PermissionGatherEvent.Nodes.class, NeoForgePlatform::registerNodes);
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedInEvent.class, event -> {
             if (event.getEntity() instanceof ServerPlayer player) {

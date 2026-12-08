@@ -70,7 +70,7 @@ The mod reports the same path and reason, except that it reports `wrong_type` as
 
 The schemas list every field with its type and default: [book.json](../format/schema/book.json), [chapter.json](../format/schema/chapter.json), [quest.json](../format/schema/quest.json), and the definitions they share in [defs.json](../format/schema/defs.json). `defs.json` picks the fragment for each task and reward by its `type`, and accepts a type without a fragment as any object.
 
-Stable allows one book per pack. A chapter's `book` field is optional, so a mod can ship a chapter without knowing the pack's book.
+Stable allows one book per pack. A chapter's `book` field is optional, so a mod can ship a chapter without knowing the pack's book. A chapter without it belongs to the first book by id. A pack without a book file gets the book `customquesting:default`, with every field at its default.
 
 A quest's chapter is its id minus the last path segment: `examplepack:getting_started/iron_pickaxe` is in chapter `examplepack:getting_started`.
 

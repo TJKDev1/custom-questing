@@ -44,7 +44,7 @@ public final class QuestIndex {
             throw new IllegalArgumentException("A pack without a book file gets a default book before linking");
         }
         indexes.defaultReturnValue(-1);
-        linkChapters(Collections.min(books.keySet()), chapters);
+        linkChapters(defaultBook(books.keySet()), chapters);
 
         Set<ResourceLocation> skippedIds = new HashSet<>();
         for (Skipped quest : skipped) {
@@ -112,6 +112,11 @@ public final class QuestIndex {
         String path = quest.getPath();
         return ResourceLocation.fromNamespaceAndPath(
                 quest.getNamespace(), path.substring(0, Math.max(0, path.lastIndexOf('/'))));
+    }
+
+    // The book of every chapter without a book field.
+    public static ResourceLocation defaultBook(Set<ResourceLocation> books) {
+        return Collections.min(books);
     }
 
     public int size() {
