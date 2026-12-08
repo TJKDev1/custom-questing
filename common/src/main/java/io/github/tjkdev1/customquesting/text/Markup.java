@@ -177,8 +177,7 @@ public final class Markup {
             add(delimiter);
             int opener = canClose ? innermostOpener(bold) : -1;
             if (opener >= 0 && opener == openers.size() - 2 && openers.get(opener).run == openers.getLast().run) {
-                // Three opening stars opened both kinds at once, so either can be the inner one: swap them to close the
-                // top.
+                // Three opening stars opened both kinds at once, so either can be inner: swap them to close the top.
                 openers.get(opener).bold = !bold;
                 openers.getLast().bold = bold;
                 opener++;

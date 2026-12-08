@@ -70,15 +70,15 @@ public record MarkupLayout(List<Piece> pieces, int height) {
             boolean previousIsListItem = false;
             for (int i = 0; i < blocks.size(); i++) {
                 Block block = blocks.get(i);
-                boolean isListItem = !(block instanceof Block.Paragraph);
-                if (i > 0 && !(previousIsListItem && isListItem)) {
-                    top += TextArea.LINE_HEIGHT;
-                }
                 String marker = switch (block) {
                     case Block.Paragraph paragraph -> "";
                     case Block.Bullet bullet -> BULLET;
                     case Block.Numbered numbered -> numbered.number() + ". ";
                 };
+                boolean isListItem = !marker.isEmpty();
+                if (i > 0 && !(previousIsListItem && isListItem)) {
+                    top += TextLayout.LINE_HEIGHT;
+                }
                 block(marker, block.runs());
                 previousIsListItem = isListItem;
             }
@@ -186,13 +186,13 @@ public record MarkupLayout(List<Piece> pieces, int height) {
         }
 
         private void line(int start, int end, float indent, String marker) {
-            int height = TextArea.LINE_HEIGHT;
+            int height = TextLayout.LINE_HEIGHT;
             for (int i = start; i < end; i++) {
                 if (atoms.get(i) instanceof Box box) {
                     height = Math.max(height, box.height());
                 }
             }
-            int textY = top + (height - TextArea.LINE_HEIGHT) / 2;
+            int textY = top + (height - TextLayout.LINE_HEIGHT) / 2;
             if (!marker.isEmpty()) {
                 pieces.add(new Text(marker, 0, textY, false, false));
             }

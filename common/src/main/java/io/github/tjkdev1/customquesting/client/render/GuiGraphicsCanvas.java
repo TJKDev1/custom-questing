@@ -154,10 +154,9 @@ final class GuiGraphicsCanvas implements QuestCanvas {
     }
 
     // A quad halfWidth either side of the line and past each end, in the vertex order of GuiGraphics.fill. It's moved
-    // half a screen pixel right and down: centred on whole coordinates, a horizontal or vertical quad's edges would
-    // fall
-    // on pixel centres and its pixels would depend on float rounding. Moved, it covers the pixels from one point to the
-    // other edge to edge, including both end pixels, as fill(x, y, x2 + 1, y + 1) does at GUI scale 1.
+    // half a screen pixel right and down. Centred on whole coordinates, a horizontal or vertical quad's edges would
+    // fall on pixel centres and its pixels would depend on float rounding. Moved, it covers the pixels from one point
+    // to the other edge to edge, including both end pixels, as fill(x, y, x2 + 1, y + 1) does at GUI scale 1.
     static void addLine(
             VertexConsumer buffer,
             PoseStack.Pose pose,

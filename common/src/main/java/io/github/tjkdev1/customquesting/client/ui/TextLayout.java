@@ -8,6 +8,9 @@ import it.unimi.dsi.fastutil.ints.IntArrayList;
 // belongs to neither line. Unlike vanilla, '§' is an ordinary character here, and text ending in '\n' gets an empty
 // last line for the caret.
 public final class TextLayout {
+    // Font.lineHeight, which is the same for every font Minecraft ships.
+    static final int LINE_HEIGHT = 9;
+
     private final GlyphAdvances widths;
     private final IntArrayList starts = new IntArrayList();
     private final IntArrayList ends = new IntArrayList();

@@ -9,8 +9,6 @@ import net.minecraft.util.StringUtil;
 // A multi-line plain text field that wraps words and draws only its visible lines. Shortcuts use Ctrl, or Cmd on
 // macOS, as vanilla's do.
 public final class TextArea {
-    // Font.lineHeight, which is the same for every font Minecraft ships.
-    static final int LINE_HEIGHT = 9;
     private static final int PADDING = 4;
     private static final int PANEL_COLOR = 0xC0101418;
     private static final int TEXT_COLOR = 0xFFE0E0E0;
@@ -90,8 +88,8 @@ public final class TextArea {
         canvas.fill(left, top, right, bottom, PANEL_COLOR);
         canvas.pushScissor(left, top, right - Scrollbar.WIDTH, bottom);
         int offset = scroller.offset();
-        int first = Math.max(0, (offset - PADDING) / LINE_HEIGHT);
-        int end = Math.min(layout.lineCount(), Math.ceilDiv(offset + bottom - top - PADDING, LINE_HEIGHT));
+        int first = Math.max(0, (offset - PADDING) / TextLayout.LINE_HEIGHT);
+        int end = Math.min(layout.lineCount(), Math.ceilDiv(offset + bottom - top - PADDING, TextLayout.LINE_HEIGHT));
         for (int line = first; line < end; line++) {
             int y = lineY(line);
             renderSelection(canvas, layout, line, y);
@@ -100,7 +98,7 @@ public final class TextArea {
         if (focused && (nowMillis - blinkStart) / BLINK_MILLIS % 2 == 0) {
             int x = textLeft() + (int) layout.x(text.caret());
             int y = lineY(layout.lineOf(text.caret()));
-            canvas.fill(x, y - 1, x + 1, y + LINE_HEIGHT, CARET_COLOR);
+            canvas.fill(x, y - 1, x + 1, y + TextLayout.LINE_HEIGHT, CARET_COLOR);
         }
         canvas.popScissor();
         scrollbar.render(canvas);
@@ -228,14 +226,18 @@ public final class TextArea {
         if (!contains(mouseX, mouseY)) {
             return false;
         }
-        scroller.scrollBy((int) Math.round(-amount * LINES_PER_WHEEL_STEP * LINE_HEIGHT));
+        scroller.scrollBy((int) Math.round(-amount * LINES_PER_WHEEL_STEP * TextLayout.LINE_HEIGHT));
         return true;
     }
 
     private void runShortcut(int key, boolean shift) {
         switch (key) {
             case InputConstants.KEY_A -> text.selectAll();
-            case InputConstants.KEY_C -> copy();
+            case InputConstants.KEY_C -> {
+                if (text.hasSelection()) {
+                    clipboard.set(text.selectedText());
+                }
+            }
             case InputConstants.KEY_X -> {
                 if (text.hasSelection()) {
                     clipboard.set(text.selectedText());
@@ -255,12 +257,6 @@ public final class TextArea {
         }
     }
 
-    private void copy() {
-        if (text.hasSelection()) {
-            clipboard.set(text.selectedText());
-        }
-    }
-
     private void renderSelection(QuestCanvas canvas, TextLayout layout, int line, int y) {
         int start = layout.lineStart(line);
         int end = layout.lineEnd(line);
@@ -277,33 +273,33 @@ public final class TextArea {
             x1 += SELECTED_BREAK_WIDTH;
         }
         if (x1 > x0) {
-            canvas.fill(x0, y, x1, y + LINE_HEIGHT, SELECTION_COLOR);
+            canvas.fill(x0, y, x1, y + TextLayout.LINE_HEIGHT, SELECTION_COLOR);
         }
     }
 
     private void afterInput() {
         restartBlink = true;
         updateScroll();
-        int caretTop = PADDING + text.layout().lineOf(text.caret()) * LINE_HEIGHT;
-        scroller.reveal(caretTop - PADDING, caretTop + LINE_HEIGHT + PADDING);
+        int caretTop = PADDING + text.layout().lineOf(text.caret()) * TextLayout.LINE_HEIGHT;
+        scroller.reveal(caretTop - PADDING, caretTop + TextLayout.LINE_HEIGHT + PADDING);
     }
 
     private void updateScroll() {
-        scroller.resize(bottom - top, text.layout().lineCount() * LINE_HEIGHT + 2 * PADDING);
+        scroller.resize(bottom - top, text.layout().lineCount() * TextLayout.LINE_HEIGHT + 2 * PADDING);
     }
 
     private int indexAt(double mouseX, double mouseY) {
-        int line = Math.floorDiv((int) Math.floor(mouseY) - top - PADDING + scroller.offset(), LINE_HEIGHT);
+        int line = Math.floorDiv((int) Math.floor(mouseY) - top - PADDING + scroller.offset(), TextLayout.LINE_HEIGHT);
         int clamped = Math.clamp(line, 0, text.layout().lineCount() - 1);
         return text.layout().indexAt(clamped, (float) (mouseX - textLeft()));
     }
 
     private int visibleLines() {
-        return Math.max(1, (bottom - top - 2 * PADDING) / LINE_HEIGHT);
+        return Math.max(1, (bottom - top - 2 * PADDING) / TextLayout.LINE_HEIGHT);
     }
 
     private int lineY(int line) {
-        return top + PADDING + line * LINE_HEIGHT - scroller.offset();
+        return top + PADDING + line * TextLayout.LINE_HEIGHT - scroller.offset();
     }
 
     private int textLeft() {
