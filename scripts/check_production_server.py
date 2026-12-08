@@ -268,9 +268,9 @@ def configure(work: Path, jar: Path, port: int) -> None:
         "generate-structures=false\nspawn-protection=0\n")
     (work / "mods").mkdir(exist_ok=True)
     shutil.copy(jar, work / "mods" / jar.name)
-    for file, json in ((CHAPTER_FILE, '{"format": 1, "title": "Check"}'), (QUEST_FILE, '{"title": "Check 1"}')):
+    for file, text in ((CHAPTER_FILE, '{"format": 1, "title": "Check"}'), (QUEST_FILE, '{"title": "Check 1"}')):
         (work / file).parent.mkdir(parents=True)
-        (work / file).write_text(json)
+        (work / file).write_text(text)
 
 
 def check(loader: str, jar: Path, work: Path, java: str) -> None:
