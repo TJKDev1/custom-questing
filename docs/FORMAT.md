@@ -22,7 +22,7 @@ One quest per file, so two authors editing different quests never produce a merg
 
 ## Item filters
 
-Tasks and rewards match items with our own filter, defined in the schema so the web editor can validate it and build forms for it:
+Tasks match items with our own filter, defined in the schema so the web editor can validate it and build forms for it:
 
 | Field | Matches |
 |---|---|
