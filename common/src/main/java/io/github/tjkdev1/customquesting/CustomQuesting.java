@@ -1,5 +1,6 @@
 package io.github.tjkdev1.customquesting;
 
+import io.github.tjkdev1.customquesting.compat.Integrations;
 import io.github.tjkdev1.customquesting.platform.Platform;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,6 +13,10 @@ public final class CustomQuesting {
     private CustomQuesting() {}
 
     public static void init() {
-        LOGGER.info("Custom Questing loaded on {}", Platform.CURRENT.loaderName());
+        Platform platform = Platform.CURRENT;
+        LOGGER.info(
+                "Custom Questing loaded on {} with integrations for {}",
+                platform.loaderName(),
+                Integrations.load(platform.modVersions(), platform::compareVersions));
     }
 }

@@ -8,3 +8,7 @@ pluginManagement {
 rootProject.name = "custom-questing"
 
 include("common", "common-exp", "neoforge", "fabric")
+
+// Each mod integration is its own project in compat/<modid>/; see docs/DESIGN.md#mod-integrations.
+include("compat-examplemod")
+project(":compat-examplemod").projectDir = file("compat/examplemod")

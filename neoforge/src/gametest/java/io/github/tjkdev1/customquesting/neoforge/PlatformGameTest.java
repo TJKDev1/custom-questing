@@ -25,6 +25,18 @@ public final class PlatformGameTest {
     }
 
     @GameTest(template = "empty")
+    public static void modVersionsHaveMinecraft(GameTestHelper helper) {
+        helper.assertValueEqual(Platform.CURRENT.modVersions().get("minecraft"), "1.21.1", "Minecraft's mod version");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void versionsCompareByNumber(GameTestHelper helper) {
+        helper.assertTrue(Platform.CURRENT.compareVersions("1.9", "1.10") < 0, "1.9 should come before 1.10");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void failedTaskDoesNotStopLaterSavedDataWrites(GameTestHelper helper) {
         AtomicBoolean laterWriteRan = new AtomicBoolean();
         Platform.CURRENT.runAfterSavedDataWrites(() -> {
