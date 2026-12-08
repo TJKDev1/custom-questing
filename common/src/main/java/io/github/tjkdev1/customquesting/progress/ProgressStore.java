@@ -11,7 +11,9 @@ import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
+import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -23,6 +25,8 @@ import java.util.UUID;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -154,14 +158,31 @@ public final class ProgressStore extends SavedData {
         super.save(file, registries);
     }
 
+    // Vanilla, which Fabric runs, writes the file in place, so a failed write can leave it cut short. Only a file that
+    // reads as NBT is copied, and the copy goes to a synced temporary file that then replaces the backup in one move,
+    // so
+    // the backup always holds a whole earlier save. Nothing is thrown: on NeoForge it would stop the IO worker's chain.
     static void backUp(Path file) {
         if (!Files.exists(file)) {
             return;
         }
+        Path backup = backupFile(file);
         try {
-            Files.copy(file, backupFile(file), StandardCopyOption.REPLACE_EXISTING);
-        } catch (IOException e) {
-            LOGGER.error("Couldn't copy {} to {}; saving quest progress without a backup", file, backupFile(file), e);
+            byte[] bytes = Files.readAllBytes(file);
+            NbtIo.readCompressed(new ByteArrayInputStream(bytes), NbtAccounter.unlimitedHeap());
+            Path temporary =
+                    Files.createTempFile(file.getParent(), backup.getFileName().toString(), ".tmp");
+            try {
+                try (FileOutputStream out = new FileOutputStream(temporary.toFile())) {
+                    out.write(bytes);
+                    out.getFD().sync();
+                }
+                Files.move(temporary, backup, StandardCopyOption.ATOMIC_MOVE);
+            } finally {
+                Files.deleteIfExists(temporary);
+            }
+        } catch (IOException | RuntimeException e) {
+            LOGGER.error("Couldn't back up {} to {}; the previous backup is kept", file, backup, e);
         }
     }
 

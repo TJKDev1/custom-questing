@@ -14,8 +14,11 @@ import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
 import net.neoforged.neoforge.server.permission.handler.DefaultPermissionHandler;
 import net.neoforged.neoforge.server.permission.nodes.PermissionNode;
 import net.neoforged.neoforge.server.permission.nodes.PermissionTypes;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public final class NeoForgePlatform implements Platform {
+    private static final Logger LOGGER = LoggerFactory.getLogger(NeoForgePlatform.class);
     private static final Map<QuestPermission, PermissionNode<Boolean>> NODES = Arrays.stream(QuestPermission.values())
             .collect(Maps.toImmutableEnumMap(permission -> permission, NeoForgePlatform::createNode));
 
@@ -58,8 +61,15 @@ public final class NeoForgePlatform implements Platform {
                         player != null && permission.isGrantedByDefault(player.createCommandSourceStack()));
     }
 
+    // IOUtilities chains its tasks with thenRunAsync, so a task that throws would skip every SavedData write after it.
     @Override
     public void runAfterSavedDataWrites(Runnable task) {
-        IOUtilities.withIOWorker(task);
+        IOUtilities.withIOWorker(() -> {
+            try {
+                task.run();
+            } catch (RuntimeException e) {
+                LOGGER.error("A task queued after the SavedData writes failed", e);
+            }
+        });
     }
 }

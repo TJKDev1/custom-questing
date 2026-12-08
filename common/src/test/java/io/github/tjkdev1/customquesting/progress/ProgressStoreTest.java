@@ -1,5 +1,6 @@
 package io.github.tjkdev1.customquesting.progress;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
@@ -7,13 +8,18 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Arrays;
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Stream;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.TagParser;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
@@ -268,12 +274,43 @@ class ProgressStoreTest {
         Path file = folder.resolve(ProgressStore.NAME + ".dat");
         Path backup = folder.resolve(ProgressStore.NAME + ".dat.bak");
         Files.writeString(backup, "older save");
-        Files.writeString(file, "last save");
+        byte[] lastSave = compressedSave("last");
+        Files.write(file, lastSave);
 
         ProgressStore.backUp(file);
 
-        assertEquals("last save", Files.readString(backup));
-        assertEquals("last save", Files.readString(file));
+        assertArrayEquals(lastSave, Files.readAllBytes(backup));
+        assertArrayEquals(lastSave, Files.readAllBytes(file));
+        assertEquals(List.of(file, backup), filesIn(folder));
+    }
+
+    @Test
+    void halfWrittenSaveKeepsThePreviousBackup(@TempDir Path folder) throws IOException {
+        Path file = folder.resolve(ProgressStore.NAME + ".dat");
+        Path backup = folder.resolve(ProgressStore.NAME + ".dat.bak");
+        Files.writeString(backup, "older save");
+        byte[] lastSave = compressedSave("last");
+        Files.write(file, Arrays.copyOf(lastSave, lastSave.length / 2));
+
+        ProgressStore.backUp(file);
+
+        assertEquals("older save", Files.readString(backup));
+        assertEquals(List.of(file, backup), filesIn(folder));
+    }
+
+    @Test
+    void failedBackupKeepsThePreviousBackup(@TempDir Path folder) throws IOException {
+        Path file = folder.resolve(ProgressStore.NAME + ".dat");
+        Path backup = folder.resolve(ProgressStore.NAME + ".dat.bak");
+        // A folder that isn't empty can't be replaced by a move, so the move fails after the copy is written.
+        Path olderSave = Files.createDirectories(backup).resolve("older save");
+        Files.writeString(olderSave, "older save");
+        Files.write(file, compressedSave("last"));
+
+        ProgressStore.backUp(file);
+
+        assertEquals("older save", Files.readString(olderSave));
+        assertEquals(List.of(file, backup), filesIn(folder));
     }
 
     @Test
@@ -281,6 +318,20 @@ class ProgressStoreTest {
         ProgressStore.backUp(folder.resolve(ProgressStore.NAME + ".dat"));
 
         assertFalse(Files.exists(folder.resolve(ProgressStore.NAME + ".dat.bak")));
+    }
+
+    private static byte[] compressedSave(String value) throws IOException {
+        CompoundTag tag = new CompoundTag();
+        tag.putString("save", value);
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        NbtIo.writeCompressed(tag, bytes);
+        return bytes.toByteArray();
+    }
+
+    private static List<Path> filesIn(Path folder) throws IOException {
+        try (Stream<Path> files = Files.list(folder)) {
+            return files.sorted().toList();
+        }
     }
 
     private static void assertMessageStartsWith(String prefix, Exception error) {
