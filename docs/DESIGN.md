@@ -207,6 +207,45 @@ All screens are built on our own UI toolkit in `common/.../client/ui/`: layout, 
 
 Chapters are listed on the left. The quest map pans and zooms. Selecting a quest opens a detail panel on the right instead of a modal, so the map stays visible. Search covers titles, descriptions and item names across all chapters the player can see.
 
+### Toolkit cost
+
+The toolkit spike (#9) built these parts, in lines of Java:
+
+| Part | Code | Tests | What took the work |
+|---|---|---|---|
+| Drawing: `QuestCanvas`, `GuiGraphicsCanvas`, `CanvasScreen` | 313 | 256 | Lines exactly one screen pixel wide at every GUI scale. Nine-slice with a border set by the theme, which `GuiGraphics` can't do |
+| Scrolling: `Scroller`, `Scrollbar`, `ScrollList` | 220 | 279 | Little. 10,000 and 1,000,000 rows give the same number of draw calls |
+| Plain text editing: `TextLayout`, `EditableText`, `UndoHistory`, `TextArea`, clipboard and glyph widths | 841 | 1,013 | Line breaks that match vanilla's `StringSplitter`, carets that never split a surrogate pair, AltGr arriving as Ctrl+Alt on Windows, and selection across wrap points |
+| Quest text markup: the `text` parser and `MarkupLayout` | 713 | 351, and a 1,300-line fixture | Item chips and images that never break, lines as tall as their tallest piece |
+
+Tests run 0.5 to 1.3 times the code, not counting the fixture. Vanilla's `MultiLineEditBox` was rejected; [#152](https://github.com/TJKDev1/custom-questing/pull/152) lists why.
+
+Things the spike found that the rest of the toolkit has to handle:
+
+- **Every `fill` and `text` is a GPU draw.** `GuiGraphics` flushes after each one, about 4 to 5 µs per call on the reference machine. Lines already batch. The quest map's 2 ms budget for 1,000 nodes needs fills, text and sprites batched too.
+- **No inline IME composition.** Minecraft 1.21.1 ships LWJGL 3.3.3, built on GLFW 3.4, which has no preedit callback, so the toolkit can't show text while it's being composed. `TextArea` takes committed text through `charTyped` and joins surrogate pairs. Committed CJK text and emoji sent as window messages arrive that way on both loaders. No one has typed through a real non-Latin input method yet, and [#9](https://github.com/TJKDev1/custom-questing/issues/9) stays open for that check.
+- **Input routing is by hand.** `UiTestScreen` passes each event to each widget itself. Forms need focus, Tab order and a layout that places widgets, which the spike didn't build.
+
+The Stable 1.0 in-game editor still needs, by the sizes above:
+
+| Part | Estimate | Basis |
+|---|---|---|
+| Focus, Tab order and event routing | 200 lines | The routing `UiTestScreen` does by hand, made general |
+| Row and column layout for forms | 300 lines | Every bound in the spike is set by hand in `init` |
+| Single-line field, button, checkbox, number field | 400 lines | The single-line field is `EditableText` without wrapping |
+| Searchable list for items, registries and quests | 300 lines | `ScrollList` and a single-line field |
+| Batched fill, text and sprite drawing | 300 lines | The line batching in `GuiGraphicsCanvas` |
+
+That's about 1,500 lines of code and as many of tests, about three quarters of the spike's 2,087 lines of code. The quest map ([#119](https://github.com/TJKDev1/custom-questing/issues/119)) isn't counted here.
+
+**WYSIWYG editing in game is realistic as the experimental feature it is in [FEATURES.md](FEATURES.md), and not for Stable 1.0.** It costs about as much again as plain text editing, about 800 lines of code and 1,000 of tests, for these reasons:
+
+- `Block` and `Run` keep no source offsets. A caret in rendered text can't map back to the Markdown until the parser records where each run came from.
+- `TextArea` assumes one font, a fixed 9-pixel line, and one character per caret step. Caret placement, selection and hit testing need rewriting over `MarkupLayout`, where bold glyphs are wider, an item chip is 16 pixels, and lines vary in height.
+- Bold, italic and tags need buttons to toggle and insert them.
+
+`UndoHistory` and the `charTyped` path carry over as they are, if every WYSIWYG edit is an edit to the Markdown source.
+
 ### Default theme
 
 Modern and flat:
