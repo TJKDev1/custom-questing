@@ -1,6 +1,6 @@
 import unittest
 
-from dev_status import TITLE, alert_action, find_alert, issue_body, numbers, pr_state
+from dev_status import TITLE, alert_action, build_result, find_alert, issue_body, numbers, pr_state
 
 
 def issue(number: int, title: str = TITLE, login: str = "app/github-actions") -> dict:
@@ -35,6 +35,24 @@ class PrStateTest(unittest.TestCase):
         for alert, linked in ((None, []), (123456, []), (123456, [123456])):
             with self.subTest(alert=alert, linked=linked):
                 self.assertLessEqual(len(pr_state(alert, linked)[1]), 140)
+
+
+class BuildResultTest(unittest.TestCase):
+    def test_all_jobs_passing_is_green(self) -> None:
+        self.assertEqual(build_result(["success", "success"]), "success")
+
+    def test_each_job_failing_alone_is_red(self) -> None:
+        for results in (["failure", "success"], ["success", "failure"]):
+            with self.subTest(results=results):
+                self.assertEqual(build_result(results), "failure")
+
+    def test_failure_wins_over_a_cancelled_job(self) -> None:
+        self.assertEqual(build_result(["cancelled", "failure"]), "failure")
+
+    def test_cancelled_or_skipped_job_without_a_failure_changes_nothing(self) -> None:
+        for results in (["success", "cancelled"], ["skipped", "success"], []):
+            with self.subTest(results=results):
+                self.assertIsNone(alert_action(build_result(results), True, 12))
 
 
 class AlertActionTest(unittest.TestCase):

@@ -8,12 +8,12 @@ gets the `dev-build` commit status, which the dev ruleset requires. It fails whi
 PR that links the issue with a closing keyword, so the fix can merge.
 
 Usage:
-    dev_status.py alert RESULT SHA RUN_URL   after the build of a push to dev; sets the status of every open PR
-    dev_status.py gate NUMBER HEAD           when a PR into dev opens or changes; sets the status of its head
+    dev_status.py alert SHA RUN_URL RESULT...   after the build of a push to dev; sets the status of every open PR
+    dev_status.py gate NUMBER HEAD              when a PR into dev opens or changes; sets the status of its head
 
-RESULT is the build job's result. Results other than success and failure change nothing, and so does a build of
-a commit that is no longer the tip of dev, because the build of the tip reports instead. Needs gh, logged in
-through GH_TOKEN, and GITHUB_REPOSITORY.
+Each RESULT is the result of one required build job. The build fails if any of them failed and passes if all of
+them passed. Any other mix changes nothing, and so does a build of a commit that is no longer the tip of dev,
+because the build of the tip reports instead. Needs gh, logged in through GH_TOKEN, and GITHUB_REPOSITORY.
 """
 
 import json
@@ -38,6 +38,14 @@ def pr_state(alert: int | None, linked: list[int]) -> tuple[str, str]:
     if alert in linked:
         return "success", f"Links #{alert}, so it can merge while dev is red"
     return "failure", f"dev is red; merges wait until the PR that links #{alert} fixes it"
+
+
+def build_result(results: list[str]) -> str:
+    if "failure" in results:
+        return "failure"
+    if results and all(result == "success" for result in results):
+        return "success"
+    return "incomplete"
 
 
 def alert_action(result: str, is_tip: bool, alert: int | None) -> str | None:
@@ -78,7 +86,8 @@ def numbers(repo: str, references: list[dict]) -> list[int]:
             if f"{reference['repository']['owner']['login']}/{reference['repository']['name']}".lower() == repo.lower()]
 
 
-def alert(repo: str, result: str, sha: str, run_url: str) -> int:
+def alert(repo: str, sha: str, run_url: str, *results: str) -> int:
+    result = build_result(list(results))
     tip = gh("api", f"repos/{repo}/branches/dev", "--jq", ".commit.sha").strip()
     current = open_alert(repo)
     action = alert_action(result, sha == tip, current)
@@ -114,7 +123,7 @@ def gate(repo: str, number: str, head: str) -> int:
 def main() -> int:
     repo = os.environ["GITHUB_REPOSITORY"]
     if sys.argv[1] == "alert":
-        return alert(repo, *sys.argv[2:5])
+        return alert(repo, *sys.argv[2:])
     return gate(repo, *sys.argv[2:4])
 
 
