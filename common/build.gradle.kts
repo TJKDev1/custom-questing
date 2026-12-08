@@ -30,8 +30,9 @@ neoForge {
     addModdingDependenciesTo(sourceSets.test.get())
 }
 
-// The JSON schemas in format/schema/, which the web editor reads too, as test resources: theme.json.
-sourceSets.test { resources.srcDir(rootProject.file("format/schema")) }
+// Files the web editor reads too, as test resources: the JSON schemas in format/schema/ (theme.json) and the shared
+// fixtures in format/fixtures/ (layout/wrap.json).
+sourceSets.test { resources.srcDirs(rootProject.file("format/schema"), rootProject.file("format/fixtures")) }
 
 // The editor schema fragments, at the jar path COMPAT.md#editor-schema-fragments gives, with the defs.json they and
 // it refer to each other through.

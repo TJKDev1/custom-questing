@@ -1,0 +1,1866 @@
+{
+  "glyph_widths": {
+    "ranges": [
+      {
+        "first": 9,
+        "last": 10,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 13,
+        "last": 13,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 32,
+        "last": 32,
+        "advance": 4.0,
+        "bold_advance": 5.0
+      },
+      {
+        "first": 43,
+        "last": 43,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 44,
+        "last": 44,
+        "advance": 2.0,
+        "bold_advance": 3.0
+      },
+      {
+        "first": 45,
+        "last": 45,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 46,
+        "last": 46,
+        "advance": 2.0,
+        "bold_advance": 3.0
+      },
+      {
+        "first": 66,
+        "last": 69,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 76,
+        "last": 77,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 79,
+        "last": 85,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 87,
+        "last": 87,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 97,
+        "last": 101,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 102,
+        "last": 102,
+        "advance": 5.0,
+        "bold_advance": 6.0
+      },
+      {
+        "first": 103,
+        "last": 104,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 105,
+        "last": 105,
+        "advance": 2.0,
+        "bold_advance": 3.0
+      },
+      {
+        "first": 106,
+        "last": 106,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 107,
+        "last": 107,
+        "advance": 5.0,
+        "bold_advance": 6.0
+      },
+      {
+        "first": 108,
+        "last": 108,
+        "advance": 3.0,
+        "bold_advance": 4.0
+      },
+      {
+        "first": 109,
+        "last": 115,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 116,
+        "last": 116,
+        "advance": 4.0,
+        "bold_advance": 5.0
+      },
+      {
+        "first": 117,
+        "last": 122,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 160,
+        "last": 160,
+        "advance": 5.0,
+        "bold_advance": 5.5
+      },
+      {
+        "first": 167,
+        "last": 167,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 173,
+        "last": 173,
+        "advance": 4.0,
+        "bold_advance": 5.0
+      },
+      {
+        "first": 178,
+        "last": 178,
+        "advance": 5.0,
+        "bold_advance": 6.0
+      },
+      {
+        "first": 224,
+        "last": 224,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 231,
+        "last": 233,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 251,
+        "last": 251,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 769,
+        "last": 769,
+        "advance": 3.0,
+        "bold_advance": 3.5
+      },
+      {
+        "first": 776,
+        "last": 776,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 888,
+        "last": 889,
+        "advance": 8.0,
+        "bold_advance": 8.5
+      },
+      {
+        "first": 922,
+        "last": 922,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 941,
+        "last": 942,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 945,
+        "last": 945,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 948,
+        "last": 949,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 951,
+        "last": 951,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 953,
+        "last": 953,
+        "advance": 3.0,
+        "bold_advance": 4.0
+      },
+      {
+        "first": 954,
+        "last": 954,
+        "advance": 5.0,
+        "bold_advance": 6.0
+      },
+      {
+        "first": 955,
+        "last": 956,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 959,
+        "last": 959,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 961,
+        "last": 961,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 963,
+        "last": 963,
+        "advance": 7.0,
+        "bold_advance": 8.0
+      },
+      {
+        "first": 972,
+        "last": 972,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 1055,
+        "last": 1055,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 1072,
+        "last": 1072,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 1074,
+        "last": 1074,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 1077,
+        "last": 1077,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 1080,
+        "last": 1080,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 1082,
+        "last": 1082,
+        "advance": 5.0,
+        "bold_advance": 6.0
+      },
+      {
+        "first": 1084,
+        "last": 1090,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 1101,
+        "last": 1101,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 1489,
+        "last": 1489,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 1492,
+        "last": 1492,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 1493,
+        "last": 1493,
+        "advance": 2.0,
+        "bold_advance": 3.0
+      },
+      {
+        "first": 1494,
+        "last": 1494,
+        "advance": 4.0,
+        "bold_advance": 5.0
+      },
+      {
+        "first": 1495,
+        "last": 1495,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 1500,
+        "last": 1502,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 1503,
+        "last": 1503,
+        "advance": 2.0,
+        "bold_advance": 3.0
+      },
+      {
+        "first": 1506,
+        "last": 1506,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 1513,
+        "last": 1513,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 1575,
+        "last": 1575,
+        "advance": 1.0,
+        "bold_advance": 1.5
+      },
+      {
+        "first": 1576,
+        "last": 1576,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 1578,
+        "last": 1578,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 1581,
+        "last": 1582,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 1584,
+        "last": 1585,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 1593,
+        "last": 1593,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 1604,
+        "last": 1604,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 1605,
+        "last": 1605,
+        "advance": 3.0,
+        "bold_advance": 3.5
+      },
+      {
+        "first": 1607,
+        "last": 1607,
+        "advance": 3.0,
+        "bold_advance": 3.5
+      },
+      {
+        "first": 2325,
+        "last": 2325,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 2339,
+        "last": 2340,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 2342,
+        "last": 2342,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 2344,
+        "last": 2344,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 2346,
+        "last": 2346,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 2350,
+        "last": 2352,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 2359,
+        "last": 2360,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 2361,
+        "last": 2361,
+        "advance": 8.0,
+        "bold_advance": 8.5
+      },
+      {
+        "first": 2366,
+        "last": 2366,
+        "advance": 3.0,
+        "bold_advance": 3.5
+      },
+      {
+        "first": 2367,
+        "last": 2368,
+        "advance": 6.0,
+        "bold_advance": 6.5
+      },
+      {
+        "first": 2369,
+        "last": 2369,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 2375,
+        "last": 2376,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 2381,
+        "last": 2381,
+        "advance": 3.0,
+        "bold_advance": 3.5
+      },
+      {
+        "first": 3588,
+        "last": 3588,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 3591,
+        "last": 3591,
+        "advance": 3.0,
+        "bold_advance": 3.5
+      },
+      {
+        "first": 3594,
+        "last": 3594,
+        "advance": 3.0,
+        "bold_advance": 3.5
+      },
+      {
+        "first": 3607,
+        "last": 3607,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 3616,
+        "last": 3618,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 3619,
+        "last": 3619,
+        "advance": 3.0,
+        "bold_advance": 3.5
+      },
+      {
+        "first": 3623,
+        "last": 3623,
+        "advance": 3.0,
+        "bold_advance": 3.5
+      },
+      {
+        "first": 3625,
+        "last": 3625,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 3627,
+        "last": 3627,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 3629,
+        "last": 3629,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 3632,
+        "last": 3632,
+        "advance": 3.0,
+        "bold_advance": 3.5
+      },
+      {
+        "first": 3634,
+        "last": 3634,
+        "advance": 3.0,
+        "bold_advance": 3.5
+      },
+      {
+        "first": 3635,
+        "last": 3635,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 3637,
+        "last": 3637,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 3652,
+        "last": 3652,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 3656,
+        "last": 3656,
+        "advance": 1.0,
+        "bold_advance": 1.5
+      },
+      {
+        "first": 8203,
+        "last": 8203,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 8204,
+        "last": 8204,
+        "advance": 0.0,
+        "bold_advance": 1.0
+      },
+      {
+        "first": 8205,
+        "last": 8205,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 8490,
+        "last": 8490,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 8721,
+        "last": 8721,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 8730,
+        "last": 8730,
+        "advance": 7.0,
+        "bold_advance": 8.0
+      },
+      {
+        "first": 8734,
+        "last": 8734,
+        "advance": 8.0,
+        "bold_advance": 9.0
+      },
+      {
+        "first": 8747,
+        "last": 8747,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 8776,
+        "last": 8776,
+        "advance": 7.0,
+        "bold_advance": 8.0
+      },
+      {
+        "first": 8800,
+        "last": 8800,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 9472,
+        "last": 9472,
+        "advance": 9.0,
+        "bold_advance": 10.0
+      },
+      {
+        "first": 9474,
+        "last": 9474,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 9484,
+        "last": 9484,
+        "advance": 9.0,
+        "bold_advance": 10.0
+      },
+      {
+        "first": 9488,
+        "last": 9488,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 9492,
+        "last": 9492,
+        "advance": 9.0,
+        "bold_advance": 10.0
+      },
+      {
+        "first": 9496,
+        "last": 9496,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      },
+      {
+        "first": 10084,
+        "last": 10084,
+        "advance": 8.0,
+        "bold_advance": 9.0
+      },
+      {
+        "first": 12288,
+        "last": 12290,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 12300,
+        "last": 12301,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 12371,
+        "last": 12371,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 12373,
+        "last": 12373,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 12375,
+        "last": 12375,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 12377,
+        "last": 12377,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 12385,
+        "last": 12385,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 12391,
+        "last": 12391,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 12394,
+        "last": 12395,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 12398,
+        "last": 12399,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 12414,
+        "last": 12414,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 12426,
+        "last": 12426,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 12428,
+        "last": 12428,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 12435,
+        "last": 12435,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 12461,
+        "last": 12461,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 12473,
+        "last": 12473,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 12486,
+        "last": 12486,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 12488,
+        "last": 12488,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 19968,
+        "last": 19968,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 19990,
+        "last": 19990,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 20010,
+        "last": 20010,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 20013,
+        "last": 20013,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 20110,
+        "last": 20110,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 21477,
+        "last": 21477,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 23376,
+        "last": 23376,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 24456,
+        "last": 24456,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 25240,
+        "last": 25240,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 25442,
+        "last": 25442,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 25991,
+        "last": 25991,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 26085,
+        "last": 26085,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 26159,
+        "last": 26159,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 26412,
+        "last": 26412,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 27979,
+        "last": 27979,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 29992,
+        "last": 29992,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 30028,
+        "last": 30028,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 30333,
+        "last": 30333,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 30340,
+        "last": 30340,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 31354,
+        "last": 31354,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 34892,
+        "last": 34892,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 35486,
+        "last": 35486,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 35797,
+        "last": 35797,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 36820,
+        "last": 36820,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 36825,
+        "last": 36825,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 38271,
+        "last": 38271,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 44032,
+        "last": 44032,
+        "advance": 8.0,
+        "bold_advance": 8.5
+      },
+      {
+        "first": 44397,
+        "last": 44397,
+        "advance": 8.0,
+        "bold_advance": 8.5
+      },
+      {
+        "first": 44592,
+        "last": 44592,
+        "advance": 8.0,
+        "bold_advance": 8.5
+      },
+      {
+        "first": 45768,
+        "last": 45768,
+        "advance": 8.0,
+        "bold_advance": 8.5
+      },
+      {
+        "first": 45796,
+        "last": 45796,
+        "advance": 8.0,
+        "bold_advance": 8.5
+      },
+      {
+        "first": 46916,
+        "last": 46916,
+        "advance": 8.0,
+        "bold_advance": 8.5
+      },
+      {
+        "first": 47928,
+        "last": 47928,
+        "advance": 8.0,
+        "bold_advance": 8.5
+      },
+      {
+        "first": 49845,
+        "last": 49845,
+        "advance": 8.0,
+        "bold_advance": 8.5
+      },
+      {
+        "first": 50416,
+        "last": 50416,
+        "advance": 8.0,
+        "bold_advance": 8.5
+      },
+      {
+        "first": 50612,
+        "last": 50612,
+        "advance": 8.0,
+        "bold_advance": 8.5
+      },
+      {
+        "first": 51008,
+        "last": 51008,
+        "advance": 8.0,
+        "bold_advance": 8.5
+      },
+      {
+        "first": 51080,
+        "last": 51080,
+        "advance": 8.0,
+        "bold_advance": 8.5
+      },
+      {
+        "first": 51109,
+        "last": 51109,
+        "advance": 8.0,
+        "bold_advance": 8.5
+      },
+      {
+        "first": 54620,
+        "last": 54620,
+        "advance": 8.0,
+        "bold_advance": 8.5
+      },
+      {
+        "first": 65039,
+        "last": 65039,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 127471,
+        "last": 127471,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 127477,
+        "last": 127477,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 127480,
+        "last": 127480,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 127482,
+        "last": 127482,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 127881,
+        "last": 127881,
+        "advance": 7.0,
+        "bold_advance": 7.5
+      },
+      {
+        "first": 128102,
+        "last": 128105,
+        "advance": 4.0,
+        "bold_advance": 4.5
+      },
+      {
+        "first": 128512,
+        "last": 128513,
+        "advance": 8.0,
+        "bold_advance": 8.5
+      },
+      {
+        "first": 128515,
+        "last": 128518,
+        "advance": 8.0,
+        "bold_advance": 8.5
+      },
+      {
+        "first": 131072,
+        "last": 131075,
+        "advance": 8.0,
+        "bold_advance": 8.5
+      },
+      {
+        "first": 917505,
+        "last": 917505,
+        "advance": 9.0,
+        "bold_advance": 9.5
+      },
+      {
+        "first": 1114109,
+        "last": 1114109,
+        "advance": 6.0,
+        "bold_advance": 7.0
+      }
+    ]
+  },
+  "cases": [
+    {
+      "name": "empty",
+      "text": "",
+      "width": 100,
+      "lines": []
+    },
+    {
+      "name": "one-word",
+      "text": "Quest",
+      "width": 100,
+      "lines": [
+        "Quest"
+      ]
+    },
+    {
+      "name": "two-words-fit",
+      "text": "Mine iron",
+      "width": 100,
+      "lines": [
+        "Mine iron"
+      ]
+    },
+    {
+      "name": "break-at-spaces",
+      "text": "The quick brown fox jumps over the lazy dog",
+      "width": 60,
+      "lines": [
+        "The quick",
+        "brown fox",
+        "jumps over",
+        "the lazy",
+        "dog"
+      ]
+    },
+    {
+      "name": "exact-fit",
+      "text": "Collect ten logs",
+      "width": 79,
+      "lines": [
+        "Collect ten logs"
+      ]
+    },
+    {
+      "name": "one-pixel-short",
+      "text": "Collect ten logs",
+      "width": 78,
+      "lines": [
+        "Collect ten",
+        "logs"
+      ]
+    },
+    {
+      "name": "exact-fit-then-space",
+      "text": "Collect ten logs and stone",
+      "width": 79,
+      "lines": [
+        "Collect ten logs",
+        "and stone"
+      ]
+    },
+    {
+      "name": "long-word-forced",
+      "text": "Supercalifragilisticexpialidocious",
+      "width": 50,
+      "lines": [
+        "Supercali",
+        "fragilistic",
+        "expialidoc",
+        "ious"
+      ]
+    },
+    {
+      "name": "long-word-between-short",
+      "text": "a Supercalifragilisticexpialidocious b",
+      "width": 50,
+      "lines": [
+        "a",
+        "Supercali",
+        "fragilistic",
+        "expialidoc",
+        "ious b"
+      ]
+    },
+    {
+      "name": "double-spaces",
+      "text": "one  two   three",
+      "width": 30,
+      "lines": [
+        "one ",
+        "two  ",
+        "three"
+      ]
+    },
+    {
+      "name": "leading-spaces",
+      "text": "   indented text here",
+      "width": 40,
+      "lines": [
+        "  ",
+        "indente",
+        "d text",
+        "here"
+      ]
+    },
+    {
+      "name": "trailing-spaces",
+      "text": "trailing   ",
+      "width": 30,
+      "lines": [
+        "trailin",
+        "g   "
+      ]
+    },
+    {
+      "name": "only-spaces",
+      "text": "          ",
+      "width": 10,
+      "lines": [
+        "  ",
+        "  ",
+        "  ",
+        " "
+      ]
+    },
+    {
+      "name": "space-run-wider-than-line",
+      "text": "a                    b",
+      "width": 20,
+      "lines": [
+        "a   ",
+        "     ",
+        "     ",
+        "   ",
+        "b"
+      ]
+    },
+    {
+      "name": "newline",
+      "text": "first\nsecond",
+      "width": 100,
+      "lines": [
+        "first",
+        "second"
+      ]
+    },
+    {
+      "name": "double-newline",
+      "text": "a\n\nb",
+      "width": 100,
+      "lines": [
+        "a",
+        "",
+        "b"
+      ]
+    },
+    {
+      "name": "trailing-newline",
+      "text": "end\n",
+      "width": 100,
+      "lines": [
+        "end",
+        ""
+      ]
+    },
+    {
+      "name": "only-newline",
+      "text": "\n",
+      "width": 100,
+      "lines": [
+        "",
+        ""
+      ]
+    },
+    {
+      "name": "space-before-newline",
+      "text": "word \nnext",
+      "width": 100,
+      "lines": [
+        "word ",
+        "next"
+      ]
+    },
+    {
+      "name": "newline-after-full-line",
+      "text": "Collect ten logs\nnext",
+      "width": 79,
+      "lines": [
+        "Collect ten logs",
+        "next"
+      ]
+    },
+    {
+      "name": "crlf",
+      "text": "line one\r\nline two",
+      "width": 100,
+      "lines": [
+        "line one\r",
+        "line two"
+      ]
+    },
+    {
+      "name": "tab",
+      "text": "tab\there and\tthere",
+      "width": 30,
+      "lines": [
+        "tab\t",
+        "here",
+        "and\t",
+        "there"
+      ]
+    },
+    {
+      "name": "width-zero",
+      "text": "abc",
+      "width": 0,
+      "lines": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "name": "width-one",
+      "text": "a b",
+      "width": 1,
+      "lines": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "name": "negative-width",
+      "text": "ab",
+      "width": -5,
+      "lines": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "name": "wide-char-at-width-one",
+      "text": "W",
+      "width": 1,
+      "lines": [
+        "W"
+      ]
+    },
+    {
+      "name": "bold-wraps-sooner",
+      "text": "§lCollect ten logs",
+      "width": 79,
+      "lines": [
+        "§lCollect ten",
+        "logs"
+      ]
+    },
+    {
+      "name": "bold-then-reset",
+      "text": "plain §lbold words§r plain again",
+      "width": 50,
+      "lines": [
+        "plain",
+        "§lbold",
+        "words§r",
+        "plain",
+        "again"
+      ]
+    },
+    {
+      "name": "color-clears-bold",
+      "text": "§lbold §cred is not bold any more",
+      "width": 40,
+      "lines": [
+        "§lbold",
+        "§cred is",
+        "not",
+        "bold",
+        "any",
+        "more"
+      ]
+    },
+    {
+      "name": "uppercase-code",
+      "text": "§LBOLD UPPER CODE",
+      "width": 40,
+      "lines": [
+        "§LBOLD",
+        "UPPER",
+        "CODE"
+      ]
+    },
+    {
+      "name": "unknown-code",
+      "text": "§zunknown code skipped",
+      "width": 40,
+      "lines": [
+        "§zunknow",
+        "n code",
+        "skipped"
+      ]
+    },
+    {
+      "name": "trailing-section-sign",
+      "text": "ends with §",
+      "width": 100,
+      "lines": [
+        "ends with §"
+      ]
+    },
+    {
+      "name": "section-sign-eats-space",
+      "text": "two§ words joined",
+      "width": 30,
+      "lines": [
+        "two§ wo",
+        "rds",
+        "joine",
+        "d"
+      ]
+    },
+    {
+      "name": "bold-carries-to-next-line",
+      "text": "§lbold text keeps going on the next line",
+      "width": 40,
+      "lines": [
+        "§lbold",
+        "text",
+        "keeps",
+        "going",
+        "on the",
+        "next",
+        "line"
+      ]
+    },
+    {
+      "name": "codes-only",
+      "text": "§l§r§a",
+      "width": 10,
+      "lines": [
+        "§l§r§a"
+      ]
+    },
+    {
+      "name": "kelvin-sign-is-a-format-code",
+      "text": "§Kab cd ef",
+      "width": 20,
+      "lines": [
+        "§Kab",
+        "cd",
+        "ef"
+      ]
+    },
+    {
+      "name": "section-sign-eats-newline",
+      "text": "ab§\ncd ef",
+      "width": 20,
+      "lines": [
+        "ab§\nc",
+        "d",
+        "ef"
+      ]
+    },
+    {
+      "name": "reset-mid-line",
+      "text": "§lbold§r and plain words",
+      "width": 40,
+      "lines": [
+        "§lbold§r",
+        "and",
+        "plain",
+        "words"
+      ]
+    },
+    {
+      "name": "obfuscated",
+      "text": "§kobfuscated text keeps its width",
+      "width": 40,
+      "lines": [
+        "§kobfusc",
+        "ated",
+        "text",
+        "keeps",
+        "its width"
+      ]
+    },
+    {
+      "name": "italic-underline",
+      "text": "§o§nitalic and underlined text",
+      "width": 40,
+      "lines": [
+        "§o§nitalic",
+        "and",
+        "underli",
+        "ned",
+        "text"
+      ]
+    },
+    {
+      "name": "japanese",
+      "text": "日本語のテキストは空白なしで折り返されます",
+      "width": 50,
+      "lines": [
+        "日本語のテ",
+        "キストは空",
+        "白なしで折",
+        "り返されま",
+        "す"
+      ]
+    },
+    {
+      "name": "chinese",
+      "text": "这是一个很长的中文句子用于测试换行",
+      "width": 60,
+      "lines": [
+        "这是一个很长",
+        "的中文句子用",
+        "于测试换行"
+      ]
+    },
+    {
+      "name": "korean",
+      "text": "한국어 문장은 띄어쓰기가 있습니다",
+      "width": 50,
+      "lines": [
+        "한국어",
+        "문장은",
+        "띄어쓰기가",
+        "있습니다"
+      ]
+    },
+    {
+      "name": "cjk-and-latin",
+      "text": "Minecraft 日本語 mixed テキスト text",
+      "width": 50,
+      "lines": [
+        "Minecraft",
+        "日本語",
+        "mixed",
+        "テキスト",
+        "text"
+      ]
+    },
+    {
+      "name": "cjk-punctuation",
+      "text": "「こんにちは」、世界。",
+      "width": 40,
+      "lines": [
+        "「こんに",
+        "ちは」、",
+        "世界。"
+      ]
+    },
+    {
+      "name": "ideographic-space",
+      "text": "日本　語　テキスト",
+      "width": 30,
+      "lines": [
+        "日本　",
+        "語　テ",
+        "キスト"
+      ]
+    },
+    {
+      "name": "bold-cjk",
+      "text": "§l日本語のテキスト",
+      "width": 30,
+      "lines": [
+        "§l日本語",
+        "のテキ",
+        "スト"
+      ]
+    },
+    {
+      "name": "cjk-extension-b",
+      "text": "𠀀𠀁𠀂𠀃",
+      "width": 20,
+      "lines": [
+        "𠀀𠀁",
+        "𠀂𠀃"
+      ]
+    },
+    {
+      "name": "emoji",
+      "text": "Quest complete 🎉 well done",
+      "width": 60,
+      "lines": [
+        "Quest",
+        "complete 🎉",
+        "well done"
+      ]
+    },
+    {
+      "name": "emoji-only",
+      "text": "😀😃😄😁😆😅",
+      "width": 20,
+      "lines": [
+        "😀😃",
+        "😄😁",
+        "😆😅"
+      ]
+    },
+    {
+      "name": "emoji-zwj-family",
+      "text": "👨‍👩‍👧‍👦 family",
+      "width": 20,
+      "lines": [
+        "👨‍👩",
+        "‍👧",
+        "‍👦",
+        "fami",
+        "ly"
+      ]
+    },
+    {
+      "name": "emoji-variation-selector",
+      "text": "❤️ heart",
+      "width": 20,
+      "lines": [
+        "❤️",
+        "hea",
+        "rt"
+      ]
+    },
+    {
+      "name": "emoji-flags",
+      "text": "🇯🇵🇺🇸",
+      "width": 10,
+      "lines": [
+        "🇯",
+        "🇵",
+        "🇺",
+        "🇸"
+      ]
+    },
+    {
+      "name": "accented-latin",
+      "text": "Café crème brûlée à la française",
+      "width": 60,
+      "lines": [
+        "Café crème",
+        "brûlée à la",
+        "française"
+      ]
+    },
+    {
+      "name": "combining-marks",
+      "text": "ééé café naïve",
+      "width": 20,
+      "lines": [
+        "éé",
+        "é",
+        "caf",
+        "é",
+        "naï",
+        "ve"
+      ]
+    },
+    {
+      "name": "cyrillic",
+      "text": "Привет мир это проверка переноса",
+      "width": 60,
+      "lines": [
+        "Привет мир",
+        "это",
+        "проверка",
+        "переноса"
+      ]
+    },
+    {
+      "name": "greek",
+      "text": "Καλημέρα κόσμε δοκιμή",
+      "width": 50,
+      "lines": [
+        "Καλημέρα",
+        "κόσμε",
+        "δοκιμή"
+      ]
+    },
+    {
+      "name": "arabic",
+      "text": "مرحبا بالعالم هذا اختبار",
+      "width": 50,
+      "lines": [
+        "مرحبا بالعالم",
+        "هذا اختبار"
+      ]
+    },
+    {
+      "name": "hebrew",
+      "text": "שלום עולם זה מבחן",
+      "width": 40,
+      "lines": [
+        "שלום",
+        "עולם זה",
+        "מבחן"
+      ]
+    },
+    {
+      "name": "mixed-direction",
+      "text": "Use שלום and مرحبا together",
+      "width": 50,
+      "lines": [
+        "Use שלום",
+        "and مرحبا",
+        "together"
+      ]
+    },
+    {
+      "name": "thai",
+      "text": "ภาษาไทยไม่มีช่องว่างระหว่างคำ",
+      "width": 40,
+      "lines": [
+        "ภาษาไทยไม่ม",
+        "ีช่องว่างระหว่",
+        "างคำ"
+      ]
+    },
+    {
+      "name": "devanagari",
+      "text": "नमस्ते दुनिया यह परीक्षण है",
+      "width": 40,
+      "lines": [
+        "नमस्त",
+        "े",
+        "दुनिया",
+        "यह",
+        "परीक्",
+        "षण है"
+      ]
+    },
+    {
+      "name": "zero-width-non-joiner-first",
+      "text": "‌‌abc def",
+      "width": 1,
+      "lines": [
+        "‌‌a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f"
+      ]
+    },
+    {
+      "name": "zero-width-space-is-not-a-break",
+      "text": "word​word​word",
+      "width": 30,
+      "lines": [
+        "word",
+        "​wor",
+        "d​wo",
+        "rd"
+      ]
+    },
+    {
+      "name": "no-break-space",
+      "text": "no break here at all",
+      "width": 30,
+      "lines": [
+        "no br",
+        "eak h",
+        "ere",
+        "at all"
+      ]
+    },
+    {
+      "name": "hyphens-are-not-breaks",
+      "text": "well-known long-standing",
+      "width": 40,
+      "lines": [
+        "well-kn",
+        "own",
+        "long-st",
+        "anding"
+      ]
+    },
+    {
+      "name": "soft-hyphen",
+      "text": "hyphen­ation",
+      "width": 20,
+      "lines": [
+        "hyp",
+        "hen",
+        "­ati",
+        "on"
+      ]
+    },
+    {
+      "name": "math-symbols",
+      "text": "∑∫√∞≈≠ x² + y²",
+      "width": 20,
+      "lines": [
+        "∑∫√",
+        "∞≈",
+        "≠",
+        "x²",
+        "+",
+        "y²"
+      ]
+    },
+    {
+      "name": "box-drawing",
+      "text": "┌─┐│└┘",
+      "width": 12,
+      "lines": [
+        "┌",
+        "─",
+        "┐│",
+        "└",
+        "┘"
+      ]
+    },
+    {
+      "name": "unassigned-code-points",
+      "text": "͸͹ 󠀁 􏿽",
+      "width": 10,
+      "lines": [
+        "͸",
+        "͹",
+        "󠀁",
+        "􏿽"
+      ]
+    },
+    {
+      "name": "quest-description",
+      "text": "Craft a §lfurnace§r and smelt eight iron ore. The ingots unlock the next chapter, where you build your first §aautomated§r farm.",
+      "width": 150,
+      "lines": [
+        "Craft a §lfurnace§r and smelt",
+        "eight iron ore. The ingots",
+        "unlock the next chapter,",
+        "where you build your first",
+        "§aautomated§r farm."
+      ]
+    },
+    {
+      "name": "narrow-quest-description",
+      "text": "Craft a furnace and smelt eight iron ore. The ingots unlock the next chapter.",
+      "width": 80,
+      "lines": [
+        "Craft a",
+        "furnace and",
+        "smelt eight iron",
+        "ore. The ingots",
+        "unlock the next",
+        "chapter."
+      ]
+    }
+  ]
+}
