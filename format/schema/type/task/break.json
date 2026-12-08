@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customquesting:break task",
+  "description": "The player breaks a matching block. Built on the loader's block-break event; vanilla has no trigger. Omitted: any block.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../../defs.json#/$defs/entry"
+    },
+    {
+      "$ref": "../../defs.json#/$defs/counter"
+    }
+  ],
+  "properties": {
+    "block": {
+      "$ref": "../../defs.json#/$defs/block_filter",
+      "description": "The broken block."
+    }
+  },
+  "unevaluatedProperties": false
+}

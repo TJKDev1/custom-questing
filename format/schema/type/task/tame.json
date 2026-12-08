@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customquesting:tame task",
+  "description": "The player tames matching entities. Built on the minecraft:tame_animal trigger: entity is its entity condition. Omitted: any entity.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../../defs.json#/$defs/entry"
+    },
+    {
+      "$ref": "../../defs.json#/$defs/counter"
+    }
+  ],
+  "properties": {
+    "entity": {
+      "$ref": "../../defs.json#/$defs/entity_filter",
+      "description": "The tamed entity."
+    }
+  },
+  "unevaluatedProperties": false
+}

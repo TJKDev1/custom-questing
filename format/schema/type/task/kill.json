@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customquesting:kill task",
+  "description": "The player kills matching entities. Built on the minecraft:player_killed_entity trigger: entity is its entity condition. Omitted: any entity.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../../defs.json#/$defs/entry"
+    },
+    {
+      "$ref": "../../defs.json#/$defs/counter"
+    }
+  ],
+  "properties": {
+    "entity": {
+      "$ref": "../../defs.json#/$defs/entity_filter",
+      "description": "The killed entity."
+    }
+  },
+  "unevaluatedProperties": false
+}

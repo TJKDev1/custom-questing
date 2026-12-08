@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customquesting:random reward",
+  "description": "Gives one of the rewards, picked by weight.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../../defs.json#/$defs/entry"
+    }
+  ],
+  "properties": {
+    "rewards": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "properties": {
+          "weight": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 1
+          },
+          "reward": {
+            "$ref": "../../defs.json#/$defs/reward"
+          }
+        },
+        "required": [
+          "reward"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "rewards"
+  ],
+  "unevaluatedProperties": false
+}

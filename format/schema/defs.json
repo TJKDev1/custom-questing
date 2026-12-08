@@ -86,14 +86,120 @@
       "required": ["id", "type"]
     },
     "task": {
-      "$comment": "Dispatches on type. Each type with a fragment adds { \"if\": { \"properties\": { \"type\": { \"const\": <type> } } }, \"then\": { \"$ref\": <fragment> } } to allOf. unknown_type stays in allOf and accepts any object, so a type without a fragment passes.",
+      "$comment": "Dispatches on type to the fragment in type/task/. unknown_type stays in allOf and accepts any object, so a type without a fragment passes.",
       "$ref": "#/$defs/entry",
-      "allOf": [{ "$ref": "#/$defs/unknown_type" }]
+      "allOf": [
+        { "$ref": "#/$defs/unknown_type" },
+        { "if": { "properties": { "type": { "const": "customquesting:advancement" } } }, "then": { "$ref": "type/task/advancement.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:block" } } }, "then": { "$ref": "type/task/block.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:break" } } }, "then": { "$ref": "type/task/break.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:breed" } } }, "then": { "$ref": "type/task/breed.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:brew" } } }, "then": { "$ref": "type/task/brew.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:checkmark" } } }, "then": { "$ref": "type/task/checkmark.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:craft" } } }, "then": { "$ref": "type/task/craft.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:criterion" } } }, "then": { "$ref": "type/task/criterion.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:enchant" } } }, "then": { "$ref": "type/task/enchant.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:energy" } } }, "then": { "$ref": "type/task/energy.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:fish" } } }, "then": { "$ref": "type/task/fish.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:fluid" } } }, "then": { "$ref": "type/task/fluid.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:interact" } } }, "then": { "$ref": "type/task/interact.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:item" } } }, "then": { "$ref": "type/task/item.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:kill" } } }, "then": { "$ref": "type/task/kill.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:location" } } }, "then": { "$ref": "type/task/location.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:observe" } } }, "then": { "$ref": "type/task/observe.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:stat" } } }, "then": { "$ref": "type/task/stat.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:tame" } } }, "then": { "$ref": "type/task/tame.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:trade" } } }, "then": { "$ref": "type/task/trade.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:use" } } }, "then": { "$ref": "type/task/use.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:xp" } } }, "then": { "$ref": "type/task/xp.json" } }
+      ]
     },
     "reward": {
-      "$comment": "Dispatches on type, the same way as task.",
+      "$comment": "Dispatches on type to the fragment in type/reward/, the same way as task.",
       "$ref": "#/$defs/entry",
-      "allOf": [{ "$ref": "#/$defs/unknown_type" }]
+      "allOf": [
+        { "$ref": "#/$defs/unknown_type" },
+        { "if": { "properties": { "type": { "const": "customquesting:advancement" } } }, "then": { "$ref": "type/reward/advancement.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:choice" } } }, "then": { "$ref": "type/reward/choice.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:command" } } }, "then": { "$ref": "type/reward/command.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:effect" } } }, "then": { "$ref": "type/reward/effect.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:item" } } }, "then": { "$ref": "type/reward/item.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:loot_table" } } }, "then": { "$ref": "type/reward/loot_table.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:random" } } }, "then": { "$ref": "type/reward/random.json" } },
+        { "if": { "properties": { "type": { "const": "customquesting:xp" } } }, "then": { "$ref": "type/reward/xp.json" } }
+      ]
+    },
+    "counter": {
+      "description": "Fields every counter task has, after the type's own fields.",
+      "type": "object",
+      "properties": {
+        "count": { "description": "How many matching events complete the task.", "type": "integer", "minimum": 1, "default": 1 },
+        "distinct": { "description": "Counts different matching things instead of events, such as 20 different foods.", "type": "boolean", "default": false },
+        "automation": { "description": "Whether fake players, such as deployers, count for the player who owns them.", "type": "boolean", "default": false }
+      }
+    },
+    "stores": {
+      "description": "Ids of the stores to count or take from, in order.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/resource_location" },
+      "minItems": 1,
+      "uniqueItems": true,
+      "default": ["inventory"]
+    },
+    "item_stack": {
+      "description": "An item to give.",
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/resource_location" },
+        "components": { "description": "Data components of the item, in Mojang's codec. Any JSON value here; the game validates it on load." }
+      },
+      "required": ["id"],
+      "additionalProperties": false
+    },
+    "id_or_tag": {
+      "description": "One registry entry, or any entry in a tag. Sets id or tag, not both.",
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/resource_location" },
+        "tag": { "$ref": "#/$defs/resource_location", "description": "No leading #." }
+      },
+      "oneOf": [{ "required": ["id"] }, { "required": ["tag"] }],
+      "additionalProperties": false
+    },
+    "fluid_filter": {
+      "$ref": "#/$defs/id_or_tag",
+      "description": "A fluid, such as minecraft:water, or a fluid tag."
+    },
+    "entity_filter": {
+      "description": "Matches an entity when it matches every field the filter sets. Sets id or tag, never both, and leaves out both only when it sets predicate.",
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/resource_location", "description": "One entity type." },
+        "tag": { "$ref": "#/$defs/resource_location", "description": "Any entity type in this tag. No leading #." },
+        "predicate": { "description": "A raw vanilla EntityPredicate, in Mojang's codec. Any JSON value here; the game validates it on load." }
+      },
+      "not": { "required": ["id", "tag"] },
+      "anyOf": [{ "required": ["id"] }, { "required": ["tag"] }, { "required": ["predicate"] }],
+      "additionalProperties": false
+    },
+    "block_filter": {
+      "description": "Matches a block when it matches every field the filter sets. Sets id or tag, never both, and leaves out both only when it sets predicate.",
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/resource_location", "description": "One block." },
+        "tag": { "$ref": "#/$defs/resource_location", "description": "Any block in this tag. No leading #." },
+        "predicate": { "description": "A raw vanilla BlockPredicate, in Mojang's codec. Any JSON value here; the game validates it on load." }
+      },
+      "not": { "required": ["id", "tag"] },
+      "anyOf": [{ "required": ["id"] }, { "required": ["tag"] }, { "required": ["predicate"] }],
+      "additionalProperties": false
+    },
+    "block_pos": {
+      "description": "x, y and z of a block.",
+      "type": "array",
+      "prefixItems": [{ "type": "integer" }, { "type": "integer" }, { "type": "integer" }],
+      "items": false,
+      "minItems": 3
     },
     "unknown_type": {
       "description": "Placeholder for a type without a schema fragment: accepts any object.",

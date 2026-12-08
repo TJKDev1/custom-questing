@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customquesting:craft task",
+  "description": "The player crafts matching items with any recipe type. Counts the items taken from a result slot through ItemStack.onCraftedBy; no trigger reports the amount.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../../defs.json#/$defs/entry"
+    },
+    {
+      "$ref": "../../defs.json#/$defs/counter"
+    }
+  ],
+  "properties": {
+    "item": {
+      "$ref": "../../defs.json#/$defs/item_filter",
+      "description": "The crafted item."
+    }
+  },
+  "required": [
+    "item"
+  ],
+  "unevaluatedProperties": false
+}

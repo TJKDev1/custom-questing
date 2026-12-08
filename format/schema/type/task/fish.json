@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customquesting:fish task",
+  "description": "The player reels in a matching catch. Built on the minecraft:fishing_rod_hooked trigger: item is its item condition, which matches each caught item. Omitted: any catch.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../../defs.json#/$defs/entry"
+    },
+    {
+      "$ref": "../../defs.json#/$defs/counter"
+    }
+  ],
+  "properties": {
+    "item": {
+      "$ref": "../../defs.json#/$defs/item_filter",
+      "description": "The caught item."
+    }
+  },
+  "unevaluatedProperties": false
+}

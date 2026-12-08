@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customquesting:block task",
+  "description": "The player places or right-clicks a matching block. Built on the minecraft:placed_block and minecraft:any_block_use triggers: block is a location_check on the block their location condition names, the placed block or the clicked one. Omitted: any block.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../../defs.json#/$defs/entry"
+    },
+    {
+      "$ref": "../../defs.json#/$defs/counter"
+    }
+  ],
+  "properties": {
+    "block": {
+      "$ref": "../../defs.json#/$defs/block_filter",
+      "description": "The placed or clicked block."
+    },
+    "action": {
+      "description": "place: placing the block. use: right-clicking it. any: either.",
+      "enum": [
+        "any",
+        "place",
+        "use"
+      ],
+      "default": "any"
+    }
+  },
+  "unevaluatedProperties": false
+}

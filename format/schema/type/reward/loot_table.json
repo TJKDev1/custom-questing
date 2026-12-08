@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customquesting:loot_table reward",
+  "description": "Rolls a loot table and gives the result.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../../defs.json#/$defs/entry"
+    }
+  ],
+  "properties": {
+    "loot_table": {
+      "$ref": "../../defs.json#/$defs/resource_location",
+      "description": "Loot table id."
+    }
+  },
+  "required": [
+    "loot_table"
+  ],
+  "unevaluatedProperties": false
+}

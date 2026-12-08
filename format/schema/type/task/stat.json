@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customquesting:stat task",
+  "description": "A vanilla or modded statistic reaches a value.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../../defs.json#/$defs/entry"
+    }
+  ],
+  "properties": {
+    "stat_type": {
+      "$ref": "../../defs.json#/$defs/resource_location",
+      "description": "Statistic type, such as minecraft:mined.",
+      "default": "minecraft:custom"
+    },
+    "stat": {
+      "$ref": "../../defs.json#/$defs/resource_location",
+      "description": "Id in the statistic type's registry, such as minecraft:jump for minecraft:custom."
+    },
+    "value": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "stat",
+    "value"
+  ],
+  "unevaluatedProperties": false
+}

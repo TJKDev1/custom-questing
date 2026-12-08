@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customquesting:item task",
+  "description": "The player has, or hands in, matching items. Checked when the quest becomes available, on join, and when the inventory_changed trigger fires for the player.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../../defs.json#/$defs/entry"
+    }
+  ],
+  "properties": {
+    "item": {
+      "$ref": "../../defs.json#/$defs/item_filter"
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 1
+    },
+    "consume": {
+      "description": "false: the task completes when the stores hold the amount. true: the player hands it in with Submit, which takes it.",
+      "type": "boolean",
+      "default": false
+    },
+    "from": {
+      "$ref": "../../defs.json#/$defs/stores"
+    }
+  },
+  "required": [
+    "item"
+  ],
+  "unevaluatedProperties": false
+}

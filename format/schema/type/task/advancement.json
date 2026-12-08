@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customquesting:advancement task",
+  "description": "The player earns an advancement.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../../defs.json#/$defs/entry"
+    }
+  ],
+  "properties": {
+    "advancement": {
+      "$ref": "../../defs.json#/$defs/resource_location",
+      "description": "Advancement id."
+    }
+  },
+  "required": [
+    "advancement"
+  ],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customquesting:interact task",
+  "description": "The player right-clicks a matching entity, and the click does something. Built on the minecraft:player_interacted_with_entity trigger: entity and item are its entity and item conditions. Omitted: any.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../../defs.json#/$defs/entry"
+    },
+    {
+      "$ref": "../../defs.json#/$defs/counter"
+    }
+  ],
+  "properties": {
+    "entity": {
+      "$ref": "../../defs.json#/$defs/entity_filter",
+      "description": "The clicked entity."
+    },
+    "item": {
+      "$ref": "../../defs.json#/$defs/item_filter",
+      "description": "The item in the player's hand."
+    }
+  },
+  "unevaluatedProperties": false
+}

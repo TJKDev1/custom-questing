@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customquesting:command reward",
+  "description": "Runs a command at permission level 2, as the player: @s is the player.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../../defs.json#/$defs/entry"
+    }
+  ],
+  "properties": {
+    "command": {
+      "description": "Without the leading /.",
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "command"
+  ],
+  "unevaluatedProperties": false
+}
