@@ -1,0 +1,37 @@
+# Timing on GitHub's runner, nightly and on request. Never on pull_request: timing doesn't gate PRs, and the
+# allocation check in build.yml does. See docs/DESIGN.md#measuring.
+name: benchmarks
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  jmh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # Fabric Loom needs Gradle to run on Java 25; the mod compiles and runs on the Java 21 toolchain.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Check the committed scale fixture matches its generator
+        run: |
+          ./gradlew :common:scaleFixture -PscaleFixture="$RUNNER_TEMP/scale" -Porg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64
+          diff -r format/fixtures/scale "$RUNNER_TEMP/scale"
+      - run: >-
+          ./gradlew :common:jmh -Porg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64
+          --args="-prof gc -rf json -rff $RUNNER_TEMP/jmh.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: jmh-${{ github.sha }}
+          path: ${{ runner.temp }}/jmh.json
