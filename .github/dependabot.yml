@@ -1,4 +1,12 @@
 version: 2
+# Loom and ModDevGradle add these repositories themselves, so Dependabot can't read them from the build scripts.
+registries:
+  fabric:
+    type: maven-repository
+    url: https://maven.fabricmc.net
+  neoforged:
+    type: maven-repository
+    url: https://maven.neoforged.net/releases
 updates:
   # Workflow changes need the owner's owner-approved label, so updates come as one grouped PR a month.
   - package-ecosystem: github-actions
@@ -10,4 +18,38 @@ updates:
       prefix: ci
     groups:
       actions:
+        patterns: ["*"]
+  # gradle/ and the wrapper scripts are guardrail files too, so these updates also come as one PR a month.
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    target-branch: dev
+    registries: [fabric, neoforged]
+    commit-message:
+      prefix: build
+    groups:
+      gradle:
+        patterns: ["*"]
+    # The mod targets Minecraft 1.21.1. These versions are tied to it and change only when we move to another one.
+    ignore:
+      - dependency-name: com.mojang:minecraft
+      # NeoForm and the slf4j pin have no library entry, so Dependabot doesn't see them; these keep them out if one
+      # is added. NeoForm pins Minecraft's own slf4j version strictly.
+      - dependency-name: net.neoforged:neoform
+      - dependency-name: org.slf4j:slf4j-api
+      - dependency-name: net.neoforged:neoforge
+        versions: [">= 21.2"]
+      # Builds from 0.117 on are for Minecraft 1.21.4 and later; 1.21.1 builds stay on 0.116.
+      - dependency-name: net.fabricmc.fabric-api:fabric-api
+        versions: [">= 0.117"]
+  - package-ecosystem: npm
+    directory: /editor
+    schedule:
+      interval: monthly
+    target-branch: dev
+    commit-message:
+      prefix: build
+    groups:
+      editor:
         patterns: ["*"]

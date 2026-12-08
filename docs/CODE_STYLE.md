@@ -139,7 +139,7 @@ Everything public in `..api..`, meaning `io.github.tjkdev1.customquesting.api` a
 
 ### Dependencies
 
-- Versions live only in `gradle/libs.versions.toml` and the editor's `package.json`. Dependabot proposes updates.
+- Versions live only in `gradle/libs.versions.toml` and the editor's `package.json`. Dependabot proposes updates to the editor's dependencies and to every version a library or plugin entry in the catalog refers to, except the ones tied to Minecraft 1.21.1.
 - **Licenses.** Code we ship, inside our jar or as a required dependency, must be under MIT, Apache-2.0, BSD, MPL-2.0 or LGPL. Compiling against another mod's API without shipping it is allowed whatever that mod's license is, which is how integrations work.
 - **Runtime dependencies.** Players install Custom Questing, the loader, and on Fabric, Fabric API, the Fabric loader's own API. Nothing else: a small library we need is shipped inside our jar. A new required dependency needs the owner's approval.
 - **A PR that adds a dependency** states what it's for, why existing code or Minecraft's own libraries can't do it, its license and its size.
