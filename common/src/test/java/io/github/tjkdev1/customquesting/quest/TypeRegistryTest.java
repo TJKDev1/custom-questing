@@ -175,7 +175,7 @@ class TypeRegistryTest {
     @Test
     void experimentalTypeInAStableBookIsAnErrorSayingToSetTheFlag() {
         assertEquals(
-                new DecodeError("/tasks/0/type", DecodeError.Reason.EXPERIMENTAL, "type customquesting:survive"),
+                new DecodeError("/tasks/0/type", DecodeError.Reason.EXPERIMENTAL_TYPE, "customquesting:survive"),
                 error(quest("{\"id\":\"live\",\"type\":\"customquesting:survive\"}"), false));
     }
 
@@ -189,7 +189,7 @@ class TypeRegistryTest {
     @Test
     void experimentalFieldInAStableBookIsAnErrorAtTheField() {
         assertEquals(
-                new DecodeError("/tasks/0/time_limit", DecodeError.Reason.EXPERIMENTAL, "field time_limit"),
+                new DecodeError("/tasks/0/time_limit", DecodeError.Reason.EXPERIMENTAL_FIELD, "time_limit"),
                 error(quest("{\"id\":\"rush\",\"type\":\"customquesting:timed\",\"time_limit\":20}"), false));
     }
 

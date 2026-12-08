@@ -23,8 +23,7 @@ class QuestTest {
         assertEquals(new QuestText.Literal("Start"), quest.title());
         assertNull(quest.subtitle());
         assertNull(quest.icon());
-        assertEquals(0.0F, quest.position().x);
-        assertEquals(0.0F, quest.position().y);
+        assertEquals(new Quest.Position(0, 0), quest.position());
         assertNull(quest.shape());
         assertEquals(1.0F, quest.size());
         assertEquals(new Dependencies.All(List.of()), quest.dependencies());
@@ -50,6 +49,21 @@ class QuestTest {
         assertEquals(
                 JsonParser.parseString(json),
                 CODEC.encodeStart(JsonOps.INSTANCE, parse(json)).getOrThrow());
+    }
+
+    @Test
+    void positionAtTheOriginIsLeftOutWhenEncoding() {
+        assertEquals(
+                JsonParser.parseString("{\"title\":\"Start\"}"),
+                CODEC.encodeStart(JsonOps.INSTANCE, parse("{\"title\":\"Start\",\"position\":[0,0]}"))
+                        .getOrThrow());
+    }
+
+    @Test
+    void decodingTheSameFileTwiceGivesEqualQuests() {
+        String json = "{\"title\":\"Start\",\"position\":[4,2]}";
+
+        assertEquals(parse(json), parse(json));
     }
 
     @Test

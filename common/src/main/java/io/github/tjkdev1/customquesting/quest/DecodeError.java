@@ -41,7 +41,8 @@ public record DecodeError(String path, Reason reason, String value) {
         UNKNOWN_TYPE("unknown type "),
         DUPLICATE_ID("duplicate id "),
         NEWER_FORMAT("newer format "),
-        EXPERIMENTAL("experimental "),
+        EXPERIMENTAL_TYPE("experimental type "),
+        EXPERIMENTAL_FIELD("experimental field "),
         // Any other error, such as a wrong type from DFU's codecs.
         INVALID_VALUE("");
 

@@ -10,14 +10,13 @@ import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.phys.Vec2;
 import org.jspecify.annotations.Nullable;
 
 public record Quest(
         QuestText title,
         @Nullable QuestText subtitle,
         @Nullable ResourceLocation icon,
-        Vec2 position,
+        Position position,
         @Nullable String shape,
         float size,
         Dependencies dependencies,
@@ -30,14 +29,6 @@ public record Quest(
         @Nullable Claim claim,
         List<ResourceLocation> previousIds,
         @Nullable String notes) {
-    private static final Codec<Vec2> POSITION = Codec.FLOAT
-            .listOf()
-            .comapFlatMap(
-                    xy -> xy.size() == 2
-                            ? DataResult.success(new Vec2(xy.get(0), xy.get(1)))
-                            : DataResult.error(() -> "Position must have x and y, not " + xy.size() + " numbers"),
-                    position -> List.of(position.x, position.y));
-
     // A quest file has no experimental field of its own, so the book's flag reaches the codec here.
     public static Codec<Quest> codec(
             TypeRegistry<TaskType<?>> taskTypes, TypeRegistry<RewardType<?>> rewardTypes, boolean experimental) {
@@ -48,7 +39,8 @@ public record Quest(
                                         .forGetter(quest -> Optional.ofNullable(quest.subtitle)),
                                 Fields.optional("icon", ResourceLocation.CODEC)
                                         .forGetter(quest -> Optional.ofNullable(quest.icon)),
-                                Fields.optional("position", POSITION, Vec2.ZERO).forGetter(Quest::position),
+                                Fields.optional("position", Position.CODEC, Position.ORIGIN)
+                                        .forGetter(Quest::position),
                                 Fields.optional("shape", Fields.KEY)
                                         .forGetter(quest -> Optional.ofNullable(quest.shape)),
                                 Fields.optional("size", ExtraCodecs.POSITIVE_FLOAT, 1.0F)
@@ -125,6 +117,18 @@ public record Quest(
             }
         }
         return null;
+    }
+
+    // Vec2 has no equals(Object), so it can't serve as a record field or a codec default.
+    public record Position(float x, float y) {
+        static final Position ORIGIN = new Position(0, 0);
+        static final Codec<Position> CODEC = Codec.FLOAT
+                .listOf()
+                .comapFlatMap(
+                        xy -> xy.size() == 2
+                                ? DataResult.success(new Position(xy.get(0), xy.get(1)))
+                                : DataResult.error(() -> "Position must have x and y, not " + xy.size() + " numbers"),
+                        position -> List.of(position.x, position.y));
     }
 
     public enum TasksRequired implements StringRepresentable {

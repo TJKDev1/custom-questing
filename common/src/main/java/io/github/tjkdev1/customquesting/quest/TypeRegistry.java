@@ -54,13 +54,13 @@ public final class TypeRegistry<Y extends EntryType<?>> {
                     }
                     if (!experimental && type.experimental()) {
                         return DataResult.error(
-                                () -> "type: " + DecodeError.Reason.EXPERIMENTAL.message("type " + typeId));
+                                () -> "type: " + DecodeError.Reason.EXPERIMENTAL_TYPE.message(typeId.toString()));
                     }
                     if (!experimental) {
                         for (String field : type.experimentalFields()) {
                             if (map.get(field) != null) {
                                 return DataResult.error(
-                                        () -> field + ": " + DecodeError.Reason.EXPERIMENTAL.message("field " + field));
+                                        () -> field + ": " + DecodeError.Reason.EXPERIMENTAL_FIELD.message(field));
                             }
                         }
                     }

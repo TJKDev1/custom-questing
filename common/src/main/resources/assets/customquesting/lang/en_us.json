@@ -19,8 +19,9 @@
   "customquesting.error.protocol_unasked": "Your client sent its Custom Questing version when the server didn't ask for it. Reconnect, and if it happens again, update Custom Questing.",
   "customquesting.error.missing_field": "Skipped %1$s: field %2$s is missing. Add it.",
   "customquesting.error.unknown_type": "Skipped %1$s: %2$s is %3$s, a type no installed mod adds. Install the mod that adds it or remove the entry.",
-  "customquesting.error.duplicate_id": "Skipped %1$s: %2$s is %3$s, which an earlier entry in the same list uses. Give each entry its own id.",
+  "customquesting.error.duplicate_id": "Skipped %1$s: %2$s is %3$s, which an earlier task or reward in this quest uses. Give each task and reward its own id.",
   "customquesting.error.newer_format": "Skipped %1$s: it has format %3$s, which this version of Custom Questing can't read. Install a version that reads format %3$s.",
-  "customquesting.error.experimental": "Skipped %1$s: %2$s uses the experimental %3$s. Set \"experimental\": true in the book file to turn experimental features on.",
+  "customquesting.error.experimental_type": "Skipped %1$s: %2$s is %3$s, an experimental type. Set \"experimental\": true in the book file to turn experimental features on.",
+  "customquesting.error.experimental_field": "Skipped %1$s: %2$s is an experimental field. Set \"experimental\": true in the book file to turn experimental features on.",
   "customquesting.error.invalid_value": "Skipped %1$s: %2$s isn't valid: %3$s"
 }
