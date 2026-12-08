@@ -8,12 +8,21 @@
 	},
 	"scripts": {
 		"check": "tsc && biome ci --error-on-warnings && knip && node --test",
-		"test": "node --test"
+		"test": "node --test",
+		"dev": "vite",
+		"build": "vite build"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.10",
 		"@types/node": "26.6.11",
+		"@types/react": "19.3.3",
+		"@types/react-dom": "19.3.0",
 		"knip": "6.52.0",
-		"typescript": "7.0.2"
+		"typescript": "7.0.2",
+		"vite": "8.4.1"
+	},
+	"dependencies": {
+		"react": "19.3.1",
+		"react-dom": "19.3.1"
 	}
 }

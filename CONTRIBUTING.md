@@ -48,7 +48,15 @@ python scripts/check_docs.py                     # structure and links
 
 Gradle needs JDK 25 to run, because Fabric Loom requires it. The mod compiles and runs on a JDK 21 toolchain, so install both. Gradle finds an installed JDK 21 by itself. If it doesn't, see [toolchain detection](https://docs.gradle.org/current/userguide/toolchains.html#sec:auto_detection).
 
-CI also checks your PR title and commit messages. The editor checks get added here when the editor lands.
+For changes in `editor/` or `format/`, also run these in `editor/`, with Node 26 and pnpm:
+
+```sh
+pnpm install
+pnpm check                                       # tsc, Biome, knip and the tests
+pnpm build                                       # production build in dist/
+```
+
+CI also checks your PR title and commit messages.
 
 ### Checks, tests and benchmarks
 
