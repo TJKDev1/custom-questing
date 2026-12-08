@@ -1,17 +1,26 @@
 package io.github.tjkdev1.customquesting.gametest;
 
+import com.mojang.authlib.GameProfile;
+import io.github.tjkdev1.customquesting.network.ProtocolCheck;
 import io.github.tjkdev1.customquesting.network.ProtocolVersion;
 import io.github.tjkdev1.customquesting.network.ServerBoundPayloads;
 import io.github.tjkdev1.customquesting.platform.Platform;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
+import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerConfigurationPacketListenerImpl;
 
 // scripts/check_production_server.py joins a production server on each loader with a client without the mod, one with
 // another protocol and one with the same protocol. These tests cover what a join can't show.
@@ -29,7 +38,11 @@ public final class NetworkGameTests {
                 test(
                         emptyStructure,
                         "network.serverboundhandlersskipplayerswholeft",
-                        NetworkGameTests::serverBoundHandlersSkipPlayersWhoLeft));
+                        NetworkGameTests::serverBoundHandlersSkipPlayersWhoLeft),
+                test(
+                        emptyStructure,
+                        "network.protocolcheckacceptsoneanswerafteritasks",
+                        NetworkGameTests::protocolCheckAcceptsOneAnswerAfterItAsks));
     }
 
     private static TestFunction test(String emptyStructure, String name, Consumer<GameTestHelper> body) {
@@ -78,6 +91,27 @@ public final class NetworkGameTests {
         }
         handler.accept("payload", player);
         helper.assertValueEqual(handled, List.of(player), "players handled after leaving");
+        helper.succeed();
+    }
+
+    private static void protocolCheckAcceptsOneAnswerAfterItAsks(GameTestHelper helper) {
+        GameProfile profile = new GameProfile(UUID.randomUUID(), "test-player");
+        ServerConfigurationPacketListenerImpl listener = new ServerConfigurationPacketListenerImpl(
+                helper.getLevel().getServer(),
+                new Connection(PacketFlow.SERVERBOUND),
+                CommonListenerCookie.createInitial(profile, false));
+        ProtocolCheck check = new ProtocolCheck(listener);
+        helper.assertFalse(ProtocolCheck.takeAnswer(listener), "an answer before the server asked was taken");
+
+        List<Packet<?>> sent = new ArrayList<>();
+        check.start(sent::add);
+        helper.assertTrue(
+                sent.size() == 1
+                        && sent.getFirst() instanceof ClientboundCustomPayloadPacket packet
+                        && packet.payload().equals(ProtocolVersion.current()),
+                "Expected the check to send the server's ProtocolVersion, sent " + sent);
+        helper.assertTrue(ProtocolCheck.takeAnswer(listener), "the first answer after the server asked wasn't taken");
+        helper.assertFalse(ProtocolCheck.takeAnswer(listener), "a second answer was taken");
         helper.succeed();
     }
 }

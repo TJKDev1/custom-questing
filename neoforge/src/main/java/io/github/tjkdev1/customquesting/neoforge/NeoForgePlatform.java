@@ -106,13 +106,18 @@ public final class NeoForgePlatform implements Platform {
     static void registerConfigurationTasks(RegisterConfigurationTasksEvent event) {
         ServerConfigurationPacketListener listener = event.getListener();
         if (listener.hasChannel(ProtocolVersion.TYPE)) {
-            event.register(new ProtocolCheck());
+            event.register(new ProtocolCheck(listener));
         } else {
             listener.disconnect(ProtocolVersion.missingModRefusal(Platform.CURRENT.modVersion()));
         }
     }
 
     private static void checkProtocol(ProtocolVersion client, IPayloadContext context) {
+        if (!(context.listener() instanceof ServerConfigurationPacketListener listener)
+                || !ProtocolCheck.takeAnswer(listener)) {
+            context.disconnect(ProtocolVersion.unaskedRefusal());
+            return;
+        }
         client.refusal(ProtocolVersion.current())
                 .ifPresentOrElse(context::disconnect, () -> context.finishCurrentTask(ProtocolCheck.TYPE));
     }

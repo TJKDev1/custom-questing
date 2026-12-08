@@ -62,4 +62,13 @@ class ProtocolVersionTest {
 
         assertThrows(DecoderException.class, () -> ProtocolVersion.STREAM_CODEC.decode(buffer));
     }
+
+    @Test
+    void codecRejectsAModVersionWithALineBreak() {
+        FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());
+        ByteBufCodecs.VAR_INT.encode(buffer, ProtocolVersion.PROTOCOL);
+        ByteBufCodecs.STRING_UTF8.encode(buffer, "1.0.0\n[Server thread/INFO]: forged");
+
+        assertThrows(IllegalArgumentException.class, () -> ProtocolVersion.STREAM_CODEC.decode(buffer));
+    }
 }

@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.network;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.platform.Platform;
 import java.util.Optional;
+import java.util.regex.Pattern;
 import net.minecraft.locale.Language;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -24,12 +25,22 @@ public record ProtocolVersion(int protocol, String modVersion) implements Custom
     // 32,767-character string.
     private static final int MAX_MOD_VERSION_LENGTH = 256;
 
+    // The server logs the client's version in the refusal, so line breaks and formatting codes are refused.
+    private static final Pattern MOD_VERSION = Pattern.compile("[0-9A-Za-z.+_-]+");
+
     public static final StreamCodec<FriendlyByteBuf, ProtocolVersion> STREAM_CODEC = StreamCodec.composite(
             ByteBufCodecs.VAR_INT,
             ProtocolVersion::protocol,
-            ByteBufCodecs.stringUtf8(MAX_MOD_VERSION_LENGTH),
+            ByteBufCodecs.stringUtf8(MAX_MOD_VERSION_LENGTH).map(ProtocolVersion::checkModVersion, version -> version),
             ProtocolVersion::modVersion,
             ProtocolVersion::new);
+
+    private static String checkModVersion(String modVersion) {
+        if (!MOD_VERSION.matcher(modVersion).matches()) {
+            throw new IllegalArgumentException("Mod version has characters other than letters, digits and .+_-");
+        }
+        return modVersion;
+    }
 
     public static ProtocolVersion current() {
         return new ProtocolVersion(PROTOCOL, Platform.CURRENT.modVersion());
@@ -45,6 +56,10 @@ public record ProtocolVersion(int protocol, String modVersion) implements Custom
 
     public static Component missingModRefusal(String serverModVersion) {
         return message("customquesting.error.mod_missing", serverModVersion);
+    }
+
+    public static Component unaskedRefusal() {
+        return message("customquesting.error.protocol_unasked");
     }
 
     // A client without the mod, or with a version that lacks the key, shows the server's own text.

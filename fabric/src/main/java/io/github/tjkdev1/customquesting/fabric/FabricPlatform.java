@@ -73,7 +73,7 @@ public final class FabricPlatform implements Platform {
         // CONFIGURE fires once the client has listed its channels, or has shown by its silence that it has none.
         ServerConfigurationConnectionEvents.CONFIGURE.register((listener, server) -> {
             if (ServerConfigurationNetworking.canSend(listener, ProtocolVersion.TYPE)) {
-                listener.addTask(new ProtocolCheck());
+                listener.addTask(new ProtocolCheck(listener));
             } else {
                 listener.disconnect(ProtocolVersion.missingModRefusal(Platform.CURRENT.modVersion()));
             }
@@ -85,6 +85,10 @@ public final class FabricPlatform implements Platform {
     }
 
     private static void checkProtocol(ProtocolVersion client, ServerConfigurationPacketListenerImpl listener) {
+        if (!ProtocolCheck.takeAnswer(listener)) {
+            listener.disconnect(ProtocolVersion.unaskedRefusal());
+            return;
+        }
         client.refusal(ProtocolVersion.current())
                 .ifPresentOrElse(listener::disconnect, () -> listener.completeTask(ProtocolCheck.TYPE));
     }

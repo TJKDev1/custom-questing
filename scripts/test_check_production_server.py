@@ -57,5 +57,11 @@ class VarintTest(unittest.TestCase):
         self.assertEqual(varint(-1), b"\xff\xff\xff\xff\x0f")
 
 
+class StringTest(unittest.TestCase):
+    def test_round_trips_after_an_offset(self) -> None:
+        data = bytes([0]) + string("customquesting:protocol_version") + bytes([1])
+        self.assertEqual(read_string(data, 1), ("customquesting:protocol_version", len(data) - 1))
+
+
 if __name__ == "__main__":
     unittest.main()
