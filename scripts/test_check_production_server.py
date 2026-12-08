@@ -4,7 +4,8 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from check_production_server import MIXIN_PROBLEM, mixin_classes, read_varint, unapplied_mixins, varint, versions
+from check_production_server import (MIXIN_PROBLEM, mixin_classes, read_string, read_varint, string, unapplied_mixins,
+                                     varint, versions)
 
 CONFIG = {
     "package": "example.mixin",

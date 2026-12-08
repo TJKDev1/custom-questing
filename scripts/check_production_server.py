@@ -7,8 +7,10 @@ or missing, puts the jar in mods/, on Fabric with Fabric API, and starts the ser
 
 - the mod logs its load line and no mixin warning or error is logged;
 - every mixin in the jar's server mixin configs was applied to a class the run loaded, using -Dmixin.debug.export;
-- a test player joins in offline mode and gets Stone Age from a /give, so PlayerAdvancements.award runs through the
-  criterion task mixin;
+- a client without the mod is refused with a message naming the server's mod version, and one with another protocol
+  with a message naming both mod versions;
+- a test player with the server's protocol joins in offline mode and gets Stone Age from a /give, so
+  PlayerAdvancements.award runs through the criterion task mixin;
 - /datapack list shows customquesting/pack enabled;
 - /customquesting reload re-reads a changed quest file and the console prints the translated message, not its key;
 - the server stops cleanly on /stop.
@@ -39,12 +41,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PLAYER = "CqTest"
+CHECK_MOD_VERSION = "0.0.0-check"
+PROTOCOL_CHANNEL = "customquesting:protocol_version"
 QUEST_FILE = "config/customquesting/pack/data/cqtest/customquesting/check.json"
 # Protocol 767 is Minecraft 1.21.1. Packet ids are the positions in LoginProtocols, ConfigurationProtocols and
 # GameProtocols.
 PROTOCOL = 767
 LOGIN_SUCCESS, LOGIN_CUSTOM_QUERY = 0x02, 0x04
-CONFIG_FINISH, CONFIG_KEEP_ALIVE, CONFIG_PING, CONFIG_KNOWN_PACKS = 0x03, 0x04, 0x05, 0x0E
+CONFIG_CUSTOM_PAYLOAD, CONFIG_FINISH, CONFIG_KEEP_ALIVE, CONFIG_PING, CONFIG_KNOWN_PACKS = 0x01, 0x03, 0x04, 0x05, 0x0E
+SERVERBOUND_CONFIG_CUSTOM_PAYLOAD = 0x02
 PLAY_KEEP_ALIVE, PLAY_PLAYER_POSITION = 0x26, 0x40
 MIXIN_PROBLEM = re.compile(r"/(WARN|ERROR)\].*mixin", re.IGNORECASE)
 
@@ -93,6 +98,16 @@ def read_varint(data: bytes, offset: int = 0) -> tuple[int, int]:
         shift += 7
         if not byte & 0x80:
             return value, offset
+
+
+def string(value: str) -> bytes:
+    data = value.encode()
+    return varint(len(data)) + data
+
+
+def read_string(data: bytes, offset: int = 0) -> tuple[str, int]:
+    length, offset = read_varint(data, offset)
+    return data[offset:offset + length].decode(), offset + length
 
 
 def download(url: str, target: Path, checksum_url: str, algorithm: str) -> None:
@@ -170,9 +185,16 @@ class Server:
 
 
 class Player:
-    """A client that logs in, answers keep-alives and teleports, and ignores everything else."""
+    """A client that logs in, answers keep-alives and teleports, and ignores everything else.
 
-    def __init__(self, port: int):
+    With a protocol offset it speaks Custom Questing's protocol check as the mod does: it lists the protocol channel
+    before answering the server's first ping, and answers the server's protocol version with that version plus the
+    offset. Without one it's a client without the mod.
+    """
+
+    def __init__(self, port: int, name: str = PLAYER, protocol_offset: int | None = 0):
+        self.name = name
+        self.protocol_offset = protocol_offset
         self.socket = socket.create_connection(("127.0.0.1", port))
         self.stream = self.socket.makefile("rb")
         threading.Thread(target=self._play, args=(port,), daemon=True).start()
@@ -195,7 +217,8 @@ class Player:
         return packet_id, body[offset:]
 
     def _play(self, port: int) -> None:
-        name = PLAYER.encode()
+        name = self.name.encode()
+        listed_channel = False
         self._send(0x00, varint(PROTOCOL) + varint(9) + b"127.0.0.1" + struct.pack(">H", port) + varint(2))
         self._send(0x00, varint(len(name)) + name + bytes(16))
         state = "login"
@@ -208,7 +231,17 @@ class Player:
                     self._send(0x03)
                     state = "configuration"
                 elif state == "configuration" and packet_id in (CONFIG_KEEP_ALIVE, CONFIG_PING):
+                    if self.protocol_offset is not None and not listed_channel:
+                        self._send(SERVERBOUND_CONFIG_CUSTOM_PAYLOAD,
+                                   string("minecraft:register") + PROTOCOL_CHANNEL.encode())
+                        listed_channel = True
                     self._send(packet_id, data)
+                elif state == "configuration" and packet_id == CONFIG_CUSTOM_PAYLOAD:
+                    channel, offset = read_string(data)
+                    if channel == PROTOCOL_CHANNEL and self.protocol_offset is not None:
+                        protocol = read_varint(data, offset)[0] + self.protocol_offset
+                        self._send(SERVERBOUND_CONFIG_CUSTOM_PAYLOAD,
+                                   string(PROTOCOL_CHANNEL) + varint(protocol) + string(CHECK_MOD_VERSION))
                 elif state == "configuration" and packet_id == CONFIG_KNOWN_PACKS:
                     self._send(0x07, varint(0))
                 elif state == "configuration" and packet_id == CONFIG_FINISH:
@@ -261,6 +294,13 @@ def check(loader: str, jar: Path, work: Path, java: str) -> None:
 def run_scenario(loader: str, work: Path, port: int, server: Server) -> None:
     server.wait_for(rf"Custom Questing loaded on {'Fabric' if loader == 'fabric' else 'NeoForge'}", 300)
     server.wait_for(r"Done \(", 300)
+    without_mod = Player(port, "CqNoMod", None)
+    server.wait_for(r"CqNoMod.* lost connection: This server needs Custom Questing \S+\. Install it to join\.", 60)
+    without_mod.close()
+    other_protocol = Player(port, "CqOtherProtocol", 1)
+    server.wait_for(r"CqOtherProtocol.* lost connection: This server runs Custom Questing (\S+) and you have "
+                    + re.escape(CHECK_MOD_VERSION) + r"\. Install \1 to join\.", 60)
+    other_protocol.close()
     player = Player(port)
     server.wait_for(rf"{PLAYER} joined the game", 60)
     server.run(f"give {PLAYER} minecraft:cobblestone", rf"{PLAYER} has made the advancement \[Stone Age\]")

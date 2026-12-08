@@ -14,6 +14,8 @@ import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.network.event.RegisterConfigurationTasksEvent;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
 
 @Mod(CustomQuesting.MOD_ID)
@@ -40,5 +42,7 @@ public final class CustomQuestingNeoForge {
                 TeamChanges.of(player.server).loggedIn(player.getUUID());
             }
         });
+        modBus.addListener(RegisterPayloadHandlersEvent.class, NeoForgePlatform::registerPayloads);
+        modBus.addListener(RegisterConfigurationTasksEvent.class, NeoForgePlatform::registerConfigurationTasks);
     }
 }

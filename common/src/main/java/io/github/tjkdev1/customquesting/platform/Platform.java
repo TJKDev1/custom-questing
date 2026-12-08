@@ -2,7 +2,12 @@ package io.github.tjkdev1.customquesting.platform;
 
 import java.util.Map;
 import java.util.ServiceLoader;
+import java.util.function.BiConsumer;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
 
 public interface Platform {
     Platform CURRENT = ServiceLookup.required(
@@ -16,6 +21,8 @@ public interface Platform {
     // Orders two mod versions the way the loader orders them in dependency ranges.
     int compareVersions(String first, String second);
 
+    String modVersion();
+
     default boolean hasPermission(CommandSourceStack source, QuestPermission permission) {
         return permission.isGrantedByDefault(source);
     }
@@ -25,4 +32,11 @@ public interface Platform {
     default void runAfterSavedDataWrites(Runnable task) {
         task.run();
     }
+
+    // Call it through ServerBoundPayloads, which drops payloads from players who have left. The handler runs on the
+    // server thread.
+    <T extends CustomPacketPayload> void registerServerBound(
+            CustomPacketPayload.Type<T> type,
+            StreamCodec<? super RegistryFriendlyByteBuf, T> codec,
+            BiConsumer<T, ServerPlayer> handler);
 }

@@ -2,6 +2,11 @@ package io.github.tjkdev1.customquesting.platform;
 
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
+import java.util.function.BiConsumer;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.server.level.ServerPlayer;
 import org.openjdk.jmh.annotations.Benchmark;
 import org.openjdk.jmh.annotations.BenchmarkMode;
 import org.openjdk.jmh.annotations.Fork;
@@ -35,6 +40,19 @@ public class PlatformBenchmark {
         @Override
         public int compareVersions(String first, String second) {
             return first.compareTo(second);
+        }
+
+        @Override
+        public String modVersion() {
+            return "benchmark";
+        }
+
+        @Override
+        public <T extends CustomPacketPayload> void registerServerBound(
+                CustomPacketPayload.Type<T> type,
+                StreamCodec<? super RegistryFriendlyByteBuf, T> codec,
+                BiConsumer<T, ServerPlayer> handler) {
+            throw new IllegalStateException("Benchmarks don't register payloads");
         }
     }
 }

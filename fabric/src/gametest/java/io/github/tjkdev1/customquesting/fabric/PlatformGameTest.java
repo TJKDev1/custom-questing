@@ -1,5 +1,6 @@
 package io.github.tjkdev1.customquesting.fabric;
 
+import io.github.tjkdev1.customquesting.gametest.NetworkGameTests;
 import io.github.tjkdev1.customquesting.gametest.PermissionGameTests;
 import io.github.tjkdev1.customquesting.platform.Platform;
 import java.util.List;
@@ -26,6 +27,18 @@ public final class PlatformGameTest implements FabricGameTest {
     public void versionsCompareByNumber(GameTestHelper helper) {
         helper.assertTrue(Platform.CURRENT.compareVersions("1.9", "1.10") < 0, "1.9 should come before 1.10");
         helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void modVersionIsTheFabricJarVersion(GameTestHelper helper) {
+        String version = Platform.CURRENT.modVersion();
+        helper.assertTrue(version.endsWith("+1.21.1-fabric"), "Expected a Fabric mod version, got " + version);
+        helper.succeed();
+    }
+
+    @GameTestGenerator
+    public static List<TestFunction> network() {
+        return NetworkGameTests.create(EMPTY_STRUCTURE);
     }
 
     @GameTestGenerator
