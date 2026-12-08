@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customquesting:fluid task",
+  "description": "The player hands in an amount of a fluid.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../defs.json#/$defs/entry"
+    }
+  ],
+  "properties": {
+    "fluid": {
+      "$ref": "../defs.json#/$defs/fluid_filter"
+    },
+    "amount": {
+      "description": "Millibuckets: 1,000 is one bucket. Converted to droplets on Fabric.",
+      "type": "integer",
+      "minimum": 1,
+      "default": 1000
+    },
+    "from": {
+      "$ref": "../defs.json#/$defs/stores"
+    }
+  },
+  "required": [
+    "fluid"
+  ],
+  "unevaluatedProperties": false
+}

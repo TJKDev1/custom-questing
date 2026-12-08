@@ -22,7 +22,7 @@ One quest per file, so two authors editing different quests never produce a merg
 
 ## Item filters
 
-Tasks and rewards match items with our own filter, defined in the schema so the web editor can validate it and build forms for it:
+Tasks match items with our own filter, defined in the schema so the web editor can validate it and build forms for it:
 
 | Field | Matches |
 |---|---|
@@ -51,7 +51,7 @@ A broken quest file never blocks the rest of the book and never stops a server f
 
 ## Data model
 
-The schemas list every field with its type and default: [book.json](../format/schema/book.json), [chapter.json](../format/schema/chapter.json), [quest.json](../format/schema/quest.json), and the definitions they share in [defs.json](../format/schema/defs.json).
+The schemas list every field with its type and default: [book.json](../format/schema/book.json), [chapter.json](../format/schema/chapter.json), [quest.json](../format/schema/quest.json), and the definitions they share in [defs.json](../format/schema/defs.json). `defs.json` picks the fragment for each task and reward by its `type`, and accepts a type without a fragment as any object.
 
 Stable allows one book per pack. A chapter's `book` field is optional, so a mod can ship a chapter without knowing the pack's book.
 
@@ -91,7 +91,38 @@ These work with every mod's content without compat code, because they match on r
 | `observe` | The player looks at a matching block or entity | Raycast while the quest is tracked |
 | `checkmark` | The player clicks it | Nothing |
 
-Every counting task accepts `count` and `"distinct": true`, as in "eat 20 different foods". `criterion` conditions use the trigger's own Mojang codec; the web editor treats them like `predicate`.
+Every counting task accepts `count` and `"distinct": true`, as in "eat 20 different foods", and `"automation": true`, which counts [fake players](DESIGN.md#progress-and-teams). `criterion` conditions use the trigger's own Mojang codec; the web editor treats them like `predicate`.
+
+### Task fields
+
+Each type's fragment in `format/schema/task/` lists its fields. Every task also has `id` and `type`. Counting tasks also take `count` (default 1), `distinct` and `automation` (both default `false`). An entity or block filter has the fields of an [item filter](#item-filters): `id`, `tag` and a raw `predicate`, in `EntityPredicate` or `BlockPredicate`.
+
+| Type | Fields | Fragment |
+|---|---|---|
+| `item` | `item`, an item filter, required. `count`, default 1. `consume`, default `false`: the task completes when the stores hold the items; with `true` the player hands them in with **Submit**. `from`, default `["inventory"]` | [item.json](../format/schema/task/item.json) |
+| `fluid` | `fluid`, a fluid `id` or `tag`, required. `amount` in millibuckets, default 1000; the mod converts to droplets on Fabric. `from` | [fluid.json](../format/schema/task/fluid.json) |
+| `energy` | `amount`, required: FE on NeoForge, Team Reborn Energy's E on Fabric, counted 1:1. `from` | [energy.json](../format/schema/task/energy.json) |
+| `xp` | `levels`, required. `consume`, default `false` | [xp.json](../format/schema/task/xp.json) |
+| `craft` | `item`, an item filter on the result, required | [craft.json](../format/schema/task/craft.json) |
+| `kill` | `entity`: the trigger's `entity` | [kill.json](../format/schema/task/kill.json) |
+| `tame` | `entity`: the trigger's `entity` | [tame.json](../format/schema/task/tame.json) |
+| `breed` | `entity`: the trigger's `child` | [breed.json](../format/schema/task/breed.json) |
+| `block` | `block`: a `location_check` on the trigger's `location`. `action`: `place`, `use` or `any`, default `any` | [block.json](../format/schema/task/block.json) |
+| `break` | `block` | [break.json](../format/schema/task/break.json) |
+| `use` | `item`: the trigger's `item` | [use.json](../format/schema/task/use.json) |
+| `interact` | `entity` and `item`, the held item: the trigger's `entity` and `item` | [interact.json](../format/schema/task/interact.json) |
+| `fish` | `item`, each caught item: the trigger's `item` | [fish.json](../format/schema/task/fish.json) |
+| `enchant` | `item` and `min_levels`, the fewest levels spent: the trigger's `item` and `levels` | [enchant.json](../format/schema/task/enchant.json) |
+| `brew` | `potion`, a potion id: the trigger's `potion` | [brew.json](../format/schema/task/brew.json) |
+| `trade` | `entity` and `item`, the item bought: the trigger's `villager` and `item` | [trade.json](../format/schema/task/trade.json) |
+| `location` | At least one of `dimension`; `biome` and `structure`, each an `id` or `tag`; `area`, `from` and `to` corners as `[x, y, z]`, both included; and `predicate`, a raw `LocationPredicate` | [location.json](../format/schema/task/location.json) |
+| `criterion` | `trigger`, required. `conditions`, in the trigger's codec | [criterion.json](../format/schema/task/criterion.json) |
+| `advancement` | `advancement`, required | [advancement.json](../format/schema/task/advancement.json) |
+| `stat` | `stat_type`, default `minecraft:custom`. `stat` and `value`, required | [stat.json](../format/schema/task/stat.json) |
+| `observe` | `block` or `entity`, exactly one | [observe.json](../format/schema/task/observe.json) |
+| `checkmark` | None | [checkmark.json](../format/schema/task/checkmark.json) |
+
+A filter field left out matches anything. `from` lists [store](COMPAT.md#resources-and-stores) ids.
 
 "Built on" names the vanilla trigger where one exists. Every trigger in the table exists in 1.21.1. GameTests in `common/src/gametest` fire each one through the code the game runs for the action, from the packet handler where there is one. What they showed:
 
@@ -109,7 +140,18 @@ Every counting task accepts `count` and `"distinct": true`, as in "eat 20 differ
 
 ## Rewards
 
-`item`, `xp`, `loot_table`, `command` (permission level 2, `@s` is the player), `choice` (the player picks N), `random` (weighted), `advancement` (grants one), `effect` (a mob effect).
+Each type's fragment in `format/schema/reward/` lists its fields. Every reward also has `id` and `type`. The rewards inside `choice` and `random` are whole rewards, with their own `id`.
+
+| Type | Gives | Fields | Fragment |
+|---|---|---|---|
+| `item` | Items | `item`, with `id` and `components`, required. `count`, default 1 | [item.json](../format/schema/reward/item.json) |
+| `xp` | Experience | `levels` or `points`, exactly one | [xp.json](../format/schema/reward/xp.json) |
+| `loot_table` | A loot table's roll | `loot_table`, required | [loot_table.json](../format/schema/reward/loot_table.json) |
+| `command` | A command run at permission level 2, where `@s` is the player | `command`, required, without the `/` | [command.json](../format/schema/reward/command.json) |
+| `choice` | The rewards the player picks | `rewards`, at least 2. `picks`, default 1 | [choice.json](../format/schema/reward/choice.json) |
+| `random` | One reward, picked by weight | `rewards`, at least 2, each `{ "weight": 1, "reward": {...} }`; `weight` defaults to 1 | [random.json](../format/schema/reward/random.json) |
+| `advancement` | An advancement | `advancement`, required | [advancement.json](../format/schema/reward/advancement.json) |
+| `effect` | A mob effect | `effect` and `duration` in ticks, required; -1 lasts until death or milk. `amplifier`, default 0 | [effect.json](../format/schema/reward/effect.json) |
 
 ## Quest text
 

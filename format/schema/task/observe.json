@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customquesting:observe task",
+  "description": "The player looks at a matching block or entity. The server raycasts for tasks on the team's frontier.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../defs.json#/$defs/entry"
+    }
+  ],
+  "properties": {
+    "block": {
+      "$ref": "../defs.json#/$defs/block_filter"
+    },
+    "entity": {
+      "$ref": "../defs.json#/$defs/entity_filter"
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "block"
+      ]
+    },
+    {
+      "required": [
+        "entity"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false
+}

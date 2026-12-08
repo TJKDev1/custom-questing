@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customquesting:brew task",
+  "description": "The player takes a matching potion from a brewing stand. Built on the minecraft:brewed_potion trigger: potion is its potion condition. Omitted: any potion.",
+  "type": "object",
+  "allOf": [
+    {
+      "$ref": "../defs.json#/$defs/entry"
+    },
+    {
+      "$ref": "../defs.json#/$defs/counter"
+    }
+  ],
+  "properties": {
+    "potion": {
+      "$ref": "../defs.json#/$defs/resource_location",
+      "description": "Potion id, such as minecraft:swiftness."
+    }
+  },
+  "unevaluatedProperties": false
+}
