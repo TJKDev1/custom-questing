@@ -43,7 +43,7 @@ Four things are versioned separately:
 |---|---|---|
 | Mod | Semantic versioning, `1.2.0+1.21.1-neoforge` | Every release; the suffix names the Minecraft version and loader |
 | API artifact | Semantic versioning | The API changes. A major bump breaks frozen parts; `@ApiStatus.Experimental` parts can change in any release |
-| File format | Integer in the book file | The format changes incompatibly; see [FORMAT.md](FORMAT.md#versions) |
+| File format | Integer in the book file and in every chapter file | The format changes incompatibly; see [FORMAT.md](FORMAT.md#versions) |
 | Network protocol | Integer | Packets change; see [DESIGN.md](DESIGN.md#sync) |
 
 ## Publishing
