@@ -88,10 +88,29 @@ public final class CanonicalWriter {
                 out.append('\n').append(indent).append(']');
             }
             case String string -> appendString(out, string);
-            case BigDecimal number -> out.append(number.toPlainString());
+            case BigDecimal number -> out.append(number(number));
             case Boolean bool -> out.append(bool);
             default -> throw new IllegalStateException("Not a canonical JSON value: " + value);
         }
+    }
+
+    // JavaScript's Number::toString, which JSON.stringify uses: plain digits from 1e-6 up to below 1e21, exponent form
+    // outside. number has no trailing zeros, so its unscaled digits are the shortest ones.
+    private static String number(BigDecimal number) {
+        if (number.signum() == 0) {
+            return "0";
+        }
+        if (number.signum() < 0) {
+            return "-" + number(number.negate());
+        }
+        String digits = number.unscaledValue().toString();
+        int point = digits.length() - number.scale();
+        if (point > -6 && point <= 21) {
+            return number.toPlainString();
+        }
+        String mantissa = digits.length() == 1 ? digits : digits.charAt(0) + "." + digits.substring(1);
+        int exponent = point - 1;
+        return mantissa + (exponent < 0 ? "e-" : "e+") + Math.abs(exponent);
     }
 
     // Escapes what JSON.stringify escapes and nothing else.
@@ -108,7 +127,11 @@ public final class CanonicalWriter {
                 case '\r' -> out.append("\\r");
                 case '\t' -> out.append("\\t");
                 default -> {
-                    if (c < 0x20) {
+                    if (Character.isHighSurrogate(c)
+                            && i + 1 < string.length()
+                            && Character.isLowSurrogate(string.charAt(i + 1))) {
+                        out.append(c).append(string.charAt(++i));
+                    } else if (c < 0x20 || Character.isSurrogate(c)) {
                         out.append(String.format("\\u%04x", (int) c));
                     } else {
                         out.append(c);

@@ -52,42 +52,43 @@ final class SchemaKeyOrder {
     }
 
     Object canonical(Object value, @Nullable Node schema) {
-        if (value instanceof Map<?, ?> object) {
-            Map<String, Node> properties = new LinkedHashMap<>();
-            if (schema != null) {
-                collect(schema, object, properties);
+        return switch (value) {
+            case Map<?, ?> object -> canonicalObject(object, schema);
+            case List<?> array -> {
+                Node items = schema == null ? null : itemsOf(schema);
+                yield array.stream().map(element -> canonical(element, items)).toList();
             }
-            Map<String, Object> result = new LinkedHashMap<>();
-            properties.forEach((key, property) -> {
-                Object field = object.get(key);
-                if (field != null) {
-                    visit.accept(property);
-                    Object written = canonical(field, property);
-                    if (!written.equals(defaultOf(property))) {
-                        result.put(key, written);
-                    }
-                }
-            });
-            object.forEach((key, field) -> {
-                if (!properties.containsKey(key)) {
-                    result.put((String) key, canonical(field, null));
-                }
-            });
-            return result;
-        }
-        if (value instanceof List<?> array) {
-            Node items = schema == null ? null : itemsOf(schema);
-            return array.stream().map(element -> canonical(element, items)).toList();
-        }
-        if (value instanceof Number number) {
             // Float.toString gives the shortest digits that read back as the same float.
-            return new BigDecimal(number instanceof Float single ? Float.toString(single) : number.toString())
-                    .stripTrailingZeros();
+            case Float number -> new BigDecimal(Float.toString(number)).stripTrailingZeros();
+            case Number number -> new BigDecimal(number.toString()).stripTrailingZeros();
+            case String string -> string;
+            case Boolean bool -> bool;
+            default -> throw new IllegalStateException("Not a JSON value: " + value);
+        };
+    }
+
+    private Map<String, Object> canonicalObject(Map<?, ?> object, @Nullable Node schema) {
+        Map<String, Node> properties = new LinkedHashMap<>();
+        if (schema != null) {
+            collect(schema, object, properties);
         }
-        if (value instanceof String || value instanceof Boolean) {
-            return value;
-        }
-        throw new IllegalStateException("Not a JSON value: " + value);
+        Map<String, Object> result = new LinkedHashMap<>();
+        properties.forEach((key, property) -> {
+            Object field = object.get(key);
+            if (field != null) {
+                visit.accept(property);
+                Object written = canonical(field, property);
+                if (!written.equals(defaultOf(property))) {
+                    result.put(key, written);
+                }
+            }
+        });
+        object.forEach((key, field) -> {
+            if (!properties.containsKey(key)) {
+                result.put((String) key, canonical(field, null));
+            }
+        });
+        return result;
     }
 
     private void collect(Node node, Map<?, ?> instance, Map<String, Node> properties) {

@@ -31,8 +31,20 @@ class CanonicalWriterTest {
     }
 
     @Test
+    void numbersOutsideThePlainRangeUseExponentForm() {
+        assertEquals(
+                "[\n  0.000001,\n  1e-7,\n  -1.5e-7,\n  100000000000000000000,\n  1e+21,\n  1.5e+21\n]\n",
+                text(List.of(1.0E-6, 1.0E-7, -1.5E-7, 1.0E20, 1.0E21, 1.5E21)));
+    }
+
+    @Test
     void stringsEscapeWhatJsonStringifyEscapes() {
         assertEquals("[\n  \"\\\"\\\\\\b\\f\\n\\r\\t\\u001f<é\"\n]\n", text(List.of("\"\\\b\f\n\r\t\u001f<é")));
+    }
+
+    @Test
+    void onlyUnpairedSurrogatesAreEscaped() {
+        assertEquals("[\n  \"😀 \\ud83d \\ude00 \\ude00\\ud83d\"\n]\n", text(List.of("😀 \uD83D \uDE00 \uDE00\uD83D")));
     }
 
     @Test
