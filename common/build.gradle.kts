@@ -72,6 +72,7 @@ dependencies {
     // The test source set has Minecraft's libraries, and NeoForm pins slf4j-api strictly to Minecraft's version, but
     // ArchUnit asks for a newer one. A strict version on a direct dependency wins over both; ArchUnit runs on any 2.0.x.
     testImplementation(libs.slf4j.api) { version { strictly(libs.versions.slf4j.get()) } }
+    "benchmarksRuntimeOnly"(files(schemaFragments))
     "benchmarksImplementation"(libs.jmh.core)
     "benchmarksAnnotationProcessor"(libs.jmh.generator)
 }
@@ -112,10 +113,31 @@ val jmhAllocations = tasks.register<JavaExec>("jmhAllocations") {
     outputs.file(results)
     args("-prof", "gc", "-f", "1", "-wi", "3", "-w", "500ms", "-i", "3", "-r", "500ms", "-rf", "json")
     args("-e", "CriterionTaskBenchmark.dispatch")
+    // Decoding and linking 10,000 quests allocate more as the book format grows; the nightly benchmarks report them.
+    args("-e", "ScaleBenchmark")
     argumentProviders.add { listOf("-rff", results.get().asFile.absolutePath) }
     // A failed run must not leave an older run's results for the check to read.
     doFirst { results.get().asFile.delete() }
 }
+
+val scaleFixture = rootProject.file("format/fixtures/scale")
+
+// Writes format/fixtures/scale/ from a fixed seed. See docs/DESIGN.md#scale.
+tasks.register<JavaExec>("scaleFixture") {
+    description = "Writes the 10,000-quest scale fixture to format/fixtures/scale/, or to -PscaleFixture=<folder>."
+    classpath = benchmarks.runtimeClasspath
+    mainClass = "io.github.tjkdev1.customquesting.quest.ScaleFixture"
+    val folder = providers.gradleProperty("scaleFixture").map { file(it) }.orElse(scaleFixture)
+    // Any seed works; changing it rewrites every file.
+    argumentProviders.add { listOf(folder.get().absolutePath, "8") }
+    workingDir = temporaryDir
+    doFirst {
+        folder.get().deleteRecursively()
+        workingDir.mkdirs()
+    }
+}
+
+jmh.configure { systemProperty("customquesting.scaleFixture", scaleFixture.absolutePath) }
 
 listOf(jmh, jmhAllocations).forEach {
     it.configure {
