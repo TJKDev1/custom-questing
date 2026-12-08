@@ -1,9 +1,11 @@
 package io.github.tjkdev1.customquesting.pack;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.common.collect.ImmutableSet;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -11,10 +13,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.repository.Pack;
+import net.minecraft.server.packs.repository.RepositorySource;
 import net.minecraft.server.packs.resources.IoSupplier;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -32,6 +36,21 @@ class QuestPackSourceTest {
         assertTrue(pack.isRequired());
         assertTrue(pack.getCompatibility().isCompatible());
         assertTrue(Files.isDirectory(config.resolve("customquesting/pack")));
+    }
+
+    @Test
+    void appendsTheQuestPackAfterTheExistingSources() {
+        RepositorySource vanilla = packs -> {};
+        List<RepositorySource> sources = List.copyOf(QuestPackSource.appendTo(ImmutableSet.of(vanilla), config));
+        assertEquals(2, sources.size());
+        assertEquals(vanilla, sources.get(0));
+        assertInstanceOf(QuestPackSource.class, sources.get(1));
+    }
+
+    @Test
+    void appendedSetAcceptsLaterSources() {
+        Set<RepositorySource> sources = QuestPackSource.appendTo(ImmutableSet.of(), config);
+        assertTrue(sources.add(packs -> {}));
     }
 
     @Test
