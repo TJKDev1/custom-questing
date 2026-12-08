@@ -43,6 +43,9 @@ updates:
       # Builds from 0.117 on are for Minecraft 1.21.4 and later; 1.21.1 builds stay on 0.116.
       - dependency-name: net.fabricmc.fabric-api:fabric-api
         versions: [">= 0.117"]
+      # 0.3.2 and 0.3.3 call Minecraft 1.21.2 methods, and 0.4.0 and later need 1.21.6.
+      - dependency-name: me.lucko:fabric-permissions-api
+        versions: [">= 0.3.2"]
   - package-ecosystem: npm
     directory: /editor
     schedule:

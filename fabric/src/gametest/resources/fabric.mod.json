@@ -11,7 +11,8 @@
       "io.github.tjkdev1.customquesting.fabric.CriterionTaskGameTest",
       "io.github.tjkdev1.customquesting.fabric.QuestPackGameTest",
       "io.github.tjkdev1.customquesting.fabric.ProgressStoreGameTest",
-      "io.github.tjkdev1.customquesting.fabric.TeamGameTest"
+      "io.github.tjkdev1.customquesting.fabric.TeamGameTest",
+      "io.github.tjkdev1.customquesting.fabric.compat.fabricpermissionsapi.PermissionsApiGameTest"
     ]
   },
   "depends": {

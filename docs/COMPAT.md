@@ -181,7 +181,7 @@ The core loads a descriptor class only when the mod is present and its version i
 
 `Integration` has no side yet. The JEI module, which is client-only, adds it. `register` takes no registrar yet, because the one abstraction that exists, `TeamProvider`, is set through `TeamChanges.useProvider`.
 
-The descriptors are the source of truth for the integration tables below. A test fails if a descriptor's mod id isn't in backticks in the first cell of a table row in this file.
+The descriptors are the source of truth for the integration tables below. A test fails if a descriptor's mod id isn't in backticks in the first cell of a table row in this file. An optional library that one loader calls has no descriptor; see [DESIGN.md](DESIGN.md#mod-integrations).
 
 ### Editor schema fragments
 

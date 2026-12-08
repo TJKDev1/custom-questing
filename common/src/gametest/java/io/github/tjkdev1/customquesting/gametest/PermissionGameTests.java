@@ -12,7 +12,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.players.ServerOpListEntry;
 
 // Each loader registers these through a @GameTestGenerator method and passes the id of its own empty structure. With
-// no permissions mod answering, the source's permission level decides.
+// no permissions mod answering, the source's permission level decides. On Fabric, these run through
+// fabric-permissions-api in runGameTest and without it in runGameTestWithoutPermissionsApi.
 public final class PermissionGameTests {
     private static final String BATCH = "customquesting";
 

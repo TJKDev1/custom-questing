@@ -4,6 +4,7 @@ import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.network.ProtocolCheck;
 import io.github.tjkdev1.customquesting.network.ProtocolVersion;
 import io.github.tjkdev1.customquesting.platform.Platform;
+import io.github.tjkdev1.customquesting.platform.QuestPermission;
 import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
@@ -16,6 +17,7 @@ import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.Version;
 import net.fabricmc.loader.api.VersionParsingException;
 import net.fabricmc.loader.api.metadata.ModMetadata;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -23,6 +25,12 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.ServerConfigurationPacketListenerImpl;
 
 public final class FabricPlatform implements Platform {
+    private static final String PERMISSIONS_API = "fabric-permissions-api-v0";
+    private static final String PERMISSIONS_API_CHECK =
+            "io.github.tjkdev1.customquesting.fabric.compat.fabricpermissionsapi.PermissionsApiCheck";
+
+    private final PermissionCheck permissionCheck = loadPermissionCheck();
+
     @Override
     public String loaderName() {
         return "Fabric";
@@ -91,5 +99,24 @@ public final class FabricPlatform implements Platform {
         }
         client.refusal(ProtocolVersion.current())
                 .ifPresentOrElse(listener::disconnect, () -> listener.completeTask(ProtocolCheck.TYPE));
+    }
+
+    @Override
+    public boolean hasPermission(CommandSourceStack source, QuestPermission permission) {
+        return permissionCheck.hasPermission(source, permission);
+    }
+
+    private static PermissionCheck loadPermissionCheck() {
+        if (!FabricLoader.getInstance().isModLoaded(PERMISSIONS_API)) {
+            return (source, permission) -> permission.isGrantedByDefault(source);
+        }
+        try {
+            return Class.forName(PERMISSIONS_API_CHECK)
+                    .asSubclass(PermissionCheck.class)
+                    .getConstructor()
+                    .newInstance();
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Can't load " + PERMISSIONS_API_CHECK, e);
+        }
     }
 }

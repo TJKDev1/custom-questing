@@ -72,5 +72,24 @@ public final class BoundaryRules {
                         "a missing optional mod must never cause NoClassDefFoundError; see docs/CODE_STYLE.md#boundaries");
     }
 
+    @ArchTest
+    public static final ArchRule onlyCompatClassesNameCompatClasses = noClasses()
+            .that()
+            .resideOutsideOfPackage("io.github.tjkdev1.customquesting..compat.*..")
+            .should()
+            .dependOnClassesThat()
+            .resideInAPackage("io.github.tjkdev1.customquesting..compat.*..")
+            .because("the core loads a compat module by name after checking its mod is present; see"
+                    + " docs/CODE_STYLE.md#boundaries");
+
+    @ArchTest
+    public static final ArchRule onlyItsCompatModuleUsesFabricPermissionsApi = noClasses()
+            .that()
+            .resideOutsideOfPackage("io.github.tjkdev1.customquesting..compat.fabricpermissionsapi..")
+            .should()
+            .dependOnClassesThat()
+            .resideInAPackage("me.lucko.fabric.api.permissions..")
+            .because("fabric-permissions-api is optional; see docs/CODE_STYLE.md#boundaries");
+
     private BoundaryRules() {}
 }
