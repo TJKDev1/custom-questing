@@ -1,0 +1,14 @@
+{
+  "title": "Duplicate Id",
+  "tasks": [
+    {
+      "id": "ready",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "ready",
+      "type": "customquesting:xp",
+      "levels": 1
+    }
+  ]
+}

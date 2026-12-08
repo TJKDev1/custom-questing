@@ -1,0 +1,57 @@
+{
+  "title": "Into the Caves",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "examplepack:getting_started/tools",
+      "examplepack:getting_started/explore"
+    ]
+  },
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "furnace",
+      "type": "customquesting:block",
+      "block": {
+        "id": "minecraft:furnace"
+      },
+      "action": "place"
+    },
+    {
+      "id": "diamonds",
+      "type": "customquesting:observe",
+      "block": {
+        "id": "minecraft:diamond_ore"
+      }
+    },
+    {
+      "id": "creeper",
+      "type": "customquesting:observe",
+      "entity": {
+        "id": "minecraft:creeper"
+      }
+    },
+    {
+      "id": "stone",
+      "type": "customquesting:stat",
+      "stat_type": "minecraft:mined",
+      "stat": "minecraft:stone",
+      "value": 100
+    }
+  ],
+  "rewards": [
+    {
+      "id": "dungeon",
+      "type": "customquesting:loot_table",
+      "loot_table": "minecraft:chests/simple_dungeon"
+    },
+    {
+      "id": "torches",
+      "type": "customquesting:command",
+      "command": "give @s minecraft:torch 32"
+    }
+  ]
+}

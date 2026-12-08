@@ -1,0 +1,107 @@
+{
+  "title": "Animal Husbandry",
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "examplepack:getting_started/wood",
+      "examplepack:getting_started/tools"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "wolf",
+      "type": "customquesting:tame",
+      "entity": {
+        "id": "minecraft:wolf"
+      }
+    },
+    {
+      "id": "calves",
+      "type": "customquesting:breed",
+      "entity": {
+        "predicate": {
+          "type": "minecraft:cow"
+        }
+      },
+      "count": 3
+    },
+    {
+      "id": "shear",
+      "type": "customquesting:interact",
+      "entity": {
+        "tag": "examplepack:shearable"
+      },
+      "item": {
+        "id": "minecraft:shears"
+      }
+    },
+    {
+      "id": "zombies",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie",
+        "predicate": {
+          "flags": {
+            "is_on_fire": true
+          }
+        }
+      },
+      "count": 5,
+      "automation": true
+    },
+    {
+      "id": "wheat",
+      "type": "customquesting:break",
+      "block": {
+        "id": "minecraft:wheat",
+        "predicate": {
+          "state": {
+            "age": "7"
+          }
+        }
+      },
+      "count": 32
+    },
+    {
+      "id": "composter",
+      "type": "customquesting:block",
+      "block": {
+        "predicate": {
+          "blocks": "minecraft:composter"
+        }
+      },
+      "action": "use"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "pick",
+      "type": "customquesting:choice",
+      "rewards": [
+        {
+          "id": "seeds",
+          "type": "customquesting:item",
+          "item": {
+            "id": "minecraft:wheat_seeds"
+          },
+          "count": 16
+        },
+        {
+          "id": "bonemeal",
+          "type": "customquesting:item",
+          "item": {
+            "id": "minecraft:bone_meal"
+          },
+          "count": 8
+        },
+        {
+          "id": "haste",
+          "type": "customquesting:effect",
+          "effect": "minecraft:haste",
+          "duration": 1200
+        }
+      ],
+      "picks": 2
+    }
+  ]
+}

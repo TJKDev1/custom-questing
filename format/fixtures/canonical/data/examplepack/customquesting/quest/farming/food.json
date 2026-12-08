@@ -1,0 +1,69 @@
+{
+  "title": "A Varied Diet",
+  "dependencies": [
+    "examplepack:farming/animals"
+  ],
+  "visibility": "secret",
+  "tasks": [
+    {
+      "id": "foods",
+      "type": "customquesting:use",
+      "item": {
+        "tag": "c:foods"
+      },
+      "count": 20,
+      "distinct": true
+    },
+    {
+      "id": "fish",
+      "type": "customquesting:fish",
+      "item": {
+        "tag": "minecraft:fishes",
+        "predicate": {
+          "count": {
+            "min": 1
+          }
+        }
+      },
+      "count": 5
+    },
+    {
+      "id": "emerald",
+      "type": "customquesting:trade",
+      "entity": {
+        "id": "minecraft:wandering_trader"
+      },
+      "item": {
+        "id": "minecraft:emerald"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "lucky",
+      "type": "customquesting:random",
+      "rewards": [
+        {
+          "weight": 3,
+          "reward": {
+            "id": "bread",
+            "type": "customquesting:item",
+            "item": {
+              "id": "minecraft:bread"
+            },
+            "count": 8
+          }
+        },
+        {
+          "reward": {
+            "id": "cake",
+            "type": "customquesting:item",
+            "item": {
+              "id": "minecraft:cake"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

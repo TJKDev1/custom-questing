@@ -1,0 +1,34 @@
+{
+  "title": "Look Around",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "examplepack:getting_started/wood"
+  ],
+  "visibility": "hidden",
+  "tasks": [
+    {
+      "id": "adventure",
+      "type": "customquesting:advancement",
+      "advancement": "minecraft:adventure/root"
+    },
+    {
+      "id": "ready",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "levels",
+      "type": "customquesting:xp",
+      "levels": 2
+    }
+  ],
+  "optional": true,
+  "previous_ids": [
+    "examplepack:getting_started/look_around"
+  ],
+  "notes": "Kept optional so speedrunners can skip it."
+}

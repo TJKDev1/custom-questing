@@ -3,3 +3,5 @@ gradlew text eol=lf
 *.jar binary
 # Biome formats with LF and fails CRLF checkouts.
 /editor/** text eol=lf
+# The canonical fixtures are compared byte for byte, by the Java and the editor tests.
+/format/fixtures/** text eol=lf

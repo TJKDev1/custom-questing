@@ -1,0 +1,7 @@
+{
+  "title": "Unknown Dependency",
+  "dependencies": [
+    "examplepack:getting_started/wood",
+    "examplepack:getting_started/missing"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Punch a Tree",
+  "icon": "minecraft:oak_log",
+  "description": "Break logs with your hands, then turn them into a <item:minecraft:crafting_table>.",
+  "tasks": [
+    {
+      "id": "logs",
+      "type": "customquesting:break",
+      "block": {
+        "tag": "minecraft:logs"
+      },
+      "count": 16
+    },
+    {
+      "id": "table",
+      "type": "customquesting:craft",
+      "item": {
+        "id": "minecraft:crafting_table"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "apples",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:apple"
+      },
+      "count": 4
+    }
+  ]
+}

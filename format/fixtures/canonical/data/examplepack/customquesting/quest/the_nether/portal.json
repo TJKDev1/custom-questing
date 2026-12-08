@@ -1,0 +1,84 @@
+{
+  "title": "Through the Portal",
+  "icon": "minecraft:obsidian",
+  "dependencies": [
+    "examplepack:getting_started/mining"
+  ],
+  "tasks": [
+    {
+      "id": "fortress",
+      "type": "customquesting:location",
+      "dimension": "minecraft:the_nether",
+      "biome": {
+        "tag": "minecraft:is_nether"
+      },
+      "structure": {
+        "id": "minecraft:fortress"
+      },
+      "area": {
+        "from": [
+          -64,
+          0,
+          -64
+        ],
+        "to": [
+          64,
+          128,
+          64
+        ]
+      },
+      "predicate": {
+        "light": {
+          "light": {
+            "max": 7
+          }
+        }
+      },
+      "count": 60
+    },
+    {
+      "id": "blaze",
+      "type": "customquesting:criterion",
+      "trigger": "minecraft:player_hurt_entity",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:blaze"
+        }
+      }
+    },
+    {
+      "id": "lava",
+      "type": "customquesting:fluid",
+      "fluid": {
+        "tag": "minecraft:lava"
+      },
+      "amount": 4000,
+      "from": [
+        "examplepack:tank"
+      ]
+    },
+    {
+      "id": "power",
+      "type": "customquesting:energy",
+      "amount": 100000,
+      "from": [
+        "examplepack:battery",
+        "inventory"
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "id": "nether",
+      "type": "customquesting:advancement",
+      "advancement": "minecraft:nether/root"
+    },
+    {
+      "id": "fire",
+      "type": "customquesting:effect",
+      "effect": "minecraft:fire_resistance",
+      "duration": -1,
+      "amplifier": 1
+    }
+  ]
+}
