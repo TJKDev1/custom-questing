@@ -53,6 +53,8 @@ A broken quest file never blocks the rest of the book and never stops a server f
 
 `format/fixtures/invalid/<kind>/` has one broken file per case. Next to each, `<name>.expected.json` gives the JSON path and the reason the loader reports. The schema rejects `missing_field` and `wrong_type`. The loader alone catches `unknown_type`, `duplicate_id`, `unknown_dependency`, checked against the canonical pack, and `newer_format`.
 
+The mod reports the same path and reason, except that it reports `wrong_type` as `invalid_value`, its reason for any value its codecs reject. It also reports `experimental_type` and `experimental_field` for an experimental type or field in a book without `"experimental": true`. Each reason has the translation key `customquesting.error.<reason>`.
+
 ## Data model
 
 The schemas list every field with its type and default: [book.json](../format/schema/book.json), [chapter.json](../format/schema/chapter.json), [quest.json](../format/schema/quest.json), and the definitions they share in [defs.json](../format/schema/defs.json). `defs.json` picks the fragment for each task and reward by its `type`, and accepts a type without a fragment as any object.
