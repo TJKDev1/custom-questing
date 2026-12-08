@@ -1,5 +1,6 @@
 package io.github.tjkdev1.customquesting.task;
 
+import io.github.tjkdev1.customquesting.HotPath;
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import java.util.HashMap;
@@ -63,6 +64,7 @@ public final class CriterionTaskTracker {
 
     // Called at the head of PlayerAdvancements.award for every advancement criterion a player is awarded. Returns
     // true if the holder is a task's, in which case vanilla must not handle it.
+    @HotPath
     public boolean award(PlayerAdvancements advancements, UUID player, AdvancementHolder holder) {
         TaskListener<?> listener = listeners.get(holder.id());
         if (listener == null) {
