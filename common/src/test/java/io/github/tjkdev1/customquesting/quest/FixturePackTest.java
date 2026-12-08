@@ -41,11 +41,11 @@ class FixturePackTest {
     // Writes what JSON.stringify(value, null, 2) writes, so the editor's writer can produce the same bytes.
     private static final Gson GSON =
             new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
-    private static final Path FIXTURES =
+    static final Path FIXTURES =
             Objects.requireNonNull(classpathFolder("canonical").getParent());
-    private static final Path PACK = FIXTURES.resolve("canonical/data/examplepack/customquesting");
+    static final Path PACK = FIXTURES.resolve("canonical/data/examplepack/customquesting");
 
-    private static Path classpathFolder(String name) {
+    static Path classpathFolder(String name) {
         try {
             return Path.of(Objects.requireNonNull(FixturePackTest.class.getResource("/" + name))
                     .toURI());
@@ -54,7 +54,7 @@ class FixturePackTest {
         }
     }
 
-    private static List<Path> jsonFiles(Path folder) {
+    static List<Path> jsonFiles(Path folder) {
         try (Stream<Path> files = Files.walk(folder)) {
             return files.filter(file -> file.toString().endsWith(".json"))
                     .sorted()
@@ -64,7 +64,7 @@ class FixturePackTest {
         }
     }
 
-    private static String read(Path file) {
+    static String read(Path file) {
         try {
             return Files.readString(file, StandardCharsets.UTF_8);
         } catch (IOException e) {
@@ -73,7 +73,7 @@ class FixturePackTest {
     }
 
     // book, chapter or quest: the folder under data/<namespace>/customquesting/.
-    private static String kindOf(Path canonicalFile) {
+    static String kindOf(Path canonicalFile) {
         return PACK.relativize(canonicalFile).getName(0).toString();
     }
 
@@ -93,7 +93,7 @@ class FixturePackTest {
                 .toList();
     }
 
-    private static String fileName(Path file) {
+    static String fileName(Path file) {
         return FIXTURES.relativize(file).toString().replace('\\', '/');
     }
 

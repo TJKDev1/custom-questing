@@ -16,5 +16,11 @@
   "customquesting.screen.ui_test.sample_text": "# Getting started\n\nCraft an **iron pickaxe** and mine <item:minecraft:diamond>. Select text with the mouse or with Shift and the arrow keys, then copy, cut and paste it. Ctrl+Z undoes and Ctrl+Y redoes.\n\n- Long words such as Pneumonoultramicroscopicsilicovolcanoconiosis wrap inside the word.\n- Characters outside the Basic Multilingual Plane: 𝄞 and 😀.\n",
   "customquesting.error.protocol_mismatch": "This server runs Custom Questing %1$s and you have %2$s. Install %1$s to join.",
   "customquesting.error.mod_missing": "This server needs Custom Questing %s. Install it to join.",
-  "customquesting.error.protocol_unasked": "Your client sent its Custom Questing version when the server didn't ask for it. Reconnect, and if it happens again, update Custom Questing."
+  "customquesting.error.protocol_unasked": "Your client sent its Custom Questing version when the server didn't ask for it. Reconnect, and if it happens again, update Custom Questing.",
+  "customquesting.error.missing_field": "Skipped %1$s: field %2$s is missing. Add it.",
+  "customquesting.error.unknown_type": "Skipped %1$s: %2$s is %3$s, a type no installed mod adds. Install the mod that adds it or remove the entry.",
+  "customquesting.error.duplicate_id": "Skipped %1$s: %2$s is %3$s, which an earlier entry in the same list uses. Give each entry its own id.",
+  "customquesting.error.newer_format": "Skipped %1$s: it has format %3$s, which this version of Custom Questing can't read. Install a version that reads format %3$s.",
+  "customquesting.error.experimental": "Skipped %1$s: %2$s uses the experimental %3$s. Set \"experimental\": true in the book file to turn experimental features on.",
+  "customquesting.error.invalid_value": "Skipped %1$s: %2$s isn't valid: %3$s"
 }
