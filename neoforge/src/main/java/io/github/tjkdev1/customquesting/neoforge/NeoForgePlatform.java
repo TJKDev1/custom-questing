@@ -113,8 +113,11 @@ public final class NeoForgePlatform implements Platform {
     }
 
     private static void checkProtocol(ProtocolVersion client, IPayloadContext context) {
-        if (!(context.listener() instanceof ServerConfigurationPacketListener listener)
-                || !ProtocolCheck.takeAnswer(listener)) {
+        if (!(context.listener() instanceof ServerConfigurationPacketListener listener)) {
+            throw new IllegalStateException(
+                    "Server-bound payload " + ProtocolVersion.TYPE.id() + " has no server configuration listener");
+        }
+        if (!ProtocolCheck.takeAnswer(listener)) {
             context.disconnect(ProtocolVersion.unaskedRefusal());
             return;
         }
