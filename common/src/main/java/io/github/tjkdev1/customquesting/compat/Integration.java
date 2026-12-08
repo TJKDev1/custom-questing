@@ -1,14 +1,8 @@
 package io.github.tjkdev1.customquesting.compat;
 
-// The descriptor of a compat/<modid>/ module. The module names its class in the resource
-// customquesting/integrations/<modid>, and the core loads that class only when the mod is loaded. It needs a public
+// The descriptor of a compat/<modid>/ module. The resource customquesting/integrations/<modid>.properties names its
+// class and the supported version range, so the core checks the range before it loads the class. It needs a public
 // no-argument constructor.
 public interface Integration {
-    // Inclusive, in the loader's version order.
-    String minVersion();
-
-    // Exclusive, in the loader's version order.
-    String maxVersion();
-
     void register();
 }

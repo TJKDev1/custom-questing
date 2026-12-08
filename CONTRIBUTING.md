@@ -40,7 +40,7 @@ A PR is done when all of these hold:
 
 ```sh
 vale sync                                        # once: the Java and TypeScript grammars for code comments
-vale docs/ README.md CONTRIBUTING.md CLAUDE.md common common-exp neoforge fabric editor   # word rules, code comments too
+vale docs/ README.md CONTRIBUTING.md CLAUDE.md common common-exp neoforge fabric compat editor   # word rules, code comments too
 python scripts/check_docs.py                     # structure and links
 ./gradlew spotlessApply                          # formats Java
 ./gradlew build                                  # compiles, checks, tests and runs the GameTests on both loaders
@@ -60,7 +60,7 @@ CI also checks your PR title and commit messages. The editor checks get added he
 | `spotlessCheck` | The same formatter, without writing | A file isn't formatted. Run `spotlessApply` |
 | `compileJava`, `compileTestJava`, `compileTestFixturesJava`, `compileGametestJava`, `compileBenchmarksJava` | javac with Error Prone and NullAway. The code JMH generates for the benchmarks is left out of both | Error Prone reports anything, because warnings are errors. NullAway finds a possible null dereference, or a package without `@NullMarked` |
 | `checkstyleMain`, `checkstyleTest`, `checkstyleTestFixtures`, `checkstyleGametest`, `checkstyleBenchmarks` | Checkstyle with `config/checkstyle/checkstyle.xml` | A class name ends in a banned suffix, Javadoc is outside `..api..`, a `TODO` has no issue number, or a comment is a banner |
-| `test` | ArchUnit on the classes of every source set in the module: nothing outside `..client.render..` uses `GuiGraphics`, and nothing outside `..client..` uses our client classes or the client packages of Minecraft and the loaders. ArchUnit on the module's main classes: our `..api..` uses only `..api..` and the libraries in [CODE_STYLE.md](docs/CODE_STYLE.md#boundaries). In `common`, also the JUnit 5 tests in `common/src/test`, and ArchUnit on `common`'s main classes: they use only `common` and those libraries | A test fails |
+| `test` | ArchUnit on the classes of every source set in the module: nothing outside `..client.render..` uses `GuiGraphics`, and nothing outside `..client..` uses our client classes or the client packages of Minecraft and the loaders, and nothing outside `compat.<modid>` uses a mod listed in `BoundaryRules.MOD_PACKAGES`. ArchUnit on the module's main classes: our `..api..` uses only `..api..` and the libraries in [CODE_STYLE.md](docs/CODE_STYLE.md#boundaries). In `common`, also the JUnit 5 tests in `common/src/test`, and ArchUnit on `common`'s main classes: they use only `common` and those libraries. In each `compat/<modid>/` module, also a test that the mod id has a row in `docs/COMPAT.md` | A test fails |
 | `:common:pitest` | PIT mutation testing on `common`, without the ArchUnit tests. The report is in `common/build/reports/pitest/` | Fewer than 80% of mutants are killed, or PIT finds nothing to mutate |
 | `:neoforge:runGameTest` | NeoForge GameTest server with the tests in `neoforge/src/gametest` and the shared ones in `common/src/gametest` | A required GameTest fails |
 | `:fabric:runGameTest` | Fabric API GameTest server with the tests in `fabric/src/gametest` and the shared ones in `common/src/gametest` | A required GameTest fails |

@@ -27,7 +27,8 @@ class CompatRowTest {
         }
         URL descriptors = Objects.requireNonNull(getClass().getResource("/customquesting/integrations"));
         try (Stream<Path> files = Files.list(Path.of(descriptors.toURI()))) {
-            List<String> withoutRow = files.map(file -> file.getFileName().toString())
+            List<String> withoutRow = files.map(
+                            file -> file.getFileName().toString().replace(".properties", ""))
                     .filter(modId -> !hasRow(compat, modId))
                     .toList();
             assertEquals(List.of(), withoutRow, "mod ids with no row in docs/COMPAT.md");

@@ -175,9 +175,9 @@ Consumers: KubeJS, CraftTweaker, Simple Discord Link, chat announcements, toasts
 
 ### Integration descriptors
 
-Each module in `compat/<modid>/` has one descriptor class, which implements `Integration`: the supported version range and a `register` method. The module names the class in the resource `customquesting/integrations/<modid>`, and no other code names it.
+Each module in `compat/<modid>/` has one descriptor: the resource `customquesting/integrations/<modid>.properties`, and the class it names, which implements `Integration`. The resource holds `class`, `minVersion` and `maxVersion`. The range runs from `minVersion`, inclusive, to `maxVersion`, exclusive, in the loader's own version order: Maven's on NeoForge and Fabric Loader's on Fabric. No code names the class.
 
-On startup, the core looks for that resource for each loaded mod. If it's there, the core loads the class and compares the mod's version with the range. The range runs from a minimum, inclusive, to a maximum, exclusive, in the loader's own version order: Maven's on NeoForge and Fabric Loader's on Fabric. If the version is outside it, the core logs a warning and skips the module. If loading the class or `register` throws, the core logs it and disables that one module; the game keeps running.
+The core loads a descriptor class only when the mod is present and its version is in range. On startup it looks for the resource for each loaded mod and checks the range before it loads the class. If the version is outside the range, the core logs a warning and skips the module. If loading the class or `register` throws, the core logs it and disables that one module; the game keeps running.
 
 `Integration` has no side yet. The JEI module, which is client-only, adds it. `register` takes no registrar yet, because the one abstraction that exists, `TeamProvider`, is set through `TeamChanges.useProvider`.
 

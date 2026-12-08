@@ -34,15 +34,20 @@ class IntegrationsTest {
     }
 
     @Test
-    void versionBelowMinimumIsSkipped() {
+    void versionBelowMinimumNeverLoadsTheDescriptor() {
         assertEquals(List.of(), Integrations.load(Map.of("recorded", "0.9"), String::compareTo));
-        assertEquals(List.of("recorded constructed"), EVENTS);
+        assertEquals(List.of(), EVENTS);
+    }
+
+    @Test
+    void minimumVersionIsIncluded() {
+        assertEquals(List.of("recorded"), Integrations.load(Map.of("recorded", "1.0"), String::compareTo));
     }
 
     @Test
     void maximumVersionIsExcluded() {
         assertEquals(List.of(), Integrations.load(Map.of("recorded", "2.0"), String::compareTo));
-        assertEquals(List.of("recorded constructed"), EVENTS);
+        assertEquals(List.of(), EVENTS);
     }
 
     @Test
@@ -64,32 +69,12 @@ class IntegrationsTest {
         }
 
         @Override
-        public String minVersion() {
-            return "1.0";
-        }
-
-        @Override
-        public String maxVersion() {
-            return "2.0";
-        }
-
-        @Override
         public void register() {
             EVENTS.add("recorded registered");
         }
     }
 
     public static final class Failing implements Integration {
-        @Override
-        public String minVersion() {
-            return "1.0";
-        }
-
-        @Override
-        public String maxVersion() {
-            return "2.0";
-        }
-
         @Override
         public void register() {
             throw new IllegalStateException("thrown on purpose by a test");
@@ -102,16 +87,6 @@ class IntegrationsTest {
         }
 
         @Override
-        public String minVersion() {
-            return "1.0";
-        }
-
-        @Override
-        public String maxVersion() {
-            return "2.0";
-        }
-
-        @Override
         public void register() {
             EVENTS.add("absent registered");
         }
@@ -119,23 +94,15 @@ class IntegrationsTest {
 
     // Its initializer fails, as a descriptor does when the mod is missing a class it uses.
     public static final class Unloadable implements Integration {
-        private static final String MIN_VERSION = fail();
+        private static final String NAME = fail();
 
         private static String fail() {
             throw new NoClassDefFoundError("thrown on purpose by a test");
         }
 
         @Override
-        public String minVersion() {
-            return MIN_VERSION;
+        public void register() {
+            EVENTS.add(NAME);
         }
-
-        @Override
-        public String maxVersion() {
-            return "2.0";
-        }
-
-        @Override
-        public void register() {}
     }
 }
