@@ -126,11 +126,11 @@ Reward claims are recorded per player, not per team, so a claim follows the play
 | Case | Rule |
 |---|---|
 | A player joins a team | The player works on the team's progress. Their old progress stays with their old team |
-| A player leaves a team | The player starts a team of one with a copy of the team's progress |
-| Two teams merge | Completed quests and task counts are combined, taking the higher count |
+| A player leaves a team | The player starts a team of one with a copy of the team's progress, replacing what their team of one had before they joined |
+| Two teams merge | Completed quests and task counts are combined, taking the higher count. Distinct tasks combine the keys both teams counted |
 | A player switches teams | Rewards they claimed stay claimed; rewards they never claimed can be claimed on the new team |
 | A member is offline | Team progress still advances. Manual rewards wait for them; automatic rewards are given on their next login |
-| The team mod is removed | Each player gets a team of one with a copy of their last team's progress |
+| The team mod is removed | On their next login, each player gets a team of one with a copy of their last team's progress. `ProgressStore` keeps each player's last team for this |
 | A fake player acts (deployers, auto-crafters) | Ignored, unless the task sets `"automation": true` |
 | A spectator acts | Ignored |
 

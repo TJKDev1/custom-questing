@@ -3,10 +3,12 @@ package io.github.tjkdev1.customquesting.fabric;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.pack.QuestFiles;
 import io.github.tjkdev1.customquesting.pack.QuestReloadCommand;
+import io.github.tjkdev1.customquesting.team.TeamChanges;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.loader.api.FabricLoader;
@@ -45,5 +47,7 @@ public final class CustomQuestingFabric implements ModInitializer {
                 });
         CommandRegistrationCallback.EVENT.register(
                 (dispatcher, context, selection) -> QuestReloadCommand.register(dispatcher, QUEST_FILES));
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) ->
+                TeamChanges.of(server).loggedIn(handler.getPlayer().getUUID()));
     }
 }

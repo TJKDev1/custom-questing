@@ -21,6 +21,7 @@ import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.UUID;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
@@ -38,7 +39,8 @@ import net.minecraft.world.level.storage.LevelResource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-// Every team's progress and every player's reward claims, saved with the overworld as data/customquesting_progress.dat.
+// Every team's progress, every player's reward claims and last known team, saved with the overworld as
+// data/customquesting_progress.dat.
 //
 // The file lists each quest id, key and reward once, in the ids and rewards tables, and teams and players refer to
 // them by index in int arrays. The main thread encodes the save, and for 500 teams that each completed 10,000 quests,
@@ -67,13 +69,19 @@ public final class ProgressStore extends SavedData {
                     ClaimData.CODEC
                             .listOf()
                             .optionalFieldOf("claims", List.of())
-                            .forGetter(Data::claims))
+                            .forGetter(Data::claims),
+                    LastTeamData.CODEC
+                            .listOf()
+                            .optionalFieldOf("last_teams", List.of())
+                            .forGetter(Data::lastTeams))
             .apply(instance, Data::new));
 
     private final Object2ObjectOpenHashMap<UUID, TeamProgress> teams = new Object2ObjectOpenHashMap<>();
     private final Object2ObjectOpenHashMap<UUID, PlayerClaims> claims = new Object2ObjectOpenHashMap<>();
+    // The team each player was last seen in, so that a player keeps their team's progress if the team mod goes away.
+    private final Object2ObjectOpenHashMap<UUID, UUID> lastTeams = new Object2ObjectOpenHashMap<>();
 
-    ProgressStore() {}
+    public ProgressStore() {}
 
     public static ProgressStore get(MinecraftServer server) {
         return get(server.overworld().getDataStorage(), file(server));
@@ -140,6 +148,45 @@ public final class ProgressStore extends SavedData {
             claims.put(player, playerClaims);
         }
         return playerClaims;
+    }
+
+    public Optional<UUID> lastTeam(UUID player) {
+        return Optional.ofNullable(lastTeams.get(player));
+    }
+
+    // The player works on the team's progress from now on. The progress of the team they were in stays with it.
+    public void join(UUID player, UUID team) {
+        if (!team.equals(lastTeams.put(player, team))) {
+            setDirty();
+        }
+    }
+
+    // The player starts a team of one, whose id is the player's, with a copy of the team's progress. It replaces the
+    // progress the player's team of one had before they joined.
+    public void leave(UUID player, UUID team) {
+        if (team.equals(player)) {
+            throw new IllegalArgumentException("Player " + player + " can't leave their own team of one");
+        }
+        TeamProgress copy = new TeamProgress(this);
+        TeamProgress left = teams.get(team);
+        if (left != null) {
+            copy.merge(left);
+        }
+        teams.put(player, copy);
+        lastTeams.put(player, player);
+        setDirty();
+    }
+
+    // Moves from's progress into into's, taking the higher count of each task. The from team no longer exists.
+    public void merge(UUID from, UUID into) {
+        if (from.equals(into)) {
+            throw new IllegalArgumentException("Team " + from + " can't merge with itself");
+        }
+        TeamProgress merged = teams.remove(from);
+        if (merged != null) {
+            team(into).merge(merged);
+            setDirty();
+        }
     }
 
     @Override
@@ -225,7 +272,11 @@ public final class ProgressStore extends SavedData {
         for (RewardKey reward : rewards.values) {
             rewardData.add(new RewardData(ids.indexOf(reward.quest()), reward.reward()));
         }
-        return new Data(FORMAT, ids.values, rewardData, teamData, claimData);
+        List<LastTeamData> lastTeamData = new ArrayList<>(lastTeams.size());
+        for (Map.Entry<UUID, UUID> player : lastTeams.entrySet()) {
+            lastTeamData.add(new LastTeamData(player.getKey(), player.getValue()));
+        }
+        return new Data(FORMAT, ids.values, rewardData, teamData, claimData, lastTeamData);
     }
 
     // Every team gets its ids from the table, so a quest's id takes memory once, not once per team.
@@ -257,6 +308,12 @@ public final class ProgressStore extends SavedData {
             }
             PlayerClaims playerClaims = store.claims(claimData.player());
             playerClaims.claimed.addAll(entries(rewards, claimData.rewards(), "rewards"));
+        }
+        for (LastTeamData lastTeam : data.lastTeams()) {
+            if (store.lastTeams.put(lastTeam.player(), lastTeam.team()) != null) {
+                throw new IllegalStateException(
+                        "Quest progress lists the last team of player " + lastTeam.player() + " twice");
+            }
         }
         return store;
     }
@@ -304,7 +361,8 @@ public final class ProgressStore extends SavedData {
             List<ResourceLocation> ids,
             List<RewardData> rewards,
             List<TeamData> teams,
-            List<ClaimData> claims) {}
+            List<ClaimData> claims,
+            List<LastTeamData> lastTeams) {}
 
     private record RewardData(int quest, String reward) {
         static final Codec<RewardData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -339,5 +397,12 @@ public final class ProgressStore extends SavedData {
                         UUIDUtil.CODEC.fieldOf("player").forGetter(ClaimData::player),
                         INDEXES.fieldOf("rewards").forGetter(ClaimData::rewards))
                 .apply(instance, ClaimData::new));
+    }
+
+    private record LastTeamData(UUID player, UUID team) {
+        static final Codec<LastTeamData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                        UUIDUtil.CODEC.fieldOf("player").forGetter(LastTeamData::player),
+                        UUIDUtil.CODEC.fieldOf("team").forGetter(LastTeamData::team))
+                .apply(instance, LastTeamData::new));
     }
 }

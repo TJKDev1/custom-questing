@@ -4,6 +4,8 @@ import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.pack.QuestFiles;
 import io.github.tjkdev1.customquesting.pack.QuestPackSource;
 import io.github.tjkdev1.customquesting.pack.QuestReloadCommand;
+import io.github.tjkdev1.customquesting.team.TeamChanges;
+import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLPaths;
@@ -11,6 +13,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
 
 @Mod(CustomQuesting.MOD_ID)
@@ -32,5 +35,10 @@ public final class CustomQuestingNeoForge {
         NeoForge.EVENT_BUS.addListener(
                 RegisterCommandsEvent.class, event -> QuestReloadCommand.register(event.getDispatcher(), QUEST_FILES));
         NeoForge.EVENT_BUS.addListener(PermissionGatherEvent.Nodes.class, NeoForgePlatform::registerNodes);
+        NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedInEvent.class, event -> {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                TeamChanges.of(player.server).loggedIn(player.getUUID());
+            }
+        });
     }
 }

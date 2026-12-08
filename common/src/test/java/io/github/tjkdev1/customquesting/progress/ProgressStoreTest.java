@@ -12,8 +12,11 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Stream;
 import net.minecraft.core.RegistryAccess;
@@ -32,7 +35,9 @@ class ProgressStoreTest {
     private static final ResourceLocation QUEST = ResourceLocation.parse("examplepack:getting_started/iron");
     private static final ResourceLocation NEXT_QUEST = ResourceLocation.parse("examplepack:getting_started/diamond");
     private static final RewardKey TORCHES = new RewardKey(QUEST, "torches");
+    private static final ResourceLocation OTHER_QUEST = ResourceLocation.parse("examplepack:getting_started/gold");
     private static final ResourceLocation APPLE = ResourceLocation.withDefaultNamespace("apple");
+    private static final ResourceLocation BREAD = ResourceLocation.withDefaultNamespace("bread");
 
     private final ProgressStore store = new ProgressStore();
 
@@ -103,6 +108,153 @@ class ProgressStoreTest {
         assertFalse(claims.claim(TORCHES));
         assertFalse(store.isDirty());
         assertFalse(store.claims(TEAM).isClaimed(TORCHES));
+    }
+
+    @Test
+    void joiningATeamRecordsItAndLeavesTheOldProgress() {
+        store.team(PLAYER).complete(QUEST);
+        store.setDirty(false);
+
+        store.join(PLAYER, TEAM);
+
+        assertEquals(Optional.of(TEAM), store.lastTeam(PLAYER));
+        assertTrue(store.isDirty());
+        assertTrue(store.team(PLAYER).isComplete(QUEST));
+        assertFalse(store.team(TEAM).isComplete(QUEST));
+        store.setDirty(false);
+        store.join(PLAYER, TEAM);
+        assertFalse(store.isDirty());
+        assertEquals(Optional.empty(), store.lastTeam(OTHER_TEAM));
+    }
+
+    @Test
+    void leavingATeamCopiesItsProgressIntoATeamOfOne() {
+        store.team(PLAYER).complete(NEXT_QUEST);
+        store.team(TEAM).complete(QUEST);
+        store.team(TEAM).add(NEXT_QUEST, "pickaxe", 4);
+        store.team(TEAM).addDistinct(NEXT_QUEST, "foods", APPLE);
+        store.join(PLAYER, TEAM);
+        store.setDirty(false);
+
+        store.leave(PLAYER, TEAM);
+
+        TeamProgress own = store.team(PLAYER);
+        assertTrue(store.isDirty());
+        assertEquals(Optional.of(PLAYER), store.lastTeam(PLAYER));
+        assertTrue(own.isComplete(QUEST));
+        assertFalse(own.isComplete(NEXT_QUEST));
+        assertEquals(4, own.count(NEXT_QUEST, "pickaxe"));
+        assertFalse(own.addDistinct(NEXT_QUEST, "foods", APPLE));
+        own.add(NEXT_QUEST, "pickaxe", 1);
+        own.addDistinct(NEXT_QUEST, "foods", BREAD);
+        assertEquals(4, store.team(TEAM).count(NEXT_QUEST, "pickaxe"));
+        assertEquals(1, store.team(TEAM).count(NEXT_QUEST, "foods"));
+    }
+
+    @Test
+    void leavingATeamWithoutProgressStartsEmpty() {
+        store.team(PLAYER).complete(QUEST);
+
+        store.leave(PLAYER, TEAM);
+
+        assertFalse(store.team(PLAYER).isComplete(QUEST));
+        assertEquals(Optional.of(PLAYER), store.lastTeam(PLAYER));
+        assertEquals(List.of(PLAYER.toString()), savedTeamIds());
+    }
+
+    @Test
+    void leavingYourOwnTeamOfOneIsRefused() {
+        IllegalArgumentException error =
+                assertThrows(IllegalArgumentException.class, () -> store.leave(PLAYER, PLAYER));
+        assertEquals("Player " + PLAYER + " can't leave their own team of one", error.getMessage());
+    }
+
+    @Test
+    void mergingTeamsTakesTheHigherCountsAndUnionsKeys() {
+        TeamProgress into = store.team(TEAM);
+        into.complete(QUEST);
+        into.add(NEXT_QUEST, "pickaxe", 2);
+        into.add(NEXT_QUEST, "torch", 9);
+        into.addDistinct(NEXT_QUEST, "foods", APPLE);
+        into.add(OTHER_QUEST, "pickaxe", 3);
+        TeamProgress from = store.team(OTHER_TEAM);
+        from.complete(OTHER_QUEST);
+        from.add(QUEST, "pickaxe", 1);
+        from.add(NEXT_QUEST, "pickaxe", 5);
+        from.add(NEXT_QUEST, "torch", 1);
+        from.addDistinct(NEXT_QUEST, "foods", APPLE);
+        from.addDistinct(NEXT_QUEST, "foods", BREAD);
+        from.addDistinct(NEXT_QUEST, "drinks", APPLE);
+        store.setDirty(false);
+
+        store.merge(OTHER_TEAM, TEAM);
+
+        assertTrue(store.isDirty());
+        assertTrue(into.isComplete(QUEST));
+        assertTrue(into.isComplete(OTHER_QUEST));
+        assertFalse(into.isComplete(NEXT_QUEST));
+        assertEquals(0, into.count(QUEST, "pickaxe"));
+        assertEquals(0, into.count(OTHER_QUEST, "pickaxe"));
+        assertEquals(Set.of(NEXT_QUEST), into.tasks.keySet());
+        assertEquals(5, into.count(NEXT_QUEST, "pickaxe"));
+        assertEquals(9, into.count(NEXT_QUEST, "torch"));
+        assertEquals(2, into.count(NEXT_QUEST, "foods"));
+        assertFalse(into.addDistinct(NEXT_QUEST, "foods", BREAD));
+        assertEquals(1, into.count(NEXT_QUEST, "drinks"));
+        assertEquals(List.of(TEAM.toString()), savedTeamIds());
+    }
+
+    @Test
+    void mergingATeamWithoutProgressChangesNothing() {
+        store.team(TEAM).add(QUEST, "pickaxe", 2);
+        store.setDirty(false);
+
+        store.merge(OTHER_TEAM, TEAM);
+
+        assertFalse(store.isDirty());
+        assertEquals(2, store.team(TEAM).count(QUEST, "pickaxe"));
+    }
+
+    @Test
+    void mergingATeamWithItselfIsRefused() {
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> store.merge(TEAM, TEAM));
+        assertEquals("Team " + TEAM + " can't merge with itself", error.getMessage());
+    }
+
+    @Test
+    void claimsStayWithThePlayerThroughTeamChanges() {
+        store.claims(PLAYER).claim(TORCHES);
+        store.join(PLAYER, TEAM);
+        store.merge(TEAM, OTHER_TEAM);
+        store.join(PLAYER, OTHER_TEAM);
+        store.leave(PLAYER, OTHER_TEAM);
+
+        assertTrue(store.claims(PLAYER).isClaimed(TORCHES));
+        assertFalse(store.claims(TEAM).isClaimed(TORCHES));
+        assertFalse(store.claims(OTHER_TEAM).isClaimed(TORCHES));
+    }
+
+    @Test
+    void lastTeamsLoadBack() {
+        store.join(PLAYER, TEAM);
+        store.join(TEAM, TEAM);
+
+        ProgressStore loaded = ProgressStore.load(save(store));
+
+        assertEquals(Optional.of(TEAM), loaded.lastTeam(PLAYER));
+        assertEquals(Optional.of(TEAM), loaded.lastTeam(TEAM));
+        assertEquals(Optional.empty(), loaded.lastTeam(OTHER_TEAM));
+    }
+
+    @Test
+    void lastTeamListedTwiceIsRefused() {
+        store.join(PLAYER, TEAM);
+        CompoundTag tag = save(store);
+        ListTag lastTeams = tag.getList("last_teams", CompoundTag.TAG_COMPOUND);
+        lastTeams.add(lastTeams.getCompound(0).copy());
+
+        IllegalStateException error = assertThrows(IllegalStateException.class, () -> ProgressStore.load(tag));
+        assertEquals("Quest progress lists the last team of player " + PLAYER + " twice", error.getMessage());
     }
 
     @Test
@@ -337,6 +489,15 @@ class ProgressStoreTest {
     private static void assertMessageStartsWith(String prefix, Exception error) {
         String message = String.valueOf(error.getMessage());
         assertTrue(message.startsWith(prefix), message);
+    }
+
+    private List<String> savedTeamIds() {
+        List<String> ids = new ArrayList<>();
+        ListTag teams = save(store).getList("teams", CompoundTag.TAG_COMPOUND);
+        for (int i = 0; i < teams.size(); i++) {
+            ids.add(teams.getCompound(i).getUUID("id").toString());
+        }
+        return ids;
     }
 
     private static CompoundTag save(ProgressStore store) {
