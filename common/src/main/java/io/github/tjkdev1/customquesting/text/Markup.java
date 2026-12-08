@@ -4,12 +4,14 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 
 // The quest text grammar in docs/FORMAT.md#markup. Input the grammar doesn't match stays literal text, so parsing
 // never fails.
 public final class Markup {
+    // Any 9 digits fit in an int, so Integer.parseInt can't overflow.
     private static final int MAX_NUMBER_DIGITS = 9;
 
     private Markup() {}
@@ -248,7 +250,7 @@ public final class Markup {
         }
 
         private void resolve(String name, String payload, Map<String, String> attributes, String source) {
-            var tag = TextTags.read(name, payload, attributes);
+            Optional<TextTag> tag = TextTags.read(name, payload, attributes);
             if (tag.isPresent()) {
                 add(new TagToken(tag.get(), source));
             } else {

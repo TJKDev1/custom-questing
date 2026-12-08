@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 
 // Tags not in this registry render as plain text. ponder and guide stay out until their link schemes arrive in M4.
 public final class TextTags {
+    // Any 9 digits fit in an int, so Integer.parseInt can't overflow.
     private static final int MAX_WIDTH_DIGITS = 9;
 
     private static final Map<String, BiFunction<String, Map<String, String>, Optional<TextTag>>> READERS = Map.of(
@@ -23,7 +24,7 @@ public final class TextTags {
     private TextTags() {}
 
     public static Optional<TextTag> read(String name, String payload, Map<String, String> attributes) {
-        var reader = READERS.get(name);
+        BiFunction<String, Map<String, String>, Optional<TextTag>> reader = READERS.get(name);
         return reader == null ? Optional.empty() : reader.apply(payload, attributes);
     }
 

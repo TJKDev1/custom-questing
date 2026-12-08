@@ -4,8 +4,8 @@ import io.github.tjkdev1.customquesting.text.Markup;
 import java.util.HashMap;
 import java.util.Map;
 
-// Each text is parsed and laid out once per width. Entries never expire: whoever owns the cache clears it when the book
-// or the resources reload, since either can change titles, fonts or image sizes.
+// Each text is parsed and laid out once per width. Entries never expire: whoever owns the cache clears it when anything
+// MarkupSources reads changes. That's a book or resource reload, a quest the player can now see, or a rebound key.
 public final class MarkupLayoutCache {
     private final MarkupSources sources;
     private final Map<Key, MarkupLayout> layouts = new HashMap<>();

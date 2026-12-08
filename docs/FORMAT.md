@@ -149,7 +149,7 @@ The game parses descriptions by these rules. Text that no rule matches shows as 
 | Unmatched stars | Stars still open at the end of a block show as written. So do stars opened inside an emphasis that closes before them, and runs of 4 or more |
 | Tags | `<name:payload>`, with attributes `key=value` before the `>`, each after one or more spaces. Names and keys use `a` to `z`, `0` to `9` and `_`. Payloads and values are characters other than whitespace, `<` and `>`. A tag can't span lines or repeat a key |
 | Tag values | Ids follow resource location rules, and an id without a namespace is `minecraft:`. `width` is a whole number from 1, at most 9 digits. A tag with an unknown name, an invalid id, or an attribute it doesn't take shows as written. For now, `ponder` and `guide` tags show as written too |
-| Escapes | `\*`, `\<` and `\` show the second character. A `\` before any other character shows as written |
+| Escapes | `\*`, `\<` and `\\` show the second character. A `\` before any other character shows as written |
 
 Emphasis nests and spans line breaks, never blocks: `**bold *both* bold**` and `***both** italic*` both work.
 

@@ -32,7 +32,7 @@ public record MarkupLayout(List<Piece> pieces, int height) {
 
     public record Text(String text, float x, int y, boolean bold, boolean italic) implements Piece {}
 
-    // Selects the quest on click. The screen draws a link to a quest the player can't see as plain text.
+    // Selects the quest on click. A quest the player can't see gets a Text piece instead.
     public record QuestLink(ResourceLocation quest, String text, float x, int y, boolean bold, boolean italic)
             implements Piece {}
 
@@ -117,7 +117,11 @@ public record MarkupLayout(List<Piece> pieces, int height) {
                 case TextTag.Quest quest ->
                     sources.questTitle(quest.id())
                             .ifPresentOrElse(
-                                    title -> glyphs(title, new Segment(quest.id(), run.bold(), run.italic())),
+                                    title -> glyphs(
+                                            title,
+                                            sources.canSee(quest.id())
+                                                    ? new Segment(quest.id(), run.bold(), run.italic())
+                                                    : plain),
                                     () -> glyphs(run.source(), plain));
                 case TextTag.Key key -> glyphs(sources.keyName(key.id()).orElse(run.source()), plain);
             }
@@ -146,17 +150,23 @@ public record MarkupLayout(List<Piece> pieces, int height) {
                 float x = 0;
                 int lastSpace = -1;
                 boolean hasVisibleAtom = false;
+                line:
                 for (int i = start; i < count; i++) {
-                    Atom atom = atoms.get(i);
-                    if (atom instanceof Break) {
-                        end = i;
-                        next = i + 1;
-                        break;
+                    float advance;
+                    switch (atoms.get(i)) {
+                        case Break lineBreak -> {
+                            end = i;
+                            next = i + 1;
+                            break line;
+                        }
+                        case Glyph glyph -> {
+                            if (glyph.codePoint() == ' ') {
+                                lastSpace = i;
+                            }
+                            advance = glyph.advance();
+                        }
+                        case Box box -> advance = box.width();
                     }
-                    if (atom instanceof Glyph glyph && glyph.codePoint() == ' ') {
-                        lastSpace = i;
-                    }
-                    float advance = advance(atom);
                     x += advance;
                     if (hasVisibleAtom && x > lineWidth) {
                         end = lastSpace == -1 ? i : lastSpace;
@@ -173,14 +183,6 @@ public record MarkupLayout(List<Piece> pieces, int height) {
                 lineStarts.add(0);
                 lineEnds.add(0);
             }
-        }
-
-        private static float advance(Atom atom) {
-            return switch (atom) {
-                case Glyph glyph -> glyph.advance();
-                case Box box -> box.width();
-                case Break lineBreak -> throw new IllegalStateException("A line break has no width");
-            };
         }
 
         private void line(int start, int end, float indent, String marker) {

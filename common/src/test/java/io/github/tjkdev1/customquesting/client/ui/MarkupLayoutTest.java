@@ -11,9 +11,11 @@ import io.github.tjkdev1.customquesting.client.ui.MarkupLayout.QuestLink;
 import io.github.tjkdev1.customquesting.client.ui.MarkupLayout.Text;
 import io.github.tjkdev1.customquesting.text.Markup;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 
@@ -22,7 +24,11 @@ class MarkupLayoutTest {
     private static final ResourceLocation IRON_QUEST = ResourceLocation.parse("examplepack:iron");
     private static final ResourceLocation MAP = ResourceLocation.parse("examplepack:map.png");
 
-    private final Map<ResourceLocation, String> titles = new HashMap<>(Map.of(IRON_QUEST, "Get iron"));
+    private static final ResourceLocation SECRET_QUEST = ResourceLocation.parse("examplepack:secret");
+
+    private final Map<ResourceLocation, String> titles =
+            new HashMap<>(Map.of(IRON_QUEST, "Get iron", SECRET_QUEST, "Secret"));
+    private final Set<ResourceLocation> hidden = new HashSet<>(Set.of(SECRET_QUEST));
 
     // Glyphs as in TextLayoutTest, one pixel wider in bold. Images are half as tall as wide.
     private final MarkupSources sources = new MarkupSources() {
@@ -34,6 +40,11 @@ class MarkupLayoutTest {
         @Override
         public Optional<String> questTitle(ResourceLocation quest) {
             return Optional.ofNullable(titles.get(quest));
+        }
+
+        @Override
+        public boolean canSee(ResourceLocation quest) {
+            return !hidden.contains(quest);
         }
 
         @Override
@@ -154,6 +165,21 @@ class MarkupLayoutTest {
                         new QuestLink(IRON_QUEST, "Get", 0, 0, true, false),
                         new QuestLink(IRON_QUEST, "iron", 0, 9, true, false)),
                 layout("**<quest:examplepack:iron>**", 30).pieces());
+    }
+
+    @Test
+    void linkToAHiddenQuestIsPlainTextUntilTheCacheIsClearedOnReveal() {
+        var cache = new MarkupLayoutCache(sources);
+
+        assertEquals(
+                List.of(new Text("Secret", 0, 0, true, false)),
+                cache.layout("**<quest:examplepack:secret>**", 100).pieces());
+
+        hidden.remove(SECRET_QUEST);
+        cache.clear();
+        assertEquals(
+                List.of(new QuestLink(SECRET_QUEST, "Secret", 0, 0, true, false)),
+                cache.layout("**<quest:examplepack:secret>**", 100).pieces());
     }
 
     @Test
