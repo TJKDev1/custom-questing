@@ -135,3 +135,22 @@ Descriptions use a small markup: paragraphs, `**bold**`, `*italic*`, lists, and 
 | `<key:id>` | The player's current binding for that key |
 
 Any text field also accepts `{ "translate": "key", "fallback": "text" }`. Lang files go in the pack folder's `assets/`, which reaches clients because the folder is also a resource pack. The fallback shows when a client has no translation. Without a `fallback`, that client shows the key.
+
+### Markup
+
+The game parses descriptions by these rules. Text that no rule matches shows as written, so markup never stops a quest from loading.
+
+| Rule | Syntax |
+|---|---|
+| Lines | `\r\n` reads as `\n`. A line of only spaces and tabs is blank |
+| Blocks | A blank line ends a block. A line that starts with `- ` begins a bullet item. A line that starts with 1 to 9 digits, `.` and a space begins an item with that number. Any other line continues the open block or starts a paragraph |
+| Line breaks | A newline inside a block is a line break. A list item continues on the next line, so a paragraph after a list needs a blank line before it |
+| Emphasis | `*` is italic, `**` bold and `***` both. Stars open if a character other than whitespace follows them, and close if one precedes them. A closing run ends the innermost open emphasis of its kind |
+| Unmatched stars | Stars still open at the end of a block show as written. So do stars opened inside an emphasis that closes before them, and runs of 4 or more |
+| Tags | `<name:payload>`, with attributes `key=value` before the `>`, each after one or more spaces. Names and keys use `a` to `z`, `0` to `9` and `_`. Payloads and values are characters other than whitespace, `<` and `>`. A tag can't span lines or repeat a key |
+| Tag values | Ids follow resource location rules, and an id without a namespace is `minecraft:`. `width` is a whole number from 1, at most 9 digits. A tag with an unknown name, an invalid id, or an attribute it doesn't take shows as written. For now, `ponder` and `guide` tags show as written too |
+| Escapes | `\*`, `\<` and `\\` show the second character. A `\` before any other character shows as written |
+
+Emphasis nests and spans line breaks, never blocks: `**bold *both* bold**` and `***both** italic*` both work.
+
+On screen, lines wrap at the last space that fits, or inside a word wider than the line. An item chip is 16 pixels square and never breaks. An image is `width` pixels wide, or the text's width if that's narrower, and keeps its aspect ratio. A line is as tall as its tallest piece. Blocks are a blank line apart, except list items that follow each other. A link to a quest the player can't see shows as plain text.

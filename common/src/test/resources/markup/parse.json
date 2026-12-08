@@ -1,0 +1,1300 @@
+{
+  "cases": [
+    {
+      "name": "plain text is one paragraph",
+      "text": "Iron mines diamonds.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Iron mines diamonds."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "empty text has no blocks",
+      "text": "",
+      "blocks": []
+    },
+    {
+      "name": "blank lines only have no blocks",
+      "text": "\n \t\n",
+      "blocks": []
+    },
+    {
+      "name": "blank line separates paragraphs",
+      "text": "First.\n\nSecond.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "First."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Second."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "line of spaces and tabs is blank",
+      "text": "First.\n \t\nSecond.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "First."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Second."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "several blank lines separate like one",
+      "text": "First.\n\n\n\nSecond.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "First."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Second."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "leading and trailing blank lines are dropped",
+      "text": "\n\nText\n\n",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Text"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "single newline is a line break",
+      "text": "One\nTwo",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "One"
+            },
+            {
+              "break": true
+            },
+            {
+              "text": "Two"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "crlf reads as lf",
+      "text": "One\r\nTwo\r\n\r\nThree",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "One"
+            },
+            {
+              "break": true
+            },
+            {
+              "text": "Two"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Three"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "spaces at line ends are kept",
+      "text": "One \n Two",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "One "
+            },
+            {
+              "break": true
+            },
+            {
+              "text": " Two"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "dash and space start a bullet",
+      "text": "- Iron\n- Gold",
+      "blocks": [
+        {
+          "type": "bullet",
+          "runs": [
+            {
+              "text": "Iron"
+            }
+          ]
+        },
+        {
+          "type": "bullet",
+          "runs": [
+            {
+              "text": "Gold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "number dot and space start a numbered item",
+      "text": "1. Iron\n2. Gold",
+      "blocks": [
+        {
+          "type": "numbered",
+          "number": 1,
+          "runs": [
+            {
+              "text": "Iron"
+            }
+          ]
+        },
+        {
+          "type": "numbered",
+          "number": 2,
+          "runs": [
+            {
+              "text": "Gold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "numbered item keeps the written number",
+      "text": "7. Seven\n007. Seven again",
+      "blocks": [
+        {
+          "type": "numbered",
+          "number": 7,
+          "runs": [
+            {
+              "text": "Seven"
+            }
+          ]
+        },
+        {
+          "type": "numbered",
+          "number": 7,
+          "runs": [
+            {
+              "text": "Seven again"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "list item continues on the next line",
+      "text": "- Iron\nand gold",
+      "blocks": [
+        {
+          "type": "bullet",
+          "runs": [
+            {
+              "text": "Iron"
+            },
+            {
+              "break": true
+            },
+            {
+              "text": "and gold"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "list after a paragraph needs no blank line",
+      "text": "Get:\n- Iron",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Get:"
+            }
+          ]
+        },
+        {
+          "type": "bullet",
+          "runs": [
+            {
+              "text": "Iron"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "paragraph after a list needs a blank line",
+      "text": "- Iron\n\nDone.",
+      "blocks": [
+        {
+          "type": "bullet",
+          "runs": [
+            {
+              "text": "Iron"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Done."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bullet with no text is empty",
+      "text": "- ",
+      "blocks": [
+        {
+          "type": "bullet",
+          "runs": []
+        }
+      ]
+    },
+    {
+      "name": "dash without a space is text",
+      "text": "-5 hearts",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "-5 hearts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "number without a space is text",
+      "text": "1.5 hearts",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "1.5 hearts"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "indented dash is text",
+      "text": " - Iron",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": " - Iron"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "number of ten digits is text",
+      "text": "1234567890. Big",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "1234567890. Big"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "number of nine digits is a list item",
+      "text": "123456789. Big",
+      "blocks": [
+        {
+          "type": "numbered",
+          "number": 123456789,
+          "runs": [
+            {
+              "text": "Big"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "two stars make bold",
+      "text": "Mine **diamonds** first",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Mine "
+            },
+            {
+              "text": "diamonds",
+              "bold": true
+            },
+            {
+              "text": " first"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "one star makes italic",
+      "text": "Mine *diamonds* first",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Mine "
+            },
+            {
+              "text": "diamonds",
+              "italic": true
+            },
+            {
+              "text": " first"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "italic nests in bold",
+      "text": "**a *b* c**",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "a ",
+              "bold": true
+            },
+            {
+              "text": "b",
+              "bold": true,
+              "italic": true
+            },
+            {
+              "text": " c",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bold nests in italic",
+      "text": "*a **b** c*",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "a ",
+              "italic": true
+            },
+            {
+              "text": "b",
+              "bold": true,
+              "italic": true
+            },
+            {
+              "text": " c",
+              "italic": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "three stars make bold italic",
+      "text": "***both***",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "both",
+              "bold": true,
+              "italic": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "three stars close italic then bold",
+      "text": "***a* b**",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "a",
+              "bold": true,
+              "italic": true
+            },
+            {
+              "text": " b",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "three stars close bold then italic",
+      "text": "***a** b*",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "a",
+              "bold": true,
+              "italic": true
+            },
+            {
+              "text": " b",
+              "italic": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "three stars close both after nesting",
+      "text": "**a *b***",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "a ",
+              "bold": true
+            },
+            {
+              "text": "b",
+              "bold": true,
+              "italic": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "emphasis inside a word",
+      "text": "un*break*able",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "un"
+            },
+            {
+              "text": "break",
+              "italic": true
+            },
+            {
+              "text": "able"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "emphasis spans a line break",
+      "text": "*a\nb*",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "a",
+              "italic": true
+            },
+            {
+              "break": true
+            },
+            {
+              "text": "b",
+              "italic": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "emphasis does not span blocks",
+      "text": "*a\n\nb*",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "*a"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "b*"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unclosed emphasis is literal",
+      "text": "**never closed",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "**never closed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "closer without opener is literal",
+      "text": "closed**",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "closed**"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "star between spaces is literal",
+      "text": "2 * 3 * 4",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "2 * 3 * 4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "star after space cannot close",
+      "text": "*a *",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "*a *"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "four stars are literal",
+      "text": "****a****",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "****a****"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lone stars are literal",
+      "text": "* and **",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "* and **"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "crossed emphasis leaves the inner opener literal",
+      "text": "*a **b* c**",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "a **b",
+              "italic": true
+            },
+            {
+              "text": " c**"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "backslash escapes a star",
+      "text": "\\*not italic\\*",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "*not italic*"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "backslash escapes a bracket",
+      "text": "\\<item:minecraft:stone>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<item:minecraft:stone>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "backslash escapes a backslash",
+      "text": "C:\\\\pack",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "C:\\pack"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "backslash before another character is literal",
+      "text": "a\\b \\n",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "a\\b \\n"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "backslash at the end is literal",
+      "text": "end\\",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "end\\"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "escaped backslash does not escape a star",
+      "text": "\\\\*a*",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "\\"
+            },
+            {
+              "text": "a",
+              "italic": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "item tag",
+      "text": "Mine <item:minecraft:iron_ore>.",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Mine "
+            },
+            {
+              "tag": "item",
+              "id": "minecraft:iron_ore"
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "item id without namespace is minecraft",
+      "text": "<item:stone>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "tag": "item",
+              "id": "minecraft:stone"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quest tag",
+      "text": "See <quest:examplepack:getting_started/iron>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "See "
+            },
+            {
+              "tag": "quest",
+              "id": "examplepack:getting_started/iron"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "image tag",
+      "text": "<image:examplepack:textures/gui/map.png width=64>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "tag": "image",
+              "path": "examplepack:textures/gui/map.png",
+              "width": 64
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "attributes may have several spaces before them",
+      "text": "<image:examplepack:map.png   width=8>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "tag": "image",
+              "path": "examplepack:map.png",
+              "width": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "key tag",
+      "text": "Press <key:key.jump>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "Press "
+            },
+            {
+              "tag": "key",
+              "id": "key.jump"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tag takes the emphasis around it",
+      "text": "**<item:minecraft:stone>**",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "tag": "item",
+              "id": "minecraft:stone",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ponder renders as plain text",
+      "text": "<ponder:minecraft:piston>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<ponder:minecraft:piston>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ponder with a scene renders as plain text",
+      "text": "<ponder:minecraft:piston scene=create:piston>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<ponder:minecraft:piston scene=create:piston>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "guide renders as plain text",
+      "text": "<guide:ae2:index>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<guide:ae2:index>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unknown tag renders as plain text",
+      "text": "<sound:minecraft:click>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<sound:minecraft:click>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "invalid id renders as plain text",
+      "text": "<item:Minecraft:Stone>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<item:Minecraft:Stone>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "item with an attribute renders as plain text",
+      "text": "<item:minecraft:stone count=2>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<item:minecraft:stone count=2>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "quest with an attribute renders as plain text",
+      "text": "<quest:a:b x=1>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<quest:a:b x=1>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "key with an attribute renders as plain text",
+      "text": "<key:key.jump x=1>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<key:key.jump x=1>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "image without width renders as plain text",
+      "text": "<image:a:b.png>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<image:a:b.png>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "image of width zero renders as plain text",
+      "text": "<image:a:b.png width=0>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<image:a:b.png width=0>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "image width that is not a number renders as plain text",
+      "text": "<image:a:b.png width=-4>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<image:a:b.png width=-4>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "image width of ten digits renders as plain text",
+      "text": "<image:a:b.png width=1000000000>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<image:a:b.png width=1000000000>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "image with an extra attribute renders as plain text",
+      "text": "<image:a:b.png width=8 height=8>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<image:a:b.png width=8 height=8>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tag with a repeated attribute is literal",
+      "text": "<image:a:b.png width=8 width=9>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<image:a:b.png width=8 width=9>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lone bracket is literal",
+      "text": "a < b > c",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "a < b > c"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tag without a colon is literal",
+      "text": "<item>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<item>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tag without a payload is literal",
+      "text": "<item:>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<item:>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "unclosed tag is literal",
+      "text": "<item:minecraft:stone",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<item:minecraft:stone"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "uppercase tag name is literal",
+      "text": "<Item:minecraft:stone>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<Item:minecraft:stone>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "attribute without a value is literal",
+      "text": "<image:a:b.png width=>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<image:a:b.png width=>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "attribute without a name is literal",
+      "text": "<image:a:b.png =8>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<image:a:b.png =8>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "attribute without equals is literal",
+      "text": "<image:a:b.png width>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<image:a:b.png width>"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "tag does not span lines",
+      "text": "<item:minecraft:stone\n>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<item:minecraft:stone"
+            },
+            {
+              "break": true
+            },
+            {
+              "text": ">"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "bracket before a tag is literal",
+      "text": "<<item:minecraft:stone>",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "text": "<"
+            },
+            {
+              "tag": "item",
+              "id": "minecraft:stone"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "stars in a payload are not emphasis",
+      "text": "<key:a*b> *c*",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "runs": [
+            {
+              "tag": "key",
+              "id": "a*b"
+            },
+            {
+              "text": " "
+            },
+            {
+              "text": "c",
+              "italic": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
