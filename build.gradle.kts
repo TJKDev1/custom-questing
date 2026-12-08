@@ -19,6 +19,37 @@ val bannedMockingGroups = setOf(
     "org.jmock",
 )
 
+// Mocking is banned; see docs/CODE_STYLE.md#tests. The first check catches declared dependencies on configurations
+// that never resolve, the second catches transitive ones. Gradle resolves this script's own classpath before running
+// it, so the last check reads what that resolution found.
+fun Configuration.banMocking(configurationPath: String) {
+    dependencies.configureEach {
+        if (group in bannedMockingGroups) {
+            throw GradleException("$group:$name is declared on $configurationPath; mocking libraries are banned")
+        }
+    }
+    resolutionStrategy.eachDependency {
+        if (requested.group in bannedMockingGroups) {
+            throw GradleException("${requested.group}:${requested.name} reached $configurationPath; mocking libraries are banned")
+        }
+    }
+}
+
+allprojects {
+    configurations.configureEach { banMocking("${project.path.removeSuffix(":")}:$name") }
+}
+
+subprojects {
+    buildscript.configurations.configureEach { banMocking("${project.path}:buildscript:$name") }
+}
+
+buildscript.configurations["classpath"].incoming.resolutionResult.allComponents.forEach { component ->
+    val module = component.moduleVersion
+    if (module != null && module.group in bannedMockingGroups) {
+        throw GradleException("${module.group}:${module.name} reached :buildscript:classpath; mocking libraries are banned")
+    }
+}
+
 // As an input, the directories make the test task depend on their compile tasks, and the build cache key leaves out
 // their absolute paths. A systemProperty string does neither.
 class ClassesProperty(
@@ -45,22 +76,6 @@ subprojects {
         "testImplementation"(platform(rootProject.libs.junit.bom))
         "testImplementation"(rootProject.libs.archunit.junit5)
         "testRuntimeOnly"(rootProject.libs.junit.platform.launcher)
-    }
-
-    // Mocking is banned; see docs/CODE_STYLE.md#tests. The first check catches declared dependencies on
-    // configurations that never resolve, the second catches transitive ones.
-    configurations.configureEach {
-        val configurationPath = "${project.path}:$name"
-        dependencies.configureEach {
-            if (group in bannedMockingGroups) {
-                throw GradleException("$group:$name is declared on $configurationPath; mocking libraries are banned")
-            }
-        }
-        resolutionStrategy.eachDependency {
-            if (requested.group in bannedMockingGroups) {
-                throw GradleException("${requested.group}:${requested.name} reached $configurationPath; mocking libraries are banned")
-            }
-        }
     }
 
     // NullAway needs @NullMarked on every package, in every source set. API types that aren't frozen carry
