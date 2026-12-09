@@ -1,6 +1,7 @@
 package io.github.tjkdev1.customquesting.text;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -45,6 +46,46 @@ class MarkupTest {
                         false,
                         false)))),
                 Markup.parse("<image:a:b.png  width=08>"));
+    }
+
+    @Test
+    void tagCutOffByTheEndOfTheTextStaysAsWritten() {
+        for (String text : List.of(
+                "<item", "<item:a:b", "<item:a:b  ", "<item:a:b count", "<item:a:b count=", "<item:a:b count=2")) {
+            List<Block> blocks = Markup.parse(text);
+            assertEquals(1, blocks.size(), text);
+            Block.Paragraph paragraph = assertInstanceOf(Block.Paragraph.class, blocks.getFirst(), text);
+            StringBuilder written = new StringBuilder();
+            for (Run run : paragraph.runs()) {
+                written.append(assertInstanceOf(Run.Text.class, run, text).text());
+            }
+            assertEquals(text, written.toString());
+        }
+    }
+
+    @Test
+    void numberedItemTakesUpToNineDigits() {
+        assertEquals(
+                List.of(new Block.Numbered(123456789, List.of(new Run.Text("nine", false, false)))),
+                Markup.parse("123456789. nine"));
+        assertInstanceOf(Block.Paragraph.class, Markup.parse("1234567890. ten").getFirst());
+    }
+
+    @Test
+    void imageWidthTakesUpToNineDigitsIncludingNines() {
+        for (int width : List.of(999_999_999, 90, 19)) {
+            String source = "<image:a:b.png width=" + width + ">";
+            assertEquals(
+                    List.of(new Block.Paragraph(List.of(new Run.Tag(
+                            new TextTag.Image(ResourceLocation.parse("a:b.png"), width), source, false, false)))),
+                    Markup.parse(source));
+        }
+    }
+
+    @Test
+    void dotWithoutANumberIsNotANumberedItem() {
+        assertEquals(
+                List.of(new Block.Paragraph(List.of(new Run.Text(". item", false, false)))), Markup.parse(". item"));
     }
 
     private static JsonArray encode(List<Block> blocks) {

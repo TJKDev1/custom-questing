@@ -258,6 +258,60 @@ class EditableTextTest {
     }
 
     @Test
+    void repeatedCharacterDeletesAreOneUndoStepAndWordDeletesAreEachTheirOwn() {
+        text.setText("one two three");
+        text.deleteBackward(false);
+        text.deleteBackward(false);
+        text.undo();
+        assertState("one two three|");
+
+        text.deleteBackward(true);
+        text.deleteBackward(true);
+        text.undo();
+        assertState("one two |");
+
+        text.moveTo(0, false);
+        text.deleteForward(false);
+        text.deleteForward(false);
+        text.undo();
+        assertState("|one two ");
+
+        text.deleteForward(true);
+        text.deleteForward(true);
+        text.undo();
+        assertState("|two ");
+    }
+
+    @Test
+    void arrowsAndWordDeletesStopAtTheEnds() {
+        text.setText("ab");
+        text.moveTo(0, false);
+        text.moveLeft(false, false);
+        assertState("|ab");
+        text.moveTo(2, false);
+        text.moveRight(false, false);
+        assertState("ab|");
+
+        text.moveLeft(true, false);
+        assertState("|ab");
+        text.setText("  ab");
+        text.moveTo(2, false);
+        text.deleteBackward(true);
+        assertState("|ab");
+    }
+
+    @Test
+    void doubleClickStopsTypingFromMerging() {
+        text.type("a");
+        text.type(" ");
+        text.selectWordAt(2);
+        text.type(" ");
+
+        text.undo();
+        assertState("a |");
+    }
+
+    @Test
     void emptyInsertWithoutSelectionDoesNothing() {
         text.type("a");
         text.insert("");

@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import io.github.tjkdev1.customquesting.client.render.RecordingCanvas;
 import java.util.List;
 import net.minecraft.SharedConstants;
@@ -86,6 +87,12 @@ class UiTestScreenTest {
     }
 
     @Test
+    void keysAreNotHandledWhileTheTextAreaIsUnfocused() {
+        assertFalse(screen.keyPressed(InputConstants.KEY_A, 0, 0));
+        assertFalse(screen.keyPressed(InputConstants.KEY_RIGHT, 0, 0));
+    }
+
+    @Test
     void scrollbarFollowsPressAndDragUntilRelease() {
         assertTrue(screen.mouseClicked(207, 128, 0));
         assertEquals(new RecordingCanvas.Fill(205, 124, 209, 132, THUMB), thumb());
@@ -118,6 +125,7 @@ class UiTestScreenTest {
                         ResourceLocation.withDefaultNamespace("advancements/box_obtained"), 251, 24, 96, 52, 3),
                 calls.get(41));
         assertEquals(new RecordingCanvas.Line(253, 120, 289, 120, TEXT), calls.get(42));
+        assertEquals(new RecordingCanvas.Line(253, 120, 253, 156, TEXT), calls.get(42 + 6));
         assertEquals(new RecordingCanvas.Line(253, 120, 217, 120, TEXT), calls.get(42 + 12));
     }
 
@@ -131,6 +139,11 @@ class UiTestScreenTest {
         assertEquals(40, tooltip.mouseY());
         assertSame(((RecordingCanvas.Item) first.calls().get(40)).stack(), tooltip.stack());
         assertSame(tooltip.stack(), ((RecordingCanvas.ItemTooltip) last(second)).stack());
+    }
+
+    @Test
+    void itemTooltipShowsFromTheItemsTopLeftPixel() {
+        assertInstanceOf(RecordingCanvas.ItemTooltip.class, last(render(222, 29)));
     }
 
     @Test

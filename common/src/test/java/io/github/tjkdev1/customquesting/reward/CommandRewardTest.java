@@ -38,6 +38,11 @@ class CommandRewardTest {
     }
 
     @Test
+    void emptyCommandErrorSaysSo() {
+        assertTrue(decode("{\"command\": \"\"}").error().orElseThrow().message().contains("The command is empty"));
+    }
+
+    @Test
     void failuresAreLoggedAtWarnAndSuccessIsDropped() {
         CommandReward.FailureLog log = new CommandReward.FailureLog(
                 ResourceLocation.fromNamespaceAndPath("examplepack", "start/mining"), "op @s");

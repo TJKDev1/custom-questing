@@ -135,6 +135,33 @@ class ScrollListTest {
     }
 
     @Test
+    void newBoundsChangeHowManyRowsFit() {
+        list.setBounds(0, TOP, 100, TOP + 120);
+        list.mouseScrolled(50, 50, -1_000_000);
+
+        assertEquals(9990, list.firstVisibleRow());
+    }
+
+    @Test
+    void thumbIsAsTallAsTheShareOfRowsShown() {
+        list.setRowCount(20);
+
+        assertEquals(new RecordingCanvas.Fill(96, TOP, 100, TOP + 166, THUMB), thumb());
+    }
+
+    @Test
+    void pressOnTheTopEdgeOfTheThumbDoesNotMoveIt() {
+        assertTrue(list.mouseClicked(98, TOP));
+        assertEquals(0, list.firstVisibleRow());
+        list.mouseReleased();
+        list.mouseClicked(98, TOP + 100);
+        list.mouseReleased();
+
+        assertTrue(list.mouseClicked(98, TOP + 96));
+        assertEquals(59_900 / ROW_HEIGHT, list.firstVisibleRow());
+    }
+
+    @Test
     void pressOutsideTheScrollbarIsNotHandled() {
         assertFalse(list.mouseClicked(95, 100));
         assertFalse(list.mouseClicked(100, 100));

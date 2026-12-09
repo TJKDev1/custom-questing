@@ -39,7 +39,6 @@ import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.server.packs.resources.CloseableResourceManager;
 import net.minecraft.server.packs.resources.IoSupplier;
 import net.minecraft.server.packs.resources.MultiPackResourceManager;
-import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.core.Appender;
 import org.apache.logging.log4j.core.LogEvent;
@@ -268,28 +267,94 @@ class QuestLoaderTest {
         load(loader);
 
         Files.delete(deleted);
-        List<String> warnings = new ArrayList<>();
-        Logger logger = (Logger) LogManager.getLogger(QuestLoader.class);
-        Appender appender = new AbstractAppender("test", null, null, true, Property.EMPTY_ARRAY) {
-            @Override
-            public void append(LogEvent event) {
-                if (event.getLevel().equals(Level.WARN)) {
-                    warnings.add(event.getMessage().getFormattedMessage());
-                }
-            }
-        };
-        appender.start();
-        logger.addAppender(appender);
-        try {
-            assertEquals(Set.of(id("examplepack", "start")), loader.reloadChanged());
-            loader.reloadChanged();
-        } finally {
-            logger.removeAppender(appender);
-        }
+        String problem = "WARN Linked " + file("quest/later/dependent")
+                + " with problems: #/dependencies/0 unknown_dependency examplepack:start/deleted";
+        assertEquals(List.of(problem), warnings(logs(loader::reloadChanged)));
+        assertEquals(List.of(), warnings(logs(loader::reloadChanged)));
+    }
+
+    @Test
+    void loadWarnsAboutEachProblemAndCountsTheFilesWithErrors() throws IOException {
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        Path good = write(folder, "examplepack/customquesting/quest/start/good.json", "{\"title\":\"Good\"}");
+        write(folder, "examplepack/customquesting/quest/start/untitled.json", "{}");
+        write(
+                folder,
+                "examplepack/customquesting/quest/start/needs.json",
+                "{\"title\":\"N\",\"dependencies\":[\"examplepack:start/missing\"]}");
+        write(folder, "examplepack/customquesting/quest/elsewhere/lost.json", "{\"title\":\"Lost\"}");
+
+        List<String> loadLogs = logs(() -> load(loader));
+
+        String linked = "WARN Linked " + file("quest/start/needs")
+                + " with problems: #/dependencies/0 unknown_dependency examplepack:start/missing";
         assertEquals(
-                List.of("Linked " + file("quest/later/dependent")
-                        + " with problems: #/dependencies/0 unknown_dependency examplepack:start/deleted"),
-                warnings);
+                Set.of(
+                        "WARN Skipped " + file("quest/start/untitled") + "#/title",
+                        "WARN Skipped " + file("quest/elsewhere/lost") + "# unknown_chapter examplepack:elsewhere",
+                        linked),
+                Set.copyOf(warnings(loadLogs).stream()
+                        .map(line -> line.contains("missing_field") ? line.substring(0, line.indexOf(' ', 13)) : line)
+                        .toList()));
+        assertEquals(List.of("INFO Loaded 2 quests in 1 chapters in ? ms. Files with errors: 3"), infos(loadLogs));
+
+        modify(good, "{\"title\":\"Better\"}");
+        List<String> reloadLogs = logs(loader::reloadChanged);
+        assertEquals(List.of(linked), warnings(reloadLogs));
+        assertEquals(List.of("INFO Loaded 2 quests in 1 chapters in ? ms. Files with errors: 3"), infos(reloadLogs));
+    }
+
+    @Test
+    void loadWithoutProblemsLogsOnlyTheCounts() throws IOException {
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        write(folder, "examplepack/customquesting/quest/start/iron.json", "{\"title\":\"Iron\"}");
+
+        List<String> loadLogs = logs(() -> load(loader));
+
+        assertEquals(List.of(), warnings(loadLogs));
+        assertEquals(List.of("INFO Loaded 1 quests in 1 chapters in ? ms"), infos(loadLogs));
+    }
+
+    @Test
+    void reloadDecodesQuestsAgainWhenTheirChapterMovesToABookWithAnotherFlag() throws IOException {
+        write(folder, "examplepack/customquesting/book/main.json", "{\"format\":1}");
+        write(folder, "examplepack/customquesting/book/lab.json", "{\"format\":1,\"experimental\":true}");
+        Path chapter = write(
+                folder,
+                "examplepack/customquesting/chapter/start.json",
+                "{\"format\":1,\"title\":\"Chapter\",\"book\":\"examplepack:main\"}");
+        write(
+                folder,
+                "examplepack/customquesting/quest/start/new.json",
+                "{\"title\":\"New\",\"tasks\":[{\"id\":\"a\",\"type\":\"customquesting:experimental\"}]}");
+        load(loader);
+        assertEquals(Set.of(file("quest/start/new")), loader.errors().keySet());
+
+        modify(chapter, "{\"format\":1,\"title\":\"Chapter\",\"book\":\"examplepack:lab\"}");
+        assertEquals(Set.of(id("examplepack", "start")), loader.reloadChanged());
+        assertEquals(Map.of(id("examplepack", "start/new"), "New"), titles());
+        assertEquals(Map.of(), loader.errors());
+
+        modify(chapter, "{\"format\":1,\"title\":\"Chapter\",\"book\":\"examplepack:main\"}");
+        loader.reloadChanged();
+        assertEquals(Map.of(), titles());
+        assertEquals(
+                DecodeError.Reason.EXPERIMENTAL_TYPE,
+                Objects.requireNonNull(loader.errors().get(file("quest/start/new")))
+                        .reason());
+    }
+
+    @Test
+    void reloadWithoutChangesToOlderFilesReadsNothing() throws IOException {
+        FileTime hourAgo = FileTime.from(Instant.now().minus(Duration.ofHours(1)));
+        Files.setLastModifiedTime(write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER), hourAgo);
+        Files.setLastModifiedTime(
+                write(folder, "examplepack/customquesting/quest/start/iron.json", "{\"title\":\"Iron\"}"), hourAgo);
+        load(loader);
+        Quest iron = questAt("start/iron");
+
+        assertEquals(Set.of(), loader.reloadChanged());
+        assertSame(iron, questAt("start/iron"));
     }
 
     @Test
@@ -508,6 +573,35 @@ class QuestLoaderTest {
         assertEquals(
                 Optional.empty(),
                 loader.canonical(file("quest/start/new"), quest, NO_LOOKUP).right());
+    }
+
+    // Each event the loader logs while action runs, as its level and message, with any time in ms as ?.
+    private static List<String> logs(Runnable action) {
+        List<String> events = new ArrayList<>();
+        Logger logger = (Logger) LogManager.getLogger(QuestLoader.class);
+        Appender appender = new AbstractAppender("test", null, null, true, Property.EMPTY_ARRAY) {
+            @Override
+            public void append(LogEvent event) {
+                events.add(event.getLevel() + " "
+                        + event.getMessage().getFormattedMessage().replaceAll(" in \\d+ ms", " in ? ms"));
+            }
+        };
+        appender.start();
+        logger.addAppender(appender);
+        try {
+            action.run();
+        } finally {
+            logger.removeAppender(appender);
+        }
+        return events;
+    }
+
+    private static List<String> warnings(List<String> logs) {
+        return logs.stream().filter(line -> line.startsWith("WARN ")).toList();
+    }
+
+    private static List<String> infos(List<String> logs) {
+        return logs.stream().filter(line -> line.startsWith("INFO ")).toList();
     }
 
     private void assertMatchesAFreshLoad() {

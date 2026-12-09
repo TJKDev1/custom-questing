@@ -98,6 +98,24 @@ class ProgressStoreTest {
     }
 
     @Test
+    void resettingAQuestMarksTheStoreDirtyOnlyIfItHadProgress() {
+        TeamProgress team = store.team(TEAM);
+        team.add(QUEST, "pickaxe", 2);
+        team.complete(NEXT_QUEST);
+        store.setDirty(false);
+
+        assertFalse(team.reset(ResourceLocation.withDefaultNamespace("untouched")));
+        assertFalse(store.isDirty());
+        assertTrue(team.reset(QUEST));
+        assertTrue(store.isDirty());
+        assertEquals(0, team.count(QUEST, "pickaxe"));
+        store.setDirty(false);
+        assertTrue(team.reset(NEXT_QUEST));
+        assertTrue(store.isDirty());
+        assertFalse(team.isComplete(NEXT_QUEST));
+    }
+
+    @Test
     void claimingARewardTwiceFailsTheSecondTime() {
         PlayerClaims claims = store.claims(PLAYER);
 
@@ -108,6 +126,21 @@ class ProgressStoreTest {
         assertFalse(claims.claim(TORCHES));
         assertFalse(store.isDirty());
         assertFalse(store.claims(TEAM).isClaimed(TORCHES));
+    }
+
+    @Test
+    void unclaimingMarksTheStoreDirtyOnlyIfTheRewardWasClaimed() {
+        PlayerClaims claims = store.claims(PLAYER);
+        RewardKey reward = new RewardKey(QUEST, "pickaxe");
+        claims.claim(reward);
+        store.setDirty(false);
+
+        claims.unclaim(new RewardKey(QUEST, "other"));
+        assertFalse(store.isDirty());
+        claims.unclaim(reward);
+        assertTrue(store.isDirty());
+        assertFalse(claims.isClaimed(reward));
+        assertTrue(claims.claim(reward));
     }
 
     @Test

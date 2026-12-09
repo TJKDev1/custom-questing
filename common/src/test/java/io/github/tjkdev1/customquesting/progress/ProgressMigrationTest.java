@@ -147,6 +147,20 @@ class ProgressMigrationTest {
         assertEquals(0, store.team(TEAM).count(B, "t"));
     }
 
+    // Each quest names the other, so whichever is linked first, at index 0, is still a previous id in the book.
+    @Test
+    void questsNamingEachOtherAsPreviousIdsKeepTheirOwnProgress() {
+        store.team(TEAM).add(A, "t", 3);
+        store.team(TEAM).add(B, "t", 5);
+        quest(A, ", \"previous_ids\": [\"examplepack:start/b\"]");
+        quest(B, ", \"previous_ids\": [\"examplepack:start/a\"]");
+
+        migrate();
+
+        assertEquals(3, store.team(TEAM).count(A, "t"));
+        assertEquals(5, store.team(TEAM).count(B, "t"));
+    }
+
     @Test
     void removedQuestKeepsItsProgressUntilItIsRestored() {
         store.team(TEAM).add(A, "t", 3);
@@ -248,6 +262,53 @@ class ProgressMigrationTest {
 
         assertFalse(store.isDirty());
         assertEquals(3, store.team(TEAM).count(A, "t"));
+    }
+
+    @Test
+    void firstMigrationRecordsFingerprintsAndMarksTheStoreDirty() {
+        quest(A, task("item", "apple", 5));
+
+        migrate();
+
+        assertTrue(store.isDirty());
+    }
+
+    @Test
+    void renamingMovesFingerprintsAndMarksTheStoreDirty() {
+        quest(A, task("item", "apple", 5));
+        migrate();
+        store.setDirty(false);
+        book.removeQuests();
+        quest(B, ", \"previous_ids\": [\"examplepack:start/a\"]" + task("item", "apple", 5));
+
+        migrate();
+
+        assertTrue(store.isDirty());
+    }
+
+    @Test
+    void renamingMovesClaimsAndMarksTheStoreDirty() {
+        store.claims(PLAYER).claim(new RewardKey(A, "r"));
+        store.setDirty(false);
+        quest(
+                B,
+                ", \"previous_ids\": [\"examplepack:start/a\"], \"rewards\": [{\"id\": \"r\", \"type\":"
+                        + " \"examplepack:reward\"}]");
+
+        migrate();
+
+        assertTrue(store.isDirty());
+    }
+
+    @Test
+    void renamingMovesTeamProgressAndMarksTheStoreDirty() {
+        store.team(TEAM).complete(A);
+        store.setDirty(false);
+        quest(B, ", \"previous_ids\": [\"examplepack:start/a\"]");
+
+        migrate();
+
+        assertTrue(store.isDirty());
     }
 
     @Test
