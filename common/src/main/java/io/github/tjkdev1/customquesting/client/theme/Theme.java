@@ -13,7 +13,7 @@ import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
 
 // Font is a font id: examplepack:serif is assets/examplepack/font/serif.json.
-public record Theme(Panel panel, Map<QuestState, NodeStyle> states, ResourceLocation font, Sounds sounds) {
+public record Theme(Panel panel, Map<QuestState, NodeStyle> states, ResourceLocation font, Sounds sounds, Lines lines) {
     private static final Codec<Map<QuestState, NodeStyle>> STATES =
             RecordCodecBuilder.create(instance -> instance.group(
                             state(QuestState.LOCKED),
@@ -37,7 +37,8 @@ public record Theme(Panel panel, Map<QuestState, NodeStyle> states, ResourceLoca
                     Fields.required("panel", Panel.CODEC).forGetter(Theme::panel),
                     Fields.required("states", STATES).forGetter(Theme::states),
                     Fields.required("font", ResourceLocation.CODEC).forGetter(Theme::font),
-                    Fields.required("sounds", Sounds.CODEC).forGetter(Theme::sounds))
+                    Fields.required("sounds", Sounds.CODEC).forGetter(Theme::sounds),
+                    Fields.required("lines", Lines.CODEC).forGetter(Theme::lines))
             .apply(instance, Theme::new));
 
     public Theme {
@@ -86,8 +87,8 @@ public record Theme(Panel panel, Map<QuestState, NodeStyle> states, ResourceLoca
     // Shape and icon are GUI sprite ids: customquesting:theme/shape/circle is
     // assets/customquesting/textures/gui/sprites/theme/shape/circle.png. Color is ARGB.
     public record NodeStyle(ResourceLocation shape, ResourceLocation icon, int color) {
-        // The size of the default theme's sprites.
-        static final int SIZE = 24;
+        // The size of the default theme's sprites, and of a node at zoom 1.
+        public static final int SIZE = 24;
         static final int ICON_SIZE = 16;
 
         static final Codec<Integer> COLOR =
@@ -99,11 +100,14 @@ public record Theme(Panel panel, Map<QuestState, NodeStyle> states, ResourceLoca
                         Fields.required("color", COLOR).forGetter(NodeStyle::color))
                 .apply(instance, NodeStyle::new));
 
-        // Only the shape takes the state's color. See docs/DESIGN.md#themes.
-        public void draw(QuestCanvas canvas, int x, int y) {
-            canvas.sprite(shape, x, y, SIZE, SIZE, color);
-            int inset = (SIZE - ICON_SIZE) / 2;
-            canvas.sprite(icon, x + inset, y + inset, ICON_SIZE, ICON_SIZE, 0xFFFFFFFF);
+        // Only the shape takes the state's color. See docs/DESIGN.md#themes. The icon keeps its proportion to the
+        // shape at every size. The space around the icon is kept even, so the icon is centred to the pixel.
+        public void draw(QuestCanvas canvas, ResourceLocation shape, int x, int y, int size) {
+            canvas.sprite(shape, x, y, size, size, color);
+            int iconSize = size * ICON_SIZE / SIZE;
+            iconSize -= (size - iconSize) % 2;
+            int inset = (size - iconSize) / 2;
+            canvas.sprite(icon, x + inset, y + inset, iconSize, iconSize, 0xFFFFFFFF);
         }
 
         // #RRGGBB is opaque; #AARRGGBB sets the alpha too.
@@ -116,5 +120,13 @@ public record Theme(Panel panel, Map<QuestState, NodeStyle> states, ResourceLoca
             int color = Integer.parseUnsignedInt(digits, 16);
             return DataResult.success(digits.length() == 6 ? 0xFF000000 | color : color);
         }
+    }
+
+    // Dependency lines on the quest map. highlight is for the lines of the quest under the cursor.
+    public record Lines(int color, int highlight) {
+        static final Codec<Lines> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                        Fields.required("color", NodeStyle.COLOR).forGetter(Lines::color),
+                        Fields.required("highlight", NodeStyle.COLOR).forGetter(Lines::highlight))
+                .apply(instance, Lines::new));
     }
 }

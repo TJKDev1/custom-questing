@@ -142,7 +142,9 @@ class ThemeTest {
                 .getOrThrow();
         var canvas = new RecordingCanvas();
 
-        theme.style(state).draw(canvas, 100, 50);
+        Theme.NodeStyle style = theme.style(state);
+
+        style.draw(canvas, style.shape(), 100, 50, 24);
 
         assertEquals(
                 List.of(
@@ -161,6 +163,20 @@ class ThemeTest {
                                 16,
                                 0xFFFFFFFF)),
                 canvas.calls());
+    }
+
+    @Test
+    void iconIsCentredToThePixelAtASizeThatDoesNotScaleEvenly() {
+        ResourceLocation shape = ResourceLocation.fromNamespaceAndPath("customquesting", "theme/shape/square");
+        ResourceLocation icon = ResourceLocation.fromNamespaceAndPath("customquesting", "theme/icon/lock");
+        var canvas = new RecordingCanvas();
+
+        // Two thirds of 38 is 25, which would leave 13 pixels around the icon; 24 leaves 7 on each side.
+        new Theme.NodeStyle(shape, icon, 0xFF6B7280).draw(canvas, shape, 0, 0, 38);
+
+        assertEquals(
+                new RecordingCanvas.Sprite(icon, 7, 7, 24, 24, 0xFFFFFFFF),
+                canvas.calls().get(1));
     }
 
     @Test
