@@ -79,20 +79,50 @@ public final class TeamProgress {
         completed.addAll(other.completed);
         tasks.keySet().removeAll(other.completed);
         for (Map.Entry<ResourceLocation, QuestTasks> quest : other.tasks.entrySet()) {
-            if (completed.contains(quest.getKey())) {
-                continue;
+            if (!completed.contains(quest.getKey())) {
+                mergeTasks(quest.getKey(), quest.getValue());
             }
-            QuestTasks into = questTasks(quest.getKey());
-            for (Object2LongMap.Entry<String> task : quest.getValue().counts.object2LongEntrySet()) {
-                into.counts.put(task.getKey(), Math.max(into.counts.getLong(task.getKey()), task.getLongValue()));
-            }
-            for (Map.Entry<String, ObjectOpenHashSet<ResourceLocation>> keys :
-                    quest.getValue().seenKeys.entrySet()) {
-                ObjectOpenHashSet<ResourceLocation> seen =
-                        into.seenKeys.computeIfAbsent(keys.getKey(), unused -> new ObjectOpenHashSet<>());
-                seen.addAll(keys.getValue());
-                into.counts.put(keys.getKey(), seen.size());
-            }
+        }
+    }
+
+    // Moves the quest's progress to another id the way merge does.
+    void move(ResourceLocation from, ResourceLocation to) {
+        QuestTasks moved = tasks.remove(from);
+        if (completed.remove(from)) {
+            completed.add(to);
+            tasks.remove(to);
+        } else if (moved == null) {
+            return;
+        } else if (!completed.contains(to)) {
+            mergeTasks(to, moved);
+        }
+        frontier = null;
+        store.setDirty();
+    }
+
+    void resetTask(ResourceLocation quest, String task) {
+        QuestTasks questTasks = tasks.get(quest);
+        if (questTasks == null || !questTasks.counts.containsKey(task)) {
+            return;
+        }
+        questTasks.counts.removeLong(task);
+        questTasks.seenKeys.remove(task);
+        if (questTasks.counts.isEmpty()) {
+            tasks.remove(quest);
+        }
+        store.setDirty();
+    }
+
+    private void mergeTasks(ResourceLocation quest, QuestTasks from) {
+        QuestTasks into = questTasks(quest);
+        for (Object2LongMap.Entry<String> task : from.counts.object2LongEntrySet()) {
+            into.counts.put(task.getKey(), Math.max(into.counts.getLong(task.getKey()), task.getLongValue()));
+        }
+        for (Map.Entry<String, ObjectOpenHashSet<ResourceLocation>> keys : from.seenKeys.entrySet()) {
+            ObjectOpenHashSet<ResourceLocation> seen =
+                    into.seenKeys.computeIfAbsent(keys.getKey(), unused -> new ObjectOpenHashSet<>());
+            seen.addAll(keys.getValue());
+            into.counts.put(keys.getKey(), seen.size());
         }
     }
 

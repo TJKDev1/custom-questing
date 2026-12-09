@@ -31,7 +31,9 @@ public final class QuestStates {
     }
 
     public static QuestStates of(MinecraftServer server, QuestIndex index) {
-        return new QuestStates(index, ProgressStore.get(server), QuestEvents.INSTANCE);
+        ProgressStore store = ProgressStore.get(server);
+        store.migrate(index);
+        return new QuestStates(index, store, QuestEvents.INSTANCE);
     }
 
     public boolean isComplete(UUID team, int quest) {

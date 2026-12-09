@@ -1,12 +1,17 @@
 package io.github.tjkdev1.customquesting.progress;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.JavaOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.tjkdev1.customquesting.platform.Platform;
 import io.github.tjkdev1.customquesting.progress.TeamProgress.QuestTasks;
+import io.github.tjkdev1.customquesting.quest.Entry;
+import io.github.tjkdev1.customquesting.quest.Quest;
+import io.github.tjkdev1.customquesting.quest.QuestIndex;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2LongMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
@@ -19,9 +24,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
@@ -36,6 +43,7 @@ import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.DimensionDataStorage;
 import net.minecraft.world.level.storage.LevelResource;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -73,13 +81,24 @@ public final class ProgressStore extends SavedData {
                     LastTeamData.CODEC
                             .listOf()
                             .optionalFieldOf("last_teams", List.of())
-                            .forGetter(Data::lastTeams))
+                            .forGetter(Data::lastTeams),
+                    FingerprintData.CODEC
+                            .listOf()
+                            .optionalFieldOf("fingerprints", List.of())
+                            .forGetter(Data::fingerprints))
             .apply(instance, Data::new));
+    // The fields that set a task's target: count, and the amount, levels and value of fluid, energy, xp and stat tasks.
+    private static final Set<String> TARGET_FIELDS = Set.of("count", "amount", "levels", "value");
 
     private final Object2ObjectOpenHashMap<UUID, TeamProgress> teams = new Object2ObjectOpenHashMap<>();
     private final Object2ObjectOpenHashMap<UUID, PlayerClaims> claims = new Object2ObjectOpenHashMap<>();
     // The team each player was last seen in, so that a player keeps their team's progress if the team mod goes away.
     private final Object2ObjectOpenHashMap<UUID, UUID> lastTeams = new Object2ObjectOpenHashMap<>();
+    // Each task's fingerprint, by quest id and task id, as of the last book the progress was migrated to.
+    private final Object2ObjectOpenHashMap<ResourceLocation, Object2IntOpenHashMap<String>> fingerprints =
+            new Object2ObjectOpenHashMap<>();
+    // Not saved.
+    private @Nullable QuestIndex migrated;
 
     public ProgressStore() {}
 
@@ -189,6 +208,73 @@ public final class ProgressStore extends SavedData {
         }
     }
 
+    // Moves progress and claims under each quest's previous_ids to its id, and drops the counts of each task whose
+    // fingerprint changed. Progress under ids that left the book stays, unused, in case they come back. It runs when
+    // progress is first used with a new index, not on load: the store lives with the overworld, which doesn't exist
+    // yet at the first data pack load.
+    public void migrate(QuestIndex index) {
+        if (index == migrated) {
+            return;
+        }
+        migrated = index;
+        for (int quest = 0; quest < index.size(); quest++) {
+            ResourceLocation id = index.id(quest);
+            Quest definition = index.quest(quest);
+            for (ResourceLocation previous : definition.previousIds()) {
+                // An id still in the book belongs to another quest now.
+                if (index.indexOf(previous) < 0) {
+                    move(previous, id, definition);
+                }
+            }
+            for (Entry<?> task : definition.tasks()) {
+                int fingerprint = fingerprint(task);
+                Object2IntOpenHashMap<String> known =
+                        fingerprints.computeIfAbsent(id, unused -> new Object2IntOpenHashMap<>(2));
+                if (known.containsKey(task.id()) && known.getInt(task.id()) == fingerprint) {
+                    continue;
+                }
+                if (known.containsKey(task.id())) {
+                    for (TeamProgress team : teams.values()) {
+                        team.resetTask(id, task.id());
+                    }
+                }
+                known.put(task.id(), fingerprint);
+                setDirty();
+            }
+        }
+    }
+
+    private void move(ResourceLocation from, ResourceLocation to, Quest definition) {
+        Object2IntOpenHashMap<String> moved = fingerprints.remove(from);
+        if (moved != null) {
+            fingerprints.putIfAbsent(to, moved);
+            setDirty();
+        }
+        for (TeamProgress team : teams.values()) {
+            team.move(from, to);
+        }
+        for (PlayerClaims player : claims.values()) {
+            for (Entry<?> reward : definition.rewards()) {
+                if (player.claimed.remove(new RewardKey(from, reward.id()))) {
+                    player.claimed.add(new RewardKey(to, reward.id()));
+                    setDirty();
+                }
+            }
+        }
+    }
+
+    // The task's type and fields, without its target. Map, List, String and number hash codes are specified by their
+    // classes and ignore key order, so a task keeps its fingerprint across runs.
+    static <V> int fingerprint(Entry<V> task) {
+        Map<?, ?> fields = new HashMap<>((Map<?, ?>) task.type()
+                .codec()
+                .codec()
+                .encodeStart(JavaOps.INSTANCE, task.value())
+                .getOrThrow());
+        fields.keySet().removeAll(TARGET_FIELDS);
+        return 31 * task.type().id().hashCode() + fields.hashCode();
+    }
+
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         return (CompoundTag) CODEC.encodeStart(NbtOps.INSTANCE, toData()).getOrThrow();
@@ -275,7 +361,14 @@ public final class ProgressStore extends SavedData {
         for (Map.Entry<UUID, UUID> player : lastTeams.entrySet()) {
             lastTeamData.add(new LastTeamData(player.getKey(), player.getValue()));
         }
-        return new Data(FORMAT, ids.values, rewardData, teamData, claimData, lastTeamData);
+        List<FingerprintData> fingerprintData = new ArrayList<>();
+        for (Map.Entry<ResourceLocation, Object2IntOpenHashMap<String>> quest : fingerprints.entrySet()) {
+            int questIndex = ids.indexOf(quest.getKey());
+            for (Object2IntMap.Entry<String> task : quest.getValue().object2IntEntrySet()) {
+                fingerprintData.add(new FingerprintData(questIndex, task.getKey(), task.getIntValue()));
+            }
+        }
+        return new Data(FORMAT, ids.values, rewardData, teamData, claimData, lastTeamData, fingerprintData);
     }
 
     // Every team gets its ids from the table, so a quest's id takes memory once, not once per team.
@@ -313,6 +406,11 @@ public final class ProgressStore extends SavedData {
                 throw new IllegalStateException(
                         "Quest progress lists the last team of player " + lastTeam.player() + " twice");
             }
+        }
+        for (FingerprintData fingerprint : data.fingerprints()) {
+            store.fingerprints
+                    .computeIfAbsent(entry(ids, fingerprint.quest(), "ids"), unused -> new Object2IntOpenHashMap<>(2))
+                    .put(fingerprint.task(), fingerprint.fingerprint());
         }
         return store;
     }
@@ -361,7 +459,8 @@ public final class ProgressStore extends SavedData {
             List<RewardData> rewards,
             List<TeamData> teams,
             List<ClaimData> claims,
-            List<LastTeamData> lastTeams) {}
+            List<LastTeamData> lastTeams,
+            List<FingerprintData> fingerprints) {}
 
     private record RewardData(int quest, String reward) {
         static final Codec<RewardData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
@@ -396,6 +495,14 @@ public final class ProgressStore extends SavedData {
                         UUIDUtil.CODEC.fieldOf("player").forGetter(ClaimData::player),
                         INDEXES.fieldOf("rewards").forGetter(ClaimData::rewards))
                 .apply(instance, ClaimData::new));
+    }
+
+    private record FingerprintData(int quest, String task, int fingerprint) {
+        static final Codec<FingerprintData> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                        Codec.INT.fieldOf("quest").forGetter(FingerprintData::quest),
+                        Codec.STRING.fieldOf("task").forGetter(FingerprintData::task),
+                        Codec.INT.fieldOf("fingerprint").forGetter(FingerprintData::fingerprint))
+                .apply(instance, FingerprintData::new));
     }
 
     private record LastTeamData(UUID player, UUID team) {
