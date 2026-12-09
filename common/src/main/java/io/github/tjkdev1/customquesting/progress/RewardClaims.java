@@ -4,6 +4,7 @@ import io.github.tjkdev1.customquesting.quest.Claim;
 import io.github.tjkdev1.customquesting.quest.Entry;
 import io.github.tjkdev1.customquesting.quest.QuestIndex;
 import io.github.tjkdev1.customquesting.reward.Reward;
+import java.util.List;
 import java.util.UUID;
 import java.util.function.Supplier;
 import net.minecraft.resources.ResourceLocation;
@@ -54,11 +55,13 @@ public final class RewardClaims implements QuestEvents.Listener {
         }
     }
 
-    // Call after TeamChanges.loggedIn, so the player is in their current team.
-    public void loggedIn(ServerPlayer player) {
+    // Gives the player the auto quests they haven't claimed. Call on login, after TeamChanges.loggedIn so the player is
+    // in their current team, and on respawn. A copy of the completed quests, because a reward may one day complete a
+    // quest.
+    public void claimAuto(ServerPlayer player) {
         QuestIndex quests = index.get();
         store.migrate(quests);
-        for (ResourceLocation id : store.team(QuestStates.teamOf(store, player.getUUID())).completed) {
+        for (ResourceLocation id : List.copyOf(store.team(QuestStates.teamOf(store, player.getUUID())).completed)) {
             int quest = quests.indexOf(id);
             if (quest >= 0 && quests.claim(quest) == Claim.AUTO) {
                 give(player, quests, quest);
@@ -82,8 +85,13 @@ public final class RewardClaims implements QuestEvents.Listener {
         }
     }
 
-    // Each reward is recorded before it's given, so a second claim, even in the same tick, finds it claimed.
+    // Each reward is recorded before it's given, so a second claim, even in the same tick, finds it claimed. A dead
+    // player loses their inventory and experience on respawn, so their rewards wait until claimAuto runs at respawn,
+    // or the player claims again.
     private void give(ServerPlayer player, QuestIndex quests, int quest) {
+        if (!player.isAlive()) {
+            return;
+        }
         PlayerClaims claims = store.claims(player.getUUID());
         ResourceLocation id = quests.id(quest);
         for (Entry<?> entry : quests.quest(quest).rewards()) {

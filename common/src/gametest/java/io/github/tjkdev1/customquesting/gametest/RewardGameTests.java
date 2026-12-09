@@ -27,6 +27,7 @@ import net.minecraft.gametest.framework.TestFunction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
@@ -54,6 +55,10 @@ public final class RewardGameTests {
         return List.of(
                 test(emptyStructure, "manualclaimgivesrewardsonce", RewardGameTests::manualClaimGivesRewardsOnce),
                 test(emptyStructure, "autoclaimgivesonlinemembers", RewardGameTests::autoClaimGivesOnlineMembers),
+                test(
+                        emptyStructure,
+                        "autoclaimwaitsforadeadmembertorespawn",
+                        RewardGameTests::autoClaimWaitsForADeadMemberToRespawn),
                 test(emptyStructure, "autoclaimgivesonnextlogin", RewardGameTests::autoClaimGivesOnNextLogin),
                 test(emptyStructure, "claimsstaywiththeplayer", RewardGameTests::claimsStayWithThePlayer),
                 test(
@@ -119,6 +124,32 @@ public final class RewardGameTests {
         helper.succeed();
     }
 
+    // The rewards would be lost when the player respawns, so they wait until then.
+    private static void autoClaimWaitsForADeadMemberToRespawn(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        QuestIndex index = index();
+        ServerPlayer player = TestPlayers.join(server);
+        player.setGameMode(GameType.SURVIVAL);
+        RewardClaims claims = new RewardClaims(server, () -> index);
+        QuestEvents.INSTANCE.subscribe(claims);
+        ServerPlayer respawned = player;
+        try {
+            player.kill();
+            QuestStates.of(server, index).complete(player.getUUID(), index.indexOf(AUTO));
+            helper.assertFalse(
+                    ProgressStore.get(server).claims(player.getUUID()).isClaimed(new RewardKey(AUTO, "diamonds")),
+                    "the reward was claimed while the player was dead");
+
+            respawned = server.getPlayerList().respawn(player, false, Entity.RemovalReason.KILLED);
+            claims.claimAuto(respawned);
+            assertRewards(helper, respawned, 3, 5, "after respawning");
+        } finally {
+            QuestEvents.INSTANCE.unsubscribe(claims);
+            TestPlayers.leave(respawned);
+        }
+        helper.succeed();
+    }
+
     // Only auto quests are claimed on login.
     private static void autoClaimGivesOnNextLogin(GameTestHelper helper) {
         MinecraftServer server = helper.getLevel().getServer();
@@ -131,7 +162,7 @@ public final class RewardGameTests {
 
         ServerPlayer player = TestPlayers.join(server, profile);
         try {
-            new RewardClaims(server, () -> index).loggedIn(player);
+            new RewardClaims(server, () -> index).claimAuto(player);
             assertRewards(helper, player, 3, 5, "after logging in");
             helper.assertTrue(
                     ProgressStore.get(server).claims(profile.getId()).isClaimed(new RewardKey(AUTO, "diamonds")),

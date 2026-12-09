@@ -47,7 +47,12 @@ public final class CustomQuestingNeoForge {
             if (event.getEntity() instanceof ServerPlayer player) {
                 UUID team = TeamChanges.of(player.server).loggedIn(player.getUUID());
                 QuestStates.of(player.server, QUEST_LOADER.index()).loggedIn(team);
-                new RewardClaims(player.server, QUEST_LOADER::index).loggedIn(player);
+                new RewardClaims(player.server, QUEST_LOADER::index).claimAuto(player);
+            }
+        });
+        NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerRespawnEvent.class, event -> {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                new RewardClaims(player.server, QUEST_LOADER::index).claimAuto(player);
             }
         });
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedOutEvent.class, event -> {

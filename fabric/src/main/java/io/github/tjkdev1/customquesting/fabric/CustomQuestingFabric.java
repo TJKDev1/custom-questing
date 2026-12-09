@@ -11,6 +11,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
@@ -55,10 +56,12 @@ public final class CustomQuestingFabric implements ModInitializer {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             UUID team = TeamChanges.of(server).loggedIn(handler.getPlayer().getUUID());
             QuestStates.of(server, QUEST_LOADER.index()).loggedIn(team);
-            new RewardClaims(server, QUEST_LOADER::index).loggedIn(handler.getPlayer());
+            new RewardClaims(server, QUEST_LOADER::index).claimAuto(handler.getPlayer());
         });
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
                 QuestStates.loggedOut(server, handler.getPlayer().getUUID()));
+        ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) ->
+                new RewardClaims(newPlayer.server, QUEST_LOADER::index).claimAuto(newPlayer));
         ServerLifecycleEvents.SERVER_STARTED.register(
                 server -> RewardClaims.serverStarted(server, QUEST_LOADER::index));
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> RewardClaims.serverStopped());
