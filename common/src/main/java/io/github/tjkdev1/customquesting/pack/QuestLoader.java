@@ -323,7 +323,7 @@ public final class QuestLoader {
                     .ifLeft(quest -> quests.put(Kind.QUEST.id(file), quest))
                     .ifRight(error -> {
                         errors.put(file, error);
-                        read(file, POSITION, lookup, unread)
+                        read(file, POSITION, lookup, ops, unread)
                                 .flatMap(position -> position.left())
                                 .ifPresent(position -> positions.put(file, position));
                     });

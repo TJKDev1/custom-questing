@@ -1,5 +1,6 @@
 package io.github.tjkdev1.customquesting.pack;
 
+import com.mojang.serialization.JsonOps;
 import io.github.tjkdev1.customquesting.quest.ScaleFixture;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -10,6 +11,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackType;
@@ -17,7 +19,6 @@ import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.server.packs.resources.CloseableResourceManager;
 import net.minecraft.server.packs.resources.MultiPackResourceManager;
-import net.minecraft.util.profiling.InactiveProfiler;
 
 // The scale fixture in a quest folder, loaded as a data pack load would with the folder as the only pack.
 final class ScalePack {
@@ -60,7 +61,9 @@ final class ScalePack {
                         QuestPackSource.PACK_ID, Component.literal("scale"), PackSource.DEFAULT, Optional.empty()),
                 loader.folder());
         try (CloseableResourceManager resources = new MultiPackResourceManager(PackType.SERVER_DATA, List.of(pack))) {
-            loader.apply(loader.prepare(resources, InactiveProfiler.INSTANCE), resources, InactiveProfiler.INSTANCE);
+            loader.apply(loader.prepare(
+                    resources,
+                    HolderLookup.Provider.create(Stream.empty()).createSerializationContext(JsonOps.INSTANCE)));
         }
         if (loader.index().size() != ScaleFixture.QUESTS || !loader.errors().isEmpty()) {
             throw new IllegalStateException("Loaded " + loader.index().size() + " of " + ScaleFixture.QUESTS
