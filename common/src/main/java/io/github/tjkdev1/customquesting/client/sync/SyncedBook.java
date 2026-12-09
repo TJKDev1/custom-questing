@@ -120,12 +120,14 @@ public final class SyncedBook {
         return cached;
     }
 
-    // A request sent under the previous manifest may be answered after this one, from the book this one describes. The
-    // server answers each chapter once per manifest, so the client waits for that answer instead of asking again.
+    // Asks again for the chapters the previous manifest's requests are still waiting on. The server may have dropped
+    // such a request, handled after a reload swapped in the new book but before it sent this manifest. Or it may answer
+    // it after this manifest, from the new book; it answers each chapter once per manifest, so it then ignores the
+    // second request and the first answer is the one the client keeps.
     void keepRequests(SyncedBook previous) {
         for (ResourceLocation chapter : previous.requested) {
-            if (hashes.containsKey(chapter)) {
-                requested.add(chapter);
+            if (hashes.containsKey(chapter) && requested.add(chapter)) {
+                send.accept(new ChapterRequest(chapter));
             }
         }
     }

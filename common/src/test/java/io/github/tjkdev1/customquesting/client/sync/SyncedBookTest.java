@@ -104,18 +104,22 @@ class SyncedBookTest {
         after.receive(new PublicChapter(START, edited));
 
         assertEquals(Optional.of(edited), after.open(START));
-        assertEquals(List.of(new ChapterRequest(START), new ChapterRequest(NETHER)), sent);
+        assertEquals(List.of(new ChapterRequest(START), new ChapterRequest(NETHER), new ChapterRequest(START)), sent);
     }
 
+    // The server handled the request after a /reload swapped in the new book and before it sent the new manifest, so
+    // it sent nothing; the client asks once more under the new manifest.
     @Test
-    void requestSentBeforeAReloadIsNotSentAgain() {
+    void requestSentBeforeAReloadIsSentOnceMoreUnderTheNewManifest() {
         SyncedBook before = book("server example.org", Map.of(START, START_QUESTS));
         before.open(START);
         SyncedBook after = book("server example.org", Map.of(START, START_QUESTS));
         after.keepRequests(before);
 
         assertEquals(Optional.empty(), after.open(START));
-        assertEquals(List.of(new ChapterRequest(START)), sent);
+        assertEquals(List.of(new ChapterRequest(START), new ChapterRequest(START)), sent);
+        after.receive(new PublicChapter(START, START_QUESTS));
+        assertEquals(Optional.of(START_QUESTS), after.open(START));
     }
 
     @Test
