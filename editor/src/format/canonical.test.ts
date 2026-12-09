@@ -37,3 +37,7 @@ test("keys the schema doesn't name keep their order after the named ones", () =>
 	const quest = { unknown: 1, title: "a", another: 2 };
 	assert.equal(canonicalText(quest, "quest.json"), '{\n  "title": "a",\n  "unknown": 1,\n  "another": 2\n}\n');
 });
+
+test("a __proto__ key is written like any other", () => {
+	assert.equal(canonicalText(JSON.parse('{ "__proto__": 1 }'), "quest.json"), '{\n  "__proto__": 1\n}\n');
+});

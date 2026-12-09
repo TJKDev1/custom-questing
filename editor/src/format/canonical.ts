@@ -83,8 +83,7 @@ function isObject(value: unknown): value is JsonObject {
 
 // Puts a book, chapter or quest file in canonical form and writes it as JSON.stringify does, with the same rules as the
 // mod's CanonicalWriter so both write the same bytes. See docs/FORMAT.md#canonical-form. schema is book.json,
-// chapter.json or quest.json. The book's format is written as it is, never raised. Unlike Java's maps, objects put
-// integer-like keys first, so unnamed keys such as "1" don't keep their written order.
+// chapter.json or quest.json. The book's format is written as it is, never raised.
 export function canonicalText(value: unknown, schema: "book.json" | "chapter.json" | "quest.json"): string {
 	return `${JSON.stringify(canonical(value, resolve(schema)), null, 2)}\n`;
 }
@@ -101,7 +100,8 @@ function canonical(value: unknown, schema: Node | undefined): unknown {
 	if (schema !== undefined) {
 		collect(schema, value, properties);
 	}
-	const result: JsonObject = {};
+	// No prototype, so a __proto__ key is kept like any other.
+	const result: JsonObject = Object.create(null);
 	for (const [key, property] of properties) {
 		const field = value[key];
 		if (field !== undefined) {
