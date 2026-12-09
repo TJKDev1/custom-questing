@@ -324,16 +324,22 @@ public final class ProgressSync implements QuestEvents.Listener {
         }
     }
 
-    // Upper bounds of the encoded size: a VarInt length and up to 3 bytes per character.
-    private static int bytes(String text) {
+    // Upper bounds of the encoded size: a VarInt length and up to 3 bytes per character. Ids hold only ASCII
+    // characters, which take 1 byte each.
+    static int bytes(String text) {
         return 5 + 3 * text.length();
     }
 
-    private static int bytes(ResourceLocation id) {
-        return 5 + 3 * (id.getNamespace().length() + 1 + id.getPath().length());
+    static int bytes(ResourceLocation id) {
+        return 5 + id.getNamespace().length() + 1 + id.getPath().length();
     }
 
-    private static int bytes(ProgressUpdate.QuestProgress quest) {
+    // The update without entries: the chapter, frontierReplaced and three list lengths.
+    static int header(@Nullable ResourceLocation chapter) {
+        return 1 + (chapter == null ? 0 : bytes(chapter)) + 1 + 3 * 5;
+    }
+
+    static int bytes(ProgressUpdate.QuestProgress quest) {
         int bytes = bytes(quest.quest()) + 1 + 5 + 5;
         for (ProgressUpdate.TaskCount task : quest.tasks()) {
             bytes += bytes(task.task()) + 10;
@@ -359,11 +365,7 @@ public final class ProgressSync implements QuestEvents.Listener {
             this.player = player;
             this.chapter = chapter;
             this.frontierReplaced = frontierReplaced;
-            this.bytes = header();
-        }
-
-        private int header() {
-            return 1 + (chapter == null ? 0 : bytes(chapter)) + 1 + 3 * 5;
+            this.bytes = header(chapter);
         }
 
         void addQuest(ProgressUpdate.QuestProgress quest) {
@@ -385,7 +387,7 @@ public final class ProgressSync implements QuestEvents.Listener {
         }
 
         private boolean makeRoom(int entry) {
-            if (entry > MAX_BYTES - header()) {
+            if (entry > MAX_BYTES - header(chapter)) {
                 return false;
             }
             if (bytes + entry > MAX_BYTES) {
@@ -408,7 +410,7 @@ public final class ProgressSync implements QuestEvents.Listener {
             quests = new ArrayList<>();
             added = new ArrayList<>();
             removed = new ArrayList<>();
-            bytes = header();
+            bytes = header(chapter);
         }
     }
 

@@ -371,7 +371,7 @@ class ProgressSyncTest {
 
     @Test
     void anUpdateTooLargeForOnePayloadIsSplit() {
-        String name = "q".repeat(1000);
+        String name = "q".repeat(3000);
         for (int i = 0; i < 400; i++) {
             quest("start/" + name + i, "");
         }
@@ -411,5 +411,70 @@ class ProgressSyncTest {
         sync.open(PLAYER, id("start"));
 
         assertEquals(List.of(), only(0).quests());
+    }
+
+    @Test
+    void sizeEstimatesExceedTheEncodedSizeOnlyByTheirLengthPrefixes() {
+        // 3 bytes each in UTF-8, so the VarInt of 30,000 bytes takes 3 of its 5.
+        String wide = "\u20ac".repeat(10000);
+        QuestProgress quest =
+                new QuestProgress(id("start/a"), true, List.of(new TaskCount(wide, Long.MAX_VALUE)), List.of(wide));
+        ProgressUpdate empty = new ProgressUpdate(id("start"), true, List.of(), List.of(), List.of());
+
+        // An id's length takes 1 byte of 5, and so does each list's. Long.MAX_VALUE takes 9 bytes of 10.
+        assertEquals(4 + 3 * 4, ProgressSync.header(id("start")) - bytes(empty));
+        assertEquals(
+                4 + 4 + 2 + 1 + 4 + 2,
+                ProgressSync.bytes(quest)
+                        - (bytes(new ProgressUpdate(id("start"), true, List.of(quest), List.of(), List.of()))
+                                - bytes(empty)));
+        assertEquals(
+                4,
+                ProgressSync.bytes(id("start/a"))
+                        - (bytes(new ProgressUpdate(id("start"), true, List.of(), List.of(id("start/a")), List.of()))
+                                - bytes(empty)));
+    }
+
+    @Test
+    void eachChangeIsSentOnce() {
+        sync.open(PLAYER, id("start"));
+        flush(0);
+        complete("start/a");
+        RewardKey reward = new RewardKey(id("start/a"), "r");
+        store.claims(PLAYER).claim(reward);
+        events.claimed(PLAYER, reward);
+        flush(1);
+        add("start/b", 1);
+
+        ProgressUpdate update = only(2);
+
+        assertEquals(
+                List.of(new QuestProgress(id("start/b"), false, List.of(new TaskCount("logs", 1)), List.of())),
+                update.quests());
+        assertEquals(List.of(), update.frontierAdded());
+        assertEquals(List.of(), update.frontierRemoved());
+        assertEquals(List.of(), flush(3));
+    }
+
+    @Test
+    void aQuestTooLargeForAPayloadIsLeftOut() {
+        String task = "t".repeat(ProgressUpdate.MAX_ID_LENGTH - 2);
+        StringBuilder tasks = new StringBuilder();
+        for (int i = 0; i < 11; i++) {
+            tasks.append(i == 0 ? "" : ", ")
+                    .append("{\"id\": \"")
+                    .append(task, i, task.length())
+                    .append(i)
+                    .append("\", \"type\": \"examplepack:task\"}");
+        }
+        quests.put(id("start/huge"), decode(QUEST, "{\"title\": \"huge\", \"tasks\": [" + tasks + "]}"));
+        index = index();
+        for (Entry<?> entry : index.quest(index.indexOf(id("start/huge"))).tasks()) {
+            states().add(PLAYER, index.indexOf(id("start/huge")), entry.id(), 1, ProgressSyncTest::target);
+        }
+        complete("start/a");
+        sync.open(PLAYER, id("start"));
+
+        assertEquals(Set.of("start/a"), byPath(only(0)).keySet());
     }
 }
