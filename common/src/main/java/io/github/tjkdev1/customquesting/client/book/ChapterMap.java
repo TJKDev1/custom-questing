@@ -171,9 +171,10 @@ final class ChapterMap {
                 continue;
             }
             messages.putIfAbsent(problem.quest(), message(problem));
-            // A warning names a quest that loaded, which the client has unless it's hidden or secret.
+            // Only a skipped quest gets a node of its own. The others loaded, and the client lacks them only when
+            // they're hidden or secret.
             if (!quests.containsKey(problem.quest())
-                    && !isWarning(problem.error().reason())) {
+                    && isSkipped(problem.error().reason())) {
                 errors.putIfAbsent(problem.quest(), position);
             }
         }
@@ -205,8 +206,18 @@ final class ChapterMap {
         return of(chapter, quests, problems);
     }
 
-    private static boolean isWarning(DecodeError.Reason reason) {
-        return reason == DecodeError.Reason.UNKNOWN_DEPENDENCY || reason == DecodeError.Reason.SKIPPED_DEPENDENCY;
+    private static boolean isSkipped(DecodeError.Reason reason) {
+        return switch (reason) {
+            case UNKNOWN_DEPENDENCY, SKIPPED_DEPENDENCY, DEPENDENCY_CYCLE, CHAPTER_TOO_LARGE -> false;
+            case MISSING_FIELD,
+                    UNKNOWN_TYPE,
+                    DUPLICATE_ID,
+                    NEWER_FORMAT,
+                    EXPERIMENTAL_TYPE,
+                    EXPERIMENTAL_FIELD,
+                    UNKNOWN_CHAPTER,
+                    INVALID_VALUE -> true;
+        };
     }
 
     private static String message(ChapterManifest.Problem problem) {

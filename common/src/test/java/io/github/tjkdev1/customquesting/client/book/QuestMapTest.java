@@ -329,6 +329,17 @@ class QuestMapTest {
     }
 
     @Test
+    void hiddenQuestInACycleGetsNoErrorNode() {
+        List<ChapterManifest.Problem> problems = List.of(new ChapterManifest.Problem(
+                id("hidden"),
+                new Quest.Position(0, 0),
+                new DecodeError("/dependencies/0", DecodeError.Reason.DEPENDENCY_CYCLE, "x")));
+        QuestMap map = map(Map.of(id("b"), quest(2, 0, 1, null, List.of())), problems);
+
+        assertEquals(2, calls(render(map, -1, -1), RecordingCanvas.Sprite.class).size());
+    }
+
+    @Test
     void playersWithoutProblemsSeeNoErrorNodes() {
         QuestMap map = map(Map.of(id("b"), quest(2, 0, 1, null, List.of(id("broken")))), List.of());
 
