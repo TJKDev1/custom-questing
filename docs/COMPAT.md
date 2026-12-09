@@ -228,7 +228,7 @@ Loaders are the ones with a Minecraft 1.21.1 build on Modrinth, checked 2026-12-
 | GuideME | NeoForge | Link scheme |
 | Modonomicon | NeoForge, Fabric | Link scheme; `guide_read` counter task, because Modonomicon tracks read entries; a Modonomicon unlock condition that checks quest completion |
 | Lavender | Fabric | Link scheme |
-| FTB Teams (`ftbteams`) | NeoForge, Fabric, from FTB's Maven and CurseForge | `TeamProvider`. A new party starts with its owner's progress, as in FTB Quests |
+| FTB Teams (`ftbteams`) | NeoForge, Fabric, from FTB's Maven and CurseForge | `TeamProvider` |
 | Argonauts | Not on Modrinth | `TeamProvider` |
 | Open Parties and Claims | NeoForge, Fabric | `TeamProvider` (parties) |
 | KubeJS | NeoForge | Quest events, functions to complete and reset quests, KubeJS stages as a player value |

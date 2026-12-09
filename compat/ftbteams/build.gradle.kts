@@ -23,8 +23,26 @@ dependencies {
     testImplementation(libs.slf4j.api) { version { strictly(libs.versions.slf4j.get()) } }
 }
 
-// The loaders compile these into their own source sets, as they do common's. The GameTests need common's GameTest
-// code, which only the loaders compile.
+// Compiled here so the checks run on it, against common's GameTest sources, as the loaders compile it.
+val gametest = sourceSets.create("gametest") {
+    compileClasspath += sourceSets.main.get().output
+}
+
+neoForge {
+    addModdingDependenciesTo(gametest)
+}
+
+val commonGametestSources = configurations.create("commonGametestSources") { isCanBeConsumed = false }
+
+dependencies {
+    "gametestCompileOnly"(project(":common"))
+    "gametestCompileOnly"(libs.ftb.teams.neoforge) { isTransitive = false }
+    commonGametestSources(project(":common", "commonGametestJava"))
+}
+
+tasks.named<JavaCompile>("compileGametestJava") { source(commonGametestSources) }
+
+// The loaders compile these into their own source sets, as they do common's.
 val commonJava = configurations.consumable("commonJava")
 val commonResources = configurations.consumable("commonResources")
 val commonGametestJava = configurations.consumable("commonGametestJava")
@@ -32,7 +50,7 @@ val commonGametestJava = configurations.consumable("commonGametestJava")
 artifacts {
     add(commonJava.name, sourceSets.main.get().java.sourceDirectories.singleFile)
     add(commonResources.name, sourceSets.main.get().resources.sourceDirectories.singleFile)
-    add(commonGametestJava.name, file("src/gametest/java"))
+    add(commonGametestJava.name, gametest.java.sourceDirectories.singleFile)
 }
 
 // Renamed so scripts/check_docs.py, which reads every .md file in the tree, skips the copy.

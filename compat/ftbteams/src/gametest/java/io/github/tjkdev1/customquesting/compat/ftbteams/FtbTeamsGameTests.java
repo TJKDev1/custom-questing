@@ -50,7 +50,8 @@ public final class FtbTeamsGameTests extends TeamProviderGameTests {
         Team party = FTBTeamsAPI.api().getManager().getTeamByID(team).orElseThrow();
         ServerPlayer owner = player.server.getPlayerList().getPlayer(party.getOwner());
         if (owner == null) {
-            throw new IllegalStateException("The owner of party " + team + " isn't online to invite " + player.getUUID());
+            throw new IllegalStateException(
+                    "The owner of party " + team + " isn't online to invite " + player.getUUID());
         }
         // A name would need the profile cache, which a GameTest server doesn't have, and a selector needs level 2.
         run(
@@ -82,7 +83,10 @@ public final class FtbTeamsGameTests extends TeamProviderGameTests {
     }
 
     private static Team party(ServerPlayer player) {
-        return FTBTeamsAPI.api().getManager().getTeamForPlayerID(player.getUUID()).orElseThrow();
+        return FTBTeamsAPI.api()
+                .getManager()
+                .getTeamForPlayerID(player.getUUID())
+                .orElseThrow();
     }
 
     private static void run(ServerPlayer player, String command) {
@@ -93,7 +97,8 @@ public final class FtbTeamsGameTests extends TeamProviderGameTests {
         try {
             source.getServer().getCommands().getDispatcher().execute(command, source);
         } catch (CommandSyntaxException e) {
-            throw new GameTestAssertException("/" + command + " failed for " + source.getTextName() + ": " + e.getMessage());
+            throw new GameTestAssertException(
+                    "/" + command + " failed for " + source.getTextName() + ": " + e.getMessage());
         }
     }
 }

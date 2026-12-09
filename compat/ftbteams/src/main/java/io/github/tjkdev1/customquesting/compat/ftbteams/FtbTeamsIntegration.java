@@ -38,8 +38,8 @@ public final class FtbTeamsIntegration implements Integration, TeamProvider {
                 .orElse(Set.of());
     }
 
-    // A player who creates a party is its owner, and the party starts with their progress, as in FTB Quests. A player
-    // with no previous team has just got their player team.
+    // A player who creates a party is its owner, and the party starts with their progress. A player with no previous
+    // team got their player team on their first login.
     private static void changed(PlayerChangedTeamEvent event) {
         Optional<Team> previous = event.getPreviousTeam();
         if (previous.isEmpty()) {

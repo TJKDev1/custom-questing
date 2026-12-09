@@ -136,6 +136,7 @@ Reward claims are recorded per player, not per team, so a claim follows the play
 
 | Case | Rule |
 |---|---|
+| A player creates a team | The new team starts with the player's progress, as if their team of one merged into it |
 | A player joins a team | The player works on the team's progress. Their old progress stays with their old team |
 | A player leaves a team | The player starts a team of one with a copy of the team's progress, replacing what their team of one had before they joined |
 | Two teams merge | Completed quests and task counts are combined, taking the higher count. Distinct tasks combine the keys both teams counted |
