@@ -269,7 +269,7 @@ Modern and flat:
 
 ### Themes
 
-A theme JSON sets nine-slice panel textures, node shapes, dependency line styles, colors per quest state, and background layers with a parallax factor each. Every value has a default; a theme overrides only what it changes. The web editor reads the same theme files so its preview matches the game. `format/schema/theme.json` describes the file.
+A theme JSON sets nine-slice panel textures, node shapes, dependency line styles, colors per quest state, background layers with a parallax factor each, and the [sound events](#sounds-and-toasts) the book plays. Every value has a default; a theme overrides only what it changes. The web editor reads the same theme files so its preview matches the game. `format/schema/theme.json` describes the file.
 
 The default theme is `assets/customquesting/customquesting/theme/default.json`, and its values live only in that file. A book selects a theme by id. Themes load on every client resource reload:
 
@@ -290,6 +290,18 @@ Each quest state has a node shape, an icon and a color. Shapes and icons are GUI
 | Complete with unclaimed rewards | `unclaimed` | Every task is done, and a reward is unclaimed | Hexagon, star |
 | Complete | `complete` | Every task is done and every reward claimed | Rounded square, check mark |
 | Error | `error` | The loader skipped the quest file. Only operators see it; see [bad data](FORMAT.md#bad-data) | Triangle, cross |
+
+### Sounds and toasts
+
+The book's buttons and list rows play vanilla's button click. When the player's team completes a quest, the client shows a vanilla toast with the quest's title and plays a sound. If the quest has rewards the player claims by hand, the toast says they're ready to claim and plays a second sound instead. FTB Quests does the same, and players coming from it expect it.
+
+| Theme key | Played when | Default sound event |
+|---|---|---|
+| `sounds.click` | A button or list row is clicked | `minecraft:ui.button.click` |
+| `sounds.quest_completed` | The team completes a quest | `customquesting:quest.completed` |
+| `sounds.rewards_ready` | The team completes a quest with rewards to claim by hand | `customquesting:quest.rewards_ready` |
+
+The mod registers its sound events and lists them in `assets/customquesting/sounds.json`, so a resource pack can replace the sounds without a theme, and `/playsound` can play them. Sounds and toasts set per quest in the quest file are an [experimental feature](FEATURES.md#quest-screen).
 
 ## Mod integrations
 

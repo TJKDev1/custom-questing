@@ -78,7 +78,8 @@ A feature that only one loader can support is marked in its notes. Every other f
 | Recipe viewer support | Stable 1.0 | JEI, REI, EMI |
 | Search filters | Experimental | Done, available, locked, has unclaimed rewards |
 | Pinned HUD tracker | Experimental | |
-| Toasts and sounds | Experimental | Per-quest overrides |
+| Toasts and sounds | Stable 1.0 | Vanilla click sounds on the book's buttons and list rows. A toast and a sound when the team completes a quest and when rewards are ready to claim. See [Sounds and toasts](DESIGN.md#sounds-and-toasts) |
+| Per-quest toasts and sounds | Experimental | A quest file sets its own sound and toast, or turns them off |
 | Notes and bookmarks | Experimental | Stored per player |
 | Map decorations | Experimental | Images, text, shapes and arrows on the map |
 | Chapter intro pages | Experimental | Shown the first time a chapter opens |
