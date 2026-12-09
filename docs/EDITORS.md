@@ -29,6 +29,13 @@ One web app, delivered three ways:
 | Served by the game client | The client mod serves the editor on localhost and relays live edits to the game |
 | Desktop app | The same build in a desktop wrapper with direct file access. Not in Stable 1.0; see [Open decisions](DESIGN.md#open-decisions) |
 
+**Open pack** depends on the browser:
+
+- Chrome, Edge and Opera on desktop open the pack folder with `showDirectoryPicker`. The editor asks for read and write access and keeps the folder's handle until the tab closes.
+- Firefox, Safari and mobile browsers don't have the File System Access API ([caniuse](https://caniuse.com/native-filesystem-api)). They import a zip with `pack.mcmeta` at its root, as Minecraft reads a zipped pack, and **Export** downloads the pack as a zip.
+
+The editor reads `data/<namespace>/customquesting/` and `editor-data/` and skips the rest of the pack. It checks each book, chapter and quest file against the schema and lists a file that fails with its JSON path and reason, as `format/fixtures/invalid/` gives them: `missing_field` or `wrong_type`. The mod reports `wrong_type` as `invalid_value`; see [Bad data](FORMAT.md#bad-data). Any other schema failure, and a file that isn't JSON, is `invalid_value`, as in the mod. The other files open as usual.
+
 The editor needs item names, icons and tags for whatever mods the pack has. Minecraft's assets can't be redistributed and every pack differs, so the mod exports them. `/customquesting editor export`, a client command, writes `editor-data/` into the pack folder:
 
 - every registered item icon, rendered into a sprite atlas
