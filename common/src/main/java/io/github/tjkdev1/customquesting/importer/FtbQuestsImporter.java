@@ -26,6 +26,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Stream;
+import net.minecraft.FileUtil;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CollectionTag;
@@ -159,7 +160,7 @@ final class FtbQuestsImporter {
             ListTag list = read("chapter_groups.snbt").getList("chapter_groups", Tag.TAG_COMPOUND);
             for (int i = 0; i < list.size(); i++) {
                 CompoundTag group = list.getCompound(i);
-                long id = id(group.get("id"));
+                long id = id(group.get("id"), "chapter_groups.snbt");
                 String where = "chapter_groups.snbt, group " + code(id);
                 Set<String> problems = new LinkedHashSet<>();
                 String title = plain(text(group, "title", "chapter_group", id, "title"), problems, "title");
@@ -187,7 +188,9 @@ final class FtbQuestsImporter {
                     .toList()) {
                 String name = "chapters/" + path.getFileName();
                 CompoundTag nbt = read(name);
-                chapters.add(new FtbChapter(name, nbt, groupIndexes.getOrDefault(id(nbt.get("group")), -1)));
+                Tag group = nbt.get("group");
+                long groupId = group == null || group.getAsString().isEmpty() ? 0 : id(group, name);
+                chapters.add(new FtbChapter(name, nbt, groupIndexes.getOrDefault(groupId, -1)));
             }
         } catch (IOException e) {
             throw new UncheckedIOException(e);
@@ -204,19 +207,21 @@ final class FtbQuestsImporter {
         for (FtbChapter chapter : chapters) {
             String file = chapter.file();
             String name = file.substring("chapters/".length(), file.length() - ".snbt".length());
-            String path = unique(slug(name, id(chapter.nbt().get("id"))), paths);
+            String path = unique(slug(name, id(chapter.nbt().get("id"), file)), paths);
             chapterPaths.add(path);
-            chapterIds.add(id(chapter.nbt().get("id")));
+            chapterIds.add(id(chapter.nbt().get("id"), file));
             Set<String> questPaths = new HashSet<>();
             List<ResourceLocation> ids = new ArrayList<>();
             ListTag quests = chapter.nbt().getList("quests", Tag.TAG_COMPOUND);
             for (int i = 0; i < quests.size(); i++) {
                 CompoundTag quest = quests.getCompound(i);
-                long id = id(quest.get("id"));
+                long id = id(quest.get("id"), file);
                 String title = FtbText.plain(text(quest, "title", "quest", id, "title"), registries, problem -> {});
                 ResourceLocation questId = ResourceLocation.fromNamespaceAndPath(
                         NAMESPACE, path + "/" + unique(slug(title, id), questPaths));
-                questIds.put(id, questId);
+                if (questIds.put(id, questId) != null) {
+                    throw new IllegalArgumentException(file + ": quest id " + code(id) + " is used twice");
+                }
                 ids.add(questId);
             }
             chapterQuests.add(ids);
@@ -262,7 +267,7 @@ final class FtbQuestsImporter {
             @Nullable ResourceLocation book,
             List<Book.ChapterGroup> groups) {
         CompoundTag nbt = chapter.nbt();
-        long id = id(nbt.get("id"));
+        long id = id(nbt.get("id"), chapter.file());
         Set<String> problems = new LinkedHashSet<>();
         String title = plain(text(nbt, "title", "chapter", id, "title"), problems, "title");
         List<String> subtitle = lines(nbt, "subtitle", "chapter", id, "chapter_subtitle");
@@ -303,7 +308,7 @@ final class FtbQuestsImporter {
             ResourceLocation questId,
             Map<Long, ResourceLocation> questIds,
             Set<Long> chapterIds) {
-        long id = id(nbt.get("id"));
+        long id = id(nbt.get("id"), chapter.file());
         CompoundTag chapterNbt = chapter.nbt();
         Set<String> problems = new LinkedHashSet<>();
         String title = plain(text(nbt, "title", "quest", id, "title"), problems, "title");
@@ -311,7 +316,7 @@ final class FtbQuestsImporter {
             problems.add("no title, so it's titled with its FTB Quests id");
         }
         String subtitle = plain(text(nbt, "subtitle", "quest", id, "quest_subtitle"), problems, "subtitle");
-        Dependencies dependencies = dependencies(nbt, questIds, chapterIds, problems);
+        Dependencies dependencies = dependencies(nbt, chapter.file(), questIds, chapterIds, problems);
         boolean hasDependencies = !dependencies.equals(new Dependencies.All(List.of()));
         reportUnknownFields(nbt, QUEST_FIELDS, new CompoundTag(), problems);
         // TODO(#231): convert tasks and rewards.
@@ -357,7 +362,11 @@ final class FtbQuestsImporter {
     }
 
     private Dependencies dependencies(
-            CompoundTag nbt, Map<Long, ResourceLocation> questIds, Set<Long> chapterIds, Set<String> problems) {
+            CompoundTag nbt,
+            String file,
+            Map<Long, ResourceLocation> questIds,
+            Set<Long> chapterIds,
+            Set<String> problems) {
         List<Long> ids = new ArrayList<>();
         if (nbt.contains("dependencies", Tag.TAG_INT_ARRAY)) {
             for (int id : nbt.getIntArray("dependencies")) {
@@ -366,7 +375,7 @@ final class FtbQuestsImporter {
         } else {
             ListTag list = nbt.getList("dependencies", Tag.TAG_STRING);
             for (int i = 0; i < list.size(); i++) {
-                ids.add(id(list.get(i)));
+                ids.add(id(list.get(i), file));
             }
         }
         Set<ResourceLocation> quests = new LinkedHashSet<>();
@@ -563,11 +572,15 @@ final class FtbQuestsImporter {
         return new QuestText.Literal(text.isEmpty() ? fallback : text);
     }
 
-    // Ids are paths, so a title becomes lowercase words joined by _. A title without letters or digits uses the id.
+    // Ids are paths, so a title becomes lowercase words joined by _. A title without letters or digits uses the id, and
+    // a name Windows reserves, which QuestLoader won't load, gets a trailing _.
     private static String slug(String text, long id) {
         String slug =
                 text.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "_").replaceAll("^_+|_+$", "");
-        return slug.isEmpty() ? code(id).toLowerCase(Locale.ROOT) : slug;
+        if (slug.isEmpty()) {
+            return code(id).toLowerCase(Locale.ROOT);
+        }
+        return FileUtil.isPathPortable(Path.of(slug)) ? slug : slug + "_";
     }
 
     private static String unique(String slug, Set<String> taken) {
@@ -579,21 +592,19 @@ final class FtbQuestsImporter {
     }
 
     // FTB Quests writes ids as 16 hex digits, sometimes after #, and older files as numbers.
-    private static long id(@Nullable Tag tag) {
-        return switch (tag) {
-            case NumericTag number -> number.getAsLong();
-            case StringTag string -> {
-                String hex = string.getAsString().startsWith("#")
-                        ? string.getAsString().substring(1)
-                        : string.getAsString();
-                try {
-                    yield Long.parseUnsignedLong(hex, 16);
-                } catch (NumberFormatException notHex) {
-                    yield 0;
-                }
+    private static long id(@Nullable Tag tag, String file) {
+        if (tag instanceof NumericTag number) {
+            return number.getAsLong();
+        }
+        if (tag instanceof StringTag string) {
+            String text = string.getAsString();
+            try {
+                return Long.parseUnsignedLong(text.startsWith("#") ? text.substring(1) : text, 16);
+            } catch (NumberFormatException notHex) {
+                throw new IllegalArgumentException(file + ": id " + text + " isn't hex", notHex);
             }
-            case null, default -> 0;
-        };
+        }
+        throw new IllegalArgumentException(file + ": an id is missing");
     }
 
     private static String code(long id) {

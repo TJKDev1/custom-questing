@@ -25,6 +25,13 @@ class SnbtReaderTest {
     }
 
     @Test
+    void nestingDeeperThanVanillaNbtAllowsFails() {
+        String nested = "{ a: " + "[".repeat(600) + "]".repeat(600) + " }";
+
+        assertThrows(IllegalArgumentException.class, () -> SnbtReader.read(nested));
+    }
+
+    @Test
     void trueAndFalseAreBytes() {
         CompoundTag tag = SnbtReader.read("{ yes: true, no: false }");
 

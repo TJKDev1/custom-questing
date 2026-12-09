@@ -112,7 +112,8 @@ final class FtbText {
                         match -> Matcher.quoteReplacement(String.valueOf((char) Integer.parseInt(match.group(1), 16))));
     }
 
-    // A character after \ is literal, and the \ itself is dropped.
+    // As in FTB Library's TextComponentParser, a character right after \ is literal even when that \ is itself
+    // escaped, and a \ that isn't escaped is dropped.
     private static List<Piece> legacy(String raw, boolean bold, boolean italic, Consumer<String> problems) {
         String text = raw.replace("\\n", "\n");
         if (text.indexOf('{') < 0 && text.indexOf('&') < 0 && text.indexOf('§') < 0) {

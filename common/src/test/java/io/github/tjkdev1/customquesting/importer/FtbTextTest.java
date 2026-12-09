@@ -79,6 +79,11 @@ class FtbTextTest {
     }
 
     @Test
+    void backslashMakesTheNextCharacterLiteralEvenAfterAnotherBackslash() {
+        assertEquals("\\\\&lBold", markup("\\\\&lBold"));
+    }
+
+    @Test
     void ampersandBeforeASpaceStaysText() {
         assertEquals("Salt & **pepper**", markup("Salt & &lpepper"));
         assertEquals(Set.of("& before a space kept as text"), problems);

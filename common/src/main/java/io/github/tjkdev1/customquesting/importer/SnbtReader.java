@@ -24,11 +24,15 @@ import org.jspecify.annotations.Nullable;
 // entries like a comma, true and false are bytes, a line starting with // or # is a comment, and a number without a
 // suffix that isn't an int is a double. Follows dev.ftb.mods.ftblibrary.snbt.SNBTParser.
 final class SnbtReader {
+    // NbtAccounter's limit for vanilla NBT.
+    private static final int MAX_DEPTH = 512;
     private static final Pattern INTEGER = Pattern.compile("[-+]?\\d+");
     private static final Pattern DECIMAL = Pattern.compile("[-+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[eE][-+]?\\d+)?");
 
     private final String text;
     private int position;
+
+    private int depth;
 
     private SnbtReader(String text) {
         this.text = text;
@@ -67,8 +71,14 @@ final class SnbtReader {
 
     private Tag readTag(char first) {
         return switch (first) {
-            case '{' -> readCompound();
-            case '[' -> readCollection();
+            case '{', '[' -> {
+                if (++depth > MAX_DEPTH) {
+                    throw error("Nested deeper than " + MAX_DEPTH + " levels");
+                }
+                Tag tag = first == '{' ? readCompound() : readCollection();
+                depth--;
+                yield tag;
+            }
             case '"', '\'' -> StringTag.valueOf(readQuoted(first));
             default -> {
                 String word = readWord();

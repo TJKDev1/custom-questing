@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.importer;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonParser;
@@ -171,6 +172,30 @@ class FtbQuestsImporterTest {
         assertTrue(imported.report()
                 .contains("chapter_groups.snbt: 1 chapter groups not converted:"
                         + " the pack already has a book, and a pack has only one"));
+    }
+
+    @Test
+    void namesWindowsReservesGetATrailingUnderscore(@TempDir Path source) throws IOException {
+        Files.createDirectories(source.resolve("chapters"));
+        Files.writeString(source.resolve("chapters/tools.snbt"), """
+                { id: "1000000000000001", quests: [{ id: "1000000000000002", title: "Aux" }] }""");
+
+        FtbQuestsImporter.run(source, pack.resolve("reserved"), REGISTRIES);
+
+        assertTrue(Files.exists(pack.resolve("reserved/data/ftbquests/customquesting/quest/tools/aux_.json")));
+    }
+
+    @Test
+    void idThatIsntHexStopsTheImportAndNamesTheFile(@TempDir Path source) throws IOException {
+        Files.createDirectories(source.resolve("chapters"));
+        Files.writeString(source.resolve("chapters/tools.snbt"), """
+                { id: "1000000000000001", quests: [{ id: "not hex" }] }""");
+
+        IllegalArgumentException failure = assertThrows(
+                IllegalArgumentException.class,
+                () -> FtbQuestsImporter.run(source, pack.resolve("broken"), REGISTRIES));
+
+        assertEquals("chapters/tools.snbt: id not hex isn't hex", failure.getMessage());
     }
 
     @Test
