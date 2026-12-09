@@ -14,6 +14,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
+import java.util.concurrent.TimeUnit;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
@@ -33,6 +35,8 @@ public final class ProgressStoreGameTests {
             ResourceLocation.fromNamespaceAndPath(CustomQuesting.MOD_ID, "gametest/progress");
     private static final ResourceLocation APPLE = ResourceLocation.withDefaultNamespace("apple");
     private static final RewardKey REWARD = new RewardKey(QUEST, "reward");
+    // A broken IO worker chain never completes the save, so the wait needs a limit.
+    private static final long SAVE_TIMEOUT_SECONDS = 30;
 
     private ProgressStoreGameTests() {}
 
@@ -67,26 +71,19 @@ public final class ProgressStoreGameTests {
         store.team(team).add(QUEST, "count", 5_000_000_000L);
         store.team(team).addDistinct(QUEST, "distinct", APPLE);
         store.claims(player).claim(REWARD);
-        State state = new State(save(server));
-        helper.startSequence()
-                .thenWaitUntil(() -> waitFor(state.saved))
-                .thenExecute(() -> {
-                    ProgressStore read = read(server, file);
-                    helper.assertValueEqual(read.team(team).count(QUEST, "count"), 5_000_000_000L, "the saved count");
-                    helper.assertFalse(read.team(team).addDistinct(QUEST, "distinct", APPLE), "Expected the saved key");
-                    helper.assertTrue(read.claims(player).isClaimed(REWARD), "Expected the saved claim");
-                    state.firstSave = readBytes(file);
-                    store.team(team).complete(QUEST);
-                    state.saved = save(server);
-                })
-                .thenWaitUntil(() -> waitFor(state.saved))
-                .thenExecute(() -> {
-                    helper.assertTrue(read(server, file).team(team).isComplete(QUEST), "Expected the quest complete");
-                    helper.assertTrue(
-                            Arrays.equals(readBytes(backup(file)), state.firstSave),
-                            "Expected " + backup(file).getFileName() + " to hold the first save");
-                })
-                .thenSucceed();
+        save(server);
+        ProgressStore read = read(server, file);
+        helper.assertValueEqual(read.team(team).count(QUEST, "count"), 5_000_000_000L, "the saved count");
+        helper.assertFalse(read.team(team).addDistinct(QUEST, "distinct", APPLE), "Expected the saved key");
+        helper.assertTrue(read.claims(player).isClaimed(REWARD), "Expected the saved claim");
+        byte[] firstSave = readBytes(file);
+        store.team(team).complete(QUEST);
+        save(server);
+        helper.assertTrue(read(server, file).team(team).isComplete(QUEST), "Expected the quest complete");
+        helper.assertTrue(
+                Arrays.equals(readBytes(backup(file)), firstSave),
+                "Expected " + backup(file).getFileName() + " to hold the first save");
+        helper.succeed();
     }
 
     // A file that fails to load, because it's broken or from a newer version, must survive a save untouched, and so
@@ -118,26 +115,16 @@ public final class ProgressStoreGameTests {
         helper.succeed();
     }
 
-    // Steps of a GameTest sequence run one after another on the server thread.
-    private static final class State {
-        private CompletableFuture<Void> saved;
-        private byte[] firstSave = new byte[0];
-
-        private State(CompletableFuture<Void> saved) {
-            this.saved = saved;
-        }
-    }
-
-    private static CompletableFuture<Void> save(MinecraftServer server) {
+    // Blocks the server thread until the write is done. Waiting a number of ticks instead isn't enough: the GameTest
+    // server doesn't sleep between ticks, so 200 ticks can pass before NeoForge's IO worker has written the file.
+    private static void save(MinecraftServer server) {
         server.overworld().getDataStorage().save();
         CompletableFuture<Void> written = new CompletableFuture<>();
         Platform.CURRENT.runAfterSavedDataWrites(() -> written.complete(null));
-        return written;
-    }
-
-    private static void waitFor(CompletableFuture<Void> saved) {
-        if (!saved.isDone()) {
-            throw new GameTestAssertException("Waiting for the save");
+        try {
+            written.orTimeout(SAVE_TIMEOUT_SECONDS, TimeUnit.SECONDS).join();
+        } catch (CompletionException e) {
+            throw new GameTestAssertException("Expected the save to finish within " + SAVE_TIMEOUT_SECONDS + " s");
         }
     }
 
