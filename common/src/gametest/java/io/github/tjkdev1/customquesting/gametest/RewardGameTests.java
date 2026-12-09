@@ -21,12 +21,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
+import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
@@ -45,6 +48,8 @@ public final class RewardGameTests {
     private static final ResourceLocation FIRST = id("rewards/first");
     private static final ResourceLocation CHECKMARK = id("rewards/checkmark");
     private static final ResourceLocation OVERFLOW = id("rewards/overflow");
+    private static final ResourceLocation GAME = id("rewards/game");
+    private static final ResourceLocation ROOT = ResourceLocation.withDefaultNamespace("story/root");
     private static final String REWARDS = ", \"rewards\": [{\"id\": \"diamonds\", \"type\": \"customquesting:item\","
             + " \"item\": {\"id\": \"minecraft:diamond\"}, \"count\": 3}, {\"id\": \"levels\","
             + " \"type\": \"customquesting:xp\", \"levels\": 5}]";
@@ -65,6 +70,10 @@ public final class RewardGameTests {
                         emptyStructure,
                         "itemrewardsfilltheinventoryanddroptherest",
                         RewardGameTests::itemRewardsFillTheInventoryAndDropTheRest),
+                test(
+                        emptyStructure,
+                        "loottablecommandadvancementandeffectrewardsaregiven",
+                        RewardGameTests::lootTableCommandAdvancementAndEffectRewardsAreGiven),
                 test(
                         emptyStructure,
                         "checkmarkclickcompletesthetask",
@@ -237,6 +246,30 @@ public final class RewardGameTests {
         helper.succeed();
     }
 
+    // minecraft:blocks/dirt drops one dirt when nothing exploded. The command gives nothing unless @s is the player.
+    private static void lootTableCommandAdvancementAndEffectRewardsAreGiven(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        QuestIndex index = index();
+        ServerPlayer player = TestPlayers.join(server);
+        try {
+            QuestStates.of(server, index).complete(player.getUUID(), index.indexOf(GAME));
+            new RewardClaims(server, () -> index).claim(player, GAME);
+
+            helper.assertValueEqual(player.getInventory().countItem(Items.DIRT), 1, "the dirt from the loot table");
+            helper.assertValueEqual(player.getInventory().countItem(Items.TORCH), 32, "the torches from the command");
+            AdvancementHolder root = server.getAdvancements().get(ROOT);
+            helper.assertTrue(
+                    player.getAdvancements().getOrStartProgress(root).isDone(), "Expected the advancement granted");
+            MobEffectInstance haste = player.getEffect(MobEffects.DIG_SPEED);
+            helper.assertTrue(haste != null, "Expected haste");
+            helper.assertValueEqual(haste.getAmplifier(), 1, "the haste amplifier");
+            helper.assertValueEqual(haste.getDuration(), 1200, "the haste duration");
+        } finally {
+            TestPlayers.leave(player);
+        }
+        helper.succeed();
+    }
+
     // Clicks that name another task, a quest off the frontier or a missing quest, and a spectator's click, change
     // nothing.
     private static void checkmarkClickCompletesTheTask(GameTestHelper helper) {
@@ -300,6 +333,18 @@ public final class RewardGameTests {
                                                 + " \"minecraft:ender_pearl\", \"components\": {\"minecraft:rarity\":"
                                                 + " \"epic\"}}, \"count\": 70}, {\"id\": \"points\","
                                                 + " \"type\": \"customquesting:xp\", \"points\": 7}]}"),
+                        GAME,
+                                decode(
+                                        codec,
+                                        "{\"title\": \"Game\", \"rewards\": [{\"id\": \"dirt\","
+                                                + " \"type\": \"customquesting:loot_table\","
+                                                + " \"loot_table\": \"minecraft:blocks/dirt\"}, {\"id\": \"torches\","
+                                                + " \"type\": \"customquesting:command\","
+                                                + " \"command\": \"give @s minecraft:torch 32\"}, {\"id\": \"root\","
+                                                + " \"type\": \"customquesting:advancement\", \"advancement\": \""
+                                                + ROOT + "\"}, {\"id\": \"haste\", \"type\": \"customquesting:effect\","
+                                                + " \"effect\": \"minecraft:haste\", \"duration\": 1200,"
+                                                + " \"amplifier\": 1}]}"),
                         CHECKMARK,
                                 decode(
                                         codec,

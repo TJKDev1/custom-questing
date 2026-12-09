@@ -11,7 +11,11 @@ import io.github.tjkdev1.customquesting.progress.RewardClaims;
 import io.github.tjkdev1.customquesting.quest.RewardType;
 import io.github.tjkdev1.customquesting.quest.TaskType;
 import io.github.tjkdev1.customquesting.quest.TypeRegistry;
+import io.github.tjkdev1.customquesting.reward.AdvancementReward;
+import io.github.tjkdev1.customquesting.reward.CommandReward;
+import io.github.tjkdev1.customquesting.reward.EffectReward;
 import io.github.tjkdev1.customquesting.reward.ItemReward;
+import io.github.tjkdev1.customquesting.reward.LootTableReward;
 import io.github.tjkdev1.customquesting.reward.XpReward;
 import io.github.tjkdev1.customquesting.task.CheckmarkTask;
 import org.slf4j.Logger;
@@ -50,6 +54,10 @@ public final class CustomQuesting {
         TypeRegistry<RewardType<?>> types = new TypeRegistry<>();
         types.register(ItemReward.TYPE);
         types.register(XpReward.TYPE);
+        types.register(LootTableReward.TYPE);
+        types.register(CommandReward.TYPE);
+        types.register(AdvancementReward.TYPE);
+        types.register(EffectReward.TYPE);
         return types;
     }
 }

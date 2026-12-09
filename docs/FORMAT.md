@@ -163,12 +163,14 @@ Each type's fragment in `format/schema/reward/` lists its fields. Every reward a
 |---|---|---|---|
 | `item` | Items | `item`, with `id` and `components`, required. `count`, default 1 | [item.json](../format/schema/reward/item.json) |
 | `xp` | Experience | `levels` or `points`, exactly one | [xp.json](../format/schema/reward/xp.json) |
-| `loot_table` | A loot table's roll | `loot_table`, required | [loot_table.json](../format/schema/reward/loot_table.json) |
-| `command` | A command run at permission level 2, where `@s` is the player | `command`, required, without the `/` | [command.json](../format/schema/reward/command.json) |
+| `loot_table` | A loot table's roll, as `/loot give` rolls a chest table with the player as the entity. Items that don't fit drop at the player's feet | `loot_table`, required | [loot_table.json](../format/schema/reward/loot_table.json) |
+| `command` | A command run as the server at permission level 2, at the player's position, where `@s` is the player. Output is dropped; a failure is logged at `warn` with the quest id | `command`, required, without the `/` | [command.json](../format/schema/reward/command.json) |
 | `choice` | The rewards the player picks | `rewards`, at least 2. `picks`, default 1 | [choice.json](../format/schema/reward/choice.json) |
 | `random` | One reward, picked by weight | `rewards`, at least 2, each `{ "weight": 1, "reward": {...} }`; `weight` defaults to 1 | [random.json](../format/schema/reward/random.json) |
-| `advancement` | An advancement | `advancement`, required | [advancement.json](../format/schema/reward/advancement.json) |
+| `advancement` | Every remaining criterion of an advancement | `advancement`, required | [advancement.json](../format/schema/reward/advancement.json) |
 | `effect` | A mob effect | `effect` and `duration` in ticks, required; -1 lasts until death or milk. `amplifier`, default 0 | [effect.json](../format/schema/reward/effect.json) |
+
+Loot tables and advancements load with data packs, so the game checks their ids when it gives the reward, not when it loads the quest. If the id doesn't exist, the game logs a `warn` with the quest id and gives nothing for that reward, which still counts as claimed.
 
 ## Quest text
 

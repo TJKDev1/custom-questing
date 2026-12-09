@@ -24,23 +24,28 @@ public record ItemReward(Stack item, int count) implements Reward {
             false,
             List.of());
 
-    // In stacks of the item's maximum size, as /give does. What the inventory can't hold drops at the player's feet.
+    // In stacks of the item's maximum size, as /give does.
     @Override
-    public void give(ServerPlayer player) {
+    public void give(ServerPlayer player, ResourceLocation quest) {
         int left = count;
         while (left > 0) {
             ItemStack stack = new ItemStack(item.id, 1, item.components);
             int size = Math.min(stack.getMaxStackSize(), left);
             stack.setCount(size);
             left -= size;
-            player.getInventory().add(stack);
-            if (!stack.isEmpty()) {
-                ItemEntity dropped =
-                        new ItemEntity(player.level(), player.getX(), player.getY(), player.getZ(), stack, 0, 0, 0);
-                dropped.setNoPickUpDelay();
-                dropped.setTarget(player.getUUID());
-                player.level().addFreshEntity(dropped);
-            }
+            insert(player, stack);
+        }
+    }
+
+    // What the inventory can't hold drops at the player's feet.
+    static void insert(ServerPlayer player, ItemStack stack) {
+        player.getInventory().add(stack);
+        if (!stack.isEmpty()) {
+            ItemEntity dropped =
+                    new ItemEntity(player.level(), player.getX(), player.getY(), player.getZ(), stack, 0, 0, 0);
+            dropped.setNoPickUpDelay();
+            dropped.setTarget(player.getUUID());
+            player.level().addFreshEntity(dropped);
         }
     }
 

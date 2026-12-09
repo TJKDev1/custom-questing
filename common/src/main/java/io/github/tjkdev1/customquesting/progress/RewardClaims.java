@@ -103,7 +103,7 @@ public final class RewardClaims implements QuestEvents.Listener {
                 throw new IllegalStateException(
                         "Reward type " + entry.type().id() + " of " + id + " decodes to something other than a Reward");
             }
-            reward.give(player);
+            reward.give(player, id);
             events.claimed(player.getUUID(), key);
         }
     }
