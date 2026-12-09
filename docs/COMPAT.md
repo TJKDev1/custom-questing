@@ -214,7 +214,7 @@ These mods were checked against layer 1 and need no integration code. They're li
 
 ## Integrations
 
-Loaders are the ones with a Minecraft 1.21.1 build on Modrinth, checked 2026-12-06. "Not on Modrinth" means the mod publishes elsewhere, usually CurseForge, and its loaders still need checking.
+Loaders are the ones with a Minecraft 1.21.1 build on Modrinth, checked 2026-12-06, unless the row names where the mod publishes.
 
 ### Tier 1: Stable 1.0
 

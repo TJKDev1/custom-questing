@@ -8,6 +8,7 @@ import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.gametest.TeamProviderGameTests;
 import io.github.tjkdev1.customquesting.gametest.TestPlayers;
 import io.github.tjkdev1.customquesting.progress.ProgressStore;
+import io.github.tjkdev1.customquesting.team.TeamChanges;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -62,8 +63,8 @@ public final class ArgonautsGameTests extends TeamProviderGameTests {
         run(player, "guild leave");
     }
 
-    // A new guild starts with its creator's progress. Disbanding it gives each member a copy, and an invited player
-    // who never joined keeps their own.
+    // A new guild starts with its creator's progress. Disbanding it gives each member a copy. An invited player who
+    // never joined stays in their team of one, on login too, and keeps their own progress.
     private static void disbandCopiesProgressToMembers(GameTestHelper helper) {
         MinecraftServer server = helper.getLevel().getServer();
         ProgressStore store = ProgressStore.get(server);
@@ -79,6 +80,10 @@ public final class ArgonautsGameTests extends TeamProviderGameTests {
             run(owner, "guild invite recruit");
             run(member, "guild join guildmaster");
             run(owner, "guild invite guest");
+            helper.assertValueEqual(
+                    TeamChanges.of(server).loggedIn(invited.getUUID()),
+                    invited.getUUID(),
+                    "the invited player's team on login");
 
             run(owner, "guild disband");
             helper.assertValueEqual(store.team(owner.getUUID()).count(QUEST, "count"), 3L, "the owner's copy");
