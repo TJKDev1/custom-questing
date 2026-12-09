@@ -161,7 +161,7 @@ A filter field left out matches anything. `from` lists [store](COMPAT.md#resourc
 
 ## Rewards
 
-Each type's fragment in `format/schema/reward/` lists its fields. Every reward also has `id` and `type`. The rewards inside `choice` and `random` are whole rewards, with their own `id`, unique within the quest like every other. A `choice` can't be inside another reward, because the player would have to pick from rewards they might never get; `random` can be inside `choice` and `random`.
+Each type's fragment in `format/schema/reward/` lists its fields. Every reward also has `id` and `type`. The rewards inside `choice` and `random` are whole rewards, with their own `id`, unique within the quest like every other. A `choice` can't be inside another reward, because the player would have to pick from rewards they might never get. A `random` can be inside a `choice` or another `random`.
 
 | Type | Gives | Fields | Fragment |
 |---|---|---|---|
@@ -176,7 +176,7 @@ Each type's fragment in `format/schema/reward/` lists its fields. Every reward a
 
 Loot tables and advancements load with data packs, so the game checks their ids when it gives the reward, not when it loads the quest. If the id doesn't exist, the game logs a `warn` with the quest id and gives nothing for that reward, which still counts as claimed.
 
-A claim records the reward before giving it, so a reward is given once however many claims arrive. The server rolls a `random` reward when the player claims it; claiming again can't roll again. A `choice` reward waits until the player claims it with their picks, even in an `auto` quest, while the quest's other rewards are given as usual. The claim names the picks by their index in `rewards`, and the server ignores picks that aren't exactly `picks` different indices of that list.
+A claim records the reward before giving it, so a reward is given once however many claims arrive. The server rolls a `random` reward when the player claims it; claiming again can't roll again. A `choice` reward waits until the player claims it with their picks, even in an `auto` quest, while the quest's other rewards are given as usual. The claim names the picks by their index in `rewards`, and the server ignores picks that aren't exactly `picks` different indices of that list. Each pick is recorded under its own `id` as it's given, and the `choice` once all of them are. If a pick kills the player, the remaining picks wait like any other reward, and claiming them again needs the same picks.
 
 ## Quest text
 

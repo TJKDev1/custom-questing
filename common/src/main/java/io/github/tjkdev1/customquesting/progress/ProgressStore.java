@@ -263,9 +263,11 @@ public final class ProgressStore extends SavedData {
         }
         for (PlayerClaims player : claims.values()) {
             for (Entry<?> reward : definition.rewards()) {
-                if (player.claimed.remove(new RewardKey(from, reward.id()))) {
-                    player.claimed.add(new RewardKey(to, reward.id()));
-                    setDirty();
+                for (RewardKey key : RewardKey.of(from, reward)) {
+                    if (player.claimed.remove(key)) {
+                        player.claimed.add(new RewardKey(to, key.reward()));
+                        setDirty();
+                    }
                 }
             }
         }

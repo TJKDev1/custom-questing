@@ -28,7 +28,8 @@ public record RandomReward(List<Weighted> rewards) implements Reward {
                 List.of());
     }
 
-    // A choice inside another reward would need picks for a reward the player may never get.
+    // A choice inside another reward would need picks for a reward the player may never get. Lets only Rewards in, so
+    // giving a nested reward casts it.
     static Codec<Entry<?>> nested(Codec<Entry<?>> reward) {
         return reward.validate(entry -> entry.value() instanceof Reward
                 ? DataResult.success(entry)
@@ -62,16 +63,11 @@ public record RandomReward(List<Weighted> rewards) implements Reward {
         for (Weighted weighted : rewards) {
             roll -= weighted.weight;
             if (roll < 0) {
-                give(weighted.reward, player, quest);
+                ((Reward) weighted.reward.value()).give(player, quest);
                 return;
             }
         }
         throw new IllegalStateException("The roll is below the total weight, so a reward of " + quest + " matches it");
-    }
-
-    // nested lets only Reward values into a choice or random reward.
-    static void give(Entry<?> entry, ServerPlayer player, ResourceLocation quest) {
-        ((Reward) entry.value()).give(player, quest);
     }
 
     public record Weighted(int weight, Entry<?> reward) {}

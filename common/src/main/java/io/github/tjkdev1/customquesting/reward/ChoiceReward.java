@@ -10,7 +10,6 @@ import io.github.tjkdev1.customquesting.quest.RewardType;
 import java.util.BitSet;
 import java.util.List;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.level.ServerPlayer;
 
 // Not a Reward: it can't be given without the player's picks, so RewardClaims gives it.
 public record ChoiceReward(List<Entry<?>> rewards, int picks) {
@@ -54,12 +53,5 @@ public record ChoiceReward(List<Entry<?>> rewards, int picks) {
             seen.set(index);
         }
         return true;
-    }
-
-    // Call only with indices that accepts allows.
-    public void give(ServerPlayer player, ResourceLocation quest, List<Integer> indices) {
-        for (int index : indices) {
-            RandomReward.give(rewards.get(index), player, quest);
-        }
     }
 }

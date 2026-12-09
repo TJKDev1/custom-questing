@@ -96,7 +96,14 @@ public final class RewardGameTests {
                         emptyStructure,
                         "choicerewardwaitsforvalidpicksandgivesthemonce",
                         RewardGameTests::choiceRewardWaitsForValidPicksAndGivesThemOnce),
-                test(emptyStructure, "randomrewardgivesonerewardonce", RewardGameTests::randomRewardGivesOneRewardOnce));
+                test(
+                        emptyStructure,
+                        "choicepicksafteronethatkillstheplayerwait",
+                        RewardGameTests::choicePicksAfterOneThatKillsThePlayerWait),
+                test(
+                        emptyStructure,
+                        "randomrewardgivesonerewardonce",
+                        RewardGameTests::randomRewardGivesOneRewardOnce));
     }
 
     private static TestFunction test(String emptyStructure, String name, Consumer<GameTestHelper> body) {
@@ -344,7 +351,7 @@ public final class RewardGameTests {
             claims.claimAuto(player);
             claims.claim(player, CHOICE, Map.of("pick", List.of(0)));
             claims.claim(player, CHOICE, Map.of("pick", List.of(1, 1)));
-            claims.claim(player, CHOICE, Map.of("pick", List.of(0, 3)));
+            claims.claim(player, CHOICE, Map.of("pick", List.of(0, 4)));
             claims.claim(player, CHOICE, Map.of("other", List.of(0, 1)));
             assertRewards(helper, player, 0, 0, "before valid picks");
             helper.assertValueEqual(claimed, List.of(), "the claimed events before valid picks");
@@ -358,6 +365,35 @@ public final class RewardGameTests {
             QuestEvents.INSTANCE.unsubscribe(listener);
             QuestEvents.INSTANCE.unsubscribe(claims);
             TestPlayers.leave(player);
+        }
+        helper.succeed();
+    }
+
+    // The kill pick comes first, so the diamonds wait. After respawning, picks that leave out the given kill pick give
+    // nothing, and the same picks give the diamonds.
+    private static void choicePicksAfterOneThatKillsThePlayerWait(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        QuestIndex index = index();
+        ServerPlayer player = TestPlayers.join(server);
+        player.setGameMode(GameType.SURVIVAL);
+        ServerPlayer respawned = player;
+        try {
+            QuestStates.of(server, index).complete(player.getUUID(), index.indexOf(CHOICE));
+            RewardClaims claims = new RewardClaims(server, () -> index);
+            claims.claim(player, CHOICE, Map.of("pick", List.of(3, 0)));
+            helper.assertFalse(player.isAlive(), "the player survived the kill pick");
+            PlayerClaims recorded = ProgressStore.get(server).claims(player.getUUID());
+            helper.assertTrue(recorded.isClaimed(new RewardKey(CHOICE, "kill")), "Expected the kill pick claimed");
+            helper.assertFalse(recorded.isClaimed(new RewardKey(CHOICE, "pick")), "the choice was claimed");
+
+            respawned = server.getPlayerList().respawn(player, false, Entity.RemovalReason.KILLED);
+            claims.claim(respawned, CHOICE, Map.of("pick", List.of(0, 1)));
+            assertRewards(helper, respawned, 0, 0, "after picks without the kill pick");
+            claims.claim(respawned, CHOICE, Map.of("pick", List.of(0, 3)));
+            assertRewards(helper, respawned, 3, 0, "after the same picks");
+            helper.assertTrue(recorded.isClaimed(new RewardKey(CHOICE, "pick")), "Expected the choice claimed");
+        } finally {
+            TestPlayers.leave(respawned);
         }
         helper.succeed();
     }
@@ -515,7 +551,8 @@ public final class RewardGameTests {
                                                 + " \"type\": \"customquesting:choice\", \"picks\": 2, \"rewards\": "
                                                 + REWARDS.substring(REWARDS.indexOf('['), REWARDS.length() - 1)
                                                 + ", {\"id\": \"emeralds\", \"type\": \"customquesting:item\","
-                                                + " \"item\": {\"id\": \"minecraft:emerald\"}}]}]}"),
+                                                + " \"item\": {\"id\": \"minecraft:emerald\"}}, {\"id\": \"kill\","
+                                                + " \"type\": \"customquesting:command\", \"command\": \"kill @s\"}]}]}"),
                         RANDOM,
                                 decode(
                                         codec,

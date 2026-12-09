@@ -103,10 +103,10 @@ public final class RewardClaims implements QuestEvents.Listener {
             switch (entry.value()) {
                 case ChoiceReward choice -> {
                     List<Integer> picked = picks.get(entry.id());
-                    if (picked == null || !choice.accepts(picked) || !claims.claim(key)) {
+                    if (claims.isClaimed(key) || picked == null || !giveChoice(player, id, choice, picked, claims)) {
                         continue;
                     }
-                    choice.give(player, id, picked);
+                    claims.claim(key);
                 }
                 case Reward reward -> {
                     if (!claims.claim(key)) {
@@ -120,5 +120,33 @@ public final class RewardClaims implements QuestEvents.Listener {
             }
             events.claimed(player.getUUID(), key);
         }
+    }
+
+    // Each pick is recorded under its own id before it's given, and the choice only once every pick is given. If a
+    // pick kills the player, the rest wait, and a later claim must repeat the picks already given. Returns whether
+    // every pick was given.
+    private static boolean giveChoice(
+            ServerPlayer player, ResourceLocation id, ChoiceReward choice, List<Integer> picked, PlayerClaims claims) {
+        if (!choice.accepts(picked)) {
+            return false;
+        }
+        for (int index = 0; index < choice.rewards().size(); index++) {
+            if (!picked.contains(index)
+                    && claims.isClaimed(
+                            new RewardKey(id, choice.rewards().get(index).id()))) {
+                return false;
+            }
+        }
+        for (int index : picked) {
+            if (!player.isAlive()) {
+                return false;
+            }
+            Entry<?> pick = choice.rewards().get(index);
+            // RandomReward.nested lets only Rewards into a choice.
+            if (claims.claim(new RewardKey(id, pick.id()))) {
+                ((Reward) pick.value()).give(player, id);
+            }
+        }
+        return true;
     }
 }
