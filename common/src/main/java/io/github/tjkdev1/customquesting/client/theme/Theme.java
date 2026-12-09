@@ -12,7 +12,8 @@ import java.util.Locale;
 import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
 
-public record Theme(Map<QuestState, NodeStyle> states) {
+// Font is a font id: examplepack:serif is assets/examplepack/font/serif.json.
+public record Theme(Map<QuestState, NodeStyle> states, ResourceLocation font) {
     private static final Codec<Map<QuestState, NodeStyle>> STATES =
             RecordCodecBuilder.create(instance -> instance.group(
                             state(QuestState.LOCKED),
@@ -32,9 +33,10 @@ public record Theme(Map<QuestState, NodeStyle> states) {
                         return states;
                     }));
 
-    public static final Codec<Theme> CODEC = RecordCodecBuilder.create(
-            instance -> instance.group(Fields.required("states", STATES).forGetter(Theme::states))
-                    .apply(instance, Theme::new));
+    public static final Codec<Theme> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                    Fields.required("states", STATES).forGetter(Theme::states),
+                    Fields.required("font", ResourceLocation.CODEC).forGetter(Theme::font))
+            .apply(instance, Theme::new));
 
     public Theme {
         states = Map.copyOf(states);

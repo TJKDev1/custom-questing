@@ -5,6 +5,11 @@
   "description": "assets/<namespace>/customquesting/theme/<theme>.json. Every value is optional: a missing value comes from the copy of the file in a lower resource pack, then from customquesting:default. The game ignores keys it doesn't know.",
   "type": "object",
   "properties": {
+    "font": {
+      "description": "The font for the book's text. namespace:name names assets/<namespace>/font/<name>.json, which a resource pack can ship with a ttf provider. If no pack ships the file, the game logs a warning and uses minecraft:default.",
+      "type": "string",
+      "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+    },
     "states": {
       "description": "How the quest map draws a quest in each state.",
       "type": "object",

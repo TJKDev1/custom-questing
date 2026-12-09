@@ -1,4 +1,5 @@
 {
+  "font": "minecraft:default",
   "states": {
     "locked": {
       "shape": "customquesting:theme/shape/square",

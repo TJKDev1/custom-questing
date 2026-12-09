@@ -15,6 +15,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.FileToIdConverter;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
@@ -33,6 +34,7 @@ public final class ThemeLoader extends SimplePreparableReloadListener<Map<Resour
             ResourceLocation.fromNamespaceAndPath(CustomQuesting.MOD_ID, "default");
 
     private static final FileToIdConverter FILES = FileToIdConverter.json("customquesting/theme");
+    private static final FileToIdConverter FONTS = FileToIdConverter.json("font");
     private static final Logger LOGGER = LoggerFactory.getLogger(ThemeLoader.class);
 
     private Map<ResourceLocation, Theme> themes = Map.of();
@@ -64,6 +66,7 @@ public final class ThemeLoader extends SimplePreparableReloadListener<Map<Resour
                 loaded.put(FILES.fileToId(file), merge(file, stack, base).theme());
             }
         });
+        loaded.replaceAll((id, theme) -> withShippedFont(id, theme, resources));
         return loaded;
     }
 
@@ -71,6 +74,20 @@ public final class ThemeLoader extends SimplePreparableReloadListener<Map<Resour
     protected void apply(Map<ResourceLocation, Theme> loaded, ResourceManager resources, ProfilerFiller profiler) {
         themes = Map.copyOf(loaded);
         LOGGER.info("Loaded {} themes", themes.size());
+    }
+
+    // Vanilla draws a font id that no pack ships with its missing font, a box for every glyph. The default font needs
+    // no
+    // check: FontManager fails the whole reload without it.
+    private static Theme withShippedFont(ResourceLocation id, Theme theme, ResourceManager resources) {
+        ResourceLocation file = FONTS.idToFile(theme.font());
+        if (theme.font().equals(Style.DEFAULT_FONT)
+                || resources.getResource(file).isPresent()) {
+            return theme;
+        }
+        LOGGER.warn(
+                "Theme {} uses font {}, but no pack ships {}. Using {}", id, theme.font(), file, Style.DEFAULT_FONT);
+        return new Theme(theme.states(), Style.DEFAULT_FONT);
     }
 
     private static Loaded merge(ResourceLocation file, List<Resource> stack, Loaded base) {

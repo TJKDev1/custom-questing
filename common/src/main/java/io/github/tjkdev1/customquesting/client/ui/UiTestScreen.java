@@ -44,8 +44,8 @@ public final class UiTestScreen extends CanvasScreen {
     private String titleText = "";
     private String drawTimeLabel = "";
 
-    public UiTestScreen(GlyphAdvances widths, TextClipboard clipboard) {
-        super(Component.translatable("customquesting.screen.ui_test.title"));
+    public UiTestScreen(GlyphAdvances widths, TextClipboard clipboard, ResourceLocation font) {
+        super(Component.translatable("customquesting.screen.ui_test.title"), font);
         for (int row = 0; row < ROW_COUNT; row++) {
             rowLabels[row] = Integer.toString(row + 1);
         }

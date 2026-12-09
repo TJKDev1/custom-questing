@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import io.github.tjkdev1.customquesting.client.render.RecordingCanvas;
 import java.util.List;
 import net.minecraft.SharedConstants;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.Bootstrap;
 import org.junit.jupiter.api.Test;
@@ -24,7 +25,7 @@ class UiTestScreenTest {
         Bootstrap.bootStrap();
     }
 
-    private final UiTestScreen screen = new UiTestScreen(codePoint -> 6, new MemoryClipboard());
+    private final UiTestScreen screen = new UiTestScreen(codePoint -> 6, new MemoryClipboard(), Style.DEFAULT_FONT);
 
     UiTestScreenTest() {
         screen.width = 427;
