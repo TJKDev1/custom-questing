@@ -11,6 +11,8 @@ dependencies {
     modImplementation(libs.fabric.loader)
     modImplementation(libs.fabric.api)
     modCompileOnly(libs.fabric.permissions.api)
+    modCompileOnly(libs.ftb.teams.fabric) { isTransitive = false }
+    modCompileOnly(libs.architectury.fabric) { isTransitive = false }
 }
 
 loom {
@@ -28,18 +30,33 @@ fabricApi {
     }
 }
 
+// FTB Teams is on the GameTest classpath, and only this run leaves it enabled, so the others run with no team mod. It
+// inherits gameTest's system properties as a live copy, so it sets the list of disabled mods to empty.
+loom.runs.register("gameTestWithFtbTeams") {
+    inherit(loom.runs.getByName("gameTest"))
+    property("fabric.debug.disableModIds", "")
+    runDirectory = file("build/run/gameTestWithFtbTeams")
+}
+
+loom.runs.named("gameTest") {
+    property("fabric.debug.disableModIds", "ftbteams")
+}
+
 // The same GameTests with fabric-permissions-api disabled, so permission checks take the fallback to permission levels.
 loom.runs.register("gameTestWithoutPermissionsApi") {
     inherit(loom.runs.getByName("gameTest"))
-    property("fabric.debug.disableModIds", "fabric-permissions-api-v0")
+    property("fabric.debug.disableModIds", "fabric-permissions-api-v0,ftbteams")
     runDirectory = file("build/run/gameTestWithoutPermissionsApi")
 }
 
-tasks.check { dependsOn("runGameTestWithoutPermissionsApi") }
+tasks.check { dependsOn("runGameTestWithoutPermissionsApi", "runGameTestWithFtbTeams") }
 
 dependencies {
     "modGametestImplementation"(fabricApi.module("fabric-gametest-api-v1", libs.versions.fabric.api.get()))
     "modGametestImplementation"(libs.fabric.permissions.api)
+    "modGametestImplementation"(libs.ftb.teams.fabric) { isTransitive = false }
+    "modGametestImplementation"(libs.architectury.fabric) { isTransitive = false }
+    "modGametestRuntimeOnly"(libs.ftb.library.fabric) { isTransitive = false }
 }
 
 val commonJava = configurations.create("commonJava") { isCanBeConsumed = false }
@@ -52,9 +69,12 @@ dependencies {
     testImplementation(testFixtures(project(":common")))
     commonJava(project(":common", "commonJava"))
     commonJava(project(":common-exp", "commonJava"))
+    commonJava(project(":compat-ftbteams", "commonJava"))
     commonResources(project(":common", "commonResources"))
     commonResources(project(":common-exp", "commonResources"))
+    commonResources(project(":compat-ftbteams", "commonResources"))
     commonGametestJava(project(":common", "commonGametestJava"))
+    commonGametestJava(project(":compat-ftbteams", "commonGametestJava"))
 }
 
 tasks.compileJava { source(commonJava) }

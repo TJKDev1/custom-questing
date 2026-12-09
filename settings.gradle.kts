@@ -12,3 +12,5 @@ include("common", "common-exp", "neoforge", "fabric", "errorprone-checks")
 // Each mod integration is its own project in compat/<modid>/; see docs/DESIGN.md#mod-integrations.
 include("compat-examplemod")
 project(":compat-examplemod").projectDir = file("compat/examplemod")
+include("compat-ftbteams")
+project(":compat-ftbteams").projectDir = file("compat/ftbteams")

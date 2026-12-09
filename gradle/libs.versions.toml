@@ -7,6 +7,11 @@ fabric-api = "0.116.19+1.21.1"
 # Compile-only: used when a permissions mod provides it. The last release built for Minecraft before 1.21.2;
 # 0.3.2 and 0.3.3 call 1.21.2 methods in their Entity overloads.
 fabric-permissions-api = "0.3.1"
+# compat/ftbteams compiles against FTB Teams, and the GameTest runs with FTB Teams also install the mods it requires.
+# The versions are those FTB Teams 2101.1.12 requires.
+ftb-teams = "2101.1.12"
+ftb-library = "2101.1.37"
+architectury = "13.0.8"
 # Only scripts/check_production_server.py uses it, to install a production Fabric server.
 fabric-installer = "1.1.2"
 moddev = "2.0.149"
@@ -34,6 +39,12 @@ minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
 fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
 fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
 fabric-permissions-api = { module = "me.lucko:fabric-permissions-api", version.ref = "fabric-permissions-api" }
+ftb-teams-neoforge = { module = "dev.ftb.mods:ftb-teams-neoforge", version.ref = "ftb-teams" }
+ftb-teams-fabric = { module = "dev.ftb.mods:ftb-teams-fabric", version.ref = "ftb-teams" }
+ftb-library-neoforge = { module = "dev.ftb.mods:ftb-library-neoforge", version.ref = "ftb-library" }
+ftb-library-fabric = { module = "dev.ftb.mods:ftb-library-fabric", version.ref = "ftb-library" }
+architectury-neoforge = { module = "dev.architectury:architectury-neoforge", version.ref = "architectury" }
+architectury-fabric = { module = "dev.architectury:architectury-fabric", version.ref = "architectury" }
 jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
 jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "jetbrains-annotations" }
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
