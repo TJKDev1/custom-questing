@@ -47,6 +47,17 @@ class ThemeSchemaTest {
                         .toList());
     }
 
+    @Test
+    void schemaRejectsAFontThatIsNotAnId() {
+        List<Error> errors = schema.validate("{\"font\":\"Comic Sans\"}", InputFormat.JSON);
+
+        assertEquals(
+                List.of("/font"),
+                errors.stream()
+                        .map(error -> error.getInstanceLocation().toString())
+                        .toList());
+    }
+
     // The codec ignores keys it doesn't know, so the schema accepts them too.
     @Test
     void schemaAcceptsUnknownKeys() {

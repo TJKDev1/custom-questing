@@ -19,13 +19,15 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.FormattedCharSink;
+import net.minecraft.util.StringDecomposer;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
 
 // One instance per screen, pointed at each frame's GuiGraphics, so drawing allocates nothing per frame.
 final class GuiGraphicsCanvas implements QuestCanvas {
     private final Font font;
-    private final TextRange range = new TextRange();
+    private final FormattedText formatted;
+    private final TextRange range;
     private final float[] sliceX = new float[4];
     private final float[] sliceY = new float[4];
     private final float[] sliceU = new float[4];
@@ -36,8 +38,11 @@ final class GuiGraphicsCanvas implements QuestCanvas {
     // of the frame, so a run of lines is one draw.
     private boolean linesPending;
 
-    GuiGraphicsCanvas(Font font) {
+    GuiGraphicsCanvas(Font font, ResourceLocation fontId) {
         this.font = font;
+        Style style = Style.EMPTY.withFont(fontId);
+        formatted = new FormattedText(style);
+        range = new TextRange(style);
     }
 
     void begin(GuiGraphics graphics) {
@@ -56,11 +61,13 @@ final class GuiGraphicsCanvas implements QuestCanvas {
         graphics().fill(left, top, right, bottom, color);
     }
 
-    // No shadow, in both text methods: the default theme is flat. See docs/DESIGN.md#default-theme.
+    // No shadow, in both text methods: the default theme is flat. See docs/DESIGN.md#default-theme. The String
+    // overload of drawString would draw with the default font, so this shapes the text the way Font.drawInternal does.
     @Override
     public void text(String text, int x, int y, int color) {
         flushLines();
-        graphics().drawString(font, text, x, y, color, false);
+        formatted.set(font.isBidirectional() ? font.bidirectionalShaping(text) : text);
+        graphics().drawString(font, formatted, x, y, color, false);
     }
 
     @Override
@@ -213,14 +220,38 @@ final class GuiGraphicsCanvas implements QuestCanvas {
         return graphics;
     }
 
+    // A string with its '§' formatting codes applied over the canvas's font, reused for every draw.
+    private static final class FormattedText implements FormattedCharSequence {
+        private final Style style;
+        private String text = "";
+
+        FormattedText(Style style) {
+            this.style = style;
+        }
+
+        void set(String text) {
+            this.text = text;
+        }
+
+        @Override
+        public boolean accept(FormattedCharSink sink) {
+            return StringDecomposer.iterateFormatted(text, style, sink);
+        }
+    }
+
     // Part of a string as a FormattedCharSequence, reused for every draw. Like StringDecomposer.iterate, it draws
     // '§' as a character and a lone surrogate as U+FFFD.
     private static final class TextRange implements FormattedCharSequence {
         private static final int REPLACEMENT_CHARACTER = 0xFFFD;
 
+        private final Style style;
         private String text = "";
         private int start;
         private int end;
+
+        TextRange(Style style) {
+            this.style = style;
+        }
 
         void set(String text, int start, int end) {
             this.text = text;
@@ -238,7 +269,7 @@ final class GuiGraphicsCanvas implements QuestCanvas {
                 } else if (Character.isSurrogate(c)) {
                     codePoint = REPLACEMENT_CHARACTER;
                 }
-                if (!sink.accept(i, Style.EMPTY, codePoint)) {
+                if (!sink.accept(i, style, codePoint)) {
                     return false;
                 }
                 i += Character.isSupplementaryCodePoint(codePoint) ? 2 : 1;

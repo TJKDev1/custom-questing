@@ -75,6 +75,7 @@ A feature that only one loader can support is marked in its notes. Every other f
 | Quest map, detail panel, search | Stable 1.0 | |
 | Modern flat default theme | Stable 1.0 | See [Default theme](DESIGN.md#default-theme) |
 | Theme files and resource pack styling | Stable 1.0 | |
+| Theme fonts | Stable 1.0 | A vanilla font from a resource pack, such as a `ttf` provider; see [Theme fonts](DESIGN.md#theme-fonts) |
 | Recipe viewer support | Stable 1.0 | JEI, REI, EMI |
 | Search filters | Experimental | Done, available, locked, has unclaimed rewards |
 | Pinned HUD tracker | Experimental | |

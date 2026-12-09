@@ -302,6 +302,27 @@ Each quest state has a node shape, an icon and a color. Shapes and icons are GUI
 | Complete | `complete` | Every task is done and every reward claimed | Rounded square, check mark |
 | Error | `error` | The loader skipped the quest file. Only operators see it; see [bad data](FORMAT.md#bad-data) | Triangle, cross |
 
+### Theme fonts
+
+A theme's `font` is a vanilla font id, and the screen measures and draws all its text in that font. The default theme uses `minecraft:default`. To use a TrueType font, ship the font file and a font definition in a resource pack:
+
+```json
+{
+  "providers": [
+    {
+      "type": "ttf",
+      "file": "examplepack:serif.ttf",
+      "size": 9,
+      "oversample": 2
+    }
+  ]
+}
+```
+
+Saved as `assets/examplepack/font/serif.json`, with the font in `assets/examplepack/font/serif.ttf`, it's the font `examplepack:serif`. The theme selects it with `"font": "examplepack:serif"`. See the [font provider reference](https://minecraft.wiki/w/Resource_pack#Fonts) for the other fields.
+
+If no pack ships the definition for a theme's font, the loader logs a `warn` naming the theme and the font, and the theme uses `minecraft:default`. Text is 9 pixels per line in every font, as in vanilla, so set `size` so that the glyphs fit.
+
 ## Mod integrations
 
 [COMPAT.md](COMPAT.md) lists every integration and the abstraction it implements.

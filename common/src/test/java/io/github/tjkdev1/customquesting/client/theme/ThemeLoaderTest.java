@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackType;
@@ -131,6 +132,33 @@ class ThemeLoaderTest {
         assertEquals(0xFFE8A33D, color(ThemeLoader.DEFAULT, QuestState.AVAILABLE));
         assertEquals(0xFF222222, color(DARK, QuestState.COMPLETE));
         assertEquals(0xFF111111, color(DARK, QuestState.LOCKED));
+    }
+
+    @Test
+    void defaultThemeUsesTheDefaultFont() {
+        load();
+
+        assertEquals(Style.DEFAULT_FONT, loader.find(ThemeLoader.DEFAULT).font());
+    }
+
+    @Test
+    void themeUsesAFontThatAPackShips() throws IOException {
+        write(pack, "examplepack/font/serif.json", "{\"providers\":[]}");
+        write(pack, "examplepack/customquesting/theme/dark.json", "{\"font\":\"examplepack:serif\"}");
+        load();
+
+        assertEquals(
+                ResourceLocation.fromNamespaceAndPath("examplepack", "serif"),
+                loader.find(DARK).font());
+    }
+
+    @Test
+    void fontThatNoPackShipsFallsBackToTheDefaultFont() throws IOException {
+        write(pack, "examplepack/customquesting/theme/dark.json", "{\"font\":\"examplepack:serif\"}");
+        load();
+
+        assertEquals(Style.DEFAULT_FONT, loader.find(DARK).font());
+        assertEquals(0xFFE8A33D, color(DARK, QuestState.AVAILABLE));
     }
 
     @Test
