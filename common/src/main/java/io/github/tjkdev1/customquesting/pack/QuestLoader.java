@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.pack;
 import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.Dynamic;
+import com.mojang.serialization.JavaOps;
 import com.mojang.serialization.JsonOps;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.progress.ProgressStore;
@@ -41,11 +42,14 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 import java.util.stream.Stream;
 import net.minecraft.FileUtil;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.IoSupplier;
+import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceFilterSection;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -58,8 +62,9 @@ import org.slf4j.LoggerFactory;
 
 // Decodes the book, chapter and quest files under data/<namespace>/customquesting/ and links them into a QuestIndex.
 // A data pack load decodes every file; reloadChanged decodes the changed files in the pack folder over the last load.
-// See docs/DESIGN.md#reloading and docs/FORMAT.md#bad-data.
-public final class QuestLoader extends SimplePreparableReloadListener<QuestLoader.Prepared> {
+// Files decode with the registries of the data pack load, so Mojang codecs in them can name enchantments and other
+// data pack registry entries. See docs/DESIGN.md#reloading and docs/FORMAT.md#bad-data.
+public final class QuestLoader {
     private static final Logger LOGGER = LoggerFactory.getLogger(QuestLoader.class);
     private static final String DIRECTORY = CustomQuesting.MOD_ID;
     private static final String EXTENSION = ".json";
@@ -76,6 +81,9 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
     private QuestIndex index = link(Decoded.EMPTY);
     private Map<Path, Stamp> modified = Map.of();
     private List<Layer> layers = List.of();
+    // Before the first data pack load, a file that names a registry entry fails to decode.
+    private RegistryOps<?> ops =
+            HolderLookup.Provider.create(Stream.empty()).createSerializationContext(JsonOps.INSTANCE);
 
     public QuestLoader(
             Path configDirectory, TypeRegistry<TaskType<?>> taskTypes, TypeRegistry<RewardType<?>> rewardTypes) {
@@ -99,8 +107,24 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
         return decoded.errors();
     }
 
-    @Override
-    protected Prepared prepare(ResourceManager resources, ProfilerFiller profiler) {
+    // The listener for one data pack load, given the registry lookup vanilla gives RecipeManager for that load. While
+    // the load runs, the lookup creates the tags the files name; they're bound once the load is done.
+    public PreparableReloadListener listener(HolderLookup.Provider registries) {
+        RegistryOps<?> loadOps = registries.createSerializationContext(JsonOps.INSTANCE);
+        return new SimplePreparableReloadListener<Prepared>() {
+            @Override
+            protected Prepared prepare(ResourceManager resources, ProfilerFiller profiler) {
+                return QuestLoader.this.prepare(resources, loadOps);
+            }
+
+            @Override
+            protected void apply(Prepared prepared, ResourceManager resources, ProfilerFiller profiler) {
+                QuestLoader.this.apply(prepared);
+            }
+        };
+    }
+
+    Prepared prepare(ResourceManager resources, RegistryOps<?> loadOps) {
         long start = System.nanoTime();
         // Listed before the files are read, so a file written during the load counts as changed at the next
         // quest-only reload instead of being missed.
@@ -109,28 +133,29 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
         Update update = update(
                 Decoded.EMPTY,
                 found.keySet(),
-                file -> Optional.ofNullable(found.get(file)).map(resource -> resource::open));
+                file -> Optional.ofNullable(found.get(file)).map(resource -> resource::open),
+                loadOps);
         // Top first. Each pack's filter is read here once, not at every quest-only reload.
         List<Layer> layers = resources
                 .listPacks()
                 .map(pack -> new Layer(pack, filter(pack)))
                 .toList()
                 .reversed();
-        return new Prepared(update, markUnread(listed, update), layers, System.nanoTime() - start);
+        return new Prepared(update, markUnread(listed, update), layers, loadOps, System.nanoTime() - start);
     }
 
-    @Override
-    protected void apply(Prepared prepared, ResourceManager resources, ProfilerFiller profiler) {
+    void apply(Prepared prepared) {
         long start = System.nanoTime();
         int errors = swap(prepared.update());
         modified = prepared.modified();
         layers = prepared.layers();
+        ops = prepared.ops();
         logSummary(prepared.nanos() + System.nanoTime() - start, errors);
     }
 
     // Each changed file is looked up in the packs of the last data pack load, top first, as /reload would: a higher
     // pack still overrides the folder, a deleted file falls back to a lower pack, and a higher pack's filter hides
-    // the copies below it. Returns the chapters whose files changed.
+    // the copies below it. Files decode with the registries of that load. Returns the chapters whose files changed.
     public Set<ResourceLocation> reloadChanged() {
         long start = System.nanoTime();
         Map<Path, Stamp> listed = listFolder();
@@ -151,7 +176,7 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
             }
         }
         List<Layer> current = layers;
-        Update update = update(decoded, files, file -> findTopmost(current, file));
+        Update update = update(decoded, files, file -> findTopmost(current, file), ops);
         int errors = swap(update);
         modified = markUnread(listed, update);
         logSummary(System.nanoTime() - start, errors);
@@ -172,27 +197,34 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
     }
 
     // content decoded as the file folderFile accepted and laid out in canonical form, or the first decode error. A
-    // quest decodes with its book's experimental flag as last loaded.
-    public Either<String, DecodeError> canonical(ResourceLocation file, String content) {
+    // quest decodes with its book's experimental flag as last loaded. registries are the running server's: the lookup
+    // a data pack load decodes with can't encode, because its registries aren't the owners of the entries it gives.
+    public Either<String, DecodeError> canonical(
+            ResourceLocation file, String content, HolderLookup.Provider registries) {
+        RegistryOps<?> editOps = registries.createSerializationContext(JsonOps.INSTANCE);
         Kind kind = Kind.of(file);
         if (kind == null) {
             throw new IllegalArgumentException(file + " isn't a book, chapter or quest file");
         }
         return switch (kind) {
-            case BOOK -> canonical(content, kind, Book.CODEC);
-            case CHAPTER -> canonical(content, kind, Chapter.CODEC);
+            case BOOK -> canonical(content, kind, Book.CODEC, editOps);
+            case CHAPTER -> canonical(content, kind, Chapter.CODEC, editOps);
             case QUEST ->
                 canonical(
                         content,
                         kind,
                         isExperimental(kind.id(file), withDefault(decoded.books()), decoded.chapters())
                                 ? experimentalQuest
-                                : stableQuest);
+                                : stableQuest,
+                        editOps);
         };
     }
 
-    private static <T> Either<String, DecodeError> canonical(String content, Kind kind, Codec<T> codec) {
-        return parse(content, codec).mapLeft(value -> CanonicalWriter.format(kind.schema(), codec, value));
+    private static <T> Either<String, DecodeError> canonical(
+            String content, Kind kind, Codec<T> codec, RegistryOps<?> editOps) {
+        return parse(content, codec, editOps)
+                .mapLeft(value ->
+                        CanonicalWriter.format(kind.schema(), codec, value, editOps.withParent(JavaOps.INSTANCE)));
     }
 
     // The quest-only reload on a running server, which migrates progress to the new book before anything writes to it.
@@ -208,7 +240,8 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
     private Update update(
             Decoded previous,
             Set<ResourceLocation> files,
-            Function<ResourceLocation, Optional<IoSupplier<InputStream>>> lookup) {
+            Function<ResourceLocation, Optional<IoSupplier<InputStream>>> lookup,
+            RegistryOps<?> ops) {
         Map<ResourceLocation, Book> books = new HashMap<>(previous.books());
         Map<ResourceLocation, Chapter> chapters = new HashMap<>(previous.chapters());
         Map<ResourceLocation, Quest> quests = new HashMap<>(previous.quests());
@@ -228,7 +261,7 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
                 case BOOK -> {
                     books.remove(id);
                     errors.remove(file);
-                    read(file, Book.CODEC, lookup, unread)
+                    read(file, Book.CODEC, lookup, ops, unread)
                             .ifPresent(result -> result.ifLeft(book -> books.put(id, book))
                                     .ifRight(error -> errors.put(file, error)));
                     decodedFiles.add(file);
@@ -237,7 +270,7 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
                 case CHAPTER -> {
                     chapters.remove(id);
                     errors.remove(file);
-                    read(file, Chapter.CODEC, lookup, unread)
+                    read(file, Chapter.CODEC, lookup, ops, unread)
                             .ifPresent(result -> result.ifLeft(chapter -> chapters.put(id, chapter))
                                     .ifRight(error -> errors.put(file, error)));
                     decodedFiles.add(file);
@@ -275,7 +308,7 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
                     Codec<Quest> codec = isExperimental(Kind.QUEST.id(file), linkedBooks, chapters)
                             ? experimentalQuest
                             : stableQuest;
-                    return read(file, codec, lookup, unread).map(result -> Map.entry(file, result)).stream();
+                    return read(file, codec, lookup, ops, unread).map(result -> Map.entry(file, result)).stream();
                 })
                 .toList();
         for (Map.Entry<ResourceLocation, Either<Quest, DecodeError>> result : results) {
@@ -405,6 +438,7 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
             ResourceLocation file,
             Codec<T> codec,
             Function<ResourceLocation, Optional<IoSupplier<InputStream>>> lookup,
+            RegistryOps<?> ops,
             Set<ResourceLocation> unread) {
         Optional<IoSupplier<InputStream>> resource = lookup.apply(file);
         if (resource.isEmpty()) {
@@ -418,13 +452,13 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
             unread.add(file);
             return Optional.of(invalid(e));
         }
-        return Optional.of(parse(text, codec));
+        return Optional.of(parse(text, codec, ops));
     }
 
-    private static <T> Either<T, DecodeError> parse(String text, Codec<T> codec) {
+    private static <T> Either<T, DecodeError> parse(String text, Codec<T> codec, RegistryOps<?> ops) {
         Dynamic<?> json;
         try {
-            json = new Dynamic<>(JsonOps.INSTANCE, GsonHelper.parse(text));
+            json = new Dynamic<>(ops.withParent(JsonOps.INSTANCE), GsonHelper.parse(text));
         } catch (RuntimeException e) {
             // Gson's JsonParseException, for a file that isn't a JSON object.
             return invalid(e);
@@ -579,7 +613,7 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
             Set<ResourceLocation> chapters,
             Set<ResourceLocation> unread) {}
 
-    record Prepared(Update update, Map<Path, Stamp> modified, List<Layer> layers, long nanos) {}
+    record Prepared(Update update, Map<Path, Stamp> modified, List<Layer> layers, RegistryOps<?> ops, long nanos) {}
 
     // content is set only for a file written within TIME_STEP before it was listed.
     record Stamp(FileTime time, long size, @Nullable ByteBuffer content) {

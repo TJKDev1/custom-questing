@@ -91,7 +91,7 @@ public final class PackEditor {
             reject(player, file, Outcome.NOT_A_QUEST_FILE);
             return;
         }
-        Either<String, DecodeError> canonical = loader.canonical(file, edit.content());
+        Either<String, DecodeError> canonical = loader.canonical(file, edit.content(), player.server.registryAccess());
         Optional<DecodeError> error = canonical.right();
         if (error.isPresent()) {
             DecodeError invalid = error.get();

@@ -2,17 +2,21 @@ package io.github.tjkdev1.customquesting.gametest;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Unit;
 import com.mojang.serialization.MapCodec;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.progress.ProgressStore;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.quest.DecodeError;
+import io.github.tjkdev1.customquesting.quest.Entry;
+import io.github.tjkdev1.customquesting.quest.ItemFilter;
 import io.github.tjkdev1.customquesting.quest.Quest;
 import io.github.tjkdev1.customquesting.quest.QuestIndex;
 import io.github.tjkdev1.customquesting.quest.RewardType;
 import io.github.tjkdev1.customquesting.quest.TaskType;
 import io.github.tjkdev1.customquesting.quest.TypeRegistry;
+import io.github.tjkdev1.customquesting.reward.ItemReward;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -22,6 +26,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -29,13 +34,22 @@ import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import net.minecraft.Util;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.profiling.InactiveProfiler;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import org.jspecify.annotations.Nullable;
 
 // Each loader registers these through a @GameTestGenerator method and passes its empty structure, the QuestLoader it
@@ -44,6 +58,7 @@ import org.jspecify.annotations.Nullable;
 public final class QuestReloadGameTests {
     private static final String BATCH = "customquesting_questreload_";
     private static final String NAMESPACE = "examplepack";
+    private static final String ENCHANTED = "enchantedpack";
     // The task and reward types the canonical pack uses that no mod registers yet, by the list they're in. Each task
     // and reward issue removes its types; when the list is empty, delete it.
     private static final Set<String> UNREGISTERED = Set.of(
@@ -90,7 +105,15 @@ public final class QuestReloadGameTests {
                 test(
                         emptyStructure,
                         "reloadsmoveprogresstoarenamedquest",
-                        helper -> reloadsMoveProgressToARenamedQuest(helper, loader)));
+                        helper -> reloadsMoveProgressToARenamedQuest(helper, loader)),
+                test(
+                        emptyStructure,
+                        "enchanteditemrewardloadsatbothreloads",
+                        helper -> enchantedItemRewardLoadsAtBothReloads(helper, loader)),
+                test(
+                        emptyStructure,
+                        "itemfilternamingenchantmentsloads",
+                        helper -> itemFilterNamingEnchantmentsLoads(helper, configDirectory)));
     }
 
     private static TestFunction test(String emptyStructure, String name, Consumer<GameTestHelper> body) {
@@ -265,6 +288,108 @@ public final class QuestReloadGameTests {
         return ResourceLocation.fromNamespaceAndPath(NAMESPACE, "start/" + quest);
     }
 
+    // Enchantments are a data pack registry, so the reward decodes only with the registries of the data pack load. The
+    // QuestLoader that NeoForge or Fabric runs gets them at a full reload and keeps them for the quest-only reload and
+    // for in-game edits.
+    private static void enchantedItemRewardLoadsAtBothReloads(GameTestHelper helper, QuestLoader loader) {
+        MinecraftServer server = helper.getLevel().getServer();
+        Path pack = loader.folder().resolve("data").resolve(ENCHANTED);
+        deleteTree(pack);
+        Path sword = pack.resolve("customquesting/quest/enchanted/sword.json");
+        create(pack.resolve("customquesting/chapter/enchanted.json"), "{\"format\":1,\"title\":\"Enchanted\"}");
+        create(sword, enchantedSword(3));
+        TestReloads.waitFor(
+                server, server.reloadResources(server.getPackRepository().getSelectedIds()));
+        helper.assertValueEqual(sharpness(server, loader), 3, "the sharpness level after a full reload");
+        write(sword, enchantedSword(4));
+        loader.reloadChanged(server);
+        helper.assertValueEqual(sharpness(server, loader), 4, "the sharpness level after a quest-only reload");
+        ResourceLocation file =
+                ResourceLocation.fromNamespaceAndPath(ENCHANTED, "customquesting/quest/enchanted/sword.json");
+        String canonical = loader.canonical(file, enchantedSword(5), server.registryAccess())
+                .left()
+                .orElseThrow(() -> new GameTestAssertException("Expected an in-game edit of " + file + " to decode"));
+        helper.assertValueEqual(
+                loader.canonical(file, canonical, server.registryAccess()),
+                Either.left(canonical),
+                "the edit written again");
+        helper.assertTrue(canonical.contains("\"minecraft:sharpness\": 5"), "the edit keeps Sharpness V");
+        deleteTree(pack);
+        loader.reloadChanged(server);
+        helper.succeed();
+    }
+
+    private static String enchantedSword(int level) {
+        return "{\"title\":\"Sword\",\"rewards\":[{\"id\":\"sword\",\"type\":\"customquesting:item\","
+                + "\"item\":{\"id\":\"minecraft:iron_sword\",\"components\":{\"minecraft:enchantments\":"
+                + "{\"levels\":{\"minecraft:sharpness\":" + level + "}}}}}]}";
+    }
+
+    private static int sharpness(MinecraftServer server, QuestLoader loader) {
+        ResourceLocation file =
+                ResourceLocation.fromNamespaceAndPath(ENCHANTED, "customquesting/quest/enchanted/sword.json");
+        DecodeError error = loader.errors().get(file);
+        if (error != null) {
+            throw new GameTestAssertException("Expected " + file + " to load, but got " + error.path() + " "
+                    + error.reason() + " " + error.value());
+        }
+        QuestIndex index = loader.index();
+        Quest quest = index.quest(index.indexOf(ResourceLocation.fromNamespaceAndPath(ENCHANTED, "enchanted/sword")));
+        if (!(quest.rewards().getFirst().value() instanceof ItemReward reward)) {
+            throw new GameTestAssertException("Expected an item reward in " + file);
+        }
+        // Null if the patch doesn't set the component, empty if it removes it.
+        Optional<? extends ItemEnchantments> enchantments =
+                reward.item().components().get(DataComponents.ENCHANTMENTS);
+        if (enchantments == null || enchantments.isEmpty()) {
+            throw new GameTestAssertException("Expected enchantments on the reward in " + file);
+        }
+        return enchantments.get().getLevel(enchantment(server, Enchantments.SHARPNESS));
+    }
+
+    // No task type the mod registers reads an item filter yet, so this test's loader has a type that is only a filter.
+    private static void itemFilterNamingEnchantmentsLoads(GameTestHelper helper, Path configDirectory) {
+        MinecraftServer server = helper.getLevel().getServer();
+        var types = new Types(new TypeRegistry<>(), new TypeRegistry<>());
+        types.tasks()
+                .register(new TaskType<>(
+                        ResourceLocation.fromNamespaceAndPath(ENCHANTED, "filter"),
+                        ItemFilter.CODEC.fieldOf("item"),
+                        false,
+                        List.of()));
+        QuestLoader loader = types.loader(configDirectory);
+        Path pack = loader.folder().resolve("data").resolve(ENCHANTED);
+        deleteTree(pack);
+        create(pack.resolve("customquesting/chapter/enchanted.json"), "{\"format\":1,\"title\":\"Enchanted\"}");
+        create(
+                pack.resolve("customquesting/quest/enchanted/filters.json"),
+                "{\"title\":\"Filters\",\"tasks\":["
+                        + "{\"id\":\"components\",\"type\":\"enchantedpack:filter\",\"item\":"
+                        + "{\"id\":\"minecraft:iron_sword\",\"components\":"
+                        + "{\"minecraft:enchantments\":{\"levels\":{\"minecraft:sharpness\":2}}}}},"
+                        + "{\"id\":\"predicate\",\"type\":\"enchantedpack:filter\",\"item\":"
+                        + "{\"predicate\":{\"predicates\":{\"minecraft:enchantments\":"
+                        + "[{\"enchantments\":\"minecraft:sharpness\",\"levels\":{\"min\":2}}]}}}}]}");
+        TestReloads.waitFor(server, load(loader, server));
+        helper.assertValueEqual(loader.errors(), Map.of(), "the files with errors");
+        QuestIndex index = loader.index();
+        Quest quest = index.quest(index.indexOf(ResourceLocation.fromNamespaceAndPath(ENCHANTED, "enchanted/filters")));
+        ItemStack sharp = new ItemStack(Items.IRON_SWORD);
+        sharp.enchant(enchantment(server, Enchantments.SHARPNESS), 2);
+        ItemStack blunt = new ItemStack(Items.IRON_SWORD);
+        for (Entry<?> task : quest.tasks()) {
+            ItemFilter filter = (ItemFilter) task.value();
+            helper.assertTrue(filter.test(sharp), task.id() + " matches a sword with Sharpness II");
+            helper.assertFalse(filter.test(blunt), task.id() + " matches a sword without enchantments");
+        }
+        deleteTree(pack);
+        helper.succeed();
+    }
+
+    private static Holder<Enchantment> enchantment(MinecraftServer server, ResourceKey<Enchantment> key) {
+        return server.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(key);
+    }
+
     private record Types(TypeRegistry<TaskType<?>> tasks, TypeRegistry<RewardType<?>> rewards) {
         QuestLoader loader(Path configDirectory) {
             return new QuestLoader(configDirectory, tasks, rewards);
@@ -294,13 +419,14 @@ public final class QuestReloadGameTests {
     // reloaded after copying the pack, and the order of batches changes as tests are added.
     private static CompletableFuture<Void> load(QuestLoader loader, MinecraftServer server) {
         return server.reloadResources(server.getPackRepository().getSelectedIds())
-                .thenCompose(unused -> loader.reload(
-                        CompletableFuture::completedFuture,
-                        server.getResourceManager(),
-                        InactiveProfiler.INSTANCE,
-                        InactiveProfiler.INSTANCE,
-                        Util.backgroundExecutor(),
-                        server));
+                .thenCompose(unused -> loader.listener(server.registryAccess())
+                        .reload(
+                                CompletableFuture::completedFuture,
+                                server.getResourceManager(),
+                                InactiveProfiler.INSTANCE,
+                                InactiveProfiler.INSTANCE,
+                                Util.backgroundExecutor(),
+                                server));
     }
 
     private static Quest quest(QuestLoader loader, String path) {
@@ -351,6 +477,15 @@ public final class QuestReloadGameTests {
     private static String read(Path file) {
         try {
             return Files.readString(file);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private static void create(Path file, String json) {
+        try {
+            Files.createDirectories(file.getParent());
+            Files.writeString(file, json);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

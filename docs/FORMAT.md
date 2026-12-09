@@ -31,7 +31,7 @@ Tasks match items with our own filter, defined in the schema so the web editor c
 | `components` | Items whose data components include these values |
 | `predicate` | A raw vanilla `ItemPredicate`, for cases the fields above can't express |
 
-A filter sets `id` or `tag`, never both, and can leave out both only when it sets `predicate`. An item matches when it matches every field the filter sets. `components` values and `predicate` use Mojang's codecs, which have no JSON Schema and change between Minecraft versions. The web editor shows them as raw JSON. The game validates them on load, and through live sync while editing. The game reads quest files without the server's registries, so a value that names an entry of a data pack registry, such as an enchantment, fails to load and the quest is skipped. That applies to the `components` of an `item` reward too. [Issue #287](https://github.com/TJKDev1/custom-questing/issues/287) tracks it.
+A filter sets `id` or `tag`, never both, and can leave out both only when it sets `predicate`. An item matches when it matches every field the filter sets. `components` values and `predicate` use Mojang's codecs, which have no JSON Schema and change between Minecraft versions. The web editor shows them as raw JSON. The game validates them on load, and through live sync while editing.
 
 ## Canonical form
 
