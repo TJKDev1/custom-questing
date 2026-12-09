@@ -44,8 +44,8 @@ public final class TeamChanges {
     }
 
     // Catches changes nobody reported, such as a removed team mod: a player the provider now puts in a team of one
-    // leaves the team they were last seen in, with a copy of its progress.
-    public void loggedIn(UUID player) {
+    // leaves the team they were last seen in, with a copy of its progress. Returns the player's team.
+    public UUID loggedIn(UUID player) {
         UUID team = teams.team(player);
         Optional<UUID> last = store.lastTeam(player);
         if (team.equals(player) && last.isPresent() && !last.get().equals(player)) {
@@ -53,5 +53,6 @@ public final class TeamChanges {
         } else {
             store.join(player, team);
         }
+        return team;
     }
 }
