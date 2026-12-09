@@ -1,0 +1,103 @@
+name: release
+# A manual run prints a draft of the release notes. A tag like v1.2.0 on main publishes that version with its section
+# of CHANGELOG.md. See docs/RELEASES.md#publishing.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  notes:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Draft the notes from the Conventional Commits since the last tag
+        run: |
+          last=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
+          section() {
+            lines=$(git log --no-merges --format='- %s' "${last:+$last..}HEAD" \
+              | grep -E "^- $2(\([^)]*\))?!?: " \
+              | sed -E 's/^- [a-z]+(\(([^)]*)\))?!?: /- \2: /; s/^- : /- /' || true)
+            if [ -n "$lines" ]; then printf '### %s\n\n%s\n\n' "$1" "$lines"; fi
+          }
+          {
+            echo "Commits since ${last:-the first commit}. Edit, then add under \`## <version>\` in CHANGELOG.md."
+            echo
+            echo '```markdown'
+            section Features feat
+            section Fixes fix
+            section Performance perf
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    # The tokens are secrets of this environment, which only accepts v* tags.
+    environment: release
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the tag, and read the version and its notes
+        id: release
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "$GITHUB_REF_NAME is not on main"; exit 1; }
+          version=${GITHUB_REF_NAME#v}
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "$GITHUB_REF_NAME is not vMAJOR.MINOR.PATCH"; exit 1; }
+          awk -v heading="## $version" '$0 == heading {found = 1; next} /^## / {found = 0} found' CHANGELOG.md \
+            > "$RUNNER_TEMP/notes.md"
+          grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md" || { echo "CHANGELOG.md has no notes under ## $version"; exit 1; }
+          minecraft=$(sed -nE 's/^minecraft = "(.*)"$/\1/p' gradle/libs.versions.toml)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "minecraft=$minecraft" >> "$GITHUB_OUTPUT"
+      # Fabric Loom needs Gradle to run on Java 25; the mod compiles and runs on the Java 21 toolchain.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+      # Other branches' builds write that cache, so a release doesn't read it.
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-disabled: true
+      - env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: ./gradlew build -Pversion="$VERSION" -Porg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64
+      - uses: Kira-NT/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          curseforge-id: ${{ vars.CURSEFORGE_PROJECT_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: neoforge/build/libs/customquesting-*-neoforge.jar
+          name: ${{ steps.release.outputs.version }} for NeoForge
+          version: ${{ steps.release.outputs.version }}+${{ steps.release.outputs.minecraft }}-neoforge
+          version-type: release
+          changelog-file: ${{ runner.temp }}/notes.md
+          loaders: neoforge
+          game-versions: ${{ steps.release.outputs.minecraft }}
+          java: 21
+      - uses: Kira-NT/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          curseforge-id: ${{ vars.CURSEFORGE_PROJECT_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: fabric/build/libs/customquesting-*-fabric.jar
+          name: ${{ steps.release.outputs.version }} for Fabric
+          version: ${{ steps.release.outputs.version }}+${{ steps.release.outputs.minecraft }}-fabric
+          version-type: release
+          changelog-file: ${{ runner.temp }}/notes.md
+          loaders: fabric
+          game-versions: ${{ steps.release.outputs.minecraft }}
+          java: 21

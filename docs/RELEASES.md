@@ -53,6 +53,14 @@ Four things are versioned separately:
 - The API artifact publishes to our Maven repository; see [Open decisions](DESIGN.md#open-decisions).
 - Release notes come from the Conventional Commit messages since the last tag, edited before publishing, and are kept in `CHANGELOG.md`.
 
+To release version `1.2.0`:
+
+1. Run the `release` workflow by hand. Its summary has a draft of the notes: the `feat`, `fix` and `perf` commits since the last tag.
+2. Edit the draft and add it to `CHANGELOG.md` under the heading `## 1.2.0`, in the PR that merges `dev` into `main`.
+3. Tag the merge commit `v1.2.0` and push the tag. The `release` workflow checks that the commit is on `main`, builds both loaders with version `1.2.0`, and publishes each jar with the notes under `## 1.2.0`. It fails if that section is missing.
+
+The workflow reads the project ids from the repository variables `MODRINTH_PROJECT_ID` and `CURSEFORGE_PROJECT_ID`, and the tokens from the secrets `MODRINTH_TOKEN` and `CURSEFORGE_TOKEN` of the `release` environment.
+
 ## Milestones
 
 | # | Milestone |
