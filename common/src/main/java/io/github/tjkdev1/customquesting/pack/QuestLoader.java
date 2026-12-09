@@ -239,10 +239,12 @@ public final class QuestLoader {
                         CanonicalWriter.format(kind.schema(), codec, value, editOps.withParent(JavaOps.INSTANCE)));
     }
 
-    // The quest-only reload on a running server, which migrates progress to the new book before anything writes to it.
+    // The quest-only reload on a running server. It migrates progress to the new book before anything writes to it,
+    // then sends every player a manifest, because the new BookSync answers only players it sent one.
     public Set<ResourceLocation> reloadChanged(MinecraftServer server) {
         Set<ResourceLocation> chapters = reloadChanged();
         ProgressStore.get(server).migrate(index);
+        sync.sendManifests(server);
         return chapters;
     }
 

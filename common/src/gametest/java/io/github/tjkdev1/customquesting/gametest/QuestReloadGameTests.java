@@ -123,7 +123,12 @@ public final class QuestReloadGameTests {
                         emptyStructure,
                         "questreloadsendsamanifestwithonlytheeditedchaptershashchanged",
                         helper -> questReloadSendsAManifestWithOnlyTheEditedChaptersHashChanged(
-                                helper, loader, openChannels)));
+                                helper, loader, openChannels, QuestReloadGameTests::runReloadCommand)),
+                test(
+                        emptyStructure,
+                        "watchedreloadsendsamanifestwithonlytheeditedchaptershashchanged",
+                        helper -> questReloadSendsAManifestWithOnlyTheEditedChaptersHashChanged(
+                                helper, loader, openChannels, loader::reloadChanged)));
     }
 
     private static TestFunction test(String emptyStructure, String name, Consumer<GameTestHelper> body) {
@@ -396,21 +401,24 @@ public final class QuestReloadGameTests {
         helper.succeed();
     }
 
-    // Runs the reload command through the loader each loader registered, as an operator would. The game registers no
-    // task types yet and skips every canonical quest, so the test edits a quest without tasks.
+    // Uses the loader each loader registered, reloaded as an operator or the singleplayer PackWatcher would. The game
+    // registers no task types yet and skips every canonical quest, so the test edits a quest without tasks.
     private static void questReloadSendsAManifestWithOnlyTheEditedChaptersHashChanged(
-            GameTestHelper helper, QuestLoader loader, Consumer<ServerPlayer> openChannels) {
+            GameTestHelper helper,
+            QuestLoader loader,
+            Consumer<ServerPlayer> openChannels,
+            Consumer<MinecraftServer> reload) {
         MinecraftServer server = helper.getLevel().getServer();
         Path pack = copyCanonicalPack(loader.folder());
         Path edited = pack.resolve("customquesting/quest/getting_started/sync.json");
         create(edited, "{\"title\": \"Before\"}");
         ServerPlayer player = TestPlayers.join(server);
         openChannels.accept(player);
-        TestReloads.waitFor(server, server.reloadResources(server.getPackRepository().getSelectedIds()));
+        TestReloads.waitFor(
+                server, server.reloadResources(server.getPackRepository().getSelectedIds()));
         Map<ResourceLocation, Long> before = hashes(lastManifest(player));
         write(edited, "{\"title\": \"After\"}");
-        server.getCommands()
-                .performPrefixedCommand(server.createCommandSourceStack(), "customquesting reload");
+        reload.accept(server);
         Map<ResourceLocation, Long> after = hashes(lastManifest(player));
         helper.assertValueEqual(after.keySet(), before.keySet(), "the chapters in the manifest");
         helper.assertValueEqual(
@@ -426,6 +434,10 @@ public final class QuestReloadGameTests {
 
     private static Holder<Enchantment> enchantment(MinecraftServer server, ResourceKey<Enchantment> key) {
         return server.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(key);
+    }
+
+    private static void runReloadCommand(MinecraftServer server) {
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "customquesting reload");
     }
 
     // The last manifest sent to the player since the previous call.
@@ -554,14 +566,6 @@ public final class QuestReloadGameTests {
         try {
             Files.createDirectories(to.getParent());
             Files.copy(from, to);
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-    }
-
-    private static void create(Path file, String json) {
-        try {
-            Files.writeString(file, json);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
