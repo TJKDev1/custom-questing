@@ -378,11 +378,7 @@ The FTB Quests importer reads `config/ftbquests/quests/` and writes the book int
 | `dependencies` with `dependency_requirement` and `min_required_dependencies`, `invisible`, and `hide_until_deps_complete` | `dependencies`, `any` or `count`, and `secret` and `hidden` visibility |
 | `&l`, `&o`, `&r`, `{image:...}` and lines | `**bold**`, `*italic*`, `<image:...>` and lines |
 
-Text comes from the fallback locale's lang file. The report lists:
-
-- The other lang files, every other field that holds a value, and chapter groups when the pack already has a book
-- Other `&` codes, bold or italic that changes with no space between, lines that become list items, page breaks, links, raw JSON text, quest links, chapter images, dependencies on chapters, `_started` requirements, and icons it can't keep
-- How many tasks and rewards each quest has, until [#231](https://github.com/TJKDev1/custom-questing/issues/231) converts them
+Text comes from the fallback locale's lang file. The report lists the other lang files, every other field that holds a value, chapter groups when the pack already has a book, other `&` codes, bold or italic that changes with no space between, lines that become list items, page breaks, links, raw JSON text, quest links, chapter images, dependencies on chapters, `_started` requirements, and icons it can't keep. It also counts each quest's tasks and rewards, until [#231](https://github.com/TJKDev1/custom-questing/issues/231) converts them.
 
 ## Adding an integration
 
