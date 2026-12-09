@@ -14,6 +14,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.StringJoiner;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
@@ -100,6 +101,17 @@ public final class PackEditGameTests {
                     String log = read(PackEditor.log(helper.getLevel().getServer()));
                     String line = edits.player.getGameProfile().getName() + " " + edits.player.getUUID() + " " + quest;
                     helper.assertTrue(log.contains(line + "\n"), "Expected the edit log to have " + line);
+                    String base =
+                            PackEditor.hash(edits.read("chapter/edits.json").getBytes(StandardCharsets.UTF_8));
+                    edits.send(new FileEdit(chapter, base, "{\"format\":1,\"title\":\"Renamed\"}"));
+                })
+                .thenWaitUntil(() -> edits.awaitResults(3))
+                .thenExecute(() -> {
+                    edits.assertOutcome(2, Outcome.ACCEPTED);
+                    helper.assertValueEqual(
+                            edits.read("chapter/edits.json"),
+                            "{\n  \"format\": 1,\n  \"title\": \"Renamed\"\n}\n",
+                            "the rewritten chapter");
                     edits.close();
                 })
                 .thenSucceed();
@@ -134,10 +146,16 @@ public final class PackEditGameTests {
     private static void tooLargeEditIsRejected(GameTestHelper helper, Path configDirectory) {
         Edits edits = new Edits(helper, configDirectory, "edittest_size", true);
         ResourceLocation quest = edits.file("quest/edits/long.json");
-        // 32,769 characters, two UTF-8 bytes each.
-        String title = "é".repeat(FileEdit.MAX_BYTES / 2 + 1);
+        // About 60,000 bytes as sent. Canonical form puts each dependency on its own indented line, about 90,000 bytes.
+        StringJoiner dependencies = new StringJoiner(",", "{\"title\":\"Long\",\"dependencies\":[", "]}");
+        for (int dependency = 0; dependency < 6000; dependency++) {
+            dependencies.add("\"e:d" + dependency + "\"");
+        }
+        String content = dependencies.toString();
         edits.thenAfterLoad(() -> {
-                    edits.send(new FileEdit(quest, "", "{\"title\":\"" + title + "\"}"));
+                    helper.assertTrue(
+                            content.length() < FileEdit.MAX_BYTES, "Expected the sent content to be under the limit");
+                    edits.send(new FileEdit(quest, "", content));
                     edits.assertOutcome(0, Outcome.TOO_LARGE);
                     edits.close();
                 })

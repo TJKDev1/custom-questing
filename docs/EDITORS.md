@@ -158,13 +158,13 @@ An in-game edit is a `customquesting:file_edit` payload with a file id, such as 
 | Check | Rejected when |
 |---|---|
 | Permission | The player lacks `customquesting.edit` |
-| Rate | The player sent 20 edits in the last 10 seconds. Every edit from a player with the permission counts, rejected or not |
-| Size | The content is over 65,536 UTF-8 bytes, or the file on disk is |
+| Rate | The player sent 20 edits in the current window. A window starts at the player's first edit after the last window ended and lasts 10 seconds. Every edit from a player with the permission counts, rejected or not |
 | File | The id isn't a book, chapter or quest file, or a path segment is `.`, `..` or a name Windows reserves, such as `con` |
 | Codec | The content doesn't decode as that kind of file. A quest decodes with its book's `experimental` flag from the last load |
+| Size | The content in canonical form is over 65,536 UTF-8 bytes, or the file on disk is |
 | Base hash | It doesn't match the file on disk. The hash is the SHA-256 of the file's bytes in lowercase hex, or empty for a file that doesn't exist yet |
 
-The first five run on the server thread. The hash check and the write run on an IO thread, one edit at a time, so no edit's hash check runs while another edit is writing. An accepted edit is written in canonical form to the file in `config/customquesting/pack/data/`, and its log line holds the UTC time, the player's name and UUID, and the file id. The quest-only reload follows on the server thread.
+Every check but the size of the file on disk and the base hash runs on the server thread. Those two and the write run on an IO thread, one edit at a time, so no edit's hash check runs while another edit is writing. An accepted edit is written in canonical form to the file in `config/customquesting/pack/data/`, and its log line holds the UTC time, the player's name and UUID, and the file id. The quest-only reload follows on the server thread.
 
 **Editor plugins:**
 

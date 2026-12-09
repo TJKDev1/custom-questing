@@ -86,10 +86,6 @@ public final class PackEditor {
             reject(player, file, Outcome.RATE_LIMITED);
             return;
         }
-        if (edit.content().getBytes(StandardCharsets.UTF_8).length > FileEdit.MAX_BYTES) {
-            reject(player, file, Outcome.TOO_LARGE);
-            return;
-        }
         Optional<Path> path = loader.folderFile(file);
         if (path.isEmpty()) {
             reject(player, file, Outcome.NOT_A_QUEST_FILE);
@@ -111,6 +107,11 @@ public final class PackEditor {
             return;
         }
         String text = canonical.left().orElseThrow();
+        // Canonical form can be longer than what the player sent, and a file over the limit can't be edited again.
+        if (text.getBytes(StandardCharsets.UTF_8).length > FileEdit.MAX_BYTES) {
+            reject(player, file, Outcome.TOO_LARGE);
+            return;
+        }
         MinecraftServer server = player.server;
         UUID id = player.getUUID();
         String name = player.getGameProfile().getName();

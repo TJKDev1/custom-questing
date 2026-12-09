@@ -11,13 +11,13 @@ import net.minecraft.resources.ResourceLocation;
 // examplepack:customquesting/quest/main/start.json. baseHash is the SHA-256 of the file the edit started from, in
 // lowercase hex, or empty for a new file. See docs/EDITORS.md#concurrent-edits.
 public record FileEdit(ResourceLocation file, String baseHash, String content) implements CustomPacketPayload {
-    // The largest file an edit writes, in UTF-8 bytes. The canonical fixture's largest file is 2 KiB.
+    // The largest file an edit writes, in UTF-8 bytes of canonical form. The canonical fixture's largest file is 2 KiB.
     public static final int MAX_BYTES = 65_536;
 
     public static final Type<FileEdit> TYPE =
             new Type<>(ResourceLocation.fromNamespaceAndPath(CustomQuesting.MOD_ID, "file_edit"));
 
-    // A string of more characters than MAX_BYTES can't be MAX_BYTES or fewer bytes, so the codec refuses it.
+    // Bounds what the server decodes. PackEditor checks the size of the canonical form it writes.
     public static final StreamCodec<RegistryFriendlyByteBuf, FileEdit> STREAM_CODEC = StreamCodec.composite(
             ResourceLocation.STREAM_CODEC,
             FileEdit::file,
