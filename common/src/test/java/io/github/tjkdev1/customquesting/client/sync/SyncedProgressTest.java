@@ -41,6 +41,11 @@ class SyncedProgressTest {
     private final List<OpenChapter> sent = new ArrayList<>();
     private final SyncedProgress progress = new SyncedProgress(sent::add);
 
+    SyncedProgressTest() {
+        progress.open(START);
+        sent.clear();
+    }
+
     private static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath("examplepack", path);
     }
@@ -108,12 +113,13 @@ class SyncedProgressTest {
 
     @Test
     void theServerHearsOnlyOfAnotherChapterOrClosing() {
-        progress.open(START);
-        progress.open(START);
-        progress.close();
-        progress.close();
-        progress.open(START);
-        progress.open(id("other"));
+        SyncedProgress fresh = new SyncedProgress(sent::add);
+        fresh.open(START);
+        fresh.open(START);
+        fresh.close();
+        fresh.close();
+        fresh.open(START);
+        fresh.open(id("other"));
 
         assertEquals(
                 List.of(
@@ -140,6 +146,16 @@ class SyncedProgressTest {
         assertTrue(current.isOnFrontier(id("start/a")));
         SyncedProgress.disconnected();
         assertEquals(Optional.empty(), SyncedProgress.current());
+    }
+
+    @Test
+    void anUpdateArrivingAfterClosingKeepsOnlyItsFrontierChanges() {
+        progress.close();
+        progress.receive(
+                new ProgressUpdate(START, true, List.of(started("start/a", 1)), List.of(id("start/a")), List.of()));
+
+        assertEquals(Optional.empty(), progress.chapter());
+        assertTrue(progress.isOnFrontier(id("start/a")));
     }
 
     @Test

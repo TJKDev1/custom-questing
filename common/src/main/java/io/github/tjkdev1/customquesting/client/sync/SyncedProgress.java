@@ -117,16 +117,20 @@ public final class SyncedProgress {
         return quests.get(quest);
     }
 
+    // An update sent before the server heard that the book closed keeps only its frontier changes. The next open gets
+    // the chapter again.
     void receive(ProgressUpdate update) {
-        if (update.chapter() != null) {
-            chapter = update.chapter();
-            quests.clear();
-        }
         if (update.frontierReplaced()) {
             frontier.clear();
         }
-        for (ProgressUpdate.QuestProgress quest : update.quests()) {
-            quests.put(quest.quest(), quest);
+        if (opened != null) {
+            if (update.chapter() != null) {
+                chapter = update.chapter();
+                quests.clear();
+            }
+            for (ProgressUpdate.QuestProgress quest : update.quests()) {
+                quests.put(quest.quest(), quest);
+            }
         }
         frontier.addAll(update.frontierAdded());
         frontier.removeAll(update.frontierRemoved());
