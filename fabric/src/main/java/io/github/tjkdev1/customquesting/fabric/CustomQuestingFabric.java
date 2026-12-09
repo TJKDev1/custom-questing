@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.fabric;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.admin.QuestAdminCommand;
 import io.github.tjkdev1.customquesting.importer.ImportCommand;
+import io.github.tjkdev1.customquesting.network.BookSync;
 import io.github.tjkdev1.customquesting.pack.PackEditor;
 import io.github.tjkdev1.customquesting.pack.PackWatcher;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
@@ -73,6 +74,9 @@ public final class CustomQuestingFabric implements ModInitializer {
                 server -> ProgressStore.get(server).migrate(QUEST_LOADER.index()));
         ServerLifecycleEvents.END_DATA_PACK_RELOAD.register(
                 (server, resources, success) -> ProgressStore.get(server).migrate(QUEST_LOADER.index()));
+        BookSync.register(QUEST_LOADER::sync);
+        ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register(
+                (player, joined) -> QUEST_LOADER.sync().sendManifest(player));
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             UUID team = TeamChanges.of(server).loggedIn(handler.getPlayer().getUUID());
             QuestStates.of(server, QUEST_LOADER.index()).loggedIn(team);

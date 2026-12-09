@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.neoforge;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.admin.QuestAdminCommand;
 import io.github.tjkdev1.customquesting.importer.ImportCommand;
+import io.github.tjkdev1.customquesting.network.BookSync;
 import io.github.tjkdev1.customquesting.pack.PackEditor;
 import io.github.tjkdev1.customquesting.pack.PackWatcher;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
@@ -97,6 +98,10 @@ public final class CustomQuestingNeoForge {
                 event -> CompletionNotices.serverStarted(event.getServer(), QUEST_LOADER::index));
         NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, event -> CompletionNotices.serverStopped());
         modBus.addListener(RegisterEvent.class, NeoForgePlatform::registerSoundEvents);
+        BookSync.register(QUEST_LOADER::sync);
+        NeoForge.EVENT_BUS.addListener(
+                OnDatapackSyncEvent.class,
+                event -> event.getRelevantPlayers().forEach(QUEST_LOADER.sync()::sendManifest));
         modBus.addListener(RegisterPayloadHandlersEvent.class, NeoForgePlatform::registerPayloads);
         modBus.addListener(RegisterConfigurationTasksEvent.class, NeoForgePlatform::registerConfigurationTasks);
     }

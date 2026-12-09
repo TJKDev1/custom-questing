@@ -6,9 +6,12 @@ import io.github.tjkdev1.customquesting.client.UiTestKey;
 import io.github.tjkdev1.customquesting.client.editor.EditorExportCommand;
 import io.github.tjkdev1.customquesting.client.editor.ItemAtlasExport;
 import io.github.tjkdev1.customquesting.client.livesync.EditorCommand;
+import io.github.tjkdev1.customquesting.client.sync.SyncedBook;
 import io.github.tjkdev1.customquesting.client.theme.ThemeLoader;
 import io.github.tjkdev1.customquesting.neoforge.NeoForgePlatform;
 import io.github.tjkdev1.customquesting.network.QuestCompleted;
+import io.github.tjkdev1.customquesting.network.ChapterManifest;
+import io.github.tjkdev1.customquesting.network.PublicChapter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandSourceStack;
 import net.neoforged.api.distmarker.Dist;
@@ -29,6 +32,8 @@ public final class CustomQuestingNeoForgeClient {
         NeoForgePlatform.setClientHandler(payload -> {
             if (payload instanceof QuestCompleted completed) {
                 QuestToasts.show(completed);
+            } else if (payload instanceof ChapterManifest || payload instanceof PublicChapter) {
+                SyncedBook.handle(payload);
             }
         });
         modBus.addListener(

@@ -20,7 +20,9 @@ public final class QuestPackGameTest {
         return QuestReloadGameTests.create(
                 FabricGameTest.EMPTY_STRUCTURE,
                 CustomQuestingFabric.QUEST_LOADER,
-                FabricLoader.getInstance().getConfigDir());
+                FabricLoader.getInstance().getConfigDir(),
+                // FabricPlatform sends payloads without checking the player's channels.
+                player -> {});
     }
 
     @GameTestGenerator

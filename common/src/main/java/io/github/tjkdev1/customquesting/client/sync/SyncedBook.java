@@ -1,0 +1,114 @@
+package io.github.tjkdev1.customquesting.client.sync;
+
+import io.github.tjkdev1.customquesting.CustomQuesting;
+import io.github.tjkdev1.customquesting.network.ChapterManifest;
+import io.github.tjkdev1.customquesting.network.ChapterRequest;
+import io.github.tjkdev1.customquesting.network.PublicChapter;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.function.Consumer;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ServerData;
+import net.minecraft.client.server.IntegratedServer;
+import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.storage.LevelResource;
+import org.jspecify.annotations.Nullable;
+
+// The book as the server last described it, with the chapters' public parts read from the cache or asked for. See
+// docs/DESIGN.md#sync.
+public final class SyncedBook {
+    private static @Nullable SyncedBook current;
+
+    private final ChapterManifest manifest;
+    private final Map<ResourceLocation, Long> hashes = new HashMap<>();
+    private final ChapterCache cache;
+    private final Consumer<ChapterRequest> send;
+
+    SyncedBook(ChapterManifest manifest, ChapterCache cache, Consumer<ChapterRequest> send) {
+        this.manifest = manifest;
+        this.cache = cache;
+        this.send = send;
+        for (ChapterManifest.Entry chapter : manifest.chapters()) {
+            hashes.put(chapter.id(), chapter.hash());
+        }
+    }
+
+    // Empty until the server's first manifest, which it sends on join.
+    public static Optional<SyncedBook> current() {
+        return Optional.ofNullable(current);
+    }
+
+    // Each loader calls it on the client thread with the payloads BookSync registers.
+    public static void handle(CustomPacketPayload payload) {
+        switch (payload) {
+            case ChapterManifest manifest -> {
+                Minecraft minecraft = Minecraft.getInstance();
+                ChapterCache cache = new ChapterCache(
+                        minecraft
+                                .gameDirectory
+                                .toPath()
+                                .resolve(CustomQuesting.MOD_ID)
+                                .resolve("cache"),
+                        serverIdentity(minecraft));
+                current = new SyncedBook(
+                        manifest,
+                        cache,
+                        request -> minecraft.getConnection().send(new ServerboundCustomPayloadPacket(request)));
+            }
+            case PublicChapter chapter -> {
+                if (current != null) {
+                    current.receive(chapter);
+                }
+            }
+            default ->
+                throw new IllegalStateException(
+                        "No client handler for payload " + payload.type().id());
+        }
+    }
+
+    // The address the player connected to, or the folder of the world the client hosts. The client picks it, not the
+    // server, so a server can't claim another server's cache and learn from the client's requests what it holds.
+    private static String serverIdentity(Minecraft minecraft) {
+        IntegratedServer local = minecraft.getSingleplayerServer();
+        if (local != null) {
+            return "world "
+                    + local.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();
+        }
+        ServerData server = minecraft.getCurrentServer();
+        if (server == null) {
+            throw new IllegalStateException("A chapter manifest arrived with no server or world open");
+        }
+        return "server " + server.ip.toLowerCase(Locale.ROOT);
+    }
+
+    public ChapterManifest manifest() {
+        return manifest;
+    }
+
+    // The chapter's public part if it's cached. Otherwise asks the server for it and returns empty; open it again once
+    // it arrives.
+    public Optional<String> open(ResourceLocation chapter) {
+        Long hash = hashes.get(chapter);
+        if (hash == null) {
+            throw new IllegalArgumentException("Chapter " + chapter + " isn't in the manifest");
+        }
+        Optional<String> cached = cache.read(hash);
+        if (cached.isEmpty()) {
+            send.accept(new ChapterRequest(chapter));
+        }
+        return cached;
+    }
+
+    // A part that doesn't match the manifest was asked for before a reload changed the chapter, and is dropped.
+    void receive(PublicChapter chapter) {
+        Long expected = hashes.get(chapter.chapter());
+        long hash = PublicChapter.hash(chapter.quests());
+        if (expected != null && expected == hash) {
+            cache.write(hash, chapter.quests());
+        }
+    }
+}

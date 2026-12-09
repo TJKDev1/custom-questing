@@ -1,0 +1,104 @@
+package io.github.tjkdev1.customquesting.client.sync;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import io.github.tjkdev1.customquesting.network.ChapterManifest;
+import io.github.tjkdev1.customquesting.network.ChapterRequest;
+import io.github.tjkdev1.customquesting.network.PublicChapter;
+import io.github.tjkdev1.customquesting.quest.Book;
+import io.github.tjkdev1.customquesting.quest.QuestText;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import net.minecraft.resources.ResourceLocation;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+class SyncedBookTest {
+    private static final ResourceLocation START = ResourceLocation.fromNamespaceAndPath("examplepack", "start");
+    private static final ResourceLocation NETHER = ResourceLocation.fromNamespaceAndPath("examplepack", "nether");
+    private static final String START_QUESTS = "{\"examplepack:start/wood\":{\"title\":\"Punch a Tree\"}}";
+    private static final String NETHER_QUESTS = "{\"examplepack:nether/portal\":{\"title\":\"Light a Portal\"}}";
+
+    @TempDir
+    Path root;
+
+    private final List<ChapterRequest> sent = new ArrayList<>();
+
+    private static ChapterManifest manifest(Map<ResourceLocation, String> chapters) {
+        List<ChapterManifest.Entry> entries = new ArrayList<>();
+        chapters.forEach((id, quests) -> entries.add(new ChapterManifest.Entry(
+                id, new QuestText.Literal(id.getPath()), null, null, 0, PublicChapter.hash(quests))));
+        return new ChapterManifest(Book.DEFAULT, entries, List.of());
+    }
+
+    private SyncedBook book(String server, Map<ResourceLocation, String> chapters) {
+        return new SyncedBook(manifest(chapters), new ChapterCache(root, server), sent::add);
+    }
+
+    @Test
+    void requestsOnlyChaptersWhoseHashIsNotCached() {
+        SyncedBook book = book("server example.org", Map.of(START, START_QUESTS, NETHER, NETHER_QUESTS));
+        book.receive(new PublicChapter(START, START_QUESTS));
+
+        assertEquals(Optional.of(START_QUESTS), book.open(START));
+        assertEquals(Optional.empty(), book.open(NETHER));
+        assertEquals(List.of(new ChapterRequest(NETHER)), sent);
+    }
+
+    @Test
+    void cacheOutlivesTheConnectionButNotTheServer() {
+        book("server example.org", Map.of(START, START_QUESTS)).receive(new PublicChapter(START, START_QUESTS));
+
+        assertEquals(
+                Optional.of(START_QUESTS),
+                book("server example.org", Map.of(START, START_QUESTS)).open(START));
+        assertEquals(List.of(), sent);
+        assertEquals(
+                Optional.empty(),
+                book("server other.org", Map.of(START, START_QUESTS)).open(START));
+        assertEquals(List.of(new ChapterRequest(START)), sent);
+    }
+
+    @Test
+    void partThatDoesNotMatchTheManifestIsDropped() {
+        SyncedBook book = book("server example.org", Map.of(START, START_QUESTS));
+        book.receive(new PublicChapter(START, NETHER_QUESTS));
+        book.receive(new PublicChapter(NETHER, NETHER_QUESTS));
+
+        assertEquals(Optional.empty(), book.open(START));
+        assertEquals(
+                Optional.empty(), new ChapterCache(root, "server example.org").read(PublicChapter.hash(NETHER_QUESTS)));
+    }
+
+    @Test
+    void cachedFileWhoseTextChangedReadsAsMissing() throws IOException {
+        ChapterCache cache = new ChapterCache(root, "server example.org");
+        long hash = PublicChapter.hash(START_QUESTS);
+        cache.write(hash, START_QUESTS);
+        try (var files = Files.walk(root)) {
+            for (Path file : files.filter(Files::isRegularFile).toList()) {
+                Files.writeString(file, START_QUESTS.substring(0, 10));
+            }
+        }
+
+        assertEquals(Optional.empty(), cache.read(hash));
+    }
+
+    @Test
+    void openingAChapterTheManifestLacksIsABug() {
+        SyncedBook book = book("server example.org", Map.of(START, START_QUESTS));
+        assertThrows(IllegalArgumentException.class, () -> book.open(NETHER));
+    }
+
+    @Test
+    void manifestIsTheOneTheServerSent() {
+        ChapterManifest manifest = manifest(Map.of(START, START_QUESTS));
+        assertEquals(manifest, new SyncedBook(manifest, new ChapterCache(root, "s"), sent::add).manifest());
+    }
+}

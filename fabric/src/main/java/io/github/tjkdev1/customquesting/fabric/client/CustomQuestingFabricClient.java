@@ -6,9 +6,12 @@ import io.github.tjkdev1.customquesting.client.UiTestKey;
 import io.github.tjkdev1.customquesting.client.editor.EditorExportCommand;
 import io.github.tjkdev1.customquesting.client.editor.ItemAtlasExport;
 import io.github.tjkdev1.customquesting.client.livesync.EditorCommand;
+import io.github.tjkdev1.customquesting.client.sync.SyncedBook;
 import io.github.tjkdev1.customquesting.client.theme.ThemeLoader;
+import io.github.tjkdev1.customquesting.network.ChapterManifest;
 import io.github.tjkdev1.customquesting.network.ProtocolVersion;
 import io.github.tjkdev1.customquesting.network.QuestCompleted;
+import io.github.tjkdev1.customquesting.network.PublicChapter;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import net.fabricmc.api.ClientModInitializer;
@@ -63,6 +66,10 @@ public final class CustomQuestingFabricClient implements ClientModInitializer {
                 FabricClientCommandSource::sendFeedback,
                 FabricClientCommandSource::sendError));
         ClientTickEvents.END_CLIENT_TICK.register(client -> ItemAtlasExport.tick());
+        ClientPlayNetworking.registerGlobalReceiver(
+                ChapterManifest.TYPE, (payload, context) -> SyncedBook.handle(payload));
+        ClientPlayNetworking.registerGlobalReceiver(
+                PublicChapter.TYPE, (payload, context) -> SyncedBook.handle(payload));
         if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
             KeyBindingHelper.registerKeyBinding(UiTestKey.KEY);
             ClientTickEvents.END_CLIENT_TICK.register(UiTestKey::openScreenOnPress);
