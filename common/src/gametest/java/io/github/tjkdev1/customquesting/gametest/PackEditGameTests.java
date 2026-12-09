@@ -16,13 +16,13 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.StringJoiner;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 import net.minecraft.Util;
 import net.minecraft.commands.Commands;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.gametest.framework.GameTestSequence;
 import net.minecraft.gametest.framework.TestFunction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
@@ -37,6 +37,8 @@ import net.minecraft.util.profiling.InactiveProfiler;
 // A batch of their own would change the order of the batches, and QuestReloadGameTests depends on it.
 public final class PackEditGameTests {
     private static final String BATCH = "customquesting";
+    // An edit's IO thread doesn't need the server thread, so the wait can't deadlock. The limit is for a stuck IO pool.
+    private static final long RESULT_TIMEOUT_SECONDS = 30;
     private static final String CHAPTER = "{\"format\":1,\"title\":\"Edits\"}";
 
     private PackEditGameTests() {}
@@ -78,139 +80,128 @@ public final class PackEditGameTests {
     }
 
     private static void acceptedEditIsWrittenLoggedAndReloaded(GameTestHelper helper, Path configDirectory) {
-        Edits edits = new Edits(helper, configDirectory, "edittest_accepted", true);
-        ResourceLocation chapter = edits.file("chapter/edits.json");
-        ResourceLocation quest = edits.file("quest/edits/first.json");
-        edits.thenAfterLoad(() -> {
-                    edits.send(new FileEdit(chapter, "", CHAPTER));
-                    edits.send(new FileEdit(quest, "", "{ \"title\" : \"First\" }"));
-                })
-                .thenWaitUntil(() -> edits.awaitResults(2))
-                .thenExecute(() -> {
-                    edits.assertOutcome(0, Outcome.ACCEPTED);
-                    edits.assertOutcome(1, Outcome.ACCEPTED);
-                    helper.assertValueEqual(
-                            edits.read("quest/edits/first.json"), "{\n  \"title\": \"First\"\n}\n", "the written file");
-                    helper.assertTrue(
-                            edits.loader
-                                            .index()
-                                            .indexOf(ResourceLocation.fromNamespaceAndPath(
-                                                    edits.namespace, "edits/first"))
-                                    >= 0,
-                            "Expected the quest-only reload to load the new quest");
-                    String log = read(PackEditor.log(helper.getLevel().getServer()));
-                    String line = edits.player.getGameProfile().getName() + " " + edits.player.getUUID() + " " + quest;
-                    helper.assertTrue(log.contains(line + "\n"), "Expected the edit log to have " + line);
-                    String base =
-                            PackEditor.hash(edits.read("chapter/edits.json").getBytes(StandardCharsets.UTF_8));
-                    edits.send(new FileEdit(chapter, base, "{\"format\":1,\"title\":\"Renamed\"}"));
-                })
-                .thenWaitUntil(() -> edits.awaitResults(3))
-                .thenExecute(() -> {
-                    edits.assertOutcome(2, Outcome.ACCEPTED);
-                    helper.assertValueEqual(
-                            edits.read("chapter/edits.json"),
-                            "{\n  \"format\": 1,\n  \"title\": \"Renamed\"\n}\n",
-                            "the rewritten chapter");
-                    edits.close();
-                })
-                .thenSucceed();
+        run(helper, configDirectory, "edittest_accepted", true, edits -> {
+            ResourceLocation chapter = edits.file("chapter/edits.json");
+            ResourceLocation quest = edits.file("quest/edits/first.json");
+            edits.load();
+            edits.send(new FileEdit(chapter, "", CHAPTER));
+            edits.send(new FileEdit(quest, "", "{ \"title\" : \"First\" }"));
+            edits.awaitResults(2);
+            edits.assertOutcome(0, Outcome.ACCEPTED);
+            edits.assertOutcome(1, Outcome.ACCEPTED);
+            helper.assertValueEqual(
+                    edits.read("quest/edits/first.json"), "{\n  \"title\": \"First\"\n}\n", "the written file");
+            helper.assertTrue(
+                    edits.loader.index().indexOf(ResourceLocation.fromNamespaceAndPath(edits.namespace, "edits/first"))
+                            >= 0,
+                    "Expected the quest-only reload to load the new quest");
+            String log = read(PackEditor.log(helper.getLevel().getServer()));
+            String line = edits.player.getGameProfile().getName() + " " + edits.player.getUUID() + " " + quest;
+            helper.assertTrue(log.contains(line + "\n"), "Expected the edit log to have " + line);
+            String base = PackEditor.hash(edits.read("chapter/edits.json").getBytes(StandardCharsets.UTF_8));
+            edits.send(new FileEdit(chapter, base, "{\"format\":1,\"title\":\"Renamed\"}"));
+            edits.awaitResults(3);
+            edits.assertOutcome(2, Outcome.ACCEPTED);
+            helper.assertValueEqual(
+                    edits.read("chapter/edits.json"),
+                    "{\n  \"format\": 1,\n  \"title\": \"Renamed\"\n}\n",
+                    "the rewritten chapter");
+        });
     }
 
     private static void editWithoutPermissionIsRejected(GameTestHelper helper, Path configDirectory) {
-        Edits edits = new Edits(helper, configDirectory, "edittest_permission", false);
-        ResourceLocation chapter = edits.file("chapter/edits.json");
-        edits.thenAfterLoad(() -> {
-                    edits.send(new FileEdit(chapter, "", CHAPTER));
-                    edits.assertOutcome(0, Outcome.NO_PERMISSION);
-                    helper.assertFalse(Files.exists(edits.path("chapter/edits.json")), "the chapter was written");
-                    edits.close();
-                })
-                .thenSucceed();
+        run(helper, configDirectory, "edittest_permission", false, edits -> {
+            ResourceLocation chapter = edits.file("chapter/edits.json");
+            edits.load();
+            edits.send(new FileEdit(chapter, "", CHAPTER));
+            edits.assertOutcome(0, Outcome.NO_PERMISSION);
+            helper.assertFalse(Files.exists(edits.path("chapter/edits.json")), "the chapter was written");
+        });
     }
 
     private static void editsOverRateLimitAreRejected(GameTestHelper helper, Path configDirectory) {
-        Edits edits = new Edits(helper, configDirectory, "edittest_rate", true);
-        ResourceLocation other = edits.file("recipe/iron.json");
-        edits.thenAfterLoad(() -> {
-                    for (int edit = 0; edit <= PackEditor.MAX_EDITS; edit++) {
-                        edits.send(new FileEdit(other, "", "{}"));
-                    }
-                    edits.assertOutcome(PackEditor.MAX_EDITS - 1, Outcome.NOT_A_QUEST_FILE);
-                    edits.assertOutcome(PackEditor.MAX_EDITS, Outcome.RATE_LIMITED);
-                    edits.close();
-                })
-                .thenSucceed();
+        run(helper, configDirectory, "edittest_rate", true, edits -> {
+            ResourceLocation other = edits.file("recipe/iron.json");
+            edits.load();
+            for (int edit = 0; edit <= PackEditor.MAX_EDITS; edit++) {
+                edits.send(new FileEdit(other, "", "{}"));
+            }
+            edits.assertOutcome(PackEditor.MAX_EDITS - 1, Outcome.NOT_A_QUEST_FILE);
+            edits.assertOutcome(PackEditor.MAX_EDITS, Outcome.RATE_LIMITED);
+        });
     }
 
     private static void tooLargeEditIsRejected(GameTestHelper helper, Path configDirectory) {
-        Edits edits = new Edits(helper, configDirectory, "edittest_size", true);
-        ResourceLocation quest = edits.file("quest/edits/long.json");
         // About 60,000 bytes as sent. Canonical form puts each dependency on its own indented line, about 90,000 bytes.
         StringJoiner dependencies = new StringJoiner(",", "{\"title\":\"Long\",\"dependencies\":[", "]}");
         for (int dependency = 0; dependency < 6000; dependency++) {
             dependencies.add("\"e:d" + dependency + "\"");
         }
         String content = dependencies.toString();
-        edits.thenAfterLoad(() -> {
-                    helper.assertTrue(
-                            content.length() < FileEdit.MAX_BYTES, "Expected the sent content to be under the limit");
-                    edits.send(new FileEdit(quest, "", content));
-                    edits.assertOutcome(0, Outcome.TOO_LARGE);
-                    edits.close();
-                })
-                .thenSucceed();
+        run(helper, configDirectory, "edittest_size", true, edits -> {
+            ResourceLocation quest = edits.file("quest/edits/long.json");
+            edits.load();
+            helper.assertTrue(content.length() < FileEdit.MAX_BYTES, "Expected the sent content to be under the limit");
+            edits.send(new FileEdit(quest, "", content));
+            edits.assertOutcome(0, Outcome.TOO_LARGE);
+        });
     }
 
     private static void editOutsideQuestFilesIsRejected(GameTestHelper helper, Path configDirectory) {
-        Edits edits = new Edits(helper, configDirectory, "edittest_path", true);
-        ResourceLocation escaping = edits.file("quest/../../../../../escaped.json");
-        edits.thenAfterLoad(() -> {
-                    edits.send(new FileEdit(escaping, "", CHAPTER));
-                    edits.assertOutcome(0, Outcome.NOT_A_QUEST_FILE);
-                    edits.close();
-                })
-                .thenSucceed();
+        run(helper, configDirectory, "edittest_path", true, edits -> {
+            ResourceLocation escaping = edits.file("quest/../../../../../escaped.json");
+            edits.load();
+            edits.send(new FileEdit(escaping, "", CHAPTER));
+            edits.assertOutcome(0, Outcome.NOT_A_QUEST_FILE);
+        });
     }
 
     private static void invalidEditIsRejectedWithItsDecodeError(GameTestHelper helper, Path configDirectory) {
-        Edits edits = new Edits(helper, configDirectory, "edittest_invalid", true);
-        ResourceLocation quest = edits.file("quest/edits/untitled.json");
-        edits.thenAfterLoad(() -> {
-                    edits.send(new FileEdit(quest, "", "{}"));
-                    edits.assertOutcome(0, Outcome.INVALID);
-                    Component message = edits.results.getFirst().message();
-                    if (!(message.getContents() instanceof TranslatableContents outer)
-                            || !(outer.getArgs()[1] instanceof Component reason)
-                            || !(reason.getContents() instanceof TranslatableContents inner)) {
-                        throw new GameTestAssertException("Expected a translated decode error, got " + message);
-                    }
-                    helper.assertValueEqual(inner.getKey(), "customquesting.error.missing_field", "the decode error");
-                    helper.assertFalse(Files.exists(edits.path("quest/edits/untitled.json")), "the quest was written");
-                    edits.close();
-                })
-                .thenSucceed();
+        run(helper, configDirectory, "edittest_invalid", true, edits -> {
+            ResourceLocation quest = edits.file("quest/edits/untitled.json");
+            edits.load();
+            edits.send(new FileEdit(quest, "", "{}"));
+            edits.assertOutcome(0, Outcome.INVALID);
+            Component message = edits.results.getFirst().message();
+            if (!(message.getContents() instanceof TranslatableContents outer)
+                    || !(outer.getArgs()[1] instanceof Component reason)
+                    || !(reason.getContents() instanceof TranslatableContents inner)) {
+                throw new GameTestAssertException("Expected a translated decode error, got " + message);
+            }
+            helper.assertValueEqual(inner.getKey(), "customquesting.error.missing_field", "the decode error");
+            helper.assertFalse(Files.exists(edits.path("quest/edits/untitled.json")), "the quest was written");
+        });
     }
 
     private static void staleEditIsRejectedWithTheCurrentFile(GameTestHelper helper, Path configDirectory) {
-        Edits edits = new Edits(helper, configDirectory, "edittest_stale", true);
-        String current = "{\"format\":1,\"title\":\"Changed on disk\"}";
-        edits.write("chapter/edits.json", current);
-        ResourceLocation chapter = edits.file("chapter/edits.json");
-        String base = PackEditor.hash(CHAPTER.getBytes(StandardCharsets.UTF_8));
-        edits.thenAfterLoad(() -> edits.send(new FileEdit(chapter, base, CHAPTER)))
-                .thenWaitUntil(() -> edits.awaitResults(1))
-                .thenExecute(() -> {
-                    edits.assertOutcome(0, Outcome.STALE);
-                    helper.assertValueEqual(edits.results.getFirst().current(), current, "the current file");
-                    helper.assertValueEqual(edits.read("chapter/edits.json"), current, "the file on disk");
-                    edits.close();
-                })
-                .thenSucceed();
+        run(helper, configDirectory, "edittest_stale", true, edits -> {
+            String current = "{\"format\":1,\"title\":\"Changed on disk\"}";
+            edits.write("chapter/edits.json", current);
+            ResourceLocation chapter = edits.file("chapter/edits.json");
+            String base = PackEditor.hash(CHAPTER.getBytes(StandardCharsets.UTF_8));
+            edits.load();
+            edits.send(new FileEdit(chapter, base, CHAPTER));
+            edits.awaitResults(1);
+            edits.assertOutcome(0, Outcome.STALE);
+            helper.assertValueEqual(edits.results.getFirst().current(), current, "the current file");
+            helper.assertValueEqual(edits.read("chapter/edits.json"), current, "the file on disk");
+        });
+    }
+
+    // Runs the test as one step on the server thread. A failed test still deletes its namespace: its chapter has no
+    // book field, so a later full reload would put it in the canonical pack's book.
+    private static void run(
+            GameTestHelper helper, Path configDirectory, String namespace, boolean permitted, Consumer<Edits> body) {
+        Edits edits = new Edits(helper, configDirectory, namespace, permitted);
+        try {
+            body.accept(edits);
+        } finally {
+            edits.close();
+        }
+        helper.succeed();
     }
 
     // A loader, an editor whose replies are kept, and a player who joined, with or without the edit permission.
-    // Steps of a GameTest sequence run one after another on the server thread.
     private static final class Edits {
         private final GameTestHelper helper;
         private final String namespace;
@@ -219,7 +210,6 @@ public final class PackEditGameTests {
         private final PackEditor editor;
         private final ServerPlayer player;
         private final List<FileEditResult> results = new ArrayList<>();
-        private CompletableFuture<Void> load = CompletableFuture.completedFuture(null);
 
         private Edits(GameTestHelper helper, Path configDirectory, String namespace, boolean permitted) {
             this.helper = helper;
@@ -239,33 +229,32 @@ public final class PackEditGameTests {
 
         // The quest-only reload looks files up in the packs of the loader's last data pack load. Every edit here
         // creates its files after that load, so the reload finds them without the server's resources reloading.
-        private GameTestSequence thenAfterLoad(Runnable step) {
+        private void load() {
             MinecraftServer server = helper.getLevel().getServer();
-            load = loader.listener(server.registryAccess())
-                    .reload(
-                            CompletableFuture::completedFuture,
-                            server.getResourceManager(),
-                            InactiveProfiler.INSTANCE,
-                            InactiveProfiler.INSTANCE,
-                            Util.backgroundExecutor(),
-                            server);
-            return helper.startSequence()
-                    .thenWaitUntil(() -> {
-                        if (!load.isDone()) {
-                            throw new GameTestAssertException("Waiting for the load");
-                        }
-                        load.join();
-                    })
-                    .thenExecute(step);
+            TestReloads.waitFor(
+                    server,
+                    loader.listener(server.registryAccess())
+                            .reload(
+                                    CompletableFuture::completedFuture,
+                                    server.getResourceManager(),
+                                    InactiveProfiler.INSTANCE,
+                                    InactiveProfiler.INSTANCE,
+                                    Util.backgroundExecutor(),
+                                    server));
         }
 
         private void send(FileEdit edit) {
             editor.edit(edit, player);
         }
 
+        // An accepted or stale edit replies from a server task once its IO thread has checked the file. Blocks the
+        // server thread and runs server tasks meanwhile, as TestReloads.waitFor does.
         private void awaitResults(int count) {
+            long deadline = Util.getNanos() + TimeUnit.SECONDS.toNanos(RESULT_TIMEOUT_SECONDS);
+            helper.getLevel().getServer().managedBlock(() -> results.size() >= count || Util.getNanos() > deadline);
             if (results.size() < count) {
-                throw new GameTestAssertException("Waiting for " + count + " edit results");
+                throw new GameTestAssertException("Expected " + count + " edit results within " + RESULT_TIMEOUT_SECONDS
+                        + " s, got " + results.size());
             }
         }
 
