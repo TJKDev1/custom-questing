@@ -123,8 +123,8 @@ public record Quest(
 
     // Vec2 has no equals(Object), so it can't serve as a record field or a codec default.
     public record Position(double x, double y) {
-        static final Position ORIGIN = new Position(0, 0);
-        static final Codec<Position> CODEC = Codec.DOUBLE
+        public static final Position ORIGIN = new Position(0, 0);
+        public static final Codec<Position> CODEC = Codec.DOUBLE
                 .listOf()
                 .comapFlatMap(
                         xy -> xy.size() == 2

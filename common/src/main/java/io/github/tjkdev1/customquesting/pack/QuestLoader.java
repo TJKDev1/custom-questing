@@ -66,6 +66,10 @@ import org.slf4j.LoggerFactory;
 // data pack registry entries. See docs/DESIGN.md#reloading and docs/FORMAT.md#bad-data.
 public final class QuestLoader {
     private static final Logger LOGGER = LoggerFactory.getLogger(QuestLoader.class);
+    // A missing position is the quest's default; a broken one leaves the error node without a position.
+    private static final Codec<Quest.Position> POSITION = Quest.Position.CODEC
+            .optionalFieldOf("position", Quest.Position.ORIGIN)
+            .codec();
     private static final String DIRECTORY = CustomQuesting.MOD_ID;
     private static final String EXTENSION = ".json";
     // Some file systems store modification times in whole seconds, FAT in steps of 2 s.
@@ -246,6 +250,7 @@ public final class QuestLoader {
         Map<ResourceLocation, Chapter> chapters = new HashMap<>(previous.chapters());
         Map<ResourceLocation, Quest> quests = new HashMap<>(previous.quests());
         Map<ResourceLocation, DecodeError> errors = new HashMap<>(previous.errors());
+        Map<ResourceLocation, Quest.Position> positions = new HashMap<>(previous.positions());
         Set<ResourceLocation> decodedFiles = new HashSet<>();
         Set<ResourceLocation> changedChapters = new HashSet<>();
         Set<ResourceLocation> questFiles = new HashSet<>();
@@ -298,6 +303,7 @@ public final class QuestLoader {
             ResourceLocation id = Kind.QUEST.id(file);
             quests.remove(id);
             errors.remove(file);
+            positions.remove(file);
             decodedFiles.add(file);
             changedChapters.add(QuestIndex.chapterOf(id));
         }
@@ -315,10 +321,20 @@ public final class QuestLoader {
             ResourceLocation file = result.getKey();
             result.getValue()
                     .ifLeft(quest -> quests.put(Kind.QUEST.id(file), quest))
-                    .ifRight(error -> errors.put(file, error));
+                    .ifRight(error -> {
+                        errors.put(file, error);
+                        read(file, POSITION, lookup, unread)
+                                .flatMap(position -> position.left())
+                                .ifPresent(position -> positions.put(file, position));
+                    });
         }
         return new Update(
-                new Decoded(Map.copyOf(books), Map.copyOf(chapters), Map.copyOf(quests), Map.copyOf(errors)),
+                new Decoded(
+                        Map.copyOf(books),
+                        Map.copyOf(chapters),
+                        Map.copyOf(quests),
+                        Map.copyOf(errors),
+                        Map.copyOf(positions)),
                 decodedFiles,
                 Set.copyOf(changedChapters),
                 Set.copyOf(unread));
@@ -363,7 +379,8 @@ public final class QuestLoader {
         List<QuestIndex.Skipped> skipped = new ArrayList<>();
         decoded.errors().forEach((file, error) -> {
             if (Kind.of(file) == Kind.QUEST) {
-                skipped.add(new QuestIndex.Skipped(Kind.QUEST.id(file), null, error));
+                skipped.add(new QuestIndex.Skipped(
+                        Kind.QUEST.id(file), decoded.positions().get(file), error));
             }
         });
         return new QuestIndex(withDefault(decoded.books()), decoded.chapters(), decoded.quests(), skipped);
@@ -596,13 +613,15 @@ public final class QuestLoader {
         }
     }
 
-    // Every decoded file by id, and every file that failed to decode by file id.
+    // Every decoded file by id, and every file that failed to decode by file id. positions has the position of each
+    // quest file that failed, if its position field decodes, so operators see its error node there.
     record Decoded(
             Map<ResourceLocation, Book> books,
             Map<ResourceLocation, Chapter> chapters,
             Map<ResourceLocation, Quest> quests,
-            Map<ResourceLocation, DecodeError> errors) {
-        static final Decoded EMPTY = new Decoded(Map.of(), Map.of(), Map.of(), Map.of());
+            Map<ResourceLocation, DecodeError> errors,
+            Map<ResourceLocation, Quest.Position> positions) {
+        static final Decoded EMPTY = new Decoded(Map.of(), Map.of(), Map.of(), Map.of(), Map.of());
     }
 
     // files are the file ids decoded or removed; chapters are those whose files changed, and every chapter if a book

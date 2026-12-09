@@ -175,6 +175,34 @@ class QuestLoaderTest {
     }
 
     @Test
+    void skippedQuestKeepsItsPositionForTheErrorNode() throws IOException {
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        Path placed = write(folder, "examplepack/customquesting/quest/start/placed.json", "{\"position\":[3,4]}");
+        write(folder, "examplepack/customquesting/quest/start/unplaced.json", "{}");
+        write(folder, "examplepack/customquesting/quest/start/misplaced.json", "{\"position\":[3]}");
+        load(loader);
+
+        Map<ResourceLocation, Optional<Quest.Position>> positions = new HashMap<>();
+        for (QuestIndex.Skipped skipped : loader.index().skipped(id("examplepack", "start"))) {
+            positions.put(skipped.quest(), Optional.ofNullable(skipped.position()));
+        }
+        assertEquals(
+                Map.of(
+                        id("examplepack", "start/placed"), Optional.of(new Quest.Position(3, 4)),
+                        id("examplepack", "start/unplaced"), Optional.of(Quest.Position.ORIGIN),
+                        id("examplepack", "start/misplaced"), Optional.empty()),
+                positions);
+
+        modify(placed, "{\"title\":\"Placed\"}");
+        loader.reloadChanged();
+        assertEquals(
+                Set.of(id("examplepack", "start/unplaced"), id("examplepack", "start/misplaced")),
+                Set.copyOf(loader.index().skipped(id("examplepack", "start")).stream()
+                        .map(QuestIndex.Skipped::quest)
+                        .toList()));
+    }
+
+    @Test
     void reloadDecodesQuestsAgainWhenTheirBooksExperimentalFlagChanges() throws IOException {
         Path book = write(folder, "examplepack/customquesting/book/main.json", "{\"format\":1}");
         write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
