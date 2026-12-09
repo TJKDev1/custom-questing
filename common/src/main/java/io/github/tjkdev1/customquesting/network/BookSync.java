@@ -2,6 +2,7 @@ package io.github.tjkdev1.customquesting.network;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
+import io.github.tjkdev1.customquesting.HotPath;
 import io.github.tjkdev1.customquesting.platform.Platform;
 import io.github.tjkdev1.customquesting.quest.Book;
 import io.github.tjkdev1.customquesting.quest.Chapter;
@@ -10,12 +11,13 @@ import io.github.tjkdev1.customquesting.quest.Quest;
 import io.github.tjkdev1.customquesting.quest.QuestIndex;
 import io.github.tjkdev1.customquesting.quest.Visibility;
 import it.unimi.dsi.fastutil.ints.IntList;
+import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 import java.util.function.Supplier;
 import net.minecraft.commands.Commands;
 import net.minecraft.resources.ResourceLocation;
@@ -36,6 +38,12 @@ public final class BookSync {
     private final ChapterManifest manifest;
     private final ChapterManifest operatorManifest;
     private final Map<ResourceLocation, Part> parts;
+    // Each chapter's position in the manifest, and its public part at that position.
+    private final Object2IntOpenHashMap<ResourceLocation> positions = new Object2IntOpenHashMap<>();
+    private final PublicChapter[] payloads;
+    // By player, the chapters sent since their last manifest. The client asks for a chapter once per manifest, so the
+    // server answers once, and a client can't make it send the same part again and again. Used on the server thread.
+    private final Map<UUID, boolean[]> sent = new HashMap<>();
 
     private BookSync(
             Book book,
@@ -45,6 +53,17 @@ public final class BookSync {
         this.manifest = new ChapterManifest(book, chapters, List.of());
         this.operatorManifest = new ChapterManifest(book, chapters, problems);
         this.parts = parts;
+        this.payloads = new PublicChapter[chapters.size()];
+        positions.defaultReturnValue(-1);
+        for (int i = 0; i < chapters.size(); i++) {
+            ResourceLocation id = chapters.get(i).id();
+            Part part = parts.get(id);
+            if (part == null) {
+                throw new IllegalStateException("Chapter " + id + " is in the manifest without a public part");
+            }
+            positions.put(id, i);
+            payloads[i] = part.payload();
+        }
     }
 
     // Encodes the public parts of the changed chapters and takes the others from previous. A chapter's public part
@@ -132,11 +151,12 @@ public final class BookSync {
     public static void register(Supplier<BookSync> current) {
         Platform.CURRENT.registerClientBound(ChapterManifest.TYPE, ChapterManifest.STREAM_CODEC);
         Platform.CURRENT.registerClientBound(PublicChapter.TYPE, PublicChapter.STREAM_CODEC);
-        ServerBoundPayloads.register(
-                ChapterRequest.TYPE,
-                ChapterRequest.STREAM_CODEC,
-                (request, player) ->
-                        current.get().answer(request).ifPresent(part -> Platform.CURRENT.send(player, part)));
+        ServerBoundPayloads.register(ChapterRequest.TYPE, ChapterRequest.STREAM_CODEC, (request, player) -> {
+            PublicChapter part = current.get().answer(player.getUUID(), request.chapter());
+            if (part != null) {
+                Platform.CURRENT.send(player, part);
+            }
+        });
     }
 
     public ChapterManifest manifest(boolean operator) {
@@ -144,7 +164,13 @@ public final class BookSync {
     }
 
     public void sendManifest(ServerPlayer player) {
-        Platform.CURRENT.send(player, manifest(player.hasPermissions(Commands.LEVEL_GAMEMASTERS)));
+        Platform.CURRENT.send(player, manifestFor(player.getUUID(), player.hasPermissions(Commands.LEVEL_GAMEMASTERS)));
+    }
+
+    // The manifest to send the player, who may then ask for each chapter once.
+    ChapterManifest manifestFor(UUID player, boolean operator) {
+        sent.put(player, new boolean[payloads.length]);
+        return manifest(operator);
     }
 
     public void sendManifests(MinecraftServer server) {
@@ -153,11 +179,26 @@ public final class BookSync {
         }
     }
 
-    // Empty for a chapter the book doesn't have, such as one a reload removed after the client asked. Every team
-    // sees every chapter until chapter unlock conditions arrive.
+    // The part to send for a player's request. Null for a chapter the book doesn't have, such as one a reload removed
+    // after the client asked, for a player who hasn't been sent this manifest, and for a chapter the player was already
+    // sent since their last manifest. Every team sees every chapter until chapter unlock conditions arrive.
     // TODO(#227): refuse a chapter whose unlock condition the player's team hasn't met.
-    public Optional<PublicChapter> answer(ChapterRequest request) {
-        return Optional.ofNullable(parts.get(request.chapter())).map(Part::payload);
+    @HotPath
+    @Nullable
+    PublicChapter answer(UUID player, ResourceLocation chapter) {
+        int position = positions.getInt(chapter);
+        boolean[] answered = sent.get(player);
+        if (position < 0 || answered == null || answered[position]) {
+            return null;
+        }
+        answered[position] = true;
+        return payloads[position];
+    }
+
+    @Nullable
+    PublicChapter part(ResourceLocation chapter) {
+        Part part = parts.get(chapter);
+        return part == null ? null : part.payload();
     }
 
     private record Part(

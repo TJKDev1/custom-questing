@@ -2,6 +2,7 @@ package io.github.tjkdev1.customquesting.network;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -20,12 +21,15 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
+import java.util.UUID;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 
 class BookSyncTest {
+    private static final UUID PLAYER = UUID.randomUUID();
     private static final Codec<Quest> QUEST = Quest.codec(new TypeRegistry<>(), new TypeRegistry<>(), false);
     private static final ResourceLocation BOOK = id("main");
     private static final String[] ICONS = {
@@ -63,7 +67,7 @@ class BookSyncTest {
     }
 
     private static String part(BookSync sync, String chapter) {
-        return sync.answer(new ChapterRequest(id(chapter))).orElseThrow().quests();
+        return Objects.requireNonNull(sync.part(id(chapter))).quests();
     }
 
     private static Map<ResourceLocation, Long> hashes(BookSync sync) {
@@ -158,9 +162,7 @@ class BookSyncTest {
         quest("start/wood", ", \"subtitle\": \"Punch a tree\"");
         BookSync after = build(before, Set.of(id("start")));
 
-        assertSame(
-                before.answer(new ChapterRequest(id("nether"))).orElseThrow(),
-                after.answer(new ChapterRequest(id("nether"))).orElseThrow());
+        assertSame(Objects.requireNonNull(before.part(id("nether"))), Objects.requireNonNull(after.part(id("nether"))));
         assertEquals(hashes(before).get(id("nether")), hashes(after).get(id("nether")));
         assertNotEquals(hashes(before).get(id("start")), hashes(after).get(id("start")));
         assertTrue(part(after, "start").contains("Punch a tree"));
@@ -264,8 +266,7 @@ class BookSyncTest {
         assertEquals(DecodeError.Reason.CHAPTER_TOO_LARGE, problem.error().reason());
         assertTrue(Integer.parseInt(problem.error().value()) > PublicChapter.MAX_LENGTH);
         var buffer = new FriendlyByteBuf(Unpooled.buffer());
-        PublicChapter.STREAM_CODEC.encode(
-                buffer, sync.answer(new ChapterRequest(id("start"))).orElseThrow());
+        PublicChapter.STREAM_CODEC.encode(buffer, Objects.requireNonNull(sync.part(id("start"))));
     }
 
     @Test
@@ -287,6 +288,23 @@ class BookSyncTest {
     @Test
     void requestForAChapterTheBookLacksGetsNoAnswer() {
         chapter("start", "");
-        assertTrue(build().answer(new ChapterRequest(id("removed"))).isEmpty());
+        BookSync sync = build();
+        sync.manifestFor(PLAYER, false);
+        assertNull(sync.answer(PLAYER, id("removed")));
+    }
+
+    @Test
+    void eachChapterIsSentOncePerManifest() {
+        chapter("start", "");
+        BookSync sync = build();
+        PublicChapter start = sync.part(id("start"));
+
+        assertNull(sync.answer(PLAYER, id("start")));
+        sync.manifestFor(PLAYER, false);
+        assertSame(start, sync.answer(PLAYER, id("start")));
+        assertNull(sync.answer(PLAYER, id("start")));
+        assertNull(sync.answer(UUID.randomUUID(), id("start")));
+        sync.manifestFor(PLAYER, true);
+        assertSame(start, sync.answer(PLAYER, id("start")));
     }
 }

@@ -163,7 +163,7 @@ Target: a book of 10,000 quests in 200 chapters plays and edits without visible 
 
 ### Sync
 
-On join, the server sends a manifest: the chapter list with a content hash per chapter. The client asks for a chapter when the player opens it.
+On join, the server sends a manifest: the chapter list with a content hash per chapter. The client asks for a chapter when the player opens it. The server answers a player once per chapter for each manifest it sends them, so a client can't make it send the same chapter again and again.
 
 A chapter is sent in two parts:
 
