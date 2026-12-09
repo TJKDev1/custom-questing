@@ -144,6 +144,7 @@ Reward claims are recorded per player, not per team, so a claim follows the play
 | The team mod is removed | On their next login, each player gets a team of one with a copy of their last team's progress. `ProgressStore` keeps each player's last team for this |
 | A fake player acts (deployers, auto-crafters) | Ignored, unless the task sets `"automation": true` |
 | A spectator acts | Ignored |
+| An admin resets a quest | The team loses its task counts and completion of the quest. Each current member loses their claims of its rewards, so completing it again gives them again: admins reset a quest to let a team redo it. Former members keep their claims |
 
 When a pack updates its book, progress follows: `previous_ids` carries renames and moves, progress for removed quests is kept but unused, and a task whose definition changed keeps its count only if its type and filter are unchanged. A task's target, `count` or the `amount`, `levels` or `value` of fluid, energy, xp and stat tasks, isn't part of its filter. Progress migrates the first time the server uses it with a newly loaded book, because the progress store loads with the overworld, after the first data pack load. Completing a quest drops its task counts, so a team keeps counts only for quests it hasn't completed.
 

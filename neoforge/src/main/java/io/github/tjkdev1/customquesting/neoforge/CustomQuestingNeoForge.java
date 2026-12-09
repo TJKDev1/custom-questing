@@ -1,6 +1,7 @@
 package io.github.tjkdev1.customquesting.neoforge;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
+import io.github.tjkdev1.customquesting.admin.QuestAdminCommand;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.pack.QuestPackSource;
 import io.github.tjkdev1.customquesting.pack.QuestReloadCommand;
@@ -40,8 +41,10 @@ public final class CustomQuestingNeoForge {
             }
         });
         NeoForge.EVENT_BUS.addListener(AddReloadListenerEvent.class, event -> event.addListener(QUEST_LOADER));
-        NeoForge.EVENT_BUS.addListener(
-                RegisterCommandsEvent.class, event -> QuestReloadCommand.register(event.getDispatcher(), QUEST_LOADER));
+        NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, event -> {
+            QuestReloadCommand.register(event.getDispatcher(), QUEST_LOADER);
+            QuestAdminCommand.register(event.getDispatcher(), QUEST_LOADER::index);
+        });
         NeoForge.EVENT_BUS.addListener(PermissionGatherEvent.Nodes.class, NeoForgePlatform::registerNodes);
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedInEvent.class, event -> {
             if (event.getEntity() instanceof ServerPlayer player) {

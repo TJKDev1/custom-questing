@@ -2,6 +2,7 @@ package io.github.tjkdev1.customquesting.team;
 
 import io.github.tjkdev1.customquesting.progress.ProgressStore;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.server.MinecraftServer;
 
@@ -25,6 +26,10 @@ public final class TeamChanges {
 
     public static void useProvider(TeamProvider teams) {
         provider = teams;
+    }
+
+    public Set<UUID> members(UUID team) {
+        return teams.members(team);
     }
 
     public void joined(UUID player, UUID team) {
