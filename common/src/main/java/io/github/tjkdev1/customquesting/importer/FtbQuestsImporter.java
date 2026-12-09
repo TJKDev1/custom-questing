@@ -40,7 +40,7 @@ import org.jspecify.annotations.Nullable;
 // Converts the chapters and quests of an FTB Quests book to our files, and lists everything it couldn't convert
 // exactly. Field meanings follow dev.ftb.mods.ftbquests.quest.BaseQuestFile, Chapter and Quest. See
 // docs/COMPAT.md#importers.
-public final class FtbQuestsImporter {
+final class FtbQuestsImporter {
     static final String NAMESPACE = "ftbquests";
 
     private static final String DEFAULT_LOCALE = "en_us";
@@ -99,21 +99,18 @@ public final class FtbQuestsImporter {
         this.registries = registries;
     }
 
-    public record Result(int chapters, int quests, List<String> report) {}
+    record Result(int chapters, int quests, List<String> report) {}
 
     private record FtbChapter(String file, CompoundTag nbt, int group) {}
 
-    // source is FTB Quests' folder, config/ftbquests/quests. Writes into data/ftbquests/customquesting/ under pack,
-    // which must not exist yet, so an import never overwrites files.
-    public static Result run(Path source, Path pack, HolderLookup.Provider registries) {
-        Path target = pack.resolve("data").resolve(NAMESPACE).resolve(CustomQuesting.MOD_ID);
-        if (!Files.isDirectory(source.resolve("chapters"))) {
-            throw new IllegalArgumentException(source + " has no chapters folder");
-        }
-        if (Files.exists(target)) {
-            throw new IllegalArgumentException(target + " already exists. Move it away to import again");
-        }
-        return new FtbQuestsImporter(source, registries).convert(target);
+    static Path target(Path pack) {
+        return pack.resolve("data").resolve(NAMESPACE).resolve(CustomQuesting.MOD_ID);
+    }
+
+    // source is FTB Quests' folder, config/ftbquests/quests, and has a chapters folder. Writes into target(pack), which
+    // must not exist yet, so an import never overwrites files.
+    static Result run(Path source, Path pack, HolderLookup.Provider registries) {
+        return new FtbQuestsImporter(source, registries).convert(target(pack));
     }
 
     private Result convert(Path target) {
@@ -324,11 +321,15 @@ public final class FtbQuestsImporter {
             }
         }
         Set<ResourceLocation> quests = new LinkedHashSet<>();
+        // FTB Quests drops a dependency that names nothing, but keeps one on a chapter.
+        int ftbDependencies = 0;
         for (long id : ids) {
             ResourceLocation quest = questIds.get(id);
             if (quest != null) {
                 quests.add(quest);
+                ftbDependencies++;
             } else if (chapterIds.contains(id)) {
+                ftbDependencies++;
                 problems.add("dependency on chapter " + code(id) + " not converted");
             } else {
                 problems.add("dependency " + code(id) + " names no quest and was dropped");
@@ -340,9 +341,12 @@ public final class FtbQuestsImporter {
             problems.add("dependency_requirement " + requirement + " became completed");
         }
         int min = nbt.getInt("min_required_dependencies");
-        if (min > list.size()) {
-            problems.add("min_required_dependencies " + min + " is more than the " + list.size()
+        if (min > ftbDependencies) {
+            problems.add("min_required_dependencies " + min + " is more than the " + ftbDependencies
                     + " dependencies, so FTB Quests never unlocks it; it now needs all of them");
+        } else if (min > list.size()) {
+            problems.add("min_required_dependencies " + min + " counted dependencies that weren't converted;"
+                    + " it now needs all of them");
         }
         if (min > 0 && min < list.size()) {
             return new Dependencies.CountOf(min, list);

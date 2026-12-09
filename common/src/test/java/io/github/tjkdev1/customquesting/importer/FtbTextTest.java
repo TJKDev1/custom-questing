@@ -47,6 +47,21 @@ class FtbTextTest {
     }
 
     @Test
+    void emphasisThatChangesWithNoSpaceBetweenKeepsOnlyTheFirstRun() {
+        String markup = markup("&lBold&oBoth&r and &oit&lboth");
+
+        assertEquals("**Bold**Both and *it*both", markup);
+        assertEquals(
+                List.of(new Block.Paragraph(List.of(
+                        new Run.Text("Bold", true, false),
+                        new Run.Text("Both and ", false, false),
+                        new Run.Text("it", false, true),
+                        new Run.Text("both", false, false)))),
+                Markup.parse(markup));
+        assertEquals(Set.of("bold or italic that changes with no space between dropped"), problems);
+    }
+
+    @Test
     void markupCharactersInTextAreEscaped() {
         assertEquals("2\\*2 \\<b> a\\\\\\\\b", markup("2*2 <b> a\\\\b"));
     }

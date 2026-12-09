@@ -35,16 +35,19 @@ final class FtbText {
         var out = new StringJoiner("\n");
         for (String line : lines) {
             var markup = new StringBuilder();
+            boolean afterStars = false;
             for (Piece piece : merge(pieces(line, registries, problems))) {
-                switch (piece) {
-                    case Piece.Image image ->
+                afterStars = switch (piece) {
+                    case Piece.Image image -> {
                         markup.append("<image:")
                                 .append(image.path())
                                 .append(" width=")
                                 .append(image.width())
                                 .append('>');
-                    case Piece.Text text -> appendEmphasized(markup, text);
-                }
+                        yield false;
+                    }
+                    case Piece.Text text -> appendEmphasized(markup, text, afterStars, problems);
+                };
             }
             out.add(markup);
         }
@@ -89,8 +92,7 @@ final class FtbText {
                     return List.of(new Piece.Text(component.getString(), false, false));
                 }
             } catch (RuntimeException notJson) {
-                // FTB Quests shows an error for the line. Read as legacy markup, it keeps its words.
-                problems.accept("line isn't valid JSON text: " + trimmed);
+                // A whole-line {translation.key} lands here too. Read as legacy markup, either keeps its words.
             }
         }
         return legacy(unescape(line), false, false, problems);
@@ -216,8 +218,11 @@ final class FtbText {
     }
 
     // Stars open only before a character other than whitespace and close only after one, so the whitespace at either
-    // end of a run goes outside them.
-    private static void appendEmphasized(StringBuilder out, Piece.Text text) {
+    // end of a run goes outside them. Stars that close one run and open the next with nothing between make a run of
+    // 4 or more, or one that closes and opens at once, which the markup shows as written; so the second run loses its
+    // emphasis instead. Returns whether out now ends with closing stars.
+    private static boolean appendEmphasized(
+            StringBuilder out, Piece.Text text, boolean afterStars, Consumer<String> problems) {
         String value = text.text();
         String stars = text.bold() ? (text.italic() ? "***" : "**") : (text.italic() ? "*" : "");
         int start = 0;
@@ -228,15 +233,20 @@ final class FtbText {
         while (end > start && Character.isWhitespace(value.charAt(end - 1))) {
             end--;
         }
+        if (!stars.isEmpty() && afterStars && start == 0 && end > 0) {
+            problems.accept("bold or italic that changes with no space between dropped");
+            stars = "";
+        }
         if (stars.isEmpty() || start == end) {
             appendEscaped(out, value);
-            return;
+            return false;
         }
         appendEscaped(out, value.substring(0, start));
         out.append(stars);
         appendEscaped(out, value.substring(start, end));
         out.append(stars);
         appendEscaped(out, value.substring(end));
+        return end == value.length();
     }
 
     private static void appendEscaped(StringBuilder out, String text) {

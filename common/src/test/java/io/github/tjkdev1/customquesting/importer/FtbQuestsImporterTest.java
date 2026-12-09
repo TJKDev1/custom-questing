@@ -2,7 +2,6 @@ package io.github.tjkdev1.customquesting.importer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.google.gson.JsonParser;
 import com.mojang.serialization.Codec;
@@ -173,10 +172,5 @@ class FtbQuestsImporterTest {
                         "chapters/mining.snbt, quest 3000000000000002 (ftbquests:mining/diamonds):"
                                 + " description: & codes other than &l, &o and &r dropped"),
                 result.report());
-    }
-
-    @Test
-    void importRefusesToOverwriteAnEarlierImport() {
-        assertThrows(IllegalArgumentException.class, this::importFixture);
     }
 }
