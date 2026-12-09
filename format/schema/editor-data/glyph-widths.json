@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Custom Questing editor data: glyph widths",
+  "description": "editor-data/glyph-widths.json, written by /customquesting-editor export: the advance of every code point in the minecraft:default font. Ranges are in order and don't overlap; neighbouring code points with the same advances share a range.",
+  "type": "object",
+  "properties": {
+    "ranges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "first": { "type": "integer", "minimum": 0, "maximum": 1114111 },
+          "last": { "type": "integer", "minimum": 0, "maximum": 1114111 },
+          "advance": { "type": "number" },
+          "bold_advance": { "type": "number" }
+        },
+        "required": ["first", "last", "advance", "bold_advance"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["ranges"],
+  "additionalProperties": false
+}

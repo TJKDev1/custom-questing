@@ -4,6 +4,8 @@
   "customquesting.command.reload.success": "Reloaded config/customquesting/pack in %2$s ms: %1$s chapters changed.",
   "customquesting.command.reload.success.one": "Reloaded config/customquesting/pack in %2$s ms: %1$s chapter changed.",
   "customquesting.command.editor.success": "Wrote %s entries to %s.",
+  "customquesting.command.editor.exported": "Wrote %s registries and %s advancements to %s. Run this again after changing the mod list.",
+  "customquesting.command.editor.exported_remote": "Wrote %s registries and %s advancements to %s. This server doesn't send world generation registries other than biomes, or the advancements you can't see, so those lists are incomplete. Export in singleplayer for full lists.",
   "customquesting.command.editor.read_failed": "Couldn't read %s: %s. Check that the file exists and has glyph_widths and cases.",
   "customquesting.command.editor.write_failed": "Couldn't write %s: %s. Check that the folder exists and isn't read-only.",
   "customquesting.command.editor_server.open": "Editor server listening on ws://127.0.0.1:%s with token %s. Run /customquesting-editor close to stop it.",

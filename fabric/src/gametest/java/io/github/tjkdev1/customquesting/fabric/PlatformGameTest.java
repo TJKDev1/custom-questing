@@ -1,5 +1,6 @@
 package io.github.tjkdev1.customquesting.fabric;
 
+import io.github.tjkdev1.customquesting.gametest.EditorDataGameTests;
 import io.github.tjkdev1.customquesting.gametest.NetworkGameTests;
 import io.github.tjkdev1.customquesting.gametest.PermissionGameTests;
 import io.github.tjkdev1.customquesting.platform.Platform;
@@ -44,5 +45,10 @@ public final class PlatformGameTest implements FabricGameTest {
     @GameTestGenerator
     public static List<TestFunction> permissions() {
         return PermissionGameTests.create(EMPTY_STRUCTURE);
+    }
+
+    @GameTestGenerator
+    public static List<TestFunction> editorData() {
+        return EditorDataGameTests.create(EMPTY_STRUCTURE);
     }
 }

@@ -36,7 +36,7 @@ One web app, delivered three ways:
 
 The editor reads `data/<namespace>/customquesting/` and `editor-data/` and skips the rest of the pack. It checks each book, chapter and quest file against the schema and lists a file that fails with its JSON path and reason, as `format/fixtures/invalid/` gives them: `missing_field` or `wrong_type`. The mod reports `wrong_type` as `invalid_value`; see [Bad data](FORMAT.md#bad-data). Any other schema failure, and a file that isn't JSON, is `invalid_value`, as in the mod. The other files open as usual.
 
-The editor needs item names, icons and tags for whatever mods the pack has. Minecraft's assets can't be redistributed and every pack differs, so the mod exports them. `/customquesting editor export`, a client command, writes `editor-data/` into the pack folder:
+The editor needs item names, icons and tags for whatever mods the pack has. Minecraft's assets can't be redistributed and every pack differs, so the mod exports them. `/customquesting-editor export`, a client command on both loaders, writes `editor-data/` into the pack folder:
 
 - every registered item icon, rendered into a sprite atlas
 - registry ids and translated names
@@ -48,9 +48,29 @@ Run it again after changing the mod list. `editor-data/` is generated and belong
 
 The editor reimplements layout, text wrapping and theme rendering in TypeScript, which can drift from the Java version. Both implementations test against the expected node rectangles and line breaks in `format/fixtures/layout/`.
 
+### Editor data
+
+The export writes two files so far. The icon atlas and the Ponder scene ids come later.
+
+| File | Contents | Schema |
+|---|---|---|
+| `registries.json` | Every registry with its entries, each entry's name in the client's language, and its tags with nested tags expanded. Then every advancement with its title. Triggers are the `minecraft:trigger_type` registry, structures are `minecraft:worldgen/structure` and dimensions are `minecraft:dimension`. | [registries.json](../format/schema/editor-data/registries.json) |
+| `glyph-widths.json` | The plain and bold advance of every code point in `minecraft:default`; see [Text wrapping](#text-wrapping) | [glyph-widths.json](../format/schema/editor-data/glyph-widths.json) |
+
+Items, blocks, entity types, effects and enchantments are named by the game. An entry of another registry is named only if the language has a key made of the registry's last path segment, the namespace and the path, such as `biome.minecraft.plains`. Structures, triggers and dimensions have no names.
+
+What the export can read depends on where the client is playing:
+
+| World | Reads | Missing |
+|---|---|---|
+| Singleplayer, or a LAN world this client hosts | The integrated server's registries, tags and advancements | Loot tables, predicates and item modifiers, which 1.21.1 keeps outside the registries |
+| Remote server | The registries and tags the server sends | World generation registries other than `minecraft:worldgen/biome`, so structures too, and `minecraft:dimension`. Advancements the server hasn't sent to the exporting player, so the list depends on their progress. 1.21.1 sends an advancement with a display if the player earned it or one below it, or earned its parent or grandparent with no hidden advancement between. It never sends recipe advancements or others without a display |
+
+After a remote export, the chat message says which lists are incomplete. For full lists, export from a singleplayer world with the same mods.
+
 ### Text wrapping
 
-`editor/src/text/wrap.ts` breaks text where `Font.split` does in 1.21.1, using the widths from `/customquesting editor export`. The game's own font produced the lines in `format/fixtures/layout/wrap.json`, 72 cases, and both the Java and the TypeScript wrapping give the same lines for all of them. The spike that checked this is [#12](https://github.com/TJKDev1/custom-questing/issues/12).
+`editor/src/text/wrap.ts` breaks text where `Font.split` does in 1.21.1, using the widths from `/customquesting-editor export`. The game's own font produced the lines in `format/fixtures/layout/wrap.json`, 72 cases, and both the Java and the TypeScript wrapping give the same lines for all of them. The spike that checked this is [#12](https://github.com/TJKDev1/custom-questing/issues/12).
 
 The export has 15,657 ranges of equal widths and is about 950 KB. The fixture file holds only the code points its cases use. The rules the game wraps by, which the port copies:
 
@@ -164,7 +184,7 @@ A connection gets 10 seconds in total for its handshake, then it's closed. There
 
 The spike's client command is `/customquesting-editor open` and `close`, registered only in development runs. It prints the address and token in chat, and the client copies chat to `logs/latest.log`. The live sync command opens the browser instead and prints neither.
 
-It has its own root because Fabric API runs a command on the client when its first word is a client command's root, and passes it to the server only on an unknown command or a parse error (`ClientCommandInternals.isIgnoredException` in `fabric-command-api-v2` 2.2.28). Brigadier 1.3.10 throws its unknown argument error for a known root with an unknown subcommand, so with a client `/customquesting` root, Fabric would show that error for `/customquesting reload` instead of sending it. This follows from the sources and a Brigadier test; it wasn't run in game. NeoForge passes unknown arguments to the server (`ClientCommandHandler.runCommand`). So `/customquesting editor open` and `/customquesting editor export` can't be client commands under the server's root on Fabric without forwarding the server's subcommands. Milestone 1 picks the names.
+It has its own root because Fabric API runs a command on the client when its first word is a client command's root, and passes it to the server only on an unknown command or a parse error (`ClientCommandInternals.isIgnoredException` in `fabric-command-api-v2` 2.2.28). Brigadier 1.3.10 throws its unknown argument error for a known root with an unknown subcommand, so with a client `/customquesting` root, Fabric would show that error for `/customquesting reload` instead of sending it. This follows from the sources and a Brigadier test; it wasn't run in game. NeoForge passes unknown arguments to the server (`ClientCommandHandler.runCommand`). So `/customquesting editor open` and `/customquesting editor export` can't be client commands under the server's root on Fabric without forwarding the server's subcommands. The export is `/customquesting-editor export` for that reason, on both loaders. Milestone 1 picks the name of the live sync command.
 
 ### Verified
 
