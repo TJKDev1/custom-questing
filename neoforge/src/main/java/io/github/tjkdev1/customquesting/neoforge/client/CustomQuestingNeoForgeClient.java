@@ -11,6 +11,7 @@ import io.github.tjkdev1.customquesting.client.sync.SyncedBook;
 import io.github.tjkdev1.customquesting.client.theme.ThemeLoader;
 import io.github.tjkdev1.customquesting.neoforge.NeoForgePlatform;
 import io.github.tjkdev1.customquesting.network.ChapterManifest;
+import io.github.tjkdev1.customquesting.network.ProgressUpdate;
 import io.github.tjkdev1.customquesting.network.PublicChapter;
 import io.github.tjkdev1.customquesting.network.QuestCompleted;
 import io.github.tjkdev1.customquesting.platform.client.ClientPlatform;
@@ -35,7 +36,9 @@ public final class CustomQuestingNeoForgeClient {
         NeoForgePlatform.setClientHandler(payload -> {
             if (payload instanceof QuestCompleted completed) {
                 QuestToasts.show(completed);
-            } else if (payload instanceof ChapterManifest || payload instanceof PublicChapter) {
+            } else if (payload instanceof ChapterManifest
+                    || payload instanceof PublicChapter
+                    || payload instanceof ProgressUpdate) {
                 SyncedBook.handle(payload);
             }
         });
