@@ -87,7 +87,7 @@ public final class ThemeLoader extends SimplePreparableReloadListener<Map<Resour
         }
         LOGGER.warn(
                 "Theme {} uses font {}, but no pack ships {}. Using {}", id, theme.font(), file, Style.DEFAULT_FONT);
-        return new Theme(theme.states(), Style.DEFAULT_FONT, theme.sounds());
+        return new Theme(theme.panel(), theme.states(), Style.DEFAULT_FONT, theme.sounds());
     }
 
     private static Loaded merge(ResourceLocation file, List<Resource> stack, Loaded base) {

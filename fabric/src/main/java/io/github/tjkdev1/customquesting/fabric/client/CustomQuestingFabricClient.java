@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.fabric.client;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.client.QuestToasts;
 import io.github.tjkdev1.customquesting.client.UiTestKey;
+import io.github.tjkdev1.customquesting.client.book.QuestBookScreen;
 import io.github.tjkdev1.customquesting.client.editor.EditorExportCommand;
 import io.github.tjkdev1.customquesting.client.editor.ItemAtlasExport;
 import io.github.tjkdev1.customquesting.client.livesync.EditorCommand;
@@ -12,6 +13,7 @@ import io.github.tjkdev1.customquesting.network.ChapterManifest;
 import io.github.tjkdev1.customquesting.network.ProtocolVersion;
 import io.github.tjkdev1.customquesting.network.PublicChapter;
 import io.github.tjkdev1.customquesting.network.QuestCompleted;
+import io.github.tjkdev1.customquesting.platform.client.ClientPlatform;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import net.fabricmc.api.ClientModInitializer;
@@ -73,6 +75,7 @@ public final class CustomQuestingFabricClient implements ClientModInitializer {
                 PublicChapter.TYPE, (payload, context) -> SyncedBook.handle(payload));
         // Fabric API doesn't say which thread fires DISCONNECT.
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(SyncedBook::disconnected));
+        QuestBookScreen.register(ClientPlatform.CURRENT);
         if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
             KeyBindingHelper.registerKeyBinding(UiTestKey.KEY);
             ClientTickEvents.END_CLIENT_TICK.register(UiTestKey::openScreenOnPress);

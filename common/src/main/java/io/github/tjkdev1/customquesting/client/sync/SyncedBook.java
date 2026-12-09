@@ -34,7 +34,7 @@ public final class SyncedBook {
     private final ChapterCache cache;
     private final Consumer<ChapterRequest> send;
 
-    SyncedBook(ChapterManifest manifest, ChapterCache cache, Consumer<ChapterRequest> send) {
+    public SyncedBook(ChapterManifest manifest, ChapterCache cache, Consumer<ChapterRequest> send) {
         this.manifest = manifest;
         this.cache = cache;
         this.send = send;
@@ -127,6 +127,11 @@ public final class SyncedBook {
         return cached;
     }
 
+    // True from the request open sends until the server's answer arrives.
+    public boolean isRequested(ResourceLocation chapter) {
+        return requested.contains(chapter);
+    }
+
     // Asks again for the chapters the previous manifest's requests are still waiting on. The server may have dropped
     // such a request, handled after a reload swapped in the new book but before it sent this manifest. Or it may answer
     // it after this manifest, from the new book; it answers each chapter once per manifest, so it then ignores the
@@ -141,7 +146,7 @@ public final class SyncedBook {
 
     // A part the client didn't ask for is dropped, so a server can't fill the cache. So is one that doesn't match the
     // manifest, asked for before a reload changed the chapter.
-    void receive(PublicChapter chapter) {
+    public void receive(PublicChapter chapter) {
         if (!requested.remove(chapter.chapter())) {
             return;
         }

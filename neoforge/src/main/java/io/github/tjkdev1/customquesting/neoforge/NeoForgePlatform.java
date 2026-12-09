@@ -8,12 +8,14 @@ import io.github.tjkdev1.customquesting.platform.Platform;
 import io.github.tjkdev1.customquesting.platform.QuestPermission;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.registries.Registries;
@@ -25,6 +27,7 @@ import net.minecraft.network.protocol.configuration.ServerConfigurationPacketLis
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.item.Item;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.IOUtilities;
 import net.neoforged.neoforge.network.event.RegisterConfigurationTasksEvent;
@@ -51,6 +54,8 @@ public final class NeoForgePlatform implements Platform {
     // NeoForge takes payloads only during RegisterPayloadHandlersEvent, which fires after every mod's constructor.
     private static final List<Consumer<PayloadRegistrar>> PAYLOADS = new ArrayList<>();
     private static boolean payloadsRegistered;
+    // NeoForge freezes the vanilla registries before mod constructors run and opens each in its RegisterEvent.
+    private static final Map<ResourceLocation, Supplier<Item>> ITEMS = new LinkedHashMap<>();
     // Set by CustomQuestingNeoForgeClient. NeoForge takes a client-bound payload's handler on both sides, but a
     // dedicated server never receives one.
     private static Consumer<CustomPacketPayload> clientHandler = payload -> {
@@ -111,6 +116,15 @@ public final class NeoForgePlatform implements Platform {
         }
         PAYLOADS.add(
                 registrar -> registrar.playToClient(type, codec, (payload, context) -> clientHandler.accept(payload)));
+    }
+
+    @Override
+    public void registerItem(ResourceLocation id, Supplier<Item> item) {
+        ITEMS.put(id, item);
+    }
+
+    static void registerItems(RegisterEvent event) {
+        event.register(Registries.ITEM, registry -> ITEMS.forEach((id, item) -> registry.register(id, item.get())));
     }
 
     public static void setClientHandler(Consumer<CustomPacketPayload> handler) {

@@ -103,6 +103,7 @@ public final class CustomQuestingNeoForge {
         NeoForge.EVENT_BUS.addListener(
                 OnDatapackSyncEvent.class,
                 event -> event.getRelevantPlayers().forEach(QUEST_LOADER.sync()::sendManifest));
+        modBus.addListener(RegisterEvent.class, NeoForgePlatform::registerItems);
         modBus.addListener(RegisterPayloadHandlersEvent.class, NeoForgePlatform::registerPayloads);
         modBus.addListener(RegisterConfigurationTasksEvent.class, NeoForgePlatform::registerConfigurationTasks);
     }

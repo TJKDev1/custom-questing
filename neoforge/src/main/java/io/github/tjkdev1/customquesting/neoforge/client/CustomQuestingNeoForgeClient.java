@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.neoforge.client;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.client.QuestToasts;
 import io.github.tjkdev1.customquesting.client.UiTestKey;
+import io.github.tjkdev1.customquesting.client.book.QuestBookScreen;
 import io.github.tjkdev1.customquesting.client.editor.EditorExportCommand;
 import io.github.tjkdev1.customquesting.client.editor.ItemAtlasExport;
 import io.github.tjkdev1.customquesting.client.livesync.EditorCommand;
@@ -12,6 +13,7 @@ import io.github.tjkdev1.customquesting.neoforge.NeoForgePlatform;
 import io.github.tjkdev1.customquesting.network.ChapterManifest;
 import io.github.tjkdev1.customquesting.network.PublicChapter;
 import io.github.tjkdev1.customquesting.network.QuestCompleted;
+import io.github.tjkdev1.customquesting.platform.client.ClientPlatform;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandSourceStack;
 import net.neoforged.api.distmarker.Dist;
@@ -48,6 +50,8 @@ public final class CustomQuestingNeoForgeClient {
                         (source, message) -> source.sendSuccess(() -> message, false),
                         CommandSourceStack::sendFailure));
         NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> ItemAtlasExport.tick());
+        modBus.addListener(RegisterKeyMappingsEvent.class, NeoForgeClientPlatform::registerKeys);
+        QuestBookScreen.register(ClientPlatform.CURRENT);
         if (!FMLEnvironment.production) {
             modBus.addListener(RegisterKeyMappingsEvent.class, event -> event.register(UiTestKey.KEY));
             NeoForge.EVENT_BUS.addListener(

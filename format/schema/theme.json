@@ -10,6 +10,18 @@
       "type": "string",
       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
     },
+    "panel": {
+      "description": "The background of the quest book's chapter list, map and detail panel.",
+      "type": "object",
+      "properties": {
+        "sprite": { "$ref": "#/$defs/sprite", "description": "Nine-sliced to the panel's size." },
+        "border": {
+          "description": "Width of the sprite's corners in pixels. Less than half the sprite's width and height.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
     "states": {
       "description": "How the quest map draws a quest in each state.",
       "type": "object",

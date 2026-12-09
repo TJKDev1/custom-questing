@@ -1,11 +1,13 @@
 package io.github.tjkdev1.customquesting.fabric;
 
+import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.gametest.EditorDataGameTests;
 import io.github.tjkdev1.customquesting.gametest.NetworkGameTests;
 import io.github.tjkdev1.customquesting.gametest.PermissionGameTests;
 import io.github.tjkdev1.customquesting.platform.Platform;
 import java.util.List;
 import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestGenerator;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -34,6 +36,14 @@ public final class PlatformGameTest implements FabricGameTest {
     public void modVersionIsTheFabricJarVersion(GameTestHelper helper) {
         String version = Platform.CURRENT.modVersion();
         helper.assertTrue(version.endsWith("+1.21.1-fabric"), "Expected a Fabric mod version, got " + version);
+        helper.succeed();
+    }
+
+    @GameTest(template = EMPTY_STRUCTURE)
+    public void bookItemIsRegistered(GameTestHelper helper) {
+        helper.assertTrue(
+                BuiltInRegistries.ITEM.containsKey(CustomQuesting.BOOK_ITEM),
+                "Expected the quest book item registered");
         helper.succeed();
     }
 

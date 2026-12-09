@@ -54,7 +54,7 @@ public final class ScrollList {
     }
 
     // The row under the point, or -1 if no row is there.
-    private int rowAt(double x, double y) {
+    public int rowAt(double x, double y) {
         if (x < left || x >= rowsRight() || y < top || y >= bottom) {
             return -1;
         }

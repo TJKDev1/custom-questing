@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.platform;
 import java.util.Map;
 import java.util.ServiceLoader;
 import java.util.function.BiConsumer;
+import java.util.function.Supplier;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,6 +14,7 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.item.Item;
 
 public interface Platform {
     Platform CURRENT = ServiceLookup.required(
@@ -36,6 +38,12 @@ public interface Platform {
     // on the thread that saves, so the task runs now. NeoForge writes them on its IO worker.
     default void runAfterSavedDataWrites(Runnable task) {
         task.run();
+    }
+
+    // Call it from CustomQuesting.init. Fabric registers into the vanilla registry there; NeoForge has frozen it by
+    // then and waits for its RegisterEvent.
+    default void registerItem(ResourceLocation id, Supplier<Item> item) {
+        Registry.register(BuiltInRegistries.ITEM, id, item.get());
     }
 
     // Call it through ServerBoundPayloads, which drops payloads from players who have left. The handler runs on the

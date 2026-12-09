@@ -7,6 +7,7 @@ import io.github.tjkdev1.customquesting.gametest.PermissionGameTests;
 import io.github.tjkdev1.customquesting.platform.Platform;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestGenerator;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -56,6 +57,14 @@ public final class PlatformGameTest {
     public static void modVersionIsTheNeoForgeJarVersion(GameTestHelper helper) {
         String version = Platform.CURRENT.modVersion();
         helper.assertTrue(version.endsWith("+1.21.1-neoforge"), "Expected a NeoForge mod version, got " + version);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void bookItemIsRegistered(GameTestHelper helper) {
+        helper.assertTrue(
+                BuiltInRegistries.ITEM.containsKey(CustomQuesting.BOOK_ITEM),
+                "Expected the quest book item registered");
         helper.succeed();
     }
 
