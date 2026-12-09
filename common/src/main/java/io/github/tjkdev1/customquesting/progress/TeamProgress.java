@@ -14,7 +14,8 @@ public final class TeamProgress {
     // Only quests the team hasn't completed have task progress. Completing a quest drops it, so a team holds task
     // counts for its frontier, not for every quest it has done.
     final Object2ObjectOpenHashMap<ResourceLocation, QuestTasks> tasks = new Object2ObjectOpenHashMap<>();
-    // Not saved. Null until a member logs in, and again after the last one logs out or the progress merges.
+    // Not saved. Null until a member logs in or an admin inspects the team, and again after the last one logs out or
+    // the progress merges.
     QuestStates.@Nullable Frontier frontier;
 
     TeamProgress(ProgressStore store) {

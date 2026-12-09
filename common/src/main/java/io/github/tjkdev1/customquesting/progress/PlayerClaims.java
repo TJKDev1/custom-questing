@@ -23,4 +23,10 @@ public final class PlayerClaims {
         store.setDirty();
         return true;
     }
+
+    public void unclaim(RewardKey reward) {
+        if (claimed.remove(reward)) {
+            store.setDirty();
+        }
+    }
 }

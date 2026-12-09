@@ -1,6 +1,7 @@
 package io.github.tjkdev1.customquesting.fabric;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
+import io.github.tjkdev1.customquesting.admin.QuestAdminCommand;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.pack.QuestReloadCommand;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
@@ -51,8 +52,10 @@ public final class CustomQuestingFabric implements ModInitializer {
                                 barrier, resources, prepareProfiler, applyProfiler, prepareExecutor, applyExecutor);
                     }
                 });
-        CommandRegistrationCallback.EVENT.register(
-                (dispatcher, context, selection) -> QuestReloadCommand.register(dispatcher, QUEST_LOADER));
+        CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> {
+            QuestReloadCommand.register(dispatcher, QUEST_LOADER);
+            QuestAdminCommand.register(dispatcher, QUEST_LOADER::index);
+        });
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             UUID team = TeamChanges.of(server).loggedIn(handler.getPlayer().getUUID());
             QuestStates.of(server, QUEST_LOADER.index()).loggedIn(team);
