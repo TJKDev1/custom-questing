@@ -24,8 +24,10 @@ public final class TeamChanges {
         return new TeamChanges(ProgressStore.get(server), provider);
     }
 
-    public static void useProvider(TeamProvider teams) {
+    public static TeamProvider useProvider(TeamProvider teams) {
+        TeamProvider previous = provider;
         provider = teams;
+        return previous;
     }
 
     public Set<UUID> members(UUID team) {

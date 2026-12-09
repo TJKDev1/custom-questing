@@ -22,7 +22,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 // Each loader registers these through a @GameTestGenerator method and passes its empty structure.
 public final class TeamGameTests {
-    // The test swaps the server's team provider, so it runs in a batch of its own.
+    // The test swaps the server's team provider, so it runs in a batch of its own and puts the previous one back.
     private static final String BATCH = "customquesting_teams";
     private static final ResourceLocation QUEST =
             ResourceLocation.fromNamespaceAndPath(CustomQuesting.MOD_ID, "gametest/team");
@@ -53,7 +53,7 @@ public final class TeamGameTests {
         UUID otherTeam = UUID.randomUUID();
         MapTeams teams = new MapTeams();
         teams.put(player, team);
-        TeamChanges.useProvider(teams);
+        TeamProvider previous = TeamChanges.useProvider(teams);
         try {
             ServerPlayer joined = TestPlayers.join(server, profile);
             helper.assertValueEqual(store.lastTeam(player), Optional.of(team), "the team recorded on login");
@@ -85,7 +85,7 @@ public final class TeamGameTests {
             helper.assertTrue(store.claims(player).isClaimed(REWARD), "Expected the claim to stay with the player");
             TestPlayers.leave(rejoined);
         } finally {
-            TeamChanges.useProvider(new TeamsOfOne());
+            TeamChanges.useProvider(previous);
         }
         helper.succeed();
     }
