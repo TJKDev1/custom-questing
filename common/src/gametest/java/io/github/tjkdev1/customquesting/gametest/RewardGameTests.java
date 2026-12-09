@@ -206,7 +206,8 @@ public final class RewardGameTests {
         helper.succeed();
     }
 
-    // Clicks that name another task, or a quest off the frontier, change nothing.
+    // Clicks that name another task, a quest off the frontier or a missing quest, and a spectator's click, change
+    // nothing.
     private static void checkmarkClickCompletesTheTask(GameTestHelper helper) {
         MinecraftServer server = helper.getLevel().getServer();
         QuestIndex index = index();
@@ -220,9 +221,12 @@ public final class RewardGameTests {
             states.complete(team, index.indexOf(FIRST));
             CheckmarkTask.click(player, index, states, CHECKMARK, "other");
             CheckmarkTask.click(player, index, states, id("rewards/missing"), "ready");
+            player.setGameMode(GameType.SPECTATOR);
+            CheckmarkTask.click(player, index, states, CHECKMARK, "ready");
             helper.assertFalse(
                     states.isComplete(team, index.indexOf(CHECKMARK)), "the quest is complete after wrong clicks");
 
+            player.setGameMode(GameType.SURVIVAL);
             CheckmarkTask.click(player, index, states, CHECKMARK, "ready");
             helper.assertTrue(states.isComplete(team, index.indexOf(CHECKMARK)), "Expected the quest complete");
         } finally {

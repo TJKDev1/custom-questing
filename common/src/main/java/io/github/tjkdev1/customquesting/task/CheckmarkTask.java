@@ -24,11 +24,11 @@ public final class CheckmarkTask {
     private CheckmarkTask() {}
 
     // The client is untrusted: the quest has to be on the team's frontier and visible to the player, and the task a
-    // checkmark the team hasn't clicked yet.
+    // checkmark the team hasn't clicked yet. Spectators are ignored, as they are for every task.
     public static void click(
             ServerPlayer player, QuestIndex index, QuestStates states, ResourceLocation id, String task) {
         int quest = index.indexOf(id);
-        if (quest < 0) {
+        if (quest < 0 || player.isSpectator()) {
             return;
         }
         UUID team = states.team(player.getUUID());
