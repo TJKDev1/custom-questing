@@ -70,6 +70,14 @@ export const schemas: Record<string, object> = {
 	"task/xp.json": taskXp,
 };
 
+// In Chrome 114, Firefox 135 and Safari 18.4, but not yet in TypeScript's lib.
+declare global {
+	interface JSON {
+		rawJSON(text: string): object;
+		isRawJSON(value: unknown): boolean;
+	}
+}
+
 type JsonObject = { [key: string]: unknown };
 
 interface Node {
@@ -81,9 +89,45 @@ function isObject(value: unknown): value is JsonObject {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+// JSON.parse, but a whole number outside the safe integer range keeps every digit, as in the mod's CanonicalWriter. It
+// becomes a JSON.rawJSON of the text CanonicalWriter writes for it.
+export function parseJson(text: string): unknown {
+	return JSON.parse(text, (_key, value, context?: { source?: string }) => {
+		if (typeof value !== "number" || Number.isSafeInteger(value)) {
+			return value;
+		}
+		if (context?.source === undefined) {
+			throw new Error("JSON.parse gave the reviver no source text");
+		}
+		return wholeNumber(context.source) ?? value;
+	});
+}
+
+// Number::toString's layout, which CanonicalWriter.number follows: plain digits below 1e21, the shortest mantissa and
+// an exponent from there. Undefined for a number that isn't whole.
+function wholeNumber(source: string): object | undefined {
+	const match = /^(-?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(source);
+	if (match === null) {
+		throw new Error(`Not a JSON number: ${source}`);
+	}
+	const [, sign, whole = "", fraction = "", exponent = "0"] = match;
+	const significant = `${whole}${fraction}`.replace(/^0+/, "");
+	const digits = significant.replace(/0+$/, "");
+	const point = significant.length - fraction.length + Number(exponent);
+	const zeros = point - digits.length;
+	if (zeros < 0) {
+		return undefined;
+	}
+	if (point <= 21) {
+		return JSON.rawJSON(`${sign}${digits}${"0".repeat(zeros)}`);
+	}
+	const mantissa = digits.length > 1 ? `${digits[0]}.${digits.slice(1)}` : digits;
+	return JSON.rawJSON(`${sign}${mantissa}e+${point - 1}`);
+}
+
 // Puts a book, chapter or quest file in canonical form and writes it as JSON.stringify does, with the same rules as the
 // mod's CanonicalWriter so both write the same bytes. See docs/FORMAT.md#canonical-form. schema is book.json,
-// chapter.json or quest.json. The book's format is written as it is, never raised.
+// chapter.json or quest.json. The book's format is written as it is, never raised. value is what parseJson returns.
 export function canonicalText(value: unknown, schema: "book.json" | "chapter.json" | "quest.json"): string {
 	return `${JSON.stringify(canonical(value, resolve(schema)), null, 2)}\n`;
 }
@@ -93,7 +137,7 @@ function canonical(value: unknown, schema: Node | undefined): unknown {
 		const items = schema === undefined ? undefined : itemsOf(schema);
 		return value.map((element) => canonical(element, items));
 	}
-	if (!isObject(value)) {
+	if (!isObject(value) || JSON.isRawJSON(value)) {
 		return value;
 	}
 	const properties = new Map<string, Node>();
@@ -107,7 +151,7 @@ function canonical(value: unknown, schema: Node | undefined): unknown {
 		if (field !== undefined) {
 			const written = canonical(field, property);
 			const fallback = defaultOf(property);
-			if (fallback === undefined || JSON.stringify(written) !== JSON.stringify(canonical(fallback, undefined))) {
+			if (fallback === undefined || !equal(written, fallback)) {
 				result[key] = written;
 			}
 		}
@@ -118,6 +162,18 @@ function canonical(value: unknown, schema: Node | undefined): unknown {
 		}
 	}
 	return result;
+}
+
+// Keys in any order, as the mod compares a value with its default.
+function equal(a: unknown, b: unknown): boolean {
+	if (Array.isArray(a) || Array.isArray(b)) {
+		return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => equal(x, b[i]));
+	}
+	if (isObject(a) && isObject(b)) {
+		const keys = Object.keys(a);
+		return keys.length === Object.keys(b).length && keys.every((key) => Object.hasOwn(b, key) && equal(a[key], b[key]));
+	}
+	return a === b;
 }
 
 function collect(node: Node, instance: JsonObject, properties: Map<string, Node>): void {
