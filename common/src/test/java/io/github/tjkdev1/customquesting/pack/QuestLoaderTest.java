@@ -12,6 +12,7 @@ import io.github.tjkdev1.customquesting.quest.RewardType;
 import io.github.tjkdev1.customquesting.quest.TaskType;
 import io.github.tjkdev1.customquesting.quest.TypeRegistry;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.attribute.FileTime;
@@ -31,6 +32,7 @@ import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.server.packs.resources.CloseableResourceManager;
+import net.minecraft.server.packs.resources.IoSupplier;
 import net.minecraft.server.packs.resources.MultiPackResourceManager;
 import net.minecraft.util.profiling.InactiveProfiler;
 import org.apache.logging.log4j.Level;
@@ -40,9 +42,12 @@ import org.apache.logging.log4j.core.LogEvent;
 import org.apache.logging.log4j.core.Logger;
 import org.apache.logging.log4j.core.appender.AbstractAppender;
 import org.apache.logging.log4j.core.config.Property;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
 class QuestLoaderTest {
     private static final String CHAPTER = "{\"format\":1,\"title\":\"Chapter\"}";
@@ -64,6 +69,13 @@ class QuestLoaderTest {
     private Path folder;
     private Path higher;
     private QuestLoader loader;
+    private Failure failure = Failure.NONE;
+
+    private enum Failure {
+        NONE,
+        OPEN,
+        READ
+    }
 
     @BeforeEach
     void createPacks() {
@@ -322,6 +334,44 @@ class QuestLoaderTest {
         assertEquals(Map.of(), titles());
     }
 
+    @ParameterizedTest
+    @EnumSource(
+            value = Failure.class,
+            names = {"OPEN", "READ"})
+    void reloadReportsAFileItCantReadAndReadsItAgainNextTime(Failure failing) throws IOException {
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        Path iron = write(folder, "examplepack/customquesting/quest/start/iron.json", "{\"title\":\"1\"}");
+        load(loader);
+
+        modify(iron, "{\"title\":\"2\"}");
+        failure = failing;
+        assertEquals(Set.of(id("examplepack", "start")), loader.reloadChanged());
+        assertEquals(Map.of(), titles());
+        assertEquals(
+                new DecodeError("", DecodeError.Reason.INVALID_VALUE, "locked"),
+                loader.errors().get(file("quest/start/iron")));
+
+        failure = Failure.NONE;
+        assertEquals(Set.of(id("examplepack", "start")), loader.reloadChanged());
+        assertEquals(Map.of(id("examplepack", "start/iron"), "2"), titles());
+        assertEquals(Map.of(), loader.errors());
+    }
+
+    @Test
+    void reloadRemovesTheErrorOfAFileDeletedAfterItCouldntBeRead() throws IOException {
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        Path iron = write(folder, "examplepack/customquesting/quest/start/iron.json", "{\"title\":\"1\"}");
+        load(loader);
+
+        modify(iron, "{\"title\":\"2\"}");
+        failure = Failure.READ;
+        loader.reloadChanged();
+        failure = Failure.NONE;
+        Files.delete(iron);
+        assertEquals(Set.of(id("examplepack", "start")), loader.reloadChanged());
+        assertEquals(Map.of(), loader.errors());
+    }
+
     @Test
     void reloadWithoutChangesReadsNothing() throws IOException {
         write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
@@ -368,7 +418,42 @@ class QuestLoaderTest {
 
     private CloseableResourceManager resources() {
         return new MultiPackResourceManager(
-                PackType.SERVER_DATA, List.of(pack("lower", lower), pack("folder", folder), pack("higher", higher)));
+                PackType.SERVER_DATA, List.of(pack("lower", lower), new FailingPack(folder), pack("higher", higher)));
+    }
+
+    private final class FailingPack extends PathPackResources {
+        FailingPack(Path directory) {
+            super(
+                    new PackLocationInfo("folder", Component.literal("folder"), PackSource.DEFAULT, Optional.empty()),
+                    directory);
+        }
+
+        @Override
+        public @Nullable IoSupplier<InputStream> getResource(PackType type, ResourceLocation id) {
+            IoSupplier<InputStream> resource = super.getResource(type, id);
+            if (resource == null) {
+                return null;
+            }
+            return switch (failure) {
+                case NONE -> resource;
+                case OPEN ->
+                    () -> {
+                        throw new IOException("locked");
+                    };
+                case READ ->
+                    () -> new InputStream() {
+                        @Override
+                        public int read() throws IOException {
+                            throw new IOException("locked");
+                        }
+
+                        @Override
+                        public int read(byte[] buffer, int offset, int length) throws IOException {
+                            throw new IOException("locked");
+                        }
+                    };
+            };
+        }
     }
 
     private static PathPackResources pack(String id, Path directory) {

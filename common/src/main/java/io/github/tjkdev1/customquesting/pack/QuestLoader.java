@@ -36,6 +36,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.StringJoiner;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 import java.util.stream.Stream;
@@ -113,7 +114,7 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
                 .map(pack -> new Layer(pack, filter(pack)))
                 .toList()
                 .reversed();
-        return new Prepared(update, listed, layers, System.nanoTime() - start);
+        return new Prepared(update, markUnread(listed, update), layers, System.nanoTime() - start);
     }
 
     @Override
@@ -150,7 +151,7 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
         List<Layer> current = layers;
         Update update = update(decoded, files, file -> findTopmost(current, file));
         int errors = swap(update);
-        modified = listed;
+        modified = markUnread(listed, update);
         logSummary(System.nanoTime() - start, errors);
         return update.chapters();
     }
@@ -169,6 +170,7 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
         Set<ResourceLocation> decodedFiles = new HashSet<>();
         Set<ResourceLocation> changedChapters = new HashSet<>();
         Set<ResourceLocation> questFiles = new HashSet<>();
+        Set<ResourceLocation> unread = ConcurrentHashMap.newKeySet();
         boolean booksChanged = false;
         for (ResourceLocation file : files) {
             Kind kind = Kind.of(file);
@@ -180,7 +182,7 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
                 case BOOK -> {
                     books.remove(id);
                     errors.remove(file);
-                    read(file, Book.CODEC, lookup)
+                    read(file, Book.CODEC, lookup, unread)
                             .ifPresent(result -> result.ifLeft(book -> books.put(id, book))
                                     .ifRight(error -> errors.put(file, error)));
                     decodedFiles.add(file);
@@ -189,7 +191,7 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
                 case CHAPTER -> {
                     chapters.remove(id);
                     errors.remove(file);
-                    read(file, Chapter.CODEC, lookup)
+                    read(file, Chapter.CODEC, lookup, unread)
                             .ifPresent(result -> result.ifLeft(chapter -> chapters.put(id, chapter))
                                     .ifRight(error -> errors.put(file, error)));
                     decodedFiles.add(file);
@@ -227,7 +229,7 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
                     Codec<Quest> codec = isExperimental(Kind.QUEST.id(file), linkedBooks, chapters)
                             ? experimentalQuest
                             : stableQuest;
-                    return read(file, codec, lookup).map(result -> Map.entry(file, result)).stream();
+                    return read(file, codec, lookup, unread).map(result -> Map.entry(file, result)).stream();
                 })
                 .toList();
         for (Map.Entry<ResourceLocation, Either<Quest, DecodeError>> result : results) {
@@ -239,7 +241,17 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
         return new Update(
                 new Decoded(Map.copyOf(books), Map.copyOf(chapters), Map.copyOf(quests), Map.copyOf(errors)),
                 decodedFiles,
-                Set.copyOf(changedChapters));
+                Set.copyOf(changedChapters),
+                Set.copyOf(unread));
+    }
+
+    // A file that couldn't be read gets a stamp no listing matches, so the next quest-only reload reads it again, or
+    // removes it if it's gone.
+    private Map<Path, Stamp> markUnread(Map<Path, Stamp> listed, Update update) {
+        Map<Path, Stamp> stamps = new HashMap<>(listed);
+        update.unread()
+                .forEach(file -> stamps.put(data.resolve(file.getNamespace()).resolve(file.getPath()), Stamp.UNREAD));
+        return stamps;
     }
 
     private static List<ResourceLocation> previousQuestFiles(Decoded previous) {
@@ -341,11 +353,12 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
         }
     }
 
-    // Empty if no pack has the file or it can't be read.
+    // Empty if no pack has the file. A file that can't be read gets an error and joins unread.
     private static <T> Optional<Either<T, DecodeError>> read(
             ResourceLocation file,
             Codec<T> codec,
-            Function<ResourceLocation, Optional<IoSupplier<InputStream>>> lookup) {
+            Function<ResourceLocation, Optional<IoSupplier<InputStream>>> lookup,
+            Set<ResourceLocation> unread) {
         Optional<IoSupplier<InputStream>> resource = lookup.apply(file);
         if (resource.isEmpty()) {
             return Optional.empty();
@@ -354,14 +367,23 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
         try (Reader reader = new InputStreamReader(resource.get().get(), StandardCharsets.UTF_8)) {
             json = new Dynamic<>(JsonOps.INSTANCE, GsonHelper.parse(reader));
         } catch (IOException e) {
-            LOGGER.warn("Skipped {}: {}", file, e.getMessage());
-            return Optional.empty();
+            unread.add(file);
+            return invalid(e);
         } catch (RuntimeException e) {
-            // Gson's JsonParseException, for a file that isn't a JSON object.
-            return Optional.of(Either.right(
-                    new DecodeError("", DecodeError.Reason.INVALID_VALUE, String.valueOf(e.getMessage()))));
+            // Gson's JsonParseException, for a file that isn't a JSON object. It wraps an IOException thrown after the
+            // file opened.
+            if (e.getCause() instanceof IOException cause) {
+                unread.add(file);
+                return invalid(cause);
+            }
+            return invalid(e);
         }
         return Optional.of(codec.parse(json).mapOrElse(Either::left, error -> Either.right(DecodeError.of(error))));
+    }
+
+    private static <T> Optional<Either<T, DecodeError>> invalid(Exception e) {
+        return Optional.of(
+                Either.right(new DecodeError("", DecodeError.Reason.INVALID_VALUE, String.valueOf(e.getMessage()))));
     }
 
     private Map<Path, Stamp> listFolder() {
@@ -494,13 +516,19 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
     }
 
     // files are the file ids decoded or removed; chapters are those whose files changed, and every chapter if a book
-    // file changed.
-    record Update(Decoded decoded, Set<ResourceLocation> files, Set<ResourceLocation> chapters) {}
+    // file changed. unread are the files that couldn't be read.
+    record Update(
+            Decoded decoded,
+            Set<ResourceLocation> files,
+            Set<ResourceLocation> chapters,
+            Set<ResourceLocation> unread) {}
 
     record Prepared(Update update, Map<Path, Stamp> modified, List<Layer> layers, long nanos) {}
 
     // content is set only for a file written within TIME_STEP before it was listed.
-    record Stamp(FileTime time, long size, @Nullable ByteBuffer content) {}
+    record Stamp(FileTime time, long size, @Nullable ByteBuffer content) {
+        static final Stamp UNREAD = new Stamp(FileTime.fromMillis(0), -1, null);
+    }
 
     record Layer(PackResources pack, @Nullable ResourceFilterSection filter) {
         // The same test MultiPackResourceManager makes: any pattern matches the namespace and any pattern the path.
