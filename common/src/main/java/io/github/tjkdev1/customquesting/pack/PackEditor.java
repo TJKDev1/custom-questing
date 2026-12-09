@@ -129,7 +129,7 @@ public final class PackEditor {
         });
     }
 
-    private static FileEditResult write(Path log, String name, UUID id, FileEdit edit, Path path, String text) {
+    static FileEditResult write(Path log, String name, UUID id, FileEdit edit, Path path, String text) {
         ResourceLocation file = edit.file();
         try {
             boolean exists = Files.exists(path);
