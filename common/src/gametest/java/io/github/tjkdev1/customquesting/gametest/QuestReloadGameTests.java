@@ -17,7 +17,9 @@ import io.github.tjkdev1.customquesting.quest.QuestIndex;
 import io.github.tjkdev1.customquesting.quest.RewardType;
 import io.github.tjkdev1.customquesting.quest.TaskType;
 import io.github.tjkdev1.customquesting.quest.TypeRegistry;
+import io.github.tjkdev1.customquesting.reward.ChoiceReward;
 import io.github.tjkdev1.customquesting.reward.ItemReward;
+import io.github.tjkdev1.customquesting.reward.RandomReward;
 import io.github.tjkdev1.customquesting.task.TaskShape;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -479,10 +481,15 @@ public final class QuestReloadGameTests {
                             false,
                             List.of()));
         }
+        // choice and random keep their real types, so the nested rewards decode and the nesting rules apply.
         for (Path fragment : jsonFiles(schema.resolve("reward"))) {
-            types.rewards()
-                    .register(new RewardType<>(typeId(fragment), MapCodec.unit(Unit.INSTANCE), false, List.of()));
+            ResourceLocation id = typeId(fragment);
+            if (!id.equals(ChoiceReward.ID) && !id.equals(RandomReward.ID)) {
+                types.rewards().register(new RewardType<>(id, MapCodec.unit(Unit.INSTANCE), false, List.of()));
+            }
         }
+        types.rewards().register(ChoiceReward.ID, ChoiceReward::type);
+        types.rewards().register(RandomReward.ID, RandomReward::type);
         return types;
     }
 

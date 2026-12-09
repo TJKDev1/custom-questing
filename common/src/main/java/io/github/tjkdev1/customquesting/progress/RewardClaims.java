@@ -142,7 +142,7 @@ public final class RewardClaims implements QuestEvents.Listener {
                 return false;
             }
             Entry<?> pick = choice.rewards().get(index);
-            // RandomReward.nested lets only Rewards into a choice.
+            // RandomReward.nested keeps choice, the one reward type that isn't a Reward, out of a choice.
             if (claims.claim(new RewardKey(id, pick.id()))) {
                 ((Reward) pick.value()).give(player, id);
             }

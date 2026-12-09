@@ -60,7 +60,7 @@ class RandomRewardTest {
                 + POINTS + "]}";
 
         assertEquals(
-                "/rewards/0/rewards/1/reward/type",
+                "/rewards/0/rewards/1/reward",
                 ChoiceRewardTest.error(random("{\"reward\": " + LEVELS + "}, {\"reward\": " + choice + "}"))
                         .path());
     }

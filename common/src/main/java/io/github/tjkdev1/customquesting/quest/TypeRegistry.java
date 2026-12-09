@@ -20,6 +20,9 @@ public final class TypeRegistry<Y extends EntryType<?>> {
     private static final MapCodec<ResourceLocation> TYPE = Fields.required("type", ResourceLocation.CODEC);
 
     private final Map<ResourceLocation, Function<Codec<Entry<?>>, Y>> types = new HashMap<>();
+    // Built once per flag, so the quests that two loaders sharing this registry decode hold the same nested types and
+    // compare equal.
+    private final Map<Boolean, Codec<List<Entry<?>>>> entries = new HashMap<>();
 
     public void register(Y type) {
         register(type.id(), entry -> type);
@@ -35,23 +38,25 @@ public final class TypeRegistry<Y extends EntryType<?>> {
 
     // experimental is the book's flag: without it, an experimental type or field is an error.
     Codec<List<Entry<?>>> entries(boolean experimental) {
-        return Fields.list(Codec.recursive("entry", entry -> {
-            Map<ResourceLocation, Y> resolved = new HashMap<>();
-            types.forEach((id, type) -> resolved.put(id, type.apply(entry)));
-            return new Codec<>() {
-                @Override
-                public <T> DataResult<Pair<Entry<?>, T>> decode(DynamicOps<T> ops, T input) {
-                    return ops.getMap(input)
-                            .flatMap(map -> decodeEntry(resolved, ops, map, experimental))
-                            .map(decoded -> Pair.of(decoded, input));
-                }
+        return entries.computeIfAbsent(
+                experimental,
+                flag -> Fields.list(Codec.recursive("entry", entry -> {
+                    Map<ResourceLocation, Y> resolved = new HashMap<>();
+                    types.forEach((id, type) -> resolved.put(id, type.apply(entry)));
+                    return new Codec<>() {
+                        @Override
+                        public <T> DataResult<Pair<Entry<?>, T>> decode(DynamicOps<T> ops, T input) {
+                            return ops.getMap(input)
+                                    .flatMap(map -> decodeEntry(resolved, ops, map, experimental))
+                                    .map(decoded -> Pair.of(decoded, input));
+                        }
 
-                @Override
-                public <T> DataResult<T> encode(Entry<?> input, DynamicOps<T> ops, T prefix) {
-                    return encodeEntry(input, ops, prefix);
-                }
-            };
-        }));
+                        @Override
+                        public <T> DataResult<T> encode(Entry<?> input, DynamicOps<T> ops, T prefix) {
+                            return encodeEntry(input, ops, prefix);
+                        }
+                    };
+                })));
     }
 
     private static <T, Y extends EntryType<?>> DataResult<Entry<?>> decodeEntry(

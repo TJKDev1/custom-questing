@@ -28,12 +28,12 @@ public record RandomReward(List<Weighted> rewards) implements Reward {
                 List.of());
     }
 
-    // A choice inside another reward would need picks for a reward the player may never get. Lets only Rewards in, so
-    // giving a nested reward casts it.
+    // A choice inside another reward would need picks for a reward the player may never get. Every other reward type
+    // decodes to a Reward, so giving a nested reward casts it.
     static Codec<Entry<?>> nested(Codec<Entry<?>> reward) {
-        return reward.validate(entry -> entry.value() instanceof Reward
-                ? DataResult.success(entry)
-                : DataResult.error(() -> "type: A " + entry.type().id() + " reward can't be inside another reward"));
+        return reward.validate(entry -> entry.value() instanceof ChoiceReward
+                ? DataResult.error(() -> "A " + ChoiceReward.ID + " reward can't be inside another reward")
+                : DataResult.success(entry));
     }
 
     // RandomSource.nextInt takes an int, so the weights add up to at most Integer.MAX_VALUE.

@@ -92,17 +92,17 @@ class QuestSchemaTest {
     }
 
     @Test
-    void choiceInsideARandomRewardIsRejectedAtTheRandomReward() {
+    void choiceInsideARandomRewardIsRejectedAtTheChoice() {
         String choice = "{\"id\":\"pick\",\"type\":\"customquesting:choice\",\"rewards\":["
                 + "{\"id\":\"a\",\"type\":\"customquesting:xp\",\"levels\":1},"
                 + "{\"id\":\"b\",\"type\":\"customquesting:xp\",\"levels\":2}]}";
         String random = "{\"id\":\"roll\",\"type\":\"customquesting:random\",\"rewards\":["
                 + "{\"reward\":{\"id\":\"c\",\"type\":\"customquesting:xp\",\"levels\":3}},"
                 + "{\"reward\":" + choice + "}]}";
-        List<String> paths = errorPaths("quest.json", "{\"title\":\"T\",\"rewards\":[" + random + "]}");
-
-        assertFalse(paths.isEmpty());
-        assertTrue(paths.stream().allMatch(path -> path.startsWith("/rewards/0")), paths.toString());
+        // The path the loader reports too; see RandomRewardTest.
+        assertEquals(
+                List.of("/rewards/0/rewards/1/reward"),
+                errorPaths("quest.json", "{\"title\":\"T\",\"rewards\":[" + random + "]}"));
     }
 
     @Test

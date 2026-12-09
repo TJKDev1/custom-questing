@@ -86,7 +86,7 @@ class ChoiceRewardTest {
 
         assertEquals(
                 new DecodeError(
-                        "/rewards/0/rewards/1/type",
+                        "/rewards/0/rewards/1",
                         DecodeError.Reason.INVALID_VALUE,
                         "A customquesting:choice reward can't be inside another reward"),
                 error("{\"id\": \"pick\", \"type\": \"customquesting:choice\", \"rewards\": [" + TORCHES + ", " + inner
