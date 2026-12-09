@@ -44,23 +44,25 @@ test("a __proto__ key is written like any other", () => {
 
 test("whole numbers past 2^53 keep every digit", () => {
 	const text =
-		'{\n  "title": "a",\n  "unknown": [\n    9007199254740993,\n    -123456789012345678901,\n    1.234567890123456789012e+24,\n    1e+30\n  ]\n}\n';
+		'{\n  "title": "a",\n  "unknown": [\n    9007199254740993,\n    -123456789012345678901,\n    1.234567890123456789012e+24,\n    1e+999999999,\n    0.5\n  ]\n}\n';
 	assert.equal(canonicalText(parseJson(text), "quest.json"), text);
 	assert.equal(
-		canonicalText(parseJson('{ "unknown": [1234567890123456789012345, 1000000000000000000000] }'), "quest.json"),
-		'{\n  "unknown": [\n    1.234567890123456789012345e+24,\n    1e+21\n  ]\n}\n',
+		canonicalText(
+			parseJson('{ "unknown": [1234567890123456789012345, 1E21, 0.00012345678901234567e20, 1.5] }'),
+			"quest.json",
+		),
+		'{\n  "unknown": [\n    1.234567890123456789012345e+24,\n    1e+21,\n    12345678901234567,\n    1.5\n  ]\n}\n',
 	);
 });
 
 test("a value equal to its default with keys in another order is left out", () => {
-	const book = schemas["book.json"] as { properties: Record<string, object> };
-	const saved = book.properties.chapter_groups;
-	book.properties.chapter_groups = { type: "object", default: { a: 1, b: [2] } };
+	const properties: unknown = Reflect.get(schemas["book.json"] ?? {}, "properties");
+	assert.ok(typeof properties === "object" && properties !== null);
+	const saved: unknown = Reflect.get(properties, "chapter_groups");
+	Reflect.set(properties, "chapter_groups", { type: "object", default: { a: 1, b: [2] } });
 	try {
 		assert.equal(canonicalText({ format: 1, chapter_groups: { b: [2], a: 1 } }, "book.json"), '{\n  "format": 1\n}\n');
 	} finally {
-		if (saved !== undefined) {
-			book.properties.chapter_groups = saved;
-		}
+		Reflect.set(properties, "chapter_groups", saved);
 	}
 });

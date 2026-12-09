@@ -73,7 +73,8 @@ export const schemas: Record<string, object> = {
 // In Chrome 114, Firefox 135 and Safari 18.4, but not yet in TypeScript's lib.
 declare global {
 	interface JSON {
-		rawJSON(text: string): unknown;
+		rawJSON(text: string): object;
+		isRawJSON(value: unknown): boolean;
 	}
 }
 
@@ -88,48 +89,47 @@ function isObject(value: unknown): value is JsonObject {
 	return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
-// JSON.parse, but a whole number outside the safe integer range becomes a bigint, so it keeps every digit as the mod's
-// CanonicalWriter does.
+// JSON.parse, but a whole number outside the safe integer range keeps every digit, as in the mod's CanonicalWriter. It
+// becomes a JSON.rawJSON of the text CanonicalWriter writes for it.
 export function parseJson(text: string): unknown {
-	return JSON.parse(text, (_key, value, context?: { source?: string }) =>
-		typeof value === "number" && !Number.isSafeInteger(value) ? (wholeNumber(context?.source ?? "") ?? value) : value,
-	);
+	return JSON.parse(text, (_key, value, context?: { source?: string }) => {
+		if (typeof value !== "number" || Number.isSafeInteger(value)) {
+			return value;
+		}
+		if (context?.source === undefined) {
+			throw new Error("JSON.parse gave the reviver no source text");
+		}
+		return wholeNumber(context.source) ?? value;
+	});
 }
 
-function wholeNumber(source: string): bigint | undefined {
-	const [, sign = "", whole = "", fraction = "", exponent = "0"] =
-		/^(-?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(source) ?? [];
-	const digits = `${whole}${fraction}`.replace(/0+$/, "");
-	const zeros = Number(exponent) - fraction.length + (whole.length + fraction.length - digits.length);
+// Number::toString's layout, which CanonicalWriter.number follows: plain digits below 1e21, the shortest mantissa and
+// an exponent from there. Undefined for a number that isn't whole.
+function wholeNumber(source: string): object | undefined {
+	const match = /^(-?)(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(source);
+	if (match === null) {
+		throw new Error(`Not a JSON number: ${source}`);
+	}
+	const [, sign, whole = "", fraction = "", exponent = "0"] = match;
+	const significant = `${whole}${fraction}`.replace(/^0+/, "");
+	const digits = significant.replace(/0+$/, "");
+	const point = significant.length - fraction.length + Number(exponent);
+	const zeros = point - digits.length;
 	if (zeros < 0) {
 		return undefined;
 	}
-	return BigInt(`${sign}${digits}`) * 10n ** BigInt(zeros);
+	if (point <= 21) {
+		return JSON.rawJSON(`${sign}${digits}${"0".repeat(zeros)}`);
+	}
+	const mantissa = digits.length > 1 ? `${digits[0]}.${digits.slice(1)}` : digits;
+	return JSON.rawJSON(`${sign}${mantissa}e+${point - 1}`);
 }
 
 // Puts a book, chapter or quest file in canonical form and writes it as JSON.stringify does, with the same rules as the
 // mod's CanonicalWriter so both write the same bytes. See docs/FORMAT.md#canonical-form. schema is book.json,
 // chapter.json or quest.json. The book's format is written as it is, never raised. value is what parseJson returns.
 export function canonicalText(value: unknown, schema: "book.json" | "chapter.json" | "quest.json"): string {
-	const written = JSON.stringify(
-		canonical(value, resolve(schema)),
-		(_key, field: unknown) => (typeof field === "bigint" ? JSON.rawJSON(bigintText(field)) : field),
-		2,
-	);
-	return `${written}\n`;
-}
-
-// Number::toString's layout: plain digits below 1e21, the shortest mantissa and an exponent from there.
-function bigintText(value: bigint): string {
-	if (value < 0n) {
-		return `-${bigintText(-value)}`;
-	}
-	const digits = value.toString();
-	if (digits.length <= 21) {
-		return digits;
-	}
-	const mantissa = digits.replace(/0+$/, "");
-	return `${mantissa[0]}${mantissa.length > 1 ? `.${mantissa.slice(1)}` : ""}e+${digits.length - 1}`;
+	return `${JSON.stringify(canonical(value, resolve(schema)), null, 2)}\n`;
 }
 
 function canonical(value: unknown, schema: Node | undefined): unknown {
@@ -137,7 +137,7 @@ function canonical(value: unknown, schema: Node | undefined): unknown {
 		const items = schema === undefined ? undefined : itemsOf(schema);
 		return value.map((element) => canonical(element, items));
 	}
-	if (!isObject(value)) {
+	if (!isObject(value) || JSON.isRawJSON(value)) {
 		return value;
 	}
 	const properties = new Map<string, Node>();
