@@ -251,28 +251,16 @@ public final class ProgressSync implements QuestEvents.Listener {
         }
         ResourceLocation chapter = viewer.chapter;
         Update update = new Update(viewer.player, chapterReplaced ? chapter : null, frontierReplaced);
-        if (chapter != null) {
-            if (chapterReplaced) {
-                IntList members = current.questsIn(chapter);
-                for (int i = 0; i < members.size(); i++) {
-                    addQuest(update, viewer.player, team, current, members.getInt(i));
-                }
-            } else {
-                IntOpenHashSet quests = new IntOpenHashSet(changes.quests);
-                quests.addAll(viewer.claimed);
-                for (IntIterator it = quests.iterator(); it.hasNext(); ) {
-                    int quest = it.nextInt();
-                    if (QuestIndex.chapterOf(current.id(quest)).equals(chapter)) {
-                        addQuest(update, viewer.player, team, current, quest);
-                    }
-                }
-            }
-        }
+        // Quests a completion makes available may be hidden ones that kept task counts while the team couldn't see
+        // them, so the delta sends their progress too.
+        IntOpenHashSet quests = new IntOpenHashSet();
         if (frontierReplaced) {
             for (IntIterator it = frontier.quests.iterator(); it.hasNext(); ) {
                 addToFrontier(update, current, it.nextInt());
             }
         } else {
+            quests.addAll(changes.quests);
+            quests.addAll(viewer.claimed);
             for (IntIterator it = changes.completed.iterator(); it.hasNext(); ) {
                 int quest = it.nextInt();
                 update.removeFromFrontier(current.id(quest));
@@ -280,6 +268,22 @@ public final class ProgressSync implements QuestEvents.Listener {
                 for (int i = 0; i < dependents.size(); i++) {
                     if (frontier.quests.contains(dependents.getInt(i))) {
                         addToFrontier(update, current, dependents.getInt(i));
+                        quests.add(dependents.getInt(i));
+                    }
+                }
+            }
+        }
+        if (chapter != null) {
+            if (chapterReplaced) {
+                IntList members = current.questsIn(chapter);
+                for (int i = 0; i < members.size(); i++) {
+                    addQuest(update, viewer.player, team, current, members.getInt(i));
+                }
+            } else {
+                for (IntIterator it = quests.iterator(); it.hasNext(); ) {
+                    int quest = it.nextInt();
+                    if (QuestIndex.chapterOf(current.id(quest)).equals(chapter)) {
+                        addQuest(update, viewer.player, team, current, quest);
                     }
                 }
             }

@@ -477,4 +477,23 @@ class ProgressSyncTest {
 
         assertEquals(Set.of("start/a"), byPath(only(0)).keySet());
     }
+
+    @Test
+    void aHiddenQuestRevealedAgainArrivesWithItsCounts() {
+        complete("start/a");
+        complete("start/b");
+        complete("start/c");
+        add("start/hidden", 2);
+        states().reset(PLAYER, index.indexOf(id("start/c")));
+        sync.open(PLAYER, id("start"));
+        flush(0);
+        complete("start/c");
+
+        ProgressUpdate update = only(1);
+
+        assertEquals(Set.of("start/hidden"), paths(update.frontierAdded()));
+        assertEquals(
+                new QuestProgress(id("start/hidden"), false, List.of(new TaskCount("logs", 2)), List.of()),
+                byPath(update).get("start/hidden"));
+    }
 }
