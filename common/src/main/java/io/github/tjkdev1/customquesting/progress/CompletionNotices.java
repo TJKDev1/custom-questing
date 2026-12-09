@@ -44,24 +44,31 @@ public final class CompletionNotices implements QuestEvents.Listener {
         }
     }
 
-    // A quest missing from the index was completed through another index, as GameTests do with their own books.
     @Override
     public void completed(UUID team, ResourceLocation id) {
-        QuestIndex quests = index.get();
-        int quest = quests.indexOf(id);
-        if (quest < 0) {
+        QuestCompleted notice = notice(index.get(), id);
+        if (notice == null) {
             return;
         }
-        Quest definition = quests.quest(quest);
-        QuestCompleted notice = new QuestCompleted(
-                id,
-                definition.title().toComponent(),
-                quests.claim(quest) == Claim.MANUAL && !definition.rewards().isEmpty(),
-                quests.book(quest).theme());
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (QuestStates.teamOf(store, player.getUUID()).equals(team)) {
                 send.accept(player, notice);
             }
         }
+    }
+
+    // Null for a quest missing from the index: it was completed through another index, as GameTests do with their own
+    // books.
+    static @Nullable QuestCompleted notice(QuestIndex quests, ResourceLocation id) {
+        int quest = quests.indexOf(id);
+        if (quest < 0) {
+            return null;
+        }
+        Quest definition = quests.quest(quest);
+        return new QuestCompleted(
+                id,
+                definition.title().toComponent(),
+                quests.claim(quest) == Claim.MANUAL && !definition.rewards().isEmpty(),
+                quests.book(quest).theme());
     }
 }
