@@ -4,13 +4,14 @@ import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.pack.QuestReloadCommand;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
-import io.github.tjkdev1.customquesting.quest.TypeRegistry;
+import io.github.tjkdev1.customquesting.progress.RewardClaims;
 import io.github.tjkdev1.customquesting.team.TeamChanges;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
@@ -22,13 +23,12 @@ import net.minecraft.util.profiling.ProfilerFiller;
 
 public final class CustomQuestingFabric implements ModInitializer {
     // One per game: every data pack load and every quest-only reload goes through it.
-    // No task or reward type is registered yet, so every task and reward is skipped as unknown_type.
-    public static final QuestLoader QUEST_LOADER =
-            new QuestLoader(FabricLoader.getInstance().getConfigDir(), new TypeRegistry<>(), new TypeRegistry<>());
+    public static final QuestLoader QUEST_LOADER = new QuestLoader(
+            FabricLoader.getInstance().getConfigDir(), CustomQuesting.taskTypes(), CustomQuesting.rewardTypes());
 
     @Override
     public void onInitialize() {
-        CustomQuesting.init();
+        CustomQuesting.init(QUEST_LOADER);
         FabricPlatform.registerProtocolCheck();
         // Fabric API registers only listeners with an id. QuestLoader is in common, which can't import Fabric API.
         ResourceManagerHelper.get(PackType.SERVER_DATA)
@@ -55,8 +55,12 @@ public final class CustomQuestingFabric implements ModInitializer {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             UUID team = TeamChanges.of(server).loggedIn(handler.getPlayer().getUUID());
             QuestStates.of(server, QUEST_LOADER.index()).loggedIn(team);
+            new RewardClaims(server, QUEST_LOADER::index).loggedIn(handler.getPlayer());
         });
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
                 QuestStates.loggedOut(server, handler.getPlayer().getUUID()));
+        ServerLifecycleEvents.SERVER_STARTED.register(
+                server -> RewardClaims.serverStarted(server, QUEST_LOADER::index));
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> RewardClaims.serverStopped());
     }
 }

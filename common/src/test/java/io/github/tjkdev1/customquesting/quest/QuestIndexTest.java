@@ -74,6 +74,26 @@ class QuestIndexTest {
     }
 
     @Test
+    void questClaimOverridesItsBooksClaim() {
+        books.put(id("zauto"), decode(Book.CODEC, "{\"format\": 1, \"claim\": \"auto\"}"));
+        chapter("start", "");
+        chapter("auto", ", \"book\": \"examplepack:zauto\"");
+        chapter("lost", ", \"book\": \"examplepack:missing\"");
+        quests.put(id("start/default"), decode(QUEST, "{\"title\": \"T\"}"));
+        quests.put(id("start/own"), decode(QUEST, "{\"title\": \"T\", \"claim\": \"auto\"}"));
+        quests.put(id("auto/default"), decode(QUEST, "{\"title\": \"T\"}"));
+        quests.put(id("auto/own"), decode(QUEST, "{\"title\": \"T\", \"claim\": \"manual\"}"));
+        quests.put(id("lost/default"), decode(QUEST, "{\"title\": \"T\"}"));
+        QuestIndex index = build();
+
+        assertEquals(Claim.MANUAL, index.claim(index.indexOf(id("start/default"))));
+        assertEquals(Claim.AUTO, index.claim(index.indexOf(id("start/own"))));
+        assertEquals(Claim.AUTO, index.claim(index.indexOf(id("auto/default"))));
+        assertEquals(Claim.MANUAL, index.claim(index.indexOf(id("auto/own"))));
+        assertEquals(Claim.MANUAL, index.claim(index.indexOf(id("lost/default"))));
+    }
+
+    @Test
     void chapterOfAQuestIsItsIdWithoutTheLastSegment() {
         assertEquals(id("deep/folder"), QuestIndex.chapterOf(id("deep/folder/quest")));
         assertEquals(id(""), QuestIndex.chapterOf(id("quest")));
