@@ -2,13 +2,13 @@
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { readFolder } from "./pack/folder.ts";
-import { type Pack, readPack, unzipPack, zipPack } from "./pack/pack.ts";
+import { type Pack, type PackZip, readPack, unzipPack, zipPack } from "./pack/pack.ts";
 import { KINDS, type Kind } from "./pack/validate.ts";
 
 const HEADINGS: Record<Kind, string> = { book: "Books", chapter: "Chapters", quest: "Quests" };
 
 // A folder's handle is kept for the session. A zip's files are kept to export them again.
-type Opened = { pack: Pack; folder: FileSystemDirectoryHandle } | { pack: Pack; zip: Map<string, Uint8Array> };
+type Opened = { pack: Pack; folder: FileSystemDirectoryHandle } | { pack: Pack; zip: PackZip };
 
 function App() {
 	const [opened, setOpened] = useState<Opened>();
@@ -25,7 +25,7 @@ function App() {
 		}
 	}
 
-	function exportZip(zip: Map<string, Uint8Array>) {
+	function exportZip(zip: PackZip) {
 		const url = URL.createObjectURL(new Blob([zipPack(zip)], { type: "application/zip" }));
 		const link = document.createElement("a");
 		link.href = url;
@@ -60,7 +60,7 @@ function App() {
 							if (file !== undefined) {
 								open(async () => {
 									const zip = unzipPack(await file.bytes());
-									return { pack: readPack(zip), zip };
+									return { pack: readPack(zip.files), zip };
 								});
 							}
 						}}

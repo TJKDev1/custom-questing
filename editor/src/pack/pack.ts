@@ -39,12 +39,31 @@ export function readPack(files: ReadonlyMap<string, Uint8Array>): Pack {
 	return pack;
 }
 
-// A pack zip has pack.mcmeta at its root, as Minecraft reads it.
-export function unzipPack(zip: Uint8Array): Map<string, Uint8Array> {
-	return new Map(Object.entries(unzipSync(zip)).filter(([path]) => !path.endsWith("/")));
+// Folder is "" or the zip's one top-level folder with its slash; file paths are relative to it.
+export interface PackZip {
+	folder: string;
+	files: Map<string, Uint8Array>;
+}
+
+const isPack = (paths: string[]) => paths.some((path) => path === "pack.mcmeta" || path.startsWith("data/"));
+
+// Minecraft reads a zipped pack from the zip's root, but Explorer and Finder zip a folder inside a top-level folder.
+// Finder also adds __MACOSX/.
+export function unzipPack(zip: Uint8Array): PackZip {
+	const entries = Object.entries(unzipSync(zip)).filter(
+		([path]) => !path.endsWith("/") && !path.startsWith("__MACOSX/"),
+	);
+	const paths = entries.map(([path]) => path);
+	const top = paths[0]?.slice(0, paths[0].indexOf("/") + 1) ?? "";
+	const folder = isPack(paths) || !paths.every((path) => path.startsWith(top)) ? "" : top;
+	const files = new Map(entries.map(([path, bytes]) => [path.slice(folder.length), bytes]));
+	if (!isPack([...files.keys()])) {
+		throw new Error("the zip has no pack.mcmeta or data/ folder at its root or in its one top-level folder");
+	}
+	return { folder, files };
 }
 
 // A copy, because Blob takes no view of a SharedArrayBuffer and fflate's types don't rule one out.
-export function zipPack(files: ReadonlyMap<string, Uint8Array>): Uint8Array<ArrayBuffer> {
-	return new Uint8Array(zipSync(Object.fromEntries(files)));
+export function zipPack({ folder, files }: PackZip): Uint8Array<ArrayBuffer> {
+	return new Uint8Array(zipSync(Object.fromEntries([...files].map(([path, bytes]) => [folder + path, bytes]))));
 }
