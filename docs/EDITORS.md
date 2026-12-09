@@ -88,7 +88,7 @@ Without live sync, the mod watches `config/customquesting/pack/` in singleplayer
 
 | Permission | Default | Allows |
 |---|---|---|
-| `customquesting.edit` | Permission level 2 | Editing pack books |
+| `customquesting.edit` | Permission level 2 | Editing pack books and running `/customquesting reload` |
 | `customquesting.edit.personal` | Nobody | Players creating their own books, stored in the world |
 | `customquesting.admin` | Permission level 2 | Admin commands: complete, reset, inspect |
 

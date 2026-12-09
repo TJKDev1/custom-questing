@@ -106,7 +106,7 @@ Editors write to `config/customquesting/pack/` and call a quest-only reload. It 
 
 The quest-only reload lists the folder's `data/<namespace>/customquesting/` JSON files with their modification times and sizes. It re-reads the files that changed since the last datapack load or quest-only reload, and looks each one up in the packs of the last datapack load, top first. A higher pack still overrides the folder, a deleted file falls back to the copy in a lower pack, and a higher pack's `filter` in its `pack.mcmeta` hides the copies below it, so a following `/reload` gives the same result.
 
-Some file systems store modification times in steps of up to 2 seconds, so a file rewritten within one step can keep its time and size. The listing keeps the content of each file modified within 2 seconds before it, and the next reload compares that content. Until milestone 1 brings the editors' call, `/customquesting reload` runs the quest-only reload, at permission level 2.
+Some file systems store modification times in steps of up to 2 seconds, so a file rewritten within one step can keep its time and size. The listing keeps the content of each file modified within 2 seconds before it, and the next reload compares that content. Until milestone 1 brings the editors' call, `/customquesting reload` runs the quest-only reload for sources with the [`customquesting.edit`](EDITORS.md#permissions) permission.
 
 | Files in the folder | Changed | Median time |
 |---|---|---|

@@ -1,6 +1,7 @@
 package io.github.tjkdev1.customquesting.fabric.compat.fabricpermissionsapi;
 
 import com.mojang.authlib.GameProfile;
+import io.github.tjkdev1.customquesting.gametest.PermissionGameTests;
 import io.github.tjkdev1.customquesting.gametest.TestPlayers;
 import io.github.tjkdev1.customquesting.platform.Platform;
 import io.github.tjkdev1.customquesting.platform.QuestPermission;
@@ -63,6 +64,12 @@ public final class PermissionsApiGameTest {
                 assertPermission(helper, granted.createCommandSourceStack(), permission, true, "a player it grants");
                 assertPermission(helper, denied.createCommandSourceStack(), permission, false, "an op it denies");
             }
+            helper.assertTrue(
+                    PermissionGameTests.canReload(granted.createCommandSourceStack()),
+                    "a player it grants customquesting.edit can't reload");
+            helper.assertFalse(
+                    PermissionGameTests.canReload(denied.createCommandSourceStack()),
+                    "an op it denies customquesting.edit can reload");
         } finally {
             server.getPlayerList().getOps().remove(denied.getGameProfile());
             ANSWERS.remove(granted.getUUID());
