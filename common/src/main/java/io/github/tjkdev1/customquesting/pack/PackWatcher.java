@@ -52,7 +52,8 @@ public final class PackWatcher {
     // Only an integrated server watches. On the others, /customquesting reload runs the quest-only reload.
     public static void serverStarted(MinecraftServer server, QuestLoader loader) {
         if (server.isSingleplayer()) {
-            running = start(loader.folder(), server, loader::reloadChanged).orElse(null);
+            running = start(loader.folder(), server, () -> loader.reloadChanged(server))
+                    .orElse(null);
         }
     }
 

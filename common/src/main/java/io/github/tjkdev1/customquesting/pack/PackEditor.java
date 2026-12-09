@@ -119,7 +119,7 @@ public final class PackEditor {
             FileEditResult result = write(log(server), name, id, edit, path.get(), text);
             server.execute(() -> {
                 if (result.outcome() == Outcome.ACCEPTED) {
-                    loader.reloadChanged();
+                    loader.reloadChanged(server);
                 }
                 ServerPlayer online = server.getPlayerList().getPlayer(id);
                 if (online != null) {
