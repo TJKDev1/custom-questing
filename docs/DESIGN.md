@@ -27,7 +27,7 @@ Not planned: a scripting language of our own (KubeJS covers scripting), legacy F
 
 NeoForge and Fabric, Java 21, Minecraft 1.21.1.
 
-The users are pack authors, so the version is the one content packs use. Modrinth search on 2026-12-06 listed 5,377 modpacks for 1.21.1 and between 1,143 and 1,734 for each of 26.1.2, 26.2 and 26.3. The most-downloaded 26.x packs are performance and vanilla-plus packs, which rarely ship quests. The big content packs, including the two largest Cobblemon packs, are on 1.21.1. Create, Ponder, Cobblemon, EMI and Mekanism had no 26.x build.
+The users are pack authors, so the version is the one content packs use. Modrinth search on 2026-12-09 listed 5,377 modpacks for 1.21.1, between 1,167 and 1,739 for each of 26.1.2, 26.2 and 26.3, and 36 for 26.4, released the day before. The most-downloaded 26.x packs are performance and vanilla-plus packs, which rarely ship quests. The big content packs, including the two largest Cobblemon packs, are on 1.21.1. Create, Cobblemon, EMI and Mekanism had no 26.x build.
 
 1.20.1 lists 7,429 packs but runs on legacy Forge and pre-component item NBT. Supporting it would mean a third loader and a second item format.
 
@@ -70,6 +70,8 @@ The table compares the 1.21.1 jar we build against (NeoForm `1.21.1-20240808.144
 | Libraries | DataFixerUpper 8.0.16 is 9.0.19, where `Codec.unit` is `MapCodec.unitCodec`. authlib 6.0.54 is 7.0.63, where `GameProfile.getId()` is `id()` | Find and replace |
 
 **When to move:** when Create and Cobblemon both ship builds for a 26.x version. Re-check before Stable 1.0. We never maintain both versions at once.
+
+Checked on 2026-12-09: neither ships a 26.x build, so we stay on 1.21.1. Create's newest Modrinth build is 6.0.10 for 1.21.1, from 2026-04-21, and Cobblemon's is 1.8.4 for 1.21.1, from 2026-10-27.
 
 ## Where quest data lives
 
