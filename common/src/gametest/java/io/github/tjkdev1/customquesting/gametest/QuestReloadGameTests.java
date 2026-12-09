@@ -98,51 +98,46 @@ public final class QuestReloadGameTests {
     private static void canonicalPackHasOnlyUnregisteredTypeErrors(GameTestHelper helper, QuestLoader loader) {
         MinecraftServer server = helper.getLevel().getServer();
         Path pack = copyCanonicalPack(loader.folder());
-        CompletableFuture<Void> reload =
-                server.reloadResources(server.getPackRepository().getSelectedIds());
-        helper.startSequence()
-                .thenWaitUntil(() -> waitFor(reload))
-                .thenExecute(() -> {
-                    QuestIndex index = loader.index();
-                    int skipped = 0;
-                    for (Map.Entry<ResourceLocation, DecodeError> entry :
-                            loader.errors().entrySet()) {
-                        if (!entry.getKey().getNamespace().equals(NAMESPACE)) {
-                            continue;
-                        }
-                        DecodeError error = entry.getValue();
-                        String list = error.path().split("/", -1)[1];
-                        if (error.reason() != DecodeError.Reason.UNKNOWN_TYPE
-                                || !UNREGISTERED.contains(list + " " + error.value())) {
-                            throw new GameTestAssertException("Expected no error in " + entry.getKey() + ", but got "
-                                    + error.path() + " " + error.reason() + " " + error.value());
-                        }
-                        skipped++;
-                    }
-                    int linked = 0;
-                    for (int quest = 0; quest < index.size(); quest++) {
-                        if (!index.id(quest).getNamespace().equals(NAMESPACE)) {
-                            continue;
-                        }
-                        linked++;
-                        for (DecodeError problem : index.problems(quest)) {
-                            if (problem.reason() != DecodeError.Reason.SKIPPED_DEPENDENCY) {
-                                throw new GameTestAssertException("Expected no problem in " + index.id(quest)
-                                        + ", but got " + problem.path() + " " + problem.reason());
-                            }
-                        }
-                    }
-                    long quests = jsonFiles(fixtures().resolve("canonical/data/examplepack/customquesting/quest"))
-                            .size();
-                    helper.assertValueEqual(linked + skipped, (int) quests, "the canonical quests linked or skipped");
-                    helper.assertValueEqual(
-                            index.chaptersOf(ResourceLocation.fromNamespaceAndPath(NAMESPACE, "main"))
-                                    .size(),
-                            3,
-                            "the canonical chapters");
-                    deleteTree(pack);
-                })
-                .thenSucceed();
+        TestReloads.waitFor(
+                server, server.reloadResources(server.getPackRepository().getSelectedIds()));
+        QuestIndex index = loader.index();
+        int skipped = 0;
+        for (Map.Entry<ResourceLocation, DecodeError> entry : loader.errors().entrySet()) {
+            if (!entry.getKey().getNamespace().equals(NAMESPACE)) {
+                continue;
+            }
+            DecodeError error = entry.getValue();
+            String list = error.path().split("/", -1)[1];
+            if (error.reason() != DecodeError.Reason.UNKNOWN_TYPE
+                    || !UNREGISTERED.contains(list + " " + error.value())) {
+                throw new GameTestAssertException("Expected no error in " + entry.getKey() + ", but got " + error.path()
+                        + " " + error.reason() + " " + error.value());
+            }
+            skipped++;
+        }
+        int linked = 0;
+        for (int quest = 0; quest < index.size(); quest++) {
+            if (!index.id(quest).getNamespace().equals(NAMESPACE)) {
+                continue;
+            }
+            linked++;
+            for (DecodeError problem : index.problems(quest)) {
+                if (problem.reason() != DecodeError.Reason.SKIPPED_DEPENDENCY) {
+                    throw new GameTestAssertException("Expected no problem in " + index.id(quest) + ", but got "
+                            + problem.path() + " " + problem.reason());
+                }
+            }
+        }
+        long quests = jsonFiles(fixtures().resolve("canonical/data/examplepack/customquesting/quest"))
+                .size();
+        helper.assertValueEqual(linked + skipped, (int) quests, "the canonical quests linked or skipped");
+        helper.assertValueEqual(
+                index.chaptersOf(ResourceLocation.fromNamespaceAndPath(NAMESPACE, "main"))
+                        .size(),
+                3,
+                "the canonical chapters");
+        deleteTree(pack);
+        helper.succeed();
     }
 
     // Uses its own loader, with a placeholder for every type that has a schema fragment, as FixtureDecodeTest does,
@@ -163,45 +158,38 @@ public final class QuestReloadGameTests {
             copy(fixture, pack.resolve("customquesting").resolve(path));
             fixtures.put(ResourceLocation.fromNamespaceAndPath(NAMESPACE, "customquesting/" + path), fixture);
         }
-        CompletableFuture<Void> load = load(loader, server);
-        helper.startSequence()
-                .thenWaitUntil(() -> waitFor(load))
-                .thenExecute(() -> {
-                    QuestIndex index = loader.index();
-                    fixtures.forEach((file, fixture) -> {
-                        JsonObject expected = JsonParser.parseString(read(fixture.resolveSibling(
-                                        fixture.getFileName().toString().replace(".json", ".expected.json"))))
-                                .getAsJsonObject();
-                        String reason = expected.get("reason").getAsString();
-                        DecodeError error;
-                        if (reason.equals("unknown_dependency")) {
-                            String path = file.getPath();
-                            ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
-                                    NAMESPACE,
-                                    path.substring("customquesting/quest/".length(), path.length() - ".json".length()));
-                            error = index.problems(index.indexOf(id)).getFirst();
-                        } else {
-                            error = loader.errors().get(file);
-                            if (error == null) {
-                                throw new GameTestAssertException("Expected " + file + " to be skipped");
-                            }
-                        }
-                        // The codecs report a wrong JSON type as invalid_value; see docs/FORMAT.md#bad-data.
-                        String codecReason = reason.equals("wrong_type") ? "invalid_value" : reason;
-                        helper.assertValueEqual(
-                                error.path(), expected.get("path").getAsString(), file + " path");
-                        helper.assertValueEqual(
-                                error.translationKey(), "customquesting.error." + codecReason, file + " reason");
-                    });
-                    helper.assertValueEqual(
-                            Set.copyOf(loader.errors().keySet()),
-                            fixtures.keySet().stream()
-                                    .filter(file -> !file.getPath().endsWith("/unknown_dependency.json"))
-                                    .collect(Collectors.toSet()),
-                            "the files with errors");
-                    deleteTree(pack);
-                })
-                .thenSucceed();
+        TestReloads.waitFor(server, load(loader, server));
+        QuestIndex index = loader.index();
+        fixtures.forEach((file, fixture) -> {
+            JsonObject expected = JsonParser.parseString(read(fixture.resolveSibling(
+                            fixture.getFileName().toString().replace(".json", ".expected.json"))))
+                    .getAsJsonObject();
+            String reason = expected.get("reason").getAsString();
+            DecodeError error;
+            if (reason.equals("unknown_dependency")) {
+                String path = file.getPath();
+                ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                        NAMESPACE, path.substring("customquesting/quest/".length(), path.length() - ".json".length()));
+                error = index.problems(index.indexOf(id)).getFirst();
+            } else {
+                error = loader.errors().get(file);
+                if (error == null) {
+                    throw new GameTestAssertException("Expected " + file + " to be skipped");
+                }
+            }
+            // The codecs report a wrong JSON type as invalid_value; see docs/FORMAT.md#bad-data.
+            String codecReason = reason.equals("wrong_type") ? "invalid_value" : reason;
+            helper.assertValueEqual(error.path(), expected.get("path").getAsString(), file + " path");
+            helper.assertValueEqual(error.translationKey(), "customquesting.error." + codecReason, file + " reason");
+        });
+        helper.assertValueEqual(
+                Set.copyOf(loader.errors().keySet()),
+                fixtures.keySet().stream()
+                        .filter(file -> !file.getPath().endsWith("/unknown_dependency.json"))
+                        .collect(Collectors.toSet()),
+                "the files with errors");
+        deleteTree(pack);
+        helper.succeed();
     }
 
     // Edits one quest, runs the quest-only reload, then checks that a full load of the same files gives the same book.
@@ -210,45 +198,22 @@ public final class QuestReloadGameTests {
         Types types = placeholderTypes();
         QuestLoader loader = types.loader(configDirectory);
         Path pack = copyCanonicalPack(loader.folder());
-        State state = new State(load(loader, server));
-        helper.startSequence()
-                .thenWaitUntil(() -> waitFor(state.load))
-                .thenExecute(() -> {
-                    Path wood = pack.resolve("customquesting/quest/getting_started/wood.json");
-                    write(wood, read(wood).replace("\"Punch a Tree\"", "\"Punch Two Trees\""));
-                    helper.assertValueEqual(
-                            loader.reloadChanged(),
-                            Set.of(ResourceLocation.fromNamespaceAndPath(NAMESPACE, "getting_started")),
-                            "the changed chapters");
-                    helper.assertValueEqual(
-                            quest(loader, "getting_started/wood")
-                                    .title()
-                                    .toComponent()
-                                    .getString(),
-                            "Punch Two Trees",
-                            "the edited title");
-                    state.afterQuestReload = quests(loader);
-                    state.fresh = types.loader(configDirectory);
-                    state.load = load(state.fresh, server);
-                })
-                .thenWaitUntil(() -> waitFor(state.load))
-                .thenExecute(() -> {
-                    helper.assertValueEqual(
-                            quests(state.fresh), state.afterQuestReload, "the quests after a full load");
-                    deleteTree(pack);
-                })
-                .thenSucceed();
-    }
-
-    // Steps of a GameTest sequence run one after another on the server thread.
-    private static final class State {
-        private CompletableFuture<Void> load;
-        private Map<ResourceLocation, Quest> afterQuestReload = Map.of();
-        private @Nullable QuestLoader fresh;
-
-        private State(CompletableFuture<Void> load) {
-            this.load = load;
-        }
+        TestReloads.waitFor(server, load(loader, server));
+        Path wood = pack.resolve("customquesting/quest/getting_started/wood.json");
+        write(wood, read(wood).replace("\"Punch a Tree\"", "\"Punch Two Trees\""));
+        helper.assertValueEqual(
+                loader.reloadChanged(),
+                Set.of(ResourceLocation.fromNamespaceAndPath(NAMESPACE, "getting_started")),
+                "the changed chapters");
+        helper.assertValueEqual(
+                quest(loader, "getting_started/wood").title().toComponent().getString(),
+                "Punch Two Trees",
+                "the edited title");
+        QuestLoader fresh = types.loader(configDirectory);
+        TestReloads.waitFor(server, load(fresh, server));
+        helper.assertValueEqual(quests(fresh), quests(loader), "the quests after a full load");
+        deleteTree(pack);
+        helper.succeed();
     }
 
     private record Types(TypeRegistry<TaskType<?>> tasks, TypeRegistry<RewardType<?>> rewards) {
@@ -291,23 +256,13 @@ public final class QuestReloadGameTests {
         return index.quest(index.indexOf(ResourceLocation.fromNamespaceAndPath(NAMESPACE, path)));
     }
 
-    private static Map<ResourceLocation, Quest> quests(@Nullable QuestLoader loader) {
-        if (loader == null) {
-            throw new IllegalStateException("The full load starts before this step");
-        }
+    private static Map<ResourceLocation, Quest> quests(QuestLoader loader) {
         QuestIndex index = loader.index();
         Map<ResourceLocation, Quest> quests = new HashMap<>();
         for (int quest = 0; quest < index.size(); quest++) {
             quests.put(index.id(quest), index.quest(quest));
         }
         return quests;
-    }
-
-    private static void waitFor(CompletableFuture<Void> reload) {
-        if (!reload.isDone()) {
-            throw new GameTestAssertException("Waiting for the reload");
-        }
-        reload.join();
     }
 
     // The GameTest server runs in a folder inside the repository, such as neoforge/build/run/gameTest.

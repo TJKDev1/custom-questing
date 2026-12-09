@@ -9,7 +9,6 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
 import java.util.function.UnaryOperator;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.CriteriaTriggers;
@@ -137,21 +136,12 @@ public final class CriterionTaskGameTests {
         ServerPlayer player = TestPlayers.join(server);
         CriterionTask task = start(player, "reload", ANY_FOOD, 5);
         eat(player, Items.BREAD.getDefaultInstance());
-        CompletableFuture<Void> reload =
-                server.reloadResources(server.getPackRepository().getSelectedIds());
-        helper.startSequence()
-                .thenWaitUntil(() -> {
-                    if (!reload.isDone()) {
-                        throw new GameTestAssertException("Waiting for the reload");
-                    }
-                })
-                .thenExecute(() -> {
-                    reload.join();
-                    eat(player, Items.BREAD.getDefaultInstance());
-                    assertProgress(player, task, 2);
-                    TestPlayers.leave(player);
-                })
-                .thenSucceed();
+        TestReloads.waitFor(
+                server, server.reloadResources(server.getPackRepository().getSelectedIds()));
+        eat(player, Items.BREAD.getDefaultInstance());
+        assertProgress(player, task, 2);
+        TestPlayers.leave(player);
+        helper.succeed();
     }
 
     private static void eat(ServerPlayer player, ItemStack food) {
