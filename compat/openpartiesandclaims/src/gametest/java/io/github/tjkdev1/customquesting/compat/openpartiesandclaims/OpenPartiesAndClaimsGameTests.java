@@ -9,6 +9,7 @@ import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
@@ -38,6 +39,14 @@ public final class OpenPartiesAndClaimsGameTests extends TeamProviderGameTests {
                 0L,
                 true,
                 OpenPartiesAndClaimsGameTests::newPartyStartsWithOwnersProgress));
+        tests.add(new TestFunction(
+                BATCH,
+                BATCH + ".membersoutsideapartyarethatplayer",
+                emptyStructure,
+                200,
+                0L,
+                true,
+                OpenPartiesAndClaimsGameTests::membersOutsideAPartyAreThatPlayer));
         return tests;
     }
 
@@ -99,6 +108,30 @@ public final class OpenPartiesAndClaimsGameTests extends TeamProviderGameTests {
                     store.team(owner.getUUID()).count(QUEST, "count"), 3L, "the count copied on removing the party");
         } finally {
             TestPlayers.leave(owner);
+        }
+        helper.succeed();
+    }
+
+    // A player outside a party is a team of one. An id the progress store doesn't know as a player, such as a removed
+    // party's, has no members.
+    private static void membersOutsideAPartyAreThatPlayer(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        ServerPlayer player = TestPlayers.join(server, new GameProfile(UUID.randomUUID(), "loner"));
+        UUID id = player.getUUID();
+        try {
+            PartyTeams teams = new PartyTeams(server);
+            helper.assertValueEqual(teams.team(id), id, "the team of a player outside a party");
+            helper.assertValueEqual(teams.members(id), Set.of(id), "the members of that player's team");
+            helper.assertValueEqual(teams.members(UUID.randomUUID()), Set.of(), "the members of an unknown id");
+            IServerPartyAPI party =
+                    Objects.requireNonNull(parties(server).createPartyForOwner(player), "the created party");
+            UUID partyId = party.getId();
+            helper.assertValueEqual(teams.members(partyId), Set.of(id), "the members of the party");
+            parties(server).removeParty(party);
+            helper.assertValueEqual(teams.members(partyId), Set.of(), "the members of the removed party");
+            helper.assertValueEqual(teams.members(id), Set.of(id), "the members of the owner's team of one");
+        } finally {
+            TestPlayers.leave(player);
         }
         helper.succeed();
     }
