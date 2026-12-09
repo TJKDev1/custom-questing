@@ -19,13 +19,11 @@ class ScrollListTest {
     private static final int WHITE = 0xFFFFFFFF;
     private static final int THUMB = 0xA0FFFFFF;
 
-    // Each click sound is recorded as -1, before the row it was played for.
-    private final List<Integer> clicks = new ArrayList<>();
+    private final List<String> clicks = new ArrayList<>();
     private final ScrollList list = new ScrollList(
             ROW_HEIGHT,
             (canvas, row, left, top, right) -> canvas.text("row " + row, left, top, WHITE),
-            clicks::add,
-            () -> clicks.add(-1));
+            () -> clicks.add("click"));
 
     ScrollListTest() {
         list.setBounds(0, TOP, 100, BOTTOM);
@@ -176,35 +174,21 @@ class ScrollListTest {
     }
 
     @Test
-    void pressOnARowPlaysTheClickSoundThenSelectsIt() {
+    void pressOnARowPlaysTheClickSoundAfterScrolling() {
         assertTrue(list.mouseClicked(95, TOP + 2 * ROW_HEIGHT));
         list.mouseScrolled(50, 50, -1);
         assertTrue(list.mouseClicked(0, TOP));
 
-        assertEquals(List.of(-1, 2, -1, 3), clicks);
+        assertEquals(2, clicks.size());
     }
 
     @Test
-    void rowAtCountsTheScrollOffset() {
-        assertEquals(0, list.rowAt(0, TOP));
-        assertEquals(1, list.rowAt(95, TOP + ROW_HEIGHT));
-
-        list.mouseScrolled(50, 50, -1);
-
-        assertEquals(3, list.rowAt(50, TOP));
-    }
-
-    @Test
-    void rowAtIsMinusOneOffTheRows() {
-        assertEquals(-1, list.rowAt(96, 50));
-        assertEquals(-1, list.rowAt(-1, 50));
-        assertEquals(-1, list.rowAt(50, TOP - 1));
-        assertEquals(-1, list.rowAt(50, BOTTOM));
-
+    void pressBelowTheLastRowPlaysNothing() {
         list.setRowCount(5);
 
-        assertEquals(4, list.rowAt(99, TOP + 5 * ROW_HEIGHT - 1));
-        assertEquals(-1, list.rowAt(50, TOP + 5 * ROW_HEIGHT));
+        assertFalse(list.mouseClicked(50, TOP + 5 * ROW_HEIGHT));
+        assertTrue(list.mouseClicked(99, TOP + 5 * ROW_HEIGHT - 1));
+        assertEquals(1, clicks.size());
     }
 
     @Test

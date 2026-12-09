@@ -37,7 +37,6 @@ public final class UiTestScreen extends CanvasScreen {
     private final ScrollList list = new ScrollList(
             ROW_HEIGHT,
             this::renderRow,
-            this::rowClicked,
             () -> UiSound.play(
                     ThemeLoader.INSTANCE.find(ThemeLoader.DEFAULT).sounds().click(), CLICK_VOLUME));
     private final TextArea textArea;
@@ -112,10 +111,6 @@ public final class UiTestScreen extends CanvasScreen {
             canvas.fill(left, top, right, top + ROW_HEIGHT, STRIPE_COLOR);
         }
         canvas.text(rowLabels[row], left + 4, top + 2, TEXT_COLOR);
-    }
-
-    private void rowClicked(int row) {
-        textArea.setFocused(false);
     }
 
     @Override

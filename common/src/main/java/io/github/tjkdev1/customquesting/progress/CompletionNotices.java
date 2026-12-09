@@ -56,7 +56,8 @@ public final class CompletionNotices implements QuestEvents.Listener {
         QuestCompleted notice = new QuestCompleted(
                 id,
                 definition.title().toComponent(),
-                quests.claim(quest) == Claim.MANUAL && !definition.rewards().isEmpty());
+                quests.claim(quest) == Claim.MANUAL && !definition.rewards().isEmpty(),
+                quests.book(quest).theme());
         for (ServerPlayer player : server.getPlayerList().getPlayers()) {
             if (QuestStates.teamOf(store, player.getUUID()).equals(team)) {
                 send.accept(player, notice);

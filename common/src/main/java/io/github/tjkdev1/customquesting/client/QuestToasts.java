@@ -7,6 +7,7 @@ import io.github.tjkdev1.customquesting.network.QuestCompleted;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 
 // See docs/DESIGN.md#sounds-and-toasts.
 public final class QuestToasts {
@@ -14,10 +15,12 @@ public final class QuestToasts {
 
     private QuestToasts() {}
 
-    // Runs on the client thread. The client doesn't know the book's theme yet, so the sounds come from the default
-    // theme, which a resource pack can change.
+    // Runs on the client thread.
     public static void show(QuestCompleted completed) {
-        Theme.Sounds sounds = ThemeLoader.INSTANCE.find(ThemeLoader.DEFAULT).sounds();
+        ResourceLocation theme = completed.theme();
+        Theme.Sounds sounds = ThemeLoader.INSTANCE
+                .find(theme == null ? ThemeLoader.DEFAULT : theme)
+                .sounds();
         String heading = completed.rewardsReady()
                 ? "customquesting.message.rewards_ready"
                 : "customquesting.message.quest_completed";

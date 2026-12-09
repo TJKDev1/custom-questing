@@ -67,6 +67,22 @@ class QuestIndexTest {
     }
 
     @Test
+    void questsBookIsItsChaptersBookOrTheDefault() {
+        books.put(id("zdark"), decode(Book.CODEC, "{\"format\": 1, \"theme\": \"examplepack:dark\"}"));
+        chapter("start", "");
+        chapter("dark", ", \"book\": \"examplepack:zdark\"");
+        chapter("lost", ", \"book\": \"examplepack:missing\"");
+        quests.put(id("start/quest"), decode(QUEST, "{\"title\": \"T\"}"));
+        quests.put(id("dark/quest"), decode(QUEST, "{\"title\": \"T\"}"));
+        quests.put(id("lost/quest"), decode(QUEST, "{\"title\": \"T\"}"));
+        QuestIndex index = build();
+
+        assertEquals(null, index.book(index.indexOf(id("start/quest"))).theme());
+        assertEquals(id("dark"), index.book(index.indexOf(id("dark/quest"))).theme());
+        assertEquals(Book.DEFAULT, index.book(index.indexOf(id("lost/quest"))));
+    }
+
+    @Test
     void chapterOfAQuestIsItsIdWithoutTheLastSegment() {
         assertEquals(id("deep/folder"), QuestIndex.chapterOf(id("deep/folder/quest")));
         assertEquals(id(""), QuestIndex.chapterOf(id("quest")));

@@ -1,7 +1,6 @@
 package io.github.tjkdev1.customquesting.client.ui;
 
 import io.github.tjkdev1.customquesting.client.render.QuestCanvas;
-import java.util.function.IntConsumer;
 
 // A list of equal-height rows that draws only the rows inside its bounds, so its cost per frame doesn't depend on the
 // row count.
@@ -16,7 +15,6 @@ public final class ScrollList {
 
     private final int rowHeight;
     private final RowRenderer rows;
-    private final IntConsumer clicked;
     private final Runnable clickSound;
     private final Scroller scroller = new Scroller();
     private final Scrollbar scrollbar = new Scrollbar(scroller);
@@ -26,11 +24,10 @@ public final class ScrollList {
     private int right;
     private int bottom;
 
-    // clickSound plays before clicked runs, on every row click. See docs/DESIGN.md#sounds-and-toasts.
-    public ScrollList(int rowHeight, RowRenderer rows, IntConsumer clicked, Runnable clickSound) {
+    // clickSound plays on every row click. See docs/DESIGN.md#sounds-and-toasts.
+    public ScrollList(int rowHeight, RowRenderer rows, Runnable clickSound) {
         this.rowHeight = rowHeight;
         this.rows = rows;
-        this.clicked = clicked;
         this.clickSound = clickSound;
     }
 
@@ -57,7 +54,7 @@ public final class ScrollList {
     }
 
     // The row under the point, or -1 if no row is there.
-    public int rowAt(double x, double y) {
+    private int rowAt(double x, double y) {
         if (x < left || x >= rowsRight() || y < top || y >= bottom) {
             return -1;
         }
@@ -93,12 +90,10 @@ public final class ScrollList {
         if (scrollbar.mouseClicked(mouseX, mouseY)) {
             return true;
         }
-        int row = rowAt(mouseX, mouseY);
-        if (row < 0) {
+        if (rowAt(mouseX, mouseY) < 0) {
             return false;
         }
         clickSound.run();
-        clicked.accept(row);
         return true;
     }
 

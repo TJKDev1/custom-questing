@@ -26,7 +26,7 @@
       "description": "The sound events the quest book plays. A sound event is listed in a resource pack's sounds.json.",
       "type": "object",
       "properties": {
-        "click": { "$ref": "#/$defs/sound", "description": "A button or list row is clicked." },
+        "click": { "$ref": "#/$defs/sound", "description": "A list row is clicked. Vanilla buttons play their own click." },
         "quest_completed": { "$ref": "#/$defs/sound", "description": "The player's team completes a quest." },
         "rewards_ready": {
           "$ref": "#/$defs/sound",
