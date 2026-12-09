@@ -1,7 +1,7 @@
 /// <reference types="wicg-file-system-access" />
-import { StrictMode, useState } from "react";
+import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { readFolder } from "./pack/folder.ts";
+import { changesPack, readFolder } from "./pack/folder.ts";
 import { type Pack, type PackZip, readPack, unzipPack, zipPack } from "./pack/pack.ts";
 import { KINDS, type Kind } from "./pack/validate.ts";
 
@@ -13,6 +13,61 @@ type Opened = { pack: Pack; folder: FileSystemDirectoryHandle } | { pack: Pack; 
 function App() {
 	const [opened, setOpened] = useState<Opened>();
 	const [failure, setFailure] = useState<string>();
+	const folder = opened !== undefined && "folder" in opened ? opened.folder : undefined;
+
+	useEffect(() => {
+		if (folder === undefined || !("FileSystemObserver" in window)) {
+			return;
+		}
+		// One read at a time: changes during a read start one more read after it. A read shows only while its folder is
+		// still open, and a successful one clears its own earlier failure but not the stopped-watching message.
+		let stopped = false;
+		let reading = false;
+		let again = false;
+		let rereadFailure: string | undefined;
+		async function reread(folder: FileSystemDirectoryHandle) {
+			if (reading) {
+				again = true;
+				return;
+			}
+			reading = true;
+			do {
+				again = false;
+				try {
+					const pack = readPack(await readFolder(folder));
+					if (!stopped) {
+						setOpened((open) =>
+							open !== undefined && "folder" in open && open.folder === folder ? { pack, folder } : open,
+						);
+						setFailure((failure) => (failure === rereadFailure ? undefined : failure));
+					}
+				} catch (e) {
+					if (!stopped) {
+						rereadFailure = `Can't reread the pack: ${e instanceof Error ? e.message : String(e)}`;
+						setFailure(rereadFailure);
+					}
+				}
+			} while (again && !stopped);
+			reading = false;
+		}
+		const observer = new FileSystemObserver((records) => {
+			if (records.some((record) => record.type === "errored")) {
+				setFailure("The editor stopped watching the pack folder. Open it again to reload changed files.");
+			}
+			if (changesPack(records)) {
+				reread(folder);
+			}
+		});
+		observer.observe(folder, { recursive: true }).catch((e) => {
+			if (!stopped) {
+				setFailure(`Can't watch the pack: ${e}`);
+			}
+		});
+		return () => {
+			stopped = true;
+			observer.disconnect();
+		};
+	}, [folder]);
 
 	async function open(read: () => Promise<Opened>) {
 		try {
