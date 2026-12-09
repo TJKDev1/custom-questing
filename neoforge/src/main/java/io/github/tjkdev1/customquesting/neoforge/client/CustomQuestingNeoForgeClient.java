@@ -24,12 +24,11 @@ import net.neoforged.neoforge.common.NeoForge;
 @Mod(value = CustomQuesting.MOD_ID, dist = Dist.CLIENT)
 public final class CustomQuestingNeoForgeClient {
     public CustomQuestingNeoForgeClient(IEventBus modBus) {
+        // No client screen reads FileEditResult yet, so the handler ignores it.
         NeoForgePlatform.setClientHandler(payload -> {
-            if (!(payload instanceof QuestCompleted completed)) {
-                throw new IllegalStateException(
-                        "No client handler for payload " + payload.type().id());
+            if (payload instanceof QuestCompleted completed) {
+                QuestToasts.show(completed);
             }
-            QuestToasts.show(completed);
         });
         modBus.addListener(
                 RegisterClientReloadListenersEvent.class, event -> event.registerReloadListener(ThemeLoader.INSTANCE));
