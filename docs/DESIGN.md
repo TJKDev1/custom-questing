@@ -334,3 +334,7 @@ Official addons are built while their parts of the API are still experimental. E
 ## Open decisions
 
 - **Editor UI framework:** decided: React 19. See [EDITORS.md](EDITORS.md#web-editor).
+- **Editor host:** decided: GitHub Pages at `https://tjkdev1.github.io/custom-questing/`, deployed from CI. It costs nothing, needs no domain, and is served over HTTPS. The trusted origin is `https://tjkdev1.github.io`; see [EDITORS.md](EDITORS.md#security). See [issue #203](https://github.com/TJKDev1/custom-questing/issues/203).
+- **`ponder` task:** decided: none in Stable 1.0. Every other task is checked on the server, and a modified client could complete one the client reports; see [COMPAT.md](COMPAT.md#scene-completion). It can return as an experimental task if packs ask for it. See [issue #219](https://github.com/TJKDev1/custom-questing/issues/219).
+- **Maven host:** decided: Maven Central; see [API](#api) and [issue #232](https://github.com/TJKDev1/custom-questing/issues/232).
+- **Desktop wrapper:** decided: none in Stable 1.0. The hosted editor covers editing without the game. The desktop app stays experimental, and its wrapper is chosen when it's built. See [issue #278](https://github.com/TJKDev1/custom-questing/issues/278).

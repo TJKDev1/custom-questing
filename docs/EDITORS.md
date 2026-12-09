@@ -27,7 +27,7 @@ One web app, delivered three ways:
 |---|---|
 | Hosted site | At `https://tjkdev1.github.io/custom-questing/`, deployed from CI to GitHub Pages. Opens a pack folder through the File System Access API in Chromium; other browsers import and export a zip |
 | Served by the game client | The client mod serves the editor on localhost and relays live edits to the game |
-| Desktop app | Experimental, not in Stable 1.0. The same build in a desktop wrapper with direct file access. For Stable 1.0, the hosted site and the editor served by the game client cover the same uses |
+| Desktop app | The same build in a desktop wrapper with direct file access. Not in Stable 1.0; see [Open decisions](DESIGN.md#open-decisions) |
 
 The editor needs item names, icons and tags for whatever mods the pack has. Minecraft's assets can't be redistributed and every pack differs, so the mod exports them. `/customquesting editor export`, a client command, writes `editor-data/` into the pack folder:
 

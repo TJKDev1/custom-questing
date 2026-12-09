@@ -299,7 +299,7 @@ What limits the task:
 - Clicking the end of the progress bar calls `PonderUI.seekToTime(getTotalTime())`, which ticks the scene to the end at once and sets it finished. `isFinished()` can't tell watching from skipping. Otherwise a scene advances at most one tick per client tick, so a jump of more than one in `getCurrentTime()` between two client ticks is a seek.
 - Completion is known only on the client, so a modified client can complete a `ponder` task. The scene registry is client-side as well: `PonderCommand` passes the id of `/ponder <id>` to the client unchecked, and the server can't validate a scene id.
 
-Stable 1.0 has no `ponder` task: every other task is checked on the server, and this one would trust the client ([issue #219](https://github.com/TJKDev1/custom-questing/issues/219)). Ponder stays a link scheme. If packs ask for the task, it can come back as an experimental feature.
+Stable 1.0 has no `ponder` task: every other task is checked on the server, and this one would trust the client ([issue #219](https://github.com/TJKDev1/custom-questing/issues/219)). Ponder stays a link scheme.
 
 If we later want an event instead of polling, the smallest upstream change is a static callback list on `PonderUI`, shaped like the existing `PonderTooltipHandler.registerHoveredPonderStackCallback`, that `PonderUI.tick()` calls the first time the active scene reports `isFinished()`.
 
