@@ -30,14 +30,14 @@ final class ItemAtlasProgress {
         failedCells.add(cell);
     }
 
-    // Moves past the icons just drawn and returns whether that finished the current image.
+    // Moves past the icons drawn in this slice and returns whether that finished the current image.
     boolean advance(int drawn) {
         int end = imageStart() + imageSize();
         next += drawn;
         return next == end;
     }
 
-    // The failed cells of the image that just finished, which the next image starts without.
+    // The failed cells of the image that the last advance finished. The next image starts with none.
     int[] takePlaceholders() {
         int[] cells = failedCells.toIntArray();
         failedCells.clear();
