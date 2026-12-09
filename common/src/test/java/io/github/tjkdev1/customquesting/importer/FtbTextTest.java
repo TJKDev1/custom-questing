@@ -62,6 +62,29 @@ class FtbTextTest {
     }
 
     @Test
+    void lineThatReadsAsAListItemIsReported() {
+        String markup = markup("- first", "second", "", "Plain");
+
+        assertEquals("- first\nsecond\n\nPlain", markup);
+        assertEquals(
+                List.of(
+                        new Block.Bullet(List.of(
+                                new Run.Text("first", false, false),
+                                new Run.LineBreak(),
+                                new Run.Text("second", false, false))),
+                        new Block.Paragraph(List.of(new Run.Text("Plain", false, false)))),
+                Markup.parse(markup));
+        assertEquals(
+                Set.of("line starting with - or a number became a list item, which the next line joins"), problems);
+    }
+
+    @Test
+    void ampersandBeforeASpaceStaysText() {
+        assertEquals("Salt & **pepper**", markup("Salt & &lpepper"));
+        assertEquals(Set.of("& before a space kept as text"), problems);
+    }
+
+    @Test
     void markupCharactersInTextAreEscaped() {
         assertEquals("2\\*2 \\<b> a\\\\\\\\b", markup("2*2 <b> a\\\\b"));
     }

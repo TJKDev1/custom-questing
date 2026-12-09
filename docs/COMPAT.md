@@ -381,7 +381,7 @@ The FTB Quests importer reads `config/ftbquests/quests/` and writes the book int
 Text comes from the fallback locale's lang file. The report lists:
 
 - The other lang files, every other field that holds a value, and chapter groups when the pack already has a book
-- Other `&` codes, bold or italic that changes with no space between, page breaks, links, raw JSON text, quest links, chapter images, dependencies on chapters, `_started` requirements, and icons it can't keep
+- Other `&` codes, bold or italic that changes with no space between, lines that become list items, page breaks, links, raw JSON text, quest links, chapter images, dependencies on chapters, `_started` requirements, and icons it can't keep
 - How many tasks and rewards each quest has, until [#231](https://github.com/TJKDev1/custom-questing/issues/231) converts them
 
 ## Adding an integration

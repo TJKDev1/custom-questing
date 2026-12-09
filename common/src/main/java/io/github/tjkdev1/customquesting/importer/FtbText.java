@@ -19,6 +19,8 @@ import org.jspecify.annotations.Nullable;
 // dev.ftb.mods.ftbquests.util.TextUtils and dev.ftb.mods.ftblibrary.util.TextComponentParser.
 final class FtbText {
     private static final Pattern UNICODE_ESCAPE = Pattern.compile("\\\\u([0-9a-fA-F]{4})");
+    // What Markup reads as the start of a bullet or numbered item.
+    private static final Pattern LIST_ITEM = Pattern.compile("(- |\\d{1,9}\\. ).*");
     private static final Set<String> IMAGE_KEYS = Set.of("image", "width");
     private static final int DEFAULT_IMAGE_WIDTH = 100;
 
@@ -51,7 +53,12 @@ final class FtbText {
             }
             out.add(markup);
         }
-        return out.toString();
+        String description = out.toString();
+        // FTB Quests shows such a line as written, and the line after it on a line of its own.
+        if (description.lines().anyMatch(line -> LIST_ITEM.matcher(line).matches())) {
+            problems.accept("line starting with - or a number became a list item, which the next line joins");
+        }
+        return description;
     }
 
     // Titles and subtitles show as written, without markup.
@@ -120,6 +127,11 @@ final class FtbText {
                 flush(pieces, run, bold, italic);
                 char code = text.charAt(++i);
                 switch (code) {
+                    // FTB Quests shows an error for the line instead; the author meant the & as text.
+                    case ' ' -> {
+                        run.append(c).append(' ');
+                        problems.accept(c + " before a space kept as text");
+                    }
                     case 'l' -> bold = true;
                     case 'o' -> italic = true;
                     case 'r' -> {
