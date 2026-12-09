@@ -1,0 +1,38 @@
+{
+  "title": "A engine your collect",
+  "icon": "minecraft:bread",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_023",
+    "scalepack:chapter_074/quest_029"
+  ],
+  "description": "Bridge wind spell fish animal crop tower fish craft of grow your first.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      }
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

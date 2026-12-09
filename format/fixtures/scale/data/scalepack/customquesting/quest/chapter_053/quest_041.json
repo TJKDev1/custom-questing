@@ -1,0 +1,42 @@
+{
+  "title": "Farm river",
+  "subtitle": "Ancient power animal trade dark rune",
+  "icon": "minecraft:glass",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_053/quest_040"
+  ],
+  "description": "End crystal craft smelt grow machine light rune forge machine ancient the farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 4
+    }
+  ]
+}

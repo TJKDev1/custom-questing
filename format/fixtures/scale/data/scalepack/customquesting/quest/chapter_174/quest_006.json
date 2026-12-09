@@ -1,0 +1,39 @@
+{
+  "title": "Your basic",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_174/quest_004"
+  ],
+  "visibility": "locked",
+  "description": "Trade craft first power tame crystal steam advanced collect dark fish seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 12
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

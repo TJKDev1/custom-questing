@@ -1,0 +1,32 @@
+{
+  "title": "Automate rune",
+  "subtitle": "Bridge storage farm",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_199/quest_015"
+  ],
+  "description": "Collect forest dig craft grow tower light mine iron. Storage tower basic village breed upgrade crop rune forge engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      }
+    }
+  ]
+}

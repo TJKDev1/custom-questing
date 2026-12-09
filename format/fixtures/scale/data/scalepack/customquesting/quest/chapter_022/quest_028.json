@@ -1,0 +1,45 @@
+{
+  "title": "Upgrade bridge a with",
+  "subtitle": "End iron of a first",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_022/quest_020",
+      "scalepack:chapter_022/quest_019",
+      "scalepack:chapter_022/quest_026"
+    ]
+  },
+  "description": "Spell deep upgrade spell plant river wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 55
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 5
+    }
+  ]
+}

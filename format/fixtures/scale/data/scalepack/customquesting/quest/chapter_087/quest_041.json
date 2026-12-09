@@ -1,0 +1,41 @@
+{
+  "title": "The river",
+  "icon": "minecraft:furnace",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_087/quest_039"
+  ],
+  "description": "Find gold storage nether mine light crystal fire iron gold engine. Stone seed forge smelt your breed.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 9
+    }
+  ]
+}

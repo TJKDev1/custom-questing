@@ -1,0 +1,36 @@
+{
+  "title": "Of engine tower",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_041",
+    "scalepack:chapter_106/quest_048",
+    "scalepack:chapter_106/quest_047",
+    "scalepack:chapter_002/quest_016"
+  ],
+  "description": "Stone copper nether breed storage with stone tame storage wind dig upgrade. Smelt tame dig end deep river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

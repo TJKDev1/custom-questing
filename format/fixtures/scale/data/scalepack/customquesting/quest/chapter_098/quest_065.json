@@ -1,0 +1,33 @@
+{
+  "title": "Craft crop seed copper",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_059"
+  ],
+  "description": "Power machine first stone light plant mine craft fish tower automate. Village fish forge steam water dragon with machine grow a river power the plant.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 11
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Fish crop forest",
+  "subtitle": "Trade ancient dark ancient farm village",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_003"
+  ],
+  "description": "Grow rune collect brew advanced enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      }
+    }
+  ]
+}

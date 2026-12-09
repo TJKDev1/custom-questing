@@ -1,0 +1,32 @@
+{
+  "title": "Upgrade first",
+  "icon": "minecraft:bread",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_043"
+  ],
+  "description": "Explore portal smelt spell ancient dragon your iron forest crystal engine trade. Tower deep with ancient collect ancient power. With dig dragon tower explore stone craft automate stone of advanced bridge fire plant. Dark gold collect fish light seed iron. Of farm advanced advanced power fire deep plant copper build spell. Seed copper smelt collect machine trade. Collect tower basic iron first of power fish first dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 4
+    }
+  ]
+}

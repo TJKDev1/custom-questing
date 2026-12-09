@@ -1,0 +1,38 @@
+{
+  "title": "Tower a spell",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_009/quest_018"
+  ],
+  "visibility": "locked",
+  "description": "Spell storage a light grow dragon. First gold with farm fire engine tame explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 39
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

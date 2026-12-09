@@ -1,0 +1,54 @@
+{
+  "title": "Wind plant forge",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_065",
+    "scalepack:chapter_030/quest_063"
+  ],
+  "description": "For brew trade build dig tame crop light. Gold storage forge your gold gold rune.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 60
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 8
+    }
+  ]
+}

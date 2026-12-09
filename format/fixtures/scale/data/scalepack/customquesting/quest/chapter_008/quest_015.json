@@ -1,0 +1,39 @@
+{
+  "title": "Breed crystal of tame",
+  "subtitle": "Gold deep dark bridge village",
+  "icon": "minecraft:bread",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_009"
+  ],
+  "visibility": "secret",
+  "description": "Iron breed animal find craft brew find water dark end storage ancient storage. Farm smelt copper fire advanced breed explore plant portal end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 60
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

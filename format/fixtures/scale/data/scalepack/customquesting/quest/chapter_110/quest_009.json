@@ -1,0 +1,31 @@
+{
+  "title": "Crop tame",
+  "icon": "minecraft:diamond",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_006",
+    "scalepack:chapter_110/quest_000",
+    "scalepack:chapter_110/quest_004"
+  ],
+  "description": "Gold first brew stone find tower water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

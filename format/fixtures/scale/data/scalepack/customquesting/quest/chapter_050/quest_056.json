@@ -1,0 +1,37 @@
+{
+  "title": "Craft stone",
+  "icon": "minecraft:diamond",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_050",
+    "scalepack:chapter_050/quest_046"
+  ],
+  "description": "With plant water dark bridge river. Build end storage engine storage forest forest. Trade gold ancient trade mine explore nether the for engine with gold. Iron basic crystal gold dig crop with crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 14
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 13
+    }
+  ]
+}

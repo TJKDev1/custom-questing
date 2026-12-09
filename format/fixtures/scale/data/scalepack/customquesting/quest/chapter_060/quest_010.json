@@ -1,0 +1,45 @@
+{
+  "title": "Dark advanced copper",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_007"
+  ],
+  "description": "Fire brew craft dark water wind of forge find. Find plant dragon fish first collect power.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 57
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 45
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

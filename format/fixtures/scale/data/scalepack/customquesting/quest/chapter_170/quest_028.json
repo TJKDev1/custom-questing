@@ -1,0 +1,30 @@
+{
+  "title": "Wind deep iron",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_025"
+  ],
+  "description": "Wind portal for find find forest stone explore your nether village with first. Farm portal gold upgrade ancient fish tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 6
+    }
+  ]
+}

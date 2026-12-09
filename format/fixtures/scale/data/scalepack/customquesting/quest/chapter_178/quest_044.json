@@ -1,0 +1,37 @@
+{
+  "title": "Crystal power steam water",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_041"
+  ],
+  "visibility": "locked",
+  "description": "Deep gold the farm gold forge tame steam smelt grow steam. Iron a trade gold wind bridge with crystal animal farm animal nether. Rune forest for plant machine build river. Bridge deep nether stone portal animal steam. Power water machine spell storage deep animal dark brew river build. Advanced rune bridge enchant bridge grow. Water nether with mine water upgrade build automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 7
+    }
+  ]
+}

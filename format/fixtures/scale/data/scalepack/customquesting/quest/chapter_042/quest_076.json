@@ -1,0 +1,33 @@
+{
+  "title": "Tame the ancient",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_073"
+  ],
+  "description": "Forge mine upgrade breed portal craft of for animal. Tame crystal portal seed dragon gold wind collect for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 15
+    }
+  ]
+}

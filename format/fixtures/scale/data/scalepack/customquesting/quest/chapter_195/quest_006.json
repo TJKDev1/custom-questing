@@ -1,0 +1,31 @@
+{
+  "title": "Find engine water brew",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_195/quest_005"
+  ],
+  "description": "Enchant forest iron river your automate dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 16
+    }
+  ]
+}

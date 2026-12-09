@@ -1,0 +1,46 @@
+{
+  "title": "Crystal water",
+  "icon": "minecraft:furnace",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_001/quest_019"
+  ],
+  "description": "Smelt dragon upgrade enchant automate enchant your storage.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 36
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

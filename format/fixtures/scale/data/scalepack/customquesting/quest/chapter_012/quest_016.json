@@ -1,0 +1,22 @@
+{
+  "title": "Portal a enchant dragon",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_013"
+  ],
+  "description": "Bridge brew stone fire ancient find bridge copper end forge engine enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 6
+    }
+  ]
+}

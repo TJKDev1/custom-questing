@@ -1,0 +1,29 @@
+{
+  "title": "Gold gold",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_041/quest_033"
+  ],
+  "description": "Crop dragon for water for collect of. Iron farm storage crystal power tame mine basic portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 7
+    }
+  ]
+}

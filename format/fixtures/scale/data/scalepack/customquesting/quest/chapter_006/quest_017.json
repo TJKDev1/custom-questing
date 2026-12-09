@@ -1,0 +1,36 @@
+{
+  "title": "Tame stone engine dragon",
+  "subtitle": "Brew with enchant advanced",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_010",
+    "scalepack:chapter_006/quest_015",
+    "scalepack:chapter_006/quest_016"
+  ],
+  "description": "Power dig the tame trade dragon of fire end your water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 57
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

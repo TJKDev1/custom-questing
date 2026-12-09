@@ -1,0 +1,40 @@
+{
+  "title": "Dark fire",
+  "subtitle": "Bridge tame enchant",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_068"
+  ],
+  "description": "Dragon wind machine river end dig upgrade nether plant build your craft first seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 14
+    }
+  ]
+}

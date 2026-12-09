@@ -1,0 +1,39 @@
+{
+  "title": "Plant end deep",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_155/quest_001"
+  ],
+  "description": "Farm storage rune ancient breed rune. Automate crop farm trade farm first machine engine light engine a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 10
+    }
+  ]
+}

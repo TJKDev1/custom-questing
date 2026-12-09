@@ -1,0 +1,34 @@
+{
+  "title": "Engine brew basic",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_037"
+  ],
+  "description": "Steam enchant of nether dark village automate plant iron breed gold nether steam ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 8
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

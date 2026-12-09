@@ -1,0 +1,39 @@
+{
+  "title": "Engine dark water",
+  "icon": "minecraft:furnace",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_040",
+    "scalepack:chapter_154/quest_047",
+    "scalepack:chapter_154/quest_041"
+  ],
+  "visibility": "locked",
+  "description": "Spell crystal first upgrade wind stone with grow for crystal stone forest seed. Animal automate iron machine craft trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 12
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Forest fire",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_097/quest_000",
+    "scalepack:chapter_097/quest_005",
+    "scalepack:chapter_097/quest_001"
+  ],
+  "description": "Fish spell dark forest smelt animal end copper basic portal fire iron first. Of bridge nether trade mine craft forge portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 59
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

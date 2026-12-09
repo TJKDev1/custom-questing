@@ -1,0 +1,50 @@
+{
+  "title": "Enchant dragon advanced",
+  "icon": "minecraft:book",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_160/quest_051",
+      "scalepack:chapter_160/quest_044"
+    ]
+  },
+  "description": "Rune farm tame find farm fire tower village for trade water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 49
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 32
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      }
+    }
+  ]
+}

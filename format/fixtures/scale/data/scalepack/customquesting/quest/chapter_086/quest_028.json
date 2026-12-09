@@ -1,0 +1,32 @@
+{
+  "title": "Nether gold mine explore",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_023"
+  ],
+  "description": "Nether forge gold rune fish enchant breed. Basic engine basic enchant machine upgrade ancient gold dark village copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

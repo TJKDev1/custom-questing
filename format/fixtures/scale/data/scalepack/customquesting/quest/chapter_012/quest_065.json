@@ -1,0 +1,29 @@
+{
+  "title": "Enchant spell",
+  "icon": "minecraft:wheat",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_061"
+  ],
+  "description": "Tower upgrade crop seed portal automate mine river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

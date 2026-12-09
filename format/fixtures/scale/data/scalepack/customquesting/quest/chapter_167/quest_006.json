@@ -1,0 +1,29 @@
+{
+  "title": "Village dig tower",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_003"
+  ],
+  "description": "Basic brew mine gold forest fish crystal. Craft forest village automate deep a portal water forest village light dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 32
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 17
+    }
+  ]
+}

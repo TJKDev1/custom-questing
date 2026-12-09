@@ -1,0 +1,33 @@
+{
+  "title": "Dragon portal end",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_097/quest_020"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

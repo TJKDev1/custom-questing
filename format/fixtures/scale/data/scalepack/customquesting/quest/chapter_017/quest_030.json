@@ -1,0 +1,51 @@
+{
+  "title": "With forest engine",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_017/quest_027"
+  ],
+  "description": "Water forge animal power light village steam crop upgrade with end. Rune grow light forge iron mine bridge stone power basic grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 16
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 13
+    }
+  ]
+}

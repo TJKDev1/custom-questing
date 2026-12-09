@@ -1,0 +1,33 @@
+{
+  "title": "River crop a forest",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_029",
+    "scalepack:chapter_015/quest_016"
+  ],
+  "description": "Copper explore a village a farm a with rune of gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 3
+    }
+  ]
+}

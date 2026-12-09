@@ -1,0 +1,29 @@
+{
+  "title": "Grow crystal the spell",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    6,
+    6
+  ],
+  "description": "The enchant forest machine ancient mine end end automate of dark farm bridge. Water end first water seed forest seed water forge find. Brew build trade steam gold your nether. Basic with deep farm wind upgrade farm trade. Tower grow forge first stone smelt grow forge explore wind. Stone machine fish ancient power find trade deep automate the forge forest spell dig. Trade stone dragon spell enchant power with water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 2
+    }
+  ]
+}

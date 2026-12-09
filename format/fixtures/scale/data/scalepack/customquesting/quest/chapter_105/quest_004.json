@@ -1,0 +1,27 @@
+{
+  "title": "End for steam rune",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_105/quest_000"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

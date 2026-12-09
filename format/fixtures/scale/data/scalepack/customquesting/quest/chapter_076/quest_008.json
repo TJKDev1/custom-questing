@@ -1,0 +1,31 @@
+{
+  "title": "Light dig dig",
+  "icon": "minecraft:obsidian",
+  "position": [
+    16,
+    0
+  ],
+  "description": "Smelt engine fish end river grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

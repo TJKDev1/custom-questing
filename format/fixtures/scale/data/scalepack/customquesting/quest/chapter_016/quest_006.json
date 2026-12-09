@@ -1,0 +1,22 @@
+{
+  "title": "Steam gold iron power",
+  "icon": "minecraft:glass",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_001"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 38
+    }
+  ]
+}

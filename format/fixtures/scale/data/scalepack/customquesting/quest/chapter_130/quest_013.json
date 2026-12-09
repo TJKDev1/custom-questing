@@ -1,0 +1,52 @@
+{
+  "title": "Gold river",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_130/quest_007",
+      "scalepack:chapter_130/quest_006"
+    ]
+  },
+  "description": "Automate tame portal fish of explore breed dragon trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 25
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 14
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 11
+    }
+  ]
+}

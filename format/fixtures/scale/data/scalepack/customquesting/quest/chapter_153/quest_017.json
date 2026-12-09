@@ -1,0 +1,28 @@
+{
+  "title": "Fish plant with portal",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_153/quest_016"
+  ],
+  "visibility": "secret",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

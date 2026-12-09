@@ -1,0 +1,33 @@
+{
+  "title": "Forest breed",
+  "subtitle": "Farm your automate water portal build",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_016",
+    "scalepack:chapter_002/quest_018"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 15
+    }
+  ]
+}

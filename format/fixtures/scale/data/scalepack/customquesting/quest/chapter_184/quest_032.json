@@ -1,0 +1,28 @@
+{
+  "title": "Fish spell",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_030"
+  ],
+  "description": "Farm dark light engine advanced tower ancient with. Mine stone wind find plant machine copper find light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 6
+    }
+  ]
+}

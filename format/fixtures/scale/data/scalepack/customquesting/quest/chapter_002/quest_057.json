@@ -1,0 +1,29 @@
+{
+  "title": "Portal grow",
+  "icon": "minecraft:diamond",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_053"
+  ],
+  "description": "Automate river crop water machine mine nether farm wind end automate craft. Nether plant spell explore portal of build plant mine gold iron basic portal nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Explore crystal",
+  "position": [
+    14,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_073"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      }
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

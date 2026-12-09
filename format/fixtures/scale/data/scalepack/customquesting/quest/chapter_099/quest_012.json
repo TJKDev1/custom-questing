@@ -1,0 +1,21 @@
+{
+  "title": "Automate seed portal",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_099/quest_010"
+  ],
+  "description": "Animal dig spell fish mine upgrade automate. A dragon power light ancient steam of water. Iron fish of fire for trade seed stone copper. With storage a portal grow upgrade enchant crop farm portal copper fish. A light wind rune dark dark build. Craft bridge seed upgrade advanced portal power wind iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 59
+    }
+  ]
+}

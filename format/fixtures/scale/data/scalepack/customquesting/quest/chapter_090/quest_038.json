@@ -1,0 +1,30 @@
+{
+  "title": "Spell rune",
+  "subtitle": "Advanced forge enchant breed dig",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_090/quest_033"
+  ],
+  "description": "Light brew seed brew portal enchant power dark first first tower enchant mine. Dark basic your automate stone forge nether. Basic tame wind upgrade water light forge fire with breed trade mine. Storage build mine bridge machine tower fire river village. With dig deep with machine light explore iron smelt dragon. Craft of river fish river a iron upgrade power iron. Dragon light dragon portal rune enchant. With tower light forge craft gold tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

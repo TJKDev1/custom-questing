@@ -1,0 +1,37 @@
+{
+  "title": "For deep upgrade",
+  "icon": "minecraft:bread",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_005"
+  ],
+  "visibility": "locked",
+  "description": "Your village of for animal engine storage animal stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Stone engine storage",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_032"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

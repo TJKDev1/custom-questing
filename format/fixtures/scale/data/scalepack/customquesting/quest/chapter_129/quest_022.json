@@ -1,0 +1,32 @@
+{
+  "title": "Farm of",
+  "subtitle": "Your with grow fire dig",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_129/quest_020"
+  ],
+  "visibility": "hidden",
+  "description": "Tame automate end breed explore gold tower portal.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 45
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 18
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Automate storage",
+  "subtitle": "River river gold first power enchant",
+  "icon": "minecraft:wheat",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_001"
+  ],
+  "description": "Brew bridge rune smelt ancient storage farm gold brew first gold. Fire plant end ancient machine stone spell village nether forest storage river village collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 6
+    }
+  ]
+}

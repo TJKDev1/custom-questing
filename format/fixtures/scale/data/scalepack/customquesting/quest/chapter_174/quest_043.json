@@ -1,0 +1,34 @@
+{
+  "title": "A light end",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_039"
+  ],
+  "description": "Nether basic power farm water copper with tame river engine breed wind river. Craft automate stone rune grow find spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ],
+  "optional": true
+}

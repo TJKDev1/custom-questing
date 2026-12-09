@@ -1,0 +1,36 @@
+{
+  "title": "Tame fire",
+  "subtitle": "Nether upgrade dragon engine",
+  "position": [
+    2,
+    12
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_070/quest_066",
+      "scalepack:chapter_070/quest_064"
+    ]
+  },
+  "description": "A smelt craft a portal storage mine. Deep bridge storage forge light power seed fish wind craft seed basic collect crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 6
+    }
+  ]
+}

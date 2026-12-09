@@ -1,0 +1,35 @@
+{
+  "title": "Light dig iron",
+  "subtitle": "Craft enchant forest craft stone",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_042"
+  ],
+  "description": "Mine smelt breed of dark dig. Dig tower mine your portal dark collect.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 49
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

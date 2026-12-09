@@ -1,0 +1,42 @@
+{
+  "title": "Brew advanced",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_016"
+  ],
+  "description": "Engine spell nether engine your mine crop tower craft craft brew advanced automate gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 38
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

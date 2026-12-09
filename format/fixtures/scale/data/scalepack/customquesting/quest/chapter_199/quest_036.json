@@ -1,0 +1,33 @@
+{
+  "title": "Breed power craft power",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_199/quest_034"
+  ],
+  "description": "Grow trade light collect portal upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

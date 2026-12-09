@@ -1,0 +1,28 @@
+{
+  "title": "Automate river upgrade crystal",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_156/quest_025"
+  ],
+  "description": "Seed animal advanced brew dark your advanced river dark rune. Nether with a stone portal of end a. Village crop brew dragon advanced build enchant engine water. Crystal mine trade brew the fish portal bridge village craft with dark river. Copper ancient nether advanced fish animal collect power upgrade tame river bridge light advanced. A crop upgrade farm craft deep advanced nether seed village tower steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 12
+    }
+  ]
+}

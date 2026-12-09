@@ -1,0 +1,37 @@
+{
+  "title": "Power seed village enchant",
+  "icon": "minecraft:oak_log",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_130/quest_032",
+    "scalepack:chapter_130/quest_030"
+  ],
+  "description": "Wind automate power for dark upgrade a river plant rune farm. Forge farm stone crystal crystal end trade rune village build power farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 3
+    }
+  ]
+}

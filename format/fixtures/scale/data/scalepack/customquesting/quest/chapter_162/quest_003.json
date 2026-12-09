@@ -1,0 +1,18 @@
+{
+  "title": "Light water",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_002"
+  ],
+  "description": "Trade engine dark for animal enchant copper forest spell steam. Plant power gold rune upgrade craft enchant upgrade copper spell fish iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

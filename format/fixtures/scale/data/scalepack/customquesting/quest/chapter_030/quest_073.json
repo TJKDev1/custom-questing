@@ -1,0 +1,41 @@
+{
+  "title": "Spell spell basic",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    12
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_030/quest_067",
+    "scalepack:chapter_030/quest_064"
+  ],
+  "description": "Build mine first steam breed steam grow ancient village. First enchant tame fire first crop stone of first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 14
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      }
+    }
+  ]
+}

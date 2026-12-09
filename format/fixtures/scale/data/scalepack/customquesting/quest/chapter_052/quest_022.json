@@ -1,0 +1,39 @@
+{
+  "title": "Ancient seed tower",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_016"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 3
+    }
+  ]
+}

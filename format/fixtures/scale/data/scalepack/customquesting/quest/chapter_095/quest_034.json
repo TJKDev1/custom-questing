@@ -1,0 +1,32 @@
+{
+  "title": "Nether craft light",
+  "subtitle": "Dragon forest fish tower explore gold",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_095/quest_031"
+  ],
+  "description": "Bridge bridge dig find dig for forge. Steam crop dark iron farm build copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      }
+    }
+  ]
+}

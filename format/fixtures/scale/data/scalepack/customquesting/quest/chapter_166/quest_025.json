@@ -1,0 +1,38 @@
+{
+  "title": "With advanced",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_020",
+    "scalepack:chapter_166/quest_023"
+  ],
+  "description": "Portal crop engine fire automate explore build light deep water animal stone wind farm. Grow nether seed with farm enchant your collect ancient spell trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

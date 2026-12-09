@@ -1,0 +1,36 @@
+{
+  "title": "Engine tame",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_071"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

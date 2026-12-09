@@ -1,0 +1,29 @@
+{
+  "title": "Animal animal",
+  "position": [
+    20,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_077"
+  ],
+  "description": "With crystal crystal for upgrade dragon forest seed tame dragon a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 53
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 12
+    }
+  ]
+}

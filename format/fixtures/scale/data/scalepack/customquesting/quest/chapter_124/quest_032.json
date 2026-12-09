@@ -1,0 +1,33 @@
+{
+  "title": "Tame collect trade upgrade",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    16,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_124/quest_027"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 9
+    }
+  ],
+  "optional": true
+}

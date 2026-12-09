@@ -1,0 +1,40 @@
+{
+  "title": "Machine your seed",
+  "icon": "minecraft:glass",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_159/quest_002"
+  ],
+  "description": "Spell fire seed smelt steam upgrade village wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 43
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Spell power",
+  "icon": "minecraft:wheat",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_034"
+  ],
+  "description": "A steam tower the forge smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Your power storage",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    10
+  ],
+  "description": "Mine mine mine deep plant crystal ancient automate animal dragon grow a. Fire dig crop dig stone forest advanced crop spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 52
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 10
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 2
+    }
+  ]
+}

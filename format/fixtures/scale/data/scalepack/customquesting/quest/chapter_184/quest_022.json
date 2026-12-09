@@ -1,0 +1,32 @@
+{
+  "title": "Plant plant mine",
+  "subtitle": "Wind seed nether",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_020"
+  ],
+  "description": "Copper a end water crystal upgrade enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 3
+    }
+  ]
+}

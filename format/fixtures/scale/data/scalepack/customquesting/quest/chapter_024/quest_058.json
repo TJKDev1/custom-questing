@@ -1,0 +1,36 @@
+{
+  "title": "Engine for animal village",
+  "icon": "minecraft:furnace",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_052"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 38
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Crop portal",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_038"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 24
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

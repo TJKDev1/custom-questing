@@ -1,0 +1,31 @@
+{
+  "title": "Ancient fire tame",
+  "subtitle": "Power spell deep engine",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_136/quest_034"
+  ],
+  "description": "Automate bridge nether explore spell iron bridge of craft gold gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      }
+    }
+  ]
+}

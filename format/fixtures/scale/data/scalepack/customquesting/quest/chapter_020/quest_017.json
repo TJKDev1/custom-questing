@@ -1,0 +1,21 @@
+{
+  "title": "The dragon spell",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_012"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 39
+    }
+  ]
+}

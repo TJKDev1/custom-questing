@@ -1,0 +1,40 @@
+{
+  "title": "For dark machine",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_000"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 14
+    }
+  ]
+}

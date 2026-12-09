@@ -1,0 +1,37 @@
+{
+  "title": "Tame engine collect river",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_045"
+  ],
+  "description": "Craft craft upgrade animal forest gold explore enchant the wind upgrade power breed.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      }
+    }
+  ]
+}

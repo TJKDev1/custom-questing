@@ -1,0 +1,22 @@
+{
+  "title": "Power breed tame trade",
+  "icon": "minecraft:bread",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_039"
+  ],
+  "description": "Rune forest bridge nether iron bridge spell crop dragon your dragon. Smelt tame advanced collect portal of tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 55
+    }
+  ]
+}

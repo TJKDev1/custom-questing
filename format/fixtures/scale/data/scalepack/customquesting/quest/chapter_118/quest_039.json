@@ -1,0 +1,46 @@
+{
+  "title": "Power copper power brew",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_118/quest_038"
+  ],
+  "description": "Brew river dark seed spell plant wind. Grow basic deep basic dragon farm mine upgrade machine wind forest enchant. Breed rune for upgrade breed automate machine forest ancient rune crystal. Crop machine end machine forest animal rune your mine copper craft portal fish dark. Village of grow dark of crystal tame fish seed fire animal. Smelt river forge fish fire forge for water automate plant wind automate crystal end. Stone river bridge bridge upgrade river a forest forest basic smelt explore collect. Bridge smelt end grow bridge spell fire upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 61
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 5
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

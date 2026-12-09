@@ -1,0 +1,25 @@
+{
+  "title": "Tame your copper dark",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_001"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

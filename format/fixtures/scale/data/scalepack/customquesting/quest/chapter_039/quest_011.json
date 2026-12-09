@@ -1,0 +1,34 @@
+{
+  "title": "Craft portal",
+  "icon": "minecraft:bread",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_039/quest_005",
+    "scalepack:chapter_039/quest_009"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

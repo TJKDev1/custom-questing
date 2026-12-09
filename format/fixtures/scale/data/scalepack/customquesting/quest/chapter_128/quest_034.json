@@ -1,0 +1,25 @@
+{
+  "title": "Iron seed stone village",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    4
+  ],
+  "description": "Smelt tower water tame nether village gold stone portal smelt dark machine enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 5
+    }
+  ]
+}

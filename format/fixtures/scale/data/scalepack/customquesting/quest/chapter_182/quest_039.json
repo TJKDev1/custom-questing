@@ -1,0 +1,29 @@
+{
+  "title": "Enchant water fire stone",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_037"
+  ],
+  "description": "Tower collect of find wind wind power. Portal storage gold farm fish village fish dark explore wind explore build. Machine bridge fish breed copper trade dragon copper storage animal brew of. Fire copper automate dark fire build for. Portal seed spell smelt tame dark village plant the. End storage end trade nether for village iron power village smelt. Dragon fish crystal collect forge build light nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

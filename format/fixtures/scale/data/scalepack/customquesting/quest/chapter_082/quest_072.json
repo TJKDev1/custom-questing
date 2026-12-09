@@ -1,0 +1,29 @@
+{
+  "title": "Craft build",
+  "subtitle": "Mine spell water",
+  "position": [
+    0,
+    12
+  ],
+  "description": "Smelt fire plant tame fish seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 5
+    }
+  ]
+}

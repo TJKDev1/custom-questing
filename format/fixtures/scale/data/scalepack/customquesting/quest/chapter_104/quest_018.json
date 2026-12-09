@@ -1,0 +1,41 @@
+{
+  "title": "Iron fire",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_016"
+  ],
+  "visibility": "hidden",
+  "description": "Stone animal forest river first build bridge basic dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

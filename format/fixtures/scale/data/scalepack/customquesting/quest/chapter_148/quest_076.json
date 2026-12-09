@@ -1,0 +1,41 @@
+{
+  "title": "Of fish animal",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    12
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_148/quest_072"
+  ],
+  "description": "Breed automate the fire nether tower steam build water fire dark build copper crystal. Engine stone advanced craft advanced crystal village spell your rune brew light light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 8
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 16
+    }
+  ]
+}

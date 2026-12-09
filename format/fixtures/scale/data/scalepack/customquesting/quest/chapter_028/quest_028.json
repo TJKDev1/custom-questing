@@ -1,0 +1,53 @@
+{
+  "title": "Forest portal forge for",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_022"
+  ],
+  "description": "Tame mine a portal breed of ancient wind water deep animal dark bridge iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 12
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 6
+    }
+  ]
+}

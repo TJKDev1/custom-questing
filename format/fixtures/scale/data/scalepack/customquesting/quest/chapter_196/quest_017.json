@@ -1,0 +1,50 @@
+{
+  "title": "Wind wind deep",
+  "icon": "minecraft:redstone",
+  "position": [
+    10,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_196/quest_012"
+  ],
+  "description": "Dark forest spell copper wind tower. Iron dig nether the animal brew. Village enchant collect fire end upgrade forge rune end. Storage village forest smelt dig basic. Fire water bridge mine animal wind upgrade basic portal rune rune breed your. Dragon forge machine first smelt smelt. Tame bridge grow crop dragon dragon dig craft tower crystal.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 34
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 16
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 16
+    }
+  ]
+}

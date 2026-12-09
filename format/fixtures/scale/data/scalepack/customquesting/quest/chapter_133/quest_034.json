@@ -1,0 +1,25 @@
+{
+  "title": "Trade river",
+  "subtitle": "Seed enchant find",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_133/quest_029"
+  ],
+  "description": "Water seed copper for water farm iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

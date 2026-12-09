@@ -1,0 +1,23 @@
+{
+  "title": "Spell light wind",
+  "dependencies": [
+    "scalepack:chapter_136/quest_050"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

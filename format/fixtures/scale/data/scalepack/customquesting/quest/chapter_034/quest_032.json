@@ -1,0 +1,39 @@
+{
+  "title": "Basic breed river smelt",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_029"
+  ],
+  "description": "Forge nether forest seed tame deep spell ancient brew fire enchant.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 52
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 8
+    }
+  ]
+}

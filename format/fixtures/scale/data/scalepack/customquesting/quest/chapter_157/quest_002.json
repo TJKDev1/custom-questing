@@ -1,0 +1,18 @@
+{
+  "title": "Of first advanced",
+  "subtitle": "Grow enchant of seed first",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_157/quest_000"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

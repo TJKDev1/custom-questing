@@ -1,0 +1,28 @@
+{
+  "title": "Trade crop your",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_012"
+  ],
+  "description": "Gold animal collect the advanced iron dig rune. Seed the brew mine breed fish stone power engine advanced the water upgrade copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

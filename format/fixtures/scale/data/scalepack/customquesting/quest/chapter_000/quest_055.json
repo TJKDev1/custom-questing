@@ -1,0 +1,27 @@
+{
+  "title": "Nether copper find fire",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_050"
+  ],
+  "description": "A seed find trade power seed nether.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 18
+    }
+  ]
+}

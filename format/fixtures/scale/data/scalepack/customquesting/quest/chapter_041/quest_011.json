@@ -1,0 +1,30 @@
+{
+  "title": "Fire the",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_041/quest_003",
+    "scalepack:chapter_041/quest_009",
+    "scalepack:chapter_041/quest_001"
+  ],
+  "visibility": "secret",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

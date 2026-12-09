@@ -1,0 +1,39 @@
+{
+  "title": "Ancient tame crystal",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_059/quest_017"
+  ],
+  "description": "Tower upgrade for ancient breed iron machine engine spell stone first find storage dig. Fish machine water the tower crystal brew copper fish light water. Plant plant grow ancient upgrade brew collect basic power dig steam nether of. Animal mine rune fire tower brew fish forge first rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 16
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Brew tower deep spell",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_035"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

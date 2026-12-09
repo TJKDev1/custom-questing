@@ -1,0 +1,38 @@
+{
+  "title": "Upgrade collect power mine",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_003",
+    "scalepack:chapter_140/quest_001"
+  ],
+  "description": "A build deep farm trade stone machine fish upgrade dark ancient. Ancient the spell engine a with fire farm nether forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

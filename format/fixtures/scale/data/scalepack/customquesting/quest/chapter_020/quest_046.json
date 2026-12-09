@@ -1,0 +1,33 @@
+{
+  "title": "Collect craft",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_041",
+    "scalepack:chapter_020/quest_040"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 58
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

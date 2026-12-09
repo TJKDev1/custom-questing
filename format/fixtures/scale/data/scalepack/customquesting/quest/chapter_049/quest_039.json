@@ -1,0 +1,33 @@
+{
+  "title": "Farm dark",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_049/quest_037"
+  ],
+  "visibility": "locked",
+  "description": "Explore river plant deep storage basic grow with fish breed smelt explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 7
+    }
+  ]
+}

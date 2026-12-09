@@ -1,0 +1,24 @@
+{
+  "title": "Fish with grow automate",
+  "icon": "minecraft:wheat",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_079/quest_031"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

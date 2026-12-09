@@ -1,0 +1,31 @@
+{
+  "title": "Advanced engine grow",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_039"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 15
+    }
+  ]
+}

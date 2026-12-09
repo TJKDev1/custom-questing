@@ -1,0 +1,35 @@
+{
+  "title": "A seed",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_005",
+    "scalepack:chapter_018/quest_001"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

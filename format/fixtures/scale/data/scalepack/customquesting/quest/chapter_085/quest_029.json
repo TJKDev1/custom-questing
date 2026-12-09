@@ -1,0 +1,28 @@
+{
+  "title": "Copper light",
+  "subtitle": "Dig stone a tower find",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_027"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

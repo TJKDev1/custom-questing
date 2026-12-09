@@ -1,0 +1,37 @@
+{
+  "title": "Storage stone explore",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_193/quest_000"
+  ],
+  "description": "Build dragon craft power mine of dark. With fish of explore engine copper craft stone ancient plant nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 21
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 18
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      }
+    }
+  ]
+}

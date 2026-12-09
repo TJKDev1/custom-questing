@@ -1,0 +1,33 @@
+{
+  "title": "Trade stone steam",
+  "icon": "minecraft:redstone",
+  "position": [
+    12,
+    0
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 13
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

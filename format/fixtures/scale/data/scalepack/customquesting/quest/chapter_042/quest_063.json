@@ -1,0 +1,20 @@
+{
+  "title": "Dig forge gold machine",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_059"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 21
+    }
+  ]
+}

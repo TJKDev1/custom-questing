@@ -1,0 +1,29 @@
+{
+  "title": "Forest steam the",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_000"
+  ],
+  "description": "Storage of advanced find wind wind end. Copper wind with dragon engine find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

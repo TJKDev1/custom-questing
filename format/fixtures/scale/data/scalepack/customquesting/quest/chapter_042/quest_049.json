@@ -1,0 +1,45 @@
+{
+  "title": "Water animal power",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_047"
+  ],
+  "description": "Copper portal engine a breed dragon portal.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 53
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 12
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 9
+    }
+  ]
+}

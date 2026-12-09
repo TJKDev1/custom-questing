@@ -1,0 +1,41 @@
+{
+  "title": "Dragon power breed",
+  "subtitle": "Iron of crop rune",
+  "icon": "minecraft:glass",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_016"
+  ],
+  "description": "Fire collect find power machine fire tame portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 28
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 4
+    }
+  ]
+}

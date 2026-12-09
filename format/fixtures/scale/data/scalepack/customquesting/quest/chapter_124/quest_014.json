@@ -1,0 +1,37 @@
+{
+  "title": "Bridge first for fire",
+  "subtitle": "Dragon tower stone advanced",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_013"
+  ],
+  "description": "Dig of stone spell power advanced find basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

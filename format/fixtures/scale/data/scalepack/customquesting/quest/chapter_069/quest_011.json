@@ -1,0 +1,29 @@
+{
+  "title": "First with nether",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_069/quest_007"
+  ],
+  "description": "Gold mine tame tame fire fire your crop for nether enchant. End copper light bridge rune build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 29
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 5
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Nether fire",
+  "icon": "minecraft:furnace",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_044"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

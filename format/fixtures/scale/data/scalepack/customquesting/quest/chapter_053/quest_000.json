@@ -1,0 +1,22 @@
+{
+  "title": "Breed for",
+  "icon": "minecraft:diamond",
+  "dependencies": [
+    "scalepack:chapter_052/quest_049"
+  ],
+  "description": "Brew portal ancient trade plant first first crystal crystal. Light iron find tame your end dark grow engine spell fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ],
+  "optional": true
+}

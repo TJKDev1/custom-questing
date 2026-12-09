@@ -1,0 +1,30 @@
+{
+  "title": "Gold crop",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_023",
+    "scalepack:chapter_084/quest_024"
+  ],
+  "description": "Plant power storage animal gold storage for end power. Fish fire smelt smelt collect portal nether the light seed advanced animal tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

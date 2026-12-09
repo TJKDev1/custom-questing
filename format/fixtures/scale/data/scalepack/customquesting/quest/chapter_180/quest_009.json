@@ -1,0 +1,41 @@
+{
+  "title": "River water basic",
+  "icon": "minecraft:diamond",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_005"
+  ],
+  "description": "Your breed tower spell trade nether machine advanced collect smelt upgrade your grow storage. Farm explore power seed rune steam. Dark storage nether forest plant river steam. Basic brew automate mine nether your tower a crop forest enchant. Advanced power stone wind steam nether crystal spell forge a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 55
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "River explore find power",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_081/quest_025"
+  ],
+  "description": "Tower fish collect enchant wind animal forge animal spell light. A forge fire ancient nether for copper river collect machine river automate deep rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 5
+    }
+  ]
+}

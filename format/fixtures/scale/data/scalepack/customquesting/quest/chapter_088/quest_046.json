@@ -1,0 +1,48 @@
+{
+  "title": "Advanced crop spell",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_088/quest_038",
+    "scalepack:chapter_088/quest_036"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 13
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      }
+    }
+  ]
+}

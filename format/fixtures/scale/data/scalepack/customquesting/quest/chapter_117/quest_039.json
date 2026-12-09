@@ -1,0 +1,28 @@
+{
+  "title": "Crop power machine",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_037"
+  ],
+  "description": "Your explore steam storage stone find village brew fish breed fish build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

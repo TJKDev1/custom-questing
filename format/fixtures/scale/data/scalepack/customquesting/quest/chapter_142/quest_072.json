@@ -1,0 +1,31 @@
+{
+  "title": "Crystal dark",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_069",
+    "scalepack:chapter_142/quest_065",
+    "scalepack:chapter_142/quest_062"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

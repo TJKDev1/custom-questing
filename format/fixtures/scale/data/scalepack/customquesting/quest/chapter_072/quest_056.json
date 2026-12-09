@@ -1,0 +1,49 @@
+{
+  "title": "Dig mine",
+  "subtitle": "Ancient of deep steam",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_052"
+  ],
+  "description": "Your river crop enchant of automate farm of seed dark for brew dark end. Nether forge plant village a rune dragon power fish find deep power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 61
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 9
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 9
+    }
+  ]
+}

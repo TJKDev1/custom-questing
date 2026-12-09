@@ -1,0 +1,36 @@
+{
+  "title": "Village dragon tame",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    6
+  ],
+  "description": "End first for grow gold with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 33
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 14
+    }
+  ]
+}

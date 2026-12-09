@@ -1,0 +1,22 @@
+{
+  "title": "Machine dark iron",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_054",
+    "scalepack:chapter_046/quest_050"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 12
+    }
+  ]
+}

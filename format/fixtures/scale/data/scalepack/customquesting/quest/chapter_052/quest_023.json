@@ -1,0 +1,31 @@
+{
+  "title": "Plant bridge",
+  "subtitle": "Forge wind end your river breed",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_020"
+  ],
+  "description": "Explore of village deep plant of for mine advanced water animal engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 15
+    }
+  ]
+}

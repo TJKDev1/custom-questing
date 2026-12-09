@@ -1,0 +1,29 @@
+{
+  "title": "Nether upgrade",
+  "subtitle": "Wind spell stone storage a",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_009"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

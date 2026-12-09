@@ -1,0 +1,21 @@
+{
+  "title": "For bridge gold breed",
+  "description": "Farm iron breed spell craft power crop automate bridge end. For fish fire storage machine ancient brew with forest steam enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

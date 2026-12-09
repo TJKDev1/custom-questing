@@ -1,0 +1,37 @@
+{
+  "title": "Automate iron",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_041/quest_030"
+  ],
+  "description": "Storage tame river nether dark grow village engine deep plant wind. Tower trade machine light grow bridge machine collect crystal crystal grow iron power. Basic power spell deep fire deep grow find. Enchant your ancient crop crop power deep mine ancient. Wind power forest animal portal dragon steam first nether forest deep village steam. Village collect first engine tower first portal fire collect animal. First wind steam grow forest bridge with village nether wind brew stone build. Iron crystal deep dig iron smelt of upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 27
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

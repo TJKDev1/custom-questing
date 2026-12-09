@@ -1,0 +1,41 @@
+{
+  "title": "Power engine",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_018"
+  ],
+  "description": "Smelt forest first forge power rune iron the. Your fish dig plant dark upgrade advanced first power advanced iron dark the. Farm river engine crystal a plant collect tame deep seed collect. Seed breed explore breed stone river enchant of. Build engine river rune ancient gold wind plant breed. Crystal plant engine animal of fire dig fire craft build.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

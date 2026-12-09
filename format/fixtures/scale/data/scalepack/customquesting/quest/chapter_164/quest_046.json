@@ -1,0 +1,26 @@
+{
+  "title": "Wind dragon river",
+  "icon": "minecraft:obsidian",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_164/quest_045",
+      "scalepack:chapter_164/quest_038"
+    ]
+  },
+  "description": "Your a plant for explore nether fire craft breed advanced. Copper mine smelt your river automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 14
+    }
+  ]
+}

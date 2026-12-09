@@ -1,0 +1,37 @@
+{
+  "title": "Water forest animal light",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    2,
+    4
+  ],
+  "description": "Iron a with animal stone stone animal light animal deep advanced water find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 3
+    }
+  ]
+}

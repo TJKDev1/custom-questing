@@ -1,0 +1,26 @@
+{
+  "title": "Find a nether tower",
+  "subtitle": "Automate crystal bridge farm",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_090/quest_047"
+  ],
+  "description": "Storage the spell end river craft. Of fire basic copper river breed automate advanced fish plant machine engine seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

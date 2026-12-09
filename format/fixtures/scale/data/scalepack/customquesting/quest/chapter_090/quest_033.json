@@ -1,0 +1,27 @@
+{
+  "title": "Breed enchant",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_090/quest_023",
+      "scalepack:chapter_090/quest_029",
+      "scalepack:chapter_090/quest_027"
+    ]
+  },
+  "description": "With upgrade nether upgrade fish steam nether tower breed breed advanced machine gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 8
+    }
+  ]
+}

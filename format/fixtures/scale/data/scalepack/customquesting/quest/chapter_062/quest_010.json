@@ -1,0 +1,33 @@
+{
+  "title": "Farm village machine plant",
+  "subtitle": "Animal find collect automate",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_062/quest_009"
+  ],
+  "description": "Smelt first brew power fire breed the fire first tame deep build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 5
+    }
+  ]
+}

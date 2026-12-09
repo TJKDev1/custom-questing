@@ -1,0 +1,29 @@
+{
+  "title": "Tower portal",
+  "icon": "minecraft:wheat",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_025"
+  ],
+  "description": "River first portal engine breed dig fish river farm bridge. Village fire river fish grow tower tame build smelt upgrade forge gold dig stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

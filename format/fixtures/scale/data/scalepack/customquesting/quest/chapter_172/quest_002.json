@@ -1,0 +1,25 @@
+{
+  "title": "Of dragon advanced",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_000"
+  ],
+  "description": "Plant river wind engine steam of ancient build build smelt. Upgrade copper dragon power wind rune bridge advanced iron upgrade storage basic grow collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

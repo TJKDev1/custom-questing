@@ -1,0 +1,22 @@
+{
+  "title": "Brew seed machine a",
+  "icon": "minecraft:bread",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_107/quest_007"
+  ],
+  "description": "Tower power basic first with iron steam forge with brew stone a. Explore craft crop advanced dragon crystal collect basic automate portal of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 46
+    }
+  ]
+}

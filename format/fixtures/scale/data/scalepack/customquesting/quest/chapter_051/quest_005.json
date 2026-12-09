@@ -1,0 +1,38 @@
+{
+  "title": "Deep light",
+  "subtitle": "Dragon gold deep for",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_003"
+  ],
+  "description": "Fire craft bridge for build village nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

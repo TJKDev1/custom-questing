@@ -1,0 +1,48 @@
+{
+  "title": "Village crop breed",
+  "icon": "minecraft:glass",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_024"
+  ],
+  "description": "The dragon collect animal find tower grow spell machine. Village the advanced light rune fish smelt village smelt of crop dark forge dragon. Wind with stone for grow light forge engine automate animal stone tame of enchant. Find end tower machine your light portal engine. Spell steam deep with collect dark gold nether tower gold. Iron farm dark end dig your tower end forest iron dragon. Iron upgrade nether spell seed wind gold grow deep machine breed fish crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 64
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 8
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 5
+    }
+  ]
+}

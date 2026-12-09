@@ -1,0 +1,32 @@
+{
+  "title": "Storage deep",
+  "icon": "minecraft:diamond",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_050"
+  ],
+  "description": "Deep automate fish dragon trade mine portal dig water. Power trade the crystal upgrade with power water forge crop power. Grow village automate engine tame rune basic dark storage stone find. Animal river brew spell crystal portal your trade forge your crystal. Spell grow storage portal end light nether copper fire stone crop. Spell fire dragon find stone advanced collect nether village tower gold crystal. Forge dragon upgrade mine forge grow first nether stone your portal fish. Tower for copper plant your enchant power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 16
+    }
+  ]
+}

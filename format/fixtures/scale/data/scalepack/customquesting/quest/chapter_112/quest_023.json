@@ -1,0 +1,21 @@
+{
+  "title": "For smelt",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_020"
+  ],
+  "description": "Steam storage water steam iron basic nether village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 27
+    }
+  ]
+}

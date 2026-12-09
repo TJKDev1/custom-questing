@@ -1,0 +1,30 @@
+{
+  "title": "Build the portal ancient",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_034"
+  ],
+  "visibility": "secret",
+  "description": "Dark your end village village breed engine portal portal breed gold tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

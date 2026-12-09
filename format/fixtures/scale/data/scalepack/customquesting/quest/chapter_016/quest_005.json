@@ -1,0 +1,32 @@
+{
+  "title": "Advanced storage basic",
+  "position": [
+    10,
+    0
+  ],
+  "description": "Light basic tame portal wind smelt tame the the your nether dig build. Trade of iron brew light brew village fish upgrade trade smelt advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 2
+    }
+  ]
+}

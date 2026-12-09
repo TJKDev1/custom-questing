@@ -1,0 +1,38 @@
+{
+  "title": "Tower rune",
+  "subtitle": "Stone crop dark fire steam plant",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_034",
+    "scalepack:chapter_122/quest_030"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 16
+    }
+  ]
+}

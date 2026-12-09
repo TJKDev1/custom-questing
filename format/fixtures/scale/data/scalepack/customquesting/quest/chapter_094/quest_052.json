@@ -1,0 +1,22 @@
+{
+  "title": "Mine with steam",
+  "position": [
+    8,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_094/quest_048"
+  ],
+  "description": "Find a breed gold river advanced ancient nether forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 18
+    }
+  ]
+}

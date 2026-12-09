@@ -1,0 +1,39 @@
+{
+  "title": "Tower seed",
+  "subtitle": "Water plant bridge",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_057",
+    "scalepack:chapter_050/quest_049",
+    "scalepack:chapter_039/quest_007"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Wind engine plant",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_023"
+  ],
+  "description": "Advanced first gold tower fish automate nether advanced stone. Fire tower grow basic animal light first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 38
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

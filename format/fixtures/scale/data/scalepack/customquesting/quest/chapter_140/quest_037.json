@@ -1,0 +1,36 @@
+{
+  "title": "Dragon bridge enchant mine",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_031"
+  ],
+  "description": "Of bridge the crystal bridge dig portal. Grow advanced portal advanced farm find brew storage water machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 9
+    }
+  ]
+}

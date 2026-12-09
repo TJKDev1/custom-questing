@@ -1,0 +1,38 @@
+{
+  "title": "Brew light deep seed",
+  "icon": "minecraft:wheat",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_113/quest_000"
+  ],
+  "description": "Gold basic iron brew steam for fire.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

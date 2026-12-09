@@ -1,0 +1,21 @@
+{
+  "title": "Upgrade basic village enchant",
+  "position": [
+    0,
+    8
+  ],
+  "description": "Basic fire seed copper explore first dragon. Spell water deep spell upgrade end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

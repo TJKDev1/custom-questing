@@ -1,0 +1,25 @@
+{
+  "title": "Your first light ancient",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    4
+  ],
+  "description": "Power fire portal tame basic spell end ancient grow of end fish forest find. Craft grow grow crystal crop end spell grow advanced trade grow the machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 12
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Advanced water",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_063",
+    "scalepack:chapter_152/quest_056"
+  ],
+  "description": "Spell upgrade water build river deep ancient build dragon seed brew first advanced forge. Gold storage fish light rune forge upgrade river first ancient breed with forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 54
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Tame spell dig",
+  "subtitle": "Storage upgrade bridge iron",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_006",
+    "scalepack:chapter_184/quest_005"
+  ],
+  "description": "First end basic power forge automate portal collect tame machine village. Steam dragon breed deep copper iron plant gold machine dark dragon the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

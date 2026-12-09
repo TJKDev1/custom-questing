@@ -1,0 +1,36 @@
+{
+  "title": "Farm fish",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_019"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

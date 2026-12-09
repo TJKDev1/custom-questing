@@ -1,0 +1,50 @@
+{
+  "title": "For mine",
+  "icon": "minecraft:obsidian",
+  "position": [
+    16,
+    6
+  ],
+  "description": "Of first trade the water with crop machine farm enchant forest river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 24
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 6
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

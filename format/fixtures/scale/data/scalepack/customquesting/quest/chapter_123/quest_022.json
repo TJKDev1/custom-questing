@@ -1,0 +1,31 @@
+{
+  "title": "Dark explore engine",
+  "position": [
+    20,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_123/quest_014",
+    "scalepack:chapter_123/quest_015"
+  ],
+  "visibility": "hidden",
+  "description": "Fire collect crop crop animal rune nether storage river your machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

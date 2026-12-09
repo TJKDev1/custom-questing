@@ -1,0 +1,32 @@
+{
+  "title": "Village mine engine",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_064",
+    "scalepack:chapter_134/quest_070"
+  ],
+  "description": "Forge dragon smelt village upgrade enchant. Of end trade basic spell light water explore iron fire iron stone engine portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 3
+    }
+  ]
+}

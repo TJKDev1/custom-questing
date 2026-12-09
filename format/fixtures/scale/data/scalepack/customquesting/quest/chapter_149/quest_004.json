@@ -1,0 +1,50 @@
+{
+  "title": "Plant farm",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_149/quest_003",
+    "scalepack:chapter_149/quest_001",
+    "scalepack:chapter_149/quest_000"
+  ],
+  "description": "Of for engine light build build dig. Brew breed for mine nether trade portal rune plant seed rune advanced spell mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 61
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 10
+    }
+  ]
+}

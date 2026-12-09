@@ -1,0 +1,29 @@
+{
+  "title": "Nether village",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_041/quest_000"
+  ],
+  "description": "Seed plant crop enchant ancient of engine deep storage. Fish smelt enchant for craft craft end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

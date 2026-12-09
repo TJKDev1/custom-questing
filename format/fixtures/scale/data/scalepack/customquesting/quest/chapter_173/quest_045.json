@@ -1,0 +1,36 @@
+{
+  "title": "A smelt find",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_173/quest_040"
+  ],
+  "description": "Forge breed forest storage brew deep automate the find build water deep a light. With with brew machine deep a farm crystal light a portal gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 51
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 13
+    }
+  ]
+}

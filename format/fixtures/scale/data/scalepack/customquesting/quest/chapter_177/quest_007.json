@@ -1,0 +1,42 @@
+{
+  "title": "Forest advanced",
+  "subtitle": "Animal iron crystal with",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_177/quest_006"
+  ],
+  "visibility": "hidden",
+  "description": "Machine for gold seed spell rune with trade your breed for bridge ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 7
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Automate basic",
+  "subtitle": "Plant trade tower of end",
+  "icon": "minecraft:oak_log",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_028"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 6
+    }
+  ]
+}

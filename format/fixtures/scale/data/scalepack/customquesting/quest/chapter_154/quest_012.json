@@ -1,0 +1,39 @@
+{
+  "title": "Crystal farm",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_011"
+  ],
+  "description": "Upgrade smelt power basic nether tower bridge. Deep farm farm brew upgrade craft basic forest portal advanced craft the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 47
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 11
+    }
+  ]
+}

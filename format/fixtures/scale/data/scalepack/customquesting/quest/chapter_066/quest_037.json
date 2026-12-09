@@ -1,0 +1,43 @@
+{
+  "title": "Gold smelt river crystal",
+  "subtitle": "Of village gold crop",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_034"
+  ],
+  "visibility": "secret",
+  "description": "Tower seed deep machine power the wind steam collect of brew basic. Gold build enchant end grow village first mine tower stone deep craft seed.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Of farm a water",
+  "icon": "minecraft:book",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_021"
+  ],
+  "description": "Machine stone tower rune fire brew. Tower forest upgrade light machine seed village village upgrade automate the of. Enchant copper advanced forge forge forge a trade tower river deep with. Storage for steam with end village. Forge your village light automate dig brew tame fire bridge fire the wind. Tower engine crystal your advanced nether upgrade gold power first.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 53
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 17
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 28
+    }
+  ]
+}

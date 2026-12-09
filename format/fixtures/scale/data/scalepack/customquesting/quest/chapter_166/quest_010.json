@@ -1,0 +1,37 @@
+{
+  "title": "Plant smelt for first",
+  "icon": "minecraft:furnace",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_005"
+  ],
+  "description": "Engine ancient forest your forge light forge portal crystal fire for water. Trade village first find first advanced iron animal the advanced grow enchant storage grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 63
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

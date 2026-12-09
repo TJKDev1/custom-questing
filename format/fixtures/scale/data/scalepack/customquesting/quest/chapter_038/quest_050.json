@@ -1,0 +1,32 @@
+{
+  "title": "Advanced animal iron",
+  "subtitle": "Water river find tame",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_048"
+  ],
+  "description": "Find craft copper grow upgrade a breed. Bridge dig with build spell gold bridge nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Of fish",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_179/quest_014"
+  ],
+  "description": "Find fish gold find engine your fire find forge build engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 44
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 34
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 3
+    }
+  ],
+  "optional": true
+}

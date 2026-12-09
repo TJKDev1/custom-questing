@@ -1,0 +1,33 @@
+{
+  "title": "Build storage of crop",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_108/quest_013"
+  ],
+  "visibility": "hidden",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

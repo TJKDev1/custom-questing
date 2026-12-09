@@ -1,0 +1,37 @@
+{
+  "title": "First wind light",
+  "icon": "minecraft:book",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_199/quest_010"
+  ],
+  "description": "Engine of ancient build gold engine enchant tame animal copper of find brew storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 10
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "End iron forest",
+  "subtitle": "Trade of first stone",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    22,
+    2
+  ],
+  "size": 1.5,
+  "description": "For automate deep nether rune machine stone plant automate of forge enchant nether advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 23
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

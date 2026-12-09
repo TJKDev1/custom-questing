@@ -1,0 +1,27 @@
+{
+  "title": "Ancient grow build",
+  "icon": "minecraft:gold_ingot",
+  "dependencies": [
+    "scalepack:chapter_121/quest_048"
+  ],
+  "description": "Iron a dark ancient steam nether. Spell basic nether with power farm iron your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 11
+    }
+  ]
+}

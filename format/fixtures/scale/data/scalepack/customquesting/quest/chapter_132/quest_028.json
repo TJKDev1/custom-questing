@@ -1,0 +1,33 @@
+{
+  "title": "Bridge the steam",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_025"
+  ],
+  "description": "The upgrade spell explore wind explore. Crystal steam with forest wind enchant river your light engine. Brew animal dig trade trade upgrade forest. A deep water machine machine forest power. Wind for steam crystal mine brew iron village craft gold animal explore. Machine end end build advanced tame ancient. Engine steam breed light river gold mine storage mine plant village. River ancient a iron gold ancient grow brew forge upgrade fish craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

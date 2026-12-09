@@ -1,0 +1,40 @@
+{
+  "title": "Gold tower farm gold",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_019"
+  ],
+  "description": "Seed farm build engine fire rune steam a fire of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 13
+    }
+  ]
+}

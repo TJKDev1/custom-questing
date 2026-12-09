@@ -1,0 +1,36 @@
+{
+  "title": "Forest light crystal portal",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_027",
+    "scalepack:chapter_164/quest_028"
+  ],
+  "description": "Breed water fish stone stone forest dark automate crystal deep end dig with. Rune engine a wind find fish dig first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

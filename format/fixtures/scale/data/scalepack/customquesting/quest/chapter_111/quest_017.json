@@ -1,0 +1,29 @@
+{
+  "title": "Rune collect mine ancient",
+  "subtitle": "Dragon tower advanced animal for",
+  "icon": "minecraft:wheat",
+  "position": [
+    10,
+    2
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 4
+    }
+  ]
+}

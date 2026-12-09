@@ -1,0 +1,50 @@
+{
+  "title": "Animal storage river",
+  "position": [
+    22,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_194/quest_057"
+  ],
+  "description": "Water deep mine with spell forest spell steam with village smelt dig plant. Crystal dig crop for crystal of storage dragon grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 52
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 3
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

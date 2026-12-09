@@ -1,0 +1,32 @@
+{
+  "title": "Water with",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_000"
+  ],
+  "description": "First farm fire basic your crystal enchant wind end machine rune. Deep bridge machine tower seed light animal bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 15
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Basic for",
+  "icon": "minecraft:book",
+  "position": [
+    12,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_075"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

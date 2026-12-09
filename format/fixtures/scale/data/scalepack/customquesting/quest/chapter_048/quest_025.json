@@ -1,0 +1,33 @@
+{
+  "title": "Portal light portal farm",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_021"
+  ],
+  "description": "Tower a rune breed advanced deep wind your of breed grow.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 10
+    }
+  ]
+}

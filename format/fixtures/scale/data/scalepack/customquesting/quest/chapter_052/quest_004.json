@@ -1,0 +1,29 @@
+{
+  "title": "Breed end crop stone",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_002",
+    "scalepack:chapter_052/quest_001"
+  ],
+  "description": "Light first crystal tower nether nether smelt spell river. Craft ancient the with forest iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 15
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Dark dig build collect",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_002"
+  ],
+  "description": "Build stone forest craft wind wind dark. Trade portal river gold wind dragon seed machine machine craft fire dig. Village spell wind basic village dark steam fish. Village mine village basic smelt collect river river bridge of deep. Wind animal village machine collect a copper steam bridge rune with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 34
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 24
+    }
+  ]
+}

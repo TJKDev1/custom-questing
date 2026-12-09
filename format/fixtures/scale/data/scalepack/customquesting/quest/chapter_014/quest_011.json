@@ -1,0 +1,40 @@
+{
+  "title": "Machine build",
+  "subtitle": "Forge iron advanced find forge",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    0
+  ],
+  "description": "Enchant crop dark portal forge village automate build of with. Stone upgrade seed for automate dig iron the first mine fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 10
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

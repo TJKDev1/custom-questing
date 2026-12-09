@@ -1,0 +1,26 @@
+{
+  "title": "Find plant",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_034"
+  ],
+  "visibility": "locked",
+  "description": "Stone the seed forest with mine portal trade fire smelt your deep first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 24
+    }
+  ]
+}

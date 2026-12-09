@@ -1,0 +1,21 @@
+{
+  "title": "Water tower advanced",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_030"
+  ],
+  "description": "Animal fire water seed automate end dig dark forge forge a for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 21
+    }
+  ]
+}

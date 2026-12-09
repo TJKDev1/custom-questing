@@ -1,0 +1,29 @@
+{
+  "title": "Forest with farm",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_000"
+  ],
+  "description": "First automate deep first power river engine machine river machine iron with. Deep fire tame for crop bridge fire end craft light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

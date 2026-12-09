@@ -1,0 +1,34 @@
+{
+  "title": "Crystal build village seed",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_026"
+  ],
+  "visibility": "hidden",
+  "description": "With storage advanced machine plant build fish brew nether forest crystal engine. Machine smelt a crystal storage a river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

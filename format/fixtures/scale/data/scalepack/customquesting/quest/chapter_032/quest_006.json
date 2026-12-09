@@ -1,0 +1,36 @@
+{
+  "title": "Of brew dark iron",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_000",
+    "scalepack:chapter_032/quest_001"
+  ],
+  "description": "Gold explore steam wind basic farm trade. Upgrade end build find a advanced automate brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 5
+    }
+  ]
+}

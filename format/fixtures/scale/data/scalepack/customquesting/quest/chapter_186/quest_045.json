@@ -1,0 +1,35 @@
+{
+  "title": "Automate with",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_044",
+    "scalepack:chapter_062/quest_024"
+  ],
+  "description": "Water explore nether animal explore basic power advanced of of automate basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

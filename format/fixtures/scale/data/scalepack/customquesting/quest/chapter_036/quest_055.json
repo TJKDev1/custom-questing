@@ -1,0 +1,40 @@
+{
+  "title": "Craft collect",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_050",
+    "scalepack:chapter_036/quest_045"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

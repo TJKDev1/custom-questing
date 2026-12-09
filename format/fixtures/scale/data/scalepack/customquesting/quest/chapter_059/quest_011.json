@@ -1,0 +1,42 @@
+{
+  "title": "Advanced find breed",
+  "icon": "minecraft:obsidian",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_059/quest_010",
+    "scalepack:chapter_059/quest_008",
+    "scalepack:chapter_059/quest_007"
+  ],
+  "description": "Farm steam basic craft portal farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 31
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 2
+    }
+  ]
+}

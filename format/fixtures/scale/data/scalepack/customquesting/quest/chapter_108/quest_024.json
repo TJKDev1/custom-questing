@@ -1,0 +1,41 @@
+{
+  "title": "Brew forge storage gold",
+  "icon": "minecraft:redstone",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_108/quest_022"
+  ],
+  "description": "For steam iron iron spell of a dragon bridge water dark bridge. Grow forge deep power fish rune build for grow seed copper stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

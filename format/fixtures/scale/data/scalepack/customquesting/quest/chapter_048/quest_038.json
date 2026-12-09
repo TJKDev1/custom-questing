@@ -1,0 +1,33 @@
+{
+  "title": "Brew end rune",
+  "subtitle": "Collect tower forest mine collect rune",
+  "position": [
+    4,
+    6
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

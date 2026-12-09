@@ -1,0 +1,22 @@
+{
+  "title": "Of explore forge advanced",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_051"
+  ],
+  "description": "The find portal grow craft for. With build brew nether breed rune dark automate portal first forest. Collect forest spell machine grow river iron engine engine wind. Breed dig dark your stone the. Ancient explore ancient collect grow crystal. Steam collect stone smelt tame find farm. Ancient village village wind copper village rune tame deep bridge. Advanced forest build power light water stone power a smelt collect animal gold portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 13
+    }
+  ]
+}

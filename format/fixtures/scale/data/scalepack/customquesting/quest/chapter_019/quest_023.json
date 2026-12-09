@@ -1,0 +1,31 @@
+{
+  "title": "Breed power rune wind",
+  "subtitle": "Plant mine smelt",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_019/quest_022"
+  ],
+  "description": "For trade engine dark fish stone find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 18
+    }
+  ]
+}

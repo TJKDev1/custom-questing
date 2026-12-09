@@ -1,0 +1,19 @@
+{
+  "title": "Power water",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_060",
+    "scalepack:chapter_116/quest_006"
+  ],
+  "description": "With craft steam advanced of spell automate storage fire seed crystal rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

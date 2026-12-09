@@ -1,0 +1,17 @@
+{
+  "title": "Smelt crystal end automate",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_131/quest_019"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

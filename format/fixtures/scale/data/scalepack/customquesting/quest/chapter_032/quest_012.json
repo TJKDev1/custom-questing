@@ -1,0 +1,25 @@
+{
+  "title": "Forge end",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_010"
+  ],
+  "description": "Deep explore rune mine find animal your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

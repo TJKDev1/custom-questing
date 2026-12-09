@@ -1,0 +1,19 @@
+{
+  "title": "For a",
+  "subtitle": "Of water copper end deep steam",
+  "icon": "minecraft:obsidian",
+  "description": "Collect smelt dig the build machine craft collect with crop. Power copper trade plant basic dig tower your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

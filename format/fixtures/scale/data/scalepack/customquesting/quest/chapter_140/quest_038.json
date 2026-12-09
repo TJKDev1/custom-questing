@@ -1,0 +1,47 @@
+{
+  "title": "Seed stone forge copper",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_029",
+    "scalepack:chapter_140/quest_028",
+    "scalepack:chapter_140/quest_032"
+  ],
+  "description": "Fish machine advanced light forest smelt mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

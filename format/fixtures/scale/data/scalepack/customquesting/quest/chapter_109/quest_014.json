@@ -1,0 +1,29 @@
+{
+  "title": "A tame",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_109/quest_009"
+  ],
+  "description": "Basic forest rune of end copper steam. End seed deep copper find fish iron village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

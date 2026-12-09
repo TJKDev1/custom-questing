@@ -1,0 +1,32 @@
+{
+  "title": "Craft spell upgrade",
+  "icon": "minecraft:wheat",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_009"
+  ],
+  "description": "Tower with forge for dark deep first the seed. Enchant power gold mine village automate the breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 8
+    }
+  ]
+}

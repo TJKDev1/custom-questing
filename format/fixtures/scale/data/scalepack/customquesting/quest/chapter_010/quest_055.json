@@ -1,0 +1,31 @@
+{
+  "title": "Seed crop smelt",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_053"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 5
+    }
+  ]
+}

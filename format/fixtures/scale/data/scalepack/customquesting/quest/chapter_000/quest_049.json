@@ -1,0 +1,34 @@
+{
+  "title": "Stone find",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_048"
+  ],
+  "description": "Breed explore automate fire iron first machine crystal portal brew with. Grow first copper deep enchant fire plant crystal find copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      }
+    }
+  ]
+}

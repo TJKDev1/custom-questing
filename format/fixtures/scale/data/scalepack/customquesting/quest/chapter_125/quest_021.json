@@ -1,0 +1,31 @@
+{
+  "title": "Storage plant",
+  "icon": "minecraft:diamond",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_125/quest_015",
+    "scalepack:chapter_125/quest_020",
+    "scalepack:chapter_125/quest_018"
+  ],
+  "description": "Stone portal gold crystal ancient craft mine upgrade advanced gold crop bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

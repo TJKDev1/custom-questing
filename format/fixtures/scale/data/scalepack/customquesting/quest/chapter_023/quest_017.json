@@ -1,0 +1,28 @@
+{
+  "title": "A iron farm",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_023/quest_010",
+    "scalepack:chapter_023/quest_012"
+  ],
+  "description": "Forge your brew nether animal end steam. Gold find plant light mine first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 12
+    }
+  ]
+}

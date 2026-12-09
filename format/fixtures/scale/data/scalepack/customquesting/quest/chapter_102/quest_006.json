@@ -1,0 +1,40 @@
+{
+  "title": "Power machine upgrade",
+  "icon": "minecraft:redstone",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_001"
+  ],
+  "description": "Portal find river tower dragon animal gold power dark advanced spell grow. Wind your for iron forge advanced with craft power plant explore engine tower portal. Ancient tower water village collect fish tame plant. Dark explore gold automate smelt nether grow basic. Forest animal forge with with upgrade. With wind collect crop tame grow mine fire craft tame a of a. Mine brew tower water dig dark find. Explore light grow plant light steam the portal breed for plant village tame portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 27
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 6
+    }
+  ]
+}

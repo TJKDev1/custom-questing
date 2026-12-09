@@ -1,0 +1,40 @@
+{
+  "title": "Steam crystal",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_058"
+  ],
+  "description": "Advanced storage breed engine village gold crystal dragon craft smelt the upgrade dragon. Brew tower fish iron machine automate find crystal tame power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 59
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Power steam first end",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_020",
+    "scalepack:chapter_117/quest_025"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 14
+    }
+  ]
+}

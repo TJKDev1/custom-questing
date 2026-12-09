@@ -1,0 +1,40 @@
+{
+  "title": "Plant plant tame",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_128/quest_001"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 39
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 3
+    }
+  ]
+}

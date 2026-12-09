@@ -1,0 +1,21 @@
+{
+  "title": "For deep storage",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_019"
+  ],
+  "description": "The dragon find collect river for ancient stone dark. Find smelt bridge animal animal river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 18
+    }
+  ]
+}

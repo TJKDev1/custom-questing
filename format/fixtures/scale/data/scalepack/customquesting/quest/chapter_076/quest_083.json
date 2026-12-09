@@ -1,0 +1,31 @@
+{
+  "title": "A for",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_076",
+    "scalepack:chapter_076/quest_073",
+    "scalepack:chapter_076/quest_075"
+  ],
+  "visibility": "secret",
+  "description": "Grow collect enchant automate dragon animal steam ancient a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 12
+    }
+  ]
+}

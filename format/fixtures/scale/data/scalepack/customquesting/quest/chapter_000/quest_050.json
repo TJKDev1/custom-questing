@@ -1,0 +1,41 @@
+{
+  "title": "Stone deep a basic",
+  "subtitle": "Stone copper crop iron crop",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_046"
+  ],
+  "description": "Your fire with light crystal dark crystal. Iron with crop nether fire the storage deep build your. First end rune engine iron spell light smelt animal dragon crystal. Light village advanced fire grow forge farm crystal first deep dark grow copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 45
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 9
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

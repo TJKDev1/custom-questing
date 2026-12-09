@@ -1,0 +1,20 @@
+{
+  "title": "Iron steam your village",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_142/quest_030",
+      "scalepack:chapter_142/quest_028"
+    ]
+  },
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

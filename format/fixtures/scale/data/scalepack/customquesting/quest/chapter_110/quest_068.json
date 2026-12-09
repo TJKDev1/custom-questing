@@ -1,0 +1,30 @@
+{
+  "title": "Farm river breed",
+  "subtitle": "Smelt forge engine a a tame",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_063"
+  ],
+  "description": "Find end light the advanced crop light of build first crop steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

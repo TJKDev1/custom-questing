@@ -1,0 +1,31 @@
+{
+  "title": "Mine crystal upgrade breed",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_050",
+    "scalepack:chapter_006/quest_052"
+  ],
+  "description": "Stone wind first wind water of the tower breed.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

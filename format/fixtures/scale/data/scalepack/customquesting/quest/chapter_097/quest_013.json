@@ -1,0 +1,21 @@
+{
+  "title": "Village iron advanced light",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_097/quest_008"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 55
+    }
+  ]
+}

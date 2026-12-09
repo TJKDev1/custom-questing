@@ -1,0 +1,39 @@
+{
+  "title": "Engine storage basic",
+  "subtitle": "Portal of wind animal",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_044",
+    "scalepack:chapter_042/quest_041",
+    "scalepack:chapter_042/quest_047"
+  ],
+  "description": "Brew engine animal smelt spell portal bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 42
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

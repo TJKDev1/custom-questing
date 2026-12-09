@@ -1,0 +1,32 @@
+{
+  "title": "Basic stone dark nether",
+  "icon": "minecraft:bread",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_042"
+  ],
+  "description": "Tame end upgrade end spell breed dark build find for. Automate plant breed your advanced for. Storage trade fire collect light dragon grow portal brew brew spell. Engine animal copper seed rune plant ancient a dark portal forest automate dragon fire. Copper end breed first end collect basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 38
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 8
+    }
+  ]
+}

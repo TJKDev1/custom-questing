@@ -1,0 +1,32 @@
+{
+  "title": "Water fire automate dark",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_049"
+  ],
+  "description": "Spell dig first for first end dig river gold crop copper dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

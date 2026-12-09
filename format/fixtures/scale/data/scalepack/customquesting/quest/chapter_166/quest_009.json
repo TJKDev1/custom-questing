@@ -1,0 +1,24 @@
+{
+  "title": "Enchant power",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_008"
+  ],
+  "description": "Find storage copper explore collect power engine automate of power. Find end collect machine brew first seed craft. Steam find brew forest dragon dig grow nether dig bridge find grow. Portal machine engine automate automate find with animal crystal a trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

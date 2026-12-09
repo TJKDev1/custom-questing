@@ -1,0 +1,22 @@
+{
+  "title": "Bridge for engine plant",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_020"
+  ],
+  "description": "Dig animal seed dragon brew engine. Crop forest grow forge rune wind farm advanced ancient of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 26
+    }
+  ]
+}

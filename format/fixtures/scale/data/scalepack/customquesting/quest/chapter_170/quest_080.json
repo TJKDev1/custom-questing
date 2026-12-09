@@ -1,0 +1,30 @@
+{
+  "title": "Portal fire gold",
+  "subtitle": "Mine enchant deep deep",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    16,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_078"
+  ],
+  "description": "Breed trade water tower steam tower enchant machine grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

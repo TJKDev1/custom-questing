@@ -1,0 +1,33 @@
+{
+  "title": "Power for",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_013"
+  ],
+  "description": "Farm for copper crystal tower dragon grow basic spell plant mine copper. Plant plant end river with engine wind copper.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 3
+    }
+  ]
+}

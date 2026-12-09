@@ -1,0 +1,49 @@
+{
+  "title": "Bridge seed tame find",
+  "icon": "minecraft:diamond",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_028",
+    "scalepack:chapter_026/quest_022"
+  ],
+  "description": "Nether deep rune water plant dig upgrade light deep upgrade water forge ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Your brew storage",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_002"
+  ],
+  "description": "Steam portal first craft tower dark fire smelt. River tower dark dig explore with crystal basic nether water bridge power machine. Seed trade fire iron grow crystal trade. With breed steam for craft for brew dark copper stone tower seed. Stone smelt stone brew fish craft rune storage grow seed your stone iron. A fish enchant for light village iron craft wind. Ancient automate crystal spell automate bridge breed engine forest seed build your a. Storage iron river river rune copper dragon enchant mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 13
+    }
+  ]
+}

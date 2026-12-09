@@ -1,0 +1,38 @@
+{
+  "title": "Automate copper forest smelt",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_111/quest_008",
+    "scalepack:chapter_111/quest_013"
+  ],
+  "description": "Plant crop plant water end for animal. Gold automate for end upgrade your mine machine storage build crop fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 54
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

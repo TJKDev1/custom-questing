@@ -1,0 +1,29 @@
+{
+  "title": "Bridge trade collect first",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_087/quest_001",
+    "scalepack:chapter_087/quest_000"
+  ],
+  "description": "Upgrade village steam fire power bridge river grow end mine forge forest grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 2
+    }
+  ]
+}

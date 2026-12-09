@@ -1,0 +1,18 @@
+{
+  "title": "Basic collect ancient",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_061"
+  ],
+  "description": "Craft power dark dragon power engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

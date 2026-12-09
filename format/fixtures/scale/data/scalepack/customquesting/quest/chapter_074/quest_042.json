@@ -1,0 +1,29 @@
+{
+  "title": "Mine end crystal",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_037",
+    "scalepack:chapter_071/quest_005"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

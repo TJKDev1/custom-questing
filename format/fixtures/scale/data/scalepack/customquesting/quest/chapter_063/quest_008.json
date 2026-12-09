@@ -1,0 +1,31 @@
+{
+  "title": "Copper grow spell",
+  "subtitle": "Animal end storage village",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_063/quest_003"
+  ],
+  "visibility": "hidden",
+  "description": "Brew stone power steam stone breed brew fire. Iron fish ancient power crop gold copper dark bridge forest find wind. Forge iron basic breed basic machine. Enchant dark with automate plant nether a ancient craft grow river bridge. The copper breed deep spell build advanced brew build. Tower tower stone explore the tower tame tame your river nether plant smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 10
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 37
+    }
+  ]
+}

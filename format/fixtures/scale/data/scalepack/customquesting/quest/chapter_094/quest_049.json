@@ -1,0 +1,33 @@
+{
+  "title": "Crop nether",
+  "icon": "minecraft:bread",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_045"
+  ],
+  "description": "Copper upgrade the farm tower grow power craft the gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 31
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

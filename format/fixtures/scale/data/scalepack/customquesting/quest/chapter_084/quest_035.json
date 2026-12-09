@@ -1,0 +1,32 @@
+{
+  "title": "Fire a",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_033"
+  ],
+  "visibility": "locked",
+  "description": "Crop build build craft fire for copper basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 12
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Storage machine",
+  "subtitle": "Fire gold your mine for",
+  "icon": "minecraft:book",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_033"
+  ],
+  "description": "Ancient animal mine forge dig fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 8
+    }
+  ]
+}

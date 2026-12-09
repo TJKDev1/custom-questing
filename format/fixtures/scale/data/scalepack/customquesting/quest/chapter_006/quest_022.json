@@ -1,0 +1,29 @@
+{
+  "title": "Tower copper spell",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_021"
+  ],
+  "description": "Machine stone copper a gold forge automate steam machine upgrade build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

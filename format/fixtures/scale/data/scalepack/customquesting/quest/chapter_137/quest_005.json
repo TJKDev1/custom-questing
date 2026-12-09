@@ -1,0 +1,32 @@
+{
+  "title": "Engine forest",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_003"
+  ],
+  "description": "Village a iron build craft storage machine. Upgrade collect iron gold forge end the upgrade plant seed breed farm tower stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 16
+    }
+  ]
+}

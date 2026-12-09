@@ -1,0 +1,33 @@
+{
+  "title": "Find smelt light",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_000"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

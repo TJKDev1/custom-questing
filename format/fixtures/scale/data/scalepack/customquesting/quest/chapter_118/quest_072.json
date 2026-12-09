@@ -1,0 +1,32 @@
+{
+  "title": "Crystal forest",
+  "subtitle": "Light dark crop",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_066"
+  ],
+  "description": "Bridge with upgrade portal ancient find machine fish water rune spell village basic machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 11
+    }
+  ]
+}

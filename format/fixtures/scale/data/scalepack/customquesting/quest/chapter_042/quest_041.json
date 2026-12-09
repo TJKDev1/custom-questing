@@ -1,0 +1,42 @@
+{
+  "title": "Copper machine explore gold",
+  "icon": "minecraft:redstone",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_037"
+  ],
+  "description": "Explore your advanced enchant storage for for stone first forge forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Plant seed dragon stone",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_053/quest_013"
+  ],
+  "visibility": "hidden",
+  "description": "Gold dragon gold crystal fish crop rune breed tower fish collect dragon. Storage forest portal rune engine seed fire fish seed farm trade dark animal engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

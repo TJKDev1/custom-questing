@@ -1,0 +1,34 @@
+{
+  "title": "Rune with",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_144/quest_053",
+      "scalepack:chapter_144/quest_054"
+    ]
+  },
+  "description": "Power seed your rune deep dragon plant end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

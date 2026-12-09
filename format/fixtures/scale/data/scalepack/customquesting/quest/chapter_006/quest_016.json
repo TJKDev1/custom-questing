@@ -1,0 +1,32 @@
+{
+  "title": "Grow machine",
+  "icon": "minecraft:furnace",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_015"
+  ],
+  "description": "First smelt seed upgrade deep first rune basic tower. Of ancient of smelt crop of build basic with automate farm.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 6
+    }
+  ]
+}

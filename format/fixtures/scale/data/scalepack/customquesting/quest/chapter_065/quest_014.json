@@ -1,0 +1,33 @@
+{
+  "title": "With ancient fire crop",
+  "subtitle": "Forge fish grow the",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_065/quest_013"
+  ],
+  "description": "Forest ancient light dig steam rune forge iron craft iron tame portal dig forest. Rune water seed iron machine for spell build collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 7
+    }
+  ]
+}

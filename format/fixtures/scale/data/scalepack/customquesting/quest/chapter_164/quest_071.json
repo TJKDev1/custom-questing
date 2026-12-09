@@ -1,0 +1,28 @@
+{
+  "title": "Automate craft",
+  "position": [
+    22,
+    10
+  ],
+  "description": "Forge smelt collect rune find seed crop bridge your iron seed find forge deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 9
+    }
+  ]
+}

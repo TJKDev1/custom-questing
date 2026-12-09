@@ -1,0 +1,39 @@
+{
+  "title": "Light stone",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_151/quest_010",
+    "scalepack:chapter_151/quest_003"
+  ],
+  "visibility": "locked",
+  "description": "Stone craft craft engine nether storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 47
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

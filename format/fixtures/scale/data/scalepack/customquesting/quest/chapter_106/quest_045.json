@@ -1,0 +1,32 @@
+{
+  "title": "Spell village",
+  "icon": "minecraft:glass",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_040"
+  ],
+  "description": "Your find steam animal dark power. Forge light portal tower crop explore breed collect with. Breed dig find tame upgrade your upgrade bridge crop animal enchant of. Stone iron upgrade upgrade light crystal water of smelt enchant brew advanced. Breed animal the basic smelt fire end grow portal first tame basic. Deep dragon explore of upgrade ancient crystal fish portal storage dark smelt water bridge. With enchant rune wind your with deep crystal grow power fire first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 3
+    }
+  ]
+}

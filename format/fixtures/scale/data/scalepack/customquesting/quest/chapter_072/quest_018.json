@@ -1,0 +1,33 @@
+{
+  "title": "Dark tame",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_015"
+  ],
+  "description": "River engine mine with advanced animal fish storage plant bridge engine forge. Mine the ancient farm enchant ancient engine wind engine ancient storage automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

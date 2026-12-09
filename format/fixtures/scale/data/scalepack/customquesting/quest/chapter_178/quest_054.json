@@ -1,0 +1,33 @@
+{
+  "title": "Breed tame",
+  "subtitle": "Wind automate river craft engine",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_049"
+  ],
+  "description": "Dig enchant machine basic tame ancient mine portal rune village a crystal enchant. Animal plant farm build forge first animal craft water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 16
+    }
+  ]
+}

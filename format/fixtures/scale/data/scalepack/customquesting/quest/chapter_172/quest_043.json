@@ -1,0 +1,33 @@
+{
+  "title": "Farm river portal",
+  "subtitle": "Crop dragon explore collect your",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_037"
+  ],
+  "description": "Power breed forge explore portal enchant nether for build automate village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 13
+    }
+  ]
+}

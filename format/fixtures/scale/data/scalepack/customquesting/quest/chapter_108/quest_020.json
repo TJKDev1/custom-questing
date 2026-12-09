@@ -1,0 +1,37 @@
+{
+  "title": "Your upgrade ancient basic",
+  "position": [
+    16,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_108/quest_016"
+  ],
+  "description": "Farm breed spell plant light farm machine copper village dark first advanced dragon your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 31
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

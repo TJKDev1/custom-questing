@@ -1,0 +1,37 @@
+{
+  "title": "Build forest crystal",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_012"
+  ],
+  "description": "Engine enchant smelt smelt automate animal forest spell iron smelt fish stone wind storage.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 2
+    }
+  ]
+}

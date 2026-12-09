@@ -1,0 +1,34 @@
+{
+  "title": "Find end village crystal",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_025",
+    "scalepack:chapter_124/quest_022"
+  ],
+  "visibility": "hidden",
+  "description": "Dig bridge farm tame collect build copper end. Iron your deep village tame trade copper water with crystal deep tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 11
+    }
+  ]
+}

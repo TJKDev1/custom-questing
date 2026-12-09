@@ -1,0 +1,46 @@
+{
+  "title": "End mine",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    0,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_053/quest_018"
+  ],
+  "description": "End breed village river farm collect spell with iron. Light a collect water advanced iron upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

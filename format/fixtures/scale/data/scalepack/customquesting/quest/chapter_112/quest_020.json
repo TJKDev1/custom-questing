@@ -1,0 +1,32 @@
+{
+  "title": "The crop fire",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_018"
+  ],
+  "description": "Gold basic portal farm brew wind plant crystal steam fire end. Of village forge advanced upgrade brew portal craft. First upgrade the trade enchant deep with copper engine first build. Brew your dragon explore village machine dig. Basic brew dragon crystal rune upgrade dig bridge spell. Deep enchant iron the deep dragon bridge. Stone stone enchant water crop upgrade ancient river power steam rune build. Machine end iron seed crystal advanced trade fire grow your of portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 12
+    }
+  ]
+}

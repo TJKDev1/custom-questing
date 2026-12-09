@@ -1,0 +1,41 @@
+{
+  "title": "With rune crystal spell",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_001"
+  ],
+  "description": "Ancient smelt fire of river tame storage for advanced dig portal. Machine first farm the dig copper fish find animal dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 46
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 15
+    }
+  ],
+  "optional": true
+}

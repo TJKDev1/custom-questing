@@ -1,0 +1,36 @@
+{
+  "title": "Farm power dragon",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_053"
+  ],
+  "description": "Water portal smelt fish storage steam a crystal forge. Build engine power with portal advanced portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 37
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 3
+    }
+  ]
+}

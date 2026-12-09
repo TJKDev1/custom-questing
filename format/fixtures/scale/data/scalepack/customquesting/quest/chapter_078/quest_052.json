@@ -1,0 +1,29 @@
+{
+  "title": "Brew farm",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_047"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Rune storage mine",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_177/quest_033"
+  ],
+  "visibility": "locked",
+  "description": "Bridge grow river light breed bridge find grow tower forest water plant. Spell copper smelt craft upgrade village dig automate forge dragon deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

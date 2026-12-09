@@ -1,0 +1,39 @@
+{
+  "title": "Village tower collect",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_047"
+  ],
+  "description": "Gold farm enchant first a steam ancient fire. Portal gold forest animal build nether farm craft automate dark upgrade rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 3
+    }
+  ]
+}

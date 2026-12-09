@@ -1,0 +1,37 @@
+{
+  "title": "Craft copper grow",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_029"
+  ],
+  "description": "Tame animal dragon breed water portal crystal dragon stone. Dark crystal ancient seed stone light forge copper dragon forest dig copper first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 7
+    }
+  ]
+}

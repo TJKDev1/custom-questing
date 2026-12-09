@@ -1,0 +1,41 @@
+{
+  "title": "Mine breed",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_197/quest_028"
+  ],
+  "visibility": "locked",
+  "description": "First mine deep ancient portal collect plant upgrade dragon wind craft tame river crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 14
+    }
+  ]
+}

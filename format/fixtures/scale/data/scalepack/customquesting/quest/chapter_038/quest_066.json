@@ -1,0 +1,47 @@
+{
+  "title": "Your machine",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_038/quest_065"
+  ],
+  "visibility": "locked",
+  "description": "For fish village stone automate explore. The dragon find steam trade craft with grow machine first crop trade end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 51
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

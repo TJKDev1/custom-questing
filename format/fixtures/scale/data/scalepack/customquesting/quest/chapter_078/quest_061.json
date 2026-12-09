@@ -1,0 +1,20 @@
+{
+  "title": "Stone explore",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_054",
+    "scalepack:chapter_078/quest_060"
+  ],
+  "visibility": "hidden",
+  "description": "Deep crystal craft plant end build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

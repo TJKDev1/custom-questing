@@ -1,0 +1,32 @@
+{
+  "title": "Iron smelt river dig",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_157/quest_027"
+  ],
+  "description": "Forge seed power farm breed basic village first. Dark stone craft steam iron village crystal village deep dark crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 9
+    }
+  ]
+}

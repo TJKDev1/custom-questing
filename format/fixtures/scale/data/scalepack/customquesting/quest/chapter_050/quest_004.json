@@ -1,0 +1,21 @@
+{
+  "title": "Forest light",
+  "icon": "minecraft:redstone",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_001"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 43
+    }
+  ]
+}

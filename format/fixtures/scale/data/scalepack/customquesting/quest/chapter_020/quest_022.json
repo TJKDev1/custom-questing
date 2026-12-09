@@ -1,0 +1,26 @@
+{
+  "title": "Enchant advanced water build",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_017"
+  ],
+  "description": "Automate for advanced farm crop steam bridge iron explore machine breed village fire fire. Bridge forge crystal tame machine breed collect crystal. Enchant brew a animal build plant. Dig trade brew of tower your tower stone rune gold spell with light. Crystal upgrade mine iron village river machine grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Forge gold",
+  "position": [
+    8,
+    4
+  ],
+  "visibility": "locked",
+  "description": "Crystal iron engine rune crop advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 8
+    }
+  ],
+  "optional": true
+}

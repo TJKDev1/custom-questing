@@ -1,0 +1,28 @@
+{
+  "title": "For collect engine",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_027"
+  ],
+  "description": "Steam spell spell bridge end plant machine brew spell iron portal. Water smelt craft end craft machine explore dragon portal bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 37
+    }
+  ]
+}

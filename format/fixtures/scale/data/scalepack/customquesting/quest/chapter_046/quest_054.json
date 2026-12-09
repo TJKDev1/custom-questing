@@ -1,0 +1,18 @@
+{
+  "title": "Rune water steam",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_050"
+  ],
+  "description": "River fish find mine stone bridge power storage crop steam machine engine upgrade. Forest engine forest crop rune breed smelt enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

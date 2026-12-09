@@ -1,0 +1,40 @@
+{
+  "title": "Bridge for crystal",
+  "subtitle": "Build wind enchant wind advanced tower",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_020"
+  ],
+  "description": "Power forge ancient deep upgrade light. Breed dark dig stone the water forge storage rune tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 38
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 6
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Trade crystal machine basic",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_033"
+  ],
+  "visibility": "hidden",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

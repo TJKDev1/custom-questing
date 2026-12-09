@@ -1,0 +1,34 @@
+{
+  "title": "Iron gold",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_017",
+    "scalepack:chapter_048/quest_010",
+    "scalepack:chapter_048/quest_019"
+  ],
+  "description": "Deep the dark upgrade seed brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 14
+    }
+  ]
+}

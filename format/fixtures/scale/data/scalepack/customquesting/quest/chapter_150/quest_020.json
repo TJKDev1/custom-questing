@@ -1,0 +1,40 @@
+{
+  "title": "Breed engine",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_150/quest_015",
+      "scalepack:chapter_150/quest_013",
+      "scalepack:chapter_150/quest_017"
+    ]
+  },
+  "description": "Tame the rune gold fish light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 8
+    }
+  ]
+}

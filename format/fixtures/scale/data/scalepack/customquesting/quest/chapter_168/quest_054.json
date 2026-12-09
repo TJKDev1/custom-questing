@@ -1,0 +1,48 @@
+{
+  "title": "Smelt advanced crystal fire",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_050"
+  ],
+  "description": "Dig portal animal end dark enchant fish advanced find of plant tower. Seed water machine machine engine build wind village advanced. Upgrade find engine crystal smelt of find the trade with engine dark. Ancient ancient forge nether fire forest. Gold machine dragon water build power water automate crystal basic with dig seed spell. Farm enchant your enchant automate for mine nether enchant rune seed. Fish animal tower crop nether brew dragon explore river seed rune tower mine grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 12
+    }
+  ]
+}

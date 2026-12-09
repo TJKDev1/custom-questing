@@ -1,0 +1,50 @@
+{
+  "title": "Advanced machine",
+  "subtitle": "Grow copper brew river dark portal",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_055/quest_001",
+    "scalepack:chapter_055/quest_008",
+    "scalepack:chapter_055/quest_000"
+  ],
+  "description": "Breed machine crop light of plant tame grow advanced end copper enchant fish animal. Of automate collect fire iron stone explore fire explore tame.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      }
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 3
+    }
+  ]
+}

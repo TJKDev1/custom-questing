@@ -1,0 +1,41 @@
+{
+  "title": "For engine stone",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_064"
+  ],
+  "description": "Collect find build upgrade find with your animal copper. Your animal advanced village tame stone spell steam the your explore seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 14
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

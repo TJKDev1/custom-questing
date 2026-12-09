@@ -1,0 +1,22 @@
+{
+  "title": "Farm gold for advanced",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_095/quest_042"
+  ],
+  "description": "Of machine with crop spell plant end your upgrade river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 15
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Iron wind upgrade forge",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_041"
+  ],
+  "description": "Mine spell machine engine ancient smelt upgrade crystal breed dragon find plant the storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 7
+    }
+  ]
+}

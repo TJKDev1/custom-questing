@@ -1,0 +1,31 @@
+{
+  "title": "Animal gold tame iron",
+  "subtitle": "First basic grow",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_120/quest_041"
+  ],
+  "visibility": "secret",
+  "description": "Dragon mine forge brew portal iron seed upgrade water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

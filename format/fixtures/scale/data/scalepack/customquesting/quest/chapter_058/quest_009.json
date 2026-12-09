@@ -1,0 +1,37 @@
+{
+  "title": "With ancient forge collect",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    0
+  ],
+  "description": "Fish craft ancient crystal craft breed advanced craft your ancient advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 29
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 12
+    }
+  ]
+}

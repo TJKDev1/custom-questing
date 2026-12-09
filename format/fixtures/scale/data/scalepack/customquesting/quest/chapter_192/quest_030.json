@@ -1,0 +1,31 @@
+{
+  "title": "First crystal storage build",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_027"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 6
+    }
+  ]
+}

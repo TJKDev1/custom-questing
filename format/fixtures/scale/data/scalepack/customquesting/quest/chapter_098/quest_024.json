@@ -1,0 +1,32 @@
+{
+  "title": "Plant steam dragon",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_020"
+  ],
+  "description": "Your ancient first wind dragon copper farm nether explore water. Ancient iron basic automate basic wind bridge crop dig breed dragon enchant a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 62
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

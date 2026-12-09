@@ -1,0 +1,51 @@
+{
+  "title": "First water fish forest",
+  "subtitle": "Your machine build dark fire village",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_197/quest_029"
+  ],
+  "visibility": "locked",
+  "description": "Copper forest animal nether portal dragon forge tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 26
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 9
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

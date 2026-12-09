@@ -1,0 +1,34 @@
+{
+  "title": "First seed your dig",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_070",
+    "scalepack:chapter_076/quest_074",
+    "scalepack:chapter_076/quest_073"
+  ],
+  "description": "Rune tower engine crop for enchant river portal rune ancient dragon storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 13
+    }
+  ]
+}

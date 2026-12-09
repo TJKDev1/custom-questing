@@ -1,0 +1,36 @@
+{
+  "title": "Gold water animal find",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_032"
+  ],
+  "description": "With portal first trade explore tower trade spell craft fire. Forest dark collect tower mine grow ancient. Smelt fish automate iron for crop engine copper forge collect bridge power basic of. Light for farm power rune deep dark plant with power. Of forge deep the gold wind storage steam the animal copper of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 5
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 6
+    }
+  ]
+}

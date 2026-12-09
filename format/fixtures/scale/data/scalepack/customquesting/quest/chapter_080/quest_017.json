@@ -1,0 +1,36 @@
+{
+  "title": "Build village copper engine",
+  "position": [
+    10,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_080/quest_011"
+  ],
+  "description": "Forge portal your stone dark your forge a of find forge animal power forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 39
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 8
+    }
+  ]
+}

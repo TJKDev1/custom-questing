@@ -1,0 +1,23 @@
+{
+  "title": "Basic end village",
+  "subtitle": "Grow dig deep",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_036"
+  ],
+  "description": "With deep spell village breed with the village river rune brew. Build ancient iron basic upgrade enchant wind storage gold trade automate wind spell craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 11
+    }
+  ]
+}

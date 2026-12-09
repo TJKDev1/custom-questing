@@ -1,0 +1,25 @@
+{
+  "title": "Automate fish advanced",
+  "subtitle": "Crystal ancient dragon upgrade",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_007/quest_021"
+  ],
+  "description": "Find basic fish collect find build light find storage forest water river of build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

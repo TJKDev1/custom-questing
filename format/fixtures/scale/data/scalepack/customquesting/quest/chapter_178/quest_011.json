@@ -1,0 +1,22 @@
+{
+  "title": "Your basic find",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_007"
+  ],
+  "description": "Fish village fish tower tower dragon crop bridge power build bridge stone water. Grow gold craft spell collect collect the enchant of your iron crystal fire crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 33
+    }
+  ]
+}

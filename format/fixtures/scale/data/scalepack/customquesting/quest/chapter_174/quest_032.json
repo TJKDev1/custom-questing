@@ -1,0 +1,19 @@
+{
+  "title": "Engine dig the",
+  "subtitle": "Village seed fish fire wind engine",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_029"
+  ],
+  "description": "Deep dragon engine upgrade advanced of of nether enchant iron end. Forest iron portal fire forest forge ancient upgrade water upgrade tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

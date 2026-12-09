@@ -1,0 +1,33 @@
+{
+  "title": "Brew for",
+  "icon": "minecraft:redstone",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_177/quest_006",
+      "scalepack:chapter_177/quest_013",
+      "scalepack:chapter_177/quest_011"
+    ]
+  },
+  "description": "Crystal tame spell plant trade a power fire forest seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

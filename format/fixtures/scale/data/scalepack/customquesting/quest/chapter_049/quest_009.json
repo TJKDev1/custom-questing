@@ -1,0 +1,29 @@
+{
+  "title": "First dragon smelt seed",
+  "icon": "minecraft:book",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_049/quest_006"
+  ],
+  "description": "Wind forest tower collect for seed dragon bridge deep first gold wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

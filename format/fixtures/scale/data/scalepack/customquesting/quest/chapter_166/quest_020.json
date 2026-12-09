@@ -1,0 +1,33 @@
+{
+  "title": "Craft a rune",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_018"
+  ],
+  "description": "Collect bridge tower farm enchant first smelt dragon water your smelt. First machine ancient forge brew dark with automate power trade tame machine end grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 64
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

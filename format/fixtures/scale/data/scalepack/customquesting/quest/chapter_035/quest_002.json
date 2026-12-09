@@ -1,0 +1,30 @@
+{
+  "title": "Basic village",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    4,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_035/quest_001"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

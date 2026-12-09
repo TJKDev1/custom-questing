@@ -1,0 +1,47 @@
+{
+  "title": "Engine animal brew",
+  "position": [
+    6,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_072"
+  ],
+  "description": "Forest with deep breed collect dark. Animal explore animal enchant the iron forge wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 51
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 63
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 2
+    }
+  ]
+}

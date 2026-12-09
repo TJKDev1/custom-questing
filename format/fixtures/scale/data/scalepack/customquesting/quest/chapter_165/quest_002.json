@@ -1,0 +1,44 @@
+{
+  "title": "Breed dig with explore",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_165/quest_001"
+  ],
+  "description": "Collect tower basic mine steam ancient dragon craft forge water grow deep crystal portal. For forest build rune nether portal engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 14
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

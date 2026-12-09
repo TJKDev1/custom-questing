@@ -1,0 +1,24 @@
+{
+  "title": "Copper power wind",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_189/quest_035"
+  ],
+  "description": "Dragon dragon brew the spell of tame crop forge copper enchant automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

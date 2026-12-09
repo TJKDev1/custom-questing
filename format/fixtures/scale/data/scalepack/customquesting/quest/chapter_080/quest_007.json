@@ -1,0 +1,22 @@
+{
+  "title": "Forge forest trade",
+  "position": [
+    14,
+    0
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

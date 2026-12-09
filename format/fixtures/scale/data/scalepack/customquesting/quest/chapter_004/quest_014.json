@@ -1,0 +1,18 @@
+{
+  "title": "Basic deep",
+  "icon": "minecraft:oak_log",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_010"
+  ],
+  "description": "Power brew advanced explore brew for breed first upgrade of river water ancient gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

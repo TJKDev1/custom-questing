@@ -1,0 +1,33 @@
+{
+  "title": "Fish ancient",
+  "subtitle": "Machine build water nether deep the",
+  "icon": "minecraft:wheat",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_059"
+  ],
+  "description": "Explore craft upgrade plant farm explore of bridge crop gold copper. Enchant a portal end basic craft dig ancient forest of seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Smelt water",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_103/quest_000"
+  ],
+  "description": "Light forge seed dig fish dig collect upgrade tower crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 6
+    }
+  ]
+}

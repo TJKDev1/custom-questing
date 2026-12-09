@@ -1,0 +1,33 @@
+{
+  "title": "Iron your",
+  "subtitle": "Forge steam dig",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_048"
+  ],
+  "visibility": "secret",
+  "description": "Automate ancient your breed farm light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 15
+    }
+  ]
+}

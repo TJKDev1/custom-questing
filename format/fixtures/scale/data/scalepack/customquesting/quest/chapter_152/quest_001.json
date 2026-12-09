@@ -1,0 +1,26 @@
+{
+  "title": "Iron deep basic",
+  "subtitle": "Wind the with forest fire fire",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_000"
+  ],
+  "description": "With farm first tower forest find engine breed of seed basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 19
+    }
+  ]
+}

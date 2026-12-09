@@ -1,0 +1,22 @@
+{
+  "title": "River plant of spell",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_064"
+  ],
+  "description": "Rune stone fish build build collect stone stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 60
+    }
+  ]
+}

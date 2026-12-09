@@ -1,0 +1,30 @@
+{
+  "title": "Mine tame end",
+  "subtitle": "Light forest water",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_033"
+  ],
+  "description": "Explore with build a dig power grow forest collect river stone. Smelt your a storage machine storage bridge a portal crystal smelt storage grow for. Nether engine water build spell stone wind tame seed farm ancient nether dark end. Stone find advanced seed storage seed trade deep storage. Ancient automate steam end grow grow upgrade find smelt forge steam gold. Mine fire dig with animal fish basic crop breed smelt crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

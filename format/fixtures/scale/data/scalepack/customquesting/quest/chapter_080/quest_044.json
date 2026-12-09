@@ -1,0 +1,29 @@
+{
+  "title": "Your crop collect",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_038"
+  ],
+  "description": "Brew seed crop fire craft stone rune end a end basic water for the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

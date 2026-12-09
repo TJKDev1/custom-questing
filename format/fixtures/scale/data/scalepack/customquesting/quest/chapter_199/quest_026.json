@@ -1,0 +1,22 @@
+{
+  "title": "Wind nether",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_199/quest_023"
+  ],
+  "description": "Light water for storage advanced plant ancient gold grow collect deep village dragon forge. Craft engine basic animal copper smelt dig enchant. Power animal grow forest end automate first collect advanced. Smelt dig crop enchant tower fish a ancient explore first power with smelt with. Tower crop wind dig breed trade advanced forge. Automate grow gold dark explore of advanced. Spell farm tame with with seed. Seed engine breed grow enchant your dig engine crystal forge brew wind village tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Deep farm fire advanced",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_014",
+    "scalepack:chapter_048/quest_005"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 21
+    }
+  ],
+  "optional": true
+}

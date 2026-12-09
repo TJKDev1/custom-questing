@@ -1,0 +1,43 @@
+{
+  "title": "Grow steam mine mine",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_003",
+    "scalepack:chapter_164/quest_000",
+    "scalepack:chapter_164/quest_002"
+  ],
+  "description": "Your dark a wind iron plant collect trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 47
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

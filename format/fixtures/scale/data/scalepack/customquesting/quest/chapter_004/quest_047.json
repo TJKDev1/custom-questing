@@ -1,0 +1,24 @@
+{
+  "title": "Animal forest of advanced",
+  "icon": "minecraft:book",
+  "position": [
+    22,
+    6
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Find the dragon engine",
+  "icon": "minecraft:oak_log",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_007"
+  ],
+  "description": "Water ancient craft copper dragon explore breed for a crystal rune. Mine stone engine basic mine forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

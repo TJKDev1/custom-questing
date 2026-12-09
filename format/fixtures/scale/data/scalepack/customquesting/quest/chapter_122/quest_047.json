@@ -1,0 +1,37 @@
+{
+  "title": "Craft automate",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_038",
+    "scalepack:chapter_122/quest_039",
+    "scalepack:chapter_033/quest_047"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 10
+    }
+  ]
+}

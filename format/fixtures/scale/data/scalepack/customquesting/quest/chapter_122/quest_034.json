@@ -1,0 +1,31 @@
+{
+  "title": "Breed for deep",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_029",
+    "scalepack:chapter_122/quest_031",
+    "scalepack:chapter_122/quest_027"
+  ],
+  "description": "Collect brew steam grow power copper tame iron animal explore deep gold mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

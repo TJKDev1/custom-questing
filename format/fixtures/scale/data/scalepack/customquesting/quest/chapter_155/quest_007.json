@@ -1,0 +1,33 @@
+{
+  "title": "Explore smelt seed crystal",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_155/quest_005"
+  ],
+  "description": "Copper deep grow engine trade power basic bridge iron stone your collect end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

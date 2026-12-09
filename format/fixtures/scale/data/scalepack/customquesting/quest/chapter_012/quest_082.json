@@ -1,0 +1,38 @@
+{
+  "title": "Craft ancient village grow",
+  "position": [
+    20,
+    12
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_012/quest_076",
+      "scalepack:chapter_012/quest_079",
+      "scalepack:chapter_012/quest_073"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      }
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

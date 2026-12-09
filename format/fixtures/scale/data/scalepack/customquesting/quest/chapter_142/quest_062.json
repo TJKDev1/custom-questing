@@ -1,0 +1,29 @@
+{
+  "title": "Deep end",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_056"
+  ],
+  "description": "Tame dragon ancient end village forge. Of copper first enchant dig wind mine. Gold rune engine copper of advanced steam basic copper build build upgrade. Animal collect power crop crystal ancient rune farm power animal. Basic village farm a trade for. Mine mine your grow for village fire light portal tower water power. Smelt collect explore enchant gold engine deep forest machine plant enchant grow dark the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

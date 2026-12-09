@@ -1,0 +1,33 @@
+{
+  "title": "Iron copper",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_016"
+  ],
+  "description": "Dragon trade machine power forge smelt bridge stone engine bridge dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

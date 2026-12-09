@@ -1,0 +1,33 @@
+{
+  "title": "Deep dig wind",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_028"
+  ],
+  "description": "Iron animal end for upgrade the machine advanced animal. Crystal stone nether storage tower storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

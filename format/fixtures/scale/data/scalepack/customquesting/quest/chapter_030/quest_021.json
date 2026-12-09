@@ -1,0 +1,33 @@
+{
+  "title": "Gold breed nether",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_015"
+  ],
+  "description": "Brew dragon seed collect forge rune steam animal first deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

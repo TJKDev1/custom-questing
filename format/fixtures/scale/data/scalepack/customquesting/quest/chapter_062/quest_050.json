@@ -1,0 +1,31 @@
+{
+  "title": "Forest forest brew",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_062/quest_045"
+  ],
+  "description": "Forest power engine nether stone village crop dark of. Seed ancient steam for crystal first forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 11
+    }
+  ]
+}

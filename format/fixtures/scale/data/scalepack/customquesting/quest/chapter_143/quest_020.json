@@ -1,0 +1,42 @@
+{
+  "title": "Forest for",
+  "subtitle": "River craft mine a",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_143/quest_015"
+  ],
+  "description": "Crop craft spell tame mine crop stone the spell with tame fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 30
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

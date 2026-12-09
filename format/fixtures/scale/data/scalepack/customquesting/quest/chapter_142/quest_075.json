@@ -1,0 +1,32 @@
+{
+  "title": "Fire power",
+  "position": [
+    6,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_073",
+    "scalepack:chapter_060/quest_042"
+  ],
+  "description": "Village mine trade forest grow explore the ancient water trade ancient machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 7
+    }
+  ]
+}

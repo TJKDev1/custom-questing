@@ -1,0 +1,29 @@
+{
+  "title": "Machine tame upgrade steam",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_007/quest_017"
+  ],
+  "description": "Gold fire upgrade forge for enchant dig the portal spell river light breed. Machine enchant with dark mine build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

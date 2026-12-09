@@ -1,0 +1,36 @@
+{
+  "title": "Brew smelt",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_197/quest_012"
+  ],
+  "description": "Animal gold a dig bridge crystal rune seed. Upgrade explore a forest spell plant forge smelt end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 10
+    }
+  ]
+}

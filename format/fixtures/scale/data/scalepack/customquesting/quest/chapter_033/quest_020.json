@@ -1,0 +1,29 @@
+{
+  "title": "Crop dragon of",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_019"
+  ],
+  "description": "Advanced gold water mine dig first portal nether copper stone tower a rune for. Advanced upgrade your build fish gold tame grow deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

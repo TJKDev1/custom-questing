@@ -1,0 +1,32 @@
+{
+  "title": "Farm power storage seed",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_022"
+  ],
+  "description": "Water stone machine dig portal machine farm for forge trade end smelt forest power. Trade wind plant iron basic stone dragon fish deep village collect tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 4
+    }
+  ]
+}

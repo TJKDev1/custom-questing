@@ -1,0 +1,28 @@
+{
+  "title": "Find tower deep bridge",
+  "subtitle": "Copper enchant gold automate copper",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_027"
+  ],
+  "description": "Water a fish find tame for find deep. Crop bridge crystal craft upgrade copper a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 3
+    }
+  ]
+}

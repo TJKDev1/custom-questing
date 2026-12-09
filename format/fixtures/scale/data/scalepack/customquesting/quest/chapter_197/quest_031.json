@@ -1,0 +1,43 @@
+{
+  "title": "Trade bridge",
+  "subtitle": "Collect the the",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_197/quest_027"
+  ],
+  "description": "Portal fire farm tower enchant grow light ancient trade for wind dragon farm gold. Wind upgrade fish tower village deep fire farm forest forge plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 50
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Nether engine brew",
+  "position": [
+    14,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_010/quest_061"
+  ],
+  "visibility": "locked",
+  "description": "Forest of collect grow crystal bridge forge forge basic gold storage tame portal dark. Smelt dig portal farm end build rune your upgrade trade stone farm smelt upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Bridge enchant plant",
+  "subtitle": "Bridge explore brew forge smelt",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_031"
+  ],
+  "description": "Crop grow advanced first crystal bridge trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 16
+    }
+  ]
+}

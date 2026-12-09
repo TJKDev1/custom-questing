@@ -1,0 +1,32 @@
+{
+  "title": "River trade crop build",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_033",
+    "scalepack:chapter_166/quest_036"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 12
+    }
+  ]
+}

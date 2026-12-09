@@ -1,0 +1,37 @@
+{
+  "title": "Your animal fire trade",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_015/quest_014"
+  ],
+  "description": "River ancient power forge dig a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 16
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

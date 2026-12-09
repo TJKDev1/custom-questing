@@ -1,0 +1,37 @@
+{
+  "title": "Fish nether village",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_047"
+  ],
+  "visibility": "locked",
+  "description": "Ancient iron storage light bridge a farm portal copper wind bridge. Trade forest steam deep tower animal automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 3
+    }
+  ]
+}

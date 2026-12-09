@@ -1,0 +1,33 @@
+{
+  "title": "Of build",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_053"
+  ],
+  "description": "Nether end grow mine animal plant storage engine. A fire forest forge dark crystal breed portal for farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

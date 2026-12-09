@@ -1,0 +1,41 @@
+{
+  "title": "Fish storage your",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_035"
+  ],
+  "description": "Steam seed the enchant fire build explore gold grow craft fish power. Wind power river rune the water crystal find water dig portal light forge. Machine power breed spell mine tower river smelt wind. Explore basic grow with deep stone advanced farm. Steam upgrade basic steam portal grow tame find enchant find crop ancient. For explore dark iron crop forest gold gold smelt iron tower mine fire. Crystal crop forest deep smelt first deep brew stone water nether build. Fire stone bridge light tower iron upgrade mine deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 23
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

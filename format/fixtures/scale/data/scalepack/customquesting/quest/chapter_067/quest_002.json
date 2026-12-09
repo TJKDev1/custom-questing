@@ -1,0 +1,34 @@
+{
+  "title": "Tower seed",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_067/quest_000",
+      "scalepack:chapter_067/quest_001"
+    ]
+  },
+  "description": "Enchant dig dragon enchant machine tower river light wind animal portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 18
+    }
+  ]
+}

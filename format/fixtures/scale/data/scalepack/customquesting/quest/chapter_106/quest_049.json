@@ -1,0 +1,40 @@
+{
+  "title": "Find trade",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_047"
+  ],
+  "visibility": "hidden",
+  "description": "Craft trade a collect trade storage village enchant your your engine forest tower fire. Enchant tame river rune steam steam the with basic ancient trade advanced of upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 9
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 4
+    }
+  ]
+}

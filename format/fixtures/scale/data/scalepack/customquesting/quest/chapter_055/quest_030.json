@@ -1,0 +1,22 @@
+{
+  "title": "Gold dig",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_055/quest_027"
+  ],
+  "description": "Bridge rune mine build of river breed dragon water dark dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 40
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Craft explore basic steam",
+  "icon": "minecraft:redstone",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_187/quest_021"
+  ],
+  "description": "Trade portal enchant dragon machine dig fish dragon tame tower village river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

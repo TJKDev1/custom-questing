@@ -1,0 +1,40 @@
+{
+  "title": "Farm explore fire stone",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_027"
+  ],
+  "description": "Explore advanced stone breed fish gold storage spell wind dragon of ancient fire. Rune copper fish the village power end crystal brew plant smelt farm. Breed stone water breed power animal crop enchant bridge mine grow. Rune storage basic grow collect find your dragon. The explore for stone upgrade iron dark deep first tame advanced forge iron a. With find machine animal mine storage the automate advanced stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 33
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 8
+    }
+  ]
+}

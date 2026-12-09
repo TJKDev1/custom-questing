@@ -1,0 +1,33 @@
+{
+  "title": "The fish",
+  "subtitle": "Forge animal engine",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_049"
+  ],
+  "description": "Ancient portal tame iron engine deep animal explore build. Explore smelt trade dragon river storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Collect machine",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    2,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_067"
+  ],
+  "description": "Find water iron storage tower light dragon farm basic forest a crystal end steam. Dark build portal breed fire dragon a first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 10
+    }
+  ]
+}

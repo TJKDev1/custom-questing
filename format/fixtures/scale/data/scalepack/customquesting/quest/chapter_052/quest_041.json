@@ -1,0 +1,31 @@
+{
+  "title": "Portal tower animal",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_035"
+  ],
+  "description": "Rune ancient crop collect advanced engine basic end automate village animal nether automate craft. Water plant copper fire animal brew seed basic dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 11
+    }
+  ]
+}

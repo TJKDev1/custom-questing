@@ -1,0 +1,29 @@
+{
+  "title": "Light copper portal",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_141/quest_000"
+  ],
+  "description": "Find basic machine wind first for explore forest explore fish dark the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

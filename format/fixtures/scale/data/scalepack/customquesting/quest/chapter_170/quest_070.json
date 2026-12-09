@@ -1,0 +1,38 @@
+{
+  "title": "Dark stone",
+  "subtitle": "Collect water tower engine a advanced",
+  "icon": "minecraft:book",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_064"
+  ],
+  "visibility": "hidden",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

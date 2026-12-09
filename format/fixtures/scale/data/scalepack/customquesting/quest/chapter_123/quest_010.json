@@ -1,0 +1,27 @@
+{
+  "title": "For advanced tower",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_123/quest_005"
+  ],
+  "description": "Ancient dragon animal forge for crop light village dark the fish grow advanced. Fish of explore light river rune storage enchant forest a village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 12
+    }
+  ]
+}

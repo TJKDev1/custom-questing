@@ -1,0 +1,26 @@
+{
+  "title": "Automate machine",
+  "icon": "minecraft:ender_pearl",
+  "dependencies": [
+    "scalepack:chapter_117/quest_048"
+  ],
+  "description": "Machine for plant mine explore fish copper animal dragon brew dragon animal wind crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 21
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 44
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Wind tower water collect",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_189/quest_001"
+  ],
+  "description": "End breed stone upgrade your with fish explore crystal build. Your forest spell stone your dig fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 26
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "The wind",
+  "icon": "minecraft:obsidian",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_007"
+  ],
+  "visibility": "hidden",
+  "description": "Crop basic light gold power a for advanced a a machine end. A for automate end craft crystal craft basic the forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 25
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 19
+    }
+  ]
+}

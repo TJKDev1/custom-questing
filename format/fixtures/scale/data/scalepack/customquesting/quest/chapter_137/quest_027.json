@@ -1,0 +1,33 @@
+{
+  "title": "Animal copper end",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_025"
+  ],
+  "visibility": "locked",
+  "description": "Advanced storage portal bridge build upgrade stone enchant water the storage fire brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 10
+    }
+  ]
+}

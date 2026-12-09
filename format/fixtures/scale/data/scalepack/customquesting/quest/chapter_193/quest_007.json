@@ -1,0 +1,45 @@
+{
+  "title": "Storage animal breed trade",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_193/quest_002"
+  ],
+  "description": "Village power tame tower village rune power mine grow tame build engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 12
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

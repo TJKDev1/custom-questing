@@ -1,0 +1,29 @@
+{
+  "title": "Farm village",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_149/quest_009"
+  ],
+  "description": "Dark spell wind a forge steam mine craft your of dig. Automate craft dark machine enchant light forest nether crop copper storage engine basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

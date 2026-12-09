@@ -1,0 +1,26 @@
+{
+  "title": "Power the",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_061"
+  ],
+  "description": "Dark trade first upgrade mine river grow with first wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      }
+    }
+  ]
+}

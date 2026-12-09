@@ -1,0 +1,39 @@
+{
+  "title": "Basic nether plant",
+  "icon": "minecraft:glass",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_186/quest_034",
+      "scalepack:chapter_186/quest_040",
+      "scalepack:chapter_186/quest_037"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ],
+  "optional": true
+}

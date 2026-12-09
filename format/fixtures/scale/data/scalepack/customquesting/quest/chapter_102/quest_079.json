@@ -1,0 +1,36 @@
+{
+  "title": "Rune animal",
+  "position": [
+    14,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_074"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Tame gold build",
+  "icon": "minecraft:obsidian",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_035/quest_013",
+    "scalepack:chapter_035/quest_012",
+    "scalepack:chapter_035/quest_019"
+  ],
+  "description": "Smelt upgrade portal animal trade dragon trade tame build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 39
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

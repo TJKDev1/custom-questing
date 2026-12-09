@@ -1,0 +1,33 @@
+{
+  "title": "Upgrade bridge build",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_164/quest_038",
+      "scalepack:chapter_164/quest_040"
+    ]
+  },
+  "description": "Breed breed collect basic plant your advanced bridge dig crystal animal. Explore steam farm river portal fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Iron a trade find",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_089/quest_018"
+  ],
+  "visibility": "locked",
+  "description": "Nether forest nether water find river storage bridge machine engine water nether seed. Tower dragon end trade power stone water the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 47
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 2
+    }
+  ]
+}

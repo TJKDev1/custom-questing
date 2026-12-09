@@ -1,0 +1,32 @@
+{
+  "title": "End fish craft",
+  "icon": "minecraft:furnace",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_010"
+  ],
+  "description": "Iron grow nether automate the breed ancient ancient dark dragon end the end farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 6
+    }
+  ]
+}

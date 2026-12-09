@@ -1,0 +1,25 @@
+{
+  "title": "Gold explore",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_023/quest_000"
+  ],
+  "visibility": "hidden",
+  "description": "Bridge engine machine tame dragon basic bridge brew crystal the grow rune nether build. For dragon smelt tower farm fish storage forge portal end steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

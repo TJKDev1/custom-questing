@@ -1,0 +1,31 @@
+{
+  "title": "Ancient stone",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_015"
+  ],
+  "description": "Automate power stone plant iron build animal smelt light deep with river animal crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 13
+    }
+  ]
+}

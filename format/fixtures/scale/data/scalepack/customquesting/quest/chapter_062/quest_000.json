@@ -1,0 +1,32 @@
+{
+  "title": "Dark explore machine",
+  "icon": "minecraft:obsidian",
+  "dependencies": [
+    "scalepack:chapter_061/quest_017"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 4
+    }
+  ]
+}

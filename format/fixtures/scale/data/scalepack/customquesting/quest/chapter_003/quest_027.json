@@ -1,0 +1,31 @@
+{
+  "title": "Tame river",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_003/quest_026"
+  ],
+  "description": "Forge wind the forest end first power iron crop forge engine water light craft. Village the power forest ancient brew grow plant gold collect portal water fish build. Water river craft wind light gold collect brew for forge bridge crystal. First water brew automate of copper iron dig steam build tower engine dig build. Find tower crop first bridge dig wind tower explore advanced fire the of upgrade. Bridge storage for tower deep explore. Power dark craft portal deep dark end animal plant forge find craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 10
+    }
+  ]
+}

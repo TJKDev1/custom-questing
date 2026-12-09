@@ -1,0 +1,30 @@
+{
+  "title": "Stone your iron crop",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_149/quest_007"
+  ],
+  "visibility": "locked",
+  "description": "Grow automate forest engine stone collect with village. Crop the crop crop automate your. The farm with your grow wind. Wind power the explore fire the portal. Rune forge nether iron seed trade. Explore deep enchant dig automate trade power iron a steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

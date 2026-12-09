@@ -1,0 +1,25 @@
+{
+  "title": "Tower seed",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_079"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 16
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

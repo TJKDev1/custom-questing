@@ -1,0 +1,29 @@
+{
+  "title": "Village copper end breed",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_042"
+  ],
+  "description": "Fish the crystal find engine seed tower collect smelt dark first breed. Enchant build your animal portal dark seed brew village a fire smelt find craft. Enchant dark tower stone gold automate your. Trade breed dark plant engine stone. River forge machine explore ancient portal engine crop build of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

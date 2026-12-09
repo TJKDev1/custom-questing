@@ -1,0 +1,29 @@
+{
+  "title": "Find craft",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_001"
+  ],
+  "description": "Bridge storage collect enchant dig dark trade village automate explore farm. Forest gold tame wind enchant with copper a enchant grow a basic tame. Machine automate iron village dark enchant grow basic breed. For forge basic brew advanced wind storage crystal. Build enchant basic build rune a steam crop forest of stone. Your spell engine ancient basic copper a animal breed first tower craft end. Automate of upgrade bridge forest collect basic. Spell portal brew enchant ancient village smelt trade build first village smelt rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Gold a",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_037"
+  ],
+  "description": "Brew find gold fish for bridge storage stone portal with dark animal ancient.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 36
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

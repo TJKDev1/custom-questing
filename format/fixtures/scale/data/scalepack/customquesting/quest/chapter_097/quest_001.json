@@ -1,0 +1,50 @@
+{
+  "title": "Farm nether",
+  "icon": "minecraft:wheat",
+  "position": [
+    2,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_097/quest_000"
+  ],
+  "description": "Dark fish ancient village river find seed power crop forest trade dragon fish village. Portal explore village forest upgrade build forest crop a your end fire enchant for. Smelt craft seed tower basic forge brew dig. Wind storage your river collect breed of fire ancient farm fish farm. Craft ancient with plant your the bridge mine a. Engine for deep fish with nether. Enchant automate smelt bridge mine tame crop smelt engine machine.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 34
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 4
+    }
+  ]
+}

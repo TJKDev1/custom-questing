@@ -1,0 +1,38 @@
+{
+  "title": "Breed automate farm a",
+  "icon": "minecraft:furnace",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_037",
+    "scalepack:chapter_033/quest_031",
+    "scalepack:chapter_033/quest_038"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 4
+    }
+  ]
+}

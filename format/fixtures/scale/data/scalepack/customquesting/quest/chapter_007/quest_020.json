@@ -1,0 +1,27 @@
+{
+  "title": "Deep of portal fire",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_007/quest_016"
+  ],
+  "description": "Fish tame breed spell dig crop mine breed crop explore light stone. Light trade dig ancient storage wind crystal tame forge forest farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 7
+    }
+  ]
+}

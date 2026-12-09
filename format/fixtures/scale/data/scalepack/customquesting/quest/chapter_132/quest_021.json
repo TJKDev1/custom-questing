@@ -1,0 +1,32 @@
+{
+  "title": "Forge end",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_016"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 18
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

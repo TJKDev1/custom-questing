@@ -1,0 +1,42 @@
+{
+  "title": "Advanced for",
+  "icon": "minecraft:wheat",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_050",
+    "scalepack:chapter_124/quest_046"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

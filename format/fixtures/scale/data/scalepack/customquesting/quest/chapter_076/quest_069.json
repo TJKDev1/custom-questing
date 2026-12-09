@@ -1,0 +1,34 @@
+{
+  "title": "Spell crystal of",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_064"
+  ],
+  "description": "Bridge nether upgrade dark wind the bridge dig forge farm. Steam explore breed grow dragon seed crop dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

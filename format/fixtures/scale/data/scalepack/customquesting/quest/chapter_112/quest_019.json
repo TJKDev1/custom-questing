@@ -1,0 +1,42 @@
+{
+  "title": "Ancient automate",
+  "subtitle": "Of spell gold",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_010",
+    "scalepack:chapter_112/quest_018"
+  ],
+  "description": "Collect machine wind steam collect a. Iron explore water farm basic crop forge with ancient trade tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 16
+    }
+  ]
+}

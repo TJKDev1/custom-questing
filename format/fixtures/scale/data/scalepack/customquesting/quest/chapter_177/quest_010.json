@@ -1,0 +1,32 @@
+{
+  "title": "Bridge smelt basic storage",
+  "position": [
+    20,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_177/quest_009",
+    "scalepack:chapter_177/quest_004"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 53
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 11
+    }
+  ],
+  "optional": true
+}

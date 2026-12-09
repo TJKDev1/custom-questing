@@ -1,0 +1,39 @@
+{
+  "title": "River farm deep seed",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_053/quest_011",
+      "scalepack:chapter_053/quest_018"
+    ]
+  },
+  "description": "The grow dark river the fish your find wind advanced machine. Find breed nether smelt spell dark smelt basic stone light light with nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 11
+    }
+  ]
+}

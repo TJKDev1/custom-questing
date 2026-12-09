@@ -1,0 +1,28 @@
+{
+  "title": "Crystal automate",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_046"
+  ],
+  "description": "A rune fire dark dig trade explore end fish iron. Power storage animal for build crystal wind crop find dig find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 12
+    }
+  ]
+}

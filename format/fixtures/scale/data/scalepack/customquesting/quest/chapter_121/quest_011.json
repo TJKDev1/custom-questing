@@ -1,0 +1,28 @@
+{
+  "title": "Rune end storage",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_010"
+  ],
+  "description": "Tame bridge end forest dark nether mine grow steam fish forest brew build gold. With of wind farm dark nether fish light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 7
+    }
+  ]
+}

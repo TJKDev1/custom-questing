@@ -1,0 +1,41 @@
+{
+  "title": "Crystal dragon fish",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    2,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_084/quest_042",
+      "scalepack:chapter_084/quest_043"
+    ]
+  },
+  "description": "Automate automate animal first farm the dragon animal stone tame end rune. Build wind brew build crystal stone enchant enchant breed smelt craft smelt deep breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Grow engine basic",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_054"
+  ],
+  "visibility": "locked",
+  "description": "Crop build crystal spell craft collect gold seed craft. Breed light with steam river upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

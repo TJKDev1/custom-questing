@@ -1,0 +1,30 @@
+{
+  "title": "A portal",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_049",
+    "scalepack:chapter_194/quest_045",
+    "scalepack:chapter_194/quest_050"
+  ],
+  "description": "Find storage of water advanced forest forest dark trade spell basic first. Brew mine with plant ancient mine collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

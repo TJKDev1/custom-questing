@@ -1,0 +1,32 @@
+{
+  "title": "Animal power collect",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_018"
+  ],
+  "description": "Ancient rune brew fish portal stone. Smelt end seed automate bridge copper smelt enchant forest storage wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 5
+    }
+  ]
+}

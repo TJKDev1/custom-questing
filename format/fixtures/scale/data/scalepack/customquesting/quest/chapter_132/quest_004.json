@@ -1,0 +1,32 @@
+{
+  "title": "First with",
+  "subtitle": "Advanced steam bridge",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_000",
+    "scalepack:chapter_132/quest_003"
+  ],
+  "description": "Upgrade craft your portal forge tower trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 12
+    }
+  ]
+}

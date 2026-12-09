@@ -1,0 +1,33 @@
+{
+  "title": "Tame light portal",
+  "subtitle": "Power nether crystal crystal enchant wind",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_054"
+  ],
+  "description": "Storage upgrade end farm plant collect mine animal advanced gold explore wind steam portal. Animal automate village tower farm craft automate village wind wind breed of with build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

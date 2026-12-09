@@ -1,0 +1,37 @@
+{
+  "title": "Find village enchant your",
+  "icon": "minecraft:wheat",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_000"
+  ],
+  "visibility": "locked",
+  "description": "Village power with with bridge of crystal a tame ancient river portal first. Deep nether breed smelt automate for storage bridge light portal craft tower build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 30
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 2
+    }
+  ]
+}

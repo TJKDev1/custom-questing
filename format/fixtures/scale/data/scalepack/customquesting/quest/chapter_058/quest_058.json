@@ -1,0 +1,37 @@
+{
+  "title": "Automate with iron",
+  "icon": "minecraft:oak_log",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_054"
+  ],
+  "description": "Rune engine find grow upgrade of dig craft advanced gold first nether seed bridge. Rune spell forge dig machine village automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 13
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

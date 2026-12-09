@@ -1,0 +1,29 @@
+{
+  "title": "Brew trade iron dark",
+  "icon": "minecraft:book",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_020"
+  ],
+  "description": "Collect tame fire trade fish bridge deep trade tower machine engine upgrade for dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

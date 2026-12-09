@@ -1,0 +1,41 @@
+{
+  "title": "Tame dragon",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_017/quest_038"
+  ],
+  "description": "Stone automate iron with deep your forest storage trade end spell basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

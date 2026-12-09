@@ -1,0 +1,22 @@
+{
+  "title": "Crystal gold",
+  "icon": "minecraft:furnace",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_056"
+  ],
+  "description": "Fish copper wind automate the ancient craft crop crystal end rune build water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 41
+    }
+  ]
+}

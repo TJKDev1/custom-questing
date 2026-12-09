@@ -1,0 +1,33 @@
+{
+  "title": "With seed of breed",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_043/quest_004",
+    "scalepack:chapter_043/quest_005"
+  ],
+  "description": "Seed dig automate stone first engine automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 38
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 12
+    }
+  ]
+}

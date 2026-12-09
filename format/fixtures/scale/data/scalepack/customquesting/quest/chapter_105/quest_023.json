@@ -1,0 +1,32 @@
+{
+  "title": "Mine your find",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_105/quest_014",
+    "scalepack:chapter_105/quest_018",
+    "scalepack:chapter_105/quest_015"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 12
+    }
+  ]
+}

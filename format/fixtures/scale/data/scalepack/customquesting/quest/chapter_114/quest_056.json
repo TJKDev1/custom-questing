@@ -1,0 +1,21 @@
+{
+  "title": "Grow crystal",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_054"
+  ],
+  "description": "Bridge trade smelt for iron collect forge mine. Seed collect wind copper plant storage enchant dig engine trade. With rune storage mine build craft storage bridge steam for spell. Bridge spell dark portal wind machine portal. End water power trade enchant automate. Craft animal smelt nether grow deep enchant. Dig water dark ancient farm first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 39
+    }
+  ]
+}

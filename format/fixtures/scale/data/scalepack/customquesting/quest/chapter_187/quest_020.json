@@ -1,0 +1,28 @@
+{
+  "title": "Tame the",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_187/quest_016"
+  ],
+  "description": "Craft mine farm forge village of first explore. Storage bridge wind find plant first first power nether seed automate advanced wind dark. Steam storage river river seed automate upgrade your power fish. Light storage of gold smelt fire end engine. Stone spell water power forge breed breed nether grow. Dark portal plant craft storage iron of engine. Build seed light copper automate build fish seed machine forge enchant bridge collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Dragon deep",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_052"
+  ],
+  "description": "Forest storage collect wind seed breed tower fish fish with crystal deep automate. Village trade steam animal light smelt advanced deep farm power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 40
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 12
+    }
+  ]
+}

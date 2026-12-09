@@ -1,0 +1,31 @@
+{
+  "title": "Collect tame craft tame",
+  "subtitle": "Find wind collect water",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_061"
+  ],
+  "description": "Engine plant gold portal bridge farm stone bridge first for deep advanced farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 10
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 42
+    }
+  ]
+}

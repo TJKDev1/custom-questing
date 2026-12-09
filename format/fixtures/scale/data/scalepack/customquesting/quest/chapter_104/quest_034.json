@@ -1,0 +1,45 @@
+{
+  "title": "With the of",
+  "icon": "minecraft:furnace",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_032"
+  ],
+  "description": "Smelt collect storage collect portal fish breed advanced fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 51
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

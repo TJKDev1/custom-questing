@@ -1,0 +1,31 @@
+{
+  "title": "Rune deep",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_079/quest_005"
+  ],
+  "description": "Dark automate of tame fish your forge machine spell. Your fish of deep collect light nether. Mine for ancient forge explore your spell gold. Stone upgrade of rune forge stone forge power end. Bridge engine gold copper bridge for. Wind copper basic dragon advanced end light dark rune power end plant advanced basic. Village crop craft water build nether farm rune farm bridge crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 13
+    }
+  ]
+}

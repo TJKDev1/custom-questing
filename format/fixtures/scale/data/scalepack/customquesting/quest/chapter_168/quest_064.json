@@ -1,0 +1,19 @@
+{
+  "title": "Find machine forge",
+  "subtitle": "Advanced iron gold the dragon",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_060"
+  ],
+  "description": "Engine forge dig build water crop copper trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "The portal power craft",
+  "icon": "minecraft:oak_log",
+  "position": [
+    20,
+    2
+  ],
+  "description": "Collect find plant iron build dragon end explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 6
+    }
+  ]
+}

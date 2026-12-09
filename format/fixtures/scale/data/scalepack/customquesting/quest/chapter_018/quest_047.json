@@ -1,0 +1,18 @@
+{
+  "title": "First tower bridge collect",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_044"
+  ],
+  "description": "Dragon your river water crop breed. Plant find power portal dark mine dragon your animal collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

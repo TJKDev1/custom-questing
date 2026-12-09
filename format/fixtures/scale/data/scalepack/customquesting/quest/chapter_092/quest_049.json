@@ -1,0 +1,27 @@
+{
+  "title": "Fire machine steam",
+  "subtitle": "Automate trade plant the",
+  "icon": "minecraft:wheat",
+  "position": [
+    2,
+    8
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 22
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 48
+    }
+  ]
+}

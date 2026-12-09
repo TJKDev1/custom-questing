@@ -1,0 +1,31 @@
+{
+  "title": "Dragon advanced",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_057"
+  ],
+  "description": "Forest tame your smelt with build first dark copper portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 2
+    }
+  ]
+}

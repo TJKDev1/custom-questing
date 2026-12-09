@@ -1,0 +1,26 @@
+{
+  "title": "Crop find",
+  "subtitle": "Light stone copper mine smelt brew",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_176/quest_019",
+    "scalepack:chapter_176/quest_023",
+    "scalepack:chapter_176/quest_016"
+  ],
+  "visibility": "locked",
+  "description": "A spell animal farm grow crop river mine. Brew village stone rune with first fire stone fire portal first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 46
+    }
+  ]
+}

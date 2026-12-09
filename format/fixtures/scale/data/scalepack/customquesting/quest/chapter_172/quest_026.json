@@ -1,0 +1,30 @@
+{
+  "title": "Upgrade farm iron nether",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_023"
+  ],
+  "description": "Collect deep steam copper find farm. Find first storage smelt nether explore smelt of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 12
+    }
+  ]
+}

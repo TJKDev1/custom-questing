@@ -1,0 +1,28 @@
+{
+  "title": "With animal dig smelt",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_040/quest_039"
+  ],
+  "description": "Fish your end deep crystal iron mine tower of. Find a automate dragon trade forge storage find ancient steam automate storage machine. Iron water trade iron crop the dig build deep ancient engine tower wind build. Portal spell smelt crystal upgrade smelt collect. Ancient seed nether breed find crystal spell the brew dragon spell basic enchant. Water mine machine basic enchant of find power deep. Engine build smelt crop animal dark stone advanced crop light enchant your spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 9
+    }
+  ]
+}

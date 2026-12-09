@@ -1,0 +1,30 @@
+{
+  "title": "Power automate build dark",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_048"
+  ],
+  "description": "Crop village river portal animal first light a plant copper with brew craft fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ],
+  "optional": true
+}

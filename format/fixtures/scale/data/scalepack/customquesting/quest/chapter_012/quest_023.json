@@ -1,0 +1,32 @@
+{
+  "title": "Dark animal",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_021"
+  ],
+  "description": "Trade basic for tame plant tower end end trade craft brew tower upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 7
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Storage craft",
+  "subtitle": "End a fire a nether",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_051"
+  ],
+  "description": "Light bridge iron dig explore first ancient portal automate for trade deep wind breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 7
+    }
+  ]
+}

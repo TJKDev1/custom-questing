@@ -1,0 +1,38 @@
+{
+  "title": "Dark enchant",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_002"
+  ],
+  "description": "Dark farm portal the stone brew basic power of copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Iron breed",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_177/quest_031"
+  ],
+  "description": "Animal bridge basic portal seed collect village tower. Seed collect nether tame plant animal spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

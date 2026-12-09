@@ -1,0 +1,40 @@
+{
+  "title": "Fire forest explore crystal",
+  "position": [
+    2,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_072"
+  ],
+  "description": "Your your stone of wind rune wind seed automate tame portal mine tower advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 64
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 3
+    }
+  ],
+  "optional": true
+}

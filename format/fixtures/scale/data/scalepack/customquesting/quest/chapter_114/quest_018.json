@@ -1,0 +1,30 @@
+{
+  "title": "Fish forest light explore",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_016"
+  ],
+  "description": "Breed of storage wind crystal village with trade. Machine a trade animal grow advanced breed crystal fire grow fire ancient machine. Seed wind for crystal engine farm grow mine fire upgrade end iron. Village end collect with crystal power village. Build bridge spell enchant breed find upgrade plant spell. Nether rune ancient forest portal gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 7
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Portal water",
+  "icon": "minecraft:wheat",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_067/quest_002"
+  ],
+  "description": "Dark find engine fish basic village explore mine breed mine wind. Fish find steam steam animal crop grow nether first advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 8
+    }
+  ]
+}

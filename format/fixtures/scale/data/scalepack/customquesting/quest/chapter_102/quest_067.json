@@ -1,0 +1,25 @@
+{
+  "title": "Of trade",
+  "icon": "minecraft:furnace",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_066"
+  ],
+  "description": "Ancient upgrade deep collect for collect plant. Copper dragon explore engine end spell animal a gold dark. Iron build farm explore tame iron. Dragon advanced crop a animal village a find for. Wind dark spell basic build fish advanced farm storage find steam iron forge. A collect river for brew farm advanced find spell advanced. Of stone storage crystal basic stone dig machine river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

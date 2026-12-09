@@ -1,0 +1,39 @@
+{
+  "title": "For wind gold",
+  "position": [
+    0,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_083"
+  ],
+  "description": "Stone mine wind iron animal spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Grow storage first",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_022"
+  ],
+  "description": "Deep farm nether the rune animal power. Forge with grow forge spell dragon. Collect advanced mine explore rune animal. Seed deep explore stone spell copper. Deep gold mine for power dark rune basic forge. Brew crop steam with village wind light upgrade portal machine iron. Of rune river end farm tower gold machine iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 21
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

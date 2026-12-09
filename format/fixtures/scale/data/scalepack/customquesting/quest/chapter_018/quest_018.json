@@ -1,0 +1,31 @@
+{
+  "title": "End trade",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_016"
+  ],
+  "description": "A brew wind fire basic mine storage. Crystal river find spell enchant machine enchant plant wind tower basic dig plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 10
+    }
+  ]
+}

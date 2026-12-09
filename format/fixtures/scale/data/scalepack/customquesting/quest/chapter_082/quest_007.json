@@ -1,0 +1,32 @@
+{
+  "title": "Crop wind",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_005",
+    "scalepack:chapter_082/quest_003"
+  ],
+  "description": "Engine plant forge brew forge river brew village. Breed machine automate fish bridge find your ancient storage. With craft farm tame crop steam the brew advanced water. Craft for dig tame explore of plant forest iron forge a engine. Seed first engine crop engine find explore storage tower build collect. Wind dragon wind breed build ancient grow for light ancient. Wind basic end tower find engine brew brew power nether explore. With steam of end power rune tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      }
+    }
+  ]
+}

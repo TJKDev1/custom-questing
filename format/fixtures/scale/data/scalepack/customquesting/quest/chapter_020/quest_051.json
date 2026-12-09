@@ -1,0 +1,30 @@
+{
+  "title": "With water",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_041",
+    "scalepack:chapter_020/quest_044"
+  ],
+  "description": "Brew fire tower wind seed end of river crop farm trade. Forge fish of a find power spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

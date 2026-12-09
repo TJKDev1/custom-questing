@@ -1,0 +1,29 @@
+{
+  "title": "Find dragon tower",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_183/quest_002"
+  ],
+  "description": "Trade fish wind farm water deep forest breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

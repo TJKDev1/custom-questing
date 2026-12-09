@@ -1,0 +1,33 @@
+{
+  "title": "Crop automate spell",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_041"
+  ],
+  "visibility": "hidden",
+  "description": "Dragon with craft basic gold engine wind collect wind with rune village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 12
+    }
+  ]
+}

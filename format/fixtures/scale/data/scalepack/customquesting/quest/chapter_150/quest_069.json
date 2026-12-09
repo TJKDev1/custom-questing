@@ -1,0 +1,40 @@
+{
+  "title": "Of river",
+  "icon": "minecraft:bread",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_066"
+  ],
+  "description": "Crystal breed forest iron power animal of craft tame water fire crystal water fire. Mine forge a rune farm power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 28
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 12
+    }
+  ]
+}

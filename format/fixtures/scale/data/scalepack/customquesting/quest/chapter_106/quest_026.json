@@ -1,0 +1,29 @@
+{
+  "title": "Dark copper mine find",
+  "icon": "minecraft:furnace",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_021"
+  ],
+  "description": "Forest a explore farm dig iron craft dig spell smelt smelt craft plant forest. For automate animal collect dragon fish mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

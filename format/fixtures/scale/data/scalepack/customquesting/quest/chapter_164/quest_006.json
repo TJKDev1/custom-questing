@@ -1,0 +1,41 @@
+{
+  "title": "Deep machine",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    0
+  ],
+  "description": "Automate wind gold basic tame dark smelt wind storage ancient. Find forest find bridge spell advanced forest with forge fish trade dragon. Stone ancient engine seed mine brew grow steam ancient tower trade water crop. Breed crystal plant crystal first copper your breed. Dragon dark breed farm nether water with light copper light brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 23
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 12
+    }
+  ]
+}

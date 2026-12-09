@@ -1,0 +1,39 @@
+{
+  "title": "Breed gold river forge",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_063/quest_032",
+    "scalepack:chapter_063/quest_036"
+  ],
+  "description": "Stone spell build first engine deep mine stone plant with craft the. Explore seed storage plant for portal seed end copper stone the dig dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 52
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 45
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 43
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Forest iron collect",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_036"
+  ],
+  "description": "Forest for steam upgrade animal iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 2
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

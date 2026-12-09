@@ -1,0 +1,31 @@
+{
+  "title": "Build crystal advanced",
+  "subtitle": "Forest the portal iron crop smelt",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    22,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_173/quest_020"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 2
+    }
+  ]
+}

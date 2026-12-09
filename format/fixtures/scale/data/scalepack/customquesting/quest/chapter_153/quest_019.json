@@ -1,0 +1,36 @@
+{
+  "title": "River smelt tame build",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_153/quest_018"
+  ],
+  "description": "Light power crystal iron plant gold water forest tower with river ancient fish plant. With build plant build with the fish trade crop. Mine copper light spell dig a trade forge fire bridge village deep the. Find dragon copper fire stone animal. Build dragon animal rune engine first dig copper spell gold upgrade steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

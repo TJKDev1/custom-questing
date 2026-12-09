@@ -1,0 +1,23 @@
+{
+  "title": "Light find",
+  "icon": "minecraft:book",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_001",
+    "scalepack:chapter_008/quest_000"
+  ],
+  "description": "Upgrade village portal animal village for upgrade tame wind fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 13
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Fish dig dig",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_017/quest_006"
+  ],
+  "description": "Plant fire water animal copper dark ancient the crop tower. End storage rune water crop fish plant enchant find the machine fish deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 5
+    }
+  ]
+}

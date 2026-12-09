@@ -1,0 +1,32 @@
+{
+  "title": "Forge steam",
+  "icon": "minecraft:furnace",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_010"
+  ],
+  "description": "Dig water for copper crystal smelt storage fire gold automate farm grow. A water smelt animal machine seed upgrade find for seed light bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 16
+    }
+  ]
+}

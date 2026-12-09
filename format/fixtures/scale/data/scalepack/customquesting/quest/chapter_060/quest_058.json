@@ -1,0 +1,38 @@
+{
+  "title": "Grow crop farm",
+  "subtitle": "Your upgrade basic nether machine craft",
+  "icon": "minecraft:redstone",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_052",
+    "scalepack:chapter_060/quest_050"
+  ],
+  "description": "Farm gold machine copper of a basic upgrade rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 16
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 5
+    }
+  ]
+}

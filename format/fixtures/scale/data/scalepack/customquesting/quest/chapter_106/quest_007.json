@@ -1,0 +1,32 @@
+{
+  "title": "Your wind",
+  "icon": "minecraft:bread",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_004"
+  ],
+  "description": "Brew for steam collect forest machine machine steam first. Engine animal fire steam machine advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 14
+    }
+  ]
+}

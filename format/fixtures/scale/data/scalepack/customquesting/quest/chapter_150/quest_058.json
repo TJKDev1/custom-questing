@@ -1,0 +1,38 @@
+{
+  "title": "Water dig",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_055",
+    "scalepack:chapter_150/quest_056",
+    "scalepack:chapter_150/quest_052"
+  ],
+  "description": "Storage tower tower for mine rune gold. Deep fish grow with steam gold animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

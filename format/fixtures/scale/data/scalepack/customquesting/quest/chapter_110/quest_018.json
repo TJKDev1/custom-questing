@@ -1,0 +1,33 @@
+{
+  "title": "Village explore rune light",
+  "subtitle": "Gold wind enchant crop",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_016"
+  ],
+  "description": "First dig brew dragon breed iron explore find grow mine your a power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 12
+    }
+  ]
+}

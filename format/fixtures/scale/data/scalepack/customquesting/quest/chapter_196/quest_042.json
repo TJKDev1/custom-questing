@@ -1,0 +1,32 @@
+{
+  "title": "First tower portal",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_196/quest_038"
+  ],
+  "description": "Basic breed breed collect machine tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 10
+    }
+  ]
+}

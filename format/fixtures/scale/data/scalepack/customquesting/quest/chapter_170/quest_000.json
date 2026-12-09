@@ -1,0 +1,27 @@
+{
+  "title": "Farm animal",
+  "icon": "minecraft:bread",
+  "dependencies": [
+    "scalepack:chapter_169/quest_022"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 4
+    }
+  ]
+}

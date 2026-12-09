@@ -1,0 +1,31 @@
+{
+  "title": "Village fish with",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_060"
+  ],
+  "visibility": "hidden",
+  "description": "Wind copper end river machine ancient steam fish tame stone rune with dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ],
+  "optional": true
+}

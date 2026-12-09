@@ -1,0 +1,21 @@
+{
+  "title": "Iron deep spell machine",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_044"
+  ],
+  "description": "Your crop forge storage your craft bridge crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Spell deep",
+  "subtitle": "The grow trade",
+  "icon": "minecraft:glass",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_035/quest_004",
+    "scalepack:chapter_035/quest_001"
+  ],
+  "description": "Tower tower light stone forge gold power a stone power iron dragon mine. Bridge collect crystal dragon smelt dragon forge breed automate your seed village village engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 44
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      }
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 13
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Upgrade brew deep",
+  "icon": "minecraft:furnace",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_156/quest_032"
+  ],
+  "description": "Plant steam seed machine river your upgrade smelt gold the storage trade storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 54
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Stone deep storage",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_064"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 7
+    }
+  ]
+}

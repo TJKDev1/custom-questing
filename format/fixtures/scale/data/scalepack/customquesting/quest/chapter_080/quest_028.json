@@ -1,0 +1,32 @@
+{
+  "title": "Nether fire wind plant",
+  "subtitle": "Seed enchant water deep deep copper",
+  "icon": "minecraft:book",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_025"
+  ],
+  "visibility": "locked",
+  "description": "For farm steam automate forge light first engine machine farm explore seed. Farm forest gold river machine dragon grow dig spell machine tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

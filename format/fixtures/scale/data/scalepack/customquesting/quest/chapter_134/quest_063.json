@@ -1,0 +1,36 @@
+{
+  "title": "Automate end automate power",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_058"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Tower tame crop dragon",
+  "icon": "minecraft:bread",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_015",
+    "scalepack:chapter_010/quest_022"
+  ],
+  "description": "Steam seed fire engine copper explore seed light breed breed find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

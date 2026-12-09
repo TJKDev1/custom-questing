@@ -1,0 +1,33 @@
+{
+  "title": "Dig storage a bridge",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_087/quest_018",
+    "scalepack:chapter_087/quest_023",
+    "scalepack:chapter_087/quest_025"
+  ],
+  "description": "Explore plant nether smelt build iron river for gold your portal fire basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 11
+    }
+  ]
+}

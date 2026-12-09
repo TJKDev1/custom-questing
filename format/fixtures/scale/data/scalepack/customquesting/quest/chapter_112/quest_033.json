@@ -1,0 +1,32 @@
+{
+  "title": "Ancient fire river",
+  "icon": "minecraft:diamond",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_112/quest_027",
+      "scalepack:chapter_101/quest_027"
+    ]
+  },
+  "description": "Steam your river deep enchant river river. Your upgrade forest deep water farm craft water explore craft steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

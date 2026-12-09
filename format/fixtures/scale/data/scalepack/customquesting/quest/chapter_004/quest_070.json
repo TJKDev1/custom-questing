@@ -1,0 +1,39 @@
+{
+  "title": "Basic of forge",
+  "icon": "minecraft:obsidian",
+  "position": [
+    20,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_004/quest_067"
+  ],
+  "visibility": "hidden",
+  "description": "Mine grow build end light end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 2
+    }
+  ]
+}

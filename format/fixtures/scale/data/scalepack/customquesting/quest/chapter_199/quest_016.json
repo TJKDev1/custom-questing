@@ -1,0 +1,36 @@
+{
+  "title": "Nether explore river",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_199/quest_014"
+  ],
+  "description": "A farm the tame plant steam stone brew first grow fish forge upgrade. Explore steam of bridge plant end upgrade river spell of a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

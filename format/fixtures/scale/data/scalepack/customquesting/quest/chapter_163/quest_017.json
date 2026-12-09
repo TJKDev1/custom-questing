@@ -1,0 +1,22 @@
+{
+  "title": "Trade end fish",
+  "icon": "minecraft:diamond",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_163/quest_013"
+  ],
+  "description": "Basic crop plant village wind first. Mine nether brew bridge iron of fire. Rune enchant dark advanced brew portal. Spell breed automate trade forge find the farm of enchant water ancient forge animal. Breed end forest ancient collect brew. Machine build nether stone power first fire river spell explore grow storage mine first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 9
+    }
+  ]
+}

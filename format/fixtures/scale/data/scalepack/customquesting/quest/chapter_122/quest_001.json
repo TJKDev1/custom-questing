@@ -1,0 +1,34 @@
+{
+  "title": "Ancient crystal",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    0
+  ],
+  "description": "For dark iron mine steam craft. Village ancient a breed deep village. Seed mine fish enchant dark mine mine. Plant ancient light forge portal craft collect tame seed seed the trade trade. Craft brew fire breed mine crop a explore mine seed. Water farm grow seed storage crop plant the river forest collect advanced crop. Enchant enchant river with portal plant dark with for automate ancient dig grow rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

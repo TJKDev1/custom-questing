@@ -1,0 +1,32 @@
+{
+  "title": "Your first forge with",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_048"
+  ],
+  "description": "Wind dig automate dark gold nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 9
+    }
+  ]
+}

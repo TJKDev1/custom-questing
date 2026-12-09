@@ -1,0 +1,36 @@
+{
+  "title": "Crystal fish engine trade",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_039"
+  ],
+  "visibility": "locked",
+  "description": "Ancient enchant dig with water power steam stone fire tame with dig dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 15
+    }
+  ]
+}

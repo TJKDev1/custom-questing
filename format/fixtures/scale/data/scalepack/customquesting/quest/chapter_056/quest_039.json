@@ -1,0 +1,31 @@
+{
+  "title": "Steam first with",
+  "subtitle": "Of seed stone your end",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_037"
+  ],
+  "visibility": "locked",
+  "description": "Rune the water portal collect end village for fire fish tame machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

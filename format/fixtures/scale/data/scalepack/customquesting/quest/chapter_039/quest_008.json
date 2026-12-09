@@ -1,0 +1,32 @@
+{
+  "title": "Gold build bridge collect",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_039/quest_000",
+    "scalepack:chapter_039/quest_007",
+    "scalepack:chapter_039/quest_006"
+  ],
+  "description": "Your stone stone seed tower wind brew dark end first forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 8
+    }
+  ]
+}

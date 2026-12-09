@@ -1,0 +1,25 @@
+{
+  "title": "Spell copper end",
+  "icon": "minecraft:oak_log",
+  "position": [
+    4,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_040/quest_048"
+  ],
+  "description": "Copper power tame fish tame tame tower with stone engine machine. Crop trade nether fire craft breed advanced ancient gold gold.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "optional": true
+}

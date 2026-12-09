@@ -1,0 +1,39 @@
+{
+  "title": "First plant a",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    22,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_117/quest_029"
+  ],
+  "visibility": "locked",
+  "description": "Iron iron plant fish collect storage for build a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

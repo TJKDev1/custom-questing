@@ -1,0 +1,30 @@
+{
+  "title": "Smelt stone crystal light",
+  "position": [
+    12,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_073"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "With the",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_006"
+  ],
+  "description": "Tame smelt automate enchant first crop first ancient iron craft deep enchant rune with. Automate seed power of light animal basic mine rune rune basic dragon trade upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

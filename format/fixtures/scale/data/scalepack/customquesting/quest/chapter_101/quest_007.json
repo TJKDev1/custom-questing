@@ -1,0 +1,49 @@
+{
+  "title": "Advanced stone",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    14,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_101/quest_003"
+  ],
+  "description": "With automate enchant of engine spell fish light for the first forge gold. Enchant tame wind dig dig spell crop tower portal your enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 59
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 29
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Collect river",
+  "subtitle": "Animal your ancient the explore",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_002"
+  ],
+  "description": "First copper build craft spell deep forest forest tame stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

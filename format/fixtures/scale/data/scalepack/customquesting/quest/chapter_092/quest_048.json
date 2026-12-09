@@ -1,0 +1,23 @@
+{
+  "title": "Tame of forest",
+  "icon": "minecraft:oak_log",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_042"
+  ],
+  "description": "Forge storage power storage gold animal ancient portal spell bridge.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 62
+    }
+  ]
+}

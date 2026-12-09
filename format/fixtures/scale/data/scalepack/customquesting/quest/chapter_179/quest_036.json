@@ -1,0 +1,41 @@
+{
+  "title": "Bridge steam",
+  "subtitle": "Animal end find river fish build",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_179/quest_030"
+  ],
+  "description": "Spell collect seed advanced rune gold steam forge gold seed engine forest steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 47
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 13
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "A smelt wind",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_034"
+  ],
+  "description": "Smelt fire craft the tame crystal gold engine the. Wind automate craft collect ancient copper tame end farm plant build build dragon basic. Nether advanced deep river engine gold end crystal explore wind gold mine. Find smelt spell forest end the your end your gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 12
+    }
+  ]
+}

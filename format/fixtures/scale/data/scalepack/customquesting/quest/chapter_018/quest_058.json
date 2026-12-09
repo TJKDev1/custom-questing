@@ -1,0 +1,30 @@
+{
+  "title": "Breed wind ancient",
+  "subtitle": "The ancient iron",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_056"
+  ],
+  "description": "Deep mine a enchant enchant power farm first grow brew crystal build trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

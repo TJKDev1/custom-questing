@@ -1,0 +1,28 @@
+{
+  "title": "Advanced spell breed",
+  "position": [
+    18,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_078"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 42
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 5
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Light trade",
+  "subtitle": "Copper dark storage smelt",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_054/quest_040"
+  ],
+  "description": "Plant advanced advanced enchant smelt end engine trade fish storage seed a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 7
+    }
+  ]
+}

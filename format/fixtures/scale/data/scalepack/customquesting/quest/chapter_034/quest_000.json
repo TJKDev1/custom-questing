@@ -1,0 +1,30 @@
+{
+  "title": "Animal enchant tame",
+  "icon": "minecraft:cobblestone",
+  "description": "Machine light build plant find engine nether tower gold storage forge seed find. Rune automate upgrade tower fire dark first a stone water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Village stone forge deep",
+  "icon": "minecraft:wheat",
+  "dependencies": [
+    "scalepack:chapter_165/quest_021"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 38
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 7
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Brew dragon power",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_133/quest_021"
+  ],
+  "description": "Water explore iron tower copper brew. Dragon with mine the forest fire ancient fish mine iron animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 53
+    }
+  ]
+}

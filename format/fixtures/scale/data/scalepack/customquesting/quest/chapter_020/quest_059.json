@@ -1,0 +1,33 @@
+{
+  "title": "Bridge stone",
+  "subtitle": "Brew gold portal spell deep breed",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_056"
+  ],
+  "description": "Iron farm iron plant water automate tower mine the a build end smelt. Power for plant build with tower ancient forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 6
+    }
+  ]
+}

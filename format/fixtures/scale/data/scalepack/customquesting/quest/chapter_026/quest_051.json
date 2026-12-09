@@ -1,0 +1,38 @@
+{
+  "title": "Of brew tower automate",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_047"
+  ],
+  "description": "Find wind water farm find explore plant animal plant tower smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

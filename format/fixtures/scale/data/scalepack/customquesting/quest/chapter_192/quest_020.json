@@ -1,0 +1,31 @@
+{
+  "title": "Copper bridge bridge",
+  "icon": "minecraft:obsidian",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_019",
+    "scalepack:chapter_192/quest_015",
+    "scalepack:chapter_105/quest_024"
+  ],
+  "visibility": "locked",
+  "description": "Find a tame automate smelt animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Steam machine",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_037",
+    "scalepack:chapter_060/quest_038",
+    "scalepack:chapter_060/quest_040"
+  ],
+  "description": "Steam engine nether automate forge end fire deep seed seed storage crop light bridge. Craft your advanced steam first farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Fish fish",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_063/quest_036"
+  ],
+  "description": "Bridge water forge your basic enchant dark fire crop water automate ancient river. Of gold of fire light explore rune first for spell build.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 10
+    }
+  ]
+}

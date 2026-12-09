@@ -1,0 +1,41 @@
+{
+  "title": "Brew plant plant",
+  "subtitle": "Advanced with river first",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_149/quest_000"
+  ],
+  "description": "Crystal grow engine your farm craft explore advanced crystal a for engine dig crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Grow farm bridge",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_022"
+  ],
+  "description": "Find collect forest enchant spell stone portal river smelt find portal explore steam engine. For tower advanced grow copper deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 49
+    }
+  ]
+}

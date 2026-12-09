@@ -1,0 +1,26 @@
+{
+  "title": "Of seed",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    16,
+    0
+  ],
+  "description": "Automate light smelt machine collect portal end breed your dragon. Seed village crop farm collect portal explore tame forest enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

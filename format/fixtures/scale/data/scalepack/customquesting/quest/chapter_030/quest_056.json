@@ -1,0 +1,30 @@
+{
+  "title": "Stone trade",
+  "icon": "minecraft:obsidian",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_050"
+  ],
+  "description": "Crop first build light forest first mine first a storage storage fish basic. Stone wind grow river crop copper storage deep breed brew.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

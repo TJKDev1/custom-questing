@@ -1,0 +1,32 @@
+{
+  "title": "Dark steam upgrade",
+  "subtitle": "Engine storage forest",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_000"
+  ],
+  "description": "Gold collect light mine advanced forest forest deep collect dig tame dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 7
+    }
+  ]
+}

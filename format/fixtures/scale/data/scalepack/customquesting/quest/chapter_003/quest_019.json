@@ -1,0 +1,32 @@
+{
+  "title": "Trade first iron copper",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_003/quest_009",
+    "scalepack:chapter_003/quest_014",
+    "scalepack:chapter_003/quest_012",
+    "scalepack:chapter_000/quest_037"
+  ],
+  "description": "Craft engine collect a plant breed build end fire fire plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Advanced advanced craft end",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_139/quest_004",
+      "scalepack:chapter_139/quest_000"
+    ]
+  },
+  "description": "Of farm forest a build of water farm tame gold animal your. Automate forest seed stone nether ancient advanced copper light brew upgrade.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Rune brew wind",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_056",
+    "scalepack:chapter_076/quest_052"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

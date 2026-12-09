@@ -1,0 +1,44 @@
+{
+  "title": "With farm crystal fire",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_073"
+  ],
+  "visibility": "secret",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 57
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 28
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 11
+    }
+  ]
+}

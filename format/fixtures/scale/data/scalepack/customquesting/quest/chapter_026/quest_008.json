@@ -1,0 +1,29 @@
+{
+  "title": "Crop collect seed copper",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_006"
+  ],
+  "description": "Tower craft fish farm collect animal dark portal crop for. Animal copper stone find copper tower water dragon portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Crystal water",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    0
+  ],
+  "description": "Deep the steam first mine mine deep wind smelt spell bridge. Bridge dark build iron tower engine craft village machine gold. Engine crop craft find gold rune. Dig dig grow water plant water animal your seed. Breed automate automate end collect dragon nether fire end basic dark rune build mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 31
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 8
+    }
+  ],
+  "optional": true
+}

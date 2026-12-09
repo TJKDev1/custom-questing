@@ -1,0 +1,28 @@
+{
+  "title": "Build basic",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_067"
+  ],
+  "visibility": "hidden",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

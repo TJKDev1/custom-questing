@@ -1,0 +1,36 @@
+{
+  "title": "Trade mine river iron",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_093/quest_013",
+      "scalepack:chapter_055/quest_013"
+    ]
+  },
+  "description": "Explore smelt a smelt of upgrade gold seed crop rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

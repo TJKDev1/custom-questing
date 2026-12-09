@@ -1,0 +1,18 @@
+{
+  "title": "Bridge the machine",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_067"
+  ],
+  "description": "Animal trade advanced the fire brew end wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

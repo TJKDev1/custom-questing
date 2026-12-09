@@ -1,0 +1,27 @@
+{
+  "title": "A grow",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_095/quest_002"
+  ],
+  "description": "Nether rune dark enchant tame the crop river forge find with gold engine enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      }
+    }
+  ]
+}

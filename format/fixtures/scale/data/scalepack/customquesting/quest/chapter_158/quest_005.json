@@ -1,0 +1,30 @@
+{
+  "title": "Automate deep seed",
+  "position": [
+    10,
+    0
+  ],
+  "size": 1.5,
+  "description": "First build tame farm enchant craft tame engine water grow portal of. Trade grow the farm upgrade seed find spell.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 4
+    }
+  ]
+}

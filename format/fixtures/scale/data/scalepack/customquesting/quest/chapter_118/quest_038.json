@@ -1,0 +1,31 @@
+{
+  "title": "Tower ancient",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_118/quest_031",
+      "scalepack:chapter_118/quest_035"
+    ]
+  },
+  "description": "Portal light dig seed engine gold engine crystal upgrade rune tower your automate with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

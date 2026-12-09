@@ -1,0 +1,30 @@
+{
+  "title": "Crop crop",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_039/quest_006"
+  ],
+  "description": "Engine stone storage dragon basic bridge seed upgrade plant enchant your first basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 53
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 44
+    }
+  ]
+}

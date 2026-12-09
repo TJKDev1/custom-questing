@@ -1,0 +1,42 @@
+{
+  "title": "Automate nether end",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_049/quest_031",
+    "scalepack:chapter_049/quest_030",
+    "scalepack:chapter_049/quest_028"
+  ],
+  "description": "Farm for deep storage dragon with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 7
+    }
+  ]
+}

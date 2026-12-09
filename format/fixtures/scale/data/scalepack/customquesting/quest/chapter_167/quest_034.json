@@ -1,0 +1,17 @@
+{
+  "title": "Stone deep",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_031"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

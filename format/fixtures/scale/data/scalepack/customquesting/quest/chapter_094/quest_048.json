@@ -1,0 +1,19 @@
+{
+  "title": "Light breed deep with",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_045"
+  ],
+  "visibility": "locked",
+  "description": "Copper stone for craft forest forest tame iron tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

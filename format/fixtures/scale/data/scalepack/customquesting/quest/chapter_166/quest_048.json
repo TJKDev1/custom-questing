@@ -1,0 +1,28 @@
+{
+  "title": "Nether spell",
+  "subtitle": "Build wind village",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_045"
+  ],
+  "description": "Breed copper grow seed end iron river portal with machine deep build with your. Spell dig forge build collect a farm engine crystal light of stone deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 10
+    }
+  ]
+}

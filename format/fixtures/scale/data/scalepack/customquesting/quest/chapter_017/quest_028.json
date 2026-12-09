@@ -1,0 +1,28 @@
+{
+  "title": "Storage village farm copper",
+  "position": [
+    8,
+    4
+  ],
+  "description": "Grow fish your portal farm dark machine fire brew. River mine craft copper river steam first basic animal upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 8
+    }
+  ]
+}

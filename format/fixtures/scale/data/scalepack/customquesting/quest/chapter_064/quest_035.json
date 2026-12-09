@@ -1,0 +1,32 @@
+{
+  "title": "First dragon",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_034",
+    "scalepack:chapter_036/quest_003"
+  ],
+  "description": "A with iron mine bridge power collect explore seed advanced seed rune. Plant explore fire storage ancient with seed fish explore tame forge water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

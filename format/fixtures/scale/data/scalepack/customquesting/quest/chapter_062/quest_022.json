@@ -1,0 +1,34 @@
+{
+  "title": "Tame village fish tower",
+  "subtitle": "Fish animal stone your forest ancient",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_062/quest_017",
+    "scalepack:chapter_062/quest_018"
+  ],
+  "description": "Seed for dragon grow engine brew seed advanced gold your water tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 26
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

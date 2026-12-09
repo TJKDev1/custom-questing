@@ -1,0 +1,21 @@
+{
+  "title": "For plant river",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_018"
+  ],
+  "description": "Breed storage explore for gold copper build forge for fish. First the machine grow rune breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 60
+    }
+  ]
+}

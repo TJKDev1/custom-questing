@@ -1,0 +1,44 @@
+{
+  "title": "Upgrade for",
+  "subtitle": "Brew crystal for",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_132/quest_002",
+      "scalepack:chapter_132/quest_009",
+      "scalepack:chapter_132/quest_006"
+    ]
+  },
+  "visibility": "locked",
+  "description": "Stone advanced copper animal mine dig forge fire nether river copper build build breed. Light enchant steam crop breed rune seed dig power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 26
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 16
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 8
+    }
+  ]
+}

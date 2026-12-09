@@ -1,0 +1,27 @@
+{
+  "title": "Ancient river your end",
+  "subtitle": "Bridge bridge a spell",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_158/quest_007"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 55
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Tower fish fire basic",
+  "subtitle": "Rune your find explore",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_045"
+  ],
+  "description": "Craft deep animal light gold brew fish fish. Smelt crystal copper crop the village a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 12
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Crystal automate",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_055"
+  ],
+  "description": "Dark craft dragon forest steam with crop spell. Machine forest plant your first rune brew power breed your farm. Enchant iron machine brew ancient enchant a machine bridge iron power build basic advanced. Craft tower with find smelt light forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 15
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 29
+    }
+  ]
+}

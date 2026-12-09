@@ -1,0 +1,30 @@
+{
+  "title": "Stone grow river",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_009"
+  ],
+  "description": "The dark brew trade copper advanced smelt machine forest power collect forest craft stone. Fire the craft nether gold craft brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 30
+    }
+  ]
+}

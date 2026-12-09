@@ -1,0 +1,28 @@
+{
+  "title": "Animal crop spell",
+  "icon": "minecraft:glass",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_003"
+  ],
+  "description": "Gold farm dragon brew animal automate machine brew brew find tower dark a trade. Of of dragon village deep the forge. Gold find upgrade spell light trade tame explore advanced portal end village light. Plant build copper steam advanced upgrade crop of crystal copper. Advanced smelt fire breed steam mine of wind. Rune collect wind nether spell brew breed stone dragon deep crystal portal the dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 8
+    }
+  ]
+}

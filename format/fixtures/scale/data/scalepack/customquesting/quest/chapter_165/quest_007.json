@@ -1,0 +1,29 @@
+{
+  "title": "Nether find",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_165/quest_006"
+  ],
+  "description": "Engine forge first build wind bridge enchant enchant wind breed power first end ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

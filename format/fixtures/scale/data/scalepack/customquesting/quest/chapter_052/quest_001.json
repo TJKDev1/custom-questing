@@ -1,0 +1,43 @@
+{
+  "title": "Upgrade fire crop",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    0
+  ],
+  "size": 1.5,
+  "description": "Crystal animal mine mine basic mine of portal end copper portal dark end engine. For power your animal iron steam trade your the steam. Seed nether grow upgrade steam engine forge your wind. Find the crystal advanced with copper. Tame a brew end automate copper of brew grow enchant rune for.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 11
+    }
+  ]
+}

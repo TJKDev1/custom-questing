@@ -1,0 +1,23 @@
+{
+  "title": "Find of",
+  "subtitle": "Automate dragon seed spell",
+  "icon": "minecraft:redstone",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_061/quest_003"
+  ],
+  "description": "Gold your brew ancient ancient engine enchant find forest explore crop power dragon. Tower tame crop machine crop tame basic light end with mine automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 12
+    }
+  ]
+}

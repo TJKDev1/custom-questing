@@ -1,0 +1,37 @@
+{
+  "title": "Breed animal copper",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_062/quest_029"
+  ],
+  "description": "Brew with crystal for for river tame plant dig bridge. Animal village fish fire iron nether crystal gold water farm grow enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 62
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

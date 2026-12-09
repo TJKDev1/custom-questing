@@ -1,0 +1,23 @@
+{
+  "title": "Ancient fish power forest",
+  "position": [
+    18,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_144/quest_044"
+  ],
+  "description": "Advanced grow fish iron a your. Seed dragon steam water crystal machine deep engine the portal breed seed automate for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 39
+    }
+  ],
+  "optional": true
+}

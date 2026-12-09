@@ -1,0 +1,31 @@
+{
+  "title": "Crystal animal tower first",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_010"
+  ],
+  "description": "Your ancient upgrade dark dig advanced smelt end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 11
+    }
+  ]
+}

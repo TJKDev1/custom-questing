@@ -1,0 +1,30 @@
+{
+  "title": "Storage with grow river",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_110/quest_034",
+    "scalepack:chapter_110/quest_033"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Gold crop dragon",
+  "position": [
+    16,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_025/quest_031",
+    "scalepack:chapter_025/quest_024",
+    "scalepack:chapter_025/quest_028"
+  ],
+  "description": "Enchant animal grow build fish a power rune build fire village trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 6
+    }
+  ]
+}

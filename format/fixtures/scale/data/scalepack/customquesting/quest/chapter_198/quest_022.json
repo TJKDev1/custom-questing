@@ -1,0 +1,33 @@
+{
+  "title": "Collect automate crop engine",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_198/quest_013",
+    "scalepack:chapter_198/quest_017",
+    "scalepack:chapter_198/quest_015"
+  ],
+  "visibility": "secret",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      }
+    }
+  ]
+}

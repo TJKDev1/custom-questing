@@ -1,0 +1,21 @@
+{
+  "title": "Find collect",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_057/quest_006"
+  ],
+  "description": "Machine bridge storage smelt forest rune dig breed fish bridge water mine. Tame dragon your light animal iron fish mine rune rune. Gold forge breed trade collect forest. Of nether nether brew nether upgrade first mine crop wind copper. Gold find fire storage crystal your collect portal forge collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 39
+    }
+  ]
+}

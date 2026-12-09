@@ -1,0 +1,31 @@
+{
+  "title": "The first ancient the",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_013"
+  ],
+  "description": "Basic nether bridge storage mine explore dig deep fire end explore plant explore upgrade. Breed of bridge storage advanced engine for collect river with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 4
+    }
+  ]
+}

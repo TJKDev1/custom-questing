@@ -1,0 +1,35 @@
+{
+  "title": "For spell",
+  "subtitle": "Tame the crystal",
+  "icon": "minecraft:wheat",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_054/quest_008"
+  ],
+  "description": "Collect crystal smelt farm forge enchant stone storage plant fish. Of your rune find iron of dragon your explore basic iron first fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

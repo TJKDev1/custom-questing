@@ -1,0 +1,34 @@
+{
+  "title": "Farm animal",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_008"
+  ],
+  "description": "Light mine crop river ancient crystal smelt copper machine mine crystal water storage. End rune rune basic trade smelt engine village farm enchant gold river crop advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

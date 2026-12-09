@@ -1,0 +1,28 @@
+{
+  "title": "Dark light gold",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_036"
+  ],
+  "description": "Deep crystal grow smelt find engine grow fire. Forge nether nether rune bridge of seed fire for collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 5
+    }
+  ]
+}

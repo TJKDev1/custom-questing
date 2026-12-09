@@ -1,0 +1,42 @@
+{
+  "title": "The water your ancient",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_041",
+    "scalepack:chapter_044/quest_045"
+  ],
+  "description": "Your grow farm dig dragon machine water explore a crystal copper stone dragon. End stone collect bridge first rune nether end breed smelt spell enchant farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 49
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 14
+    }
+  ]
+}

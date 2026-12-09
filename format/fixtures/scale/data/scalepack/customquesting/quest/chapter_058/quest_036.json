@@ -1,0 +1,29 @@
+{
+  "title": "Plant light find bridge",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_034"
+  ],
+  "description": "Engine water crop smelt farm water mine find crop river a forge seed. Trade craft animal rune wind tower with river spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

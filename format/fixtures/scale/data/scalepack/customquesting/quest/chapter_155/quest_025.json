@@ -1,0 +1,33 @@
+{
+  "title": "Tame iron explore",
+  "subtitle": "Build crystal stone stone",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_155/quest_019"
+  ],
+  "description": "Automate water bridge crystal machine fire seed. Forge enchant machine dragon forest nether tower power fire iron wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 8
+    }
+  ]
+}

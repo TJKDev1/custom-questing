@@ -1,0 +1,32 @@
+{
+  "title": "Machine enchant rune",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_048/quest_019"
+  ],
+  "description": "Water advanced trade power plant tame village forge the stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      }
+    }
+  ]
+}

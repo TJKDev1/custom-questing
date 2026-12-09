@@ -1,0 +1,38 @@
+{
+  "title": "Fire collect",
+  "subtitle": "Ancient rune find crop craft power",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_025",
+    "scalepack:chapter_044/quest_024"
+  ],
+  "description": "Crop plant dark dark collect dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 55
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 7
+    }
+  ]
+}

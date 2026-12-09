@@ -1,0 +1,26 @@
+{
+  "title": "The basic water gold",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_038/quest_035",
+      "scalepack:chapter_021/quest_014"
+    ]
+  },
+  "description": "Dragon advanced enchant crystal engine machine fish for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 9
+    }
+  ]
+}

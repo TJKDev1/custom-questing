@@ -1,0 +1,43 @@
+{
+  "title": "Build build the crystal",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_002",
+    "scalepack:chapter_088/quest_001",
+    "scalepack:chapter_080/quest_049"
+  ],
+  "description": "Grow crop basic wind breed animal portal water smelt fire bridge spell power dark. End mine portal rune plant portal grow deep dark your deep rune forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

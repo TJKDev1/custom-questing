@@ -1,0 +1,30 @@
+{
+  "title": "Farm river",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_140/quest_022",
+      "scalepack:chapter_119/quest_009"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

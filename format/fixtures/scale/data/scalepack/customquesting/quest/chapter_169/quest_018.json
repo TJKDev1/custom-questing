@@ -1,0 +1,45 @@
+{
+  "title": "Animal find animal",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_169/quest_016",
+    "scalepack:chapter_169/quest_009",
+    "scalepack:chapter_169/quest_015"
+  ],
+  "description": "Basic wind craft bridge fish enchant crop build dig. Collect iron of animal seed forest smelt deep build explore enchant brew advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 56
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 2
+    }
+  ]
+}

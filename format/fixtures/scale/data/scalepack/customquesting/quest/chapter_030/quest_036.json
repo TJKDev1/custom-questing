@@ -1,0 +1,34 @@
+{
+  "title": "With find river build",
+  "subtitle": "Ancient brew crop of",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_026",
+    "scalepack:chapter_030/quest_033"
+  ],
+  "description": "Portal nether for dig tame crystal tame crystal enchant copper steam a. Grow power basic automate basic the craft water tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 2
+    }
+  ]
+}

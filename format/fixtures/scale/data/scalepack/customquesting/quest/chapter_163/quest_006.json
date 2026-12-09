@@ -1,0 +1,22 @@
+{
+  "title": "The end",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_163/quest_004",
+    "scalepack:chapter_163/quest_003"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 40
+    }
+  ]
+}

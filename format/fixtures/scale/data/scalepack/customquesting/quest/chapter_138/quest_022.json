@@ -1,0 +1,33 @@
+{
+  "title": "Tame brew fish smelt",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_021",
+    "scalepack:chapter_138/quest_019"
+  ],
+  "description": "Portal copper stone forge enchant farm water ancient deep animal machine iron power portal. Crystal dragon portal build crystal dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 7
+    }
+  ]
+}

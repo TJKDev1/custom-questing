@@ -1,0 +1,32 @@
+{
+  "title": "Smelt forest bridge",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_189/quest_007"
+  ],
+  "description": "Dark mine village the tame dig ancient ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 8
+    }
+  ]
+}

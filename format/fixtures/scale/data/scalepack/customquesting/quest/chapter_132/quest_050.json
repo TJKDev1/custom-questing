@@ -1,0 +1,17 @@
+{
+  "title": "Forest enchant",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_045"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Animal first",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_000"
+  ],
+  "description": "Steam wind breed enchant dig village water first trade trade grow portal tame. Machine find gold advanced water nether forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 10
+    }
+  ]
+}

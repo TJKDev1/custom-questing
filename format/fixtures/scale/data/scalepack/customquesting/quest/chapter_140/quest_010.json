@@ -1,0 +1,34 @@
+{
+  "title": "Copper end forest",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    0
+  ],
+  "description": "Nether tower storage bridge stone power water river forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

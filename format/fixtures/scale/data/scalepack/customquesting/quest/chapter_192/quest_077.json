@@ -1,0 +1,32 @@
+{
+  "title": "Basic grow of",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_072"
+  ],
+  "description": "Power mine upgrade crystal steam water find automate farm farm with find forest forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 11
+    }
+  ]
+}

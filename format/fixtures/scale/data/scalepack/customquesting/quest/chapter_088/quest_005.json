@@ -1,0 +1,32 @@
+{
+  "title": "Trade fire",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_003"
+  ],
+  "description": "Dragon grow spell dig first smelt the end tower plant power animal crystal spell. Crystal fire plant first dragon steam plant plant dig spell grow with tame village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 11
+    }
+  ]
+}

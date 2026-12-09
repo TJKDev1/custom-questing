@@ -1,0 +1,29 @@
+{
+  "title": "Crystal trade river",
+  "position": [
+    12,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_105/quest_016"
+  ],
+  "description": "Steam engine find nether enchant collect stone fish enchant. Enchant fish basic build crystal crystal dig craft explore fish machine a water iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

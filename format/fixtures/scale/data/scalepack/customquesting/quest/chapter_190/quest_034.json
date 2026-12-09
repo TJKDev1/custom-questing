@@ -1,0 +1,25 @@
+{
+  "title": "Light wind",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_031"
+  ],
+  "description": "Forge forge mine grow grow crystal machine portal river with crop. Seed spell advanced village upgrade seed steam rune your enchant for. Machine basic crystal fish trade iron dragon of spell forge. Basic river fire with end farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 39
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

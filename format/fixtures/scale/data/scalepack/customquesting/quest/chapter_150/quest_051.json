@@ -1,0 +1,21 @@
+{
+  "title": "Build bridge fire",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_049"
+  ],
+  "description": "Portal village fire dragon spell dark breed rune dragon iron build river tame light. Animal of breed crystal find forest engine dragon village explore power forest end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 10
+    }
+  ]
+}

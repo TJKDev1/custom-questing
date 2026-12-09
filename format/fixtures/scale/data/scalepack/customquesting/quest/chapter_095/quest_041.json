@@ -1,0 +1,30 @@
+{
+  "title": "Find of first forest",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_095/quest_036",
+    "scalepack:chapter_095/quest_033",
+    "scalepack:chapter_095/quest_032"
+  ],
+  "description": "Power farm ancient tower water collect dark collect enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

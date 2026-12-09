@@ -1,0 +1,18 @@
+{
+  "title": "Crop machine village",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_044"
+  ],
+  "description": "Rune enchant grow village brew with dark explore rune storage animal village. Iron village a fish of fish bridge with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

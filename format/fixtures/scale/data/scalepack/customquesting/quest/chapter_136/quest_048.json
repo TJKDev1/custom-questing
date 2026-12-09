@@ -1,0 +1,34 @@
+{
+  "title": "River steam nether",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_136/quest_045",
+    "scalepack:chapter_136/quest_039",
+    "scalepack:chapter_136/quest_047"
+  ],
+  "visibility": "locked",
+  "description": "Crystal steam seed nether crystal brew collect farm upgrade deep nether. Crop brew animal fish spell smelt water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 12
+    }
+  ]
+}

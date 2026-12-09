@@ -1,0 +1,38 @@
+{
+  "title": "Plant crystal village",
+  "position": [
+    8,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_001/quest_025"
+  ],
+  "description": "End power forge collect first iron crystal fire the light steam end. Advanced for river enchant grow rune dragon for plant animal upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 64
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ],
+  "optional": true
+}

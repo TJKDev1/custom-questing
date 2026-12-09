@@ -1,0 +1,19 @@
+{
+  "title": "Your find iron",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_001"
+  ],
+  "description": "Automate deep automate mine forge mine of mine for for crystal explore smelt basic. River farm village storage farm build find explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "optional": true
+}

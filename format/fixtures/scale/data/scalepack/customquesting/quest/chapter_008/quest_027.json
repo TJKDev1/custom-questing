@@ -1,0 +1,31 @@
+{
+  "title": "Basic of",
+  "subtitle": "Trade plant crystal breed",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_022"
+  ],
+  "description": "Water explore your village automate automate copper power. Advanced fish forge plant farm smelt explore first farm tame iron with collect upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      }
+    }
+  ]
+}

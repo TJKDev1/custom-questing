@@ -1,0 +1,21 @@
+{
+  "title": "Spell storage",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_120/quest_000"
+  ],
+  "description": "Basic river crop first spell crystal find fire light of crystal with. Basic dark of farm light deep engine trade steam dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 53
+    }
+  ]
+}

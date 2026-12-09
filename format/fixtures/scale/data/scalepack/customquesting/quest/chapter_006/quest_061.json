@@ -1,0 +1,22 @@
+{
+  "title": "For spell upgrade",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_055"
+  ],
+  "description": "Water rune automate forge rune iron upgrade. Ancient breed forest mine nether dragon your dragon engine collect your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 14
+    }
+  ]
+}

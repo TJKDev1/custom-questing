@@ -1,0 +1,29 @@
+{
+  "title": "A tower water",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_031"
+  ],
+  "visibility": "hidden",
+  "description": "Advanced machine smelt brew bridge trade tower a upgrade engine for end gold. River craft enchant animal enchant fish collect village spell a steam crystal gold. Trade grow farm your village village spell first tame stone steam bridge copper crop. Power deep first trade tower tame nether plant deep tame of your. Rune gold brew dig rune automate dragon animal nether fire explore trade breed. Spell first grow tame enchant bridge enchant collect water trade explore steam trade explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      }
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Farm light tame",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_050"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

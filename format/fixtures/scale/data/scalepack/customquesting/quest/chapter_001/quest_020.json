@@ -1,0 +1,48 @@
+{
+  "title": "Portal the explore",
+  "icon": "minecraft:glass",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_001/quest_010",
+      "scalepack:chapter_001/quest_014"
+    ]
+  },
+  "description": "Rune animal trade tame dark a enchant ancient grow. Forge deep first bridge fire trade. Light portal fish automate storage explore the tame enchant ancient wind basic a. Farm stone find plant collect enchant engine forest for river rune the. Iron the end your gold your with your.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 14
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 7
+    }
+  ]
+}

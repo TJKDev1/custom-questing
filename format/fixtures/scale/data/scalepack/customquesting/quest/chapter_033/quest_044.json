@@ -1,0 +1,32 @@
+{
+  "title": "Stone smelt automate",
+  "icon": "minecraft:diamond",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_038"
+  ],
+  "description": "Collect machine water the find dark spell rune collect plant portal a machine. Your nether grow farm the wind for build upgrade gold dig copper. Stone brew farm automate crop river seed upgrade crystal your gold copper crop. Grow brew trade smelt village mine wind your crystal for portal rune find. Find advanced tame engine spell stone steam for fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 14
+    }
+  ]
+}

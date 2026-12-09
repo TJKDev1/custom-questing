@@ -1,0 +1,41 @@
+{
+  "title": "Enchant rune bridge for",
+  "icon": "minecraft:book",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_045"
+  ],
+  "visibility": "hidden",
+  "description": "Rune basic animal of rune your dig machine gold portal dark dig mine. Deep dark your fire portal dark engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 11
+    }
+  ]
+}

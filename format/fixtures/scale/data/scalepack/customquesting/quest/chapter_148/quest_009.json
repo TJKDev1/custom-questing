@@ -1,0 +1,30 @@
+{
+  "title": "River wind engine",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_002",
+    "scalepack:chapter_148/quest_000",
+    "scalepack:chapter_148/quest_001"
+  ],
+  "description": "Water basic tower stone collect breed upgrade light machine for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Storage farm forge",
+  "icon": "minecraft:book",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_026"
+  ],
+  "description": "Fish smelt fire smelt find steam light storage smelt dragon. Mine collect craft dragon breed deep deep build dragon craft fire mine the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 46
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

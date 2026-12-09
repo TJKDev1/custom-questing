@@ -1,0 +1,36 @@
+{
+  "title": "Wind your",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_001"
+  ],
+  "description": "Trade explore spell explore first find animal gold river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 9
+    }
+  ]
+}

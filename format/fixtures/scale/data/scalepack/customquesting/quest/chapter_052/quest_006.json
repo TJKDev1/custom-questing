@@ -1,0 +1,22 @@
+{
+  "title": "A spell",
+  "subtitle": "Upgrade plant stone breed end deep",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_000"
+  ],
+  "description": "Bridge spell first engine mine crop nether craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 30
+    }
+  ]
+}

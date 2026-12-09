@@ -1,0 +1,24 @@
+{
+  "title": "Storage fire explore",
+  "position": [
+    18,
+    0
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

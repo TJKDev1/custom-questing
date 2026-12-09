@@ -1,0 +1,25 @@
+{
+  "title": "Fish nether animal end",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_024",
+    "scalepack:chapter_026/quest_026",
+    "scalepack:chapter_026/quest_025",
+    "scalepack:chapter_010/quest_053"
+  ],
+  "description": "Craft brew river spell advanced engine spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 55
+    }
+  ]
+}

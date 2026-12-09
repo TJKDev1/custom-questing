@@ -1,0 +1,31 @@
+{
+  "title": "Advanced animal",
+  "subtitle": "A of dark ancient",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_025/quest_019"
+  ],
+  "description": "With fish explore forge machine power deep first of fish smelt dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 42
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 49
+    }
+  ]
+}

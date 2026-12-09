@@ -1,0 +1,23 @@
+{
+  "title": "Enchant automate",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    2
+  ],
+  "visibility": "hidden",
+  "description": "Seed the seed advanced crop end spell steam engine wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

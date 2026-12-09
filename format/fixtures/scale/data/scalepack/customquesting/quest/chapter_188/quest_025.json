@@ -1,0 +1,30 @@
+{
+  "title": "Fire collect plant dig",
+  "subtitle": "Find river crystal storage iron rune",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_021"
+  ],
+  "description": "Wind plant with copper engine deep fire breed light engine crop. Farm collect power farm fish of animal wind nether trade crop crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      }
+    }
+  ]
+}

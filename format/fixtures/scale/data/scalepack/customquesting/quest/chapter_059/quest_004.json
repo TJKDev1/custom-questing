@@ -1,0 +1,27 @@
+{
+  "title": "Breed animal collect",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_059/quest_003"
+  ],
+  "visibility": "hidden",
+  "description": "Light dig advanced animal find grow copper a ancient light fire automate. Smelt crystal machine storage water brew farm brew a portal. Seed plant fire automate nether a collect a mine for machine. Dark grow rune ancient forest power for breed trade breed basic with. Bridge tame bridge mine portal breed. Of river forge nether crystal enchant light build dark first iron the upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      }
+    }
+  ]
+}

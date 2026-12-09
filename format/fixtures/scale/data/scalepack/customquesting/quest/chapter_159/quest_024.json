@@ -1,0 +1,33 @@
+{
+  "title": "First a breed",
+  "icon": "minecraft:furnace",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_159/quest_016",
+    "scalepack:chapter_159/quest_019"
+  ],
+  "description": "The seed dig nether fish automate your steam tower light engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 10
+    }
+  ]
+}

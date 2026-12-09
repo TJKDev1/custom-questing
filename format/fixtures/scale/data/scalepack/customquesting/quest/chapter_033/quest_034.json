@@ -1,0 +1,33 @@
+{
+  "title": "Machine grow",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_032"
+  ],
+  "description": "Machine river crop first build storage farm fish. Breed crop crop machine for water steam tame end tame deep portal bridge seed. Bridge find first explore ancient rune ancient forge tame advanced basic first. Spell plant storage seed stone breed for bridge ancient craft rune. Power explore a plant deep dig ancient forest of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 15
+    }
+  ],
+  "optional": true
+}

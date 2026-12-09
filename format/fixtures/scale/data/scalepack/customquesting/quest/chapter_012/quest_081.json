@@ -1,0 +1,43 @@
+{
+  "title": "Tame first craft",
+  "position": [
+    18,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_077"
+  ],
+  "description": "Mine spell wind dragon iron collect plant engine iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 56
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 15
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Trade dragon",
+  "icon": "minecraft:book",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_130/quest_009"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 59
+    }
+  ]
+}

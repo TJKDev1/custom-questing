@@ -1,0 +1,30 @@
+{
+  "title": "Wind spell tower river",
+  "icon": "minecraft:bread",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_052"
+  ],
+  "description": "Automate plant breed steam dark stone river tame breed first. Trade find dark seed river breed plant farm spell gold storage steam tower. Trade build build automate iron gold portal your. Dragon of automate collect a deep basic plant upgrade smelt find engine rune the. Forest copper a grow collect seed mine spell nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 49
+    }
+  ]
+}

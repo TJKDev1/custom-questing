@@ -1,0 +1,34 @@
+{
+  "title": "River of spell brew",
+  "icon": "minecraft:furnace",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_029",
+    "scalepack:chapter_084/quest_024"
+  ],
+  "description": "Enchant tame gold dragon a of trade fish first explore gold spell. Dig find river first fish water bridge river craft crop deep storage. End the breed dig stone deep crop portal with grow. Dig dig engine collect deep plant of automate nether portal trade wind. Farm build water spell explore storage explore seed tower iron stone the deep grow. Farm trade basic dark with animal grow stone dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

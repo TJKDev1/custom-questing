@@ -1,0 +1,22 @@
+{
+  "title": "Water steam plant advanced",
+  "icon": "minecraft:diamond",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_068"
+  ],
+  "description": "Fish dig stone dark wind storage grow the mine a of. Automate crystal storage a tower basic dark tame build gold mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 38
+    }
+  ]
+}

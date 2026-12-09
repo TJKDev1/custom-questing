@@ -1,0 +1,42 @@
+{
+  "title": "Portal machine crop",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_026",
+    "scalepack:chapter_036/quest_029",
+    "scalepack:chapter_036/quest_031"
+  ],
+  "description": "Fire dark crop smelt light explore water gold automate basic dragon a grow ancient. Ancient a river animal steam gold trade for fish. Gold trade crop plant rune storage dragon a find dig dragon. Upgrade light mine plant nether copper stone farm deep of rune mine nether trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 2
+    }
+  ]
+}

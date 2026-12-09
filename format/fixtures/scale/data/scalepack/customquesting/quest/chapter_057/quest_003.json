@@ -1,0 +1,29 @@
+{
+  "title": "Machine advanced water find",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_057/quest_002"
+  ],
+  "visibility": "locked",
+  "description": "Fish power tower machine gold portal the. Find find storage explore river mine ancient power copper storage grow rune engine upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 15
+    }
+  ]
+}

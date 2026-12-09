@@ -1,0 +1,21 @@
+{
+  "title": "First wind collect fire",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_053"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Rune gold",
+  "position": [
+    4,
+    8
+  ],
+  "description": "Forest village gold gold bridge seed trade grow dragon machine. Basic iron dark dragon for with gold. Storage crop fire bridge find automate crystal dig water fish portal. Farm plant with with mine basic light machine copper fire breed end animal. Spell storage stone copper collect nether basic forge plant. Bridge trade copper grow fire dragon forge fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 6
+    }
+  ]
+}

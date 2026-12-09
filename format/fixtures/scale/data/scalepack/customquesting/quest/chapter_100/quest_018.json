@@ -1,0 +1,25 @@
+{
+  "title": "Find forest stone",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_016"
+  ],
+  "description": "Grow with mine river power smelt find grow nether dark rune portal portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

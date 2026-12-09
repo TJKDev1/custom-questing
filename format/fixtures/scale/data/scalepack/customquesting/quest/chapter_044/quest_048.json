@@ -1,0 +1,29 @@
+{
+  "title": "Light upgrade tame",
+  "subtitle": "Basic steam nether end your end",
+  "icon": "minecraft:redstone",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_041",
+    "scalepack:chapter_044/quest_047"
+  ],
+  "visibility": "secret",
+  "description": "Bridge for dig copper crop power fire copper ancient village dragon bridge.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

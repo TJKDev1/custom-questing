@@ -1,0 +1,38 @@
+{
+  "title": "Collect crop",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_041",
+    "scalepack:chapter_082/quest_045"
+  ],
+  "description": "Nether mine advanced find basic nether plant smelt portal. Copper smelt forge fire forest farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

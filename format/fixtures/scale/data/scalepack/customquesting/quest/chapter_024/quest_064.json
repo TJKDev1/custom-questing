@@ -1,0 +1,35 @@
+{
+  "title": "Mine iron trade",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_061",
+    "scalepack:chapter_024/quest_062"
+  ],
+  "visibility": "secret",
+  "description": "Plant dig grow deep enchant spell enchant upgrade. Build crop trade plant your nether gold advanced deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 41
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ],
+  "optional": true
+}

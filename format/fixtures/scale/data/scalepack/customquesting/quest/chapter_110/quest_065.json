@@ -1,0 +1,42 @@
+{
+  "title": "Deep gold machine",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_062"
+  ],
+  "description": "Gold upgrade plant power grow plant basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

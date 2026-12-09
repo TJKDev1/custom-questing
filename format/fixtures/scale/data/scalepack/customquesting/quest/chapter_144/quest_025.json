@@ -1,0 +1,35 @@
+{
+  "title": "Trade river deep dark",
+  "subtitle": "Forge collect dig nether rune",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_022"
+  ],
+  "description": "Mine grow fish light engine brew grow storage brew village crystal village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 51
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 15
+    }
+  ]
+}

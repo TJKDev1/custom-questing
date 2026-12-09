@@ -1,0 +1,24 @@
+{
+  "title": "Build explore power",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_018"
+  ],
+  "description": "Iron storage river animal build the for copper find machine mine advanced find first. Fish plant iron upgrade first forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

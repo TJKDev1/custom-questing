@@ -1,0 +1,52 @@
+{
+  "title": "Your engine",
+  "subtitle": "Crystal automate river forest seed automate",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_158/quest_048",
+      "scalepack:chapter_158/quest_049"
+    ]
+  },
+  "description": "Basic tower advanced dragon breed ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 9
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 12
+    }
+  ]
+}

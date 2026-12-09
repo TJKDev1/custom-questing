@@ -1,0 +1,31 @@
+{
+  "title": "With engine build breed",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_000"
+  ],
+  "description": "Machine the smelt automate craft spell brew upgrade plant explore dragon brew. For wind tame wind craft wind smelt dark upgrade bridge ancient for advanced fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 57
+    }
+  ],
+  "optional": true
+}

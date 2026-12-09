@@ -1,0 +1,31 @@
+{
+  "title": "Stone water",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_001"
+  ],
+  "visibility": "locked",
+  "description": "Basic trade explore find portal end smelt fish. Enchant first a steam deep farm spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 28
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 16
+    }
+  ]
+}

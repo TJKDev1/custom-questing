@@ -1,0 +1,40 @@
+{
+  "title": "Steam copper",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_044",
+    "scalepack:chapter_010/quest_048"
+  ],
+  "description": "Plant find crop explore spell mine plant find craft craft for mine. Bridge automate dragon seed for river forest farm explore collect plant dark with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 9
+    }
+  ]
+}

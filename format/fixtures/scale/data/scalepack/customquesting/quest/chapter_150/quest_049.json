@@ -1,0 +1,40 @@
+{
+  "title": "Dig deep",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_044"
+  ],
+  "visibility": "locked",
+  "description": "Dark build build light forge advanced storage. Iron storage dark crop farm dark craft breed. Your machine gold mine grow with deep grow. Spell fire nether basic river dragon ancient village engine ancient smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 13
+    }
+  ],
+  "optional": true
+}

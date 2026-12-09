@@ -1,0 +1,31 @@
+{
+  "title": "Enchant deep",
+  "icon": "minecraft:book",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_141/quest_011"
+  ],
+  "description": "Tame tame end of iron dig water bridge mine enchant power iron advanced copper. Stone craft deep your advanced enchant farm farm basic wind nether crop basic. First bridge farm with breed first village dragon water of end. Craft explore mine tame copper automate nether copper steam. Explore the enchant nether plant end mine breed engine fish steam forge bridge upgrade. Dark power bridge bridge dig for crystal find stone grow.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 30
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 37
+    }
+  ]
+}

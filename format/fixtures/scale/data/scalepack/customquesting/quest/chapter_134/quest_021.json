@@ -1,0 +1,25 @@
+{
+  "title": "Automate trade forest copper",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_020"
+  ],
+  "description": "Seed copper fish explore ancient breed your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

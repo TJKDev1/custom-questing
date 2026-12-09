@@ -1,0 +1,21 @@
+{
+  "title": "Storage with",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_034"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 15
+    }
+  ]
+}

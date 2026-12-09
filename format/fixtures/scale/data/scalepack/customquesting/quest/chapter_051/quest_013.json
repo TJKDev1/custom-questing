@@ -1,0 +1,26 @@
+{
+  "title": "Craft steam dark for",
+  "subtitle": "Spell build smelt collect brew dark",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_012"
+  ],
+  "description": "Mine farm your grow tower storage fish the craft fish craft plant ancient grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

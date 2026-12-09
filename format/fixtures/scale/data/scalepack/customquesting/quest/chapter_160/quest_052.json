@@ -1,0 +1,39 @@
+{
+  "title": "Ancient your wind",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_049"
+  ],
+  "description": "Power spell dig smelt spell enchant dragon forge. Mine trade forest basic power breed breed animal grow stone. Breed dig bridge fire enchant dig power. Ancient your gold enchant breed storage forge river advanced tame automate engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 16
+    }
+  ]
+}

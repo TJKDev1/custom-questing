@@ -1,0 +1,36 @@
+{
+  "title": "Plant dig breed",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_013/quest_011"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 5
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Dark light",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_181/quest_005"
+  ],
+  "description": "Farm automate your dark steam smelt enchant nether fish. Stone automate of first tower dark spell craft brew copper steam the craft. Seed smelt portal dragon farm explore automate steam village your bridge forge first trade. Dragon your spell breed village village collect a plant. Grow fire tame advanced rune plant dragon smelt find crystal deep dig. A water the enchant dig water deep nether craft trade spell. Spell nether steam dragon tower craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 6
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Water farm spell",
+  "subtitle": "Automate dig deep dig",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_022"
+  ],
+  "description": "Portal animal deep power crop trade dig fish grow mine explore. Plant farm ancient gold plant with plant rune the spell fish advanced for advanced. Ancient spell storage grow forge deep collect deep portal for smelt find. Wind a brew basic first power explore with spell upgrade trade machine fish. End portal trade copper with portal mine with breed grow craft gold first. Crystal forge end basic collect dig tame wind nether rune build crop. With stone a for bridge storage fish the end steam power. Mine water gold deep forge tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

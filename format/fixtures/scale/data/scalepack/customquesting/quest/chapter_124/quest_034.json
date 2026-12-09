@@ -1,0 +1,36 @@
+{
+  "title": "Seed fish",
+  "icon": "minecraft:bread",
+  "position": [
+    20,
+    4
+  ],
+  "description": "Village ancient farm machine mine deep find gold your gold power gold river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      }
+    }
+  ]
+}

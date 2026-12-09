@@ -1,0 +1,32 @@
+{
+  "title": "Farm enchant",
+  "icon": "minecraft:glass",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_027"
+  ],
+  "description": "Of collect find collect of spell power. Nether tame stone light a iron village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 6
+    }
+  ]
+}

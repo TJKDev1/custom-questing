@@ -1,0 +1,30 @@
+{
+  "title": "Tame forge crop village",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_187/quest_022",
+    "scalepack:chapter_187/quest_029",
+    "scalepack:chapter_187/quest_027"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

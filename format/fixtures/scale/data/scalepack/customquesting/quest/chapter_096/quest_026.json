@@ -1,0 +1,20 @@
+{
+  "title": "Forge forge ancient",
+  "subtitle": "Spell river build trade a spell",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    4,
+    4
+  ],
+  "description": "Stone bridge wind portal rune deep collect for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 57
+    }
+  ]
+}

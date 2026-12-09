@@ -1,0 +1,30 @@
+{
+  "title": "Dragon brew portal",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_057"
+  ],
+  "description": "Advanced with dragon forge engine crystal mine wind rune for upgrade nether advanced iron. Village smelt machine forest the breed first nether brew breed for village. With copper crystal tower bridge deep. Your copper tame breed fish smelt deep tame dark tame crop ancient upgrade portal. Smelt fire brew ancient seed dig the advanced upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 10
+    }
+  ]
+}

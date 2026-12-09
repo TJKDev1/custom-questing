@@ -1,0 +1,26 @@
+{
+  "title": "Advanced enchant seed",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_179/quest_038"
+  ],
+  "visibility": "locked",
+  "description": "Forge river collect plant ancient engine enchant trade smelt forest forest collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

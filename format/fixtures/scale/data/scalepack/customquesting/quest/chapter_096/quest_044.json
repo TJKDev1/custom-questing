@@ -1,0 +1,30 @@
+{
+  "title": "Automate smelt ancient",
+  "icon": "minecraft:furnace",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_035",
+    "scalepack:chapter_096/quest_036"
+  ],
+  "description": "Gold dark end enchant collect bridge. Crop stone ancient ancient spell deep fire your for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

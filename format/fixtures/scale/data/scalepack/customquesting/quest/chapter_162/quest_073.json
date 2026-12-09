@@ -1,0 +1,21 @@
+{
+  "title": "Crop craft",
+  "position": [
+    2,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_070"
+  ],
+  "description": "Steam craft dig enchant with ancient basic ancient crystal bridge machine with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 7
+    }
+  ]
+}

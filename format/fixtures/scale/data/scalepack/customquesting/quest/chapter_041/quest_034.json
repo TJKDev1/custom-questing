@@ -1,0 +1,22 @@
+{
+  "title": "Explore tame",
+  "icon": "minecraft:redstone",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_041/quest_025",
+      "scalepack:chapter_041/quest_030"
+    ]
+  },
+  "description": "Dragon gold a water portal smelt machine breed tame farm machine forest find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Ancient forge smelt",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_053/quest_039"
+  ],
+  "visibility": "hidden",
+  "description": "Deep ancient your brew find iron of grow. Farm crystal a forest farm village gold plant stone crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 7
+    }
+  ]
+}

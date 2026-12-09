@@ -1,0 +1,21 @@
+{
+  "title": "Explore bridge",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_157/quest_011"
+  ],
+  "description": "Tower animal storage with rune rune water breed stone rune seed first smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 62
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Fire trade deep ancient",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_176/quest_044"
+  ],
+  "description": "Breed tower forge dig bridge grow breed animal mine with gold collect automate spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 16
+    }
+  ]
+}

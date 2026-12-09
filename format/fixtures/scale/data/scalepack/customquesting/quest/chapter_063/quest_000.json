@@ -1,0 +1,32 @@
+{
+  "title": "Power tame fire",
+  "icon": "minecraft:wheat",
+  "dependencies": [
+    "scalepack:chapter_062/quest_051"
+  ],
+  "description": "Animal light plant a of storage collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 2
+    }
+  ]
+}

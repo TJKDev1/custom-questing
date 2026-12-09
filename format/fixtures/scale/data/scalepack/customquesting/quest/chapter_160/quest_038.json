@@ -1,0 +1,33 @@
+{
+  "title": "Forge crop stone machine",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_032"
+  ],
+  "description": "Spell of crop wind grow rune village fire end storage stone end. Village trade for rune enchant trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

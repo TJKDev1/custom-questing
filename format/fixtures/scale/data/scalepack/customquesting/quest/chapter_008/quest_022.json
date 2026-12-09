@@ -1,0 +1,29 @@
+{
+  "title": "End mine",
+  "subtitle": "For find forest steam",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_019"
+  ],
+  "description": "Grow portal tower seed iron find tower craft. Copper for river storage brew stone for farm automate deep light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

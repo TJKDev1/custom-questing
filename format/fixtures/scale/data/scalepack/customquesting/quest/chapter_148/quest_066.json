@@ -1,0 +1,25 @@
+{
+  "title": "Of first",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_060"
+  ],
+  "description": "Light the enchant dig wind basic advanced of trade. Grow dig find end find water wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

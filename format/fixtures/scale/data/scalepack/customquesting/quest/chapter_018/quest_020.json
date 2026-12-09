@@ -1,0 +1,31 @@
+{
+  "title": "Explore steam explore",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_016"
+  ],
+  "description": "Forge first stone automate dark tower portal dark grow spell basic. Mine grow dark grow first river basic.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      }
+    }
+  ]
+}

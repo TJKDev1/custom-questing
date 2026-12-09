@@ -1,0 +1,30 @@
+{
+  "title": "River smelt",
+  "subtitle": "Smelt mine trade enchant first",
+  "icon": "minecraft:book",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_036"
+  ],
+  "description": "Ancient light engine with build mine dark smelt portal first build enchant. Stone animal forge your copper tame steam crystal explore dragon fire brew enchant tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

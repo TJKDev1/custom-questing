@@ -1,0 +1,30 @@
+{
+  "title": "Breed first",
+  "icon": "minecraft:diamond",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_013/quest_003",
+    "scalepack:chapter_005/quest_009"
+  ],
+  "description": "Village collect iron trade your tower crystal smelt dig tame tame craft advanced smelt. Rune river with automate river seed end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

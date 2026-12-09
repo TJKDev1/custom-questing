@@ -1,0 +1,41 @@
+{
+  "title": "Light storage",
+  "subtitle": "A engine of the craft water",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_113/quest_007"
+  ],
+  "description": "With dark copper dragon for power river explore forge collect your. Advanced automate fire deep with stone smelt end crop of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 6
+    }
+  ]
+}

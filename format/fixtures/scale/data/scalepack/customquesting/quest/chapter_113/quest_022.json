@@ -1,0 +1,22 @@
+{
+  "title": "Collect copper first crystal",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_113/quest_018"
+  ],
+  "description": "Water farm farm upgrade gold smelt your light dragon wind animal crystal spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 11
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Rune explore",
+  "subtitle": "Light ancient wind",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_090/quest_009"
+  ],
+  "description": "Portal bridge smelt for tame build brew storage. Tame seed grow end a basic tower dark brew iron of trade breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 6
+    }
+  ]
+}

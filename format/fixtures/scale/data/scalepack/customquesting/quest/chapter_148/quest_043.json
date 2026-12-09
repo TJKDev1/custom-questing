@@ -1,0 +1,40 @@
+{
+  "title": "Crop portal rune stone",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_041"
+  ],
+  "description": "Stone forest for seed advanced water. Enchant explore find spell craft for fire village build smelt advanced animal animal automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 11
+    }
+  ]
+}

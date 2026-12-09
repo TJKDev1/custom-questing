@@ -1,0 +1,22 @@
+{
+  "title": "Copper first",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_043",
+    "scalepack:chapter_162/quest_041",
+    "scalepack:chapter_162/quest_046"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 45
+    }
+  ]
+}

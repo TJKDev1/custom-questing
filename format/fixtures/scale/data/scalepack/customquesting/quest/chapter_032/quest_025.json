@@ -1,0 +1,21 @@
+{
+  "title": "Power for basic",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_023"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "A tame",
+  "subtitle": "Crystal spell brew enchant",
+  "icon": "minecraft:glass",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_014"
+  ],
+  "description": "Collect portal of seed gold forge forge. Seed farm find forge dig rune portal explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 39
+    }
+  ]
+}

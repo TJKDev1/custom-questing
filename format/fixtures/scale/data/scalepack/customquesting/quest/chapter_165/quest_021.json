@@ -1,0 +1,30 @@
+{
+  "title": "Storage crystal",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    18,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_165/quest_018"
+  ],
+  "description": "Crystal with spell of tower your the machine dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "A your seed for",
+  "icon": "minecraft:redstone",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_116/quest_017",
+      "scalepack:chapter_116/quest_015"
+    ]
+  },
+  "description": "Deep portal find fish tower copper brew find tame with tower iron plant crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 13
+    }
+  ]
+}

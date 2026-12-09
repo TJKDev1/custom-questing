@@ -1,0 +1,29 @@
+{
+  "title": "Of advanced plant",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_021"
+  ],
+  "description": "With iron brew craft seed craft. Crystal water enchant brew nether brew tame first find seed fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

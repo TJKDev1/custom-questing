@@ -1,0 +1,31 @@
+{
+  "title": "Dark nether",
+  "subtitle": "Automate basic stone tower",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    0
+  ],
+  "description": "Portal dig spell copper trade trade wind light the smelt. Rune water explore dark stone grow craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 62
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

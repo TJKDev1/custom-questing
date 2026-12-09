@@ -1,0 +1,47 @@
+{
+  "title": "Of bridge",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_138/quest_025",
+    "scalepack:chapter_138/quest_021"
+  ],
+  "description": "Craft upgrade copper power forest explore enchant farm plant trade water automate with. Mine grow automate nether crystal with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 51
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

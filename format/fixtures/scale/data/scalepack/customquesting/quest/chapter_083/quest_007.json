@@ -1,0 +1,26 @@
+{
+  "title": "Water nether bridge basic",
+  "position": [
+    14,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_083/quest_004"
+  ],
+  "description": "Nether basic upgrade the water forest machine spell. Stone river breed dig smelt animal find animal build forge engine mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 18
+    }
+  ]
+}

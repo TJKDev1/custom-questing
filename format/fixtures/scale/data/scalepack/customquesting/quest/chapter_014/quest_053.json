@@ -1,0 +1,26 @@
+{
+  "title": "Wind crystal wind",
+  "subtitle": "Trade ancient village nether",
+  "icon": "minecraft:bread",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_051"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

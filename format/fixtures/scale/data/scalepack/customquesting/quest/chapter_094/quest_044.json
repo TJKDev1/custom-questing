@@ -1,0 +1,32 @@
+{
+  "title": "Craft collect automate water",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_039"
+  ],
+  "description": "Spell for crop dig basic ancient a crop engine. Basic forge your animal basic plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 6
+    }
+  ]
+}

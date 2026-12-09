@@ -1,0 +1,38 @@
+{
+  "title": "Advanced fire",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_010"
+  ],
+  "description": "Gold automate for fire nether forest forest tower craft fire iron mine steam. Water end gold machine breed dark advanced end iron. Nether iron tame copper copper deep animal collect dig breed portal gold trade. Machine animal farm trade seed ancient a dark first fish gold fish. Of water animal dark ancient find seed fish village trade spell forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 24
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 2
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 9
+    }
+  ]
+}

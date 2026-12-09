@@ -1,0 +1,43 @@
+{
+  "title": "Find grow advanced",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_092/quest_012",
+      "scalepack:chapter_092/quest_013"
+    ]
+  },
+  "description": "Grow with storage explore village crystal grow trade basic copper nether build dig trade. Farm forest rune breed mine tower seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 23
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 5
+    }
+  ]
+}

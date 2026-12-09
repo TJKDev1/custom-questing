@@ -1,0 +1,33 @@
+{
+  "title": "Engine portal storage find",
+  "subtitle": "Storage dragon find forge dark your",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_007/quest_011",
+    "scalepack:chapter_007/quest_012"
+  ],
+  "description": "Animal brew gold of light portal river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 4
+    }
+  ]
+}

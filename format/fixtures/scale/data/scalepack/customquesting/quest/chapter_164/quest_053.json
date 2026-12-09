@@ -1,0 +1,31 @@
+{
+  "title": "Crystal tower storage portal",
+  "icon": "minecraft:diamond",
+  "position": [
+    10,
+    8
+  ],
+  "visibility": "hidden",
+  "description": "Mine find crystal craft a engine forest fish seed fish trade stone advanced advanced. Spell upgrade bridge forest gold brew water mine portal find explore trade stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

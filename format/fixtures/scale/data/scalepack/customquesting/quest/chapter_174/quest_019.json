@@ -1,0 +1,41 @@
+{
+  "title": "Fish breed",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_016"
+  ],
+  "description": "Steam basic the breed machine forge wind grow storage. Ancient automate grow machine a steam dragon river your upgrade the forest nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 41
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

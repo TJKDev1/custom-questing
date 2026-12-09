@@ -1,0 +1,46 @@
+{
+  "title": "Wind tower explore",
+  "icon": "minecraft:oak_log",
+  "position": [
+    4,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_100/quest_059"
+  ],
+  "description": "Crystal tower find enchant smelt end tame wind dragon. Crop dig craft water upgrade advanced power collect storage forge brew collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 39
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 48
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

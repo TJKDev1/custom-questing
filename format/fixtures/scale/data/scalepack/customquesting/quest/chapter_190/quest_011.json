@@ -1,0 +1,30 @@
+{
+  "title": "Deep forest iron",
+  "subtitle": "Craft seed a",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_009"
+  ],
+  "visibility": "secret",
+  "description": "Tame for advanced automate with collect build smelt farm rune craft machine bridge a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

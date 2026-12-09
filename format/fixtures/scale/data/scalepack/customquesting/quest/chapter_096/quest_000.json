@@ -1,0 +1,18 @@
+{
+  "title": "First engine for",
+  "icon": "minecraft:diamond",
+  "dependencies": [
+    "scalepack:chapter_095/quest_044"
+  ],
+  "description": "End plant with collect village fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 23
+    }
+  ]
+}

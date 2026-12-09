@@ -1,0 +1,19 @@
+{
+  "title": "Village river",
+  "icon": "minecraft:oak_log",
+  "position": [
+    12,
+    2
+  ],
+  "description": "Basic deep basic forge collect find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 30
+    }
+  ]
+}

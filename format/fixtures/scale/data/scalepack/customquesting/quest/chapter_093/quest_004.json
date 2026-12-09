@@ -1,0 +1,29 @@
+{
+  "title": "Steam mine mine",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_093/quest_003"
+  ],
+  "description": "Tower basic smelt the plant farm plant gold dig rune dark. Copper wind nether breed with power collect with fish dark find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

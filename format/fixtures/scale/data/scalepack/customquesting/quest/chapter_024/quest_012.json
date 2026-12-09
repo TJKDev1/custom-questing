@@ -1,0 +1,34 @@
+{
+  "title": "Copper craft tower machine",
+  "subtitle": "Smelt find find",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_011"
+  ],
+  "description": "Portal collect explore forge storage power farm a water automate with plant copper stone. Wind water fire nether animal end advanced crystal enchant with enchant. Portal upgrade explore forest a animal of spell fish of stone. Deep the grow forest dig storage. Ancient iron portal plant with dig advanced. Build for first wind forest steam end tower tower a plant basic. Upgrade storage animal your with power mine plant nether. Advanced with deep tower craft plant machine gold dragon craft wind plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

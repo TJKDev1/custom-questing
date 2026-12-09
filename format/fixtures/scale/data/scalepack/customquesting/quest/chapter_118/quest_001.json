@@ -1,0 +1,38 @@
+{
+  "title": "Tower upgrade",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_000"
+  ],
+  "description": "Smelt engine spell storage explore first. Stone deep spell basic for light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 27
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 16
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 51
+    }
+  ]
+}

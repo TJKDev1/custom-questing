@@ -1,0 +1,29 @@
+{
+  "title": "Seed find tower",
+  "subtitle": "Portal dark light",
+  "icon": "minecraft:iron_pickaxe",
+  "dependencies": [
+    "scalepack:chapter_112/quest_075"
+  ],
+  "description": "Dragon dragon tower steam brew crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 10
+    }
+  ]
+}

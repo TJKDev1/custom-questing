@@ -1,0 +1,29 @@
+{
+  "title": "Gold seed ancient seed",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_046"
+  ],
+  "description": "Water ancient animal gold village iron dragon automate the craft light power. The farm farm gold dragon fish trade crop dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

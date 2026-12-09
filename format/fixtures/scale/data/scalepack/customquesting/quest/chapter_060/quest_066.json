@@ -1,0 +1,42 @@
+{
+  "title": "A trade trade stone",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_063",
+    "scalepack:chapter_060/quest_064"
+  ],
+  "description": "Spell machine for stone portal with spell animal the wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

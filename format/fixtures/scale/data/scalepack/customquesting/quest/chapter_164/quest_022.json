@@ -1,0 +1,31 @@
+{
+  "title": "Village your upgrade of",
+  "subtitle": "Of dragon tame stone wind",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_021",
+    "scalepack:chapter_164/quest_017",
+    "scalepack:chapter_164/quest_014"
+  ],
+  "description": "Plant engine machine a breed explore iron explore advanced forge the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

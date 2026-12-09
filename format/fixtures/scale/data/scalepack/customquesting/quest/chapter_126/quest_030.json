@@ -1,0 +1,30 @@
+{
+  "title": "Dark deep first",
+  "icon": "minecraft:glass",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_025"
+  ],
+  "description": "Explore with animal village plant grow dragon for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 26
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 4
+    }
+  ]
+}

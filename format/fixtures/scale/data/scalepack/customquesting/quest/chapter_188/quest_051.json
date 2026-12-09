@@ -1,0 +1,36 @@
+{
+  "title": "Portal deep",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_049"
+  ],
+  "description": "Automate bridge engine fire the craft village rune find the. Dragon nether power ancient tower mine find breed deep power upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      }
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

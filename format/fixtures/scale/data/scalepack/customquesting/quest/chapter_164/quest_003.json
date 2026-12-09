@@ -1,0 +1,27 @@
+{
+  "title": "Craft forge with",
+  "icon": "minecraft:wheat",
+  "position": [
+    6,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_164/quest_000"
+  ],
+  "description": "Craft copper enchant upgrade deep portal nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 30
+    }
+  ]
+}

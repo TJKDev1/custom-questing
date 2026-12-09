@@ -1,0 +1,29 @@
+{
+  "title": "First nether gold automate",
+  "icon": "minecraft:bread",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_037"
+  ],
+  "description": "Machine your craft brew rune mine copper a first dark smelt with build of. Dark storage tame deep stone engine mine nether steam dig. Spell village steam find animal end bridge dig deep water build fire. Forge tower forest copper iron enchant mine dark collect craft for. Portal crystal dragon spell for storage engine light stone fish tower basic crop. Spell enchant tower for storage crystal copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

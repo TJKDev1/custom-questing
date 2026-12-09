@@ -1,0 +1,28 @@
+{
+  "title": "Engine engine forge",
+  "subtitle": "Power fire seed dragon",
+  "position": [
+    6,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_070"
+  ],
+  "description": "Tame nether storage storage crop with. Stone storage wind end dig portal trade animal rune forge copper. Animal wind iron farm water steam with storage nether. End rune collect iron first your forest upgrade crop copper village crystal storage. River brew ancient crop engine power tower end of first river tame. For stone steam crop collect engine enchant animal for enchant steam forest. Iron tame crop brew crystal automate. Engine with wind plant light engine iron water storage seed mine upgrade village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 15
+    }
+  ]
+}

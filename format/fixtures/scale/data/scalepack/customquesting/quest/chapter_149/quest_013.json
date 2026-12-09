@@ -1,0 +1,22 @@
+{
+  "title": "Copper smelt light",
+  "subtitle": "Advanced for power forge nether explore",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_149/quest_010"
+  ],
+  "description": "Rune end ancient the end craft rune ancient dragon power automate fire for. Automate explore farm the copper basic for with rune seed seed forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 16
+    }
+  ]
+}

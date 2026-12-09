@@ -1,0 +1,32 @@
+{
+  "title": "Smelt copper",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_024"
+  ],
+  "description": "Iron ancient advanced brew dig smelt forge machine stone. Farm spell a gold stone dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 14
+    }
+  ]
+}

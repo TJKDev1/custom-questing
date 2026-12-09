@@ -1,0 +1,32 @@
+{
+  "title": "First wind brew",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_049/quest_040"
+  ],
+  "description": "Farm mine a crystal bridge fire seed wind end copper animal engine. Steam dark advanced steam explore build tower advanced power deep forest automate trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 13
+    }
+  ]
+}

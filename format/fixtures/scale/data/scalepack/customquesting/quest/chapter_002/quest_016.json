@@ -1,0 +1,32 @@
+{
+  "title": "Farm forge build craft",
+  "subtitle": "Dark gold dark upgrade",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_008",
+    "scalepack:chapter_002/quest_011",
+    "scalepack:chapter_002/quest_006"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 50
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 51
+    }
+  ]
+}

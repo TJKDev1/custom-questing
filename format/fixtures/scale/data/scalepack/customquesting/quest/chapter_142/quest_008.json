@@ -1,0 +1,30 @@
+{
+  "title": "For build crystal",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_003"
+  ],
+  "visibility": "locked",
+  "description": "River copper crop iron bridge for of forge advanced farm stone copper bridge enchant. Trade plant basic seed craft river seed plant mine wind wind tame brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

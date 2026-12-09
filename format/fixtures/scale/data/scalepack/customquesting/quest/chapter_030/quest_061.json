@@ -1,0 +1,29 @@
+{
+  "title": "Storage for",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_055"
+  ],
+  "description": "End bridge fish deep wind animal mine craft engine grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

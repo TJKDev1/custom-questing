@@ -1,0 +1,29 @@
+{
+  "title": "Forest dragon light ancient",
+  "icon": "minecraft:book",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_022"
+  ],
+  "description": "Fire deep explore gold tame deep basic seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

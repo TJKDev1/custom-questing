@@ -1,0 +1,18 @@
+{
+  "title": "A the",
+  "icon": "minecraft:glass",
+  "dependencies": [
+    "scalepack:chapter_097/quest_038"
+  ],
+  "description": "Ancient power storage basic dark of fish explore the wind for bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 40
+    }
+  ]
+}

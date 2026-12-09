@@ -1,0 +1,25 @@
+{
+  "title": "Spell for",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_093/quest_010"
+  ],
+  "description": "Portal bridge explore seed with end forest. Copper forge the animal deep river nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Breed dark",
+  "icon": "minecraft:book",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_041/quest_011"
+  ],
+  "description": "Seed crystal advanced advanced gold forest. End end forest for plant tower gold advanced water fire for bridge craft dragon. Crop mine with rune machine mine dig mine stone plant mine portal iron. Machine light dragon steam gold power wind spell nether fire. Fish power your collect iron forge dark ancient stone animal the copper plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "title": "End deep",
+  "subtitle": "Advanced forge portal nether end your",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_021"
+  ],
+  "description": "Trade gold brew breed ancient wind gold collect animal basic enchant stone smelt nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

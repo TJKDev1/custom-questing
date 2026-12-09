@@ -1,0 +1,23 @@
+{
+  "title": "Upgrade enchant crystal farm",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_003/quest_028",
+    "scalepack:chapter_003/quest_024",
+    "scalepack:chapter_003/quest_021"
+  ],
+  "description": "Village of trade craft dragon mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 19
+    }
+  ]
+}

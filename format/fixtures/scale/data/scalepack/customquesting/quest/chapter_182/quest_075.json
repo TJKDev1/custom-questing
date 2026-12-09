@@ -1,0 +1,17 @@
+{
+  "title": "Water the bridge explore",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_072"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

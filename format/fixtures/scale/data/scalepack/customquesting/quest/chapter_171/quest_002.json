@@ -1,0 +1,37 @@
+{
+  "title": "Wind village",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_171/quest_001"
+  ],
+  "description": "Dig mine portal steam with iron dark tower dragon light plant tower engine. Seed a brew automate fish basic village collect basic with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 11
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Dig spell",
+  "icon": "minecraft:obsidian",
+  "dependencies": [
+    "scalepack:chapter_007/quest_028"
+  ],
+  "description": "Rune portal dark fire the explore river animal power crystal fish crystal animal. Bridge advanced bridge crystal farm engine tame storage bridge advanced. Advanced steam power first brew iron copper water forge engine light bridge basic. With ancient forge portal find automate nether tower seed automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 59
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Tame portal smelt iron",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_039/quest_019",
+    "scalepack:chapter_039/quest_014"
+  ],
+  "description": "Light tower enchant with nether a machine plant nether smelt power plant portal gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 24
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 10
+    }
+  ]
+}

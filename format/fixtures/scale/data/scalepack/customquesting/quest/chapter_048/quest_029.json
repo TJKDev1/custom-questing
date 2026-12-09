@@ -1,0 +1,39 @@
+{
+  "title": "Find crystal",
+  "icon": "minecraft:bread",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_025",
+    "scalepack:chapter_048/quest_027",
+    "scalepack:chapter_048/quest_021"
+  ],
+  "description": "Basic farm rune dig breed ancient tame. Find forest wind farm spell river tame find first grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 13
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "First forge for",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_017"
+  ],
+  "description": "Forest forest plant gold nether forge. Build forge basic collect automate craft collect dig your explore brew collect bridge. Animal copper craft deep nether deep for crop. Ancient dragon steam find portal river wind forest mine advanced river. Dark storage plant grow storage basic mine collect ancient basic crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 54
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 17
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 4
+    }
+  ]
+}

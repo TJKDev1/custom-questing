@@ -1,0 +1,33 @@
+{
+  "title": "Storage the",
+  "subtitle": "Fish tame steam find",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_017",
+    "scalepack:chapter_100/quest_024",
+    "scalepack:chapter_044/quest_009"
+  ],
+  "visibility": "hidden",
+  "description": "Village with tame tame storage craft with ancient power. Iron machine machine the animal nether farm upgrade dragon light dig light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

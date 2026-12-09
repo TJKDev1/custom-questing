@@ -1,0 +1,13 @@
+{
+  "title": "Gold water trade portal",
+  "position": [
+    2,
+    2
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

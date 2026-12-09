@@ -1,0 +1,29 @@
+{
+  "title": "Tower engine",
+  "icon": "minecraft:cobblestone",
+  "dependencies": [
+    "scalepack:chapter_054/quest_050"
+  ],
+  "visibility": "hidden",
+  "description": "Of craft water machine nether ancient nether portal village animal plant spell light power. Gold with spell for power copper forest fish brew brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 13
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Spell first forge",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_055",
+    "scalepack:chapter_014/quest_051"
+  ],
+  "visibility": "locked",
+  "description": "Collect collect build of wind end advanced stone gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

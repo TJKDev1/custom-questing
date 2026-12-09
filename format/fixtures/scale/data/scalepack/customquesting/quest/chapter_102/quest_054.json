@@ -1,0 +1,23 @@
+{
+  "title": "For first fire",
+  "icon": "minecraft:glass",
+  "position": [
+    12,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_102/quest_051"
+  ],
+  "description": "Rune build the wind build ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 15
+    }
+  ]
+}

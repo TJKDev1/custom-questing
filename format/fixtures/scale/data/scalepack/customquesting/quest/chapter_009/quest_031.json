@@ -1,0 +1,28 @@
+{
+  "title": "Collect fish forge",
+  "position": [
+    14,
+    4
+  ],
+  "description": "Rune village explore first ancient power deep seed advanced enchant crystal crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Build farm ancient tower",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_038"
+  ],
+  "description": "Automate collect bridge build smelt farm crop dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

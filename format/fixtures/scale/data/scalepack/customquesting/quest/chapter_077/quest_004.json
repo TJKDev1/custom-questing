@@ -1,0 +1,35 @@
+{
+  "title": "End spell",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_077/quest_001",
+    "scalepack:chapter_077/quest_000"
+  ],
+  "description": "Brew breed farm dark brew enchant. Storage animal basic enchant river smelt build portal crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 16
+    }
+  ]
+}

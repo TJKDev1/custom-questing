@@ -1,0 +1,30 @@
+{
+  "title": "Dig farm storage",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_047"
+  ],
+  "description": "Engine machine mine with fire steam a with build machine for storage. For explore with stone find dark steam river mine. Wind automate your tame the explore tame of dragon. Gold village animal steam storage village forest collect deep.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

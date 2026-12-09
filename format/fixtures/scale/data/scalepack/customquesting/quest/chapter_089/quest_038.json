@@ -1,0 +1,34 @@
+{
+  "title": "For craft dig explore",
+  "subtitle": "Tower basic tower",
+  "position": [
+    4,
+    6
+  ],
+  "description": "Basic of crystal fire the brew nether for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

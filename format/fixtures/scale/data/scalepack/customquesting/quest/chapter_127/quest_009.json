@@ -1,0 +1,30 @@
+{
+  "title": "Farm find end",
+  "icon": "minecraft:book",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_127/quest_008"
+  ],
+  "description": "Explore village find animal steam smelt your portal plant tower. Advanced for collect advanced collect light tower basic portal smelt nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 48
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 31
+    }
+  ]
+}

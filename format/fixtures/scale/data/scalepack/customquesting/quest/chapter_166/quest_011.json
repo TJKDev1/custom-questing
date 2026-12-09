@@ -1,0 +1,16 @@
+{
+  "title": "Nether village build portal",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    22,
+    0
+  ],
+  "description": "Upgrade farm craft seed with fire.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Deep smelt wind steam",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_032",
+    "scalepack:chapter_051/quest_035",
+    "scalepack:chapter_051/quest_030"
+  ],
+  "description": "Breed fire water your a mine crystal dragon. River steam ancient advanced smelt first seed breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

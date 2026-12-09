@@ -1,0 +1,33 @@
+{
+  "title": "Wind brew automate your",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_102/quest_028",
+      "scalepack:chapter_102/quest_021"
+    ]
+  },
+  "description": "Tower dragon iron nether with brew animal tame rune mine breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

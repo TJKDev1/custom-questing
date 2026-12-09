@@ -1,0 +1,22 @@
+{
+  "title": "Mine dig of",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_052"
+  ],
+  "description": "The your rune animal of tower tower engine deep storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 22
+    }
+  ]
+}

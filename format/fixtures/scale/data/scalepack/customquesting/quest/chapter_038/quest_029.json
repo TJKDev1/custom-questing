@@ -1,0 +1,33 @@
+{
+  "title": "Explore river mine brew",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_027",
+    "scalepack:chapter_038/quest_028",
+    "scalepack:chapter_038/quest_021"
+  ],
+  "description": "Smelt of light craft trade build breed power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 13
+    }
+  ]
+}

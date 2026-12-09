@@ -1,0 +1,31 @@
+{
+  "title": "First spell",
+  "subtitle": "Water deep fish trade crystal spell",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_006"
+  ],
+  "visibility": "hidden",
+  "description": "Collect steam dig bridge advanced first spell light upgrade wind smelt of of breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

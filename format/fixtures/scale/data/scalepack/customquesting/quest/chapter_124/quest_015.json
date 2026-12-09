@@ -1,0 +1,32 @@
+{
+  "title": "Machine build farm",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_013"
+  ],
+  "description": "Dig first dig power basic village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 15
+    }
+  ]
+}

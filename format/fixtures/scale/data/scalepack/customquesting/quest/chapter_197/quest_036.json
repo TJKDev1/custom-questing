@@ -1,0 +1,30 @@
+{
+  "title": "End crystal fire light",
+  "subtitle": "Tower tower copper",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_197/quest_033"
+  ],
+  "visibility": "hidden",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

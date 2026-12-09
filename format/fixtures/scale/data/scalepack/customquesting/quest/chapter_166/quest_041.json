@@ -1,0 +1,47 @@
+{
+  "title": "Deep first",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_040",
+    "scalepack:chapter_166/quest_032",
+    "scalepack:chapter_166/quest_036"
+  ],
+  "visibility": "hidden",
+  "description": "Iron stone storage breed river dragon the end iron enchant tame plant dig stone. Dragon wind dark seed portal iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 14
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 9
+    }
+  ]
+}

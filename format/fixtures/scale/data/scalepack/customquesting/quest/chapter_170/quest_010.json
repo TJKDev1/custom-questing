@@ -1,0 +1,30 @@
+{
+  "title": "Plant gold",
+  "icon": "minecraft:redstone",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_004"
+  ],
+  "description": "Farm portal fish basic breed dragon dark tame deep. Find power water smelt build crop portal portal wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 27
+    }
+  ]
+}

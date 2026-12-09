@@ -1,0 +1,41 @@
+{
+  "title": "Brew mine",
+  "subtitle": "Tower river smelt plant",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_082/quest_000",
+      "scalepack:chapter_082/quest_001"
+    ]
+  },
+  "description": "Tame farm farm mine for of craft basic automate light grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

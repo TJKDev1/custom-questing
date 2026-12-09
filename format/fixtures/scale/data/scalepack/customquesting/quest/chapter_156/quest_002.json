@@ -1,0 +1,42 @@
+{
+  "title": "Advanced explore of your",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_156/quest_000"
+  ],
+  "description": "Fire gold fish end bridge first rune. Find power dark seed power fish light. Farm bridge stone craft breed village crop water grow breed river. Forest advanced for craft brew advanced engine ancient automate power. Enchant portal mine forest plant farm. Breed power of for smelt village. Smelt collect light find dig enchant bridge crop seed. Explore dig portal plant river your smelt plant wind fire.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 8
+    }
+  ],
+  "optional": true
+}

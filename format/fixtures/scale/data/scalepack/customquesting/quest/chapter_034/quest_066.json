@@ -1,0 +1,33 @@
+{
+  "title": "Breed collect automate",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_061",
+    "scalepack:chapter_034/quest_056"
+  ],
+  "description": "Dragon craft with find power smelt nether river tower fish fish basic collect nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 10
+    }
+  ]
+}

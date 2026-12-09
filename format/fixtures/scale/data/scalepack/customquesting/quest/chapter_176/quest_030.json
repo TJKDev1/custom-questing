@@ -1,0 +1,36 @@
+{
+  "title": "Fish trade brew",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_176/quest_027",
+      "scalepack:chapter_176/quest_029"
+    ]
+  },
+  "description": "Water for wind village breed rune the farm enchant bridge wind with bridge collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

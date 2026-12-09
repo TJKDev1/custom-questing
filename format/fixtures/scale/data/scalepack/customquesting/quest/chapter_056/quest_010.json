@@ -1,0 +1,39 @@
+{
+  "title": "River light dragon mine",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_056/quest_005",
+      "scalepack:chapter_056/quest_009",
+      "scalepack:chapter_056/quest_008"
+    ]
+  },
+  "description": "Tame rune breed village explore farm spell find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 7
+    }
+  ]
+}

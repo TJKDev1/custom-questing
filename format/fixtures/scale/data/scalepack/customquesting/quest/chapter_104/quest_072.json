@@ -1,0 +1,28 @@
+{
+  "title": "Portal machine dragon water",
+  "subtitle": "Light collect storage water dark",
+  "position": [
+    0,
+    12
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 9
+    }
+  ]
+}

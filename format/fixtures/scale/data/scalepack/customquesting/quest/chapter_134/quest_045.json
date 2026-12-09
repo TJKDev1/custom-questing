@@ -1,0 +1,31 @@
+{
+  "title": "Power brew power steam",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_040"
+  ],
+  "description": "Wind a build iron animal animal automate machine bridge. Plant automate enchant of your trade gold collect bridge iron mine explore.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 3
+    }
+  ]
+}

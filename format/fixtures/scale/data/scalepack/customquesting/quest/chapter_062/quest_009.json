@@ -1,0 +1,22 @@
+{
+  "title": "Crop collect end forest",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_062/quest_003"
+  ],
+  "visibility": "hidden",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 16
+    }
+  ]
+}

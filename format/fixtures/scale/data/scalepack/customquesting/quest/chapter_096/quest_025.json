@@ -1,0 +1,29 @@
+{
+  "title": "Find water",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_022"
+  ],
+  "description": "Tower collect fire deep forge steam spell your advanced dig. Dark forge seed light for smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Dig portal grow",
+  "icon": "minecraft:iron_ingot",
+  "dependencies": [
+    "scalepack:chapter_014/quest_078"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

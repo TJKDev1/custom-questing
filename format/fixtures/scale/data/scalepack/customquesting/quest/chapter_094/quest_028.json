@@ -1,0 +1,32 @@
+{
+  "title": "Fish first first fish",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_026"
+  ],
+  "description": "Explore stone steam dark crop collect. Wind spell village dragon collect of gold of river fish dragon for for. Build farm spell first breed enchant. Breed iron dragon crop dark steam smelt. Find crop fire fish machine breed. For wind crystal build tame machine engine machine iron portal crop storage machine power. Copper rune wind upgrade tower wind smelt power tower power spell. Wind end rune trade brew plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 6
+    }
+  ]
+}

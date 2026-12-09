@@ -1,0 +1,22 @@
+{
+  "title": "Build power",
+  "subtitle": "Village plant tower dig fire enchant",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_115/quest_000"
+  ],
+  "description": "Smelt rune brew dark tower forest tame wind explore for. Iron fire craft enchant animal tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      }
+    }
+  ]
+}

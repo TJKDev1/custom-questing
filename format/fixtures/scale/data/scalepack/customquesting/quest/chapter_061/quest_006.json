@@ -1,0 +1,32 @@
+{
+  "title": "Portal dig basic explore",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_061/quest_002"
+  ],
+  "visibility": "locked",
+  "description": "Mine tower of basic power seed bridge with crop ancient plant machine automate. Enchant seed deep trade forge light first enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 10
+    }
+  ]
+}

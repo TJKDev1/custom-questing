@@ -1,0 +1,21 @@
+{
+  "title": "Machine crystal dragon",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_052",
+    "scalepack:chapter_115/quest_016"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 10
+    }
+  ]
+}

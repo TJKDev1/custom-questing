@@ -1,0 +1,33 @@
+{
+  "title": "Nether machine water forest",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_033"
+  ],
+  "description": "Deep storage dragon steam steam deep plant ancient with rune light. Crop end grow mine forge with machine forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

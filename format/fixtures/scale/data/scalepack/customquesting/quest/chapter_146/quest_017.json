@@ -1,0 +1,37 @@
+{
+  "title": "Mine ancient deep",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    10,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_146/quest_014"
+  ],
+  "description": "Tower enchant with crop dig wind first the fish trade. Steam farm find breed basic deep crop steam the copper basic seed. River forest craft light light collect tower. Trade advanced collect collect forge crystal village for end seed of. Grow village seed machine forge ancient forge rune farm crystal. Seed fire brew village explore gold tame basic. Light crystal plant for portal basic the water grow machine enchant iron build nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      }
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

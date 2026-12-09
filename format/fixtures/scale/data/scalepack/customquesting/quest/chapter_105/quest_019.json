@@ -1,0 +1,28 @@
+{
+  "title": "Nether a machine collect",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_105/quest_016"
+  ],
+  "description": "Machine crystal first the animal nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 6
+    }
+  ]
+}

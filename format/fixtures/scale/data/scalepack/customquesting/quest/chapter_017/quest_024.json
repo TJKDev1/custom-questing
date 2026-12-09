@@ -1,0 +1,32 @@
+{
+  "title": "Find nether",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_017/quest_019"
+  ],
+  "description": "Dark enchant dig tame mine of fish crop dark for brew crop tame advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 8
+    }
+  ]
+}

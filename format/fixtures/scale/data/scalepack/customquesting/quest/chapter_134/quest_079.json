@@ -1,0 +1,41 @@
+{
+  "title": "Dark farm automate",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_077"
+  ],
+  "description": "Dark deep tame explore storage ancient craft farm mine advanced bridge a tower ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 11
+    }
+  ],
+  "optional": true
+}

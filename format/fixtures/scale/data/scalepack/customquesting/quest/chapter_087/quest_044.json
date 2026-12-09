@@ -1,0 +1,28 @@
+{
+  "title": "Trade rune the",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    16,
+    6
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      }
+    }
+  ],
+  "optional": true
+}

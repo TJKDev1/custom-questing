@@ -1,0 +1,31 @@
+{
+  "title": "Breed engine advanced plant",
+  "icon": "minecraft:furnace",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_000",
+    "scalepack:chapter_008/quest_005",
+    "scalepack:chapter_008/quest_007"
+  ],
+  "description": "Crystal for plant forest dragon find crystal bridge portal basic forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

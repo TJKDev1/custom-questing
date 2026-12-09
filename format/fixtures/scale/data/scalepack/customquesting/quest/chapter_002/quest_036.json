@@ -1,0 +1,38 @@
+{
+  "title": "Mine crystal",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_031",
+    "scalepack:chapter_002/quest_035"
+  ],
+  "description": "Plant upgrade nether dragon ancient end plant your bridge enchant for tower of for. Forest enchant build light first of for mine seed automate brew spell wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 4
+    }
+  ]
+}

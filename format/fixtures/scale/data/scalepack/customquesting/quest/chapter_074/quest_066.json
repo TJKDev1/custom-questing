@@ -1,0 +1,28 @@
+{
+  "title": "Breed trade find village",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_061"
+  ],
+  "description": "Upgrade smelt fish crystal explore portal steam explore plant steam ancient forest. Plant build collect enchant dig farm grow dragon stone advanced rune automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

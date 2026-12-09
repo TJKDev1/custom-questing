@@ -1,0 +1,47 @@
+{
+  "title": "Upgrade advanced craft basic",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_029/quest_005",
+      "scalepack:chapter_029/quest_000"
+    ]
+  },
+  "visibility": "hidden",
+  "description": "Basic smelt copper iron breed explore wind power iron steam village fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

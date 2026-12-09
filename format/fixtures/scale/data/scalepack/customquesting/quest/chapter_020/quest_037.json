@@ -1,0 +1,39 @@
+{
+  "title": "Forest upgrade light storage",
+  "icon": "minecraft:bread",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_030",
+    "scalepack:chapter_020/quest_034"
+  ],
+  "description": "Grow upgrade forge dragon grow mine with first basic storage steam smelt. Breed your build your engine wind upgrade bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 64
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Forge bridge machine",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_018",
+    "scalepack:chapter_094/quest_047"
+  ],
+  "description": "For deep ancient build crop nether a enchant wind deep gold steam mine. Basic nether enchant crystal grow forest gold engine advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 26
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 10
+    }
+  ]
+}

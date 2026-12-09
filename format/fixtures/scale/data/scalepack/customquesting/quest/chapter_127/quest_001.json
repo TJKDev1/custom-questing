@@ -1,0 +1,21 @@
+{
+  "title": "A your tower",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_127/quest_000"
+  ],
+  "description": "Fire basic fish spell deep village bridge spell with. Advanced steam forge animal stone stone end forest machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 60
+    }
+  ]
+}

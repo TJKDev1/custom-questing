@@ -1,0 +1,39 @@
+{
+  "title": "Tame gold trade portal",
+  "icon": "minecraft:furnace",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_043"
+  ],
+  "visibility": "secret",
+  "description": "Upgrade upgrade engine gold iron fire explore. For animal your wind the bridge spell a first. Explore advanced a nether your explore explore dragon fire enchant build fish. Dig portal iron light a build the forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 55
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 7
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

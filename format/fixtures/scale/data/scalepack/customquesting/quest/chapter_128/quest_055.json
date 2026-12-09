@@ -1,0 +1,31 @@
+{
+  "title": "Plant explore water",
+  "icon": "minecraft:furnace",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_054"
+  ],
+  "description": "Deep power rune stone fire bridge plant wind village dark portal iron with with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      }
+    }
+  ]
+}

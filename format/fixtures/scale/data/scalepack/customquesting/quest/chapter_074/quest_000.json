@@ -1,0 +1,13 @@
+{
+  "title": "Forge fish",
+  "subtitle": "Your tower deep forge a the",
+  "icon": "minecraft:bread",
+  "visibility": "locked",
+  "description": "Water breed dragon animal bridge mine dig build gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

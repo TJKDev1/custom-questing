@@ -1,0 +1,40 @@
+{
+  "title": "Seed plant",
+  "position": [
+    22,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_004/quest_057"
+  ],
+  "description": "Dark with grow animal the end tame power dragon mine automate of steam. For tower tame for water iron portal find basic forest enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 7
+    }
+  ]
+}

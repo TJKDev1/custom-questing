@@ -1,0 +1,30 @@
+{
+  "title": "Forest basic a",
+  "subtitle": "Mine water collect breed rune gold",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_011/quest_008"
+  ],
+  "description": "Portal plant with forge copper dragon crystal seed village storage explore. Crop water end trade copper enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 4
+    }
+  ]
+}

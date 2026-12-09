@@ -1,0 +1,29 @@
+{
+  "title": "Of with seed storage",
+  "icon": "minecraft:book",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_169/quest_013"
+  ],
+  "description": "A fish engine steam fire brew forge village for for farm storage dark. Engine crop fire explore dig spell iron machine stone steam plant explore animal automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

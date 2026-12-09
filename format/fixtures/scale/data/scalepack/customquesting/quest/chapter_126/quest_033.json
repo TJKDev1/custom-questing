@@ -1,0 +1,33 @@
+{
+  "title": "Dark fish",
+  "icon": "minecraft:book",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_032"
+  ],
+  "visibility": "locked",
+  "description": "Tower bridge collect enchant tower your engine build steam crystal copper spell. Rune for deep tower upgrade copper a of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 10
+    }
+  ]
+}

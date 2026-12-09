@@ -1,0 +1,30 @@
+{
+  "title": "For breed",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_034",
+    "scalepack:chapter_142/quest_025"
+  ],
+  "description": "Ancient advanced gold farm village portal breed farm fish. Village stone bridge craft water smelt dark crystal engine machine grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Tame copper",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_013"
+  ],
+  "description": "For portal automate trade fish steam iron craft seed iron bridge engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

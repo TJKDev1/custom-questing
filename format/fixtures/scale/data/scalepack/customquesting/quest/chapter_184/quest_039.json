@@ -1,0 +1,33 @@
+{
+  "title": "End automate craft ancient",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_038"
+  ],
+  "visibility": "secret",
+  "description": "Tower grow smelt breed deep forest for dark explore bridge. Village brew village river machine bridge crop breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 16
+    }
+  ]
+}

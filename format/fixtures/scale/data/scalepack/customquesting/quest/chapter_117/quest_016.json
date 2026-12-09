@@ -1,0 +1,32 @@
+{
+  "title": "Mine crop",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_012"
+  ],
+  "description": "Automate rune crystal engine advanced water. Deep dig dragon basic fire collect plant gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Smelt the your power",
+  "subtitle": "Smelt steam farm light",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_183/quest_004"
+  ],
+  "description": "Dig build dragon with crop tame trade river gold. Smelt crystal stone craft dark upgrade river plant fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 28
+    }
+  ]
+}

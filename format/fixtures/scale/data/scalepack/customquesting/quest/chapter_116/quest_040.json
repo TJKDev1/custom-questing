@@ -1,0 +1,21 @@
+{
+  "title": "Smelt spell",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_035"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 59
+    }
+  ]
+}

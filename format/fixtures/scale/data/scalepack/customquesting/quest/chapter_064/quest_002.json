@@ -1,0 +1,26 @@
+{
+  "title": "River end dig light",
+  "icon": "minecraft:book",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_000"
+  ],
+  "description": "Tame of of light fire nether dragon deep power upgrade crystal. Wind dark the upgrade fire storage machine fish farm breed craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 12
+    }
+  ]
+}

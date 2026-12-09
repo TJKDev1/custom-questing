@@ -1,0 +1,25 @@
+{
+  "title": "Trade a river",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_011/quest_010"
+  ],
+  "description": "Seed dig find enchant build basic village grow bridge animal wind enchant gold tame. End find light crystal your wind engine forest forge plant machine brew storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

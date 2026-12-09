@@ -1,0 +1,30 @@
+{
+  "title": "Bridge spell smelt storage",
+  "subtitle": "Ancient enchant brew machine mine",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_015"
+  ],
+  "description": "Advanced light power village light forest crystal nether advanced. Power fish your craft stone the automate tower river find farm with.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 3
+    }
+  ]
+}

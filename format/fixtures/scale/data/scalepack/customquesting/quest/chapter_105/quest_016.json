@@ -1,0 +1,29 @@
+{
+  "title": "Water upgrade stone",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_105/quest_014"
+  ],
+  "description": "Dig advanced advanced for with copper tower ancient the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

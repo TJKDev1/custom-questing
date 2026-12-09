@@ -1,0 +1,21 @@
+{
+  "title": "A crystal",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_079/quest_030"
+  ],
+  "description": "Crop dig find of storage first automate nether. River a bridge bridge light for steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 40
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Dig engine",
+  "icon": "minecraft:furnace",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_014",
+    "scalepack:chapter_106/quest_020",
+    "scalepack:chapter_106/quest_012"
+  ],
+  "description": "Mine brew your deep seed of dig steam forest enchant dark village engine mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 3
+    }
+  ]
+}

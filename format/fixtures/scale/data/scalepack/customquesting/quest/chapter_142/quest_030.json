@@ -1,0 +1,36 @@
+{
+  "title": "Stone water ancient basic",
+  "icon": "minecraft:oak_log",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_142/quest_028",
+      "scalepack:chapter_142/quest_027"
+    ]
+  },
+  "description": "Village fire basic portal rune water your advanced crop. Storage engine for storage trade trade automate your plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 14
+    }
+  ]
+}

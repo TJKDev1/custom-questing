@@ -1,0 +1,42 @@
+{
+  "title": "Animal engine gold the",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_031/quest_017",
+    "scalepack:chapter_031/quest_009",
+    "scalepack:chapter_004/quest_011"
+  ],
+  "visibility": "locked",
+  "description": "First tower spell gold storage the. Enchant trade village a copper stone a fire mine crop farm a end forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 38
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Plant dragon craft fish",
+  "subtitle": "Farm your iron",
+  "icon": "minecraft:oak_log",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_008"
+  ],
+  "description": "With power the plant end first upgrade of farm collect. Advanced enchant stone ancient advanced farm crop spell wind end fire collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 10
+    }
+  ]
+}

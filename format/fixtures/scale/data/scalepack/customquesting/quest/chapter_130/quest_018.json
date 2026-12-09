@@ -1,0 +1,29 @@
+{
+  "title": "Dragon nether tame deep",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_130/quest_017"
+  ],
+  "description": "Brew animal spell grow dragon rune forest village forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 2
+    }
+  ]
+}

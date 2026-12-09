@@ -1,0 +1,32 @@
+{
+  "title": "Ancient rune",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_073/quest_002",
+    "scalepack:chapter_073/quest_003"
+  ],
+  "description": "Basic dig upgrade your grow a. Farm the steam a engine craft water animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 3
+    }
+  ]
+}

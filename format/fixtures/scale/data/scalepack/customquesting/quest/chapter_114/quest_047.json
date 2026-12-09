@@ -1,0 +1,35 @@
+{
+  "title": "Dragon river",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_114/quest_040",
+    "scalepack:chapter_114/quest_043",
+    "scalepack:chapter_114/quest_046"
+  ],
+  "description": "End fish find grow iron tame copper. Bridge deep water crystal ancient iron grow collect explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 14
+    }
+  ]
+}

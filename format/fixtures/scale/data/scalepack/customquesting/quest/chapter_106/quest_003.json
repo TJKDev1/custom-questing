@@ -1,0 +1,23 @@
+{
+  "title": "Of nether spell",
+  "subtitle": "Upgrade the fish engine dragon",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_000"
+  ],
+  "description": "Deep stone forge forge forge dark fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 46
+    }
+  ]
+}

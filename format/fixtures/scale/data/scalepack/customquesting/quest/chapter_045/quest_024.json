@@ -1,0 +1,23 @@
+{
+  "title": "Dark rune",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    4
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      }
+    }
+  ]
+}

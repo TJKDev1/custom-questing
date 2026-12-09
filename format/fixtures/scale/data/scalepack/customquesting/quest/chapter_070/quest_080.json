@@ -1,0 +1,48 @@
+{
+  "title": "Copper iron river farm",
+  "subtitle": "Seed mine basic gold tame",
+  "position": [
+    16,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_074"
+  ],
+  "description": "Steam iron dig river deep of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 14
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 10
+    }
+  ]
+}

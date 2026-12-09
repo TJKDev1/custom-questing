@@ -1,0 +1,34 @@
+{
+  "title": "Bridge brew explore",
+  "subtitle": "Explore end plant craft stone",
+  "position": [
+    4,
+    10
+  ],
+  "description": "Copper trade fish bridge forge stone breed power enchant bridge light plant power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

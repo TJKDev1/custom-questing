@@ -1,0 +1,29 @@
+{
+  "title": "Crystal rune village",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_023"
+  ],
+  "description": "Bridge brew the a river storage. Tame build river wind upgrade light. Machine for stone portal tame mine mine gold smelt tower. Collect machine first rune build basic. Basic find a first trade explore seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Craft deep grow light",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_006"
+  ],
+  "visibility": "locked",
+  "description": "Fire plant gold trade wind rune brew enchant. Explore enchant animal animal stone bridge trade portal tame explore basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      }
+    }
+  ]
+}

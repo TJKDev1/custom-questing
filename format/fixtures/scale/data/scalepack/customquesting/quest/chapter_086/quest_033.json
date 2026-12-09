@@ -1,0 +1,22 @@
+{
+  "title": "Stone engine tame enchant",
+  "subtitle": "Iron copper forest upgrade tame tame",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_028"
+  ],
+  "description": "Mine basic dark plant breed steam grow automate for tower nether deep bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 19
+    }
+  ]
+}

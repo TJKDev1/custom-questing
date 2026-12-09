@@ -1,0 +1,29 @@
+{
+  "title": "A a",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_173/quest_006"
+  ],
+  "description": "Steam storage seed nether crystal upgrade grow ancient brew forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

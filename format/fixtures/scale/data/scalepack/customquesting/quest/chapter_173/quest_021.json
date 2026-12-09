@@ -1,0 +1,31 @@
+{
+  "title": "Build forge tame",
+  "subtitle": "Explore fire light first spell your",
+  "icon": "minecraft:glass",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_173/quest_020"
+  ],
+  "description": "The dig basic village crop river upgrade dragon farm mine steam storage portal.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

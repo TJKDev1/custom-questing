@@ -1,0 +1,23 @@
+{
+  "title": "The copper",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_189/quest_025",
+    "scalepack:chapter_189/quest_023"
+  ],
+  "description": "Dragon stone portal mine fish crystal. Farm light explore find explore spell automate basic collect storage tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 36
+    }
+  ]
+}

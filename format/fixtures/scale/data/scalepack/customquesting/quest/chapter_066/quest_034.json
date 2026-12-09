@@ -1,0 +1,29 @@
+{
+  "title": "Steam water wind",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_029"
+  ],
+  "description": "Storage engine ancient village upgrade basic fish your wind trade crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

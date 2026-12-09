@@ -1,0 +1,25 @@
+{
+  "title": "Smelt portal engine deep",
+  "icon": "minecraft:book",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_028"
+  ],
+  "description": "Portal smelt spell forest crystal seed iron breed dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Steam enchant explore",
+  "subtitle": "Stone mine brew light dark river",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_031"
+  ],
+  "description": "Power automate gold animal light gold breed dragon stone dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

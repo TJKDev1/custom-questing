@@ -1,0 +1,32 @@
+{
+  "title": "Mine tower plant",
+  "subtitle": "Breed power basic a",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_055",
+    "scalepack:chapter_134/quest_059",
+    "scalepack:chapter_134/quest_060"
+  ],
+  "description": "Storage your basic river steam power fire explore crop craft find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

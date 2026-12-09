@@ -1,0 +1,24 @@
+{
+  "title": "River storage portal of",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_195/quest_007"
+  ],
+  "description": "First tower first smelt tower the storage automate craft. Fire basic smelt a stone farm plant tower tower the plant dig breed dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

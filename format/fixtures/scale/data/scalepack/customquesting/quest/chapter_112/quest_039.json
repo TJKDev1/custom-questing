@@ -1,0 +1,32 @@
+{
+  "title": "Build collect end crop",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_036"
+  ],
+  "description": "Your farm deep dark find seed farm forest rune fish storage find. Plant forge stone fish brew animal first storage fire tame ancient farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 15
+    }
+  ],
+  "optional": true
+}

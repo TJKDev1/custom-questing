@@ -1,0 +1,32 @@
+{
+  "title": "Smelt build",
+  "icon": "minecraft:redstone",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_068",
+    "scalepack:chapter_058/quest_066"
+  ],
+  "visibility": "hidden",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 39
+    }
+  ]
+}

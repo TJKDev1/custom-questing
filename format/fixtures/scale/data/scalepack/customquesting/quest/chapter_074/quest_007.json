@@ -1,0 +1,33 @@
+{
+  "title": "Enchant crop craft of",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_001"
+  ],
+  "description": "Crystal upgrade crystal wind upgrade explore smelt plant first breed dig smelt enchant spell. Stone automate dig dark stone crop first tame brew storage village a trade. Nether advanced steam spell power deep explore. For dragon brew enchant iron forest. Your dragon village deep seed advanced grow. Farm village light power collect breed river brew fire. Basic tame for nether build copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Automate forge",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_027/quest_003",
+      "scalepack:chapter_027/quest_002"
+    ]
+  },
+  "visibility": "locked",
+  "description": "For brew farm crystal first fire first deep power explore bridge dark gold. Gold a dragon water trade ancient engine machine animal breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

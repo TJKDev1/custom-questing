@@ -1,0 +1,33 @@
+{
+  "title": "Fire iron deep",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_049",
+    "scalepack:chapter_168/quest_047",
+    "scalepack:chapter_168/quest_055"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 8
+    }
+  ]
+}

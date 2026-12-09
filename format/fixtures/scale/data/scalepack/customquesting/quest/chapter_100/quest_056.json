@@ -1,0 +1,29 @@
+{
+  "title": "Dark advanced",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_054"
+  ],
+  "description": "River gold smelt nether your deep river tower. Trade storage engine storage advanced spell water water farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

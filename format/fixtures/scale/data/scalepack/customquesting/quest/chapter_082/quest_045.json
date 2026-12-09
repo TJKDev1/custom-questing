@@ -1,0 +1,27 @@
+{
+  "title": "End automate machine machine",
+  "icon": "minecraft:book",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_043"
+  ],
+  "visibility": "locked",
+  "description": "Smelt machine farm gold upgrade find grow iron enchant. Wind first tame dragon village a first craft storage collect brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 30
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

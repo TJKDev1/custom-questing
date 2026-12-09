@@ -1,0 +1,32 @@
+{
+  "title": "Animal engine engine",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_055/quest_010"
+  ],
+  "description": "Advanced steam first forest for first crop light fire plant animal dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 11
+    }
+  ]
+}

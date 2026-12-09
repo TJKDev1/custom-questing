@@ -1,0 +1,36 @@
+{
+  "title": "Find plant",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_040"
+  ],
+  "description": "With brew village fire for the end. Deep grow light rune with craft farm wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 14
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "River rune tame",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_009"
+  ],
+  "description": "Brew the nether animal craft rune seed storage forge mine. Machine mine smelt enchant machine plant fire end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

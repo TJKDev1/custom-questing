@@ -1,0 +1,27 @@
+{
+  "title": "Fish village dragon",
+  "subtitle": "Bridge dark portal",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    6
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

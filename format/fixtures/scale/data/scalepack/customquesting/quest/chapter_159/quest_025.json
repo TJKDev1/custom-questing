@@ -1,0 +1,30 @@
+{
+  "title": "Dragon rune",
+  "subtitle": "Fire crop craft grow",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_159/quest_024"
+  ],
+  "description": "Iron basic copper steam gold the crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

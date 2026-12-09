@@ -1,0 +1,29 @@
+{
+  "title": "Stone river breed",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_087/quest_019"
+  ],
+  "description": "Crop power crop gold seed river dragon grow enchant farm mine. Storage end copper advanced grow engine spell bridge gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

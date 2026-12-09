@@ -1,0 +1,28 @@
+{
+  "title": "Trade gold wind",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_053"
+  ],
+  "description": "With craft steam spell tame basic basic. Fire fish plant collect collect the copper river collect craft with your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

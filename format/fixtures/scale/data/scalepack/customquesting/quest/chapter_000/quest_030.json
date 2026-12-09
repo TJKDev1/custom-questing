@@ -1,0 +1,22 @@
+{
+  "title": "Dragon dig iron upgrade",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_027"
+  ],
+  "description": "Tame forge build find mine village dragon steam dig. Mine craft machine light animal nether advanced village nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 49
+    }
+  ]
+}

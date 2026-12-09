@@ -1,0 +1,26 @@
+{
+  "title": "The collect fish",
+  "subtitle": "Explore dark with light",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_031/quest_010"
+  ],
+  "description": "Iron tower end smelt steam your find find ancient smelt dig fish light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

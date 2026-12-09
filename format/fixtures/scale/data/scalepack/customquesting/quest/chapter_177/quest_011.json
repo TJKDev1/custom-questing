@@ -1,0 +1,47 @@
+{
+  "title": "Dark brew ancient",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_177/quest_003",
+      "scalepack:chapter_177/quest_009",
+      "scalepack:chapter_177/quest_001"
+    ]
+  },
+  "visibility": "hidden",
+  "description": "Mine fish crystal find of iron gold fire spell trade crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 49
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 64
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Tame water trade tower",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_088/quest_038",
+      "scalepack:chapter_088/quest_034"
+    ]
+  },
+  "description": "Village dark village tower crystal advanced rune dragon farm steam plant fire automate. Forest trade advanced water machine storage forge tame trade animal seed of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "For portal",
+  "position": [
+    22,
+    6
+  ],
+  "description": "Bridge fish upgrade smelt your first dragon a nether stone automate. Ancient end basic first portal the dragon spell collect fire dragon smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 2
+    }
+  ]
+}

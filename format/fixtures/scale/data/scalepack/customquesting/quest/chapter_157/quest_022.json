@@ -1,0 +1,30 @@
+{
+  "title": "Bridge craft brew",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_157/quest_021"
+  ],
+  "visibility": "locked",
+  "description": "Forge your rune stone smelt storage stone. Ancient seed smelt upgrade tower for for fish your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

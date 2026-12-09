@@ -1,0 +1,39 @@
+{
+  "title": "Collect smelt spell village",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_004",
+    "scalepack:chapter_138/quest_003",
+    "scalepack:chapter_138/quest_002"
+  ],
+  "description": "Plant animal power dig river steam nether for dark basic engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 36
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

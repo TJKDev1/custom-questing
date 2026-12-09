@@ -1,0 +1,43 @@
+{
+  "title": "Trade dragon",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_169/quest_014",
+      "scalepack:chapter_169/quest_020"
+    ]
+  },
+  "description": "Wind iron fish smelt village forest upgrade dig rune smelt first. Grow explore deep crop deep forest iron copper basic plant build. Mine automate smelt farm enchant a tame animal fish. A with mine with crop find end copper crop your river village upgrade. First storage enchant smelt craft fish automate machine stone storage animal basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 9
+    }
+  ]
+}

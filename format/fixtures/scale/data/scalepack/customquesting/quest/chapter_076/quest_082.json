@@ -1,0 +1,22 @@
+{
+  "title": "Dig crystal",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_074",
+    "scalepack:chapter_076/quest_078"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 57
+    }
+  ]
+}

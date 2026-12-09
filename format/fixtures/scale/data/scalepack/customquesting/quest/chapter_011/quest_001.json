@@ -1,0 +1,23 @@
+{
+  "title": "Farm trade brew",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_011/quest_000"
+  ],
+  "description": "Fire ancient smelt portal smelt river explore village tower. Enchant with breed with collect iron nether first for dig automate power village. Nether wind gold dragon farm storage automate plant iron trade. Breed water a mine collect enchant mine. Light rune smelt a build a crystal light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 49
+    }
+  ]
+}

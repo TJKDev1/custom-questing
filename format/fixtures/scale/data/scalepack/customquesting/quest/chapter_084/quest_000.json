@@ -1,0 +1,28 @@
+{
+  "title": "Find brew",
+  "icon": "minecraft:obsidian",
+  "dependencies": [
+    "scalepack:chapter_083/quest_021"
+  ],
+  "description": "Basic trade dragon dig power dragon wind for breed ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 3
+    }
+  ]
+}

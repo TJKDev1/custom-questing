@@ -1,0 +1,19 @@
+{
+  "title": "Crop dragon",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_156/quest_008"
+  ],
+  "description": "Breed basic engine brew for deep of deep craft grow fire river end basic. A rune farm river brew tame rune fire.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "With iron with dark",
+  "subtitle": "Steam a nether fish",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_071"
+  ],
+  "visibility": "secret",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 4
+    }
+  ]
+}

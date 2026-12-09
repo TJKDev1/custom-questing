@@ -1,0 +1,22 @@
+{
+  "title": "Explore craft enchant light",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_029/quest_023"
+  ],
+  "description": "Spell brew grow explore collect fire advanced steam enchant craft crystal bridge bridge. Find brew a river crystal wind crystal fire enchant plant. Dragon deep craft nether forge trade for iron fire. Smelt dragon dig of river forest dragon tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 55
+    }
+  ]
+}

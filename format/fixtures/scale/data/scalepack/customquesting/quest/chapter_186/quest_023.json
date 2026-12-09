@@ -1,0 +1,34 @@
+{
+  "title": "Rune explore wind",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_017"
+  ],
+  "description": "Forge crop fish dig build build tower enchant iron nether. Of forge seed enchant plant breed automate for the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

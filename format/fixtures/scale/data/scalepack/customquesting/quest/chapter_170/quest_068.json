@@ -1,0 +1,36 @@
+{
+  "title": "Nether farm bridge",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_170/quest_065",
+      "scalepack:chapter_170/quest_058"
+    ]
+  },
+  "description": "The engine basic animal steam animal spell power machine portal with build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

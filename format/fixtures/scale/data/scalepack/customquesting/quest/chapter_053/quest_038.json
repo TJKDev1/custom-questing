@@ -1,0 +1,42 @@
+{
+  "title": "Find forge tame",
+  "subtitle": "Build trade upgrade for",
+  "icon": "minecraft:oak_log",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_053/quest_034"
+  ],
+  "description": "Light automate iron rune crystal farm enchant stone forest engine iron stone steam. Crop deep stone basic your first portal plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 9
+    }
+  ]
+}

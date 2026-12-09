@@ -1,0 +1,32 @@
+{
+  "title": "Deep fish collect farm",
+  "position": [
+    20,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_030/quest_018"
+  ],
+  "description": "Copper craft breed dark deep machine power smelt crystal storage light trade bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 16
+    }
+  ]
+}

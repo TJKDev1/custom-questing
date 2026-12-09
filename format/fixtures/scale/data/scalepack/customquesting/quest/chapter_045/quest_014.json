@@ -1,0 +1,35 @@
+{
+  "title": "Find tame wind",
+  "subtitle": "Village copper machine basic with",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_045/quest_008"
+  ],
+  "description": "Gold dark a water the of nether dig crystal fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

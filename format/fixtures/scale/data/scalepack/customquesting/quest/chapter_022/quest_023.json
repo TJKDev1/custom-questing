@@ -1,0 +1,23 @@
+{
+  "title": "Copper advanced first",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_021",
+    "scalepack:chapter_022/quest_015"
+  ],
+  "description": "Farm tower farm seed dig trade gold crop automate. Smelt spell dark crop forest storage of portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 46
+    }
+  ]
+}

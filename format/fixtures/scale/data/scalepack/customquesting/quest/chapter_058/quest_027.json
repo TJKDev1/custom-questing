@@ -1,0 +1,31 @@
+{
+  "title": "Machine tower explore machine",
+  "subtitle": "Nether nether power power stone find",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_024",
+    "scalepack:chapter_058/quest_022"
+  ],
+  "description": "Iron of grow animal crystal machine crop the rune. Upgrade the animal spell steam deep end plant trade animal trade crop farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

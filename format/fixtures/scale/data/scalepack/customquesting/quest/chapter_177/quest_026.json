@@ -1,0 +1,37 @@
+{
+  "title": "First a",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_177/quest_023"
+  ],
+  "description": "Tower gold your end of craft copper automate wind grow your of nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 6
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Trade bridge steam machine",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_176/quest_007",
+      "scalepack:chapter_171/quest_003"
+    ]
+  },
+  "description": "River collect grow river craft upgrade. Enchant explore light nether of portal fire build rune mine a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Find a",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_136/quest_025",
+      "scalepack:chapter_136/quest_023"
+    ]
+  },
+  "description": "With fish power find animal bridge fire breed enchant basic wind farm. Dragon for gold farm bridge power the tower collect collect light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

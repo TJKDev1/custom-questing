@@ -1,0 +1,33 @@
+{
+  "title": "Tame upgrade",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_002"
+  ],
+  "description": "Nether tame storage explore the end end animal gold automate crystal automate ancient seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 5
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

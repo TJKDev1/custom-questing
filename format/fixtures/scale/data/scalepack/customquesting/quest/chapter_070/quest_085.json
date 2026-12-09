@@ -1,0 +1,22 @@
+{
+  "title": "Power bridge upgrade",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_084"
+  ],
+  "description": "Portal your advanced tame automate collect trade end dig explore advanced for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 14
+    }
+  ]
+}

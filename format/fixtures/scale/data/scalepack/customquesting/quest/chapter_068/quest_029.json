@@ -1,0 +1,37 @@
+{
+  "title": "Gold stone find gold",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    10,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_068/quest_024"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 28
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 7
+    }
+  ]
+}

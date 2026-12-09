@@ -1,0 +1,25 @@
+{
+  "title": "Spell steam plant animal",
+  "subtitle": "Copper first enchant tower",
+  "icon": "minecraft:redstone",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_165/quest_016"
+  ],
+  "visibility": "secret",
+  "description": "Iron automate forge tame dig ancient basic explore dig engine stone dark a portal. Dragon deep a dragon dig upgrade forest advanced fish automate craft automate ancient plant.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 36
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "River grow bridge",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_004",
+    "scalepack:chapter_148/quest_007",
+    "scalepack:chapter_148/quest_000"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 9
+    }
+  ]
+}

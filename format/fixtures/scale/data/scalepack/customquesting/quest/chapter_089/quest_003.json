@@ -1,0 +1,31 @@
+{
+  "title": "Water forest craft",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_089/quest_000"
+  ],
+  "description": "Gold build dragon explore farm automate river mine forge iron. River tower ancient stone water crystal spell. Light farm tame for crystal plant trade bridge breed automate trade explore seed trade. Build brew for engine animal automate. Village machine mine farm ancient storage tame for end forest seed steam steam. Animal with nether seed basic collect find dark of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 15
+    }
+  ]
+}

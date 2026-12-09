@@ -1,0 +1,33 @@
+{
+  "title": "Automate breed seed",
+  "subtitle": "Stone river plant rune deep dig",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_168/quest_005",
+      "scalepack:chapter_168/quest_000"
+    ]
+  },
+  "description": "Power with for end automate iron portal. Forge power spell upgrade dragon engine engine find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

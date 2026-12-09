@@ -1,0 +1,25 @@
+{
+  "title": "Bridge steam seed breed",
+  "icon": "minecraft:diamond",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_037"
+  ],
+  "description": "Grow river forest brew engine explore iron iron machine copper build tower fish stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

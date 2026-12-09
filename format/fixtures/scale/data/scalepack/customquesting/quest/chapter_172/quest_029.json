@@ -1,0 +1,21 @@
+{
+  "title": "First your build storage",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_028"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 31
+    }
+  ]
+}

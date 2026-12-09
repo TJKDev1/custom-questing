@@ -1,0 +1,22 @@
+{
+  "title": "Seed find deep water",
+  "icon": "minecraft:book",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_000"
+  ],
+  "description": "Spell upgrade farm first of fish. Advanced plant river stone of farm iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Of dark water rune",
+  "subtitle": "Wind deep animal crop advanced of",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_025",
+    "scalepack:chapter_140/quest_023"
+  ],
+  "description": "Enchant crop breed gold forge breed. Smelt your tower nether village first for of build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

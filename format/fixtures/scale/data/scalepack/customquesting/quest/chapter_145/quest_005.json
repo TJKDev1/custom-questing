@@ -1,0 +1,31 @@
+{
+  "title": "Basic power explore",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_145/quest_003"
+  ],
+  "description": "Dig first your rune fire the. With for steam dark brew bridge spell iron copper dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      }
+    }
+  ]
+}

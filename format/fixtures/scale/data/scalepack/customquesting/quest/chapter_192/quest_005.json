@@ -1,0 +1,31 @@
+{
+  "title": "Steam for gold",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_004"
+  ],
+  "description": "Nether machine of advanced breed deep power stone seed brew of. Of of automate plant village tame explore craft river mine first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Basic spell",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_026"
+  ],
+  "visibility": "hidden",
+  "description": "Dark rune crop storage rune with advanced fire tower spell. Basic rune first storage stone forge. Breed portal find explore end village. Fire tame breed of power dragon first steam water ancient a grow breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

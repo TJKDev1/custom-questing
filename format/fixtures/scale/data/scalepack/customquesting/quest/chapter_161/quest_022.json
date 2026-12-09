@@ -1,0 +1,37 @@
+{
+  "title": "Steam automate wind",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_161/quest_016"
+  ],
+  "description": "Engine upgrade basic tame collect nether dark crystal ancient dragon fire end first. Crop light trade tower nether ancient power iron crop machine fish the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 42
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 30
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 4
+    }
+  ]
+}

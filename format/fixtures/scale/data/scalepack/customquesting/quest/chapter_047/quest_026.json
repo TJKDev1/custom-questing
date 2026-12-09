@@ -1,0 +1,23 @@
+{
+  "title": "Fire engine find",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_047/quest_025"
+  ],
+  "visibility": "locked",
+  "description": "Storage portal forge with bridge breed engine collect village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 19
+    }
+  ]
+}

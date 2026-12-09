@@ -1,0 +1,34 @@
+{
+  "title": "Tower build smelt grow",
+  "position": [
+    8,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_085/quest_003",
+      "scalepack:chapter_085/quest_000"
+    ]
+  },
+  "description": "With upgrade the grow power the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ],
+  "optional": true
+}

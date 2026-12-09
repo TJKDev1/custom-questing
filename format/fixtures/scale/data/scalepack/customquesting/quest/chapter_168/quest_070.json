@@ -1,0 +1,33 @@
+{
+  "title": "Craft wind",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_066"
+  ],
+  "description": "Power trade your advanced dragon iron explore nether advanced iron tower portal nether brew. First water spell animal a upgrade for your smelt power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

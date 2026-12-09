@@ -1,0 +1,30 @@
+{
+  "title": "Upgrade gold spell first",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_024",
+    "scalepack:chapter_032/quest_026",
+    "scalepack:chapter_032/quest_027"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

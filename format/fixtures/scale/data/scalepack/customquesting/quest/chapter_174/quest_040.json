@@ -1,0 +1,27 @@
+{
+  "title": "A stone tame",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_039"
+  ],
+  "visibility": "locked",
+  "description": "Mine fire first spell machine first forge light craft tower stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 43
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

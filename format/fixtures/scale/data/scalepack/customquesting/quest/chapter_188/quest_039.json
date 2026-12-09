@@ -1,0 +1,36 @@
+{
+  "title": "Forest tower",
+  "subtitle": "Animal light village portal basic plant",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_188/quest_035"
+  ],
+  "visibility": "locked",
+  "description": "River engine breed deep breed brew tower automate nether village deep light. First portal your forge deep of portal deep seed seed water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

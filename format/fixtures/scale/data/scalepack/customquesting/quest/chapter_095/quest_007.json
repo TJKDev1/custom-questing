@@ -1,0 +1,41 @@
+{
+  "title": "Stone tame",
+  "subtitle": "Upgrade craft plant your",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_095/quest_002"
+  ],
+  "description": "Ancient your tame dragon spell steam of dragon automate iron basic. Crystal bridge river crystal stone steam stone farm seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 15
+    }
+  ]
+}

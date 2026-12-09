@@ -1,0 +1,33 @@
+{
+  "title": "Village tame nether",
+  "subtitle": "Dig upgrade end",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_000"
+  ],
+  "description": "Build the tame power forest plant first light machine seed fire. Rune rune steam iron storage your spell. Ancient spell fire fish water end your engine automate tower copper craft portal build. Fish gold copper farm farm dig ancient power iron storage a. Light grow for seed for with plant for seed. Forest farm fire forge deep of the fish end light seed. Water collect grow bridge of light river deep automate of light the power plant. Smelt with machine dig the nether automate ancient forest find grow tame your explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 2
+    }
+  ]
+}

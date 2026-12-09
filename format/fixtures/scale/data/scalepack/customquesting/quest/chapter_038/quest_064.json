@@ -1,0 +1,42 @@
+{
+  "title": "Rune stone engine fish",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_058"
+  ],
+  "visibility": "secret",
+  "description": "Stone spell ancient portal fire with copper grow village explore seed trade bridge first. Ancient automate enchant crystal farm seed water tower portal crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 56
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

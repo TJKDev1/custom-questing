@@ -1,0 +1,37 @@
+{
+  "title": "Plant portal mine rune",
+  "subtitle": "Power brew forge rune gold",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_097/quest_033"
+  ],
+  "description": "Portal spell plant nether explore explore collect machine. Of ancient for crystal smelt trade fish plant. Rune stone seed steam copper with trade engine plant. Deep first trade forest dark nether fish bridge explore a portal grow the enchant. Gold bridge stone spell crystal mine tame water stone light nether. Light storage a grow first with stone copper dark upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 5
+    }
+  ]
+}

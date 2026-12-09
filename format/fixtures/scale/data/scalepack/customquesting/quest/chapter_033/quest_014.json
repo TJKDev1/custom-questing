@@ -1,0 +1,25 @@
+{
+  "title": "Tower a",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_009",
+    "scalepack:chapter_033/quest_008",
+    "scalepack:chapter_033/quest_004"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

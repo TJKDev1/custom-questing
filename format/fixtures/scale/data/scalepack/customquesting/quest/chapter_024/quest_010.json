@@ -1,0 +1,33 @@
+{
+  "title": "Explore dark",
+  "icon": "minecraft:book",
+  "position": [
+    20,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_024/quest_008"
+  ],
+  "description": "Nether crystal of copper end engine brew grow portal fish fire for gold brew. For forge power advanced plant of forest grow grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 15
+    }
+  ]
+}

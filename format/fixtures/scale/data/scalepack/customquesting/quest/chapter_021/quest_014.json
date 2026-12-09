@@ -1,0 +1,29 @@
+{
+  "title": "Nether nether end light",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_021/quest_010"
+  ],
+  "description": "Farm engine spell storage dig forge basic basic a gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

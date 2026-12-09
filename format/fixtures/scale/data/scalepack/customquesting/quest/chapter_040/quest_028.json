@@ -1,0 +1,48 @@
+{
+  "title": "Rune village spell grow",
+  "position": [
+    8,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_040/quest_023"
+  ],
+  "description": "Steam copper first enchant collect for. Brew wind dragon nether water seed of ancient smelt automate build automate build animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 15
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Ancient farm",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_039/quest_010"
+  ],
+  "description": "Crystal gold farm bridge your upgrade crystal wind bridge end enchant engine. Tame collect deep forest steam spell farm dig machine deep water dig enchant power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

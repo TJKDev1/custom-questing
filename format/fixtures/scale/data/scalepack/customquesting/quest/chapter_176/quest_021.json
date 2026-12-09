@@ -1,0 +1,37 @@
+{
+  "title": "Light fish",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_176/quest_018",
+      "scalepack:chapter_176/quest_016"
+    ]
+  },
+  "visibility": "locked",
+  "description": "Steam light dark explore dig dark build crop collect forest end collect storage. A find farm end mine upgrade grow fish iron engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 9
+    }
+  ]
+}

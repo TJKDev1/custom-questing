@@ -1,0 +1,26 @@
+{
+  "title": "Crystal dragon storage water",
+  "icon": "minecraft:bread",
+  "position": [
+    10,
+    0
+  ],
+  "description": "Forest engine advanced animal advanced advanced smelt water gold your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

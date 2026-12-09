@@ -1,0 +1,21 @@
+{
+  "title": "Brew tower grow engine",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_007"
+  ],
+  "description": "Tower wind fire wind upgrade storage of tower bridge. River bridge find village iron stone tower nether mine power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 52
+    }
+  ]
+}

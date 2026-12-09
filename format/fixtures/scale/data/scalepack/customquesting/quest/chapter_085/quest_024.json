@@ -1,0 +1,28 @@
+{
+  "title": "Iron basic upgrade",
+  "position": [
+    0,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_085/quest_019"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

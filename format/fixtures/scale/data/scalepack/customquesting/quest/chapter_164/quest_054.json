@@ -1,0 +1,29 @@
+{
+  "title": "Forge smelt spell ancient",
+  "icon": "minecraft:oak_log",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_048"
+  ],
+  "description": "Forest portal river stone of forest village plant forge fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

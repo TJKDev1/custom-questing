@@ -1,0 +1,39 @@
+{
+  "title": "Breed basic portal",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_079/quest_029"
+  ],
+  "description": "Farm automate tower trade village iron copper plant. Upgrade stone bridge rune mine nether plant mine ancient first copper light. Iron advanced first your craft smelt the trade ancient enchant forge deep. Nether tame iron tame iron forge breed build forest. Fire find stone the first village breed wind with. A portal mine water mine enchant dig rune light nether craft find plant enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      }
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Steam steam plant animal",
+  "position": [
+    14,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_051/quest_027"
+  ],
+  "description": "Fish breed find advanced with forest explore a upgrade gold. Of plant brew mine deep plant tower upgrade portal portal mine. Find fish ancient basic spell storage basic crystal first end. Iron rune collect stone enchant craft explore build stone iron ancient your advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 7
+    }
+  ]
+}

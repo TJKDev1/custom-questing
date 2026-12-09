@@ -1,0 +1,28 @@
+{
+  "title": "Of forest find",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_189/quest_000"
+  ],
+  "description": "Brew engine iron smelt village steam wind explore plant first build automate deep with. Wind trade portal of basic deep breed iron copper gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

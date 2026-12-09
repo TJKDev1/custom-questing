@@ -1,0 +1,31 @@
+{
+  "title": "Wind copper end",
+  "subtitle": "Breed smelt grow power",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_146/quest_041",
+    "scalepack:chapter_146/quest_042",
+    "scalepack:chapter_126/quest_045"
+  ],
+  "description": "The dragon engine deep enchant trade grow water.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Engine find mine crop",
+  "icon": "minecraft:blaze_rod",
+  "dependencies": [
+    "scalepack:chapter_056/quest_074"
+  ],
+  "description": "Dig wind deep forge iron forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

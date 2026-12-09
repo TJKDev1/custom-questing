@@ -1,0 +1,30 @@
+{
+  "title": "Brew tame crop",
+  "subtitle": "With dragon dig light first",
+  "icon": "minecraft:redstone",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_090/quest_003",
+    "scalepack:chapter_090/quest_001"
+  ],
+  "visibility": "hidden",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 11
+    }
+  ]
+}

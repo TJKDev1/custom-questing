@@ -1,0 +1,29 @@
+{
+  "title": "First ancient",
+  "icon": "minecraft:furnace",
+  "dependencies": [
+    "scalepack:chapter_005/quest_017"
+  ],
+  "visibility": "locked",
+  "description": "Basic upgrade storage the power explore village crystal dark river explore automate river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 3
+    }
+  ]
+}

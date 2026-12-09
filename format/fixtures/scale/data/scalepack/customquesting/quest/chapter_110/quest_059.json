@@ -1,0 +1,44 @@
+{
+  "title": "Gold forest",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_110/quest_056"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 31
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      }
+    }
+  ]
+}

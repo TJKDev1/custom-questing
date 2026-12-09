@@ -1,0 +1,37 @@
+{
+  "title": "Collect enchant",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_095/quest_033",
+      "scalepack:chapter_095/quest_040",
+      "scalepack:chapter_095/quest_032"
+    ]
+  },
+  "description": "Steam dark brew plant for end gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 6
+    }
+  ],
+  "optional": true
+}

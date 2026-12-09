@@ -1,0 +1,42 @@
+{
+  "title": "Wind dragon dark",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_006",
+    "scalepack:chapter_160/quest_001"
+  ],
+  "visibility": "hidden",
+  "description": "Water gold deep animal gold deep brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "For deep plant river",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_017"
+  ],
+  "description": "Explore mine first explore trade your. Engine brew steam dragon dark crystal steam collect steam steam. Nether with with steam stone seed of fire gold gold. Village basic stone fire breed end river enchant gold seed the enchant crystal storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 14
+    }
+  ]
+}

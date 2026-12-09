@@ -1,0 +1,26 @@
+{
+  "title": "Advanced explore mine farm",
+  "subtitle": "Iron crop a bridge",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_001"
+  ],
+  "description": "Trade spell power stone tower bridge build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

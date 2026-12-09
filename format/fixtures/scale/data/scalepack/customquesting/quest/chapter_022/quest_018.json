@@ -1,0 +1,30 @@
+{
+  "title": "Rune dig build",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_014"
+  ],
+  "description": "A river of automate forest ancient advanced brew farm craft. Ancient crop forest power smelt find craft copper deep explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 40
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 10
+    }
+  ]
+}

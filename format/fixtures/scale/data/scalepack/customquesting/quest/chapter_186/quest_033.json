@@ -1,0 +1,38 @@
+{
+  "title": "End dig craft",
+  "subtitle": "For deep crop",
+  "icon": "minecraft:redstone",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_027"
+  ],
+  "description": "Explore machine steam dig gold power tower bridge iron a. Advanced fire explore grow advanced animal your iron find bridge gold end fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 12
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

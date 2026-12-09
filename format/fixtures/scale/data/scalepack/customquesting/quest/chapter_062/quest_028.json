@@ -1,0 +1,28 @@
+{
+  "title": "Stone crop",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    4
+  ],
+  "description": "Gold machine mine plant deep forest power explore. Explore automate trade craft river upgrade forest mine machine basic advanced portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      }
+    }
+  ]
+}

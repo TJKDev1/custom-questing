@@ -1,0 +1,33 @@
+{
+  "title": "Dragon fire",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_067/quest_001"
+  ],
+  "description": "Fish find fire portal fish brew mine spell nether deep steam water crop storage. Collect crop iron with craft your deep.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 16
+    }
+  ]
+}

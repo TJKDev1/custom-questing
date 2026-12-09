@@ -1,0 +1,28 @@
+{
+  "title": "Forest the",
+  "subtitle": "Trade breed ancient mine deep craft",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_156/quest_000"
+  ],
+  "description": "Dragon stone deep mine of dragon. Ancient nether animal dragon first find farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 2
+    }
+  ]
+}

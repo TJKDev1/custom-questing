@@ -1,0 +1,25 @@
+{
+  "title": "Basic village nether gold",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_055"
+  ],
+  "description": "Machine water smelt portal collect plant find crop dragon bridge crop find nether seed. Automate breed dig dark farm first engine engine wind first deep basic trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 42
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

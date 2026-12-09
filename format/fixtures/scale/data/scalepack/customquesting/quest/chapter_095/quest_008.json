@@ -1,0 +1,31 @@
+{
+  "title": "Tame water seed brew",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_095/quest_003"
+  ],
+  "description": "Power build brew smelt automate a automate farm fish explore fire. Tower bridge enchant a build dark farm build your forge stone bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      }
+    }
+  ]
+}

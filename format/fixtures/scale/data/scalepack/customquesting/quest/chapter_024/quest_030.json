@@ -1,0 +1,28 @@
+{
+  "title": "Grow farm rune steam",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_029"
+  ],
+  "visibility": "locked",
+  "description": "Light deep iron brew machine explore nether iron build light explore tower. Enchant light tower with gold water power storage dark brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 14
+    }
+  ]
+}

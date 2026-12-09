@@ -1,0 +1,24 @@
+{
+  "title": "Grow automate",
+  "subtitle": "Automate with deep dragon light trade",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_037",
+    "scalepack:chapter_000/quest_038"
+  ],
+  "description": "Gold enchant upgrade seed river dig craft spell dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 63
+    }
+  ]
+}

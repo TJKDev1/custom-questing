@@ -1,0 +1,40 @@
+{
+  "title": "Steam machine power",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_000"
+  ],
+  "description": "Tower tame gold trade farm forge of enchant. The engine portal fire build wind dig enchant. Crystal steam smelt dig rune for iron grow seed deep explore breed. River end copper crop stone upgrade gold fire farm village of. Copper deep basic crystal first grow iron mine copper plant forest a with with. River for dragon nether engine steam of for seed explore first. For dark of steam river steam ancient for mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 45
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 8
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

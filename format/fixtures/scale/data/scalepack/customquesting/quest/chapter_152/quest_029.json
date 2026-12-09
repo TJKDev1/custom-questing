@@ -1,0 +1,35 @@
+{
+  "title": "Dragon iron breed your",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_023"
+  ],
+  "description": "Nether smelt seed the plant spell bridge smelt bridge the automate storage iron. Spell crop ancient engine fire tower deep trade rune your ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      }
+    }
+  ]
+}

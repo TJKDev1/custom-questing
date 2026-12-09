@@ -1,0 +1,33 @@
+{
+  "title": "A for iron river",
+  "icon": "minecraft:glass",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_019"
+  ],
+  "visibility": "hidden",
+  "description": "Tame dragon steam river brew craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 6
+    }
+  ]
+}

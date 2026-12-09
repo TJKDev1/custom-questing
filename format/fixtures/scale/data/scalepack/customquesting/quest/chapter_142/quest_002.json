@@ -1,0 +1,25 @@
+{
+  "title": "Fish dig river grow",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_142/quest_001",
+      "scalepack:chapter_142/quest_000"
+    ]
+  },
+  "description": "Enchant with of advanced machine forest plant plant tame river machine ancient collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 43
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Dragon crystal collect a",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_017"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 19
+    }
+  ]
+}

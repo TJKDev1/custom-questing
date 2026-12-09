@@ -1,0 +1,23 @@
+{
+  "title": "Seed with machine build",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    8,
+    10
+  ],
+  "description": "Power plant farm basic farm find trade forge engine upgrade. Deep the with tame build a fish find nether dark forest rune engine forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 58
+    }
+  ]
+}

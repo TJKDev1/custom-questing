@@ -1,0 +1,29 @@
+{
+  "title": "Crystal breed storage fish",
+  "icon": "minecraft:diamond",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_028"
+  ],
+  "description": "Wind build river fire storage forest nether a dig animal. Village water crystal animal seed your a ancient power explore seed craft craft light. Deep iron a river dig plant advanced. Farm first ancient your village wind gold portal wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Plant spell crop",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_005"
+  ],
+  "description": "End explore with fish forest farm crystal engine with forge dark. Fish collect build seed nether tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 59
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

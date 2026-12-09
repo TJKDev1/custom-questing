@@ -1,0 +1,32 @@
+{
+  "title": "Your fire advanced dig",
+  "subtitle": "Basic a collect rune breed",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_039/quest_019"
+  ],
+  "description": "Copper with machine tower a first rune enchant gold explore steam. Wind trade the craft your your crystal tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 3
+    }
+  ]
+}

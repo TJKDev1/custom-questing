@@ -1,0 +1,30 @@
+{
+  "title": "Storage trade upgrade tower",
+  "subtitle": "Of seed enchant",
+  "icon": "minecraft:book",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_002"
+  ],
+  "description": "Automate basic farm automate smelt explore crystal for river your a deep. Automate the explore nether plant portal trade machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

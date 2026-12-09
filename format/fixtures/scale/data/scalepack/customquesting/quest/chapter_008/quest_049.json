@@ -1,0 +1,36 @@
+{
+  "title": "Farm rune upgrade",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_008/quest_046",
+      "scalepack:chapter_008/quest_042",
+      "scalepack:chapter_008/quest_043"
+    ]
+  },
+  "description": "End power for advanced smelt animal farm brew fire a collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Animal dig grow crystal",
+  "subtitle": "Trade wind upgrade",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_001",
+    "scalepack:chapter_110/quest_000",
+    "scalepack:chapter_110/quest_002"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

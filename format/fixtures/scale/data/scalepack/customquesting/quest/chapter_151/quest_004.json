@@ -1,0 +1,25 @@
+{
+  "title": "Of gold dark enchant",
+  "icon": "minecraft:furnace",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_151/quest_002"
+  ],
+  "description": "Bridge dig end river portal plant forge of plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

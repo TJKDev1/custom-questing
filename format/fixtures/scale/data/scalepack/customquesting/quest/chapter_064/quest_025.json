@@ -1,0 +1,32 @@
+{
+  "title": "Forge automate portal",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_064/quest_021",
+      "scalepack:chapter_064/quest_019"
+    ]
+  },
+  "description": "Find deep river portal tame of brew smelt stone crystal. Build steam farm tame iron power seed storage light wind your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 6
+    }
+  ]
+}

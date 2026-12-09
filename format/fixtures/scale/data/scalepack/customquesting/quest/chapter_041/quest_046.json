@@ -1,0 +1,27 @@
+{
+  "title": "Brew engine with trade",
+  "position": [
+    20,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_041/quest_044"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 16
+    }
+  ]
+}

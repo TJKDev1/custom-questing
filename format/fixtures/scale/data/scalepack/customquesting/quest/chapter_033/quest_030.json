@@ -1,0 +1,22 @@
+{
+  "title": "Dig tame",
+  "icon": "minecraft:oak_log",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_027"
+  ],
+  "description": "Gold breed nether dragon portal portal breed water forest nether of wind build dragon. Iron first stone dark fish dig fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 26
+    }
+  ]
+}

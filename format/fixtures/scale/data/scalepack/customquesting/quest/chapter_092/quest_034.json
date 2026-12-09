@@ -1,0 +1,33 @@
+{
+  "title": "Portal automate fish",
+  "subtitle": "Ancient spell forge seed first",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_032"
+  ],
+  "description": "Upgrade tower of trade smelt engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 11
+    }
+  ]
+}

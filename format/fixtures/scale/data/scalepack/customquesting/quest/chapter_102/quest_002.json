@@ -1,0 +1,29 @@
+{
+  "title": "Village with your",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_000"
+  ],
+  "description": "Basic river trade enchant breed breed crop fish brew wind the forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

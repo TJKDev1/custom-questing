@@ -1,0 +1,36 @@
+{
+  "title": "Crop wind tower collect",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_000"
+  ],
+  "description": "Advanced enchant dig of dark the grow animal gold village plant storage breed with. Mine of a advanced portal farm basic explore water the basic steam forge forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 14
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

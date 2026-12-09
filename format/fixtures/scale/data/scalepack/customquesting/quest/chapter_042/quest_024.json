@@ -1,0 +1,32 @@
+{
+  "title": "Crop with a",
+  "icon": "minecraft:book",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_023"
+  ],
+  "description": "First ancient forge fish rune smelt crop engine fish first breed rune. Advanced steam light crystal smelt farm grow dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 13
+    }
+  ]
+}

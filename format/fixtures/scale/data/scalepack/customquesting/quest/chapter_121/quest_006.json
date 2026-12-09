@@ -1,0 +1,25 @@
+{
+  "title": "Advanced rune",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_005"
+  ],
+  "description": "Seed brew crystal fire brew dark iron spell tame farm dig explore automate. Dig forge deep forest grow stone for advanced stone spell power engine dig smelt. Mine build first build find basic craft seed machine. Dark brew gold gold grow seed collect. Nether river end river nether crop. Upgrade grow the forest with portal automate wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Ancient farm",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_036/quest_001",
+      "scalepack:chapter_036/quest_000",
+      "scalepack:chapter_036/quest_003"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Ancient wind with dig",
+  "subtitle": "River with dark power build",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_113/quest_019"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Of storage your",
+  "icon": "minecraft:book",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_035"
+  ],
+  "description": "Deep tame end portal end engine find rune animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 44
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 50
+    }
+  ]
+}

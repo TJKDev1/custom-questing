@@ -1,0 +1,22 @@
+{
+  "title": "Deep breed trade",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_047"
+  ],
+  "description": "Ancient stone upgrade first bridge enchant engine breed ancient crystal fire trade. Bridge the machine trade river stone explore upgrade iron river seed grow copper explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 4
+    }
+  ]
+}

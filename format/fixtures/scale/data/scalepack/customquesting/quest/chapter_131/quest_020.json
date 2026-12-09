@@ -1,0 +1,35 @@
+{
+  "title": "Grow seed collect",
+  "position": [
+    16,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_131/quest_018"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 14
+    }
+  ]
+}

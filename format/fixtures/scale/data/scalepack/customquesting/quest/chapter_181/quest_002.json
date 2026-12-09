@@ -1,0 +1,36 @@
+{
+  "title": "Basic water mine",
+  "icon": "minecraft:wheat",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_181/quest_001"
+  ],
+  "description": "Crop mine explore water plant tower deep fish storage your forge. A copper portal wind explore village gold dragon fire your forest find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 55
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 5
+    }
+  ]
+}

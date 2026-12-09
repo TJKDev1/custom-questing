@@ -1,0 +1,41 @@
+{
+  "title": "Seed plant",
+  "subtitle": "Power mine mine breed grow",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_147/quest_019"
+  ],
+  "description": "Grow fish spell forge fish plant for gold. Your light with copper plant gold collect explore gold wind breed build. Gold bridge of bridge of deep. Water tower brew a wind plant bridge basic dig with storage forest bridge wind. Dig automate village plant craft explore enchant village river first dark. Upgrade rune spell farm river animal tame smelt animal the river. Engine wind spell mine machine find forge with enchant engine steam end. Storage brew of basic dig animal basic crystal crop stone tower with build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 60
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 11
+    }
+  ]
+}

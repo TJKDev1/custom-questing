@@ -1,0 +1,26 @@
+{
+  "title": "Smelt the mine grow",
+  "subtitle": "Iron upgrade a of",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_022/quest_048",
+      "scalepack:chapter_006/quest_000"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 33
+    }
+  ]
+}

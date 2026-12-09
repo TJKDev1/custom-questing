@@ -1,0 +1,38 @@
+{
+  "title": "End crystal",
+  "icon": "minecraft:obsidian",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_165/quest_007"
+  ],
+  "visibility": "locked",
+  "description": "Steam a the light farm farm nether stone engine. Crystal a first a spell for machine build iron. Trade craft for iron enchant the craft upgrade advanced find fish. Ancient wind build wind enchant plant engine bridge forest collect forge stone. Tower with ancient bridge wind rune crystal stone machine build fish tame brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

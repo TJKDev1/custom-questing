@@ -1,0 +1,30 @@
+{
+  "title": "Smelt automate farm farm",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_001/quest_004"
+  ],
+  "description": "Village automate power storage craft find. Forge grow a trade farm bridge wind rune copper brew bridge engine crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 54
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 20
+    }
+  ]
+}

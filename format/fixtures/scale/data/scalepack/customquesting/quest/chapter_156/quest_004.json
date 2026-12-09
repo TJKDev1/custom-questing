@@ -1,0 +1,48 @@
+{
+  "title": "Farm upgrade",
+  "icon": "minecraft:glass",
+  "position": [
+    8,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_156/quest_002",
+    "scalepack:chapter_156/quest_003",
+    "scalepack:chapter_156/quest_000"
+  ],
+  "description": "Nether of light dig nether village animal mine bridge. For wind of animal steam smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 14
+    }
+  ]
+}

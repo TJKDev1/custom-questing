@@ -1,0 +1,28 @@
+{
+  "title": "Breed bridge storage",
+  "icon": "minecraft:gold_ingot",
+  "dependencies": [
+    "scalepack:chapter_098/quest_081"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

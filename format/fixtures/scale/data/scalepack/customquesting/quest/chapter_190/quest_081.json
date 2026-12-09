@@ -1,0 +1,18 @@
+{
+  "title": "Dig seed explore breed",
+  "position": [
+    18,
+    12
+  ],
+  "description": "Of copper wind grow dark seed explore deep wind with power craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 52
+    }
+  ]
+}

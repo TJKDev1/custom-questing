@@ -1,0 +1,30 @@
+{
+  "title": "Steam rune deep",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_004",
+    "scalepack:chapter_166/quest_002"
+  ],
+  "description": "The copper find river crystal explore tame breed advanced first forest seed explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

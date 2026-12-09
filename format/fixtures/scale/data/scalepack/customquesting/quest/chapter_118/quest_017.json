@@ -1,0 +1,31 @@
+{
+  "title": "Fish stone machine",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_014"
+  ],
+  "description": "Bridge collect advanced wind tower crop trade portal dig mine. Forge dark farm breed basic of find fire dark collect rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 11
+    }
+  ]
+}

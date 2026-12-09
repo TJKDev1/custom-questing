@@ -1,0 +1,30 @@
+{
+  "title": "Fire build river for",
+  "subtitle": "River steam plant animal steam",
+  "icon": "minecraft:wheat",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_039"
+  ],
+  "description": "Machine dark light steam dragon craft crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

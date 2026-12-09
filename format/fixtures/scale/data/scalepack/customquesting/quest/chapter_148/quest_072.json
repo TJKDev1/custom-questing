@@ -1,0 +1,38 @@
+{
+  "title": "Forge forest",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_062",
+    "scalepack:chapter_148/quest_070"
+  ],
+  "description": "Mine craft dragon crop fire bridge a village water fire engine automate water. Water iron machine build spell spell dragon. Village deep seed dark trade river farm your dark. Dragon smelt basic automate animal iron a dig smelt your tower iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 60
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

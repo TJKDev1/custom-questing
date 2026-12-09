@@ -1,0 +1,32 @@
+{
+  "title": "Find light steam",
+  "icon": "minecraft:oak_log",
+  "position": [
+    20,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_073",
+    "scalepack:chapter_026/quest_078"
+  ],
+  "visibility": "locked",
+  "description": "Village copper find fire smelt gold craft river first basic smelt fire village. Village plant of build your animal basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 3
+    }
+  ]
+}

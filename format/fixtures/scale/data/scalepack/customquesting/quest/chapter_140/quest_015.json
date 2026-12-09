@@ -1,0 +1,38 @@
+{
+  "title": "Light plant",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_007",
+    "scalepack:chapter_140/quest_011",
+    "scalepack:chapter_140/quest_005"
+  ],
+  "description": "Fish brew animal farm light dragon with animal with automate of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

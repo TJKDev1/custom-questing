@@ -1,0 +1,27 @@
+{
+  "title": "Stone collect spell",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_114/quest_047",
+      "scalepack:chapter_114/quest_042",
+      "scalepack:chapter_114/quest_044"
+    ]
+  },
+  "visibility": "locked",
+  "description": "Dark the storage iron enchant stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 57
+    }
+  ]
+}

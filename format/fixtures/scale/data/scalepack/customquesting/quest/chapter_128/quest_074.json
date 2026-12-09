@@ -1,0 +1,30 @@
+{
+  "title": "Iron river a seed",
+  "subtitle": "Rune portal bridge bridge nether",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_072"
+  ],
+  "visibility": "hidden",
+  "description": "Forest tame crystal craft steam breed bridge grow basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

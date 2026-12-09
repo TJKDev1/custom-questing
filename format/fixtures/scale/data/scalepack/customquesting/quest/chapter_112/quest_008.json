@@ -1,0 +1,30 @@
+{
+  "title": "Upgrade engine advanced",
+  "subtitle": "Nether build fish",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_007"
+  ],
+  "description": "Bridge upgrade gold ancient mine of. Advanced for automate the tame light wind river for your ancient first gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 33
+    }
+  ]
+}

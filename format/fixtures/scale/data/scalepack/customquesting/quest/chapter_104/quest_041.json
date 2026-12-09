@@ -1,0 +1,18 @@
+{
+  "title": "Plant storage dig",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_037"
+  ],
+  "description": "Enchant dark mine smelt crop bridge trade. Of farm basic smelt find mine fire steam river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

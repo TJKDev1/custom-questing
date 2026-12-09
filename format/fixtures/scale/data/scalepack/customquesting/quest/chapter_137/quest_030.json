@@ -1,0 +1,29 @@
+{
+  "title": "Dark crop",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_025"
+  ],
+  "description": "Of stone stone fire forest dig deep for rune spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

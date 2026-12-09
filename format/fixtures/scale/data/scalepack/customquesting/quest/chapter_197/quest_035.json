@@ -1,0 +1,33 @@
+{
+  "title": "Collect spell breed water",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_197/quest_031"
+  ],
+  "description": "Your advanced gold copper seed trade crop gold fish of first with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 4
+    }
+  ]
+}

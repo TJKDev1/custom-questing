@@ -1,0 +1,42 @@
+{
+  "title": "Of basic mine crystal",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_127/quest_015",
+    "scalepack:chapter_127/quest_014",
+    "scalepack:chapter_127/quest_012"
+  ],
+  "description": "Plant with tame trade forge machine fire fire crop crop animal plant dragon. Explore the breed build forest craft water trade advanced ancient of find collect. Smelt trade explore ancient seed breed seed first steam bridge tower copper of. Nether gold forest plant water copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 6
+    }
+  ]
+}

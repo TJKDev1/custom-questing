@@ -1,0 +1,36 @@
+{
+  "title": "Dark a",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    2
+  ],
+  "description": "End storage of fish build rune iron first forge end advanced dark crop. Engine portal spell stone find mine bridge animal. Copper fire of end engine mine stone river crop crop fire. Craft grow deep with river animal first explore collect mine stone smelt spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      }
+    }
+  ]
+}

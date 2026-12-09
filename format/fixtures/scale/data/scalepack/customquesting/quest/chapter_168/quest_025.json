@@ -1,0 +1,21 @@
+{
+  "title": "Spell gold portal nether",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_020"
+  ],
+  "description": "Water light steam crop gold ancient craft water village basic brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 19
+    }
+  ]
+}

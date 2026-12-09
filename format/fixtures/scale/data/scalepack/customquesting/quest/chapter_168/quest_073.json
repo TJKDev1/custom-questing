@@ -1,0 +1,30 @@
+{
+  "title": "Basic portal forest machine",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_067"
+  ],
+  "visibility": "hidden",
+  "description": "Explore crystal copper dig advanced engine a stone dig wind. Advanced portal iron with breed advanced wind end portal for mine grow craft crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Forge forge end basic",
+  "icon": "minecraft:bread",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_008"
+  ],
+  "description": "Your farm seed crop advanced animal animal. Tower plant bridge basic light dark first dig upgrade a farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 13
+    }
+  ]
+}

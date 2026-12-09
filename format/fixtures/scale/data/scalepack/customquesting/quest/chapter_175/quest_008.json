@@ -1,0 +1,40 @@
+{
+  "title": "Of power",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_175/quest_007"
+  ],
+  "description": "Find crystal grow dragon stone plant enchant tame power dark upgrade. Village build dark dragon fish fire find fire dig. Forest power explore stone forge enchant trade first dig iron dragon grow iron. Dark stone end spell stone nether ancient seed brew village. Basic dragon crop crystal build fish find mine ancient rune portal first. Gold iron crystal rune of fish forest plant advanced end the farm village. Advanced the first forest crop the stone of your with nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 21
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 13
+    }
+  ]
+}

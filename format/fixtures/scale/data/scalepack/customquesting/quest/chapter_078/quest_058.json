@@ -1,0 +1,28 @@
+{
+  "title": "Breed of",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_052"
+  ],
+  "description": "Mine trade nether fire light stone plant build storage power fire tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

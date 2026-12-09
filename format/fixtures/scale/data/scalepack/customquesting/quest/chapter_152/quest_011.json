@@ -1,0 +1,29 @@
+{
+  "title": "Grow of automate fire",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_009"
+  ],
+  "visibility": "locked",
+  "description": "Crop end grow of rune farm spell end advanced storage smelt upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

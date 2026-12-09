@@ -1,0 +1,32 @@
+{
+  "title": "Upgrade dragon explore engine",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_040"
+  ],
+  "description": "Portal steam crop dragon collect fish trade. Explore spell basic tame fire storage your upgrade dark animal end craft tower craft. Basic tower grow wind crop farm explore engine find spell stone. Copper crop fire fire enchant spell mine iron. Dig engine collect crop grow first nether your copper. Breed crop upgrade explore upgrade portal. Seed farm river of collect the stone storage forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 15
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Brew crop ancient find",
+  "icon": "minecraft:cobblestone",
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_082/quest_077"
+  ],
+  "description": "Craft copper brew grow rune for village grow portal a fire storage plant engine. Crop first fire engine water light collect your craft seed spell gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

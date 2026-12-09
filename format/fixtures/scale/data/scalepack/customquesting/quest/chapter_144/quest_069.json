@@ -1,0 +1,32 @@
+{
+  "title": "Crop crop",
+  "subtitle": "Automate ancient gold forest",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_065"
+  ],
+  "description": "Ancient tame collect enchant your seed bridge copper plant. Rune enchant collect of breed dragon rune grow gold light enchant nether nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 2
+    }
+  ]
+}

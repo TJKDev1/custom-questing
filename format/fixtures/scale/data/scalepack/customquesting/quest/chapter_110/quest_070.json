@@ -1,0 +1,31 @@
+{
+  "title": "Crystal trade stone first",
+  "subtitle": "Iron smelt the basic",
+  "icon": "minecraft:book",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_066",
+    "scalepack:chapter_109/quest_006"
+  ],
+  "description": "Grow forge deep find spell end nether power stone power advanced find spell. With advanced smelt forest upgrade crystal advanced river tame. With of tower end fire plant crystal forge. Nether craft fish grow a upgrade village spell brew crystal upgrade craft machine for. Plant spell river forest for end river end. Basic find gold tower build collect nether craft tame a village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

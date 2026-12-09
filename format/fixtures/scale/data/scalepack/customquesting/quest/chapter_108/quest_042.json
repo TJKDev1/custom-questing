@@ -1,0 +1,21 @@
+{
+  "title": "Dragon trade stone crystal",
+  "position": [
+    12,
+    6
+  ],
+  "description": "Smelt water upgrade your steam animal end water with automate dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

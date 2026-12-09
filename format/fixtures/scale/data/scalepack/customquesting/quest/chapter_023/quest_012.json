@@ -1,0 +1,32 @@
+{
+  "title": "The dark",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_023/quest_008"
+  ],
+  "description": "Power water automate tame explore tower enchant rune village steam machine smelt basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 10
+    }
+  ]
+}

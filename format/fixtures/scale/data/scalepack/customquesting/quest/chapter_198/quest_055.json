@@ -1,0 +1,42 @@
+{
+  "title": "Advanced collect river copper",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_198/quest_048",
+    "scalepack:chapter_198/quest_049"
+  ],
+  "visibility": "hidden",
+  "description": "Engine bridge ancient fire forest basic machine breed nether nether power gold dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 27
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 10
+    }
+  ]
+}

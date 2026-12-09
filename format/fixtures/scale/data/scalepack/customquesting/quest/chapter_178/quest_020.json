@@ -1,0 +1,37 @@
+{
+  "title": "Iron portal for nether",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_015"
+  ],
+  "description": "Advanced power smelt brew power water village dragon wind stone farm of. Engine plant craft the iron your village stone bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 39
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

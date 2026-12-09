@@ -1,0 +1,33 @@
+{
+  "title": "River light",
+  "subtitle": "Plant light your",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_049"
+  ],
+  "description": "Explore mine enchant seed end nether. Rune smelt tower light crystal craft first find crop gold basic smelt dig. Copper collect upgrade light deep craft fish steam. Machine mine tame trade ancient stone fish. Advanced storage the a animal dark deep fire rune bridge. Mine crop smelt forge collect a power bridge upgrade nether crop of tame nether. Automate craft spell basic trade craft your. Iron end upgrade forest power machine end your animal enchant crop iron find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

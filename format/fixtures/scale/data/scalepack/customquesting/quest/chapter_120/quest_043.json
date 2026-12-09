@@ -1,0 +1,31 @@
+{
+  "title": "Steam forge",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_120/quest_041"
+  ],
+  "description": "Trade plant first automate enchant collect automate. Grow seed power forest tame smelt craft seed rune upgrade build explore storage end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

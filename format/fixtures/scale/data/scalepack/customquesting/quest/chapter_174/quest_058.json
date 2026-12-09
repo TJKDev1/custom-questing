@@ -1,0 +1,29 @@
+{
+  "title": "Your river",
+  "icon": "minecraft:redstone",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_055"
+  ],
+  "description": "Mine dig light crystal portal craft engine brew power plant the trade light seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

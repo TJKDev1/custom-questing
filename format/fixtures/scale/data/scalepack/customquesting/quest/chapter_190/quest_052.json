@@ -1,0 +1,34 @@
+{
+  "title": "Portal fish grow tower",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_051"
+  ],
+  "description": "Advanced spell find fish seed dark. Automate wind end spell craft ancient advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

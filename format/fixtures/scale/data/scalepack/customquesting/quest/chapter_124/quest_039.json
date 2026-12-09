@@ -1,0 +1,25 @@
+{
+  "title": "Crop gold",
+  "subtitle": "Grow automate portal machine grow",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_036"
+  ],
+  "description": "Deep automate gold a power village. Engine ancient fire enchant stone copper tower iron basic river dark nether forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

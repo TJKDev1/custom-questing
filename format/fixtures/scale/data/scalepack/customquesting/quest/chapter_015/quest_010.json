@@ -1,0 +1,18 @@
+{
+  "title": "Your river for",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_015/quest_005"
+  ],
+  "description": "Forge storage collect craft enchant machine dragon portal water a dark upgrade. Forge tower bridge portal farm village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

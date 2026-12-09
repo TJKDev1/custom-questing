@@ -1,0 +1,30 @@
+{
+  "title": "Dragon advanced river",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_070"
+  ],
+  "description": "Build wind copper nether rune forest crystal breed river light your animal craft deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 62
+    }
+  ]
+}

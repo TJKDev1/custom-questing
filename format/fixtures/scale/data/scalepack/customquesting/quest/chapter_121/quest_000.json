@@ -1,0 +1,28 @@
+{
+  "title": "Crystal village portal craft",
+  "icon": "minecraft:iron_ingot",
+  "dependencies": [
+    "scalepack:chapter_120/quest_050"
+  ],
+  "description": "Mine dragon gold dark a storage dragon collect machine dragon dig deep automate. Brew machine trade machine fish with breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 5
+    }
+  ]
+}

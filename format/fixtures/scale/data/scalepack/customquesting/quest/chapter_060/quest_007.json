@@ -1,0 +1,29 @@
+{
+  "title": "Brew ancient of dark",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_005"
+  ],
+  "description": "Seed advanced spell river forest a light seed grow dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

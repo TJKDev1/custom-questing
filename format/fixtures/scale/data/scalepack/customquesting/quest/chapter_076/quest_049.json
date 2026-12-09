@@ -1,0 +1,27 @@
+{
+  "title": "Rune power dragon",
+  "icon": "minecraft:obsidian",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_043"
+  ],
+  "visibility": "hidden",
+  "description": "Crystal explore steam enchant portal explore spell breed nether brew animal dark dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 17
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Automate first grow automate",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_125/quest_030"
+  ],
+  "visibility": "locked",
+  "description": "Basic brew power the light trade mine dragon breed power first ancient steam grow. Dig spell plant engine for trade crystal seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

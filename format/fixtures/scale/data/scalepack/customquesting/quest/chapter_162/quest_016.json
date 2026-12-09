@@ -1,0 +1,23 @@
+{
+  "title": "Crop build smelt river",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_012"
+  ],
+  "description": "Farm for portal iron stone dark storage. Deep tower wind collect crop ancient machine. Mine machine stone ancient steam end deep crystal dark copper gold engine with. Farm wind mine craft trade stone fish build mine the storage craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 16
+    }
+  ],
+  "optional": true
+}

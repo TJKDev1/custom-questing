@@ -1,0 +1,33 @@
+{
+  "title": "For wind dragon",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_034"
+  ],
+  "visibility": "locked",
+  "description": "Machine tower trade engine bridge fire trade dark fire tower copper end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 13
+    }
+  ]
+}

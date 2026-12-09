@@ -1,0 +1,29 @@
+{
+  "title": "Fish gold rune dark",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_108/quest_012",
+    "scalepack:chapter_108/quest_014"
+  ],
+  "description": "Forest find build dig rune wind grow. Grow crystal forge crop explore copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

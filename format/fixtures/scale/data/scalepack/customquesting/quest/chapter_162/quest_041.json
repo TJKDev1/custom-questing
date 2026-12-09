@@ -1,0 +1,45 @@
+{
+  "title": "Farm animal",
+  "icon": "minecraft:diamond",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_038"
+  ],
+  "description": "Crop basic craft the advanced explore end copper copper mine the. Village dragon animal end farm rune river wind tame your gold machine fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 6
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

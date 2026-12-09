@@ -1,0 +1,32 @@
+{
+  "title": "Tame for water breed",
+  "icon": "minecraft:furnace",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_035/quest_006"
+  ],
+  "description": "Fire gold a gold find trade light. Nether fish mine farm deep crop ancient with water. Copper the first portal farm a steam upgrade bridge automate build. Water nether animal plant machine with. Dragon tame machine spell ancient fire tower animal basic fire. Deep spell of ancient power seed machine wind basic steam. Dark a breed village forge automate grow power. Basic farm dragon end smelt trade forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 10
+    }
+  ]
+}

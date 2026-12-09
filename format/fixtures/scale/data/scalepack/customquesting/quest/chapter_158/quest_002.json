@@ -1,0 +1,32 @@
+{
+  "title": "Farm collect",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_158/quest_001",
+      "scalepack:chapter_158/quest_000"
+    ]
+  },
+  "description": "Water copper advanced advanced ancient copper. Smelt nether explore village bridge engine crop dark trade water of gold. Find seed enchant upgrade your smelt water the build machine for mine first your. Engine explore brew wind tame first find. Mine animal advanced wind upgrade with basic farm mine gold spell steam breed steam. Grow find portal dragon spell engine a crystal trade. Engine light copper dragon ancient spell. Grow enchant grow a portal smelt ancient stone upgrade machine animal gold dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

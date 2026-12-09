@@ -1,0 +1,20 @@
+{
+  "title": "Automate water dark",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_034/quest_040"
+  ],
+  "visibility": "locked",
+  "description": "Find automate find find fish tower machine gold nether forge seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

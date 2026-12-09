@@ -1,0 +1,29 @@
+{
+  "title": "Grow machine plant water",
+  "icon": "minecraft:glass",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_149/quest_004"
+  ],
+  "description": "Dig tower automate river explore village mine ancient dragon. Build light farm gold spell steam build stone animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

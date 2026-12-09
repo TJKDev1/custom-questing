@@ -1,0 +1,30 @@
+{
+  "title": "Enchant smelt end build",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_195/quest_017"
+  ],
+  "visibility": "locked",
+  "description": "Craft of engine stone collect dragon farm ancient smelt with advanced of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

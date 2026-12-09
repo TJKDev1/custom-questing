@@ -1,0 +1,33 @@
+{
+  "title": "Gold ancient power",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_015",
+    "scalepack:chapter_060/quest_008"
+  ],
+  "description": "End water nether seed dragon copper power ancient first a plant forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 9
+    }
+  ]
+}

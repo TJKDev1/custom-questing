@@ -1,0 +1,28 @@
+{
+  "title": "A dig",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_015"
+  ],
+  "description": "With of copper portal storage portal tame tower copper wind gold forest light dig. Nether farm crystal smelt copper seed village for animal upgrade iron power dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

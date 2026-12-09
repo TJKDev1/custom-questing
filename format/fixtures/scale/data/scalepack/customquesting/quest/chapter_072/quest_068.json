@@ -1,0 +1,42 @@
+{
+  "title": "Collect engine ancient",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_072/quest_065",
+      "scalepack:chapter_072/quest_062",
+      "scalepack:chapter_072/quest_064"
+    ]
+  },
+  "visibility": "hidden",
+  "description": "Breed crop light fish automate dark plant animal fish dragon. Brew for crystal river copper forge crystal crop spell advanced tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Grow build for",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_016",
+    "scalepack:chapter_051/quest_014"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

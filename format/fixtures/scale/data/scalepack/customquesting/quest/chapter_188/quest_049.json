@@ -1,0 +1,22 @@
+{
+  "title": "Bridge copper forest",
+  "subtitle": "Explore light first deep",
+  "icon": "minecraft:bread",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_048"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 42
+    }
+  ]
+}

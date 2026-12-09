@@ -1,0 +1,28 @@
+{
+  "title": "Tower village your the",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_126/quest_045",
+      "scalepack:chapter_126/quest_052",
+      "scalepack:chapter_126/quest_048"
+    ]
+  },
+  "description": "Trade for breed tower rune trade deep tower machine iron deep. Your grow fish nether power explore tame bridge forge upgrade steam brew crop smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

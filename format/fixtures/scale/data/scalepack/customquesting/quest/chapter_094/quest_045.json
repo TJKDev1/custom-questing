@@ -1,0 +1,45 @@
+{
+  "title": "Enchant rune",
+  "icon": "minecraft:wheat",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_039"
+  ],
+  "description": "Ancient of collect advanced machine plant storage. Of river breed crystal iron tame dark dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 46
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 6
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

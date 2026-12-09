@@ -1,0 +1,43 @@
+{
+  "title": "Dark a",
+  "subtitle": "Your animal animal",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_141/quest_018",
+    "scalepack:chapter_141/quest_009",
+    "scalepack:chapter_141/quest_012"
+  ],
+  "description": "Gold craft craft forge ancient forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 12
+    }
+  ]
+}

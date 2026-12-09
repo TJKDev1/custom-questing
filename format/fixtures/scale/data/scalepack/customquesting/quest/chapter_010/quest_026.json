@@ -1,0 +1,22 @@
+{
+  "title": "Grow craft",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_020",
+    "scalepack:chapter_010/quest_019"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 36
+    }
+  ]
+}

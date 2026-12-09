@@ -1,0 +1,32 @@
+{
+  "title": "Mine village fish",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_000"
+  ],
+  "description": "Storage animal a rune dark brew automate copper brew portal end. Stone crop farm with trade fire engine ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 13
+    }
+  ]
+}

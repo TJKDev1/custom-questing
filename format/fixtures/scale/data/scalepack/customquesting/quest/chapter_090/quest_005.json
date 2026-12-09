@@ -1,0 +1,29 @@
+{
+  "title": "Light build village light",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_090/quest_004"
+  ],
+  "description": "Iron gold brew advanced copper plant enchant crop power dig first collect forest. Machine wind seed storage brew tower automate first ancient trade rune. Rune explore tame storage build of engine smelt deep explore. Build crop copper of steam build deep explore dark. Steam end a storage forest spell spell forge find river spell ancient. Dragon build brew first fire dragon. With a farm dragon water steam.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

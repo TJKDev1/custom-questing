@@ -1,0 +1,52 @@
+{
+  "title": "Iron trade",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_042/quest_002",
+      "scalepack:chapter_042/quest_006",
+      "scalepack:chapter_042/quest_005"
+    ]
+  },
+  "description": "Copper iron village find iron copper forest brew iron tame dragon fire trade advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 57
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 9
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 11
+    }
+  ]
+}

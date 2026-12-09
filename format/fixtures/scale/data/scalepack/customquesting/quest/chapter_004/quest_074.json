@@ -1,0 +1,21 @@
+{
+  "title": "Plant of your",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_071"
+  ],
+  "description": "Fire smelt basic animal your farm gold for village. For stone dragon grow tame deep rune smelt deep rune farm dig wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 63
+    }
+  ]
+}

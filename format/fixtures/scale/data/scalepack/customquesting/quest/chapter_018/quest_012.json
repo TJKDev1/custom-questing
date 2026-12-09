@@ -1,0 +1,26 @@
+{
+  "title": "Tower your bridge mine",
+  "icon": "minecraft:book",
+  "position": [
+    0,
+    2
+  ],
+  "description": "Collect dig collect light smelt fire with end crystal crystal with farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

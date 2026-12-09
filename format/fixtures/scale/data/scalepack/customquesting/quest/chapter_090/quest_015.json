@@ -1,0 +1,38 @@
+{
+  "title": "Water the of a",
+  "icon": "minecraft:bread",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_090/quest_008",
+    "scalepack:chapter_090/quest_005",
+    "scalepack:chapter_090/quest_009"
+  ],
+  "description": "Dragon nether forge dig deep for crop. Machine basic upgrade village with basic fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 63
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Water engine tame water",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_000"
+  ],
+  "description": "Ancient crystal bridge light tower crystal mine. The automate machine engine breed collect brew find enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Build fire brew upgrade",
+  "icon": "minecraft:glass",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_006"
+  ],
+  "description": "Bridge ancient spell upgrade your dig. End light iron a build breed basic animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 2
+    }
+  ]
+}

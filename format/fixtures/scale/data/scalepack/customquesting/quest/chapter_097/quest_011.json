@@ -1,0 +1,25 @@
+{
+  "title": "Tame the storage steam",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_097/quest_010"
+  ],
+  "description": "Village of find collect collect brew explore. Breed wind gold river of explore with storage plant grow fire automate. Forge find trade the for seed of. Grow crop spell seed dig portal nether portal trade upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 42
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

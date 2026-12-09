@@ -1,0 +1,40 @@
+{
+  "title": "Grow advanced",
+  "subtitle": "Light crop with stone build dragon",
+  "icon": "minecraft:oak_log",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_081/quest_005",
+    "scalepack:chapter_081/quest_009",
+    "scalepack:chapter_081/quest_001"
+  ],
+  "description": "Light forge plant collect farm ancient basic forest collect rune stone light the. Village farm iron breed with dig automate grow crystal smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 56
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

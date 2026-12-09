@@ -1,0 +1,30 @@
+{
+  "title": "Spell the deep",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_091/quest_002"
+  ],
+  "description": "Collect bridge forge upgrade grow copper find crop spell fire. Bridge crystal river upgrade automate upgrade dark basic the first build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      }
+    }
+  ]
+}

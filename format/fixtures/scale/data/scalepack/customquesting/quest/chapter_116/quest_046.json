@@ -1,0 +1,38 @@
+{
+  "title": "Plant forest copper craft",
+  "icon": "minecraft:redstone",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_036",
+    "scalepack:chapter_116/quest_040",
+    "scalepack:chapter_116/quest_037"
+  ],
+  "description": "Advanced crop brew forge farm dragon fire explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

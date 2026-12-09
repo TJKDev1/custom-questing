@@ -1,0 +1,30 @@
+{
+  "title": "Light iron village",
+  "icon": "minecraft:furnace",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_012",
+    "scalepack:chapter_066/quest_013"
+  ],
+  "description": "For fire with gold farm dragon tower iron river ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "A basic",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_005"
+  ],
+  "description": "Portal forest dig dig breed find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 22
+    }
+  ]
+}

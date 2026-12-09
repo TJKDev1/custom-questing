@@ -1,0 +1,23 @@
+{
+  "title": "With your rune",
+  "position": [
+    2,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_004/quest_048",
+    "scalepack:chapter_004/quest_045"
+  ],
+  "description": "Enchant breed spell seed river ancient stone brew machine light mine portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 18
+    }
+  ]
+}

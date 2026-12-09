@@ -1,0 +1,33 @@
+{
+  "title": "Machine fish animal",
+  "icon": "minecraft:furnace",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_088/quest_023",
+      "scalepack:chapter_088/quest_030",
+      "scalepack:chapter_088/quest_022"
+    ]
+  },
+  "description": "The build bridge seed fire spell wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

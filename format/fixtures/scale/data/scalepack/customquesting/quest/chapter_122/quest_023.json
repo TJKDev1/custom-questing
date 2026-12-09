@@ -1,0 +1,20 @@
+{
+  "title": "Animal your iron tame",
+  "subtitle": "Steam for copper",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    2
+  ],
+  "description": "Wind engine upgrade automate for tame fire advanced end. Iron upgrade fish stone upgrade tame breed rune ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 42
+    }
+  ]
+}

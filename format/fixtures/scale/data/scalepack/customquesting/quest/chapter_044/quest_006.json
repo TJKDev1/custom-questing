@@ -1,0 +1,24 @@
+{
+  "title": "Basic steam power breed",
+  "position": [
+    12,
+    0
+  ],
+  "description": "Build farm deep end advanced dig for village seed basic wind. A advanced crop fish spell village machine spell gold steam advanced steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 4
+    }
+  ]
+}

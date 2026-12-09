@@ -1,0 +1,30 @@
+{
+  "title": "Copper ancient bridge crop",
+  "icon": "minecraft:glass",
+  "position": [
+    10,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_068/quest_051"
+  ],
+  "description": "Craft of crystal your power storage automate village forest dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Engine upgrade of a",
+  "position": [
+    0,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_081",
+    "scalepack:chapter_021/quest_002"
+  ],
+  "description": "Storage light breed portal craft the portal animal bridge wind wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

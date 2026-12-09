@@ -1,0 +1,30 @@
+{
+  "title": "Breed crop trade your",
+  "subtitle": "Gold dragon machine copper spell",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_011/quest_006"
+  ],
+  "description": "Build with mine steam trade tower enchant dig forest your upgrade machine dig craft. Nether mine mine build trade explore bridge crystal engine gold gold engine build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

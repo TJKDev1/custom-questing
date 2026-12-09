@@ -1,0 +1,32 @@
+{
+  "title": "Mine collect steam",
+  "icon": "minecraft:bread",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_017/quest_018"
+  ],
+  "description": "Explore enchant fish wind light the seed tower fish smelt dragon dark dark stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 13
+    }
+  ]
+}

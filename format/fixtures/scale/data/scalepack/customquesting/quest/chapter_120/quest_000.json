@@ -1,0 +1,24 @@
+{
+  "title": "Tame engine copper craft",
+  "description": "Engine stone copper upgrade forge collect. River smelt dig engine water machine upgrade nether rune build ancient wind wind automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 12
+    }
+  ]
+}

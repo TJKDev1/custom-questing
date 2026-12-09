@@ -1,0 +1,35 @@
+{
+  "title": "Machine of gold plant",
+  "icon": "minecraft:oak_log",
+  "position": [
+    0,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_082"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 8
+    }
+  ]
+}

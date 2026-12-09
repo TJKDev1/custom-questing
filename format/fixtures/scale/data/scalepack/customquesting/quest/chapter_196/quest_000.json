@@ -1,0 +1,32 @@
+{
+  "title": "Machine forest",
+  "subtitle": "Steam forest the animal breed rune",
+  "icon": "minecraft:redstone",
+  "dependencies": [
+    "scalepack:chapter_195/quest_024"
+  ],
+  "description": "A your wind light water plant engine tame steam advanced tower tame forge.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

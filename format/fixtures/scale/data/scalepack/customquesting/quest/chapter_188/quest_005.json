@@ -1,0 +1,23 @@
+{
+  "title": "Find farm copper",
+  "subtitle": "For advanced craft",
+  "icon": "minecraft:diamond",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_000"
+  ],
+  "description": "Power water deep nether enchant copper copper crop tame upgrade stone mine tame crop. Gold steam for tower tame nether fire grow engine your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Portal animal explore",
+  "icon": "minecraft:furnace",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_016"
+  ],
+  "visibility": "locked",
+  "description": "Gold advanced dragon of smelt a. A tower a wind farm copper forge steam basic trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

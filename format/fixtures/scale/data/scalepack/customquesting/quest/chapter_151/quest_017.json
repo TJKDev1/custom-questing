@@ -1,0 +1,32 @@
+{
+  "title": "Gold automate brew with",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_151/quest_011"
+  ],
+  "description": "Basic nether animal explore fire automate. Water breed tower crop water power dragon crop steam breed upgrade automate steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 3
+    }
+  ]
+}

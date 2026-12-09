@@ -1,0 +1,29 @@
+{
+  "title": "Breed brew",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_017"
+  ],
+  "description": "Explore enchant grow dig brew plant fish steam fish. Fire trade forge rune smelt first crystal brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

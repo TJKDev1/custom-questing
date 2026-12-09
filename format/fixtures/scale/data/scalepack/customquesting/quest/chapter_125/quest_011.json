@@ -1,0 +1,21 @@
+{
+  "title": "Your seed find",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_125/quest_005"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 7
+    }
+  ]
+}

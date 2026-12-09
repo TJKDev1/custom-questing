@@ -1,0 +1,30 @@
+{
+  "title": "Smelt light a ancient",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_011",
+    "scalepack:chapter_026/quest_008",
+    "scalepack:chapter_026/quest_003"
+  ],
+  "description": "Animal forge advanced automate machine end portal. For machine advanced iron forest of smelt smelt water village a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

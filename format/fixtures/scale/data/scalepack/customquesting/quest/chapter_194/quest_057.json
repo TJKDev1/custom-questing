@@ -1,0 +1,34 @@
+{
+  "title": "Explore forest first iron",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_055",
+    "scalepack:chapter_194/quest_056"
+  ],
+  "description": "Deep forge machine farm iron craft spell gold basic animal iron build collect forest.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 13
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Mine river",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_047/quest_011",
+    "scalepack:chapter_047/quest_007",
+    "scalepack:chapter_047/quest_010"
+  ],
+  "description": "Gold animal rune water engine rune of iron crystal plant build bridge explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "With tame",
+  "subtitle": "Nether build explore",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_086/quest_035",
+    "scalepack:chapter_028/quest_002"
+  ],
+  "description": "Build ancient craft craft fish engine ancient engine a build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 14
+    }
+  ]
+}

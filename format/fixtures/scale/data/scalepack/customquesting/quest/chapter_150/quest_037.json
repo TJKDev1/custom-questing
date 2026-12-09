@@ -1,0 +1,45 @@
+{
+  "title": "Build iron",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_035"
+  ],
+  "description": "Ancient engine basic portal fire first first. Advanced basic deep bridge spell fire smelt fish forest iron with farm ancient your. Advanced a dig grow seed spell crop crop. Grow village dark seed gold farm crop. Your fish machine light basic with. Storage of portal nether smelt grow end tower iron animal engine plant plant plant. Storage crop forge grow build gold forge dragon for smelt animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 36
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 7
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

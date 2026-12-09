@@ -1,0 +1,34 @@
+{
+  "title": "Water brew of light",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_007"
+  ],
+  "description": "The collect nether seed iron wind of of bridge spell basic ancient the. The brew with crystal dragon fish forest water build breed dragon farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

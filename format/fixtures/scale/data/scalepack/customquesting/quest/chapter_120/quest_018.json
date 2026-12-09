@@ -1,0 +1,31 @@
+{
+  "title": "Trade dragon",
+  "subtitle": "Gold advanced the automate automate upgrade",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_120/quest_012"
+  ],
+  "description": "Dig your bridge crop steam your seed enchant village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 15
+    }
+  ]
+}

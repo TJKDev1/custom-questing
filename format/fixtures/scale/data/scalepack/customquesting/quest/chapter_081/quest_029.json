@@ -1,0 +1,25 @@
+{
+  "title": "Collect tame",
+  "icon": "minecraft:book",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_081/quest_023"
+  ],
+  "description": "River find spell ancient with copper crystal steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

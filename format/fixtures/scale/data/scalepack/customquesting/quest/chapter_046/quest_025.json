@@ -1,0 +1,24 @@
+{
+  "title": "Nether explore",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_022",
+    "scalepack:chapter_046/quest_018",
+    "scalepack:chapter_046/quest_017"
+  ],
+  "description": "A power storage dark tame farm ancient iron dragon stone build with. Iron mine plant collect of fire forge mine.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 34
+    }
+  ]
+}

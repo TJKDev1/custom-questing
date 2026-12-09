@@ -1,0 +1,29 @@
+{
+  "title": "Fire portal basic",
+  "icon": "minecraft:bread",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_040/quest_018"
+  ],
+  "description": "Animal ancient trade dig find explore gold find automate gold crop. Spell dark farm first storage forest. Gold seed village your storage forest tame light. Wind your fire breed portal craft dark find tower. Smelt forest portal upgrade of automate of the stone power collect. Build dark farm copper tame enchant first animal engine. Collect advanced collect tame of craft fire wind grow enchant dig power forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

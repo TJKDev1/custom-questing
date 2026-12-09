@@ -1,0 +1,28 @@
+{
+  "title": "Nether portal forest tower",
+  "icon": "minecraft:gold_ingot",
+  "dependencies": [
+    "scalepack:chapter_088/quest_054"
+  ],
+  "description": "Water engine with rune first plant. Ancient steam stone the water bridge storage river enchant crop brew automate explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 6
+    }
+  ]
+}

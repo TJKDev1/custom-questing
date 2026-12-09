@@ -1,0 +1,28 @@
+{
+  "title": "For tower",
+  "icon": "minecraft:wheat",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_101/quest_009"
+  ],
+  "description": "Rune gold mine find grow iron spell brew farm a dig dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 12
+    }
+  ]
+}

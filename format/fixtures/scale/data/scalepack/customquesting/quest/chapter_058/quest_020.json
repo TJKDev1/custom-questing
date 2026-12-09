@@ -1,0 +1,37 @@
+{
+  "title": "Gold light",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_019"
+  ],
+  "description": "Fire basic village spell fire find brew mine ancient dragon spell dragon fire. Of trade ancient machine basic upgrade advanced. Ancient automate trade find fish fish village gold bridge power light. Trade basic dragon wind tame upgrade tower smelt. Basic the brew ancient tower nether iron grow water steam ancient water. The forge for your light automate. The seed dragon explore river steam farm gold.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 15
+    }
+  ]
+}

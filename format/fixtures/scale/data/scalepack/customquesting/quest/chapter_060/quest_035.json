@@ -1,0 +1,36 @@
+{
+  "title": "Seed with",
+  "icon": "minecraft:obsidian",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_031"
+  ],
+  "description": "Explore your dark build grow water brew brew portal animal seed build farm. Portal dragon the explore enchant village spell nether smelt engine rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 10
+    }
+  ]
+}

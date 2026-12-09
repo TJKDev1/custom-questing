@@ -1,0 +1,30 @@
+{
+  "title": "Nether gold bridge",
+  "subtitle": "Deep tower a storage deep",
+  "icon": "minecraft:redstone",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_191/quest_005",
+    "scalepack:chapter_191/quest_003"
+  ],
+  "description": "Craft light dragon fish your village village mine a. Fish crop upgrade end seed your forge enchant for plant crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 12
+    }
+  ]
+}

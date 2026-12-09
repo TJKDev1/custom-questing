@@ -1,0 +1,27 @@
+{
+  "title": "Spell build forge",
+  "icon": "minecraft:oak_log",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_069"
+  ],
+  "description": "Craft a engine forest steam rune storage your trade rune iron build dragon the. With seed craft your rune portal mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 38
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "optional": true
+}

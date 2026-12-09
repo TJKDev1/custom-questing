@@ -1,0 +1,32 @@
+{
+  "title": "Steam trade animal bridge",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_132/quest_042",
+      "scalepack:chapter_097/quest_000"
+    ]
+  },
+  "description": "Iron fire seed ancient steam gold steam grow of fish iron of deep river. Tower smelt nether trade for wind basic crystal brew craft storage with power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Tower light forest advanced",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_025",
+    "scalepack:chapter_184/quest_018"
+  ],
+  "description": "Tower fish village light enchant tame with find stone. Wind water build mine tower tower farm rune water iron gold. Storage explore ancient wind nether storage dragon ancient copper crop dragon. Forge dark smelt grow advanced gold explore animal. Stone dark stone seed portal first dragon seed. Machine fire craft river wind portal find a fire crop of engine tower. Plant a seed deep machine steam the advanced stone river. Plant bridge fish basic dragon upgrade river enchant dark build with mine fire advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 30
+    }
+  ]
+}

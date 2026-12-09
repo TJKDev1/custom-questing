@@ -1,0 +1,22 @@
+{
+  "title": "Gold ancient",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_089/quest_002"
+  ],
+  "description": "Forest spell grow iron dragon power portal farm grow end light mine bridge. Explore plant end fire craft upgrade crystal the stone end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 35
+    }
+  ]
+}

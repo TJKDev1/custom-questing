@@ -1,0 +1,33 @@
+{
+  "title": "Engine for",
+  "subtitle": "Forge dig a",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_157/quest_012"
+  ],
+  "description": "The engine crop grow farm storage deep steam find power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 2
+    }
+  ]
+}

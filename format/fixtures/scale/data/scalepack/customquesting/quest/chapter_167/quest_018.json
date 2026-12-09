@@ -1,0 +1,38 @@
+{
+  "title": "Portal crop trade",
+  "icon": "minecraft:book",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_015"
+  ],
+  "visibility": "hidden",
+  "description": "Find dig deep the plant breed copper crop farm of. Explore trade machine iron portal enchant advanced portal village ancient seed the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 33
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

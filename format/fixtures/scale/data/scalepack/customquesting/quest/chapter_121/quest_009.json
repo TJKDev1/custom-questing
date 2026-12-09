@@ -1,0 +1,35 @@
+{
+  "title": "Dragon upgrade stone dragon",
+  "icon": "minecraft:redstone",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_006"
+  ],
+  "visibility": "hidden",
+  "description": "Ancient rune river spell of spell nether end dig advanced. Farm with engine forge gold trade enchant nether for steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 3
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

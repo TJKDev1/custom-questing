@@ -1,0 +1,18 @@
+{
+  "title": "Machine deep farm forge",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_070"
+  ],
+  "description": "Dark crop farm grow iron portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

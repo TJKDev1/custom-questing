@@ -1,0 +1,41 @@
+{
+  "title": "Bridge water farm trade",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_017/quest_002",
+    "scalepack:chapter_017/quest_000"
+  ],
+  "description": "Bridge automate end iron first craft grow explore ancient. For animal with bridge find animal portal river storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 4
+    }
+  ]
+}

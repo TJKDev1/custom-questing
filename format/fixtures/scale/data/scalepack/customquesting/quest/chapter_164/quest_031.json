@@ -1,0 +1,35 @@
+{
+  "title": "Dragon portal iron plant",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_025"
+  ],
+  "visibility": "secret",
+  "description": "A iron portal engine steam build plant the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

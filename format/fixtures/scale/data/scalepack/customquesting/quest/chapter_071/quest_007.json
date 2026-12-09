@@ -1,0 +1,29 @@
+{
+  "title": "Crystal farm fire tower",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_071/quest_002"
+  ],
+  "description": "Craft rune end deep animal forest power crop light dig brew mine nether end.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 14
+    }
+  ]
+}

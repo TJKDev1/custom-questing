@@ -1,0 +1,38 @@
+{
+  "title": "Gold fish",
+  "subtitle": "Plant machine automate wind trade rune",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_031"
+  ],
+  "description": "Grow enchant river forest water trade ancient basic trade machine with river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 7
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

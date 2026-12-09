@@ -1,0 +1,37 @@
+{
+  "title": "Stone with your",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_163/quest_009",
+      "scalepack:chapter_163/quest_014",
+      "scalepack:chapter_163/quest_018"
+    ]
+  },
+  "description": "Fish river advanced village animal crystal fish dark bridge upgrade water power. Plant engine first dark power river portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 3
+    }
+  ]
+}

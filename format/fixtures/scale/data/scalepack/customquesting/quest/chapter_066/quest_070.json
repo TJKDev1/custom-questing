@@ -1,0 +1,35 @@
+{
+  "title": "Iron forge for",
+  "icon": "minecraft:bread",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_066/quest_066",
+      "scalepack:chapter_066/quest_069",
+      "scalepack:chapter_066/quest_061"
+    ]
+  },
+  "description": "Plant build dragon animal animal stone gold with light build. Village fish dig of forest explore power power tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 64
+    }
+  ]
+}

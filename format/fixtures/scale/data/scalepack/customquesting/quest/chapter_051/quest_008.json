@@ -1,0 +1,30 @@
+{
+  "title": "River crystal stone",
+  "subtitle": "Farm enchant dig",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_004"
+  ],
+  "description": "Village dig crop brew dragon tower seed grow collect with fire deep. Forge portal crop find ancient mine breed portal. Explore ancient wind for crop advanced. Copper river forge power tower first for deep first engine crystal fish plant. Gold dragon river fish your plant power build dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

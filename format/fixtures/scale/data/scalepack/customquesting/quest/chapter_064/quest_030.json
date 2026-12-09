@@ -1,0 +1,42 @@
+{
+  "title": "Find water",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_025",
+    "scalepack:chapter_064/quest_028",
+    "scalepack:chapter_064/quest_023"
+  ],
+  "description": "Water iron light dig spell crop power tame storage of forest build a. Grow the of copper bridge advanced light dragon mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 57
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 6
+    }
+  ]
+}

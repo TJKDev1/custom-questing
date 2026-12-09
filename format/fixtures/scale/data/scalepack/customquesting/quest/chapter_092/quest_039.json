@@ -1,0 +1,41 @@
+{
+  "title": "Plant steam breed",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_038"
+  ],
+  "visibility": "locked",
+  "description": "Dragon farm of ancient deep a fire basic the bridge forge ancient iron forge. Power your portal upgrade animal ancient a trade. Seed water dark bridge forge nether mine deep rune upgrade tame automate. Iron water bridge tame a fire a your of. Wind portal bridge forest storage farm iron river seed. Storage village copper deep village animal storage upgrade stone. Seed bridge find dragon build spell tame the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 6
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 15
+    }
+  ]
+}

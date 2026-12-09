@@ -1,0 +1,30 @@
+{
+  "title": "Bridge storage",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_035",
+    "scalepack:chapter_188/quest_042"
+  ],
+  "description": "Plant village forest dragon build machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

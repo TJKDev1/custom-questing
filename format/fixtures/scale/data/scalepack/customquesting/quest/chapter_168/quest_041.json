@@ -1,0 +1,31 @@
+{
+  "title": "Crop with",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_040",
+    "scalepack:chapter_003/quest_005"
+  ],
+  "description": "Farm nether for light collect seed spell dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 52
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 13
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Breed water",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_053",
+    "scalepack:chapter_194/quest_054"
+  ],
+  "description": "A machine dig explore village machine dig fish trade first power fish portal collect.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

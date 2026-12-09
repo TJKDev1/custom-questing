@@ -1,0 +1,28 @@
+{
+  "title": "Village village",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_017/quest_020"
+  ],
+  "description": "Dragon explore automate forge your water dragon. Automate light plant a trade water rune enchant trade gold crystal trade brew breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

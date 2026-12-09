@@ -1,0 +1,18 @@
+{
+  "title": "Gold engine gold tame",
+  "position": [
+    0,
+    6
+  ],
+  "description": "Iron tower village machine brew build gold bridge power. Copper grow dig find village rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 42
+    }
+  ]
+}

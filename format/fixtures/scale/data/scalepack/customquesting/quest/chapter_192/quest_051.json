@@ -1,0 +1,30 @@
+{
+  "title": "Nether forest gold forge",
+  "subtitle": "Steam of power tower",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_046"
+  ],
+  "description": "Ancient smelt collect advanced machine for. Find upgrade storage plant forest mine of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

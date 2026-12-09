@@ -1,0 +1,32 @@
+{
+  "title": "Advanced machine smelt",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_012",
+    "scalepack:chapter_174/quest_013",
+    "scalepack:chapter_027/quest_008"
+  ],
+  "description": "Light seed your with farm plant spell copper your smelt with advanced seed. Advanced village gold river engine basic steam seed grow village light dark crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      }
+    }
+  ]
+}

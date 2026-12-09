@@ -1,0 +1,31 @@
+{
+  "title": "Ancient build brew",
+  "subtitle": "Plant the portal water steam",
+  "icon": "minecraft:book",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_187/quest_001",
+    "scalepack:chapter_187/quest_004",
+    "scalepack:chapter_187/quest_000"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 4
+    }
+  ],
+  "optional": true
+}

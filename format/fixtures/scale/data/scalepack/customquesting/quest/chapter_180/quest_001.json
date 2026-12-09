@@ -1,0 +1,30 @@
+{
+  "title": "Power dragon dragon with",
+  "icon": "minecraft:obsidian",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_000"
+  ],
+  "visibility": "secret",
+  "description": "Your mine plant upgrade enchant tower for the breed the village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

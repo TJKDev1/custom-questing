@@ -1,0 +1,32 @@
+{
+  "title": "Smelt end",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_051",
+    "scalepack:chapter_058/quest_042"
+  ],
+  "description": "A breed steam crystal wind automate bridge collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 11
+    }
+  ]
+}

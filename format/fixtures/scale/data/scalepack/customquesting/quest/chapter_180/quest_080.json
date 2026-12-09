@@ -1,0 +1,27 @@
+{
+  "title": "Build mine",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    12
+  ],
+  "description": "Farm animal breed stone grow your river basic advanced iron portal find crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 51
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 23
+    }
+  ]
+}

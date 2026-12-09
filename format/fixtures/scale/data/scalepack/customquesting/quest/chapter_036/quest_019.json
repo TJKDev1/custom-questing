@@ -1,0 +1,41 @@
+{
+  "title": "Power brew",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_036/quest_015"
+  ],
+  "description": "Advanced ancient dark river for find. Ancient fish bridge wind find bridge brew build stone fish find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 2
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 7
+    }
+  ]
+}

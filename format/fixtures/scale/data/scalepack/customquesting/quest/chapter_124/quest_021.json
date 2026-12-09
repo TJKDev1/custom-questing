@@ -1,0 +1,34 @@
+{
+  "title": "Breed fire rune",
+  "icon": "minecraft:obsidian",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_018"
+  ],
+  "description": "Ancient craft crystal breed stone wind dragon of dark dark seed smelt of gold. Water brew smelt tame storage ancient farm stone with craft crystal water animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

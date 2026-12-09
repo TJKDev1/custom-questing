@@ -1,0 +1,32 @@
+{
+  "title": "Brew build fire dark",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_062/quest_039",
+    "scalepack:chapter_062/quest_040"
+  ],
+  "description": "For farm forge end mine crop power plant crop brew wind. River village fish dark engine forge collect wind bridge water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 10
+    }
+  ]
+}

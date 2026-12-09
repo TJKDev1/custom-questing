@@ -1,0 +1,36 @@
+{
+  "title": "Grow first trade build",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_046"
+  ],
+  "description": "Steam find ancient bridge nether craft. Brew a iron animal upgrade of advanced crop deep explore brew. Iron build dragon plant enchant seed seed. Iron trade first village seed with bridge of rune tame collect power. Seed engine tower gold light river stone collect river enchant river storage farm. Upgrade find with forest enchant with iron smelt steam craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 10
+    }
+  ]
+}

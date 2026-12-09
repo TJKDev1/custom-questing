@@ -1,0 +1,32 @@
+{
+  "title": "Deep mine plant",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_007"
+  ],
+  "description": "Smelt dragon a for storage bridge storage nether. Your steam automate forge forest enchant dig with with spell plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 2
+    }
+  ]
+}

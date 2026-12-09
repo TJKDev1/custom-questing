@@ -1,0 +1,38 @@
+{
+  "title": "Machine crystal portal",
+  "icon": "minecraft:redstone",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_003/quest_035",
+    "scalepack:chapter_003/quest_028"
+  ],
+  "description": "Tower crystal nether fish rune of deep mine enchant automate the fire find. Crop tower tame plant tower a forest iron collect dragon build end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 29
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

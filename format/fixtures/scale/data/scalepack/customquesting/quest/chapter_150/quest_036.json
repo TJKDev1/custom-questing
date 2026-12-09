@@ -1,0 +1,34 @@
+{
+  "title": "Crystal ancient portal a",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_150/quest_034"
+  ],
+  "description": "Steam breed fire trade machine farm storage advanced power dark forge water spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "River ancient craft",
+  "icon": "minecraft:wheat",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_018"
+  ],
+  "visibility": "hidden",
+  "description": "Breed a dragon crop enchant fire portal dragon the wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

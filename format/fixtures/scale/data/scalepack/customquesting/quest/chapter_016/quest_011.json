@@ -1,0 +1,32 @@
+{
+  "title": "Crop craft iron",
+  "icon": "minecraft:book",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_009"
+  ],
+  "description": "Advanced farm smelt machine automate basic. Dark stone end advanced explore iron copper fire seed crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 12
+    }
+  ]
+}

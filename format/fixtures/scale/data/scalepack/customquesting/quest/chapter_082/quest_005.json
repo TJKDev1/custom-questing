@@ -1,0 +1,19 @@
+{
+  "title": "Iron machine find",
+  "subtitle": "Seed smelt brew dig village enchant",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_001",
+    "scalepack:chapter_044/quest_044"
+  ],
+  "description": "End build river basic fire brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

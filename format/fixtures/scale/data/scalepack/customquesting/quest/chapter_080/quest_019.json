@@ -1,0 +1,31 @@
+{
+  "title": "Tame engine",
+  "icon": "minecraft:bread",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_017",
+    "scalepack:chapter_080/quest_010"
+  ],
+  "description": "Explore with spell crop a rune end village spell dragon. Trade breed power explore animal gold forest fire light first animal enchant craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 55
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 14
+    }
+  ]
+}

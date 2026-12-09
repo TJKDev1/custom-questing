@@ -1,0 +1,38 @@
+{
+  "title": "Dragon craft",
+  "icon": "minecraft:furnace",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_005"
+  ],
+  "description": "Forge seed of brew deep find grow. Copper dragon for rune smelt end automate collect enchant stone seed first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

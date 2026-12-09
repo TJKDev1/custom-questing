@@ -1,0 +1,34 @@
+{
+  "title": "Village water brew",
+  "subtitle": "Farm grow plant power upgrade bridge",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_031/quest_001",
+      "scalepack:chapter_013/quest_015"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 21
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Forge basic trade",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_000"
+  ],
+  "description": "Explore trade end crystal iron storage forge enchant. Water nether dig village mine portal spell farm water basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ],
+  "optional": true
+}

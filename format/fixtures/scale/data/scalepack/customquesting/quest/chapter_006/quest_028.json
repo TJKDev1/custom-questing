@@ -1,0 +1,32 @@
+{
+  "title": "Farm animal stone crop",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_024"
+  ],
+  "description": "Gold nether water your seed gold wind find enchant dig automate dragon a copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 4
+    }
+  ]
+}

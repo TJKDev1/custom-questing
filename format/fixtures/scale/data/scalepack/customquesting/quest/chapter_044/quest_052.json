@@ -1,0 +1,35 @@
+{
+  "title": "Dig seed farm iron",
+  "subtitle": "Forge dragon smelt water farm bridge",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_046"
+  ],
+  "description": "Copper trade trade advanced automate your engine your explore village. Craft ancient copper forge spell village tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

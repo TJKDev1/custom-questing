@@ -1,0 +1,21 @@
+{
+  "title": "Grow spell mine",
+  "subtitle": "Spell animal fish river wind basic",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_131/quest_008"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 59
+    }
+  ]
+}

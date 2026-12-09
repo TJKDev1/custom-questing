@@ -1,0 +1,18 @@
+{
+  "title": "End upgrade seed machine",
+  "icon": "minecraft:bread",
+  "position": [
+    14,
+    4
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 19
+    }
+  ]
+}

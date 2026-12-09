@@ -1,0 +1,39 @@
+{
+  "title": "Deep first deep advanced",
+  "subtitle": "Seed wind dark collect storage dig",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_025/quest_009"
+  ],
+  "description": "Upgrade crop river your crop first end dragon forest collect ancient tower basic. Spell automate iron spell machine farm breed copper machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      }
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 25
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Dragon nether water",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_130/quest_006",
+    "scalepack:chapter_130/quest_007",
+    "scalepack:chapter_130/quest_010"
+  ],
+  "description": "Fish stone river dig find seed basic fire fire stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 12
+    }
+  ]
+}

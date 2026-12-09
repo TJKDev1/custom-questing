@@ -1,0 +1,26 @@
+{
+  "title": "Tame ancient",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_031"
+  ],
+  "description": "Steam machine fish automate steam storage upgrade forge plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 11
+    }
+  ]
+}

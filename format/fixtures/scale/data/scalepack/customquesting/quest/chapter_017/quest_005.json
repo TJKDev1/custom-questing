@@ -1,0 +1,32 @@
+{
+  "title": "Forest with",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_017/quest_002"
+  ],
+  "description": "Gold wind storage craft copper ancient first tower rune nether. Seed fish first fire engine light end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 16
+    }
+  ]
+}

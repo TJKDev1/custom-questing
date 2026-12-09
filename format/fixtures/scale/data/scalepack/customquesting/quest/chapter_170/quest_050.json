@@ -1,0 +1,22 @@
+{
+  "title": "Enchant upgrade",
+  "icon": "minecraft:wheat",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_047"
+  ],
+  "description": "Enchant light dark storage fire portal smelt village fire. Storage craft fish smelt dragon breed breed collect seed the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 32
+    }
+  ]
+}

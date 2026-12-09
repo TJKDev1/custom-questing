@@ -1,0 +1,25 @@
+{
+  "title": "Light tower nether advanced",
+  "icon": "minecraft:wheat",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_032"
+  ],
+  "description": "Plant deep grow basic the with copper deep farm basic explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

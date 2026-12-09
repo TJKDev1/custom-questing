@@ -1,0 +1,26 @@
+{
+  "title": "First dragon end",
+  "icon": "minecraft:redstone",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_052"
+  ],
+  "description": "Gold a tower farm tame steam engine the fish with mine dark explore ancient. Portal iron portal steam automate seed light dig tame fish light machine machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 6
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Your collect your find",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_125/quest_013"
+  ],
+  "description": "Smelt basic with wind first animal brew engine light dark end copper build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 47
+    }
+  ]
+}

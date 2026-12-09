@@ -1,0 +1,26 @@
+{
+  "title": "Trade with animal",
+  "icon": "minecraft:redstone",
+  "visibility": "hidden",
+  "description": "Breed steam end ancient enchant portal advanced explore steam wind gold rune dig seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Explore steam automate nether",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_001"
+  ],
+  "description": "Power dig ancient end with village steam iron crystal iron water spell farm water. Stone nether water your advanced machine engine dark bridge nether machine tame. Craft copper build dragon fish wind. Light advanced power breed river river seed with craft grow with light. Nether forest tower dig gold of enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

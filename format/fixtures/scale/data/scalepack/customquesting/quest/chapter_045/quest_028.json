@@ -1,0 +1,42 @@
+{
+  "title": "Find plant",
+  "subtitle": "Forge upgrade seed seed",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_045/quest_022"
+  ],
+  "description": "Deep tame for with iron storage water power nether smelt breed. Bridge tower breed dig grow explore smelt breed smelt fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 14
+    }
+  ]
+}

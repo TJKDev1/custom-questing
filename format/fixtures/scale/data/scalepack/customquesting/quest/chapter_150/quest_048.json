@@ -1,0 +1,42 @@
+{
+  "title": "Deep explore nether collect",
+  "subtitle": "Advanced upgrade wind advanced a",
+  "icon": "minecraft:redstone",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_038",
+    "scalepack:chapter_150/quest_044",
+    "scalepack:chapter_097/quest_034"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 59
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "For smelt breed",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_057"
+  ],
+  "description": "Basic collect forest animal gold plant. Farm seed machine smelt of build breed find collect gold tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 8
+    }
+  ]
+}

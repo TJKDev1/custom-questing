@@ -1,0 +1,28 @@
+{
+  "title": "Village water tower build",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_009/quest_002",
+    "scalepack:chapter_009/quest_001",
+    "scalepack:chapter_009/quest_000"
+  ],
+  "visibility": "hidden",
+  "description": "Village craft fish forge spell fire collect your grow explore automate basic. Enchant gold enchant the crystal river find gold machine farm basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

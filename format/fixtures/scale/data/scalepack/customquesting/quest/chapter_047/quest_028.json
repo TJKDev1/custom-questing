@@ -1,0 +1,36 @@
+{
+  "title": "Copper trade wind power",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_047/quest_024"
+  ],
+  "description": "Wind crop fire steam fish crop the seed basic water craft basic. Collect of tame animal end water end. Bridge river explore iron smelt find smelt village wind crystal. Ancient fish gold trade rune dig water breed plant forest with. Dragon smelt mine mine dig dark plant rune. Of explore grow breed for wind deep first portal animal dragon build spell. Deep dig copper forge with brew basic upgrade forge first fire dragon iron. Explore forge breed nether dark storage explore spell animal steam a collect farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 50
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 3
+    }
+  ]
+}

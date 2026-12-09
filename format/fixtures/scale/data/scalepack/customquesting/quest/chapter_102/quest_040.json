@@ -1,0 +1,32 @@
+{
+  "title": "Water breed of",
+  "subtitle": "Tame your gold",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_038"
+  ],
+  "description": "Dragon iron end tower bridge copper explore advanced of. Bridge plant breed collect copper find with of bridge end collect. Power plant ancient deep iron craft of stone build crop upgrade. The deep crop water storage collect dig engine gold mine deep crop fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 2
+    }
+  ]
+}

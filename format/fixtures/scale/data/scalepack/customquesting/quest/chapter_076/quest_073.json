@@ -1,0 +1,22 @@
+{
+  "title": "The automate",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_067"
+  ],
+  "description": "Deep village stone brew smelt find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 64
+    }
+  ]
+}

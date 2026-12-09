@@ -1,0 +1,37 @@
+{
+  "title": "Enchant wind water machine",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_045"
+  ],
+  "description": "Trade crystal storage rune build tame dragon deep end forest spell build power. Of advanced dig explore basic craft ancient dragon automate collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 4
+    }
+  ]
+}

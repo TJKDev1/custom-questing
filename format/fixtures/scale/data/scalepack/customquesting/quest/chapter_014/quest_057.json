@@ -1,0 +1,41 @@
+{
+  "title": "Of dark gold",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_050",
+    "scalepack:chapter_014/quest_047"
+  ],
+  "description": "Village dark grow crystal fish upgrade steam spell light river seed deep forest storage. Build forge enchant tower copper storage copper rune trade rune build enchant advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 6
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 6
+    }
+  ]
+}

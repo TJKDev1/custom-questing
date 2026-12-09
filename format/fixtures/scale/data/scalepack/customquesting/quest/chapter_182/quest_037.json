@@ -1,0 +1,41 @@
+{
+  "title": "Storage forest ancient your",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    2,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_182/quest_035"
+  ],
+  "description": "Spell stone light copper collect iron farm ancient a of fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 2
+    }
+  ]
+}

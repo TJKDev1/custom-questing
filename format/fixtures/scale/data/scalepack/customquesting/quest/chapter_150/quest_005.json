@@ -1,0 +1,35 @@
+{
+  "title": "Automate village of craft",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    10,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_150/quest_001"
+  ],
+  "visibility": "locked",
+  "description": "Automate animal your advanced rune stone of forge nether animal gold enchant your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 6
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

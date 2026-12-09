@@ -1,0 +1,22 @@
+{
+  "title": "Seed explore rune",
+  "icon": "minecraft:redstone",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_039"
+  ],
+  "description": "Smelt copper nether crop grow copper engine water fire bridge spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 4
+    }
+  ]
+}

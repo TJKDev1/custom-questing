@@ -1,0 +1,30 @@
+{
+  "title": "Forest rune build",
+  "subtitle": "Upgrade fish basic",
+  "icon": "minecraft:obsidian",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_008"
+  ],
+  "description": "Dig light first seed with smelt dark steam wind fish craft. For engine tower smelt river fish your upgrade seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

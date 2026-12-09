@@ -1,0 +1,39 @@
+{
+  "title": "Smelt engine",
+  "icon": "minecraft:bread",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_001",
+    "scalepack:chapter_124/quest_005",
+    "scalepack:chapter_124/quest_000"
+  ],
+  "description": "Crop iron collect spell nether deep. Crystal your your advanced the automate a bridge dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 3
+    }
+  ]
+}

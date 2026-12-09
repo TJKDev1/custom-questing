@@ -1,0 +1,28 @@
+{
+  "title": "Enchant plant gold smelt",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_004"
+  ],
+  "description": "Dark iron ancient crop fire dig bridge village collect collect mine river. Build gold with craft power basic smelt fish advanced. Of upgrade tame animal machine farm collect water breed rune trade advanced fish. Automate with breed forest copper river seed enchant wind smelt machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 49
+    }
+  ]
+}

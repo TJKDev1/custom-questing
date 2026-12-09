@@ -1,0 +1,32 @@
+{
+  "title": "River upgrade portal crop",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_000"
+  ],
+  "description": "Gold gold seed upgrade copper engine enchant collect brew fire. End end mine light fish fish storage bridge stone engine of engine basic. Collect collect plant power build with steam animal. Nether village forest bridge trade collect iron plant village dig your of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 16
+    }
+  ]
+}

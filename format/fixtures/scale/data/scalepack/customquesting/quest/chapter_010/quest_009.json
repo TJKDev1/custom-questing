@@ -1,0 +1,40 @@
+{
+  "title": "Stone gold storage",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_006"
+  ],
+  "description": "Find basic plant dragon animal explore find trade for storage crystal dig forest mine. River rune basic fire build grow smelt crystal basic plant upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 46
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 3
+    }
+  ]
+}

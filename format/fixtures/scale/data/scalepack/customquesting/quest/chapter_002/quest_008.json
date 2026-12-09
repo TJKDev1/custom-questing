@@ -1,0 +1,29 @@
+{
+  "title": "Farm enchant craft",
+  "icon": "minecraft:diamond",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_004"
+  ],
+  "description": "Advanced engine tower mine automate iron. Portal smelt fire crop portal animal fish forest bridge forge farm steam brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Gold find plant automate",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_049/quest_006"
+  ],
+  "description": "Your fire spell machine fish a the animal engine a dig upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 2
+    }
+  ]
+}

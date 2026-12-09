@@ -1,0 +1,41 @@
+{
+  "title": "Village dig crystal smelt",
+  "subtitle": "Steam end craft with",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_000",
+    "scalepack:chapter_167/quest_004",
+    "scalepack:chapter_167/quest_003"
+  ],
+  "description": "Trade the crop stone breed end animal power tame engine enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ],
+  "optional": true
+}

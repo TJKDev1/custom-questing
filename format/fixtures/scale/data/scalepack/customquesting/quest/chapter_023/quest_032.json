@@ -1,0 +1,34 @@
+{
+  "title": "Iron crystal",
+  "subtitle": "Explore rune water",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_023/quest_026",
+    "scalepack:chapter_023/quest_023",
+    "scalepack:chapter_023/quest_031"
+  ],
+  "description": "Forge first iron nether rune gold animal tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 7
+    }
+  ]
+}

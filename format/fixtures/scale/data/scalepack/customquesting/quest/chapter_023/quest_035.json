@@ -1,0 +1,26 @@
+{
+  "title": "Forge animal dragon",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_023/quest_034",
+    "scalepack:chapter_023/quest_032"
+  ],
+  "description": "Breed plant water mine fish dragon storage a. Dragon first engine enchant smelt engine forge dragon end ancient tame dig village dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 10
+    }
+  ]
+}

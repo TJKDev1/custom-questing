@@ -1,0 +1,32 @@
+{
+  "title": "Bridge your animal bridge",
+  "icon": "minecraft:bread",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_123/quest_008"
+  ],
+  "description": "A brew wind dark crystal fire upgrade the bridge light. Brew find storage breed iron engine deep nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 9
+    }
+  ]
+}

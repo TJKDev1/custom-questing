@@ -1,0 +1,45 @@
+{
+  "title": "First tame plant smelt",
+  "subtitle": "Machine enchant your",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_025"
+  ],
+  "description": "Bridge rune crystal wind with end rune the find. Light machine light bridge copper fire your craft dark deep for crop. Power fish forge brew find tower brew your basic smelt. Light forge brew steam crop trade fish dragon stone explore iron. Tame dig trade basic the smelt gold dark farm a craft tower. First find of dark advanced plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 27
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 37
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

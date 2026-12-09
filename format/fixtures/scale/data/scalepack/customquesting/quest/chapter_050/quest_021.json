@@ -1,0 +1,21 @@
+{
+  "title": "Stone smelt",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_014",
+    "scalepack:chapter_050/quest_011"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 32
+    }
+  ]
+}

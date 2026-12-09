@@ -1,0 +1,42 @@
+{
+  "title": "Advanced crystal find",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    4,
+    2
+  ],
+  "visibility": "locked",
+  "description": "Animal steam fish mine find fish collect tame find. Forge enchant village trade bridge engine find plant deep dark craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 62
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      }
+    }
+  ]
+}

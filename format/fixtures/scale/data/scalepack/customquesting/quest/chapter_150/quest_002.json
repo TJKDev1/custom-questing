@@ -1,0 +1,33 @@
+{
+  "title": "Fish grow breed",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_001",
+    "scalepack:chapter_150/quest_000"
+  ],
+  "description": "Breed power your crop enchant river machine end build crystal nether craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 9
+    }
+  ]
+}

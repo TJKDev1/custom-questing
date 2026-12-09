@@ -1,0 +1,22 @@
+{
+  "title": "Rune steam craft trade",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_043"
+  ],
+  "description": "Breed explore stone your forest breed end smelt collect storage deep gold nether light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Trade forest",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    10,
+    0
+  ],
+  "description": "Find wind light the breed crystal rune breed fish plant stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 22
+    }
+  ]
+}

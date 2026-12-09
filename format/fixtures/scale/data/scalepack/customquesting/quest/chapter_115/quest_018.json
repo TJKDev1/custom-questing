@@ -1,0 +1,28 @@
+{
+  "title": "Bridge nether collect enchant",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_115/quest_012"
+  ],
+  "description": "Village water the dark deep your automate plant the grow ancient crop. Basic dragon trade grow copper deep advanced ancient rune rune basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

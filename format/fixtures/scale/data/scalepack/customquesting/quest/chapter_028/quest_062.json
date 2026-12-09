@@ -1,0 +1,30 @@
+{
+  "title": "River rune forge steam",
+  "subtitle": "Explore iron dark smelt machine",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_028/quest_058"
+  ],
+  "description": "Forest river dragon steam forge of wind explore light with rune craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 6
+    }
+  ]
+}

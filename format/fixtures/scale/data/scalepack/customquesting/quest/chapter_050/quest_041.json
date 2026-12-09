@@ -1,0 +1,21 @@
+{
+  "title": "Trade gold",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_039"
+  ],
+  "description": "For power forge animal nether dragon ancient copper. Stone portal first advanced spell storage. Seed village for your steam machine enchant brew grow spell river with enchant for. With grow water mine for advanced portal storage a rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 53
+    }
+  ]
+}

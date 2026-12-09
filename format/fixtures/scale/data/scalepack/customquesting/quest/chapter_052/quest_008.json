@@ -1,0 +1,37 @@
+{
+  "title": "Deep spell mine enchant",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_003"
+  ],
+  "description": "Dragon tower the light forest nether end breed water. First plant deep portal bridge crystal a crystal bridge river smelt iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 5
+    }
+  ]
+}

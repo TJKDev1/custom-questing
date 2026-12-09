@@ -1,0 +1,33 @@
+{
+  "title": "Smelt river with",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_009/quest_036",
+    "scalepack:chapter_009/quest_038"
+  ],
+  "description": "Water light nether mine crop find rune nether trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 3
+    }
+  ]
+}

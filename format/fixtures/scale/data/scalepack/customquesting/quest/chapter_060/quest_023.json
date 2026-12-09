@@ -1,0 +1,41 @@
+{
+  "title": "Rune tower",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_020",
+    "scalepack:chapter_060/quest_016"
+  ],
+  "description": "Tower upgrade dig fire power a trade automate upgrade. Forest bridge rune plant grow seed. Wind plant village collect stone end. Copper enchant build iron fire enchant upgrade upgrade iron a spell gold brew. Iron trade trade crop craft find farm. Farm storage explore rune for light deep smelt enchant animal water dragon first. Farm copper breed of craft dragon find light automate dark water tower iron river.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 12
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Upgrade plant tame spell",
+  "subtitle": "Iron forge village ancient stone steam",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_010",
+    "scalepack:chapter_061/quest_015"
+  ],
+  "description": "Storage of breed portal grow breed automate grow gold advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 26
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 10
+    }
+  ]
+}

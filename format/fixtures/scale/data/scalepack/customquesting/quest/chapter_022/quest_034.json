@@ -1,0 +1,17 @@
+{
+  "title": "Trade for machine deep",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_033"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Copper engine",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_024"
+  ],
+  "description": "Village crystal tower animal build dark. Steam brew collect water animal power tame dragon storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 14
+    }
+  ],
+  "optional": true
+}

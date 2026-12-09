@@ -1,0 +1,23 @@
+{
+  "title": "Enchant portal village",
+  "subtitle": "Find portal automate",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_069/quest_012"
+  ],
+  "description": "Automate smelt for build dark portal gold enchant upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

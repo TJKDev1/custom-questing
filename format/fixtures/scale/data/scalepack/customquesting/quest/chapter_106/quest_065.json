@@ -1,0 +1,29 @@
+{
+  "title": "Of upgrade crystal",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_059"
+  ],
+  "description": "Crop village breed crop your your crop farm light of end. Iron mine fish first spell copper animal crop advanced farm. Rune your animal plant crystal collect wind basic. Find village craft end farm wind end automate. Wind find grow water enchant tame tame upgrade. Mine craft machine the basic breed tame with crystal farm tame village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

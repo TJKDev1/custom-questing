@@ -1,0 +1,47 @@
+{
+  "title": "Storage fish first light",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_028"
+  ],
+  "description": "Grow light bridge farm fire crystal build deep the. Explore the fire ancient explore power machine breed wind fish iron basic engine advanced. Machine rune the grow for with fire smelt ancient forest. Basic iron find of tower build seed machine machine portal stone breed copper. Seed forge of your grow nether. Tower bridge iron upgrade engine upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 41
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      }
+    }
+  ]
+}

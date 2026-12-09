@@ -1,0 +1,17 @@
+{
+  "title": "Gold plant plant",
+  "icon": "minecraft:book",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_049/quest_013"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

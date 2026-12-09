@@ -1,0 +1,22 @@
+{
+  "title": "Power basic portal machine",
+  "icon": "minecraft:glass",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_044"
+  ],
+  "description": "Engine crystal enchant rune dig grow bridge engine collect of wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 18
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Spell fish basic",
+  "icon": "minecraft:cobblestone",
+  "dependencies": [
+    "scalepack:chapter_176/quest_056"
+  ],
+  "visibility": "hidden",
+  "description": "Portal with village craft storage your animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

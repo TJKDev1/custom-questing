@@ -1,0 +1,30 @@
+{
+  "title": "Iron crop brew enchant",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_171/quest_002",
+    "scalepack:chapter_171/quest_001",
+    "scalepack:chapter_171/quest_003"
+  ],
+  "description": "Machine grow storage for crystal stone advanced collect village explore wind build. Light dig crystal upgrade village end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

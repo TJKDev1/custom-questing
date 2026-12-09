@@ -1,0 +1,33 @@
+{
+  "title": "Basic power build village",
+  "icon": "minecraft:book",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_017"
+  ],
+  "description": "Machine for fish smelt storage dig power collect animal tame. Build breed rune deep of of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

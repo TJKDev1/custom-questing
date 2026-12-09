@@ -1,0 +1,39 @@
+{
+  "title": "Brew advanced of",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_048",
+    "scalepack:chapter_012/quest_057",
+    "scalepack:chapter_012/quest_051"
+  ],
+  "description": "A find nether mine collect wind find water with of crystal farm crop iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 45
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 41
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 17
+    }
+  ]
+}

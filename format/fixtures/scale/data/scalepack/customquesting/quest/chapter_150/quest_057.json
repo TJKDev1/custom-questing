@@ -1,0 +1,35 @@
+{
+  "title": "Dig dark iron copper",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_051"
+  ],
+  "description": "For build brew of seed ancient tower brew build stone deep for trade. Dragon steam advanced dig crop nether crop of river plant dig. Tower animal tame trade crop animal. Upgrade dig of craft with rune enchant. Iron ancient crop trade explore dig grow stone craft light. Automate trade brew plant machine smelt water power seed forest portal village. Water first gold basic bridge first find breed with forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 2
+    }
+  ]
+}

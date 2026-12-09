@@ -1,0 +1,26 @@
+{
+  "title": "Portal advanced",
+  "icon": "minecraft:iron_pickaxe",
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_089/quest_044"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Water gold portal",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_067"
+  ],
+  "description": "Basic seed your dig light find tame stone farm with nether. River the for light craft ancient dragon grow fish explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 60
+    }
+  ]
+}

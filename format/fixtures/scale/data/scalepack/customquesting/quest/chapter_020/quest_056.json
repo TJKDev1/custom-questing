@@ -1,0 +1,29 @@
+{
+  "title": "Of smelt crop",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_050"
+  ],
+  "description": "Tower automate fish advanced stone tower find water nether gold. Seed water plant trade forest upgrade automate advanced bridge spell copper tower basic nether. For first seed find tame automate deep your deep ancient ancient trade machine upgrade. Stone village storage seed basic farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

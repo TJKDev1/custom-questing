@@ -1,0 +1,30 @@
+{
+  "title": "Water dark bridge portal",
+  "subtitle": "Of upgrade forest",
+  "icon": "minecraft:book",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_055"
+  ],
+  "description": "A animal trade trade automate animal iron craft for mine rune water mine smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

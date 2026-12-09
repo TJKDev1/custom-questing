@@ -1,0 +1,29 @@
+{
+  "title": "Fish find enchant with",
+  "position": [
+    2,
+    12
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_026/quest_070",
+      "scalepack:chapter_026/quest_067"
+    ]
+  },
+  "description": "Tower automate breed power build for mine fish grow wind forge the machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      }
+    }
+  ]
+}

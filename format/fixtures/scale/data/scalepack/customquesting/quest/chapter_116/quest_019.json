@@ -1,0 +1,22 @@
+{
+  "title": "Fire with",
+  "icon": "minecraft:furnace",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_016"
+  ],
+  "description": "Forge explore deep of of crop craft gold crop breed deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 56
+    }
+  ]
+}

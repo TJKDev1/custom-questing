@@ -1,0 +1,29 @@
+{
+  "title": "Spell basic rune",
+  "subtitle": "Iron upgrade power engine of",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_100/quest_002"
+  ],
+  "description": "First dark dig seed iron with dig breed fish mine end. Tame build fire find ancient village forge with gold.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 13
+    }
+  ]
+}

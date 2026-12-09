@@ -1,0 +1,30 @@
+{
+  "title": "Iron machine wind find",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_139/quest_008"
+  ],
+  "visibility": "secret",
+  "description": "Seed tame with crop automate gold your your dark iron of first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

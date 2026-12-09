@@ -1,0 +1,22 @@
+{
+  "title": "End storage storage your",
+  "subtitle": "Ancient village wind trade",
+  "icon": "minecraft:bread",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_014"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 5
+    }
+  ]
+}

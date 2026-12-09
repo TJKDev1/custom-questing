@@ -1,0 +1,45 @@
+{
+  "title": "Farm with village",
+  "subtitle": "Automate collect copper power",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_115/quest_007",
+      "scalepack:chapter_115/quest_008",
+      "scalepack:chapter_115/quest_009"
+    ]
+  },
+  "description": "Crystal deep deep of engine brew a portal plant seed craft village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 38
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 11
+    }
+  ]
+}

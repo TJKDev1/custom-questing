@@ -1,0 +1,23 @@
+{
+  "title": "Farm end trade grow",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_030"
+  ],
+  "description": "Steam end build engine first brew crystal. Portal advanced dig power dragon portal craft storage wind stone end river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 53
+    }
+  ],
+  "optional": true
+}

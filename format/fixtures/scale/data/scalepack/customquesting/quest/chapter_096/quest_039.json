@@ -1,0 +1,34 @@
+{
+  "title": "Tower collect",
+  "subtitle": "Engine river dragon deep",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_029",
+    "scalepack:chapter_096/quest_031",
+    "scalepack:chapter_041/quest_047"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 10
+    }
+  ]
+}

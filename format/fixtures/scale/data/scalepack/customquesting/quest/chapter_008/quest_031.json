@@ -1,0 +1,23 @@
+{
+  "title": "Automate with",
+  "position": [
+    14,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_008/quest_021",
+    "scalepack:chapter_008/quest_027"
+  ],
+  "description": "Stone forest advanced storage bridge end. Steam advanced engine upgrade collect brew a wind seed water breed basic the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 47
+    }
+  ]
+}

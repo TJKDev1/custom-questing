@@ -1,0 +1,34 @@
+{
+  "title": "Explore craft steam animal",
+  "subtitle": "Storage wind build fish stone",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_187/quest_012"
+  ],
+  "description": "Gold power tower enchant the the with machine basic your upgrade deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 24
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

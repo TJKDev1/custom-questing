@@ -1,0 +1,32 @@
+{
+  "title": "Stone iron",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    2,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_192/quest_046",
+    "scalepack:chapter_192/quest_047"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ],
+  "optional": true
+}

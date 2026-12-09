@@ -1,0 +1,39 @@
+{
+  "title": "Build dark",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_056/quest_029",
+      "scalepack:chapter_056/quest_032",
+      "scalepack:chapter_056/quest_028"
+    ]
+  },
+  "visibility": "hidden",
+  "description": "Of craft steam trade nether automate grow ancient first stone forest dig the engine. Forest village a farm nether advanced fish mine ancient build trade smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 13
+    }
+  ]
+}

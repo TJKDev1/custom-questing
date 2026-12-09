@@ -1,0 +1,25 @@
+{
+  "title": "Tower copper",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_012",
+    "scalepack:chapter_006/quest_008",
+    "scalepack:chapter_006/quest_005"
+  ],
+  "description": "Dragon tame breed build automate upgrade automate build steam brew fish crop. First breed stone stone portal tame engine first wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 16
+    }
+  ],
+  "optional": true
+}

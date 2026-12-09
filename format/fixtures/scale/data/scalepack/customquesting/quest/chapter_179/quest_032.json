@@ -1,0 +1,30 @@
+{
+  "title": "Steam basic tame farm",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    16,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_179/quest_031"
+  ],
+  "description": "Water automate river bridge fire fish first animal explore enchant bridge forest. With the of animal river crystal enchant ancient the seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

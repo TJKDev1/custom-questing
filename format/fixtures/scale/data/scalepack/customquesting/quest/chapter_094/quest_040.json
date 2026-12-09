@@ -1,0 +1,30 @@
+{
+  "title": "Dragon craft advanced iron",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    8,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_094/quest_034"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ],
+  "optional": true
+}

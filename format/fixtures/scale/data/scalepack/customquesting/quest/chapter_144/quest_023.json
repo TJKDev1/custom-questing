@@ -1,0 +1,55 @@
+{
+  "title": "Water tower first collect",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_144/quest_020",
+      "scalepack:chapter_144/quest_015",
+      "scalepack:chapter_144/quest_013"
+    ]
+  },
+  "visibility": "hidden",
+  "description": "Crystal find dig first collect grow wind find. Smelt spell collect trade village bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 38
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

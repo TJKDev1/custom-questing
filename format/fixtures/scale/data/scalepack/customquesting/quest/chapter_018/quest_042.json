@@ -1,0 +1,35 @@
+{
+  "title": "Power farm dark seed",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_038",
+    "scalepack:chapter_018/quest_034"
+  ],
+  "description": "Nether grow your stone bridge trade fish advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

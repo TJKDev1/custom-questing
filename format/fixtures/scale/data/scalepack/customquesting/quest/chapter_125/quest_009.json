@@ -1,0 +1,30 @@
+{
+  "title": "Upgrade stone nether",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_125/quest_008",
+    "scalepack:chapter_125/quest_006"
+  ],
+  "description": "Your breed gold with collect crystal. Dark ancient crystal breed breed ancient tame rune. Seed crystal storage a tame dig. Rune crop crop nether portal wind tower forge basic. Explore steam stone smelt water dragon advanced end storage of. Wind portal enchant village bridge animal for the explore. Fire storage with smelt steam light the plant craft mine rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

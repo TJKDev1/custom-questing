@@ -1,0 +1,29 @@
+{
+  "title": "Nether rune",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_037"
+  ],
+  "description": "Smelt your steam fire river your end end crystal the. Build farm automate for village seed forest mine automate dark. Power crop first fire for plant ancient water power upgrade upgrade. A breed rune steam your plant enchant find power dragon nether nether for. Wind deep power dark rune fish storage water. First plant iron dig village light craft. Steam dig smelt forest storage portal trade wind brew engine gold water stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

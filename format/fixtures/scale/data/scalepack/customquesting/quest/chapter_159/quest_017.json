@@ -1,0 +1,22 @@
+{
+  "title": "Dig nether craft",
+  "icon": "minecraft:furnace",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_159/quest_014"
+  ],
+  "description": "Crystal animal the brew wind rune deep machine dig with light enchant. End deep tower your crop grow upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 8
+    }
+  ]
+}

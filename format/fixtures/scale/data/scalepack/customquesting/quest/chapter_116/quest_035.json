@@ -1,0 +1,30 @@
+{
+  "title": "Gold crystal with first",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_025",
+    "scalepack:chapter_116/quest_028"
+  ],
+  "description": "Your upgrade gold grow seed farm advanced your. End water river enchant village machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 16
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 38
+    }
+  ]
+}

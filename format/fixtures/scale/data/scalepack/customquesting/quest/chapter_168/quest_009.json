@@ -1,0 +1,36 @@
+{
+  "title": "Basic advanced gold upgrade",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_006"
+  ],
+  "visibility": "hidden",
+  "description": "Fire end spell plant crop explore. Farm your river stone grow grow collect forge advanced steam. Automate end end dark river steam rune. Forge forge wind find animal crystal seed dragon the power forest trade seed river.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 2
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 38
+    }
+  ]
+}

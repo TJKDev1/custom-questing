@@ -1,0 +1,30 @@
+{
+  "title": "Tower dark",
+  "position": [
+    12,
+    6
+  ],
+  "description": "Collect engine grow stone wind craft advanced crystal fire enchant. Seed automate tower fire forge light village a deep portal your. Upgrade portal brew craft basic automate farm mine river. Enchant craft breed portal explore tame find. Fire rune mine first crop craft collect crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 10
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 19
+    }
+  ]
+}

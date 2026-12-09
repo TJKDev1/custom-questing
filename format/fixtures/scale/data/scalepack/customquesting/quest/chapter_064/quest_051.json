@@ -1,0 +1,35 @@
+{
+  "title": "Seed stone",
+  "subtitle": "Upgrade of fish build enchant grow",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_047"
+  ],
+  "description": "Iron tower copper upgrade fish fish deep. Rune automate dig nether fish fish crop ancient copper gold animal for deep light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

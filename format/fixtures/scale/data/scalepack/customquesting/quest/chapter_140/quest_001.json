@@ -1,0 +1,22 @@
+{
+  "title": "Nether basic",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_000"
+  ],
+  "description": "End advanced dark crystal of plant first farm. Build dark dragon seed engine build water farm build end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 12
+    }
+  ]
+}

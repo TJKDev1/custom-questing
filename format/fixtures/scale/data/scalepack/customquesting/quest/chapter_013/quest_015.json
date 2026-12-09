@@ -1,0 +1,23 @@
+{
+  "title": "Machine of wind advanced",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_013/quest_013"
+  ],
+  "description": "Trade plant ancient dark first with your ancient bridge build a forge trade build. Plant storage grow explore bridge of iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 47
+    }
+  ],
+  "optional": true
+}

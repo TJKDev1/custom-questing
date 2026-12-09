@@ -1,0 +1,29 @@
+{
+  "title": "Water power your plant",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_051"
+  ],
+  "description": "Plant enchant craft storage light rune forest the explore village end bridge craft. Collect end power rune your seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 28
+    }
+  ]
+}

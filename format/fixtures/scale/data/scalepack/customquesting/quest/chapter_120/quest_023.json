@@ -1,0 +1,46 @@
+{
+  "title": "Water enchant portal brew",
+  "subtitle": "Light dig iron engine advanced",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_120/quest_016",
+      "scalepack:chapter_120/quest_022",
+      "scalepack:chapter_120/quest_017"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 61
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

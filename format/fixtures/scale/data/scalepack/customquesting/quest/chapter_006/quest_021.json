@@ -1,0 +1,30 @@
+{
+  "title": "Collect machine plant advanced",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_018"
+  ],
+  "description": "Copper portal bridge for crystal dark forge with build the portal basic. Plant automate seed bridge your seed craft mine engine of dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 17
+    }
+  ]
+}

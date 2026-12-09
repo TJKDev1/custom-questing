@@ -1,0 +1,29 @@
+{
+  "title": "Collect light",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    12,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_160/quest_060"
+  ],
+  "description": "First craft stone breed collect wind dig automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 12
+    }
+  ]
+}

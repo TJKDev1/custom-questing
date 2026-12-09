@@ -1,0 +1,37 @@
+{
+  "title": "Gold power",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_061"
+  ],
+  "description": "Machine find a fire machine farm for crop upgrade plant light explore. Stone light collect forest upgrade basic water find find seed mine a fish steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

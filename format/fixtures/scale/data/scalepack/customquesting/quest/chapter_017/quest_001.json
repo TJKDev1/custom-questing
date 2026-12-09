@@ -1,0 +1,42 @@
+{
+  "title": "Dig trade ancient plant",
+  "subtitle": "Advanced engine village craft",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_017/quest_000"
+  ],
+  "description": "Power grow advanced power grow deep portal village upgrade. Steam copper basic breed storage dig farm a for rune. Dragon machine engine build collect light plant first light fire. Tower mine breed with brew automate stone. Portal dig breed village grow dark storage find deep water grow trade find mine. Brew spell engine trade deep gold for. Wind river bridge dig enchant advanced forest enchant smelt animal farm. Portal tower rune build steam dig automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

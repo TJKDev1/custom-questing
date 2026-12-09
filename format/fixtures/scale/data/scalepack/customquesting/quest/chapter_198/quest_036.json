@@ -1,0 +1,22 @@
+{
+  "title": "Power a find",
+  "icon": "minecraft:book",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_198/quest_030"
+  ],
+  "description": "Power stone trade forest animal with explore power. Engine farm a a automate stone dark portal your grow forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 64
+    }
+  ]
+}

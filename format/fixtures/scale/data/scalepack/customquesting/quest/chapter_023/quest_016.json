@@ -1,0 +1,32 @@
+{
+  "title": "Rune engine steam spell",
+  "icon": "minecraft:book",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_023/quest_013"
+  ],
+  "description": "Stone tower basic build water engine forest water your ancient. Of trade the craft fish crop forest upgrade power end light first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 10
+    }
+  ]
+}

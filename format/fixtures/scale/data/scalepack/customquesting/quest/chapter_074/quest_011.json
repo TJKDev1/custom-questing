@@ -1,0 +1,19 @@
+{
+  "title": "River plant crystal",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_001",
+    "scalepack:chapter_074/quest_004"
+  ],
+  "description": "Stone first build machine light water the. Explore bridge a nether mine craft dig forest bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Water fish stone collect",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_010"
+  ],
+  "description": "Power find collect forest deep advanced machine with nether craft brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 61
+    }
+  ]
+}

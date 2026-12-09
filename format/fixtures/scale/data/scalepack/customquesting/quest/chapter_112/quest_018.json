@@ -1,0 +1,32 @@
+{
+  "title": "Your end iron deep",
+  "icon": "minecraft:glass",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_112/quest_012",
+      "scalepack:chapter_112/quest_010"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 38
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Storage iron first advanced",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_028/quest_057",
+      "scalepack:chapter_028/quest_058"
+    ]
+  },
+  "description": "Engine dig crystal of steam with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      }
+    }
+  ]
+}

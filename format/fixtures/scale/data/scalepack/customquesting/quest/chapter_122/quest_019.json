@@ -1,0 +1,34 @@
+{
+  "title": "Gold end tame",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_013"
+  ],
+  "visibility": "locked",
+  "description": "Find rune seed for animal mine gold steam smelt upgrade dark mine fish of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

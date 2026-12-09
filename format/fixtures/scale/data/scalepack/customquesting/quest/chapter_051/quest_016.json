@@ -1,0 +1,23 @@
+{
+  "title": "Farm your trade copper",
+  "subtitle": "Tame forge for brew build machine",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_012"
+  ],
+  "description": "First plant iron iron trade a your stone upgrade gold portal steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 13
+    }
+  ]
+}

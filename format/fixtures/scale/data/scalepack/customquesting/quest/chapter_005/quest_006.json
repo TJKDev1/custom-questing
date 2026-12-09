@@ -1,0 +1,31 @@
+{
+  "title": "Breed forest",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_005/quest_003",
+    "scalepack:chapter_005/quest_005",
+    "scalepack:chapter_005/quest_004"
+  ],
+  "description": "Automate ancient storage upgrade forest seed light automate collect iron. With dark tower gold collect with tower farm the iron advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

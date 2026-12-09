@@ -1,0 +1,33 @@
+{
+  "title": "End plant",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_004",
+    "scalepack:chapter_088/quest_001"
+  ],
+  "visibility": "hidden",
+  "description": "Your water advanced rune steam iron iron copper collect steam nether. Power iron forge your ancient fire trade. Advanced deep river water storage basic steam enchant water for basic find copper village. Portal bridge steam seed with crystal find seed trade river tower a for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 10
+    }
+  ]
+}

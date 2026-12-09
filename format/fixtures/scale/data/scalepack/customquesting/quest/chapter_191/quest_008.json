@@ -1,0 +1,27 @@
+{
+  "title": "Grow the storage storage",
+  "subtitle": "Tame tame automate rune wind",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_191/quest_004"
+  ],
+  "description": "Trade collect machine advanced iron power. Crystal find craft crystal find advanced deep upgrade plant machine bridge craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 41
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

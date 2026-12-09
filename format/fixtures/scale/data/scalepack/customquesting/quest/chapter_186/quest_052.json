@@ -1,0 +1,21 @@
+{
+  "title": "Automate of",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_051"
+  ],
+  "description": "Seed fire wind your steam a a water end breed enchant first. Your fire crystal machine tower village brew wind nether grow power tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 53
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Gold spell find explore",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_025"
+  ],
+  "description": "Steam with the your spell breed bridge crystal water machine bridge with. Breed wind dig tower deep rune with trade craft bridge upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

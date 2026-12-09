@@ -1,0 +1,30 @@
+{
+  "title": "With ancient",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_105/quest_011",
+    "scalepack:chapter_105/quest_019",
+    "scalepack:chapter_105/quest_017"
+  ],
+  "description": "Gold crystal basic craft dig machine mine mine dark deep. Forge of trade gold with gold mine copper fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

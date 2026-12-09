@@ -1,0 +1,38 @@
+{
+  "title": "Wind fire smelt advanced",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_017"
+  ],
+  "visibility": "locked",
+  "description": "Light spell fish ancient steam find animal gold spell spell bridge. Crystal gold upgrade your mine fish brew deep portal trade with tame your tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 6
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

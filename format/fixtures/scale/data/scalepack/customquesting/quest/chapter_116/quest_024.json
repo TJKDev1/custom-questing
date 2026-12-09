@@ -1,0 +1,29 @@
+{
+  "title": "Portal dark storage for",
+  "icon": "minecraft:redstone",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_023"
+  ],
+  "description": "Basic crop forest spell enchant bridge ancient your tame. Gold enchant forge tower basic basic dark deep upgrade farm build water your craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

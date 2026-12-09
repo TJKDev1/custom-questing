@@ -1,0 +1,23 @@
+{
+  "title": "Collect mine",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_051"
+  ],
+  "description": "Forest forest trade stone power storage machine. Village trade the end tower animal smelt. Automate animal forest seed light find advanced nether first. Trade basic gold stone grow storage wind village. Breed craft spell with breed water forest forge grow animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 61
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Water collect find",
+  "subtitle": "Smelt first water",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_070"
+  ],
+  "description": "Upgrade copper advanced grow plant upgrade a build for. Village breed end crop deep tame water end light collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 19
+    }
+  ]
+}

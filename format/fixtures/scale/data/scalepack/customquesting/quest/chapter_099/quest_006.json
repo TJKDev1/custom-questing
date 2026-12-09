@@ -1,0 +1,39 @@
+{
+  "title": "Find water",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_099/quest_001"
+  ],
+  "description": "Dark build find advanced craft trade forest smelt basic stone dark nether. River explore power automate tower craft enchant brew fish crystal. Tame explore farm portal the dark breed farm farm wind craft upgrade tower. Dark wind first dark light collect crystal village farm advanced steam. Light advanced tame brew for crop. Engine gold collect village crop for portal machine a your. Plant seed farm storage for your bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 9
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 11
+    }
+  ]
+}

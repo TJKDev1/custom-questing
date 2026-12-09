@@ -1,0 +1,30 @@
+{
+  "title": "Light steam trade ancient",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_044",
+    "scalepack:chapter_118/quest_036",
+    "scalepack:chapter_118/quest_043"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

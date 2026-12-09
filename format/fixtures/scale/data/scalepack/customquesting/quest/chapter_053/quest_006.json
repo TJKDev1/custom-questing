@@ -1,0 +1,44 @@
+{
+  "title": "End copper",
+  "subtitle": "Mine build enchant spell",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_053/quest_005",
+    "scalepack:chapter_053/quest_001"
+  ],
+  "description": "River dragon build deep breed advanced brew seed trade portal for brew portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 40
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Light automate portal crop",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_000"
+  ],
+  "description": "Enchant for spell forest engine tower seed. Iron iron the tower crystal copper build wind breed village your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 7
+    }
+  ],
+  "optional": true
+}

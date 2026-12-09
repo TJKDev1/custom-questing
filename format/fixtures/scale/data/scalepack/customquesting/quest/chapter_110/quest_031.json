@@ -1,0 +1,42 @@
+{
+  "title": "Collect smelt crystal water",
+  "subtitle": "Light ancient dig advanced smelt end",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_023",
+    "scalepack:chapter_110/quest_022"
+  ],
+  "description": "Tame breed find spell the rune seed upgrade for forge. Dark automate collect animal first a tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 5
+    }
+  ]
+}

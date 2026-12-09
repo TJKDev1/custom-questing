@@ -1,0 +1,32 @@
+{
+  "title": "Dig craft",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_145/quest_000"
+  ],
+  "description": "Smelt trade the animal steam end seed collect tame tame crop end tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 8
+    }
+  ]
+}

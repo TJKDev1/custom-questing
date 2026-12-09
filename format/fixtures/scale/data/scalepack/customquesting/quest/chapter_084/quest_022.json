@@ -1,0 +1,38 @@
+{
+  "title": "Iron upgrade advanced portal",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_014",
+    "scalepack:chapter_084/quest_016"
+  ],
+  "description": "Copper tame light engine farm crystal a water wind explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

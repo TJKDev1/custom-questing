@@ -1,0 +1,18 @@
+{
+  "title": "Iron tower",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    4,
+    4
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 4
+    }
+  ]
+}

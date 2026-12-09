@@ -1,0 +1,30 @@
+{
+  "title": "Tame craft machine light",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_011"
+  ],
+  "visibility": "hidden",
+  "description": "Animal iron end copper tame dragon river forest first. End trade dragon grow portal animal bridge steam fire first for craft the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 5
+    }
+  ],
+  "optional": true
+}

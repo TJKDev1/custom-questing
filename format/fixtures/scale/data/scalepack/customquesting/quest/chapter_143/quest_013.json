@@ -1,0 +1,28 @@
+{
+  "title": "Explore village",
+  "subtitle": "Tame forest upgrade crop ancient",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    2,
+    2
+  ],
+  "description": "Trade build portal fire automate power crop seed deep engine. Crop the dragon seed farm for tower craft a find.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

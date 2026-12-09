@@ -1,0 +1,32 @@
+{
+  "title": "Ancient with collect",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_060/quest_050"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Upgrade collect enchant",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_145/quest_002"
+  ],
+  "description": "Grow crop find basic first power the advanced build craft. Seed explore advanced first advanced for fire tower fish crystal a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 24
+    }
+  ]
+}

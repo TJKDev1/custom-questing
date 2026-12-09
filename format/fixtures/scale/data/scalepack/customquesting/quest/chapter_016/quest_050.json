@@ -1,0 +1,26 @@
+{
+  "title": "Deep steam dark",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_046"
+  ],
+  "description": "Your trade animal steam deep crystal nether farm. Collect basic rune machine the steam find automate dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

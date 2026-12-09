@@ -1,0 +1,32 @@
+{
+  "title": "Plant crystal",
+  "subtitle": "Tame dig river nether",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_199/quest_000"
+  ],
+  "description": "Nether iron breed first wind your explore. Dark grow rune find the water seed steam your craft first engine basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 2
+    }
+  ]
+}

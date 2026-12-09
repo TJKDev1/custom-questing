@@ -1,0 +1,21 @@
+{
+  "title": "Of dragon crop crystal",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_014"
+  ],
+  "description": "Wind fish with first deep machine engine your a brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 62
+    }
+  ]
+}

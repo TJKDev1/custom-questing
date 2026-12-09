@@ -1,0 +1,31 @@
+{
+  "title": "Of portal of nether",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_136/quest_012"
+  ],
+  "description": "Copper spell dark bridge storage river portal animal. Explore river mine spell dig bridge steam enchant ancient stone.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 30
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Build enchant the tower",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_051",
+    "scalepack:chapter_150/quest_052"
+  ],
+  "visibility": "locked",
+  "description": "Forest animal first a craft copper spell craft upgrade upgrade a ancient bridge crystal. River plant animal with first portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 14
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 15
+    }
+  ]
+}

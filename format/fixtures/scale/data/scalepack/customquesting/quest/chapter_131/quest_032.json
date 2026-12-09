@@ -1,0 +1,22 @@
+{
+  "title": "Nether ancient forest",
+  "icon": "minecraft:bread",
+  "position": [
+    16,
+    4
+  ],
+  "size": 1.5,
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

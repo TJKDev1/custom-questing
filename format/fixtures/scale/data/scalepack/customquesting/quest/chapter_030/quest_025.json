@@ -1,0 +1,33 @@
+{
+  "title": "The breed a",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_024"
+  ],
+  "visibility": "secret",
+  "description": "Stone upgrade animal explore basic portal animal power plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 4
+    }
+  ]
+}

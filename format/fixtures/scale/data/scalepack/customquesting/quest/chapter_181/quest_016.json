@@ -1,0 +1,41 @@
+{
+  "title": "Engine basic",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_181/quest_007",
+    "scalepack:chapter_181/quest_009"
+  ],
+  "description": "Your brew tame fish trade gold for tame upgrade. Mine bridge crop water crystal engine upgrade engine crystal basic wind of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 9
+    }
+  ]
+}

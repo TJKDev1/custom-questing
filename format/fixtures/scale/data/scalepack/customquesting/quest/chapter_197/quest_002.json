@@ -1,0 +1,29 @@
+{
+  "title": "Advanced plant",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_197/quest_001",
+      "scalepack:chapter_197/quest_000"
+    ]
+  },
+  "description": "Fire explore enchant iron power bridge your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

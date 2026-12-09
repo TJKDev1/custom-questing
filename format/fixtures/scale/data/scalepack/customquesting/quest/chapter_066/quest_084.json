@@ -1,0 +1,34 @@
+{
+  "title": "Explore river fire the",
+  "position": [
+    0,
+    14
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_066/quest_080",
+      "scalepack:chapter_012/quest_020"
+    ]
+  },
+  "description": "Deep gold gold iron first crop crystal ancient trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 7
+    }
+  ]
+}

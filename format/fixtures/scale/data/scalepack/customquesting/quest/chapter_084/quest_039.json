@@ -1,0 +1,30 @@
+{
+  "title": "Copper your power deep",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_033"
+  ],
+  "description": "Wind dragon of farm find wind build collect a forge. Crystal tame farm bridge mine rune power wind craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 63
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 22
+    }
+  ]
+}

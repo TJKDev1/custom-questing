@@ -1,0 +1,33 @@
+{
+  "title": "Portal breed fish",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_014"
+  ],
+  "description": "Trade collect power bridge crop enchant iron bridge fire seed. Breed forge bridge seed fish craft tame automate dragon power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 27
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

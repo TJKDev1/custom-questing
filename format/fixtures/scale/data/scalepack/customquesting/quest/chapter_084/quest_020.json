@@ -1,0 +1,22 @@
+{
+  "title": "Light mine build",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_016"
+  ],
+  "description": "Fire of portal bridge nether first dragon crop. Village find explore first craft brew mine dig rune automate spell tower smelt crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 37
+    }
+  ]
+}

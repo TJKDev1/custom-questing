@@ -1,0 +1,29 @@
+{
+  "title": "Plant crop spell",
+  "icon": "minecraft:book",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_041"
+  ],
+  "description": "Forge fire crop animal stone spell enchant plant basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Farm grow",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_057",
+    "scalepack:chapter_124/quest_054",
+    "scalepack:chapter_124/quest_053"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 14
+    }
+  ]
+}

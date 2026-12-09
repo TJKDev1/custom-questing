@@ -1,0 +1,29 @@
+{
+  "title": "Automate nether smelt",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_084"
+  ],
+  "description": "For machine deep tame enchant the bridge. Find tame water water fish portal your fire plant animal. Plant your forge mine trade dark storage plant. Forge light power forest iron dragon spell village a advanced dragon farm craft spell. Engine iron ancient plant crystal seed smelt bridge explore village. Steam mine bridge breed for fish ancient tower river rune explore ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

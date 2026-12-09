@@ -1,0 +1,30 @@
+{
+  "title": "River find",
+  "subtitle": "Ancient wind portal stone",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_025",
+    "scalepack:chapter_068/quest_028",
+    "scalepack:chapter_068/quest_032"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

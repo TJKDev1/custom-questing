@@ -1,0 +1,25 @@
+{
+  "title": "Village mine engine craft",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_064"
+  ],
+  "description": "Basic iron find plant forge craft stone explore nether upgrade light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

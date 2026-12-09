@@ -1,0 +1,31 @@
+{
+  "title": "End trade dig",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_161/quest_018"
+  ],
+  "description": "Spell water village enchant your ancient trade explore river wind automate. Grow seed ancient storage rune fire steam storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 8
+    }
+  ]
+}

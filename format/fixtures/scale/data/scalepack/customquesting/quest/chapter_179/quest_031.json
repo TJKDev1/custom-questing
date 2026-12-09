@@ -1,0 +1,21 @@
+{
+  "title": "Basic with rune grow",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_179/quest_029"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 54
+    }
+  ]
+}

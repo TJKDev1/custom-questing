@@ -1,0 +1,41 @@
+{
+  "title": "Storage village first",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_090/quest_022"
+  ],
+  "description": "Crop enchant plant grow stone basic animal stone of engine iron engine dark copper. Deep tame iron water explore village enchant gold wind with river iron crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 4
+    }
+  ]
+}

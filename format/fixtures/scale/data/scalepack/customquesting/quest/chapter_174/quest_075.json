@@ -1,0 +1,23 @@
+{
+  "title": "Light your for a",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_074"
+  ],
+  "visibility": "hidden",
+  "description": "Portal river a engine dig village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 15
+    }
+  ]
+}

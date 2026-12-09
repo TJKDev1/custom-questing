@@ -1,0 +1,31 @@
+{
+  "title": "Dark build",
+  "dependencies": [
+    "scalepack:chapter_086/quest_051"
+  ],
+  "description": "End brew storage forge crop power river rune steam trade forge engine end breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 6
+    }
+  ]
+}

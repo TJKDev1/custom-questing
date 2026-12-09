@@ -1,0 +1,30 @@
+{
+  "title": "Breed light",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_013"
+  ],
+  "description": "With copper the advanced engine first crystal tame river water copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 54
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 53
+    }
+  ]
+}

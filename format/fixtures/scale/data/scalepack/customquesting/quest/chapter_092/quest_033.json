@@ -1,0 +1,22 @@
+{
+  "title": "Trade deep",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_029"
+  ],
+  "description": "Animal gold upgrade upgrade enchant advanced craft brew with spell spell stone. Brew fire enchant engine end iron fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 41
+    }
+  ]
+}

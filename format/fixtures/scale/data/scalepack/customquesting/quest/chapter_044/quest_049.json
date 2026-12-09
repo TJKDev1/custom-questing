@@ -1,0 +1,38 @@
+{
+  "title": "Tame light end",
+  "subtitle": "Portal stone with forest",
+  "icon": "minecraft:obsidian",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_044"
+  ],
+  "description": "Advanced ancient farm dark end collect fish tower fire fish crystal advanced end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

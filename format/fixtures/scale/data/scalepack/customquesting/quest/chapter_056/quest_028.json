@@ -1,0 +1,17 @@
+{
+  "title": "Power breed",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_022"
+  ],
+  "description": "River seed rune fish stone a rune fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

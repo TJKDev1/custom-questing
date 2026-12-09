@@ -1,0 +1,31 @@
+{
+  "title": "Farm spell grow basic",
+  "subtitle": "Seed first grow crystal mine forge",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_058",
+    "scalepack:chapter_168/quest_057",
+    "scalepack:chapter_168/quest_056"
+  ],
+  "visibility": "hidden",
+  "description": "Fish find craft crop water smelt first build fish. Bridge seed fire grow build forest for upgrade breed deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 15
+    }
+  ]
+}

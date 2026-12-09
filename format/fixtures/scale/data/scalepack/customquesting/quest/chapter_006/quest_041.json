@@ -1,0 +1,32 @@
+{
+  "title": "Deep dark fish advanced",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_037"
+  ],
+  "description": "Plant iron storage village trade animal nether village plant. Brew your nether automate smelt river dig rune dragon dig advanced rune first forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 11
+    }
+  ]
+}

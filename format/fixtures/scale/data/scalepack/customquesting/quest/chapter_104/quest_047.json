@@ -1,0 +1,22 @@
+{
+  "title": "River brew",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_043"
+  ],
+  "description": "Dig river iron first farm dragon bridge. Seed brew the upgrade dig find tower craft upgrade iron animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 13
+    }
+  ]
+}

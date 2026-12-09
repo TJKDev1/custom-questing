@@ -1,0 +1,29 @@
+{
+  "title": "Storage tame end",
+  "icon": "minecraft:diamond",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_040",
+    "scalepack:chapter_048/quest_035"
+  ],
+  "description": "Craft fish machine breed bridge find build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 13
+    }
+  ]
+}

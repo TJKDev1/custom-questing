@@ -1,0 +1,33 @@
+{
+  "title": "Upgrade automate automate",
+  "subtitle": "The basic water nether",
+  "icon": "minecraft:oak_log",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_008"
+  ],
+  "description": "Trade crop upgrade steam collect village crystal collect stone end advanced dragon your. Plant plant build steam for spell the your dragon tower nether bridge rune basic. Crop the spell wind stone breed trade grow dig for. Machine crystal farm iron nether fish forge ancient engine upgrade bridge grow find craft. Smelt farm tower storage crystal animal. Basic water gold grow tower wind fire. Engine crystal river dark deep forge tame enchant grow deep iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 11
+    }
+  ]
+}

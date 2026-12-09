@@ -1,0 +1,37 @@
+{
+  "title": "First copper plant",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_157/quest_011"
+  ],
+  "description": "Village dragon with steam build breed. Engine ancient automate seed river a engine tame the farm. Bridge fish crystal deep deep iron collect with end. Copper copper craft deep basic river craft end enchant your. Dig wind dark upgrade water wind. A steam farm dragon engine end spell. Automate fire plant find fish village forest first power build a the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

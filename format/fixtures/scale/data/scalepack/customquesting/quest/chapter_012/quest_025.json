@@ -1,0 +1,28 @@
+{
+  "title": "Dig crop build",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_023"
+  ],
+  "description": "The mine nether basic storage river water gold. Upgrade craft river enchant iron tame light plant fish forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

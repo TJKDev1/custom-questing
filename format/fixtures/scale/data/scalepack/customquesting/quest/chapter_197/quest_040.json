@@ -1,0 +1,24 @@
+{
+  "title": "Basic craft stone ancient",
+  "position": [
+    8,
+    6
+  ],
+  "description": "Fish bridge the fish portal enchant animal build the nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 10
+    }
+  ]
+}

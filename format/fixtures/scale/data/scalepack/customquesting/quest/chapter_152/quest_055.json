@@ -1,0 +1,30 @@
+{
+  "title": "Mine nether with",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_054",
+    "scalepack:chapter_152/quest_047"
+  ],
+  "description": "Crystal storage dragon light a of storage automate water machine fire first forge power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

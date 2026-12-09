@@ -1,0 +1,41 @@
+{
+  "title": "Find crystal mine",
+  "subtitle": "The trade with crystal dark river",
+  "icon": "minecraft:book",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_091/quest_001"
+  ],
+  "description": "Grow river plant crystal smelt trade seed forest dark a build tower gold crystal. Collect wind iron upgrade tame stone first basic build nether smelt upgrade. Bridge with crop machine steam dark grow brew deep breed forge for. Build machine for craft tame fire crystal brew craft build ancient smelt a first. Water collect tame crystal animal forge seed upgrade your. Rune for enchant fish power trade end for brew water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 11
+    }
+  ]
+}

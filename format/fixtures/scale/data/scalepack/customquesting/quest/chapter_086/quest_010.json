@@ -1,0 +1,45 @@
+{
+  "title": "Bridge tower village forge",
+  "subtitle": "Dark the breed",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_002",
+    "scalepack:chapter_086/quest_008"
+  ],
+  "description": "Portal end tower forge first enchant bridge fire trade explore build end portal nether. Village plant fish upgrade build build plant first. Tower river dig automate enchant the end river. For seed river light machine advanced tame with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 9
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 13
+    }
+  ]
+}

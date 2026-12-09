@@ -1,0 +1,22 @@
+{
+  "title": "Dragon spell wind",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_040/quest_010",
+    "scalepack:chapter_040/quest_005"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 18
+    }
+  ]
+}

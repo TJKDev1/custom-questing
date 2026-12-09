@@ -1,0 +1,25 @@
+{
+  "title": "Storage ancient river engine",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_035"
+  ],
+  "description": "Animal wind farm steam dark your tame spell river plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

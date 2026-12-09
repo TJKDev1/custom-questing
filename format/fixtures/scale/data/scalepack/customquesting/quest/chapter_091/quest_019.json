@@ -1,0 +1,30 @@
+{
+  "title": "Dragon forge a",
+  "subtitle": "For find fish village",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_091/quest_015"
+  ],
+  "description": "Enchant bridge wind your tame tower ancient collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Deep tame storage light",
+  "subtitle": "End plant portal the",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_036"
+  ],
+  "visibility": "secret",
+  "description": "River forest animal power machine a with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 9
+    }
+  ]
+}

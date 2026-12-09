@@ -1,0 +1,31 @@
+{
+  "title": "Portal ancient dark",
+  "subtitle": "Crystal forest crop",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_087/quest_020",
+    "scalepack:chapter_087/quest_019",
+    "scalepack:chapter_087/quest_021"
+  ],
+  "description": "Smelt the engine forest nether village crystal village. Power smelt craft first automate forest basic basic dragon animal dig bridge crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

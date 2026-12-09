@@ -1,0 +1,35 @@
+{
+  "title": "Fire your",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_034"
+  ],
+  "description": "Storage enchant water dig your copper copper dark fish smelt automate wind fire machine. For dragon automate trade ancient end smelt trade find water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      }
+    }
+  ]
+}

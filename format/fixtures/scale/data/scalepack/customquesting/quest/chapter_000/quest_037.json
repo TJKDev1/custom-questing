@@ -1,0 +1,30 @@
+{
+  "title": "Fire for",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_031",
+    "scalepack:chapter_000/quest_035",
+    "scalepack:chapter_000/quest_033"
+  ],
+  "description": "Basic crop engine seed basic your steam portal trade upgrade light build farm with. The iron dark dark first storage find forest village grow tame a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

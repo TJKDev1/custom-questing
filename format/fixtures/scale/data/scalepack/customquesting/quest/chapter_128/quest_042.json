@@ -1,0 +1,37 @@
+{
+  "title": "Forge plant brew",
+  "icon": "minecraft:glass",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_039"
+  ],
+  "description": "Upgrade gold water storage tame power find the farm enchant. Spell bridge collect power crystal portal automate the basic fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Fire craft",
+  "subtitle": "With mine enchant grow with with",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    18,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_076"
+  ],
+  "visibility": "locked",
+  "description": "Rune village your power machine dragon gold collect rune village smelt animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

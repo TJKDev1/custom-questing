@@ -1,0 +1,33 @@
+{
+  "title": "Brew dark smelt",
+  "position": [
+    2,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_170/quest_000"
+  ],
+  "description": "Forge stone tower bridge spell explore. Copper plant your light upgrade first iron breed ancient enchant dragon smelt. Machine crystal storage for power forge storage with gold spell craft. Iron forge nether nether spell dragon rune enchant explore breed tower smelt mine brew. Rune plant craft collect of upgrade explore a fire animal. Village first end basic trade spell rune fish bridge your first of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

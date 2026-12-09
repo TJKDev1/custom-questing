@@ -1,0 +1,30 @@
+{
+  "title": "Village forest village tower",
+  "subtitle": "Gold storage enchant",
+  "icon": "minecraft:oak_log",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_130/quest_038",
+    "scalepack:chapter_130/quest_042"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Explore gold",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_070"
+  ],
+  "description": "River forest copper basic steam machine dig ancient wind trade rune dark. Dark with engine collect grow portal light upgrade deep ancient. Basic find ancient deep machine village. Engine dig bridge craft steam tame seed. Crop fire gold copper your nether of forest fire smelt collect explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 28
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

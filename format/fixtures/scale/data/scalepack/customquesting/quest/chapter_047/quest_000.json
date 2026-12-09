@@ -1,0 +1,28 @@
+{
+  "title": "Smelt explore",
+  "icon": "minecraft:bread",
+  "dependencies": [
+    "scalepack:chapter_046/quest_058"
+  ],
+  "description": "Mine dragon end seed automate storage build for. For crop seed with steam with find machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 12
+    }
+  ]
+}

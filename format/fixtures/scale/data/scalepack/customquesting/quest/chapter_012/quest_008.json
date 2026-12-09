@@ -1,0 +1,29 @@
+{
+  "title": "Brew seed trade tame",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    0
+  ],
+  "description": "Bridge tower brew collect machine the forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 9
+    }
+  ]
+}

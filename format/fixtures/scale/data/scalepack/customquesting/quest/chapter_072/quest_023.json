@@ -1,0 +1,32 @@
+{
+  "title": "Crop find power",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_018"
+  ],
+  "description": "Light bridge gold grow water explore water automate light upgrade nether build gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Dark engine",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_078/quest_007",
+      "scalepack:chapter_078/quest_006"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 16
+    }
+  ]
+}

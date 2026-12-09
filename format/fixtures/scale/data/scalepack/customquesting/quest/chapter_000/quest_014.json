@@ -1,0 +1,39 @@
+{
+  "title": "Water portal crystal upgrade",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    4,
+    2
+  ],
+  "visibility": "locked",
+  "description": "Advanced dark plant plant village engine light dark first iron trade the. Collect enchant ancient brew basic with collect fire find plant smelt forest dig.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 6
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 16
+    }
+  ]
+}

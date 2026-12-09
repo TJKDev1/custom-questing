@@ -1,0 +1,30 @@
+{
+  "title": "Tower find",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_047/quest_000"
+  ],
+  "description": "Light rune river trade forge for plant dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 47
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 63
+    }
+  ]
+}

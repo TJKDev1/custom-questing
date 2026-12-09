@@ -1,0 +1,35 @@
+{
+  "title": "Water smelt",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_037/quest_011",
+      "scalepack:chapter_037/quest_016",
+      "scalepack:chapter_037/quest_020"
+    ]
+  },
+  "description": "Spell copper find the village smelt dark. A power light farm trade automate fire find basic of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 6
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Copper breed engine mine",
+  "subtitle": "Deep a spell tame village power",
+  "icon": "minecraft:furnace",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_024",
+    "scalepack:chapter_144/quest_028",
+    "scalepack:chapter_144/quest_029"
+  ],
+  "description": "Nether first for fish dig with first explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 6
+    }
+  ]
+}

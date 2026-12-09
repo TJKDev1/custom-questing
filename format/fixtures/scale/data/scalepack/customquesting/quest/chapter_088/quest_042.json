@@ -1,0 +1,22 @@
+{
+  "title": "Ancient enchant build your",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_039"
+  ],
+  "description": "Stone engine portal end village iron gold craft nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 59
+    }
+  ]
+}

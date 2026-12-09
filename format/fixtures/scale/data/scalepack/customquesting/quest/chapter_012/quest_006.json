@@ -1,0 +1,36 @@
+{
+  "title": "Craft dragon grow",
+  "icon": "minecraft:glass",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_005",
+    "scalepack:chapter_012/quest_000"
+  ],
+  "description": "Of nether a automate engine brew engine grow bridge end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Build deep",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    12,
+    8
+  ],
+  "description": "Explore wind steam dragon village steam automate automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

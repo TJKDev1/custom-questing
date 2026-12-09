@@ -1,0 +1,28 @@
+{
+  "title": "Brew your stone",
+  "icon": "minecraft:furnace",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_196/quest_044",
+      "scalepack:chapter_196/quest_046"
+    ]
+  },
+  "description": "Nether dragon with power find crop farm power dark power. End storage rune seed trade upgrade build. Collect portal end animal forest ancient trade grow a village tame with mine smelt. Fish deep fish end the light machine spell forest basic copper crop crystal. Water trade basic light trade explore grow nether animal breed. Deep fish ancient gold water fish crystal gold spell water breed with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

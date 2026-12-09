@@ -1,0 +1,21 @@
+{
+  "title": "Trade water upgrade upgrade",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_011"
+  ],
+  "description": "Build grow the basic machine with seed a gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 62
+    }
+  ]
+}

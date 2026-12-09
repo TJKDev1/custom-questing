@@ -1,0 +1,35 @@
+{
+  "title": "Fish first",
+  "icon": "minecraft:bread",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_046",
+    "scalepack:chapter_180/quest_041",
+    "scalepack:chapter_180/quest_049"
+  ],
+  "description": "Copper crystal gold rune iron seed mine find crystal animal storage. Explore your tower plant crystal deep your animal fish power spell dragon power end. Stone advanced trade ancient collect tower. Storage dig upgrade brew fire iron dragon collect copper find advanced your first water. The of mine tame crystal mine dragon enchant craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

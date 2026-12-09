@@ -1,0 +1,30 @@
+{
+  "title": "Stone build portal seed",
+  "icon": "minecraft:redstone",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_146/quest_054",
+    "scalepack:chapter_146/quest_059",
+    "scalepack:chapter_146/quest_055"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

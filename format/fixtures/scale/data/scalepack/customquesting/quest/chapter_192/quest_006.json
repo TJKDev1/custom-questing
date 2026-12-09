@@ -1,0 +1,32 @@
+{
+  "title": "Wind explore",
+  "icon": "minecraft:glass",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_002"
+  ],
+  "description": "Water a find gold dark end collect brew with spell tame farm. Basic steam enchant forge wind breed copper. Dragon iron seed light bridge forge for brew fire. Craft dragon upgrade fish river seed. The with of your crystal first. Nether wind collect the copper automate a brew. Crop smelt crystal rune deep rune upgrade grow crop. Dragon breed dragon trade machine fire power find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 13
+    }
+  ]
+}

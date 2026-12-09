@@ -1,0 +1,29 @@
+{
+  "title": "Power tower",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    2
+  ],
+  "description": "Machine tame farm enchant tame find. Smelt your engine gold a light basic seed collect tower upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 3
+    }
+  ]
+}

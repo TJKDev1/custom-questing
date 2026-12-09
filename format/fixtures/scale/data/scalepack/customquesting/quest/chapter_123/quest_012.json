@@ -1,0 +1,24 @@
+{
+  "title": "Build nether find",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_123/quest_008"
+  ],
+  "visibility": "hidden",
+  "description": "Of water end collect engine first portal animal. Gold stone with collect copper the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 26
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Trade explore collect",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_040"
+  ],
+  "description": "Power iron ancient ancient basic forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 26
+    }
+  ]
+}

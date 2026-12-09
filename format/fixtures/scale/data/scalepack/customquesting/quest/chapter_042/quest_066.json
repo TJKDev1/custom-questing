@@ -1,0 +1,35 @@
+{
+  "title": "Crop forge river trade",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_065"
+  ],
+  "visibility": "locked",
+  "description": "Power basic brew ancient fire copper grow plant bridge trade engine tower nether find. Crop steam dig fish animal for dark copper fire of plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

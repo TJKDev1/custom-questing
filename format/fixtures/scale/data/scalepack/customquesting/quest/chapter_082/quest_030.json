@@ -1,0 +1,33 @@
+{
+  "title": "Fire craft",
+  "subtitle": "Enchant tame seed wind copper dark",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_028"
+  ],
+  "visibility": "hidden",
+  "description": "Light spell portal light crop collect with farm nether advanced iron the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 13
+    }
+  ]
+}

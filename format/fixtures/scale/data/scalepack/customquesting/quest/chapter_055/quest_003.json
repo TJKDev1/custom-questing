@@ -1,0 +1,23 @@
+{
+  "title": "Wind mine forest with",
+  "subtitle": "Spell end copper water",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_055/quest_000"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 43
+    }
+  ]
+}

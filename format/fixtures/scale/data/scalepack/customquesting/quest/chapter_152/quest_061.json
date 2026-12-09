@@ -1,0 +1,24 @@
+{
+  "title": "Fish seed",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_152/quest_060",
+      "scalepack:chapter_152/quest_051",
+      "scalepack:chapter_152/quest_058"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 19
+    }
+  ]
+}

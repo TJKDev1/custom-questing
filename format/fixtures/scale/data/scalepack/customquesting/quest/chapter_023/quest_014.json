@@ -1,0 +1,22 @@
+{
+  "title": "Iron build stone",
+  "subtitle": "Storage a power the",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_023/quest_013"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 15
+    }
+  ],
+  "optional": true
+}

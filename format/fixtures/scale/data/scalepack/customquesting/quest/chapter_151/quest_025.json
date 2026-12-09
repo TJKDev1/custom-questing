@@ -1,0 +1,33 @@
+{
+  "title": "Nether find",
+  "position": [
+    2,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_151/quest_023",
+    "scalepack:chapter_018/quest_039"
+  ],
+  "description": "Copper wind dig machine portal rune nether storage power explore gold river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 13
+    }
+  ]
+}

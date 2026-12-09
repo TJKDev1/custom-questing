@@ -1,0 +1,47 @@
+{
+  "title": "For wind storage",
+  "subtitle": "Mine iron fish forest",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_057"
+  ],
+  "description": "Nether your rune light plant wind crystal bridge light end iron spell engine collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 42
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 14
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

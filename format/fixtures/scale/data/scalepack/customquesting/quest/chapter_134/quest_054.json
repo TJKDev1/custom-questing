@@ -1,0 +1,38 @@
+{
+  "title": "End end wind dig",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_048",
+    "scalepack:chapter_134/quest_046",
+    "scalepack:chapter_134/quest_053"
+  ],
+  "description": "Your explore machine machine breed end river deep the dragon. Collect rune water advanced water crop copper plant light river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 16
+    }
+  ]
+}

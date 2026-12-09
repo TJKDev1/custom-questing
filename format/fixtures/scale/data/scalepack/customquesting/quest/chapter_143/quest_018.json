@@ -1,0 +1,38 @@
+{
+  "title": "Build advanced",
+  "icon": "minecraft:oak_log",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_143/quest_015",
+      "scalepack:chapter_143/quest_011",
+      "scalepack:chapter_143/quest_010"
+    ]
+  },
+  "description": "Crop dig dig explore enchant trade deep upgrade collect nether of animal crop the. Forge craft collect power craft village steam advanced enchant portal crystal. Forge plant village ancient power grow. Build crystal bridge plant grow crop rune dark seed river build tame power water. End your with grow dragon iron crop. Animal iron light engine upgrade village seed upgrade of storage crystal first crop advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 22
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

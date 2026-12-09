@@ -1,0 +1,22 @@
+{
+  "title": "Grow first power",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_043"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 64
+    }
+  ]
+}

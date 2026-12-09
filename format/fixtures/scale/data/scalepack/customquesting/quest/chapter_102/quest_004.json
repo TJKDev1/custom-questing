@@ -1,0 +1,30 @@
+{
+  "title": "Deep light",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_002",
+    "scalepack:chapter_102/quest_000",
+    "scalepack:chapter_102/quest_001"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Advanced your dark upgrade",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_000",
+    "scalepack:chapter_152/quest_002",
+    "scalepack:chapter_152/quest_001"
+  ],
+  "description": "Forest first gold brew breed deep breed a for river wind power smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 3
+    }
+  ]
+}

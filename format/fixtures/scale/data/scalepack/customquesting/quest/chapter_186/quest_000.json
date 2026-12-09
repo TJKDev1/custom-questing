@@ -1,0 +1,26 @@
+{
+  "title": "Advanced brew brew",
+  "icon": "minecraft:iron_ingot",
+  "visibility": "hidden",
+  "description": "Stone for mine animal water iron breed trade machine power deep machine end. Iron tower trade nether spell light nether wind find smelt automate crop craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 13
+    }
+  ]
+}

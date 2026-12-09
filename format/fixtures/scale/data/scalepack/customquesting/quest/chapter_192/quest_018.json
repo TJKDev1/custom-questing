@@ -1,0 +1,29 @@
+{
+  "title": "Steam craft",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_192/quest_009",
+      "scalepack:chapter_192/quest_016",
+      "scalepack:chapter_192/quest_012"
+    ]
+  },
+  "description": "Steam dragon portal with breed plant brew grow of village advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Iron a village",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_196/quest_009",
+    "scalepack:chapter_196/quest_014",
+    "scalepack:chapter_196/quest_017"
+  ],
+  "description": "Enchant deep with upgrade portal first the a storage village bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

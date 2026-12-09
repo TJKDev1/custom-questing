@@ -1,0 +1,21 @@
+{
+  "title": "Stone steam engine copper",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_023"
+  ],
+  "description": "Dig brew spell ancient forest tame storage tower end your nether river your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 38
+    }
+  ]
+}

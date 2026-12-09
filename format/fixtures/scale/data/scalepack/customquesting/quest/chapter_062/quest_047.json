@@ -1,0 +1,38 @@
+{
+  "title": "River forge",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_062/quest_042",
+    "scalepack:chapter_034/quest_050"
+  ],
+  "description": "Upgrade crop wind bridge fish explore advanced animal with end gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 13
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

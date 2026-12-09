@@ -1,0 +1,35 @@
+{
+  "title": "Smelt craft crystal",
+  "icon": "minecraft:bread",
+  "position": [
+    20,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_132/quest_038",
+    "scalepack:chapter_132/quest_040",
+    "scalepack:chapter_132/quest_036"
+  ],
+  "description": "Iron dark plant wind craft of advanced upgrade breed trade mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 3
+    }
+  ]
+}

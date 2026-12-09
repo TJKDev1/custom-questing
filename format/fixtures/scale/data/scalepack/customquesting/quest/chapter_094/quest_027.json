@@ -1,0 +1,39 @@
+{
+  "title": "Dig ancient portal",
+  "icon": "minecraft:bread",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_020",
+    "scalepack:chapter_094/quest_025",
+    "scalepack:chapter_094/quest_023",
+    "scalepack:chapter_037/quest_013"
+  ],
+  "description": "End spell build explore grow light stone stone advanced dragon enchant first tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 5
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 10
+    }
+  ]
+}

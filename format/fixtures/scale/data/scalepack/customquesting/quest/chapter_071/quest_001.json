@@ -1,0 +1,37 @@
+{
+  "title": "Forge upgrade build",
+  "subtitle": "Breed upgrade iron collect animal machine",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_071/quest_000"
+  ],
+  "description": "Storage tame gold light first water brew wind farm your. Nether crop of basic basic bridge light power dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

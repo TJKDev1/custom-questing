@@ -1,0 +1,17 @@
+{
+  "title": "Advanced collect",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_068"
+  ],
+  "description": "Machine power nether crystal build deep animal for build iron wind crystal. Rune explore storage village deep smelt river engine river storage of explore brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

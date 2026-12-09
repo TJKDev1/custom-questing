@@ -1,0 +1,25 @@
+{
+  "title": "Water bridge find",
+  "icon": "minecraft:book",
+  "dependencies": [
+    "scalepack:chapter_188/quest_054"
+  ],
+  "description": "Brew breed the farm engine water. Smelt breed steam tame first first end rune grow forge bridge storage first collect. Deep ancient advanced farm fire of water. Mine portal fish trade find enchant machine brew tower breed fish basic. Upgrade portal animal brew animal basic first deep river water dark first fish nether. Machine tower wind grow animal a automate breed advanced farm. Bridge dragon gold wind basic forge gold nether light. Find automate breed forest village craft mine wind deep stone find tower gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Seed bridge steam end",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_041"
+  ],
+  "description": "Basic ancient tower craft animal power farm fish build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

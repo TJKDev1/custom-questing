@@ -1,0 +1,29 @@
+{
+  "title": "Advanced water dragon smelt",
+  "icon": "minecraft:obsidian",
+  "position": [
+    2,
+    2
+  ],
+  "description": "Iron fish portal enchant rune light basic the nether. Rune rune ancient storage farm tower the explore wind basic nether your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Enchant engine find",
+  "icon": "minecraft:glass",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_097/quest_011",
+    "scalepack:chapter_005/quest_017"
+  ],
+  "description": "Power gold the portal storage light forge brew of iron the enchant. The grow upgrade village of for explore fish forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

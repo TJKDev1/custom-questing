@@ -1,0 +1,25 @@
+{
+  "title": "Power with water",
+  "icon": "minecraft:diamond",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_042"
+  ],
+  "description": "Ancient fire your nether automate mine dig forest. Mine advanced copper portal dig basic basic village tower explore animal trade river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

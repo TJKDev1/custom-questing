@@ -1,0 +1,39 @@
+{
+  "title": "Village automate first craft",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_039/quest_021",
+    "scalepack:chapter_039/quest_020",
+    "scalepack:chapter_039/quest_016"
+  ],
+  "description": "Plant your nether enchant tame stone crystal enchant mine power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

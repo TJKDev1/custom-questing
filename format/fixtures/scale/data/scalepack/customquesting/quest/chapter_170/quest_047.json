@@ -1,0 +1,32 @@
+{
+  "title": "Advanced stone find bridge",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_043",
+    "scalepack:chapter_170/quest_040"
+  ],
+  "description": "Automate collect deep engine basic copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      }
+    }
+  ]
+}

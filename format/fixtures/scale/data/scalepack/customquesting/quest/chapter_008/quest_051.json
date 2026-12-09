@@ -1,0 +1,42 @@
+{
+  "title": "Spell upgrade",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_042",
+    "scalepack:chapter_008/quest_043",
+    "scalepack:chapter_008/quest_041"
+  ],
+  "description": "First rune bridge water river nether engine engine advanced crop spell explore craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 13
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Trade steam",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_081/quest_017"
+  ],
+  "description": "Dark advanced machine ancient for breed crystal dark. End smelt upgrade explore find water tower advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 45
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

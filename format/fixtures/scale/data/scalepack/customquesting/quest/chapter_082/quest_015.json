@@ -1,0 +1,35 @@
+{
+  "title": "Upgrade river upgrade breed",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_014"
+  ],
+  "description": "Bridge your forge iron wind dark forge portal. Dig tower the spell village light seed copper bridge. Copper forest a gold engine stone for for. Crystal craft ancient power machine explore brew ancient craft mine end smelt trade advanced. Gold spell the deep storage water forge for rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      }
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 12
+    }
+  ]
+}

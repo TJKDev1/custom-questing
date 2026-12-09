@@ -1,0 +1,22 @@
+{
+  "title": "Smelt steam dragon",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_000"
+  ],
+  "visibility": "hidden",
+  "description": "Build fish end trade stone crystal end nether brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 6
+    }
+  ]
+}

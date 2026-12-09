@@ -1,0 +1,25 @@
+{
+  "title": "Light machine forge",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_097/quest_004"
+  ],
+  "description": "Mine forge water first upgrade light smelt tower fire storage gold power. Water fish the seed collect the fire plant advanced plant explore end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 32
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

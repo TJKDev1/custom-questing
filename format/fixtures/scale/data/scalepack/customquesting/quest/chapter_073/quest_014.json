@@ -1,0 +1,35 @@
+{
+  "title": "Dig light rune",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_073/quest_013",
+      "scalepack:chapter_063/quest_007"
+    ]
+  },
+  "description": "Grow trade of machine plant engine first forge nether. Advanced farm dark end ancient brew build your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 5
+    }
+  ]
+}

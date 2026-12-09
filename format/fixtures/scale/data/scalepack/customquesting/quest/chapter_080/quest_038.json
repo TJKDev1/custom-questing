@@ -1,0 +1,29 @@
+{
+  "title": "Dragon portal",
+  "subtitle": "Portal grow light fire",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_036"
+  ],
+  "description": "Spell build breed smelt steam spell a copper spell for crystal stone power for. Engine automate craft river enchant automate automate automate water iron light. Stone dark ancient crop nether copper forest basic tame forge of rune. Iron dragon ancient collect machine plant ancient for explore the. Find nether crop copper engine crystal basic power river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Farm fire collect",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_062/quest_001",
+    "scalepack:chapter_062/quest_000"
+  ],
+  "description": "The grow explore village fish breed bridge fish engine dig. Light crop breed dragon stone the end steam seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

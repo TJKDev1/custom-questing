@@ -1,0 +1,33 @@
+{
+  "title": "Basic portal nether",
+  "subtitle": "Smelt forge deep for",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_017",
+    "scalepack:chapter_100/quest_015"
+  ],
+  "description": "Animal advanced portal machine dark tower spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 14
+    }
+  ]
+}

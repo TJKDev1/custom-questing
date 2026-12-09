@@ -1,0 +1,27 @@
+{
+  "title": "Tower storage fire",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_087/quest_003",
+      "scalepack:chapter_087/quest_007",
+      "scalepack:chapter_087/quest_002"
+    ]
+  },
+  "description": "Enchant a your fish forge iron for steam of for your ancient first. Engine crop copper bridge upgrade basic water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 16
+    }
+  ]
+}

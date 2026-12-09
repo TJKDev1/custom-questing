@@ -1,0 +1,32 @@
+{
+  "title": "Forge grow",
+  "icon": "minecraft:redstone",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_040"
+  ],
+  "description": "Storage brew portal end a advanced advanced ancient of storage forge water. Ancient crystal wind for plant animal light river bridge seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 4
+    }
+  ]
+}

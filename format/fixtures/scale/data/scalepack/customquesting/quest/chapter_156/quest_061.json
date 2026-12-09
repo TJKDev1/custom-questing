@@ -1,0 +1,39 @@
+{
+  "title": "Dark ancient",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_156/quest_060",
+      "scalepack:chapter_088/quest_051"
+    ]
+  },
+  "description": "Grow find power basic breed ancient gold light tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

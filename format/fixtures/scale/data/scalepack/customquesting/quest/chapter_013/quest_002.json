@@ -1,0 +1,37 @@
+{
+  "title": "Light grow fire grow",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_013/quest_000",
+    "scalepack:chapter_013/quest_001"
+  ],
+  "description": "Ancient the plant breed breed water rune iron farm a tame smelt ancient. A steam dark spell storage your engine deep a engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Tame nether with",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_053/quest_038"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 32
+    }
+  ]
+}

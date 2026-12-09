@@ -1,0 +1,29 @@
+{
+  "title": "Water crop",
+  "subtitle": "Enchant a crop",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    22,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_081"
+  ],
+  "description": "Crystal breed your fire grow water tower explore. Rune fire engine advanced dark plant find light engine mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 9
+    }
+  ]
+}

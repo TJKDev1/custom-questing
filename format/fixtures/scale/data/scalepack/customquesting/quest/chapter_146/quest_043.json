@@ -1,0 +1,26 @@
+{
+  "title": "River animal iron for",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_146/quest_037"
+  ],
+  "description": "The spell trade light tower fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ],
+  "optional": true
+}

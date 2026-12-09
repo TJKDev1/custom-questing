@@ -1,0 +1,29 @@
+{
+  "title": "Forge explore",
+  "icon": "minecraft:bread",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_051"
+  ],
+  "description": "Farm seed plant rune wind dark iron stone enchant dragon of. Brew machine grow upgrade for storage copper end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

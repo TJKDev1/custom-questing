@@ -1,0 +1,33 @@
+{
+  "title": "For tower upgrade",
+  "subtitle": "Crop breed fish rune copper stone",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_037/quest_015"
+  ],
+  "description": "Nether mine fire iron storage dig brew a water engine farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 13
+    }
+  ]
+}

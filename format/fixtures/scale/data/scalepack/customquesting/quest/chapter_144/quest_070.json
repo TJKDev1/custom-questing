@@ -1,0 +1,22 @@
+{
+  "title": "Advanced animal deep",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_065"
+  ],
+  "description": "River your deep smelt iron brew bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "With a smelt",
+  "subtitle": "Nether forge smelt",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_187/quest_038",
+    "scalepack:chapter_187/quest_031",
+    "scalepack:chapter_187/quest_034"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 40
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 20
+    }
+  ]
+}

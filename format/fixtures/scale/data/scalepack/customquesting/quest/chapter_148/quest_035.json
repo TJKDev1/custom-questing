@@ -1,0 +1,42 @@
+{
+  "title": "Spell tower wind",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_033",
+    "scalepack:chapter_008/quest_022"
+  ],
+  "description": "Collect find the light power breed forest seed ancient deep breed dark portal basic. Crop rune mine crop dragon plant dark brew grow with seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 9
+    }
+  ]
+}

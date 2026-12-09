@@ -1,0 +1,21 @@
+{
+  "title": "Light of tame mine",
+  "position": [
+    2,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_068"
+  ],
+  "description": "Village tame steam end crop power village portal farm nether trade breed upgrade advanced. Fire power the engine fire fire farm copper wind dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 29
+    }
+  ]
+}

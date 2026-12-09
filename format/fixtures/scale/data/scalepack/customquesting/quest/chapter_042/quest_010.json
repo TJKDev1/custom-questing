@@ -1,0 +1,22 @@
+{
+  "title": "Iron enchant",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_002",
+    "scalepack:chapter_042/quest_004"
+  ],
+  "description": "Village basic tame farm forge a village smelt steam river mine water. Stone grow seed iron grow smelt animal find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 37
+    }
+  ]
+}

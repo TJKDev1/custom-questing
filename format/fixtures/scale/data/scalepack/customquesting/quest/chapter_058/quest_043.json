@@ -1,0 +1,57 @@
+{
+  "title": "Your end with stone",
+  "subtitle": "Dig smelt dig breed light",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_058/quest_041",
+      "scalepack:chapter_058/quest_040"
+    ]
+  },
+  "description": "Gold stone forest deep forge crop water crystal plant river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 44
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 40
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 2
+    }
+  ]
+}

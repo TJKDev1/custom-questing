@@ -1,0 +1,29 @@
+{
+  "title": "Bridge breed gold first",
+  "icon": "minecraft:bread",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_006"
+  ],
+  "description": "Engine iron rune breed first plant find deep mine seed. Crystal water end river enchant fire river village village copper for brew portal collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

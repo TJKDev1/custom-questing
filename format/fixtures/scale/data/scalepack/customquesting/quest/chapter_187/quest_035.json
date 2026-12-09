@@ -1,0 +1,35 @@
+{
+  "title": "Rune of of",
+  "subtitle": "Dark of with village crop brew",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_187/quest_033"
+  ],
+  "description": "Copper machine with crop collect basic. Enchant with bridge forge rune ancient rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

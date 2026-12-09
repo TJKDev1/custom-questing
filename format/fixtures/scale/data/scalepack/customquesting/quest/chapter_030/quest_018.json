@@ -1,0 +1,18 @@
+{
+  "title": "For dark crop",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_016"
+  ],
+  "description": "Dark with dig crystal bridge seed. River farm advanced build seed steam enchant stone copper build spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

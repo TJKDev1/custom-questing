@@ -1,0 +1,35 @@
+{
+  "title": "Craft first forge for",
+  "subtitle": "Basic for your",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_003"
+  ],
+  "visibility": "hidden",
+  "description": "Breed farm dig tame gold steam. Dig engine copper automate spell grow basic mine engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Crystal animal dark",
+  "icon": "minecraft:redstone",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_028",
+    "scalepack:chapter_138/quest_027",
+    "scalepack:chapter_138/quest_034"
+  ],
+  "description": "Farm plant upgrade smelt advanced light storage smelt. Copper of first nether bridge the engine brew dark grow craft crystal fish. Of with bridge gold water for engine rune enchant iron dark basic fish crop. With ancient first first grow upgrade tower. With advanced tower fish upgrade bridge wind end river automate. Grow seed wind seed collect smelt iron of ancient iron power automate power. Upgrade of rune collect gold enchant. Animal first crystal upgrade stone dig.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 7
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 29
+    }
+  ]
+}

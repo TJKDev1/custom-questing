@@ -1,0 +1,21 @@
+{
+  "title": "With the brew",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_041/quest_035"
+  ],
+  "description": "Upgrade for collect craft build fish smelt. Animal tower river gold upgrade crop crop gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 63
+    }
+  ]
+}

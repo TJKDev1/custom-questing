@@ -1,0 +1,30 @@
+{
+  "title": "Upgrade bridge",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_023"
+  ],
+  "description": "End a breed grow forest collect river copper bridge village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 20
+    }
+  ]
+}

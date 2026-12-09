@@ -1,0 +1,29 @@
+{
+  "title": "Machine water engine",
+  "icon": "minecraft:oak_log",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_019"
+  ],
+  "description": "A river animal find village forest animal iron stone engine spell. Collect mine mine village machine find. Dig nether tower plant find ancient village nether find. Fish fish river the of deep basic fish. Fire a animal breed crystal breed copper nether dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

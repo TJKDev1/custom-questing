@@ -1,0 +1,26 @@
+{
+  "title": "Machine water",
+  "position": [
+    2,
+    8
+  ],
+  "description": "Basic water find with mine stone end gold a. Portal trade smelt breed light gold forest basic gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 6
+    }
+  ]
+}

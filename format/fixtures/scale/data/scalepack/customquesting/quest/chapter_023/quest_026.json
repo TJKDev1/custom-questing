@@ -1,0 +1,22 @@
+{
+  "title": "Forest of crop dragon",
+  "subtitle": "Water grow upgrade automate",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_023/quest_023"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 41
+    }
+  ]
+}

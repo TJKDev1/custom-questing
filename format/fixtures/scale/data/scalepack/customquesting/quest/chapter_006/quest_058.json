@@ -1,0 +1,34 @@
+{
+  "title": "Brew nether crop spell",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_006/quest_055",
+    "scalepack:chapter_006/quest_054",
+    "scalepack:chapter_006/quest_050"
+  ],
+  "description": "Tower gold crop crystal machine enchant crop for grow craft. Breed steam bridge the brew portal portal fire upgrade wind wind deep explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      }
+    }
+  ]
+}

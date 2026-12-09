@@ -1,0 +1,17 @@
+{
+  "title": "Tame farm breed crop",
+  "dependencies": [
+    "scalepack:chapter_107/quest_030"
+  ],
+  "description": "Gold fire iron forest fire collect seed farm tame basic crystal brew smelt collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 11
+    }
+  ]
+}

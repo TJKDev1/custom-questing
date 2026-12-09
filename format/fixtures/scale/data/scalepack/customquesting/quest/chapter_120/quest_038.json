@@ -1,0 +1,32 @@
+{
+  "title": "Steam trade",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_120/quest_033"
+  ],
+  "description": "Plant seed brew copper copper plant smelt steam crystal nether basic a crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 10
+    }
+  ]
+}

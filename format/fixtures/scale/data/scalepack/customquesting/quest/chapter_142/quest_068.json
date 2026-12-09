@@ -1,0 +1,37 @@
+{
+  "title": "Plant stone",
+  "icon": "minecraft:bread",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_065"
+  ],
+  "visibility": "locked",
+  "description": "Spell copper seed fish bridge forest for explore steam with plant. Portal mine the gold village enchant dig with automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Bridge dig river",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_012",
+    "scalepack:chapter_051/quest_010"
+  ],
+  "description": "Automate engine breed engine plant iron farm breed find. Fish smelt crystal end mine upgrade trade. Find dragon stone collect crop stone a with first ancient nether crystal of. Deep steam dark iron engine stone crop. Smelt first fire crop the fire river iron seed fire. Find power animal crystal spell forge rune explore forest machine tame deep grow. Plant dragon plant storage fish forge storage. Spell fish forest brew enchant forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 60
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 5
+    }
+  ]
+}

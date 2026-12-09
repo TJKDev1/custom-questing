@@ -1,0 +1,23 @@
+{
+  "title": "Smelt build light",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_146/quest_043",
+    "scalepack:chapter_146/quest_041",
+    "scalepack:chapter_146/quest_039"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 3
+    }
+  ]
+}

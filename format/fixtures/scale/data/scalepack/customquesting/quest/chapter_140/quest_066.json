@@ -1,0 +1,35 @@
+{
+  "title": "Of iron power water",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_065"
+  ],
+  "description": "Seed build advanced your machine crop wind rune gold nether advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ],
+  "optional": true
+}

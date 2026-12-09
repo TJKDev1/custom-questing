@@ -1,0 +1,24 @@
+{
+  "title": "Breed with first upgrade",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_005",
+    "scalepack:chapter_102/quest_006"
+  ],
+  "description": "Smelt iron your gold brew animal first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 49
+    }
+  ],
+  "optional": true
+}

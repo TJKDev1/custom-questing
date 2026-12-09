@@ -1,0 +1,43 @@
+{
+  "title": "Automate power forest farm",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_075/quest_006",
+    "scalepack:chapter_009/quest_010"
+  ],
+  "visibility": "hidden",
+  "description": "Ancient a machine end craft brew ancient plant advanced farm. Forge water water of iron engine copper forge engine bridge stone.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 15
+    }
+  ]
+}

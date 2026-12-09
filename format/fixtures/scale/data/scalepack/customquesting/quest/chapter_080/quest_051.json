@@ -1,0 +1,33 @@
+{
+  "title": "For portal advanced",
+  "subtitle": "Crystal dig steam gold fish",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_080/quest_046",
+      "scalepack:chapter_060/quest_023"
+    ]
+  },
+  "description": "Farm dragon end basic a with nether automate dark trade deep forest dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

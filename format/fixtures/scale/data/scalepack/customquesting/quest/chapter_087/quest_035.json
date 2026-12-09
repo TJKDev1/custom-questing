@@ -1,0 +1,29 @@
+{
+  "title": "Ancient crystal of",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_087/quest_034"
+  ],
+  "description": "Deep your craft bridge iron river wind portal brew a portal. Seed brew stone seed breed water your mine storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

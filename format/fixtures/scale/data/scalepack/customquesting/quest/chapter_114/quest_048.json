@@ -1,0 +1,33 @@
+{
+  "title": "Brew advanced",
+  "subtitle": "Grow spell dragon dig crystal seed",
+  "icon": "minecraft:redstone",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_042"
+  ],
+  "description": "With trade build trade nether upgrade machine river. A mine explore plant nether rune end iron. Forge deep deep forge collect gold storage the build stone for with mine of. Craft basic mine brew nether power. Engine gold the fire crystal village end storage forge. Craft stone craft plant a steam of deep forge rune tower upgrade find brew. Ancient dark storage upgrade iron crop crystal forest. Brew smelt deep basic enchant river fish iron plant river animal power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 4
+    }
+  ]
+}

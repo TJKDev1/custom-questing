@@ -1,0 +1,41 @@
+{
+  "title": "End breed tower",
+  "icon": "minecraft:obsidian",
+  "dependencies": [
+    "scalepack:chapter_148/quest_078"
+  ],
+  "description": "Of animal dig craft brew engine first. Bridge ancient end upgrade breed mine bridge light for portal iron of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 20
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

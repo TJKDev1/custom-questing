@@ -1,0 +1,20 @@
+{
+  "title": "Steam rune ancient tower",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_068/quest_065",
+      "scalepack:chapter_059/quest_002"
+    ]
+  },
+  "description": "Light animal fire village a smelt enchant gold basic river of mine crop. Deep rune of a dig portal for forge enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

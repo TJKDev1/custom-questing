@@ -1,0 +1,22 @@
+{
+  "title": "Machine animal",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_083/quest_015",
+    "scalepack:chapter_014/quest_062"
+  ],
+  "description": "Smelt deep village first a with crop ancient spell breed tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 39
+    }
+  ]
+}

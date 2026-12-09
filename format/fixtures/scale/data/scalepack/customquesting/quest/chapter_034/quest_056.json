@@ -1,0 +1,41 @@
+{
+  "title": "First a stone dragon",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_046",
+    "scalepack:chapter_034/quest_051"
+  ],
+  "description": "Tame trade iron river dark build iron steam seed of grow. Craft gold crop deep enchant nether first farm light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 7
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 2
+    }
+  ]
+}

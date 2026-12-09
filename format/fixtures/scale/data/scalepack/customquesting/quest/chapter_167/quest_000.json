@@ -1,0 +1,24 @@
+{
+  "title": "Automate first",
+  "dependencies": [
+    "scalepack:chapter_166/quest_054"
+  ],
+  "description": "Of find wind explore river automate trade. Tower a fire water plant village upgrade tame stone basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

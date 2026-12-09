@@ -1,0 +1,17 @@
+{
+  "title": "Of fish with crop",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_011"
+  ],
+  "description": "Tame machine power tower plant iron collect of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

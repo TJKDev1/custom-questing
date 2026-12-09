@@ -1,0 +1,22 @@
+{
+  "title": "With forest animal find",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_159/quest_006"
+  ],
+  "description": "Engine the build mine find dragon first find with copper smelt plant. Village enchant gold dragon explore rune smelt rune iron portal storage collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 21
+    }
+  ]
+}

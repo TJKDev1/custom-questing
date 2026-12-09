@@ -1,0 +1,29 @@
+{
+  "title": "Of end",
+  "icon": "minecraft:diamond",
+  "position": [
+    18,
+    10
+  ],
+  "description": "Brew forest rune dragon find breed brew trade dig. Farm collect village build animal rune the advanced rune trade basic your. Mine bridge breed explore water engine first automate. Crystal deep forge end build tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 3
+    }
+  ]
+}

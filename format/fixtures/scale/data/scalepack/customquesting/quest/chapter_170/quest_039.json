@@ -1,0 +1,35 @@
+{
+  "title": "Copper village dragon wind",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_034"
+  ],
+  "description": "Tame village automate portal end farm basic portal seed automate basic seed. For copper engine farm find wind copper build seed forge end your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ],
+  "optional": true
+}

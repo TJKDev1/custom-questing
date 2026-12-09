@@ -1,0 +1,23 @@
+{
+  "title": "Storage craft explore breed",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_048"
+  ],
+  "description": "Breed forge tame engine craft animal dragon. Gold ancient explore smelt advanced stone forest.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 14
+    }
+  ]
+}

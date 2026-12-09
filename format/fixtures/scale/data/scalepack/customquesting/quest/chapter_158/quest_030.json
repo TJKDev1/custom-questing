@@ -1,0 +1,31 @@
+{
+  "title": "First find",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_023",
+    "scalepack:chapter_158/quest_026",
+    "scalepack:chapter_158/quest_029"
+  ],
+  "description": "Light bridge gold power iron seed trade crop forest for river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 37
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 26
+    }
+  ]
+}

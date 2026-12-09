@@ -1,0 +1,33 @@
+{
+  "title": "Tower rune deep",
+  "subtitle": "First trade engine the upgrade fish",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_155/quest_016"
+  ],
+  "description": "Brew crystal river farm your ancient crop craft stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 3
+    }
+  ]
+}

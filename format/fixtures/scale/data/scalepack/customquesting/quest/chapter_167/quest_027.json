@@ -1,0 +1,21 @@
+{
+  "title": "Your portal forest breed",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_026"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 36
+    }
+  ]
+}

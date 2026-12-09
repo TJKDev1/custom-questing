@@ -1,0 +1,26 @@
+{
+  "title": "Power mine animal crop",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    14,
+    4
+  ],
+  "size": 1.5,
+  "description": "With fire automate plant with machine machine the farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 8
+    }
+  ]
+}

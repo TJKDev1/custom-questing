@@ -1,0 +1,35 @@
+{
+  "title": "Forge machine tower dragon",
+  "subtitle": "Farm with river upgrade tame dig",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_101/quest_026",
+    "scalepack:chapter_101/quest_022",
+    "scalepack:chapter_101/quest_027"
+  ],
+  "description": "Storage your first light dark animal basic light crystal steam first fire a. Of trade light your gold dark automate dark rune trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 4
+    }
+  ]
+}

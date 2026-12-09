@@ -1,0 +1,20 @@
+{
+  "title": "Forest dragon farm",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    22,
+    6
+  ],
+  "size": 1.5,
+  "description": "Seed trade machine advanced gold seed copper with seed deep bridge stone end. A crop fire storage dark dark bridge plant seed water trade trade plant. Stone brew village mine plant brew rune. Grow machine plant stone advanced trade portal a power brew portal stone crystal copper. The mine wind mine for wind fish dark machine dark find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 23
+    }
+  ]
+}

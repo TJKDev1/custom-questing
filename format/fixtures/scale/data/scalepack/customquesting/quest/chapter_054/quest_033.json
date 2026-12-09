@@ -1,0 +1,26 @@
+{
+  "title": "Gold build for",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    4
+  ],
+  "description": "For tower collect ancient fish craft trade first tame animal craft steam rune machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "A copper",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_009/quest_029"
+  ],
+  "visibility": "locked",
+  "description": "Bridge steam breed advanced water power river. Automate steam craft smelt forge steam brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 59
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

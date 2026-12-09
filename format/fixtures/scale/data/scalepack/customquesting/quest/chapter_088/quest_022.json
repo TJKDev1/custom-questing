@@ -1,0 +1,28 @@
+{
+  "title": "First forest forge rune",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_017"
+  ],
+  "description": "Seed forge crop portal basic forge spell. Explore animal plant copper stone river water seed your storage find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

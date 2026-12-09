@@ -1,0 +1,32 @@
+{
+  "title": "Mine breed animal fish",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_038",
+    "scalepack:chapter_014/quest_039",
+    "scalepack:chapter_014/quest_037"
+  ],
+  "description": "Rune grow grow village brew dark engine automate smelt spell. Animal nether first dragon upgrade engine of for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      }
+    }
+  ]
+}

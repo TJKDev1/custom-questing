@@ -1,0 +1,38 @@
+{
+  "title": "Wind dragon spell",
+  "icon": "minecraft:redstone",
+  "position": [
+    6,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_170/quest_000"
+  ],
+  "description": "Wind advanced trade plant with of animal crystal tame forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

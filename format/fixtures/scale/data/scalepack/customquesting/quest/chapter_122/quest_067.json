@@ -1,0 +1,29 @@
+{
+  "title": "Breed your machine",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_062"
+  ],
+  "description": "Smelt engine forge ancient nether breed fire. Seed with of find light with seed light wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

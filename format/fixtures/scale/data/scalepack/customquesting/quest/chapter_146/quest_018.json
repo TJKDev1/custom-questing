@@ -1,0 +1,41 @@
+{
+  "title": "Crystal forest advanced",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    12,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_146/quest_012"
+  ],
+  "description": "Portal forest tower tower machine wind bridge dragon. Dragon farm the forest nether trade power rune dig portal dragon seed fire mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 37
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 12
+    }
+  ]
+}

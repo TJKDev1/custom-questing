@@ -1,0 +1,33 @@
+{
+  "title": "Portal first",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_052",
+    "scalepack:chapter_104/quest_049",
+    "scalepack:chapter_104/quest_054"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 13
+    }
+  ]
+}

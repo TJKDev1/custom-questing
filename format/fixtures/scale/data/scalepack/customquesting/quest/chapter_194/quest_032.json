@@ -1,0 +1,33 @@
+{
+  "title": "Deep end",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_031"
+  ],
+  "description": "Spell light bridge storage build forest enchant water tame gold village light. Portal steam animal plant of forest crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

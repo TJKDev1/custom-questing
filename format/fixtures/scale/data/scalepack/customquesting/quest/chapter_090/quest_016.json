@@ -1,0 +1,22 @@
+{
+  "title": "Gold crystal",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_090/quest_015"
+  ],
+  "visibility": "secret",
+  "description": "First grow plant stone smelt fish breed with dig with village portal advanced. Smelt first enchant storage your advanced nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 40
+    }
+  ]
+}

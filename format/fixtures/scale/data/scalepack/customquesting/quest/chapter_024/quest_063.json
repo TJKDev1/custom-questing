@@ -1,0 +1,23 @@
+{
+  "title": "Basic explore",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_057",
+    "scalepack:chapter_024/quest_061"
+  ],
+  "description": "Iron ancient copper breed trade your build engine basic of. Craft fish light with water build engine light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 31
+    }
+  ]
+}

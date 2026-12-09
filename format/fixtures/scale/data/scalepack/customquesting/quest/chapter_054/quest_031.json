@@ -1,0 +1,38 @@
+{
+  "title": "Breed ancient fish craft",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_054/quest_025"
+  ],
+  "visibility": "hidden",
+  "description": "Rune engine storage rune portal dig dark dragon wind. Spell dig dragon fish crop build. Crystal end rune steam iron forge ancient gold dragon automate. Collect your portal deep a gold fish fire fish. Of engine tame advanced advanced trade dark of portal farm fish power fire portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 15
+    }
+  ]
+}

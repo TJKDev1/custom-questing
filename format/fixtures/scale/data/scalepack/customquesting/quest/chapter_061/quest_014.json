@@ -1,0 +1,31 @@
+{
+  "title": "Deep craft",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_061/quest_009",
+      "scalepack:chapter_061/quest_010"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

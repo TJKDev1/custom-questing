@@ -1,0 +1,38 @@
+{
+  "title": "Fish build farm wind",
+  "icon": "minecraft:furnace",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_151/quest_023"
+  ],
+  "visibility": "locked",
+  "description": "Your smelt gold the brew gold end collect. Seed upgrade light with find forge storage copper your upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

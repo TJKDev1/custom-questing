@@ -1,0 +1,39 @@
+{
+  "title": "Craft grow breed",
+  "icon": "minecraft:wheat",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_020",
+    "scalepack:chapter_084/quest_013",
+    "scalepack:chapter_084/quest_014"
+  ],
+  "description": "Animal animal deep plant river collect machine first breed ancient. Copper fire portal ancient trade steam collect machine first. Breed build tame machine forest copper. Build bridge iron a dragon ancient gold. For nether machine trade fire rune of forest automate for mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

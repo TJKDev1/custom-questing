@@ -1,0 +1,24 @@
+{
+  "title": "Machine for",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_017",
+    "scalepack:chapter_078/quest_014",
+    "scalepack:chapter_078/quest_020"
+  ],
+  "description": "Forest dig iron deep of river tame your spell portal stone wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 38
+    }
+  ]
+}

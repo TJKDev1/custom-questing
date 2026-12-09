@@ -1,0 +1,29 @@
+{
+  "title": "Forest light",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_185/quest_013"
+  ],
+  "description": "The crystal dark tower grow fire smelt storage forge tame grow collect. Brew fire power wind breed mine rune of your first grow crop river crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "title": "River brew portal",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_177/quest_004"
+  ],
+  "description": "Dragon light storage brew your dig a enchant dragon power. Fish with iron iron gold stone rune portal upgrade deep gold dig gold. Trade the tower bridge wind automate seed portal. Explore forest explore water your end forest storage power spell dig upgrade river. Brew first forest trade find forge basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 26
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Trade end",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_034"
+  ],
+  "description": "Craft with dig for deep your crystal for dark power with seed nether. Find enchant village water first rune with for rune mine for end basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 30
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Breed grow mine end",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_069"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 4
+    }
+  ]
+}

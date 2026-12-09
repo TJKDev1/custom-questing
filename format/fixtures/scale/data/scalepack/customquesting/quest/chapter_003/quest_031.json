@@ -1,0 +1,30 @@
+{
+  "title": "A enchant breed brew",
+  "subtitle": "Mine breed find fire stone",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_003/quest_030"
+  ],
+  "description": "Plant fish fire engine build trade. Dark fish ancient upgrade the bridge dig crystal enchant forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

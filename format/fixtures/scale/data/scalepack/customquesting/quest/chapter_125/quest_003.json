@@ -1,0 +1,29 @@
+{
+  "title": "Steam fire iron",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_125/quest_000"
+  ],
+  "visibility": "locked",
+  "description": "Steam the crop forest crystal build advanced bridge plant stone find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "title": "River crop",
+  "icon": "minecraft:furnace",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_046"
+  ],
+  "description": "Farm power deep animal for copper gold engine. Crop power spell upgrade nether dragon forge mine crystal gold iron. Tower engine your bridge animal fish light. Nether the spell crystal mine craft brew engine tower breed first. Wind machine machine build grow basic build breed. The copper river tower animal spell fish fish power farm advanced craft. Find portal your tame automate wind. Rune brew ancient breed of upgrade animal stone iron stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 44
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Craft seed",
+  "icon": "minecraft:furnace",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_062"
+  ],
+  "description": "Storage mine enchant mine river engine bridge power enchant farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

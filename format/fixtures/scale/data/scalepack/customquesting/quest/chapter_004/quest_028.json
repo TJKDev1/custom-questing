@@ -1,0 +1,26 @@
+{
+  "title": "Spell copper tower first",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_026"
+  ],
+  "description": "A light mine portal explore for machine river find fire. Fish tame explore rune power tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 47
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

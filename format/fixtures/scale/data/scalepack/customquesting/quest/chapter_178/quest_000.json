@@ -1,0 +1,33 @@
+{
+  "title": "Your fire stone basic",
+  "icon": "minecraft:blaze_rod",
+  "dependencies": [
+    "scalepack:chapter_177/quest_042"
+  ],
+  "description": "Crystal for advanced plant crop crop rune smelt steam crystal mine trade the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 13
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

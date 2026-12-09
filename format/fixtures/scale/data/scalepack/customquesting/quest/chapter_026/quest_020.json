@@ -1,0 +1,32 @@
+{
+  "title": "Collect nether end enchant",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_026/quest_013",
+      "scalepack:chapter_026/quest_014",
+      "scalepack:chapter_026/quest_015"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

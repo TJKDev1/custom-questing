@@ -1,0 +1,28 @@
+{
+  "title": "Light wind explore deep",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_047/quest_018"
+  ],
+  "description": "Dig crystal explore crop plant seed build grow grow stone water. Crop end dragon forge plant with basic light portal the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

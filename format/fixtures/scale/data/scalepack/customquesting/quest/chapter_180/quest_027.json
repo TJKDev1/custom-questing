@@ -1,0 +1,33 @@
+{
+  "title": "Power upgrade automate trade",
+  "subtitle": "Ancient end upgrade automate dark breed",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_024"
+  ],
+  "description": "Breed smelt nether forge storage fire build farm deep wind grow mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 8
+    }
+  ]
+}

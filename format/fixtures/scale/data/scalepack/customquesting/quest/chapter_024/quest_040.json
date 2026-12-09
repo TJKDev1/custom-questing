@@ -1,0 +1,31 @@
+{
+  "title": "Collect storage crystal",
+  "icon": "minecraft:book",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_034",
+    "scalepack:chapter_024/quest_030",
+    "scalepack:chapter_024/quest_032"
+  ],
+  "description": "Stone spell crop automate dark for forge dig dig engine a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

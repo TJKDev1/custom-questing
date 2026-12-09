@@ -1,0 +1,20 @@
+{
+  "title": "Basic grow the",
+  "subtitle": "Bridge advanced a engine",
+  "icon": "minecraft:book",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_010",
+    "scalepack:chapter_144/quest_004"
+  ],
+  "description": "Village machine your fish plant river brew light of deep first for. Machine dragon a fish power ancient forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

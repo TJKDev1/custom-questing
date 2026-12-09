@@ -1,0 +1,29 @@
+{
+  "title": "Enchant tower river",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_018"
+  ],
+  "description": "Plant trade dragon forest seed dark river crystal river crystal. Tower crystal deep the build river deep find dragon a crop seed copper your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

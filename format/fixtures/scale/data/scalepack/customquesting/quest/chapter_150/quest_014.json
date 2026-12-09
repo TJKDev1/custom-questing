@@ -1,0 +1,18 @@
+{
+  "title": "Machine river build plant",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_010"
+  ],
+  "visibility": "secret",
+  "description": "Ancient wind copper a bridge spell deep forest tower river end farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

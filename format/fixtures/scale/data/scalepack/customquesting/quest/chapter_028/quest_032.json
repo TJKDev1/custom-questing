@@ -1,0 +1,31 @@
+{
+  "title": "For first of",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_028"
+  ],
+  "description": "Brew rune build village upgrade for fish smelt dragon. Advanced first brew gold mine fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 63
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 17
+    }
+  ],
+  "optional": true
+}

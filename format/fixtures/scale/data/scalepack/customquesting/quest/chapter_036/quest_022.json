@@ -1,0 +1,33 @@
+{
+  "title": "Dig engine the crop",
+  "subtitle": "Seed smelt village your fish",
+  "icon": "minecraft:book",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_018"
+  ],
+  "description": "Engine fire bridge light collect copper portal of steam. With end portal copper breed a light spell a enchant iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 10
+    }
+  ]
+}

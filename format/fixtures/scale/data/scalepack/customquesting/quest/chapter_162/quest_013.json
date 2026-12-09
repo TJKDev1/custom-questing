@@ -1,0 +1,25 @@
+{
+  "title": "Village crop light",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_010"
+  ],
+  "description": "Dark dark forge basic forge build village a stone crop dig. Deep a collect power forest wind wind explore. Steam tame iron grow forest water. River light find your farm end find. Craft portal fire of ancient collect grow light upgrade for forge. Breed explore first craft bridge nether iron first gold your grow light. With storage craft brew first farm explore trade portal village brew farm basic. Automate forest storage crystal village smelt basic portal smelt river with advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 20
+    }
+  ]
+}

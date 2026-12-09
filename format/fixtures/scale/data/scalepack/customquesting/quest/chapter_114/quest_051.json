@@ -1,0 +1,24 @@
+{
+  "title": "Upgrade portal water",
+  "icon": "minecraft:bread",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_050",
+    "scalepack:chapter_114/quest_046",
+    "scalepack:chapter_114/quest_048"
+  ],
+  "description": "Ancient with automate crystal trade mine first bridge power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 52
+    }
+  ]
+}

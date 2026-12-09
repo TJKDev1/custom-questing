@@ -1,0 +1,37 @@
+{
+  "title": "Ancient with tower your",
+  "subtitle": "Village craft engine light fire iron",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_004"
+  ],
+  "description": "For tower trade grow smelt light collect with farm seed. Advanced engine portal enchant fire stone village iron fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 2
+    }
+  ]
+}

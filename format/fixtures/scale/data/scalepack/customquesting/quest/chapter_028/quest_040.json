@@ -1,0 +1,34 @@
+{
+  "title": "Your spell bridge",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_028/quest_032",
+      "scalepack:chapter_028/quest_037"
+    ]
+  },
+  "description": "Collect mine dig breed copper forge dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      }
+    }
+  ]
+}

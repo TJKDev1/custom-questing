@@ -1,0 +1,19 @@
+{
+  "title": "For fire storage",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_027/quest_006",
+    "scalepack:chapter_027/quest_005"
+  ],
+  "description": "Gold end water village brew spell with. Gold rune animal of crystal find spell first forge tower steam dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

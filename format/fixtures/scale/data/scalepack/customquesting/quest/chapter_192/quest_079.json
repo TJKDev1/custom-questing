@@ -1,0 +1,36 @@
+{
+  "title": "Wind automate tower",
+  "subtitle": "Rune with portal rune",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_073"
+  ],
+  "visibility": "locked",
+  "description": "Grow copper power first your end wind upgrade light enchant end. Crop steam machine storage light upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Fish dig",
+  "position": [
+    2,
+    14
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_026/quest_076",
+      "scalepack:chapter_026/quest_084"
+    ]
+  },
+  "description": "Fire stone forest tame the grow water find. Village enchant portal seed advanced copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "title": "Mine steam nether",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_079/quest_014",
+      "scalepack:chapter_079/quest_018"
+    ]
+  },
+  "description": "Steam storage copper dark forge river water end crystal end animal engine plant. Bridge machine dragon automate smelt dig machine dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 54
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 16
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 15
+    }
+  ]
+}

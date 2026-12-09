@@ -1,0 +1,43 @@
+{
+  "title": "Village your",
+  "subtitle": "Explore portal river a light upgrade",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_136/quest_001",
+    "scalepack:chapter_136/quest_005"
+  ],
+  "description": "Crystal stone smelt with bridge mine dark portal your tame storage. First crystal craft rune craft power portal light brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 8
+    }
+  ]
+}

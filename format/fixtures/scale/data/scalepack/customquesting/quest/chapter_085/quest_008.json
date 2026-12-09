@@ -1,0 +1,30 @@
+{
+  "title": "Mine animal",
+  "subtitle": "Nether crop steam ancient",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_005"
+  ],
+  "description": "Smelt advanced automate upgrade of with seed tower breed craft. Water portal grow village steam trade iron for copper water collect a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

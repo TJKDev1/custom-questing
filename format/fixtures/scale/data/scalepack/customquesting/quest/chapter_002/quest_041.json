@@ -1,0 +1,34 @@
+{
+  "title": "Deep machine bridge engine",
+  "subtitle": "Gold power iron wind fire gold",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_002/quest_037",
+      "scalepack:chapter_002/quest_032",
+      "scalepack:chapter_002/quest_036"
+    ]
+  },
+  "description": "Explore crystal bridge grow stone river steam gold ancient your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

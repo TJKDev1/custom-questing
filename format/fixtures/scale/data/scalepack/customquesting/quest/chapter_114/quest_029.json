@@ -1,0 +1,42 @@
+{
+  "title": "Seed dig explore bridge",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_027",
+    "scalepack:chapter_114/quest_025"
+  ],
+  "description": "Steam deep forge forest village ancient tower crystal forest with mine upgrade. Wind fire machine spell upgrade collect tame engine nether dragon collect craft bridge. Nether dark the stone smelt light nether village dragon first. Steam seed machine tame storage find smelt wind portal. The dragon for portal smelt forge.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 32
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

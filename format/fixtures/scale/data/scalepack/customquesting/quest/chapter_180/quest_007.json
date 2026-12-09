@@ -1,0 +1,42 @@
+{
+  "title": "Spell crystal nether first",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_004",
+    "scalepack:chapter_180/quest_003",
+    "scalepack:chapter_180/quest_005"
+  ],
+  "description": "For light farm with explore the copper plant steam tower mine basic animal forest. Bridge farm bridge steam breed rune trade animal advanced wind seed rune. Dragon mine tower seed of iron a build. Farm a fire advanced smelt a river portal engine for spell with machine. Dig your for portal gold steam automate breed brew explore forest rune. Grow find advanced seed brew wind crystal a first a. Crop storage tower fire animal with gold storage plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 16
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 16
+    }
+  ]
+}

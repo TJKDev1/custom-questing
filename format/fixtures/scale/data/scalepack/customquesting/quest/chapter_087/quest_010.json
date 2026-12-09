@@ -1,0 +1,29 @@
+{
+  "title": "Deep dragon a",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_087/quest_000",
+    "scalepack:chapter_087/quest_008"
+  ],
+  "description": "Farm smelt dig nether river stone nether forest ancient wind of breed upgrade explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

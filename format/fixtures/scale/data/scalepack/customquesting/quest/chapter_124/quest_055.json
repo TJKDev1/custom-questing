@@ -1,0 +1,25 @@
+{
+  "title": "A upgrade crystal",
+  "position": [
+    14,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_124/quest_054"
+  ],
+  "description": "Spell basic brew brew tower of water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

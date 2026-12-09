@@ -1,0 +1,21 @@
+{
+  "title": "Of tower smelt",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_009"
+  ],
+  "description": "Collect brew steam fire brew brew mine dark craft. Power power basic crystal explore dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 4
+    }
+  ]
+}

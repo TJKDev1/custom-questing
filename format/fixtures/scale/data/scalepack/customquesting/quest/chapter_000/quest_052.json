@@ -1,0 +1,38 @@
+{
+  "title": "Upgrade ancient nether",
+  "icon": "minecraft:book",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_046",
+    "scalepack:chapter_000/quest_044"
+  ],
+  "description": "Gold ancient crop spell storage steam upgrade your steam spell. Build seed spell crop basic crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Dig storage village nether",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_119/quest_013"
+  ],
+  "description": "Find seed smelt bridge fish crop stone machine stone fire plant upgrade engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

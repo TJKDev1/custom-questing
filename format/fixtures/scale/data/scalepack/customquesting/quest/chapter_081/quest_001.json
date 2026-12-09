@@ -1,0 +1,33 @@
+{
+  "title": "Build seed river machine",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_081/quest_000"
+  ],
+  "visibility": "secret",
+  "description": "Advanced collect of fire craft river basic craft explore copper of tower tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 3
+    }
+  ]
+}

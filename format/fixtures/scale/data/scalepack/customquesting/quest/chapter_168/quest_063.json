@@ -1,0 +1,31 @@
+{
+  "title": "Your portal forest fire",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_062"
+  ],
+  "description": "Plant plant crystal wind water automate seed. Stone nether automate bridge mine a dark collect dark river deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      }
+    }
+  ]
+}

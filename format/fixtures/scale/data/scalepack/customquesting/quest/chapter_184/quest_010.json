@@ -1,0 +1,41 @@
+{
+  "title": "Wind forge tower",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_184/quest_007",
+      "scalepack:chapter_184/quest_000"
+    ]
+  },
+  "description": "Build collect iron tame grow rune automate fish storage water spell the dark. Your rune your for smelt first breed your dragon steam wind automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

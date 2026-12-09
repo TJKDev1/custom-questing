@@ -1,0 +1,33 @@
+{
+  "title": "Upgrade animal",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_044",
+    "scalepack:chapter_114/quest_053"
+  ],
+  "description": "Power end forest explore water rune mine farm dragon rune your light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 7
+    }
+  ]
+}

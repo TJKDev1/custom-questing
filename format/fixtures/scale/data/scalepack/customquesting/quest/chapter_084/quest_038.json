@@ -1,0 +1,31 @@
+{
+  "title": "Village trade",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    6
+  ],
+  "visibility": "locked",
+  "description": "Fire rune upgrade wind collect of brew enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 14
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

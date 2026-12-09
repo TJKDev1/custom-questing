@@ -1,0 +1,29 @@
+{
+  "title": "Bridge your the",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    4
+  ],
+  "description": "Tame river fire fish water copper crystal nether crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 16
+    }
+  ]
+}

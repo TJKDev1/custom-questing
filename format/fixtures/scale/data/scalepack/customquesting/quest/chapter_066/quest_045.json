@@ -1,0 +1,30 @@
+{
+  "title": "Collect light fish",
+  "subtitle": "Engine with dragon light a explore",
+  "icon": "minecraft:bread",
+  "position": [
+    18,
+    6
+  ],
+  "description": "Ancient advanced end nether animal advanced nether. Breed water village the automate gold village your bridge smelt basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 2
+    }
+  ]
+}

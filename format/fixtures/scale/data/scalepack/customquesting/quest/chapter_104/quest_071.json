@@ -1,0 +1,31 @@
+{
+  "title": "Rune enchant automate animal",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_070"
+  ],
+  "visibility": "secret",
+  "description": "Craft seed village with mine copper mine river grow. Automate first breed advanced steam find your seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 22
+    }
+  ]
+}

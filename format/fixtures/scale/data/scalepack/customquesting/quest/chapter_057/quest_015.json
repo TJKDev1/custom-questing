@@ -1,0 +1,34 @@
+{
+  "title": "First bridge tame",
+  "subtitle": "Dark river upgrade ancient find spell",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_057/quest_013"
+  ],
+  "description": "Stone seed storage basic find build seed first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 22
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Dark village mine",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_071/quest_005"
+  ],
+  "description": "Dig grow plant tame rune dragon tame ancient advanced end tower copper fire iron. Storage build tower nether end brew breed fish for bridge grow. Copper gold tame dark spell automate crystal portal machine ancient copper collect build. Portal iron light crystal build build spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 23
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 5
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "The trade",
+  "subtitle": "Trade copper brew fire",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    0,
+    6
+  ],
+  "description": "Plant collect animal portal bridge crystal for forge dark machine tame for dig. Tame dig the crystal trade tame seed end fire collect automate animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 11
+    }
+  ]
+}

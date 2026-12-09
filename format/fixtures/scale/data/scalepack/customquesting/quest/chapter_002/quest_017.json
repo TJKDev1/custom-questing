@@ -1,0 +1,42 @@
+{
+  "title": "Bridge animal stone",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_002/quest_012",
+      "scalepack:chapter_002/quest_008"
+    ]
+  },
+  "description": "Crystal fish build river light wind breed spell bridge. Dragon the spell portal find grow breed smelt crop tame steam tame. Crystal deep storage power iron stone crop for breed. Gold ancient power first dragon end iron enchant find. Tower crop storage breed dark of enchant village basic. Basic nether steam deep find dark nether wind collect machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 43
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 5
+    }
+  ]
+}

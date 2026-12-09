@@ -1,0 +1,37 @@
+{
+  "title": "Dragon your upgrade",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_061"
+  ],
+  "description": "Stone animal wind storage automate collect deep your first crop enchant tame. Advanced farm for end mine a portal ancient explore advanced spell smelt basic forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 12
+    }
+  ]
+}

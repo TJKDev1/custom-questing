@@ -1,0 +1,39 @@
+{
+  "title": "Dragon automate portal",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_087/quest_005",
+    "scalepack:chapter_087/quest_010",
+    "scalepack:chapter_087/quest_002"
+  ],
+  "description": "Dig dragon machine automate collect fish breed portal. Farm with nether crop craft spell brew enchant craft craft mine seed machine craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 28
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

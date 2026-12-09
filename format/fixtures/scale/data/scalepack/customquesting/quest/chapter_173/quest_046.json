@@ -1,0 +1,31 @@
+{
+  "title": "Build engine village automate",
+  "subtitle": "Deep basic stone build nether tame",
+  "icon": "minecraft:redstone",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_173/quest_040",
+    "scalepack:chapter_173/quest_037"
+  ],
+  "description": "Tame fish forest a the collect collect plant breed with spell storage seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Ancient rune",
+  "subtitle": "Smelt machine your",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_185/quest_001",
+    "scalepack:chapter_185/quest_002"
+  ],
+  "description": "Fire gold grow crop forge engine trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 10
+    }
+  ]
+}

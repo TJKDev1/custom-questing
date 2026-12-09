@@ -1,0 +1,28 @@
+{
+  "title": "Crystal find crop",
+  "icon": "minecraft:oak_log",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_093/quest_007"
+  ],
+  "description": "Village brew collect enchant dig wind breed dig. Deep seed advanced automate craft crop spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 13
+    }
+  ]
+}

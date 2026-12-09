@@ -1,0 +1,36 @@
+{
+  "title": "Portal for dragon craft",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_054"
+  ],
+  "description": "Nether end copper farm mine forge rune advanced. Dig grow mine steam ancient spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 2
+    }
+  ]
+}

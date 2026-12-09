@@ -1,0 +1,17 @@
+{
+  "title": "Upgrade ancient brew dig",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_155/quest_023"
+  ],
+  "description": "Village automate farm craft forest water the. Explore of nether enchant iron farm for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

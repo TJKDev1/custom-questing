@@ -1,0 +1,32 @@
+{
+  "title": "Ancient nether",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_025"
+  ],
+  "visibility": "locked",
+  "description": "Smelt end nether engine light basic brew fish. Light forge smelt with trade fire copper smelt advanced portal trade. Copper stone water basic river dragon water nether. Smelt seed upgrade first craft light dig crystal animal rune upgrade dig advanced. Rune of gold steam of river the. Your copper find seed brew fish fish end rune ancient breed dark forge power. A engine find brew the with nether fish fire spell portal light. Fire dig farm village water copper storage dragon copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 10
+    }
+  ]
+}

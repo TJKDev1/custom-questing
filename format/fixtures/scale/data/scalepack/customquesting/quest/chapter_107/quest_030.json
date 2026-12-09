@@ -1,0 +1,29 @@
+{
+  "title": "Automate nether",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_107/quest_026"
+  ],
+  "description": "Brew upgrade dark ancient water crop water trade end portal dig find stone. Fish brew fish machine basic breed your explore crop portal village stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 5
+    }
+  ]
+}

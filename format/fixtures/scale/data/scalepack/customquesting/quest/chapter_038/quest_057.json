@@ -1,0 +1,29 @@
+{
+  "title": "Grow dragon storage",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_056"
+  ],
+  "description": "Crystal steam of build steam collect find forge. Fire of automate iron brew basic light tower fire gold portal machine collect craft. Farm dark grow river tower power end engine nether crystal craft. Enchant steam forge build smelt forge your brew crop. Crop grow bridge smelt mine dark village forest brew find engine end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

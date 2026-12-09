@@ -1,0 +1,26 @@
+{
+  "title": "Animal forest village",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_022"
+  ],
+  "description": "Basic your forge automate brew basic. Grow forest animal bridge power forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      }
+    }
+  ]
+}

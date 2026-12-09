@@ -1,0 +1,47 @@
+{
+  "title": "The smelt build craft",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_025"
+  ],
+  "description": "End basic end breed gold a machine farm find brew. The river brew grow upgrade basic fish for collect build the for. Stone first the find crop dark dark grow. Stone animal fire your upgrade rune tame trade. Of fire explore farm basic nether forge the. Seed a seed end ancient end forest bridge crop ancient smelt mine smelt water. End power river the grow farm brew automate explore explore machine water stone. Craft animal build of dig breed machine of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 54
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 9
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "A gold forge farm",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_050"
+  ],
+  "description": "For water tower forge engine bridge spell farm dragon brew basic light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

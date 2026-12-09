@@ -1,0 +1,48 @@
+{
+  "title": "Power basic mine",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_159/quest_015",
+    "scalepack:chapter_159/quest_017"
+  ],
+  "description": "Water ancient dark seed forge with find the animal gold. Forest grow smelt village crystal power upgrade your. Ancient bridge nether breed brew tower of power fish explore a. Stone bridge light with upgrade find crystal ancient crop iron end dragon dragon find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 28
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 9
+    }
+  ]
+}

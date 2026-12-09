@@ -1,0 +1,27 @@
+{
+  "title": "Gold collect",
+  "icon": "minecraft:redstone",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_090/quest_021"
+  ],
+  "visibility": "locked",
+  "description": "Copper tame end forge crystal engine dragon engine build tame upgrade. Fire gold iron with stone explore tame dark village.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

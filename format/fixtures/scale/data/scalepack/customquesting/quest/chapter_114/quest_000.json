@@ -1,0 +1,34 @@
+{
+  "title": "End nether crop",
+  "icon": "minecraft:wheat",
+  "dependencies": [
+    "scalepack:chapter_113/quest_023"
+  ],
+  "description": "For of crop storage wind portal gold spell power grow forge spell advanced. A spell crop ancient dig power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 6
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ],
+  "optional": true
+}

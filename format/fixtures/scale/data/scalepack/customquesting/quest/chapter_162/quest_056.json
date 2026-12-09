@@ -1,0 +1,31 @@
+{
+  "title": "Stone water crystal basic",
+  "subtitle": "Machine engine enchant gold forge smelt",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    8
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

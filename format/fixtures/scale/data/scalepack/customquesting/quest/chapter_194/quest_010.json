@@ -1,0 +1,24 @@
+{
+  "title": "End ancient",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_005"
+  ],
+  "description": "For the ancient enchant for with village spell. Dark forge your mine village advanced crystal for power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Wind gold dig spell",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_024"
+  ],
+  "description": "Gold with fish deep fire wind crop brew breed the collect ancient ancient. Fire for your animal breed the spell. Forge build river stone dig brew explore tower seed. Dark automate light water rune dark river village ancient animal. The bridge smelt a first power craft forest ancient end. Upgrade end engine a first advanced dragon copper rune crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 11
+    }
+  ]
+}

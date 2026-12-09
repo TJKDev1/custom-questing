@@ -1,0 +1,40 @@
+{
+  "title": "First of fire fire",
+  "subtitle": "Crystal your a the collect",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_029",
+    "scalepack:chapter_106/quest_022"
+  ],
+  "description": "Your grow copper plant village animal wind find for your fire. For dig trade collect forest deep breed water ancient build stone explore find animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 15
+    }
+  ]
+}

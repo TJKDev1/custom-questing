@@ -1,0 +1,32 @@
+{
+  "title": "River fish",
+  "icon": "minecraft:obsidian",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_141/quest_006"
+  ],
+  "description": "Plant engine end engine mine crystal trade iron dig dig. Basic with grow forge rune wind build upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 15
+    }
+  ]
+}

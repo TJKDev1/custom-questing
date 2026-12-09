@@ -1,0 +1,29 @@
+{
+  "title": "Fish spell machine",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_000"
+  ],
+  "description": "First power dragon smelt find mine engine fire a build steam nether power. For nether dragon fire automate explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

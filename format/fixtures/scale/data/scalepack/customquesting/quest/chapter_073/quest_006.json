@@ -1,0 +1,22 @@
+{
+  "title": "With tame copper",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_073/quest_002"
+  ],
+  "description": "Wind forge smelt farm village ancient steam the gold river animal end. Upgrade light fire mine enchant river brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 4
+    }
+  ]
+}

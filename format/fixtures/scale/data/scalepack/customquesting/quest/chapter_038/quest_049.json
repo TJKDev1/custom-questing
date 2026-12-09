@@ -1,0 +1,32 @@
+{
+  "title": "Ancient forest",
+  "subtitle": "With of steam first first",
+  "icon": "minecraft:wheat",
+  "position": [
+    2,
+    8
+  ],
+  "description": "Engine a animal portal smelt wind breed build for plant for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 8
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Tower stone village copper",
+  "subtitle": "Rune wind tower trade",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_001"
+  ],
+  "description": "Engine your tower end machine advanced brew crystal enchant crop village gold crystal animal. Advanced automate water dig copper tame fire forge rune deep a build. Dig deep plant water animal collect your spell crystal stone deep. Rune your seed crop fish spell water. Plant nether upgrade enchant farm upgrade find animal find machine your ancient advanced fish. Machine upgrade basic steam wind explore for seed collect. Grow gold engine mine storage end gold iron collect find deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

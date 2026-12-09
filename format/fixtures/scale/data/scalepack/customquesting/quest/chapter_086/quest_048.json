@@ -1,0 +1,25 @@
+{
+  "title": "Iron a",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_045"
+  ],
+  "description": "Fish grow a upgrade a tower mine breed. Animal tower dig tame tower seed crystal fire dark advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

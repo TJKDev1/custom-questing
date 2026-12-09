@@ -1,0 +1,21 @@
+{
+  "title": "Wind grow build",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_043"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 32
+    }
+  ]
+}

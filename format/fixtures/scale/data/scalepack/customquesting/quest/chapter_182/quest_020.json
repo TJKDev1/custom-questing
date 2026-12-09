@@ -1,0 +1,29 @@
+{
+  "title": "Iron for plant fire",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_019",
+    "scalepack:chapter_182/quest_010"
+  ],
+  "description": "Water stone first trade mine plant upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

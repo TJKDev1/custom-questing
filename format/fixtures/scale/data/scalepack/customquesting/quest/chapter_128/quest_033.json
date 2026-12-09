@@ -1,0 +1,33 @@
+{
+  "title": "Fish crystal dig machine",
+  "subtitle": "Your ancient advanced deep",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_032"
+  ],
+  "description": "Automate of smelt portal copper dig seed trade river fire of village. Portal dragon breed village grow explore dig steam collect tame gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 13
+    }
+  ]
+}

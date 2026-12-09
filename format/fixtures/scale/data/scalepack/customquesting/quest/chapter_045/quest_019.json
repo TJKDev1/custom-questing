@@ -1,0 +1,29 @@
+{
+  "title": "Build plant for",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_045/quest_013"
+  ],
+  "description": "Storage iron tower craft ancient brew stone ancient fire steam. Engine dark automate a smelt spell brew animal mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Brew spell steam",
+  "position": [
+    0,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_127/quest_018"
+  ],
+  "visibility": "locked",
+  "description": "River village craft plant forge basic. Grow spell forest enchant basic first your farm for the crop forge. Automate breed light enchant brew copper animal. Seed bridge light ancient power brew power. A first find power tower explore river crystal for. Craft stone mine explore with plant brew for seed portal power upgrade dig. Brew deep automate machine plant find gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 12
+    }
+  ]
+}

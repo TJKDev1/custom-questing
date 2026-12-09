@@ -1,0 +1,22 @@
+{
+  "title": "Animal spell collect",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_054"
+  ],
+  "description": "Collect bridge basic bridge copper portal breed tame rune. End seed forge craft dark bridge end dig with a steam copper dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 32
+    }
+  ]
+}

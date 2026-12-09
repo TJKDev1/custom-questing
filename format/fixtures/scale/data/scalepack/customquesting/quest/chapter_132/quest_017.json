@@ -1,0 +1,32 @@
+{
+  "title": "Upgrade water",
+  "subtitle": "Fish breed storage trade machine",
+  "icon": "minecraft:redstone",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_013",
+    "scalepack:chapter_132/quest_009",
+    "scalepack:chapter_132/quest_010"
+  ],
+  "description": "Dark machine light plant bridge river find of forge. For dark steam tower find dragon with find with upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

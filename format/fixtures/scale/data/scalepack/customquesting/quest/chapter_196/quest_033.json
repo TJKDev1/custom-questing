@@ -1,0 +1,19 @@
+{
+  "title": "Wind dark iron light",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_196/quest_027"
+  ],
+  "visibility": "hidden",
+  "description": "Tower river steam portal spell river water nether end engine brew forest. Light nether advanced tower upgrade upgrade your machine light breed seed collect upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

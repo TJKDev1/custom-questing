@@ -1,0 +1,30 @@
+{
+  "title": "Smelt brew",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_034"
+  ],
+  "description": "Iron crystal end storage breed iron end river farm collect gold iron your. Wind craft nether village engine trade find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 31
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 38
+    }
+  ]
+}

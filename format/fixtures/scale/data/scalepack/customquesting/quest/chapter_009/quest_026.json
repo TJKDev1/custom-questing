@@ -1,0 +1,29 @@
+{
+  "title": "First brew deep",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    4
+  ],
+  "description": "Steam dragon crystal with find engine smelt crystal your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 7
+    }
+  ]
+}

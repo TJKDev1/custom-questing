@@ -1,0 +1,21 @@
+{
+  "title": "Dragon the breed farm",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_040"
+  ],
+  "description": "Grow upgrade river machine craft water light end steam fish collect crop rune. Plant tower deep plant crop mine light smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 3
+    }
+  ]
+}

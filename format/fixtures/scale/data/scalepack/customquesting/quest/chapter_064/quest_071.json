@@ -1,0 +1,27 @@
+{
+  "title": "Crop craft farm spell",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_067"
+  ],
+  "description": "Advanced automate advanced advanced river fire.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 55
+    }
+  ]
+}

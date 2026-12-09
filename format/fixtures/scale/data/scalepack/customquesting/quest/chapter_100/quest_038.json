@@ -1,0 +1,29 @@
+{
+  "title": "Automate wind",
+  "icon": "minecraft:oak_log",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_033"
+  ],
+  "visibility": "locked",
+  "description": "Gold village trade fire portal breed your mine village plant deep farm build grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 16
+    }
+  ]
+}

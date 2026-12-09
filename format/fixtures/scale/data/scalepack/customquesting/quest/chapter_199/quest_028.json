@@ -1,0 +1,34 @@
+{
+  "title": "Tower breed",
+  "subtitle": "Basic breed build iron",
+  "icon": "minecraft:furnace",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_199/quest_023"
+  ],
+  "visibility": "locked",
+  "description": "Grow stone tower steam collect your plant a deep forge. Farm smelt build storage fish spell mine upgrade breed machine crystal iron ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 13
+    }
+  ]
+}

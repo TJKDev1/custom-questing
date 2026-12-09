@@ -1,0 +1,20 @@
+{
+  "title": "Explore for village",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_180/quest_033",
+      "scalepack:chapter_165/quest_020"
+    ]
+  },
+  "visibility": "secret",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

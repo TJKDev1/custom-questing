@@ -1,0 +1,22 @@
+{
+  "title": "Advanced stone deep collect",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_004"
+  ],
+  "description": "River animal the farm first grow water fire. Brew advanced farm ancient tame copper enchant trade explore your deep wind engine stone. Village water dragon crystal deep fish of forge tower seed. Spell engine spell trade grow trade explore first find nether smelt. Portal plant smelt brew nether farm fish collect stone animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 22
+    }
+  ]
+}

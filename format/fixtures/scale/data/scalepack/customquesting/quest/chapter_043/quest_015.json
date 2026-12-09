@@ -1,0 +1,29 @@
+{
+  "title": "Deep steam",
+  "subtitle": "For portal nether grow",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_043/quest_012"
+  ],
+  "description": "Automate mine deep first dig explore farm animal basic forge ancient end a. Dig first for advanced portal crop a farm find power tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 6
+    }
+  ]
+}

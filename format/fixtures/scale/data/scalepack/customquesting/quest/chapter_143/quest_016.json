@@ -1,0 +1,38 @@
+{
+  "title": "Village tower basic dragon",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_143/quest_010"
+  ],
+  "description": "Gold enchant animal dig crop forge smelt animal dark animal with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 10
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

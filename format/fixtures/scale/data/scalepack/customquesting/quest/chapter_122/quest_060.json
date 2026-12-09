@@ -1,0 +1,23 @@
+{
+  "title": "Seed breed river machine",
+  "subtitle": "Gold bridge plant spell breed",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_057"
+  ],
+  "description": "With farm river end automate basic dig automate fire storage steam trade tame fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 62
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "With grow",
+  "subtitle": "Steam upgrade machine",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_035"
+  ],
+  "description": "Rune breed seed brew plant end find tower animal fish forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Machine advanced seed end",
+  "subtitle": "Brew portal animal tower tame village",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_176/quest_028",
+      "scalepack:chapter_176/quest_032"
+    ]
+  },
+  "description": "Machine farm seed crop build upgrade crop. Tower mine forest iron a enchant collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 4
+    }
+  ]
+}

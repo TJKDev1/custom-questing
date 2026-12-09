@@ -1,0 +1,35 @@
+{
+  "title": "Bridge grow",
+  "icon": "minecraft:book",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_150/quest_056",
+      "scalepack:chapter_150/quest_057",
+      "scalepack:chapter_150/quest_055"
+    ]
+  },
+  "description": "Fire basic your copper first explore brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 47
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 16
+    }
+  ]
+}

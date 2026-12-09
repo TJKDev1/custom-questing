@@ -1,0 +1,28 @@
+{
+  "title": "Engine steam dark",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_021",
+    "scalepack:chapter_112/quest_028"
+  ],
+  "visibility": "hidden",
+  "description": "Smelt trade a upgrade mine dark mine automate crystal trade deep your fire upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 15
+    }
+  ]
+}

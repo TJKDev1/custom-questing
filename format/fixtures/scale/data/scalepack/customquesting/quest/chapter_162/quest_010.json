@@ -1,0 +1,37 @@
+{
+  "title": "Enchant spell village engine",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_004"
+  ],
+  "description": "End wind gold your first wind rune dig automate stone grow. Stone crystal a for dig forge dragon enchant dark mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 26
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

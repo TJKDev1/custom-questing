@@ -1,0 +1,39 @@
+{
+  "title": "A find dark seed",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_136/quest_034",
+      "scalepack:chapter_136/quest_036"
+    ]
+  },
+  "description": "Stone end nether trade engine breed a with machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

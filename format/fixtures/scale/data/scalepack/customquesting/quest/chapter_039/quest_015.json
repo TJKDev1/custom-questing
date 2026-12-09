@@ -1,0 +1,35 @@
+{
+  "title": "For ancient fire engine",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_039/quest_013",
+    "scalepack:chapter_039/quest_007",
+    "scalepack:chapter_007/quest_010"
+  ],
+  "description": "Tame fish water build forest forest dark storage storage tower upgrade spell trade crop. Crop upgrade explore nether first fish spell gold basic crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 12
+    }
+  ]
+}

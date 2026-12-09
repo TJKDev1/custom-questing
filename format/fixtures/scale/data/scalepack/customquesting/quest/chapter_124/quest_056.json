@@ -1,0 +1,17 @@
+{
+  "title": "Iron iron",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_051"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

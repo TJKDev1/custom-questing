@@ -1,0 +1,29 @@
+{
+  "title": "Advanced end spell",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_007",
+    "scalepack:chapter_186/quest_015"
+  ],
+  "description": "First wind bridge plant breed fire farm. Deep gold village village find wind fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Plant spell for",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_001"
+  ],
+  "description": "Seed build storage stone light gold tower nether dark gold tower collect spell iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 10
+    }
+  ]
+}

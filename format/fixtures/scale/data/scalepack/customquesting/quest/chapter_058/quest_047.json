@@ -1,0 +1,21 @@
+{
+  "title": "Dig farm deep",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_043"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 37
+    }
+  ]
+}

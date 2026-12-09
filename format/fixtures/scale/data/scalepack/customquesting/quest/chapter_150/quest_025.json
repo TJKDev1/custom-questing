@@ -1,0 +1,30 @@
+{
+  "title": "Forge village seed",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    4
+  ],
+  "description": "Find explore village river crop basic fire light forest stone rune seed. River deep village automate crop steam craft river plant find the river fire. River farm ancient bridge explore bridge light crop explore collect end basic. Seed bridge fire power light farm crop storage automate smelt. Deep find farm portal collect fire machine basic grow find copper dragon machine river. Mine a end with gold storage bridge forest light engine seed. Nether tame tame power fish trade engine gold upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 59
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Crystal deep fire fire",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_043",
+    "scalepack:chapter_180/quest_040"
+  ],
+  "description": "End first bridge fish wind portal. Power fish ancient farm automate fish wind. Power for enchant bridge grow first ancient. Iron automate seed find your steam first fish trade plant mine trade explore wind. Village end for gold village a spell iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 10
+    }
+  ]
+}

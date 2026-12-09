@@ -1,0 +1,33 @@
+{
+  "title": "Ancient build for",
+  "icon": "minecraft:glass",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_026",
+    "scalepack:chapter_056/quest_029"
+  ],
+  "description": "Engine the explore nether wind explore build grow advanced fish ancient with. Nether spell collect water grow storage trade machine enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 15
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Dark explore",
+  "subtitle": "Smelt rune upgrade end smelt engine",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_014",
+    "scalepack:chapter_038/quest_015"
+  ],
+  "description": "Farm fish the rune craft rune rune breed basic forge upgrade mine your your. For basic river iron tame portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

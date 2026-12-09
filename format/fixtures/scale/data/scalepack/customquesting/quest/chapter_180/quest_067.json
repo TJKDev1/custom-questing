@@ -1,0 +1,34 @@
+{
+  "title": "Basic of",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_180/quest_063",
+      "scalepack:chapter_180/quest_065"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 12
+    }
+  ]
+}

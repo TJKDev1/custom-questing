@@ -1,0 +1,33 @@
+{
+  "title": "Trade of",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_033",
+    "scalepack:chapter_094/quest_032"
+  ],
+  "description": "Nether engine mine dragon plant water build. Smelt for enchant smelt dragon mine mine stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 8
+    }
+  ]
+}

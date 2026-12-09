@@ -1,0 +1,32 @@
+{
+  "title": "Light trade enchant",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_015"
+  ],
+  "description": "Forest nether mine build grow first engine automate light spell. Smelt machine steam seed river farm light basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 5
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Storage power breed",
+  "position": [
+    6,
+    0
+  ],
+  "description": "Plant stone rune craft of engine explore water forge engine first stone the. For grow engine build seed dig craft trade automate a trade crystal brew fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 46
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 22
+    }
+  ]
+}

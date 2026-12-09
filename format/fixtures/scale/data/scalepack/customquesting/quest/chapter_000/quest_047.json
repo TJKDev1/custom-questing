@@ -1,0 +1,35 @@
+{
+  "title": "Animal village collect",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_045",
+    "scalepack:chapter_000/quest_037",
+    "scalepack:chapter_000/quest_044"
+  ],
+  "description": "Automate the deep dragon spell a advanced of with. Fire bridge of fish tame advanced engine fish fire fire ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 12
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

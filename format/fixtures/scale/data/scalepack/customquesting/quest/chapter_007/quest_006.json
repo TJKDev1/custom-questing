@@ -1,0 +1,22 @@
+{
+  "title": "Forge smelt first stone",
+  "icon": "minecraft:glass",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_007/quest_001"
+  ],
+  "description": "Your tower dark enchant build for gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 15
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Crop explore",
+  "subtitle": "Gold breed mine smelt village for",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_022"
+  ],
+  "description": "Enchant brew fire end forge forest for mine village animal a. Advanced plant crop grow animal stone mine end automate village ancient light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

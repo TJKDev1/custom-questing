@@ -1,0 +1,21 @@
+{
+  "title": "Fish tame find",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_039/quest_017"
+  ],
+  "description": "Explore forest tame breed spell fish bridge forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 8
+    }
+  ]
+}

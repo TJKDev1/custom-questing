@@ -1,0 +1,31 @@
+{
+  "title": "Storage dark fish for",
+  "subtitle": "Wind find nether dragon tame forest",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_003"
+  ],
+  "description": "Iron automate dig first upgrade plant for animal advanced of basic automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 28
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 6
+    }
+  ]
+}

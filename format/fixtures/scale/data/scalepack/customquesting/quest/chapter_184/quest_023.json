@@ -1,0 +1,22 @@
+{
+  "title": "Machine plant spell water",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_018"
+  ],
+  "description": "Your automate grow mine craft forge automate dig your upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 13
+    }
+  ]
+}

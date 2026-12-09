@@ -1,0 +1,29 @@
+{
+  "title": "Tower ancient collect",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_069"
+  ],
+  "description": "Dragon for deep collect smelt river seed forest build for deep light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

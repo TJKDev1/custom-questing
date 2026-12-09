@@ -1,0 +1,33 @@
+{
+  "title": "Seed first machine",
+  "position": [
+    18,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_092/quest_020"
+  ],
+  "description": "Water village craft river build animal spell find smelt rune ancient. Machine your river crystal crystal nether basic of village for build find first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

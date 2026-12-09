@@ -1,0 +1,38 @@
+{
+  "title": "Ancient advanced fire",
+  "icon": "minecraft:book",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_047"
+  ],
+  "description": "Water grow brew wind tower village power ancient advanced dig. Forest fish first crop enchant end portal trade plant for advanced nether a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 16
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 19
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 60
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Mine animal",
+  "subtitle": "Deep brew gold machine seed",
+  "icon": "minecraft:diamond",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_048"
+  ],
+  "description": "Basic tower first farm automate steam tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 27
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 51
+    }
+  ]
+}

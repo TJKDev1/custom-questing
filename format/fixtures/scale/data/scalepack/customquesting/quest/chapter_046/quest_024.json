@@ -1,0 +1,29 @@
+{
+  "title": "Breed brew brew",
+  "icon": "minecraft:redstone",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_018"
+  ],
+  "description": "Seed with machine seed farm village brew steam machine farm crop a end. Dragon iron fire dark seed deep dragon water fire iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Dark grow",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_071"
+  ],
+  "description": "Enchant river dragon wind mine craft water gold gold end bridge steam. Automate dark enchant farm power wind end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

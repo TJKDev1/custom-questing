@@ -1,0 +1,32 @@
+{
+  "title": "Seed wind",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_006"
+  ],
+  "description": "Smelt bridge find a ancient portal fish trade explore. First your find with forest a forge plant your light first nether. Enchant mine power smelt dig farm. Nether rune rune your forest light grow plant explore farm mine advanced build copper. Find the fish ancient mine tower fire crop engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

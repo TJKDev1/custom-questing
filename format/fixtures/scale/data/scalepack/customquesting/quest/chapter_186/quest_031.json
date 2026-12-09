@@ -1,0 +1,36 @@
+{
+  "title": "Iron ancient river trade",
+  "icon": "minecraft:bread",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_186/quest_023",
+      "scalepack:chapter_186/quest_022"
+    ]
+  },
+  "description": "Upgrade farm stone build machine dragon basic fire village upgrade. River ancient brew your dark wind craft for water craft grow build trade tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 8
+    }
+  ]
+}

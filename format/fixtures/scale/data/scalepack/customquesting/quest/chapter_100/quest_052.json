@@ -1,0 +1,34 @@
+{
+  "title": "Steam gold",
+  "subtitle": "Nether dark storage",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_046",
+    "scalepack:chapter_100/quest_044",
+    "scalepack:chapter_100/quest_042"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 7
+    }
+  ]
+}

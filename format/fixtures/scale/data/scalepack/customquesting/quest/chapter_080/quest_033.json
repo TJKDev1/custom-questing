@@ -1,0 +1,39 @@
+{
+  "title": "The machine grow",
+  "subtitle": "Crop grow enchant",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_030"
+  ],
+  "description": "Wind your first power tower with a enchant. Tower water of copper tame machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

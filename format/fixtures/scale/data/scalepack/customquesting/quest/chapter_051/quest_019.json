@@ -1,0 +1,29 @@
+{
+  "title": "Dark fire for",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_013"
+  ],
+  "description": "A mine smelt explore brew ancient wind enchant. Trade dig automate mine for steam end end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 34
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 16
+    }
+  ]
+}

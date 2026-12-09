@@ -1,0 +1,30 @@
+{
+  "title": "Mine stone",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_010",
+    "scalepack:chapter_106/quest_008"
+  ],
+  "description": "Crop for smelt the storage light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 3
+    }
+  ]
+}

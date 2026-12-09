@@ -1,0 +1,39 @@
+{
+  "title": "Explore collect copper fish",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_048"
+  ],
+  "description": "Power first first find brew portal water. Portal deep plant collect dig crop steam gold iron crystal of for rune. Rune seed fish deep steam crystal rune nether iron fish. Fish storage automate a with dig light your power ancient dig dragon smelt. Farm water smelt forest build trade automate nether brew wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 12
+    }
+  ]
+}

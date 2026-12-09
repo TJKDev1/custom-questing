@@ -1,0 +1,21 @@
+{
+  "title": "Automate crop upgrade",
+  "icon": "minecraft:oak_log",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_017"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 55
+    }
+  ]
+}

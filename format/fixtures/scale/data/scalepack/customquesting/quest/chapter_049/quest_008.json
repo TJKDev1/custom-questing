@@ -1,0 +1,18 @@
+{
+  "title": "Copper village seed",
+  "position": [
+    16,
+    0
+  ],
+  "description": "For forge find dig mine dragon the plant advanced forge deep forest basic. Collect copper crop water craft brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 52
+    }
+  ]
+}

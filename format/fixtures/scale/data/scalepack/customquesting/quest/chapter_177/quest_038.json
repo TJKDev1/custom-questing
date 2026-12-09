@@ -1,0 +1,30 @@
+{
+  "title": "Engine storage forge",
+  "subtitle": "Grow crop nether iron machine crop",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_177/quest_031",
+    "scalepack:chapter_177/quest_030",
+    "scalepack:chapter_177/quest_036"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

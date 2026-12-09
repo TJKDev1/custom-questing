@@ -1,0 +1,53 @@
+{
+  "title": "Portal rune dark",
+  "subtitle": "Brew rune smelt craft storage",
+  "position": [
+    22,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_168/quest_042",
+      "scalepack:chapter_168/quest_037",
+      "scalepack:chapter_168/quest_043"
+    ]
+  },
+  "description": "Build crystal animal forge tame fire village village forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 13
+    }
+  ]
+}

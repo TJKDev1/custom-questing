@@ -1,0 +1,23 @@
+{
+  "title": "Storage spell animal village",
+  "icon": "minecraft:bread",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_028"
+  ],
+  "description": "Dragon craft water tower tame bridge crop trade water.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 61
+    }
+  ]
+}

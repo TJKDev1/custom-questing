@@ -1,0 +1,32 @@
+{
+  "title": "Water bridge deep your",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_179/quest_003"
+  ],
+  "description": "With portal a stone rune with storage trade upgrade dragon mine seed. Deep deep farm village brew storage portal fire plant fish collect tower advanced river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Build seed automate",
+  "icon": "minecraft:furnace",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_062/quest_036"
+  ],
+  "description": "Tower rune craft craft forge ancient craft gold crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 20
+    }
+  ]
+}

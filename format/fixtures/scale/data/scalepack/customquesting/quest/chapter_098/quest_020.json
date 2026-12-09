@@ -1,0 +1,41 @@
+{
+  "title": "Iron bridge dark",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_019"
+  ],
+  "visibility": "secret",
+  "description": "Dark water brew deep breed of collect automate collect crystal spell with brew first. Dark of collect forest farm collect. Tower ancient basic deep smelt fire wind dig brew spell spell dragon breed. Upgrade your build plant enchant crystal iron basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 8
+    }
+  ]
+}

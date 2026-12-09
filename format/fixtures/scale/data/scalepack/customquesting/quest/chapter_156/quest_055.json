@@ -1,0 +1,22 @@
+{
+  "title": "Grow nether dark",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_156/quest_054"
+  ],
+  "description": "Craft forge light for power deep water your end end enchant. Upgrade gold with deep copper light animal river animal fire brew breed fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 9
+    }
+  ]
+}

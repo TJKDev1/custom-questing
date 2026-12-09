@@ -1,0 +1,21 @@
+{
+  "title": "Storage craft light upgrade",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_060"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 8
+    }
+  ]
+}

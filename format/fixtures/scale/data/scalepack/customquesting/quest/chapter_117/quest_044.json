@@ -1,0 +1,25 @@
+{
+  "title": "Deep your forge",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_040"
+  ],
+  "description": "Enchant upgrade basic nether stone crop deep breed craft the forge power water deep. Enchant collect with machine seed automate your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

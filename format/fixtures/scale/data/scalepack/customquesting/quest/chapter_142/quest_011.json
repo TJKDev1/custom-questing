@@ -1,0 +1,34 @@
+{
+  "title": "Smelt ancient machine",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_009",
+    "scalepack:chapter_142/quest_005",
+    "scalepack:chapter_142/quest_007"
+  ],
+  "description": "Gold mine a river fire nether collect spell forge nether. Explore spell mine the dig village find dark grow end copper iron trade village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 9
+    }
+  ]
+}

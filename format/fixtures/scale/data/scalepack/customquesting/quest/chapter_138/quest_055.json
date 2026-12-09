@@ -1,0 +1,26 @@
+{
+  "title": "Iron automate",
+  "subtitle": "Fire crop for machine wind crystal",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_053"
+  ],
+  "description": "Advanced basic enchant light trade power dragon automate basic automate craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 3
+    }
+  ]
+}

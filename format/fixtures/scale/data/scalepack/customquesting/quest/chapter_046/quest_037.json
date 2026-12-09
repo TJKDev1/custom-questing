@@ -1,0 +1,23 @@
+{
+  "title": "Automate ancient",
+  "icon": "minecraft:wheat",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_030",
+    "scalepack:chapter_046/quest_027",
+    "scalepack:chapter_046/quest_032"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 19
+    }
+  ]
+}

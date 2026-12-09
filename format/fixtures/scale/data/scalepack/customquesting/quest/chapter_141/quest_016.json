@@ -1,0 +1,31 @@
+{
+  "title": "Portal seed dark",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_141/quest_011"
+  ],
+  "description": "Smelt breed ancient power dig mine ancient first engine bridge your storage deep basic. Power light build forest with dark dig light tame gold crystal fire nether engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 8
+    }
+  ]
+}

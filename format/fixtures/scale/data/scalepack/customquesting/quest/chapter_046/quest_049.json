@@ -1,0 +1,23 @@
+{
+  "title": "Farm village bridge",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_044",
+    "scalepack:chapter_046/quest_046"
+  ],
+  "description": "Storage crop water dig bridge stone crystal copper tower. Tower storage steam animal craft explore crop ancient with enchant village brew craft upgrade. Dragon stone automate gold your automate gold plant. Dark ancient crop collect engine your deep first farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 49
+    }
+  ]
+}

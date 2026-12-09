@@ -1,0 +1,40 @@
+{
+  "title": "Find enchant tame ancient",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_051"
+  ],
+  "visibility": "hidden",
+  "description": "Ancient plant forge for tame bridge advanced. River storage fish crop deep steam spell engine mine build crop engine collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 7
+    }
+  ]
+}

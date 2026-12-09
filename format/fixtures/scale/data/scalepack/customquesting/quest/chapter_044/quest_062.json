@@ -1,0 +1,26 @@
+{
+  "title": "Seed smelt",
+  "position": [
+    4,
+    10
+  ],
+  "visibility": "secret",
+  "description": "For your engine basic tower for fish seed gold iron.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 15
+    }
+  ]
+}

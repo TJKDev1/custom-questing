@@ -1,0 +1,30 @@
+{
+  "title": "Basic craft copper",
+  "icon": "minecraft:wheat",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_036"
+  ],
+  "description": "Find breed seed the forest seed engine light. Village fire upgrade with fish your for power crystal engine spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 51
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 51
+    }
+  ]
+}

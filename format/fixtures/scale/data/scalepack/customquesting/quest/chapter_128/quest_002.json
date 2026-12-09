@@ -1,0 +1,33 @@
+{
+  "title": "For basic mine",
+  "subtitle": "Plant end village spell",
+  "position": [
+    4,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_128/quest_000"
+  ],
+  "description": "Deep your crystal a village a trade trade water portal. Of of brew seed gold crystal grow automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 6
+    }
+  ]
+}

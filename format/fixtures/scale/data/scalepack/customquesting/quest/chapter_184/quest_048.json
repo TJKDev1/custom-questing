@@ -1,0 +1,33 @@
+{
+  "title": "Collect the of",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_042"
+  ],
+  "description": "Build dragon portal animal advanced basic your forge. Power grow a the crop basic crystal the copper crop mine smelt fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 15
+    }
+  ],
+  "optional": true
+}

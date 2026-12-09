@@ -1,0 +1,23 @@
+{
+  "title": "Deep tame water build",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_059",
+    "scalepack:chapter_144/quest_055",
+    "scalepack:chapter_144/quest_060"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 24
+    }
+  ]
+}

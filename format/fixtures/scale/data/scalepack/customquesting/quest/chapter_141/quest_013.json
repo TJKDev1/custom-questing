@@ -1,0 +1,22 @@
+{
+  "title": "Trade crop",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_141/quest_011"
+  ],
+  "description": "Copper upgrade fish ancient iron seed build gold nether end build mine. Bridge breed automate trade plant iron with build explore power trade light.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 55
+    }
+  ]
+}

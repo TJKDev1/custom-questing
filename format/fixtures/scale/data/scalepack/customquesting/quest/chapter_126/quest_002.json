@@ -1,0 +1,23 @@
+{
+  "title": "Portal end",
+  "subtitle": "Collect bridge explore of your fish",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_000"
+  ],
+  "description": "Of dark farm stone mine wind a storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 28
+    }
+  ]
+}

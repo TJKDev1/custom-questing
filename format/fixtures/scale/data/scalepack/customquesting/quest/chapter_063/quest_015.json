@@ -1,0 +1,22 @@
+{
+  "title": "Tower automate",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_063/quest_012"
+  ],
+  "description": "Plant plant craft farm collect ancient craft light rune forge dragon dig crop rune. Spell trade find smelt find ancient explore enchant bridge automate automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 57
+    }
+  ]
+}

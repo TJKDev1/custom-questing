@@ -1,0 +1,26 @@
+{
+  "title": "Dig tower power",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_058/quest_024",
+      "scalepack:chapter_058/quest_027"
+    ]
+  },
+  "description": "Trade dragon machine end spell spell fire rune automate dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 19
+    }
+  ]
+}

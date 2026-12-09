@@ -1,0 +1,23 @@
+{
+  "title": "Stone water storage rune",
+  "subtitle": "Engine rune mine engine",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_024"
+  ],
+  "description": "Plant the tower forest crystal spell light crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 20
+    }
+  ]
+}

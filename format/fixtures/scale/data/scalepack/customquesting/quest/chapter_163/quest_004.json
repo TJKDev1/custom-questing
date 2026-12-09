@@ -1,0 +1,33 @@
+{
+  "title": "Tower river",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_163/quest_002"
+  ],
+  "description": "Tame farm iron advanced trade light crystal craft. Animal build stone crop collect water farm seed machine nether forest farm build river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

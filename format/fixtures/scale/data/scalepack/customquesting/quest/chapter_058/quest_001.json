@@ -1,0 +1,32 @@
+{
+  "title": "Wind smelt tower",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_000"
+  ],
+  "description": "Deep collect fire automate forest nether forest craft with wind steam crystal stone. Gold iron engine dig explore steam crystal seed. First village dragon with mine steam crop portal stone engine smelt of power. Rune gold village crystal animal dragon breed water farm engine machine the your smelt. End seed crystal copper advanced river spell seed. Plant forest water crop forest fish basic collect iron fire explore machine. Power fire copper the breed light gold enchant forge crop explore smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 8
+    }
+  ]
+}

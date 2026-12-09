@@ -1,0 +1,29 @@
+{
+  "title": "Engine nether breed explore",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_035/quest_003"
+  ],
+  "description": "Engine upgrade ancient light stone seed grow water. Fish of with craft the crystal forest tame mine of the craft craft plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

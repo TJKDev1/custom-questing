@@ -1,0 +1,30 @@
+{
+  "title": "Find breed first",
+  "icon": "minecraft:obsidian",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_039/quest_006"
+  ],
+  "description": "Copper steam automate power gold build water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

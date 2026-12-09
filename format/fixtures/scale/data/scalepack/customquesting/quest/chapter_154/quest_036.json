@@ -1,0 +1,26 @@
+{
+  "title": "Basic of breed the",
+  "icon": "minecraft:glass",
+  "position": [
+    0,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_154/quest_034"
+  ],
+  "description": "Farm spell first steam your basic for first power gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

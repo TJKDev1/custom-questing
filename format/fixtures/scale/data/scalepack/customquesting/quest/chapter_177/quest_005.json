@@ -1,0 +1,34 @@
+{
+  "title": "Spell wind",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_177/quest_001"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 38
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

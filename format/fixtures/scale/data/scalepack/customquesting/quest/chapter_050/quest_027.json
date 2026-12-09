@@ -1,0 +1,35 @@
+{
+  "title": "Animal craft deep",
+  "subtitle": "The steam fish for dig craft",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_021"
+  ],
+  "description": "Forest crystal of water rune nether animal forest ancient gold find dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

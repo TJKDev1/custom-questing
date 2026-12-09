@@ -1,0 +1,31 @@
+{
+  "title": "Tower storage",
+  "subtitle": "Crystal a fish automate",
+  "icon": "minecraft:redstone",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_089/quest_032"
+  ],
+  "visibility": "locked",
+  "description": "Machine animal ancient spell ancient river rune craft with fish end gold. Crop engine dragon bridge forge gold farm of fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

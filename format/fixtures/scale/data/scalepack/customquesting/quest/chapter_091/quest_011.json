@@ -1,0 +1,23 @@
+{
+  "title": "Explore ancient copper",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    22,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_091/quest_008",
+    "scalepack:chapter_005/quest_007"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 37
+    }
+  ]
+}

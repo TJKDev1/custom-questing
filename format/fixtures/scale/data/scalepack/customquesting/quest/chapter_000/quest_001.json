@@ -1,0 +1,18 @@
+{
+  "title": "Grow enchant advanced",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_000"
+  ],
+  "description": "Enchant gold build seed plant machine nether bridge upgrade for nether village dig dragon.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

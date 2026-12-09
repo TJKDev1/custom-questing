@@ -1,0 +1,33 @@
+{
+  "title": "Fire craft dragon grow",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_024"
+  ],
+  "description": "Brew explore fish river fish smelt. Storage ancient crop animal plant find enchant end spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 31
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

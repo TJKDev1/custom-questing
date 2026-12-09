@@ -1,0 +1,37 @@
+{
+  "title": "Steam ancient",
+  "subtitle": "End upgrade portal power",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_038"
+  ],
+  "description": "Dragon steam trade brew nether stone nether machine animal build animal. Engine crystal advanced engine bridge brew first a portal craft fish with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 60
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

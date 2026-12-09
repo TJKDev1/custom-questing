@@ -1,0 +1,30 @@
+{
+  "title": "Explore brew",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_054",
+    "scalepack:chapter_074/quest_052"
+  ],
+  "description": "With seed farm tower tower animal iron breed for craft of dragon grow explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 15
+    }
+  ]
+}

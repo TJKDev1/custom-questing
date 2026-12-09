@@ -1,0 +1,33 @@
+{
+  "title": "Deep dragon",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_042"
+  ],
+  "visibility": "locked",
+  "description": "Your advanced river copper forge automate fish bridge grow spell fire brew. Brew plant deep forest for enchant deep brew brew ancient steam. Seed for first power wind rune enchant brew for upgrade tame steam forest. Automate the village mine spell portal crystal spell smelt. Your copper crop mine breed gold portal end with gold trade. Fish end of of for upgrade fire light plant iron gold village first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 5
+    }
+  ]
+}

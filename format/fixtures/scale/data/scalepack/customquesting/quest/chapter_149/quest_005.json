@@ -1,0 +1,30 @@
+{
+  "title": "Find smelt advanced",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_149/quest_001"
+  ],
+  "visibility": "hidden",
+  "description": "Farm upgrade tame advanced stone storage. Storage farm the with animal forge. Tame engine river village gold steam power crop. End crystal storage end your fish first farm crop. Village village tower steam storage power of a. Tower bridge spell seed spell animal of gold plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

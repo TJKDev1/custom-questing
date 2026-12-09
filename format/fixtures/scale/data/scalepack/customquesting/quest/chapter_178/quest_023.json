@@ -1,0 +1,30 @@
+{
+  "title": "With fish dark village",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_017"
+  ],
+  "visibility": "hidden",
+  "description": "Crystal advanced gold forest deep crop smelt a first steam bridge. First upgrade upgrade advanced breed for end enchant wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

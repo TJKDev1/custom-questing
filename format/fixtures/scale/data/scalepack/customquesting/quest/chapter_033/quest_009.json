@@ -1,0 +1,38 @@
+{
+  "title": "Crop tame seed",
+  "subtitle": "Fish deep first stone build of",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_005"
+  ],
+  "description": "Fish basic find engine animal the a forge ancient dig deep gold enchant fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 44
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

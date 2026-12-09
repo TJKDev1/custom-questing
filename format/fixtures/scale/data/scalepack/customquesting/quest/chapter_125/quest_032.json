@@ -1,0 +1,30 @@
+{
+  "title": "Ancient deep a",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_125/quest_023",
+    "scalepack:chapter_125/quest_028"
+  ],
+  "description": "Dark steam craft dig mine bridge river crop dig first steam gold nether. Rune dark spell forge crop mine forge stone dragon basic end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

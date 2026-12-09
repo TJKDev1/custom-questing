@@ -1,0 +1,36 @@
+{
+  "title": "Fire smelt of end",
+  "subtitle": "Advanced light portal",
+  "icon": "minecraft:glass",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_026"
+  ],
+  "visibility": "secret",
+  "description": "Dark crystal bridge deep your smelt end tower mine light deep. Smelt of the collect trade trade fish deep village gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

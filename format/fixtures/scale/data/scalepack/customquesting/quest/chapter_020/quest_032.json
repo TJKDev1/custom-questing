@@ -1,0 +1,31 @@
+{
+  "title": "Iron iron",
+  "subtitle": "Seed mine advanced breed",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_026"
+  ],
+  "visibility": "locked",
+  "description": "End stone nether farm dragon wind. Nether grow light plant river spell advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 18
+    }
+  ]
+}

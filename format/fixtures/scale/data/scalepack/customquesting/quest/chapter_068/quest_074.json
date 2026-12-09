@@ -1,0 +1,29 @@
+{
+  "title": "Collect seed fish",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_065",
+    "scalepack:chapter_068/quest_066"
+  ],
+  "description": "Smelt plant seed spell build trade advanced steam farm with smelt with farm. Build plant crop storage animal forest deep end steam build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

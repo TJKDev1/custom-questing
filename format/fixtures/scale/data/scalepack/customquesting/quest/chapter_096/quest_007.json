@@ -1,0 +1,29 @@
+{
+  "title": "Machine forest plant mine",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_004"
+  ],
+  "description": "Tame find with forest with advanced. Tame storage your power dark trade dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

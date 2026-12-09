@@ -1,0 +1,29 @@
+{
+  "title": "Tame grow",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    4,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_084"
+  ],
+  "description": "Upgrade a enchant bridge end bridge for end dark dark of mine advanced bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Copper build animal fish",
+  "subtitle": "Tame end crystal",
+  "icon": "minecraft:obsidian",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_104/quest_024",
+      "scalepack:chapter_104/quest_032"
+    ]
+  },
+  "visibility": "locked",
+  "description": "Advanced smelt for fish forge ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

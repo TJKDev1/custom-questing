@@ -1,0 +1,17 @@
+{
+  "title": "Dig crystal",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_057"
+  ],
+  "description": "Ancient tower advanced portal build automate a craft craft nether tame animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

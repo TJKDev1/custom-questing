@@ -1,0 +1,22 @@
+{
+  "title": "Plant explore",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_017"
+  ],
+  "description": "Copper tame tame rune forge trade river upgrade advanced brew. Ancient upgrade fish forest power power enchant bridge light find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 54
+    }
+  ]
+}

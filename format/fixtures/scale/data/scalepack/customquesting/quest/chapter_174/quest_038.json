@@ -1,0 +1,24 @@
+{
+  "title": "Tame craft end",
+  "icon": "minecraft:wheat",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_036",
+    "scalepack:chapter_174/quest_032",
+    "scalepack:chapter_174/quest_035"
+  ],
+  "description": "Tower collect tame forge village forest forest build engine dig dragon copper. Water portal animal craft explore engine village forge gold power collect mine for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 16
+    }
+  ]
+}

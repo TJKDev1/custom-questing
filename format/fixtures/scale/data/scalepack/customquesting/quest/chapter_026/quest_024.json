@@ -1,0 +1,27 @@
+{
+  "title": "Plant craft deep upgrade",
+  "icon": "minecraft:furnace",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_022"
+  ],
+  "description": "Build plant crop advanced crystal craft deep basic with forest. With upgrade smelt power nether water light stone bridge animal ancient end. With stone tame portal fire dragon farm. Ancient iron the upgrade smelt basic animal a. Breed brew farm rune the river tower. Light tame a trade engine water forge stone advanced engine dark. First of deep engine power copper engine spell dragon.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 35
+    }
+  ]
+}

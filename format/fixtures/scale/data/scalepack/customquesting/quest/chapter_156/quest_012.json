@@ -1,0 +1,41 @@
+{
+  "title": "Dig mine",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_156/quest_011",
+      "scalepack:chapter_156/quest_002",
+      "scalepack:chapter_156/quest_008"
+    ]
+  },
+  "description": "Deep breed village the grow nether. A power dark basic forge tower a ancient dragon find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

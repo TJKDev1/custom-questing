@@ -1,0 +1,32 @@
+{
+  "title": "Brew for collect",
+  "icon": "minecraft:glass",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_008"
+  ],
+  "description": "Plant basic storage stone water gold craft animal plant automate for forest light. With gold nether fire explore portal iron engine grow upgrade. Iron bridge build of the rune crystal upgrade crystal bridge your. Crop find plant dig storage bridge first fire spell wind for crop a find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 8
+    }
+  ]
+}

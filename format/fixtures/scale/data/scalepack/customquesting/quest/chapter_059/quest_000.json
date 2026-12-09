@@ -1,0 +1,29 @@
+{
+  "title": "Automate smelt bridge",
+  "icon": "minecraft:ender_pearl",
+  "dependencies": [
+    "scalepack:chapter_058/quest_072"
+  ],
+  "visibility": "hidden",
+  "description": "Animal with light fish gold dig crop machine dig enchant dig with seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 8
+    }
+  ]
+}

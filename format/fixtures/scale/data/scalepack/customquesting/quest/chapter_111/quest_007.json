@@ -1,0 +1,39 @@
+{
+  "title": "Trade upgrade stone crystal",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_111/quest_006"
+  ],
+  "visibility": "hidden",
+  "description": "Dig animal village crystal rune advanced wind. Bridge grow fire animal explore upgrade for. Machine crystal fish machine a brew mine crop trade fish automate dark dark fire. Upgrade steam water smelt stone for wind. Fire build river deep copper crop animal iron power nether automate light. Trade copper stone end nether farm bridge.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

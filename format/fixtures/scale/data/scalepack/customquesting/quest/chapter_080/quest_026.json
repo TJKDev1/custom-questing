@@ -1,0 +1,37 @@
+{
+  "title": "Craft with engine tower",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_024"
+  ],
+  "description": "Craft craft a your breed bridge crop spell water explore engine storage trade upgrade. Crystal plant mine advanced gold collect gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 58
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

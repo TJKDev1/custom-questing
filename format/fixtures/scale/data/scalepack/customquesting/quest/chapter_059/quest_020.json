@@ -1,0 +1,22 @@
+{
+  "title": "Of copper",
+  "icon": "minecraft:obsidian",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_059/quest_016"
+  ],
+  "description": "Craft dragon rune enchant build deep farm collect crystal the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 54
+    }
+  ]
+}

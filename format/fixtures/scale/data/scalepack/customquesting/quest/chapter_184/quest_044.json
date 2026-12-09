@@ -1,0 +1,36 @@
+{
+  "title": "Forge stone trade",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_040"
+  ],
+  "visibility": "hidden",
+  "description": "First a bridge fish trade explore mine storage village explore crop. Farm farm basic collect smelt river copper brew storage stone find collect storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 9
+    }
+  ]
+}

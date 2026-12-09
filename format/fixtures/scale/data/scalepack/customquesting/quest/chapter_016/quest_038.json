@@ -1,0 +1,30 @@
+{
+  "title": "Iron first forge machine",
+  "icon": "minecraft:wheat",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_028",
+    "scalepack:chapter_016/quest_034"
+  ],
+  "description": "River forest brew crystal craft power rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Farm river",
+  "position": [
+    18,
+    2
+  ],
+  "description": "Wind river fire crop engine tame deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

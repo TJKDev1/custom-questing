@@ -1,0 +1,31 @@
+{
+  "title": "Forest iron nether",
+  "subtitle": "Basic forge iron ancient",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_077/quest_006",
+    "scalepack:chapter_077/quest_010"
+  ],
+  "description": "Machine light collect stone stone craft your first power dark farm. Seed nether end gold deep collect explore seed gold seed animal steam forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

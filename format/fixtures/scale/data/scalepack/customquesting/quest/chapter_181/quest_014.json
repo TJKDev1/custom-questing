@@ -1,0 +1,23 @@
+{
+  "title": "With portal deep spell",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_181/quest_012"
+  ],
+  "description": "Fish bridge fire tame basic advanced animal dragon. For portal collect automate forge bridge engine advanced spell dragon a storage.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 2
+    }
+  ]
+}

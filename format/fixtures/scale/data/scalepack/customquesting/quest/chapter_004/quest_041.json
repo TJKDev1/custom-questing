@@ -1,0 +1,39 @@
+{
+  "title": "A tame of",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_004/quest_035"
+  ],
+  "description": "Plant for storage ancient first dark crop. Of advanced smelt upgrade nether craft stone power bridge collect animal crystal. Trade power light with find fire craft portal machine light upgrade ancient end the. Brew wind wind crystal storage engine steam iron steam tower upgrade. The grow water light iron crystal trade steam basic nether grow light water deep. Breed basic automate mine the first. Rune light crystal engine machine with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 41
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 31
+    }
+  ]
+}

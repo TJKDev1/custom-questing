@@ -1,0 +1,28 @@
+{
+  "title": "The iron machine of",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_198/quest_018"
+  ],
+  "description": "Automate storage nether ancient village a river water your for upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 13
+    }
+  ]
+}

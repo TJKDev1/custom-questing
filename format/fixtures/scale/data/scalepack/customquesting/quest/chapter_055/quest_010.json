@@ -1,0 +1,37 @@
+{
+  "title": "River fire automate",
+  "icon": "minecraft:obsidian",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_055/quest_005"
+  ],
+  "description": "Spell crop build rune dark nether crystal stone dragon plant craft. Tower crop a trade nether explore iron gold deep copper steam tower. Storage end storage bridge basic dragon plant a. Nether the tame upgrade explore mine crop find machine copper for light water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 2
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

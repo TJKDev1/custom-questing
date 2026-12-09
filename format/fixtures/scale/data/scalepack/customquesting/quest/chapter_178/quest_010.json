@@ -1,0 +1,42 @@
+{
+  "title": "Dig forest",
+  "icon": "minecraft:obsidian",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_009",
+    "scalepack:chapter_178/quest_006"
+  ],
+  "visibility": "locked",
+  "description": "Tame deep forge breed wind smelt. Water explore stone machine bridge upgrade mine find basic rune collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 30
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 9
+    }
+  ]
+}

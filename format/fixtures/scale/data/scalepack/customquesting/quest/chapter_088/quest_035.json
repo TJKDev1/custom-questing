@@ -1,0 +1,30 @@
+{
+  "title": "Craft automate machine",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_034"
+  ],
+  "description": "Machine crop iron fish dark machine bridge portal grow grow water light.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

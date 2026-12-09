@@ -1,0 +1,40 @@
+{
+  "title": "Crop crystal gold",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_029",
+    "scalepack:chapter_102/quest_027"
+  ],
+  "visibility": "hidden",
+  "description": "A basic dark enchant end brew power crystal machine steam farm enchant first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 25
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ],
+  "optional": true
+}

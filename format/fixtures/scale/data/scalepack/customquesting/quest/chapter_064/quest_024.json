@@ -1,0 +1,29 @@
+{
+  "title": "For fish a",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_019"
+  ],
+  "description": "Brew basic storage upgrade animal forest explore end a dark wind craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

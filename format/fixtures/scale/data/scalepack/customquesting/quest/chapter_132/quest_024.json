@@ -1,0 +1,31 @@
+{
+  "title": "Fire ancient breed the",
+  "subtitle": "Your ancient village tower grow farm",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_019",
+    "scalepack:chapter_132/quest_023"
+  ],
+  "description": "Explore craft fire ancient wind fire stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

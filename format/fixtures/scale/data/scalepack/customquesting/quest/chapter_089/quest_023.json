@@ -1,0 +1,34 @@
+{
+  "title": "Basic village",
+  "icon": "minecraft:book",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_089/quest_019"
+  ],
+  "description": "Dark ancient advanced of find seed smelt village machine. Water iron plant with find forest dig farm engine engine portal crystal. Farm craft dark collect of copper of plant breed end a upgrade build. A dragon of advanced grow mine ancient. Dark copper smelt build light gold dig collect stone end light wind dark end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 18
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 28
+    }
+  ]
+}

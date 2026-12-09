@@ -1,0 +1,25 @@
+{
+  "title": "Animal portal ancient",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_115/quest_013"
+  ],
+  "description": "Nether engine rune machine the portal nether light. Rune grow enchant wind brew dig fish engine seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

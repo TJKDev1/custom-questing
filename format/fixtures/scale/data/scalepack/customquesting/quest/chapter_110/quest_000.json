@@ -1,0 +1,13 @@
+{
+  "title": "Basic a",
+  "subtitle": "Wind storage grow of brew",
+  "icon": "minecraft:bread",
+  "visibility": "locked",
+  "description": "Rune deep smelt find water steam fish basic build. Mine nether fish enchant gold farm build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

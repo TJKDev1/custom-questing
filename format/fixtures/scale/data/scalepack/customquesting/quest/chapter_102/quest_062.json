@@ -1,0 +1,22 @@
+{
+  "title": "Mine smelt",
+  "icon": "minecraft:wheat",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_060"
+  ],
+  "description": "Copper of engine breed storage tower brew automate upgrade of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 8
+    }
+  ]
+}

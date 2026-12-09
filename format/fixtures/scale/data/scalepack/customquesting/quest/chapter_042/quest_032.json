@@ -1,0 +1,29 @@
+{
+  "title": "Of farm",
+  "icon": "minecraft:obsidian",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_030"
+  ],
+  "description": "Dragon trade your water dig seed bridge with steam tame river brew iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Dig dragon dragon",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_023"
+  ],
+  "description": "Fire steam power brew seed fire bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

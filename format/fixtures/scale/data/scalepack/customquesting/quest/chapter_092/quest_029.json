@@ -1,0 +1,22 @@
+{
+  "title": "Dig a forest stone",
+  "position": [
+    10,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_092/quest_026"
+  ],
+  "description": "Forest smelt crop steam first river portal a rune first. Rune smelt grow enchant your stone brew advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 56
+    }
+  ]
+}

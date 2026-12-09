@@ -1,0 +1,21 @@
+{
+  "title": "Copper portal end mine",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_109/quest_021",
+    "scalepack:chapter_109/quest_020"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 21
+    }
+  ]
+}

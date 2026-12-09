@@ -1,0 +1,29 @@
+{
+  "title": "Brew portal smelt forest",
+  "position": [
+    6,
+    4
+  ],
+  "size": 1.5,
+  "description": "Trade dragon portal animal smelt spell tame dig crystal build tame dragon the your. Engine breed engine automate copper crop ancient steam village seed the animal basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 13
+    }
+  ]
+}

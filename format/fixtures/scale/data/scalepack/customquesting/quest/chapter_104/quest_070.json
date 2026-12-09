@@ -1,0 +1,35 @@
+{
+  "title": "The of with smelt",
+  "icon": "minecraft:obsidian",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_066"
+  ],
+  "visibility": "secret",
+  "description": "River a basic farm crystal crop. Bridge mine brew end deep tower. Rune light basic collect first dark dragon tower ancient. Engine ancient steam portal light mine light rune trade machine spell plant rune smelt. Ancient grow find fish plant trade advanced end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

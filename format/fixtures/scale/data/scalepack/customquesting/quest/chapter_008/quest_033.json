@@ -1,0 +1,26 @@
+{
+  "title": "Ancient light river",
+  "icon": "minecraft:wheat",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_032"
+  ],
+  "description": "Advanced crop iron first dig ancient storage tower automate a forge grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 8
+    }
+  ]
+}

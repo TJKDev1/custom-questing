@@ -1,0 +1,42 @@
+{
+  "title": "Village explore gold",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_027/quest_000",
+      "scalepack:chapter_027/quest_001",
+      "scalepack:chapter_027/quest_002"
+    ]
+  },
+  "description": "Collect village tower dark grow brew forest with.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 63
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

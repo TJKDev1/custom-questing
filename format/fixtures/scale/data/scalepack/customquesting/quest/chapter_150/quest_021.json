@@ -1,0 +1,32 @@
+{
+  "title": "Forest a fire",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_014",
+    "scalepack:chapter_150/quest_011"
+  ],
+  "description": "Advanced wind with end collect tame grow water explore grow with upgrade farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      }
+    }
+  ]
+}

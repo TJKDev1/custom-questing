@@ -1,0 +1,31 @@
+{
+  "title": "Nether dragon seed",
+  "icon": "minecraft:bread",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_002",
+    "scalepack:chapter_048/quest_007"
+  ],
+  "description": "Animal gold seed for fish bridge smelt trade collect river of spell. Tame mine a brew craft village forest iron end enchant advanced end power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 63
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 52
+    }
+  ]
+}

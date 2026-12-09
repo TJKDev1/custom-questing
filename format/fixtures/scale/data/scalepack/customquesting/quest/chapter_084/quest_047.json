@@ -1,0 +1,34 @@
+{
+  "title": "Forge first end dark",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_084/quest_041"
+  ],
+  "description": "The for portal copper spell explore copper dragon with fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 63
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Collect the",
+  "subtitle": "Power light forest village",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_055/quest_025"
+  ],
+  "description": "Gold plant spell trade dark with tower tower copper your wind nether build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "River power your wind",
+  "subtitle": "River forge gold",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_020"
+  ],
+  "description": "Spell advanced for brew village of the automate. Forge seed the upgrade upgrade tower portal ancient iron power nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 39
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

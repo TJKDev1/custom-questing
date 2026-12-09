@@ -1,0 +1,21 @@
+{
+  "title": "Light grow",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_005"
+  ],
+  "description": "Animal end gold automate stone rune deep fire gold craft rune tower. Build automate power seed breed dark trade advanced iron fish trade stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 2
+    }
+  ]
+}

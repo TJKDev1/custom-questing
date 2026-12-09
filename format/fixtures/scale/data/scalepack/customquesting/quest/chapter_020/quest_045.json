@@ -1,0 +1,32 @@
+{
+  "title": "Seed craft",
+  "icon": "minecraft:bread",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_043"
+  ],
+  "description": "Collect iron enchant end upgrade stone advanced find. Crop of deep spell gold for explore with power enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 12
+    }
+  ]
+}

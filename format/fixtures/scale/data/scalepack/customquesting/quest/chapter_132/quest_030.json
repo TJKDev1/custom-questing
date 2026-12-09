@@ -1,0 +1,39 @@
+{
+  "title": "Village river",
+  "subtitle": "Basic grow engine upgrade bridge",
+  "icon": "minecraft:book",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_024"
+  ],
+  "visibility": "locked",
+  "description": "Enchant your basic nether spell basic dragon upgrade grow crop. Farm fire copper automate with seed automate collect rune. Seed seed animal farm storage steam forge steam. Storage craft steam wind first animal build copper basic. Spell village fire power plant fish fire dragon enchant automate crop wind power bridge. Farm upgrade gold collect mine first storage forest farm engine upgrade your dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 6
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

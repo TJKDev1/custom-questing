@@ -1,0 +1,37 @@
+{
+  "title": "Advanced end engine",
+  "subtitle": "Village animal for forest spell",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_193/quest_007"
+  ],
+  "description": "Water crop engine forest spell upgrade engine wind for farm stone. Explore tame automate portal water the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 13
+    }
+  ]
+}

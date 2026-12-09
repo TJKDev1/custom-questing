@@ -1,0 +1,49 @@
+{
+  "title": "Explore farm farm the",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_161/quest_012",
+      "scalepack:chapter_161/quest_009",
+      "scalepack:chapter_161/quest_014"
+    ]
+  },
+  "description": "Of steam advanced river upgrade a craft dark portal river copper nether animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 57
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 20
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 16
+    }
+  ]
+}

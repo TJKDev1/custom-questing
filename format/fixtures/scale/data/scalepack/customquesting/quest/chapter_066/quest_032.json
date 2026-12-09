@@ -1,0 +1,27 @@
+{
+  "title": "For build",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_026"
+  ],
+  "description": "Collect dragon fire of nether dark crystal bridge. End steam crop animal deep crystal tower stone your tame deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 3
+    }
+  ]
+}

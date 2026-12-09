@@ -1,0 +1,38 @@
+{
+  "title": "Bridge dig iron breed",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_041/quest_019"
+  ],
+  "description": "Spell explore for gold dragon iron. Farm tame engine breed dig engine of. Wind tower stone power dragon ancient river tame grow fire craft the copper storage. Machine animal craft end with craft fire spell dark automate machine the craft spell. Village ancient first fire dragon water explore find explore automate. Dark village end storage the breed. Forge bridge first iron advanced upgrade grow advanced automate mine wind stone forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 10
+    }
+  ],
+  "optional": true
+}

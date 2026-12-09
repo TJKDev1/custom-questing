@@ -1,0 +1,17 @@
+{
+  "title": "Gold of engine",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_091/quest_018"
+  ],
+  "description": "Build steam explore gold crystal animal light the rune engine dark craft mine. Tower grow your ancient your first copper dig storage river upgrade spell dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

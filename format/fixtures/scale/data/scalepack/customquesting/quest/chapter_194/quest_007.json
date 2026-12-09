@@ -1,0 +1,23 @@
+{
+  "title": "Rune smelt engine trade",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_005",
+    "scalepack:chapter_194/quest_001"
+  ],
+  "description": "Machine the copper plant storage iron iron iron grow storage. End advanced basic village tame gold tower rune fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 61
+    }
+  ]
+}

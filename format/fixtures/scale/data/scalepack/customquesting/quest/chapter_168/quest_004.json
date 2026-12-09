@@ -1,0 +1,29 @@
+{
+  "title": "Copper first",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_002"
+  ],
+  "description": "Craft stone fish collect stone rune build. Nether farm tame dig trade farm enchant brew explore plant a portal copper power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ],
+  "optional": true
+}

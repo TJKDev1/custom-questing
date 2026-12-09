@@ -1,0 +1,32 @@
+{
+  "title": "Rune plant",
+  "subtitle": "River for light",
+  "icon": "minecraft:oak_log",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_021",
+    "scalepack:chapter_170/quest_017"
+  ],
+  "description": "Farm steam collect ancient wind tame rune find craft dragon basic dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 17
+    }
+  ]
+}

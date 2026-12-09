@@ -1,0 +1,29 @@
+{
+  "title": "Power spell the storage",
+  "subtitle": "Spell animal crystal trade dig",
+  "position": [
+    4,
+    10
+  ],
+  "description": "First find first forest crystal village trade machine tower of grow breed. End gold end gold tame crystal of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 6
+    }
+  ]
+}

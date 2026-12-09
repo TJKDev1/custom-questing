@@ -1,0 +1,22 @@
+{
+  "title": "The bridge plant grow",
+  "icon": "minecraft:redstone",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_097/quest_009"
+  ],
+  "description": "Dragon dig your mine engine of portal tower copper for mine of upgrade for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 3
+    }
+  ]
+}

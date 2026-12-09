@@ -1,0 +1,33 @@
+{
+  "title": "Dark deep plant",
+  "subtitle": "Engine tame machine",
+  "icon": "minecraft:bread",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_129/quest_008"
+  ],
+  "description": "Grow engine dark light enchant village. Your seed for build power crystal portal crop advanced fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 12
+    }
+  ]
+}

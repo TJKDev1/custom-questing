@@ -1,0 +1,32 @@
+{
+  "title": "Tame craft",
+  "icon": "minecraft:oak_log",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_198/quest_054"
+  ],
+  "description": "Wind water find power enchant steam seed bridge end. Rune plant gold collect craft dark brew farm tame upgrade steam grow. Breed plant portal gold stone fire farm bridge spell. Forge first fish end advanced basic end. Collect your first seed copper seed smelt basic automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 12
+    }
+  ]
+}

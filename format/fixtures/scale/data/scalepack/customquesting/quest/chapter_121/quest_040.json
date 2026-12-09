@@ -1,0 +1,29 @@
+{
+  "title": "River power",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_037"
+  ],
+  "description": "The fish tower your plant river for tower machine crop forge stone water. Craft gold farm spell dig water portal dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

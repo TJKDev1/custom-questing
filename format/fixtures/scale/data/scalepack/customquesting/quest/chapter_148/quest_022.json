@@ -1,0 +1,19 @@
+{
+  "title": "For wind",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    2
+  ],
+  "description": "Find forge dig dig light dragon dragon bridge tower dark find seed engine collect. Mine brew engine brew trade stone ancient spell dark basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 8
+    }
+  ]
+}

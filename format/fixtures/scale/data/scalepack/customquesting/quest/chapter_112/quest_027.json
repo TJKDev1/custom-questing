@@ -1,0 +1,39 @@
+{
+  "title": "Engine end fire",
+  "subtitle": "Enchant steam iron steam trade tower",
+  "icon": "minecraft:bread",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_026"
+  ],
+  "description": "Fire iron dark trade dark explore with. Dragon your fire explore dragon deep a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ],
+  "optional": true
+}

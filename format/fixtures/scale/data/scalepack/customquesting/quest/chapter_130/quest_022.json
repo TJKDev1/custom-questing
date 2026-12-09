@@ -1,0 +1,43 @@
+{
+  "title": "A the bridge build",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_130/quest_018"
+  ],
+  "description": "Stone fire bridge breed automate collect light trade forest machine. Plant iron power breed forge smelt first fish upgrade deep fish forge automate with. Spell animal dark nether mine a smelt. Enchant storage a basic upgrade power build village animal dig iron. Tower build enchant for of power gold seed wind engine farm collect collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Iron plant portal of",
+  "subtitle": "Mine of collect deep",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_013"
+  ],
+  "description": "Engine first tower dark dig with gold your build upgrade enchant rune. Smelt engine trade for machine power ancient forge your smelt portal craft crystal deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 15
+    }
+  ]
+}

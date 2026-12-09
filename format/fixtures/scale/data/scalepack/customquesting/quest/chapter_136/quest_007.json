@@ -1,0 +1,29 @@
+{
+  "title": "Explore portal forge",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_136/quest_002"
+  ],
+  "description": "Breed the gold your steam seed stone seed mine breed spell find smelt mine. Animal upgrade trade grow storage spell crystal tower rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

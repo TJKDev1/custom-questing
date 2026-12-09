@@ -1,0 +1,36 @@
+{
+  "title": "Iron engine end mine",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_029",
+    "scalepack:chapter_002/quest_030",
+    "scalepack:chapter_001/quest_024"
+  ],
+  "visibility": "secret",
+  "description": "Grow find advanced plant smelt collect river tower of find. Village portal tame animal for stone grow automate river.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 2
+    }
+  ]
+}

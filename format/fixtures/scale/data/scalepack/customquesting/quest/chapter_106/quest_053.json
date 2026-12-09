@@ -1,0 +1,32 @@
+{
+  "title": "Nether crystal brew",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_052"
+  ],
+  "description": "Engine river basic collect steam stone steam a explore bridge end forest. Tame craft village spell iron smelt breed tame enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 8
+    }
+  ]
+}

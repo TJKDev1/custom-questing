@@ -1,0 +1,28 @@
+{
+  "title": "Wind crystal",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_055"
+  ],
+  "description": "Forge animal grow forest gold storage farm. Copper fire advanced tower brew dark build dragon power nether farm. Basic mine dig automate a build. Dig first crystal steam iron tower forge. First upgrade find ancient dragon grow grow ancient grow explore build village upgrade bridge. River fire water nether wind fire. Wind enchant iron steam a water engine iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

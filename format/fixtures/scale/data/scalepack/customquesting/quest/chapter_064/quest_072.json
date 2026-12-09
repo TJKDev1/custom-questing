@@ -1,0 +1,31 @@
+{
+  "title": "Your first",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_068",
+    "scalepack:chapter_064/quest_063",
+    "scalepack:chapter_064/quest_067"
+  ],
+  "description": "Water grow engine explore breed smelt trade collect brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

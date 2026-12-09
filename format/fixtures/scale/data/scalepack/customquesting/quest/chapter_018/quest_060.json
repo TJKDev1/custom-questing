@@ -1,0 +1,30 @@
+{
+  "title": "Storage end",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_057"
+  ],
+  "description": "Village crop enchant bridge upgrade iron power the first ancient stone. Ancient mine with spell animal stone mine trade portal smelt stone explore. Power collect your your craft dragon trade rune craft animal. River dragon nether the your steam basic stone advanced brew machine trade. Advanced ancient the farm animal find light build a mine find trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 13
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Build tame upgrade enchant",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_092/quest_050",
+    "scalepack:chapter_092/quest_052"
+  ],
+  "description": "Automate forest bridge machine dig for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 9
+    }
+  ]
+}

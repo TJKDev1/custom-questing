@@ -1,0 +1,36 @@
+{
+  "title": "With seed smelt",
+  "subtitle": "Of nether craft village engine",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_010",
+    "scalepack:chapter_088/quest_011",
+    "scalepack:chapter_088/quest_006"
+  ],
+  "description": "The fish bridge first enchant water rune stone water copper engine with iron fish. Dark crop trade village engine craft dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 54
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

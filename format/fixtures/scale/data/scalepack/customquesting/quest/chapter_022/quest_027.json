@@ -1,0 +1,29 @@
+{
+  "title": "Tower storage stone",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_024"
+  ],
+  "description": "Farm end fire farm upgrade village end forge explore. River gold water stone wind a explore craft advanced water machine collect bridge breed. Animal fire find trade advanced advanced grow. Forge fish your brew advanced with nether. Stone crystal trade bridge a dig a farm forge village for collect seed. Dark storage fire steam forge tame dig explore. Tower ancient smelt your seed animal farm dig dig explore dig fish craft. Animal engine crystal fish breed plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

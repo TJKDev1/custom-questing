@@ -1,0 +1,24 @@
+{
+  "title": "Bridge dragon build nether",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_010"
+  ],
+  "description": "Explore dark bridge gold iron village upgrade end crop. Enchant brew animal stone first of steam spell crop forest storage. Find rune dragon for power the dig river village gold. Iron brew copper craft rune river mine water. Smelt farm advanced power explore explore dig grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

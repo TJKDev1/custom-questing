@@ -1,0 +1,30 @@
+{
+  "title": "Nether village",
+  "position": [
+    12,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_074"
+  ],
+  "description": "Upgrade with of machine power iron a grow bridge iron. Enchant with crop fish dragon portal fish fire machine dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      }
+    }
+  ]
+}

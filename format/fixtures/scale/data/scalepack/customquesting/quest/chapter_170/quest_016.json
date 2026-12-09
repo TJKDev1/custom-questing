@@ -1,0 +1,22 @@
+{
+  "title": "Iron storage light",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_010"
+  ],
+  "description": "Stone your steam crystal craft craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 6
+    }
+  ]
+}

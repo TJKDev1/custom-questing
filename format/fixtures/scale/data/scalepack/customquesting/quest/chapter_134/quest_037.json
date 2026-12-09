@@ -1,0 +1,21 @@
+{
+  "title": "Craft gold",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_034"
+  ],
+  "description": "Forge automate iron of find find basic. Farm advanced breed iron portal iron first first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 37
+    }
+  ]
+}

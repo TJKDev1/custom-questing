@@ -1,0 +1,30 @@
+{
+  "title": "Enchant ancient",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_075"
+  ],
+  "description": "Craft grow farm mine with light crystal fish grow dig. Collect iron copper mine brew crop farm engine enchant enchant fish spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 38
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

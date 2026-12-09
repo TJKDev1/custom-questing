@@ -1,0 +1,27 @@
+{
+  "title": "Dragon steam",
+  "subtitle": "River find plant",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_035/quest_023"
+  ],
+  "description": "Tame crop bridge water power dark forge advanced light forge power find dragon portal. Deep crystal grow of plant dragon crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 39
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

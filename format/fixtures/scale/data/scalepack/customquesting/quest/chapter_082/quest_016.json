@@ -1,0 +1,32 @@
+{
+  "title": "Portal portal the",
+  "subtitle": "Engine tame fire forest deep",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_008",
+    "scalepack:chapter_082/quest_011",
+    "scalepack:chapter_082/quest_006"
+  ],
+  "description": "Enchant end with craft with tower mine dragon stone forge power deep ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

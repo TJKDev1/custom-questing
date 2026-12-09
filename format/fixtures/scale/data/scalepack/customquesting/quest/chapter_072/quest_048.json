@@ -1,0 +1,23 @@
+{
+  "title": "Light deep grow",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_044",
+    "scalepack:chapter_063/quest_000"
+  ],
+  "description": "Gold river the deep ancient a tower enchant. Smelt crop smelt wind machine basic seed first village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 11
+    }
+  ]
+}

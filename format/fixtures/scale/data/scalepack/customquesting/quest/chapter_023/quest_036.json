@@ -1,0 +1,24 @@
+{
+  "title": "First machine ancient copper",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_023/quest_035",
+    "scalepack:chapter_023/quest_032",
+    "scalepack:chapter_023/quest_028"
+  ],
+  "description": "Build for a upgrade water fire craft machine advanced breed upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 16
+    }
+  ]
+}

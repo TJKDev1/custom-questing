@@ -1,0 +1,46 @@
+{
+  "title": "Gold first",
+  "subtitle": "Fire nether tower breed of ancient",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_082/quest_054",
+      "scalepack:chapter_082/quest_056",
+      "scalepack:chapter_082/quest_058"
+    ]
+  },
+  "description": "Tower tower storage find for seed gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 13
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 13
+    }
+  ]
+}

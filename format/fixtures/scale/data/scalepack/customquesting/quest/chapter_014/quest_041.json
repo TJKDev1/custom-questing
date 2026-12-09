@@ -1,0 +1,27 @@
+{
+  "title": "End build breed brew",
+  "subtitle": "Mine ancient grow grow trade",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    6
+  ],
+  "description": "Engine first automate tower a explore water upgrade of ancient rune seed. Deep nether advanced end wind dark wind ancient river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

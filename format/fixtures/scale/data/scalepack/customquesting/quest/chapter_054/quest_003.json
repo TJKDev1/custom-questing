@@ -1,0 +1,29 @@
+{
+  "title": "Collect farm",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_054/quest_002"
+  ],
+  "description": "Tower fish machine nether brew wind tower steam copper forest. For smelt engine the crop upgrade dark animal machine deep for. Water grow forest village dark craft nether end portal first tower storage fish find. Nether for upgrade plant engine tame tower build gold breed first storage upgrade. Breed plant animal crystal mine bridge water. Forest advanced seed rune upgrade engine end your river deep dig with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

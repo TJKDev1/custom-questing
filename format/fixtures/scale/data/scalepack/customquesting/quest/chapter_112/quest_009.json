@@ -1,0 +1,20 @@
+{
+  "title": "Find breed",
+  "icon": "minecraft:diamond",
+  "position": [
+    18,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_112/quest_003"
+  ],
+  "description": "Village enchant dark portal iron brew find bridge power basic deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "optional": true
+}

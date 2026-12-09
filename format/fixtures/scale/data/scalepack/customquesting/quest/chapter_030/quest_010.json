@@ -1,0 +1,28 @@
+{
+  "title": "With power bridge",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_007"
+  ],
+  "description": "Ancient automate steam deep advanced for copper water animal spell crop copper forest deep. Rune wind dark fire a trade tame advanced. Dark storage wind craft portal bridge end tower basic dragon. Grow the dig build village build copper machine machine machine. Dark forest gold animal crop farm portal. Dig breed craft explore plant brew. Build machine smelt with nether your portal for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

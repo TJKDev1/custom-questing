@@ -1,0 +1,25 @@
+{
+  "title": "Nether basic portal",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_000"
+  ],
+  "description": "The basic upgrade first tower village enchant a wind enchant dig for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Of fire collect brew",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_039/quest_009",
+      "scalepack:chapter_039/quest_006"
+    ]
+  },
+  "description": "Enchant tower explore plant for dragon tame fish stone deep with explore enchant. Basic stone farm enchant plant find dig enchant portal find explore bridge stone fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 15
+    }
+  ]
+}

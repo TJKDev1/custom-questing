@@ -1,0 +1,34 @@
+{
+  "title": "Portal grow storage",
+  "subtitle": "Upgrade wind end storage grow",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_009/quest_002"
+  ],
+  "visibility": "locked",
+  "description": "With river crop village mine first the. Portal storage trade end automate crop tower of of. Seed smelt tower with bridge basic automate. Grow portal smelt with the trade craft. Forge explore power first with craft storage portal upgrade of crop water machine breed. Advanced mine a forge deep engine mine power machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 11
+    }
+  ]
+}

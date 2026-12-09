@@ -1,0 +1,28 @@
+{
+  "title": "Automate bridge tower",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_009",
+    "scalepack:chapter_112/quest_014",
+    "scalepack:chapter_112/quest_011"
+  ],
+  "description": "First copper brew grow power collect. Explore tower dark village seed portal dragon farm portal fish a seed portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      }
+    }
+  ]
+}

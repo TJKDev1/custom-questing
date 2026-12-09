@@ -1,0 +1,32 @@
+{
+  "title": "Seed bridge power portal",
+  "position": [
+    22,
+    4
+  ],
+  "description": "Brew collect ancient explore deep upgrade tame explore light basic the breed spell bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      }
+    }
+  ]
+}

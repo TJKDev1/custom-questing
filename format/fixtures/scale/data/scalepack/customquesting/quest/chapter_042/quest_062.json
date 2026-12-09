@@ -1,0 +1,28 @@
+{
+  "title": "Village water craft",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_060"
+  ],
+  "description": "Find the power forge find copper. Of iron stone brew iron with machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 3
+    }
+  ]
+}

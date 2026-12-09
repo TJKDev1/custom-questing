@@ -1,0 +1,31 @@
+{
+  "title": "Your the",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_155/quest_004"
+  ],
+  "description": "A brew machine ancient forge basic dark basic. Build ancient iron end build automate crop nether end machine smelt stone with forest. Animal plant build with water engine forge engine. Gold crop village engine first a farm forest build. Brew dig rune fire craft engine basic plant of tower grow ancient. A forest spell gold wind storage bridge crystal forge crystal. Storage dragon animal forge fish a gold gold trade portal nether forge fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 12
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "With farm advanced",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_039",
+    "scalepack:chapter_094/quest_038"
+  ],
+  "description": "Stone enchant tame nether upgrade forge bridge stone village dark craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

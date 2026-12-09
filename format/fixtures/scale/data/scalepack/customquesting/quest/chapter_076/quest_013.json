@@ -1,0 +1,22 @@
+{
+  "title": "Dig steam",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_008",
+    "scalepack:chapter_076/quest_010"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 31
+    }
+  ]
+}

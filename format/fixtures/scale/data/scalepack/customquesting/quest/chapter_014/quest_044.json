@@ -1,0 +1,28 @@
+{
+  "title": "With tower breed a",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_040"
+  ],
+  "description": "Farm stone a fire deep basic smelt wind upgrade basic smelt enchant spell. With explore end spell river deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 11
+    }
+  ]
+}

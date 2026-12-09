@@ -1,0 +1,17 @@
+{
+  "title": "Your iron trade enchant",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_060"
+  ],
+  "description": "First animal seed enchant nether wind advanced grow plant a storage a iron plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

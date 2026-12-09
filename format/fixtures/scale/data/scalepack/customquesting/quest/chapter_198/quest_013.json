@@ -1,0 +1,32 @@
+{
+  "title": "Forge spell enchant",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_198/quest_008"
+  ],
+  "visibility": "hidden",
+  "description": "Collect upgrade storage brew forest engine. Village seed stone for storage explore farm seed machine farm the end power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 12
+    }
+  ]
+}

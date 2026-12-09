@@ -1,0 +1,32 @@
+{
+  "title": "Advanced dark storage",
+  "icon": "minecraft:obsidian",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_045"
+  ],
+  "description": "Your enchant end engine village craft your first. Upgrade basic stone wind with breed dark find brew rune smelt dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 5
+    }
+  ]
+}

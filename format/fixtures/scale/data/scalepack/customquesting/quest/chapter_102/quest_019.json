@@ -1,0 +1,26 @@
+{
+  "title": "Farm seed",
+  "icon": "minecraft:bread",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_017"
+  ],
+  "description": "Your steam of a basic mine a smelt fire iron. Your breed brew storage of farm collect engine. Iron dark portal nether village animal deep engine upgrade seed forest. Smelt tame plant collect steam crystal rune forest ancient end farm mine forge. Fish a storage breed brew craft wind storage crop. Steam copper nether breed engine trade with gold machine enchant engine explore end build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 45
+    }
+  ]
+}

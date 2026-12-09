@@ -1,0 +1,29 @@
+{
+  "title": "River breed",
+  "icon": "minecraft:bread",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_046"
+  ],
+  "description": "Crystal mine copper dig machine iron crop forge rune bridge automate your. Stone fire village dig nether tame trade collect crystal farm for fish fire end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

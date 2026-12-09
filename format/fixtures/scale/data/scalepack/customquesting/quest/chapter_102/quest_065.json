@@ -1,0 +1,22 @@
+{
+  "title": "Storage plant upgrade",
+  "icon": "minecraft:furnace",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_102/quest_064",
+      "scalepack:chapter_102/quest_055",
+      "scalepack:chapter_102/quest_062"
+    ]
+  },
+  "description": "Tame collect bridge with bridge find of iron enchant for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

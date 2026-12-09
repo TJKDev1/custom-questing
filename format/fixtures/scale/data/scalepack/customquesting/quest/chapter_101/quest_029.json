@@ -1,0 +1,27 @@
+{
+  "title": "Spell nether basic",
+  "icon": "minecraft:book",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_101/quest_023",
+    "scalepack:chapter_066/quest_087"
+  ],
+  "description": "Copper gold steam deep for tame light ancient forge. Fish enchant the of animal forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 14
+    }
+  ]
+}

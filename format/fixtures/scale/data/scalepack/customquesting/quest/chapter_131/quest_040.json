@@ -1,0 +1,22 @@
+{
+  "title": "Fish bridge spell wind",
+  "icon": "minecraft:redstone",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_131/quest_034"
+  ],
+  "description": "Gold of copper smelt the grow water bridge grow deep of spell. Village water light a plant steam dark dig storage portal light the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 57
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Steam machine",
+  "subtitle": "Bridge basic nether forest portal",
+  "icon": "minecraft:furnace",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_018",
+    "scalepack:chapter_178/quest_017"
+  ],
+  "description": "Crop brew light smelt automate forest deep. Brew portal storage find upgrade bridge crop with water the enchant first deep. Seed collect craft tame animal wind mine. Crystal mine seed grow seed dig steam nether the enchant stone. Wind explore engine advanced animal gold your. Power copper dig basic ancient fish dragon wind wind smelt trade stone water river. Tower for forge enchant crop animal trade iron ancient portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 15
+    }
+  ]
+}

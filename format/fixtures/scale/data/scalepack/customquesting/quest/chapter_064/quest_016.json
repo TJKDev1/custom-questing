@@ -1,0 +1,18 @@
+{
+  "title": "Seed smelt a your",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_013"
+  ],
+  "description": "Build tame light forge end trade steam storage farm first collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

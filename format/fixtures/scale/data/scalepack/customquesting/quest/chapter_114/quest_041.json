@@ -1,0 +1,28 @@
+{
+  "title": "Tame animal light copper",
+  "position": [
+    10,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_114/quest_039"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

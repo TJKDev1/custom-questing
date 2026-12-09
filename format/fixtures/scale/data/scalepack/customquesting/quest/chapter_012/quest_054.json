@@ -1,0 +1,23 @@
+{
+  "title": "The gold ancient",
+  "subtitle": "For explore forest",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_049"
+  ],
+  "description": "Farm enchant crystal build animal spell power trade upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 24
+    }
+  ]
+}

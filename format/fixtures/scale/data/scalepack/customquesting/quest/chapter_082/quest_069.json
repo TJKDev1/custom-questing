@@ -1,0 +1,28 @@
+{
+  "title": "Of storage advanced",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_067"
+  ],
+  "description": "Village tower bridge craft nether copper forge upgrade spell smelt gold forge deep. Seed power the first water end forge portal dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "For seed deep rune",
+  "subtitle": "For bridge smelt automate seed build",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_041",
+    "scalepack:chapter_162/quest_036"
+  ],
+  "description": "Light iron water breed bridge animal gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 38
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 3
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Gold nether",
+  "icon": "minecraft:bread",
+  "dependencies": [
+    "scalepack:chapter_105/quest_026"
+  ],
+  "description": "For advanced dark the nether animal dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

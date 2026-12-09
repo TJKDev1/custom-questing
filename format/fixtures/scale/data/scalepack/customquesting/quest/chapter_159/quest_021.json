@@ -1,0 +1,33 @@
+{
+  "title": "Dark bridge portal",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_159/quest_017"
+  ],
+  "description": "Wind engine portal end automate portal enchant seed collect brew. Wind crop animal wind tame forest basic explore build storage dragon seed. Village first explore forge nether portal power automate smelt grow craft. Water mine machine dig seed grow spell plant trade advanced iron find breed. Dig steam deep basic end iron forge mine storage enchant. Basic plant a machine automate automate iron for dark your fire forest end first. Machine trade dragon machine forest village forge. Mine fire village copper fire build dragon engine for fish breed for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

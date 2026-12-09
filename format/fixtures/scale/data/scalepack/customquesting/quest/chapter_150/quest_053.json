@@ -1,0 +1,23 @@
+{
+  "title": "Dig find crystal steam",
+  "icon": "minecraft:bread",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_045",
+    "scalepack:chapter_150/quest_047"
+  ],
+  "description": "Village first engine craft tame deep bridge storage portal your. River dark fish smelt power collect crystal light dragon engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 19
+    }
+  ]
+}

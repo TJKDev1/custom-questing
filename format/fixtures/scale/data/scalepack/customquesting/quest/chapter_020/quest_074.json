@@ -1,0 +1,29 @@
+{
+  "title": "Rune crop",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_073"
+  ],
+  "description": "Crop smelt power fish automate deep bridge iron steam brew craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

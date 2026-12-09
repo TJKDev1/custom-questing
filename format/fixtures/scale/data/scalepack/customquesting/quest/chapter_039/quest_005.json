@@ -1,0 +1,26 @@
+{
+  "title": "Grow with fish",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    0
+  ],
+  "description": "Dark first mine with breed crop river gold light. Trade automate trade collect rune water craft animal power forge crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

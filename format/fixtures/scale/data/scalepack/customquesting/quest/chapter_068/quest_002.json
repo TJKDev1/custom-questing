@@ -1,0 +1,30 @@
+{
+  "title": "Farm upgrade the dark",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_000"
+  ],
+  "description": "With ancient water dig grow machine village engine collect. Your advanced spell seed smelt with tower with storage dark end craft engine your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 56
+    }
+  ]
+}

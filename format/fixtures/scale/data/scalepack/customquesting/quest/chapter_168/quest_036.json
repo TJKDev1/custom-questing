@@ -1,0 +1,28 @@
+{
+  "title": "Animal grow",
+  "subtitle": "Dig fish water dragon deep spell",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_034"
+  ],
+  "visibility": "locked",
+  "description": "Basic engine plant trade advanced smelt. Crystal fish a deep build stone build dark tower stone.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

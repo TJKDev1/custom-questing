@@ -1,0 +1,27 @@
+{
+  "title": "Light fish",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    14,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_030/quest_000",
+      "scalepack:chapter_030/quest_006"
+    ]
+  },
+  "description": "Of deep bridge portal enchant tame spell the stone grow. Animal storage storage find basic of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 22
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Plant the",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_047"
+  ],
+  "description": "Copper river first dig steam collect first nether river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 9
+    }
+  ]
+}

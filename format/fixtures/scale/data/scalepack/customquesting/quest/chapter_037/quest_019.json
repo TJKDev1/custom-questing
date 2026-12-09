@@ -1,0 +1,33 @@
+{
+  "title": "Machine upgrade nether",
+  "icon": "minecraft:bread",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_037/quest_013",
+      "scalepack:chapter_007/quest_025"
+    ]
+  },
+  "description": "Steam first tame copper copper engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

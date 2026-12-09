@@ -1,0 +1,22 @@
+{
+  "title": "Find dragon",
+  "subtitle": "Craft gold your advanced dig iron",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_198/quest_040"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 6
+    }
+  ]
+}

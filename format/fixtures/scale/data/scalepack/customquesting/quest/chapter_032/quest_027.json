@@ -1,0 +1,21 @@
+{
+  "title": "Grow the",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_025"
+  ],
+  "description": "Automate crystal trade automate animal ancient farm steam build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 31
+    }
+  ]
+}

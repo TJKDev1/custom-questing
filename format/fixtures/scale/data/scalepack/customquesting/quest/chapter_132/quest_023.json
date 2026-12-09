@@ -1,0 +1,23 @@
+{
+  "title": "Collect spell steam dragon",
+  "subtitle": "Engine find a rune crop end",
+  "icon": "minecraft:redstone",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_017"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 2
+    }
+  ]
+}

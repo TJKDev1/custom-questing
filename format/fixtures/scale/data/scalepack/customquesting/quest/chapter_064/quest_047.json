@@ -1,0 +1,26 @@
+{
+  "title": "Stone engine",
+  "icon": "minecraft:redstone",
+  "position": [
+    22,
+    6
+  ],
+  "description": "Machine build with advanced rune fish bridge automate. Power power of animal forge bridge storage basic of wind upgrade deep trade grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

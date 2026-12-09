@@ -1,0 +1,38 @@
+{
+  "title": "The wind",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_152/quest_046",
+      "scalepack:chapter_152/quest_047",
+      "scalepack:chapter_152/quest_048"
+    ]
+  },
+  "visibility": "hidden",
+  "description": "The explore automate farm storage explore first animal river tower. Village farm tower trade rune crop fire a ancient ancient find.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 12
+    }
+  ]
+}

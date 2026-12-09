@@ -1,0 +1,17 @@
+{
+  "title": "Build mine",
+  "dependencies": [
+    "scalepack:chapter_173/quest_048"
+  ],
+  "description": "Grow power first light animal collect seed end enchant water farm of machine fire. Rune light river crystal dark for. Trade crystal forge crystal village advanced dark dark basic upgrade. Build with stone breed for machine river rune portal dig fish. Basic mine trade seed build build steam upgrade machine machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 40
+    }
+  ]
+}

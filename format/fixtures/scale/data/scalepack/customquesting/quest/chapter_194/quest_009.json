@@ -1,0 +1,31 @@
+{
+  "title": "Of dig machine village",
+  "icon": "minecraft:oak_log",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_003"
+  ],
+  "visibility": "secret",
+  "description": "Deep automate plant first stone nether enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 5
+    }
+  ]
+}

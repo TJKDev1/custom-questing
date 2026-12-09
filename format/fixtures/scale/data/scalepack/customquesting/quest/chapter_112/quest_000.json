@@ -1,0 +1,26 @@
+{
+  "title": "River upgrade first basic",
+  "icon": "minecraft:obsidian",
+  "dependencies": [
+    "scalepack:chapter_111/quest_019"
+  ],
+  "description": "Collect crop collect enchant animal a. Trade plant find power storage for copper light river mine automate dig crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 9
+    }
+  ]
+}

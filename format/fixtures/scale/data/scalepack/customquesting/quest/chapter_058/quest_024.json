@@ -1,0 +1,29 @@
+{
+  "title": "Machine craft find",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_018"
+  ],
+  "description": "Stone water engine the crystal dig forge first crystal steam mine. Forest village trade of with of your rune animal trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

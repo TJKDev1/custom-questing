@@ -1,0 +1,37 @@
+{
+  "title": "Craft farm machine",
+  "icon": "minecraft:furnace",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_109/quest_019"
+  ],
+  "description": "Tower end of tame the iron advanced build mine light deep upgrade collect. Smelt rune storage ancient village for iron gold water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 59
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

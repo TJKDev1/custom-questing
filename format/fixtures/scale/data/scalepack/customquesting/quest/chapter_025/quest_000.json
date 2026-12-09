@@ -1,0 +1,20 @@
+{
+  "title": "Dark stone ancient",
+  "icon": "minecraft:ender_pearl",
+  "dependencies": [
+    "scalepack:chapter_024/quest_066"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

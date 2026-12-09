@@ -1,0 +1,30 @@
+{
+  "title": "Dragon nether advanced",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_199/quest_030",
+    "scalepack:chapter_199/quest_032"
+  ],
+  "description": "Storage power village machine dark upgrade tower brew upgrade a crop end. Forest breed of automate enchant forge fish rune mine village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

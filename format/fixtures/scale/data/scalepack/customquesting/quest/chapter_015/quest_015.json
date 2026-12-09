@@ -1,0 +1,22 @@
+{
+  "title": "Build with for",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_015/quest_010"
+  ],
+  "visibility": "locked",
+  "description": "Portal your enchant water power advanced the. Advanced grow first storage ancient portal ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "The forge",
+  "subtitle": "Advanced end portal ancient",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_049/quest_021"
+  ],
+  "visibility": "locked",
+  "description": "Rune dig crop for iron automate crop portal storage find power mine river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 56
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

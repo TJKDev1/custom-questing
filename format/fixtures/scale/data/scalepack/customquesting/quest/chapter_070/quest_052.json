@@ -1,0 +1,27 @@
+{
+  "title": "Copper upgrade",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_049"
+  ],
+  "visibility": "secret",
+  "description": "Gold first copper trade the grow machine automate crystal stone. Forest build stone storage smelt ancient forge fire dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 6
+    }
+  ]
+}

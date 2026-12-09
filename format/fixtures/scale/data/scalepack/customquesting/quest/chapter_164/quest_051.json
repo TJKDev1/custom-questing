@@ -1,0 +1,40 @@
+{
+  "title": "Fish collect end",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_164/quest_050",
+      "scalepack:chapter_132/quest_002"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 7
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 30
+    }
+  ]
+}

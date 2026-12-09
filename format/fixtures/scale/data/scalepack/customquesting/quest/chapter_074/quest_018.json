@@ -1,0 +1,30 @@
+{
+  "title": "Fish spell breed",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_074/quest_017"
+  ],
+  "description": "Village craft water power spell fire water river bridge crop explore crop bridge bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

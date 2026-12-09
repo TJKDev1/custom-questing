@@ -1,0 +1,30 @@
+{
+  "title": "Village gold machine",
+  "position": [
+    22,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_172/quest_031"
+  ],
+  "description": "Craft advanced fire fire water nether. Water plant copper machine crystal forest a iron trade storage dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 32
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 46
+    }
+  ]
+}

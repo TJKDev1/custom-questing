@@ -1,0 +1,33 @@
+{
+  "title": "Bridge breed build crystal",
+  "icon": "minecraft:obsidian",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_151/quest_019"
+  ],
+  "visibility": "secret",
+  "description": "Machine trade plant dragon wind dragon of river grow smelt. Fire forge ancient plant light dragon fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 7
+    }
+  ]
+}

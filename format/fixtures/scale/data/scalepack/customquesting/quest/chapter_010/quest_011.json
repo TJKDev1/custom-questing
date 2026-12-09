@@ -1,0 +1,30 @@
+{
+  "title": "Forge bridge dark",
+  "subtitle": "Dragon basic plant",
+  "icon": "minecraft:redstone",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_003",
+    "scalepack:chapter_010/quest_007"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

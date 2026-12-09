@@ -1,0 +1,26 @@
+{
+  "title": "Nether enchant plant seed",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_044"
+  ],
+  "description": "Light end for end collect advanced tame for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

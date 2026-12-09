@@ -1,0 +1,46 @@
+{
+  "title": "Dragon for",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_079/quest_007",
+    "scalepack:chapter_079/quest_005",
+    "scalepack:chapter_079/quest_010"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 63
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 13
+    }
+  ]
+}

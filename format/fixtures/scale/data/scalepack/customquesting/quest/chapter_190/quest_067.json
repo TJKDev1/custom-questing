@@ -1,0 +1,30 @@
+{
+  "title": "Advanced breed your",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_062",
+    "scalepack:chapter_190/quest_064",
+    "scalepack:chapter_190/quest_065"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

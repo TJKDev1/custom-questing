@@ -1,0 +1,33 @@
+{
+  "title": "Forest mine animal",
+  "icon": "minecraft:glass",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_052"
+  ],
+  "description": "Mine your spell first a gold for tame nether power plant a water. Ancient engine brew first breed tower dark explore crop find automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 4
+    }
+  ]
+}

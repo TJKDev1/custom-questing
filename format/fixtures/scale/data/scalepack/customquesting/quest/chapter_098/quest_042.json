@@ -1,0 +1,26 @@
+{
+  "title": "Find farm power storage",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_039",
+    "scalepack:chapter_098/quest_034"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 41
+    }
+  ]
+}

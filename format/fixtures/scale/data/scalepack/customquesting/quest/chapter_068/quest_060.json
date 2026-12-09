@@ -1,0 +1,30 @@
+{
+  "title": "Copper power machine",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_055"
+  ],
+  "description": "Craft copper advanced enchant tame tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

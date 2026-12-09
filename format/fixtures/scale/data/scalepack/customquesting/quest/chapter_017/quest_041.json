@@ -1,0 +1,26 @@
+{
+  "title": "Ancient end gold find",
+  "subtitle": "Storage dig breed",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_017/quest_038"
+  ],
+  "description": "Fire iron bridge find water storage first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 14
+    }
+  ]
+}

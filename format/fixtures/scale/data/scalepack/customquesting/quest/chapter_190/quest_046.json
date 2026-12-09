@@ -1,0 +1,28 @@
+{
+  "title": "Fire explore steam",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_040"
+  ],
+  "description": "Trade nether your smelt breed crystal tower dark. Fish end seed grow rune trade tower river end storage dark light find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 5
+    }
+  ]
+}

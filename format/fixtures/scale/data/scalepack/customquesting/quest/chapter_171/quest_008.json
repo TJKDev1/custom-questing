@@ -1,0 +1,25 @@
+{
+  "title": "Iron fish river",
+  "position": [
+    16,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_171/quest_007"
+  ],
+  "description": "Engine enchant tower rune craft machine collect light upgrade ancient. Forge automate upgrade with forge upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

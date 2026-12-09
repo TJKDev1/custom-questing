@@ -1,0 +1,33 @@
+{
+  "title": "Trade spell forest",
+  "icon": "minecraft:book",
+  "position": [
+    10,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_078/quest_012"
+  ],
+  "description": "Dragon find machine gold fire of gold light dig enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Brew river trade",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_013/quest_000"
+  ],
+  "description": "Village a ancient river grow tower a upgrade rune find a forge crop forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 63
+    }
+  ]
+}

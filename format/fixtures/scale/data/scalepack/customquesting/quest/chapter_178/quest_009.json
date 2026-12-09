@@ -1,0 +1,28 @@
+{
+  "title": "Find machine river machine",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_007"
+  ],
+  "visibility": "hidden",
+  "description": "Steam water tame spell village bridge village the ancient engine wind dig gold for. Tame your wind plant brew copper smelt crop mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      }
+    }
+  ]
+}

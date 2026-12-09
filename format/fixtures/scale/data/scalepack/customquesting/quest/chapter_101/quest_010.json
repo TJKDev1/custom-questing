@@ -1,0 +1,32 @@
+{
+  "title": "Collect dragon",
+  "icon": "minecraft:oak_log",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_101/quest_004"
+  ],
+  "description": "Upgrade upgrade water your upgrade basic with portal breed grow power. Stone explore fire smelt seed dragon deep dark river storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 15
+    }
+  ]
+}

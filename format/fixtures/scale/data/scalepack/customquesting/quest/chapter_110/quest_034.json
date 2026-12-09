@@ -1,0 +1,26 @@
+{
+  "title": "For machine wind",
+  "icon": "minecraft:oak_log",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_110/quest_026",
+      "scalepack:chapter_110/quest_033",
+      "scalepack:chapter_012/quest_023"
+    ]
+  },
+  "description": "Grow power dragon wind forge stone farm fire crystal find crystal deep grow dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 31
+    }
+  ]
+}

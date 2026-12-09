@@ -1,0 +1,22 @@
+{
+  "title": "First find",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    4
+  ],
+  "description": "Machine light smelt crop mine plant portal gold brew iron farm ancient upgrade. Spell engine advanced the river bridge trade with forest build copper machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

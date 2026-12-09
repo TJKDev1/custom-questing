@@ -1,0 +1,35 @@
+{
+  "title": "Water with forge copper",
+  "position": [
+    6,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_191/quest_000"
+  ],
+  "visibility": "secret",
+  "description": "Village machine explore power craft smelt build upgrade dragon. River basic power wind forge steam rune spell a farm water with fish machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 230
+    }
+  ]
+}

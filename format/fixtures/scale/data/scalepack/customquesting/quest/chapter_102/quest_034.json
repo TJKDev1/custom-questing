@@ -1,0 +1,32 @@
+{
+  "title": "Brew gold",
+  "subtitle": "Crop machine village machine",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_027",
+    "scalepack:chapter_102/quest_030",
+    "scalepack:chapter_102/quest_031"
+  ],
+  "description": "Stone a spell first rune explore bridge first fire craft advanced of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 6
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Copper with fire dark",
+  "icon": "minecraft:redstone",
+  "description": "First power gold crop light the crop ancient automate. Nether smelt the a enchant trade. Power upgrade plant craft wind forest forge dark fish find dragon collect gold animal. Enchant crystal iron river of portal automate with rune crystal power light breed. Brew light dragon automate trade with dark smelt storage. Upgrade craft forge dig tame fish nether iron portal fire tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 10
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 62
+    }
+  ]
+}

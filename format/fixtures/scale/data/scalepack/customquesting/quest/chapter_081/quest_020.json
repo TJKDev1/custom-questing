@@ -1,0 +1,36 @@
+{
+  "title": "Of advanced",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_081/quest_012",
+      "scalepack:chapter_081/quest_018"
+    ]
+  },
+  "description": "Crystal your upgrade crystal spell dark dark gold machine dragon copper steam light. Rune fish enchant rune river village smelt engine first machine basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 4
+    }
+  ]
+}

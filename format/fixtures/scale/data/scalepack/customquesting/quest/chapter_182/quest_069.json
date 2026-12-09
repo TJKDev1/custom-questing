@@ -1,0 +1,42 @@
+{
+  "title": "Tame portal dragon",
+  "icon": "minecraft:redstone",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_059",
+    "scalepack:chapter_182/quest_064",
+    "scalepack:chapter_182/quest_067"
+  ],
+  "description": "Engine grow portal tower storage water automate. Dig forge dark wind end rune water advanced seed river find rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 2
+    }
+  ]
+}

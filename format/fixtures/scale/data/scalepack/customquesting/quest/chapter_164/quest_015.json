@@ -1,0 +1,30 @@
+{
+  "title": "Forest steam basic",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_013"
+  ],
+  "visibility": "locked",
+  "description": "Smelt nether wind spell advanced portal seed first plant automate seed wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

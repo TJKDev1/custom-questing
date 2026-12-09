@@ -1,0 +1,22 @@
+{
+  "title": "Iron spell a",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_053"
+  ],
+  "description": "Forge copper of advanced water seed tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 25
+    }
+  ]
+}

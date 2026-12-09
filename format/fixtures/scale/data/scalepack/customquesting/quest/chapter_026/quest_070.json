@@ -1,0 +1,29 @@
+{
+  "title": "Collect upgrade collect",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_065"
+  ],
+  "description": "Farm spell seed of a end forge animal village grow tame. River for animal with dark build steam end collect nether deep light grow iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

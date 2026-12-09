@@ -1,0 +1,34 @@
+{
+  "title": "Rune brew rune",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_039/quest_010"
+  ],
+  "description": "River a spell explore advanced smelt advanced fish nether forest machine farm craft. Basic your grow find storage nether build breed craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

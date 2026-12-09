@@ -1,0 +1,25 @@
+{
+  "title": "Deep the portal",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_131/quest_007"
+  ],
+  "description": "End dig village copper light first forge advanced grow river dark collect for light. First light gold animal smelt first portal plant engine upgrade automate stone grow gold. The dark with machine stone fire build trade deep fire. The stone village dig stone bridge enchant crystal copper bridge of deep find advanced. Seed animal nether river ancient steam end enchant fire dragon. Storage smelt light enchant deep seed village steam farm the plant copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

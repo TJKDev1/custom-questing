@@ -1,0 +1,34 @@
+{
+  "title": "Power build advanced",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_095/quest_020",
+      "scalepack:chapter_095/quest_012"
+    ]
+  },
+  "description": "Explore forest forest enchant steam automate dragon brew animal fire village machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 6
+    }
+  ]
+}

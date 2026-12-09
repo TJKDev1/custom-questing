@@ -1,0 +1,30 @@
+{
+  "title": "Deep wind your end",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_161/quest_000"
+  ],
+  "visibility": "locked",
+  "description": "Plant upgrade dragon breed upgrade nether end brew dig iron mine craft farm steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

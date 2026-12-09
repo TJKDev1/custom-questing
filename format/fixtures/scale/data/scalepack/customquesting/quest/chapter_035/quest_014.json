@@ -1,0 +1,17 @@
+{
+  "title": "Build nether explore",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_035/quest_010"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

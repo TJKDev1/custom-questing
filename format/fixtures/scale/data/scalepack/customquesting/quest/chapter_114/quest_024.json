@@ -1,0 +1,23 @@
+{
+  "title": "Portal dig fire",
+  "subtitle": "Nether the forge farm storage breed",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_019"
+  ],
+  "description": "Fish dragon build ancient bridge water crystal copper upgrade.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 56
+    }
+  ]
+}

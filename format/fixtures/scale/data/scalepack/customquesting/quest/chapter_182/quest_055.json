@@ -1,0 +1,41 @@
+{
+  "title": "A grow bridge",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_182/quest_047",
+      "scalepack:chapter_182/quest_048"
+    ]
+  },
+  "description": "Forest dig animal gold animal breed deep mine advanced with. For brew animal wind first nether trade crop dig crop engine stone nether. Mine steam dragon brew storage mine dig nether spell find trade a power. Fish animal bridge fire automate bridge tame gold the advanced trade. Crystal stone dragon deep light your nether the upgrade light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 32
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "title": "For ancient",
+  "description": "Enchant portal for advanced spell mine animal rune breed forest plant. Crystal your wind plant crystal upgrade a of seed iron village plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

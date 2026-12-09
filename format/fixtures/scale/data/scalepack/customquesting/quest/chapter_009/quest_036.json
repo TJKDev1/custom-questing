@@ -1,0 +1,39 @@
+{
+  "title": "Fire explore",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_009/quest_029",
+      "scalepack:chapter_009/quest_032"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 2
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

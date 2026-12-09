@@ -1,0 +1,30 @@
+{
+  "title": "Breed fish wind",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_034/quest_016",
+      "scalepack:chapter_034/quest_017"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

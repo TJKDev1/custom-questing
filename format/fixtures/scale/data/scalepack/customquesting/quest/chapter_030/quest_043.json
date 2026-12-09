@@ -1,0 +1,30 @@
+{
+  "title": "With tower",
+  "icon": "minecraft:bread",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_035",
+    "scalepack:chapter_030/quest_040",
+    "scalepack:chapter_030/quest_037"
+  ],
+  "description": "Trade crystal forest with forge basic spell dragon collect find. Animal of of first of breed collect crystal first fish brew dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 16
+    }
+  ]
+}

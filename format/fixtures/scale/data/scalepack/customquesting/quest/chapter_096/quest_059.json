@@ -1,0 +1,23 @@
+{
+  "title": "Iron farm mine bridge",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_057"
+  ],
+  "visibility": "locked",
+  "description": "Engine breed village spell automate brew craft. Tower grow end collect mine wind with. With deep first copper dark spell upgrade enchant your fish dragon. Stone find machine with crystal crop light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 23
+    }
+  ]
+}

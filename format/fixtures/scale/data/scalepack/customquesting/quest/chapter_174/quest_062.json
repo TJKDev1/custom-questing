@@ -1,0 +1,38 @@
+{
+  "title": "Stone plant",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    4,
+    10
+  ],
+  "description": "Upgrade explore storage end steam farm. The your rune engine water stone tower gold collect river the light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Light river",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_012"
+  ],
+  "description": "Grow portal water forest deep find rune dragon river trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

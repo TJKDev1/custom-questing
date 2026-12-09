@@ -1,0 +1,30 @@
+{
+  "title": "Breed find spell",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_022"
+  ],
+  "visibility": "locked",
+  "description": "Power mine copper deep wind craft. With farm build dig water trade brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

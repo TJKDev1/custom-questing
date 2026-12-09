@@ -1,0 +1,26 @@
+{
+  "title": "Upgrade your",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_010"
+  ],
+  "visibility": "locked",
+  "description": "Engine crystal iron machine plant dark water. Portal fire breed seed crystal collect steam. First dig upgrade animal enchant storage steam forest mine upgrade. Storage storage upgrade spell a breed farm stone plant. Fire crop grow forest brew basic breed basic basic seed copper wind the. Storage the machine iron iron build crop the animal crop storage rune fire dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

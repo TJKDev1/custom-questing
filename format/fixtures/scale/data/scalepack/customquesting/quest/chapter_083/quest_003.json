@@ -1,0 +1,34 @@
+{
+  "title": "Tower deep",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_083/quest_002",
+    "scalepack:chapter_083/quest_001",
+    "scalepack:chapter_083/quest_000"
+  ],
+  "description": "Find forge tame collect brew engine end light of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 5
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Steam rune",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_002"
+  ],
+  "visibility": "locked",
+  "description": "Explore ancient river steam dragon light crop find iron iron mine build wind. For dark crop collect explore end explore storage a deep your crystal your crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 16
+    }
+  ]
+}

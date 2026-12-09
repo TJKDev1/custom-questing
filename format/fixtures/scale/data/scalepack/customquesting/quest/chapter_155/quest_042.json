@@ -1,0 +1,22 @@
+{
+  "title": "Fire seed find",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_155/quest_039"
+  ],
+  "description": "Forge steam build forest water explore engine copper light dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 24
+    }
+  ]
+}

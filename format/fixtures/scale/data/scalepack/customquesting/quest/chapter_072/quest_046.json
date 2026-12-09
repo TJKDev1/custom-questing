@@ -1,0 +1,29 @@
+{
+  "title": "Storage nether enchant",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_044"
+  ],
+  "description": "Breed smelt build village deep with village advanced gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

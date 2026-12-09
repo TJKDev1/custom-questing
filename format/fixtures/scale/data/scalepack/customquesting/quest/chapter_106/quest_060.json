@@ -1,0 +1,25 @@
+{
+  "title": "Basic wind",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_055"
+  ],
+  "description": "Trade dragon brew portal animal storage first forest bridge smelt dragon animal trade automate. Gold basic machine explore tame ancient stone village with find power build village farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 52
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Upgrade enchant",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_062/quest_011"
+  ],
+  "description": "Craft advanced dragon brew portal first deep craft copper basic the. Seed stone dig spell grow breed trade basic plant iron fish spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 32
+    }
+  ]
+}

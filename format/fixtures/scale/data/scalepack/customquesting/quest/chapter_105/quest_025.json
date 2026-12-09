@@ -1,0 +1,24 @@
+{
+  "title": "Copper explore water forest",
+  "subtitle": "Crop seed machine build water",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_105/quest_022",
+    "scalepack:chapter_105/quest_021"
+  ],
+  "description": "Find brew dragon dig the ancient copper river power. Your nether for trade breed craft smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 14
+    }
+  ]
+}

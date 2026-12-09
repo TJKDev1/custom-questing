@@ -1,0 +1,25 @@
+{
+  "title": "Upgrade light the dragon",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_048",
+    "scalepack:chapter_132/quest_055"
+  ],
+  "description": "Storage automate water wind engine stone enchant smelt spell basic. Explore collect copper water forest first upgrade crop machine seed steam seed end dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

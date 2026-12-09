@@ -1,0 +1,36 @@
+{
+  "title": "Tower fire storage",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_083/quest_009"
+  ],
+  "description": "Portal crystal forge village basic tame river craft enchant spell. Storage deep fish stone upgrade crop trade advanced. Your storage trade water stone village farm with stone rune breed crystal animal village. Power upgrade mine tame water fire spell farm. Wind village for spell steam forge village dragon steam mine collect of. Explore breed basic engine iron farm. First explore village a upgrade animal end bridge bridge the. Farm basic bridge breed automate smelt stone forge craft brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 13
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

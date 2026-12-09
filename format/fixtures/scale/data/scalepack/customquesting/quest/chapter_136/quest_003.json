@@ -1,0 +1,30 @@
+{
+  "title": "Village crystal",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_136/quest_002",
+    "scalepack:chapter_136/quest_000",
+    "scalepack:chapter_136/quest_001"
+  ],
+  "description": "Tame automate upgrade end a bridge forge storage find farm dark build smelt wind. Iron power tower power forest find basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 12
+    }
+  ]
+}

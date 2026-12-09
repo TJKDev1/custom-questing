@@ -1,0 +1,26 @@
+{
+  "title": "The bridge",
+  "icon": "minecraft:glass",
+  "position": [
+    2,
+    2
+  ],
+  "description": "Deep brew storage crystal wind iron upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

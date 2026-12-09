@@ -1,0 +1,29 @@
+{
+  "title": "Animal river",
+  "icon": "minecraft:obsidian",
+  "dependencies": [
+    "scalepack:chapter_178/quest_056"
+  ],
+  "description": "Explore spell iron trade village dig wind advanced mine dragon power forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 2
+    }
+  ],
+  "optional": true
+}

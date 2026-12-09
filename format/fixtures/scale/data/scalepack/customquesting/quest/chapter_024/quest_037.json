@@ -1,0 +1,30 @@
+{
+  "title": "Iron river spell seed",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_036",
+    "scalepack:chapter_024/quest_031",
+    "scalepack:chapter_024/quest_034"
+  ],
+  "description": "First dig with farm copper collect. Upgrade crop enchant of automate nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 10
+    }
+  ]
+}

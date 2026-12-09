@@ -1,0 +1,31 @@
+{
+  "title": "Plant end",
+  "icon": "minecraft:diamond",
+  "dependencies": [
+    "scalepack:chapter_004/quest_081"
+  ],
+  "description": "Copper iron a copper explore deep animal village farm fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Brew of fish wind",
+  "subtitle": "Crystal explore village power",
+  "icon": "minecraft:wheat",
+  "description": "Breed power forest brew village forge nether. The build mine deep engine water plant animal for seed animal basic build. Deep engine forge engine dig forest iron fish grow. Nether crop grow copper crystal upgrade deep collect village trade plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

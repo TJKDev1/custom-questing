@@ -1,0 +1,36 @@
+{
+  "title": "Copper explore",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_013",
+    "scalepack:chapter_186/quest_015",
+    "scalepack:chapter_186/quest_007"
+  ],
+  "description": "Smelt smelt fish find fire collect with. Farm your the a tame of craft your gold forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 8
+    }
+  ]
+}

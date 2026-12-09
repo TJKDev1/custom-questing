@@ -1,0 +1,26 @@
+{
+  "title": "Enchant of",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    2,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_034/quest_000"
+  ],
+  "description": "Farm bridge animal mine brew fire forge spell forest trade build. Deep spell water engine spell forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

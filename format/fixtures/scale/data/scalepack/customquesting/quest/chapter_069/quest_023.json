@@ -1,0 +1,30 @@
+{
+  "title": "Grow find",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_069/quest_019"
+  ],
+  "description": "Nether enchant first find breed advanced power copper the river trade iron. Iron craft enchant find build build advanced your power first plant enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 61
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 43
+    }
+  ]
+}

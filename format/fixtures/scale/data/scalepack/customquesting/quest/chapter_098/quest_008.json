@@ -1,0 +1,23 @@
+{
+  "title": "Plant iron crystal",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_002"
+  ],
+  "visibility": "hidden",
+  "description": "Ancient brew mine stone find iron iron portal engine automate wind tame seed engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 43
+    }
+  ]
+}

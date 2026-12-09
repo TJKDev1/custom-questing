@@ -1,0 +1,40 @@
+{
+  "title": "Plant brew",
+  "subtitle": "Breed basic steam a plant wind",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_050",
+    "scalepack:chapter_124/quest_053",
+    "scalepack:chapter_124/quest_057"
+  ],
+  "visibility": "hidden",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 42
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

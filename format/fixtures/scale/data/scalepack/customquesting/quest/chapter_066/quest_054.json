@@ -1,0 +1,17 @@
+{
+  "title": "Breed forge",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_053"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

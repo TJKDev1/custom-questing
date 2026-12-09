@@ -1,0 +1,26 @@
+{
+  "title": "Village river smelt",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_058",
+    "scalepack:chapter_058/quest_066"
+  ],
+  "description": "Animal deep iron a automate dragon. Plant seed smelt build plant grow dark river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

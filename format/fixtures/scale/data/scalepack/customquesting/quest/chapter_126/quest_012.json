@@ -1,0 +1,37 @@
+{
+  "title": "Dragon copper for",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_007"
+  ],
+  "description": "Copper village iron for plant tower upgrade animal smelt steam dragon explore storage plant. Nether brew explore advanced end deep spell engine tower forge iron plant rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 58
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 36
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 62
+    }
+  ]
+}

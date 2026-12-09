@@ -1,0 +1,22 @@
+{
+  "title": "Rune dig your ancient",
+  "icon": "minecraft:diamond",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_053"
+  ],
+  "description": "Forest crop engine copper wind village breed steam gold. Grow iron smelt collect the explore dragon with tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 16
+    }
+  ]
+}

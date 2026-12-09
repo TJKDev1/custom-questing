@@ -1,0 +1,32 @@
+{
+  "title": "Forest enchant wind",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_024"
+  ],
+  "description": "Advanced mine dark explore smelt plant crop brew your crystal first with ancient water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 2
+    }
+  ]
+}

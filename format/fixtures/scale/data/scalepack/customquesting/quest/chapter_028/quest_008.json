@@ -1,0 +1,29 @@
+{
+  "title": "Farm the dark engine",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_003"
+  ],
+  "visibility": "hidden",
+  "description": "Craft wind enchant crop rune fish bridge deep river dig mine wind of forest. Explore crystal water grow dragon tower village power dig. Build engine craft mine dig grow machine first spell village storage wind machine. Enchant dragon fish advanced a basic craft fire trade copper gold. Water bridge seed of basic first forge. Smelt wind basic forest trade your copper portal portal craft basic portal basic build. Forge advanced dig collect craft automate advanced basic the iron light animal for iron. Explore explore animal with rune trade breed wind smelt engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

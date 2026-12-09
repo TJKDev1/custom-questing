@@ -1,0 +1,36 @@
+{
+  "title": "Machine portal nether machine",
+  "position": [
+    20,
+    0
+  ],
+  "description": "Collect power mine farm forest basic crystal. Power ancient craft advanced breed fish steam with spell dig. Advanced crystal dark light the trade. Collect tower water spell steam bridge animal tower fish enchant nether end tower. Breed build power wind rune your water river end. Animal explore wind tower mine rune dig mine spell tame basic grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 18
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 3
+    }
+  ]
+}

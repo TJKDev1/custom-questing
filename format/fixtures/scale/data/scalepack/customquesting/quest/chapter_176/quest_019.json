@@ -1,0 +1,21 @@
+{
+  "title": "Engine forest tower brew",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_176/quest_017"
+  ],
+  "description": "Explore ancient portal copper craft spell crop fire dig brew crop trade craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 35
+    }
+  ]
+}

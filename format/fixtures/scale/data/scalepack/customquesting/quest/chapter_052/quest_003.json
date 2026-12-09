@@ -1,0 +1,22 @@
+{
+  "title": "Grow power",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_001"
+  ],
+  "description": "Dragon animal power seed water dig river deep light. Storage engine nether dig mine water mine a dark portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 33
+    }
+  ]
+}

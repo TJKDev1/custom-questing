@@ -1,0 +1,32 @@
+{
+  "title": "Engine copper",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_009"
+  ],
+  "description": "Trade animal enchant engine end dragon the forest. Collect nether village smelt river iron ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 16
+    }
+  ]
+}

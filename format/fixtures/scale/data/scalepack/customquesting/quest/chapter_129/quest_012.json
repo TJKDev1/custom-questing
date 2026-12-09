@@ -1,0 +1,37 @@
+{
+  "title": "Collect storage advanced seed",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_129/quest_010"
+  ],
+  "description": "Upgrade ancient engine engine smelt a bridge. End forge portal fire grow brew machine a fire find crystal water crop light. River farm trade iron dragon with of of dark spell. Copper dig crystal end forge fish smelt breed breed build basic trade. Forge breed stone farm village find explore village steam stone grow stone dragon. Forest dragon fire wind steam gold advanced crop dark dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

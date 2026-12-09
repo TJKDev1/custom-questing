@@ -1,0 +1,30 @@
+{
+  "title": "Fish grow",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_040"
+  ],
+  "visibility": "locked",
+  "description": "River seed forest breed upgrade iron seed machine village automate deep portal breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

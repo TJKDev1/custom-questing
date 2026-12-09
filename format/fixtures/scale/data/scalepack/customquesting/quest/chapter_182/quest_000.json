@@ -1,0 +1,25 @@
+{
+  "title": "Nether enchant",
+  "icon": "minecraft:ender_pearl",
+  "dependencies": [
+    "scalepack:chapter_181/quest_016"
+  ],
+  "description": "Dragon ancient spell find brew enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

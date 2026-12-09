@@ -1,0 +1,29 @@
+{
+  "title": "Tame river explore steam",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_016"
+  ],
+  "description": "Your power spell fire dragon deep find steam. Basic animal fire tame breed a light trade machine village of power. Animal automate seed grow brew dark village tame. Collect stone collect river smelt deep dragon trade rune seed mine power ancient portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

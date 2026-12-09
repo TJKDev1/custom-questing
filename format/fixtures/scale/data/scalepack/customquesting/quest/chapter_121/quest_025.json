@@ -1,0 +1,22 @@
+{
+  "title": "Craft advanced water",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_021",
+    "scalepack:chapter_121/quest_023"
+  ],
+  "description": "River automate brew forge basic gold your plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 29
+    }
+  ]
+}

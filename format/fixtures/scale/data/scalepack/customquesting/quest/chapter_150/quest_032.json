@@ -1,0 +1,23 @@
+{
+  "title": "Storage gold basic the",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_028"
+  ],
+  "visibility": "hidden",
+  "description": "Wind of collect ancient spell first the basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 49
+    }
+  ]
+}

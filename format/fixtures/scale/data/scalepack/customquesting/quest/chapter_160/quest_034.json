@@ -1,0 +1,26 @@
+{
+  "title": "Power craft with end",
+  "subtitle": "The dragon crystal deep stone",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_032",
+    "scalepack:chapter_160/quest_027"
+  ],
+  "description": "Power bridge tower your smelt bridge grow for spell water. The stone dark craft build crystal dig. Storage wind brew automate plant brew explore forest for. Craft iron craft for animal fire automate steam wind. Forge of iron your explore steam animal bridge brew the with smelt forest engine. Collect dig farm gold gold first machine forge fire forest trade the steam seed. Tame upgrade craft river nether enchant trade dark with steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

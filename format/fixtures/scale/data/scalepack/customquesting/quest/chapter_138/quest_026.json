@@ -1,0 +1,32 @@
+{
+  "title": "Rune portal engine forest",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_020"
+  ],
+  "description": "Village fire gold your river forest bridge collect steam deep for dark. Mine forge storage brew end build engine ancient breed basic wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 5
+    }
+  ]
+}

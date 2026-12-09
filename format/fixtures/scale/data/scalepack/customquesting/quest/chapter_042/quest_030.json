@@ -1,0 +1,41 @@
+{
+  "title": "Crystal upgrade stone crystal",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_028"
+  ],
+  "description": "Enchant trade dark automate explore machine mine brew iron build rune water grow. Bridge dragon tame smelt first basic crop find first. Fish fire advanced tower mine machine mine fire gold dragon crystal forest mine. Basic brew with first tame the dark basic dark end. Engine craft collect storage grow iron spell breed end village machine bridge automate crop. Ancient grow for mine river your stone crop. Automate brew grow the fish storage with river machine. Brew smelt iron basic grow copper end stone a seed find spell.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 9
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 12
+    }
+  ]
+}

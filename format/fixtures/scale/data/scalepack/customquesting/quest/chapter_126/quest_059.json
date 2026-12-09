@@ -1,0 +1,29 @@
+{
+  "title": "Rune animal",
+  "icon": "minecraft:book",
+  "position": [
+    22,
+    8
+  ],
+  "description": "Collect trade storage dark crop tower village advanced crystal wind spell river steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 11
+    }
+  ]
+}

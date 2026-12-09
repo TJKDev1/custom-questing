@@ -1,0 +1,19 @@
+{
+  "title": "A fire plant",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_064/quest_064"
+  ],
+  "description": "Tower stone advanced rune end your light. Of build steam tame for animal engine smelt animal find deep your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Engine forge tame",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_035",
+    "scalepack:chapter_128/quest_036",
+    "scalepack:chapter_128/quest_037"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 48
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 44
+    }
+  ]
+}

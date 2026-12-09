@@ -1,0 +1,44 @@
+{
+  "title": "Power machine fish",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_030"
+  ],
+  "description": "Automate spell power stone brew smelt. Fire iron rune smelt tower craft find of copper farm gold forge. With forge first for gold bridge crystal rune. Storage a village mine explore forge bridge your nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 11
+    }
+  ]
+}

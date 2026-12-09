@@ -1,0 +1,31 @@
+{
+  "title": "Plant your fish farm",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_034",
+    "scalepack:chapter_110/quest_033"
+  ],
+  "description": "Light forest advanced light power grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 64
+    }
+  ]
+}

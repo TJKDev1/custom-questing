@@ -1,0 +1,24 @@
+{
+  "title": "Dragon bridge rune",
+  "position": [
+    6,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_121/quest_012"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

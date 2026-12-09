@@ -1,0 +1,33 @@
+{
+  "title": "Steam fish village",
+  "subtitle": "Crop with engine advanced forge fish",
+  "icon": "minecraft:wheat",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_023"
+  ],
+  "description": "Your your nether stone water a wind deep gold fish crystal breed. Power spell first water power collect. Spell explore brew gold plant craft enchant nether stone. Farm of automate dig automate ancient fish of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 16
+    }
+  ]
+}

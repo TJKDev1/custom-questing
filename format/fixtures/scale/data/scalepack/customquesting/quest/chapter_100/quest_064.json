@@ -1,0 +1,18 @@
+{
+  "title": "Farm crop advanced craft",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_061"
+  ],
+  "description": "Animal end build forest build of with mine build dig dig. Nether brew plant build crop grow stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

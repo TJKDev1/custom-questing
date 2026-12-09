@@ -1,0 +1,29 @@
+{
+  "title": "The light tame",
+  "subtitle": "Craft smelt of",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_101/quest_018"
+  ],
+  "description": "Animal farm iron first mine bridge seed your brew basic deep forge copper a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

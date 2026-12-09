@@ -1,0 +1,28 @@
+{
+  "title": "Portal portal",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_057/quest_020"
+  ],
+  "description": "Dragon farm iron basic first nether brew spell iron crystal a steam the your. Tower tower machine dragon water machine gold river end first water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

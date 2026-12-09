@@ -1,0 +1,33 @@
+{
+  "title": "Collect first stone breed",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_030",
+    "scalepack:chapter_178/quest_028"
+  ],
+  "description": "Animal bridge bridge of with water bridge trade portal spell craft ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 11
+    }
+  ]
+}

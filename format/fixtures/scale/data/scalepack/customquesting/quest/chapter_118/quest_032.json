@@ -1,0 +1,52 @@
+{
+  "title": "River smelt",
+  "icon": "minecraft:glass",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_118/quest_023",
+      "scalepack:chapter_118/quest_030",
+      "scalepack:chapter_118/quest_024"
+    ]
+  },
+  "visibility": "locked",
+  "description": "Automate deep power ancient spell smelt plant enchant mine. Dark wind basic iron deep crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 25
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 34
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

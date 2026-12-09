@@ -1,0 +1,40 @@
+{
+  "title": "Steam village engine end",
+  "icon": "minecraft:obsidian",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_047/quest_030",
+      "scalepack:chapter_047/quest_025"
+    ]
+  },
+  "description": "A crop breed crop the gold breed forest deep dig with enchant enchant fire. Plant craft end trade nether forest farm advanced gold crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 11
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

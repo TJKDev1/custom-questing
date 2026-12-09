@@ -1,0 +1,40 @@
+{
+  "title": "With engine a rune",
+  "icon": "minecraft:redstone",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_035"
+  ],
+  "description": "Forge fish build find stone craft. Enchant crop bridge crystal mine for steam. Dark steam collect forest seed deep a dig tame machine for build stone. Find trade rune copper machine advanced fish. Dark breed ancient build power breed automate enchant. Mine spell with build craft light fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 30
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 2
+    }
+  ]
+}

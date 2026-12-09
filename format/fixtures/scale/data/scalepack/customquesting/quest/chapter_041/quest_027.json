@@ -1,0 +1,34 @@
+{
+  "title": "Brew tame light",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_041/quest_025",
+    "scalepack:chapter_041/quest_018",
+    "scalepack:chapter_027/quest_004"
+  ],
+  "description": "Explore craft with dragon grow river first upgrade power tower. Bridge farm farm copper fish wind grow basic basic village copper seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 4
+    }
+  ]
+}

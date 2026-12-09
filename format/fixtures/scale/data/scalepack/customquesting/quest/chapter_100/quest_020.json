@@ -1,0 +1,30 @@
+{
+  "title": "Stone steam",
+  "icon": "minecraft:furnace",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_100/quest_016"
+  ],
+  "visibility": "locked",
+  "description": "With enchant smelt seed seed automate. Your smelt dig farm craft brew deep tower first wind gold with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

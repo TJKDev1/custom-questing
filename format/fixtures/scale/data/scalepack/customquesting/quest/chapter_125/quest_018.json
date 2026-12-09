@@ -1,0 +1,32 @@
+{
+  "title": "Trade forest dragon fire",
+  "icon": "minecraft:redstone",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_125/quest_017"
+  ],
+  "description": "The steam fish advanced grow water advanced automate trade for advanced. Of dig collect breed spell seed stone first collect forest enchant gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 6
+    }
+  ]
+}

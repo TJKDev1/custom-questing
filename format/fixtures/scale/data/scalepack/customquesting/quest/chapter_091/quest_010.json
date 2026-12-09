@@ -1,0 +1,33 @@
+{
+  "title": "Village dragon the",
+  "icon": "minecraft:book",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_091/quest_000",
+    "scalepack:chapter_091/quest_002"
+  ],
+  "description": "Dark grow upgrade power automate light power village machine of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 6
+    }
+  ]
+}

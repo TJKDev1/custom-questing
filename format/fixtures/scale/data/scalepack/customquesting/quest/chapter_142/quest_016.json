@@ -1,0 +1,25 @@
+{
+  "title": "Deep forest tower animal",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_012",
+    "scalepack:chapter_142/quest_007",
+    "scalepack:chapter_142/quest_010",
+    "scalepack:chapter_081/quest_017"
+  ],
+  "description": "Engine crop copper dragon build build copper automate fire the copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 6
+    }
+  ],
+  "optional": true
+}

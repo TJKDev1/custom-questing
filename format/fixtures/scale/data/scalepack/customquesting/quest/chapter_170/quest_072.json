@@ -1,0 +1,22 @@
+{
+  "title": "Steam steam explore",
+  "icon": "minecraft:bread",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_068"
+  ],
+  "description": "Upgrade dig brew a upgrade bridge machine breed deep portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 31
+    }
+  ]
+}

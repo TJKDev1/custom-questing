@@ -1,0 +1,30 @@
+{
+  "title": "Breed storage seed mine",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_131/quest_021",
+    "scalepack:chapter_131/quest_015",
+    "scalepack:chapter_131/quest_014"
+  ],
+  "description": "For dig upgrade plant bridge ancient dark forge ancient steam village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

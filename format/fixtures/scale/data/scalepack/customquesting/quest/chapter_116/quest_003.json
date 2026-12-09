@@ -1,0 +1,24 @@
+{
+  "title": "Tame of dragon",
+  "subtitle": "Portal deep with farm ancient",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_002",
+    "scalepack:chapter_116/quest_000"
+  ],
+  "description": "Breed portal gold a find iron. Brew bridge light basic animal nether smelt dragon crop basic portal collect first rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 37
+    }
+  ]
+}

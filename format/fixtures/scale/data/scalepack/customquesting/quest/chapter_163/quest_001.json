@@ -1,0 +1,38 @@
+{
+  "title": "Dark rune mine enchant",
+  "subtitle": "Bridge rune the dig animal",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_163/quest_000"
+  ],
+  "description": "River craft tower seed nether smelt explore. Iron nether explore storage with with.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 14
+    }
+  ],
+  "optional": true
+}

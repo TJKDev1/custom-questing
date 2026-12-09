@@ -1,0 +1,37 @@
+{
+  "title": "Machine find",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_058"
+  ],
+  "description": "Power a dragon end your spell. Light nether ancient the light enchant build. Smelt power first deep farm seed crystal collect with find enchant upgrade. Craft build engine brew fire crop breed iron. Collect trade nether craft village for spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

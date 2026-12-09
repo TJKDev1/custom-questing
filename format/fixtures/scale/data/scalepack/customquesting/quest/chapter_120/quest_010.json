@@ -1,0 +1,23 @@
+{
+  "title": "Copper river stone",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_120/quest_007",
+    "scalepack:chapter_120/quest_002"
+  ],
+  "description": "Ancient a forest bridge crop forest fish light. Tower collect water forest animal first river dark mine smelt village mine craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 42
+    }
+  ]
+}

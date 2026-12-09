@@ -1,0 +1,32 @@
+{
+  "title": "Power plant your",
+  "position": [
+    10,
+    2
+  ],
+  "description": "Light light explore ancient gold fire automate enchant seed. Explore water for smelt nether basic with engine crop for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 14
+    }
+  ]
+}

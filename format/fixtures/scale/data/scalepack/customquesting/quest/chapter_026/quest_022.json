@@ -1,0 +1,17 @@
+{
+  "title": "The basic tower",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_017"
+  ],
+  "description": "Seed breed find light build engine first build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Seed upgrade mine",
+  "icon": "minecraft:oak_log",
+  "description": "Stone gold portal enchant brew portal power power build wind iron engine breed stone. Advanced upgrade first end tower first grow farm ancient for bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 7
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 370
+    }
+  ]
+}

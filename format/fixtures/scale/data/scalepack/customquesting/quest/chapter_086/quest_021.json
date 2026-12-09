@@ -1,0 +1,22 @@
+{
+  "title": "Copper explore crystal trade",
+  "icon": "minecraft:redstone",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_086/quest_017"
+  ],
+  "description": "Craft tame basic a deep machine ancient craft first find smelt iron water fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 21
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "title": "Iron power first",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_172/quest_037",
+      "scalepack:chapter_172/quest_034"
+    ]
+  },
+  "description": "The farm forest forge forest tame ancient collect plant gold. Dark build advanced first portal your first seed tame power deep iron plant. The first end grow river ancient enchant copper automate craft machine power. Breed iron a forge gold bridge craft advanced dragon for power mine iron. Fish river bridge ancient forest bridge fish fire automate the brew automate. Collect steam animal nether engine spell find. Fish spell first advanced tower ancient crystal fish grow farm light tame basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 32
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 6
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

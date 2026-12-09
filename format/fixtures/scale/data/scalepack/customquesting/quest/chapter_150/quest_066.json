@@ -1,0 +1,37 @@
+{
+  "title": "Craft a",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_150/quest_064",
+      "scalepack:chapter_150/quest_059"
+    ]
+  },
+  "description": "Stone wind copper nether engine portal nether dragon gold iron a iron deep explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

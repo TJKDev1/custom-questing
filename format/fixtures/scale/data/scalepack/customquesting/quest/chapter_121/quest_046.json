@@ -1,0 +1,28 @@
+{
+  "title": "River tame gold first",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_045"
+  ],
+  "description": "Plant light machine dark grow seed tame advanced plant dark find storage. Wind tower rune spell mine seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 12
+    }
+  ]
+}

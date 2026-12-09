@@ -1,0 +1,39 @@
+{
+  "title": "Find dark with power",
+  "icon": "minecraft:furnace",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_054/quest_008",
+    "scalepack:chapter_054/quest_002"
+  ],
+  "visibility": "secret",
+  "description": "Animal farm tower village tame animal plant breed crystal. Dragon advanced stone animal fish tame crystal nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

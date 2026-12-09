@@ -1,0 +1,32 @@
+{
+  "title": "Water craft seed",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_054",
+    "scalepack:chapter_076/quest_057",
+    "scalepack:chapter_076/quest_055"
+  ],
+  "description": "Explore seed upgrade dragon brew end portal automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 63
+    }
+  ]
+}

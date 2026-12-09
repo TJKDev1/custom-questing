@@ -1,0 +1,36 @@
+{
+  "title": "Of collect animal",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_164/quest_053",
+      "scalepack:chapter_164/quest_050",
+      "scalepack:chapter_164/quest_052"
+    ]
+  },
+  "description": "Enchant automate first ancient portal stone rune. Nether light portal rune your wind grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 12
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Nether ancient",
+  "icon": "minecraft:ender_pearl",
+  "dependencies": [
+    "scalepack:chapter_192/quest_082"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 26
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

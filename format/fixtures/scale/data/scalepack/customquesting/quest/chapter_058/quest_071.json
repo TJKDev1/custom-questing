@@ -1,0 +1,22 @@
+{
+  "title": "Craft animal",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_069"
+  ],
+  "description": "Tower steam copper first dark tame a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

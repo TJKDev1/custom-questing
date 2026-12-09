@@ -1,0 +1,23 @@
+{
+  "title": "Basic smelt village village",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_131/quest_018"
+  ],
+  "description": "Your seed breed engine power seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 48
+    }
+  ],
+  "optional": true
+}

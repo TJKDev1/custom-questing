@@ -1,0 +1,35 @@
+{
+  "title": "Nether engine fish fish",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_025"
+  ],
+  "description": "Advanced engine ancient fish find steam crystal copper spell nether grow copper the portal. Forest rune plant crystal basic iron power the enchant seed dragon breed upgrade dark. Machine upgrade your storage iron first upgrade stone tame breed water iron portal. Engine for grow breed breed basic. Animal crystal nether brew river dark for deep fire machine rune grow advanced tower. Spell light village mine grow copper wind stone stone tower with portal. Machine fish animal collect plant ancient of animal nether river. Forge automate spell grow portal steam rune tame your copper breed enchant spell farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 16
+    }
+  ]
+}

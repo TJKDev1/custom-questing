@@ -1,0 +1,29 @@
+{
+  "title": "Fire collect deep",
+  "icon": "minecraft:book",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_014"
+  ],
+  "description": "Basic upgrade breed smelt smelt a explore advanced crystal forge nether tower river dragon. Spell enchant nether your for ancient steam mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 42
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Iron craft of craft",
+  "subtitle": "Bridge ancient nether ancient",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_069"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 55
+    }
+  ]
+}

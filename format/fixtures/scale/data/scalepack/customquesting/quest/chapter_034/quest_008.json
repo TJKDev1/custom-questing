@@ -1,0 +1,31 @@
+{
+  "title": "Machine smelt",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_034/quest_001",
+    "scalepack:chapter_034/quest_003",
+    "scalepack:chapter_034/quest_000"
+  ],
+  "description": "Tame for rune automate with first. Basic mine of build storage bridge bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

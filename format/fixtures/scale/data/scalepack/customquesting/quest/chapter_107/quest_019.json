@@ -1,0 +1,25 @@
+{
+  "title": "Craft advanced gold rune",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    14,
+    2
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

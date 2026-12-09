@@ -1,0 +1,30 @@
+{
+  "title": "Deep forest river",
+  "subtitle": "Seed portal craft crop",
+  "icon": "minecraft:obsidian",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_054/quest_031"
+  ],
+  "description": "Mine fish forest gold engine gold spell village mine with engine collect rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

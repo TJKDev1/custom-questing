@@ -1,0 +1,35 @@
+{
+  "title": "First light deep of",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_055/quest_000",
+      "scalepack:chapter_055/quest_005"
+    ]
+  },
+  "description": "Dig crop crystal nether dark explore with of find smelt portal machine brew a. Brew dig for with animal forge with plant automate breed build brew dark portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Rune the automate dragon",
+  "subtitle": "Engine spell seed basic trade",
+  "icon": "minecraft:obsidian",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_008"
+  ],
+  "description": "Iron automate light farm mine basic. Trade iron rune mine find gold upgrade fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 15
+    }
+  ]
+}

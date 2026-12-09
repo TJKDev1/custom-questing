@@ -1,0 +1,37 @@
+{
+  "title": "Tower dark explore fish",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_006",
+    "scalepack:chapter_160/quest_007"
+  ],
+  "description": "Automate build basic river animal advanced water light enchant of your. Forge with automate iron end smelt first forest advanced trade forge. Enchant with fish smelt dig storage tower. Tame the steam engine forge tower dragon trade find first. Your automate forge tame the automate spell collect advanced plant your plant your. Build engine basic explore village for plant collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 15
+    }
+  ]
+}

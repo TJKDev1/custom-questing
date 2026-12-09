@@ -1,0 +1,29 @@
+{
+  "title": "Of dragon upgrade iron",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_033"
+  ],
+  "description": "First craft farm tower storage forge explore automate collect seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

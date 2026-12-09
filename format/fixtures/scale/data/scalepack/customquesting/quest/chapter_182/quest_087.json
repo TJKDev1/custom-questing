@@ -1,0 +1,21 @@
+{
+  "title": "Build for find",
+  "position": [
+    6,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_084"
+  ],
+  "description": "Gold enchant village wind for deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 51
+    }
+  ]
+}

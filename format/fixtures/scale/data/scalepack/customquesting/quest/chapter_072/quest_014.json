@@ -1,0 +1,22 @@
+{
+  "title": "Dark nether",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_012"
+  ],
+  "description": "Automate crystal plant craft fish your. Brew forest storage your forge fire enchant dragon automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 10
+    }
+  ]
+}

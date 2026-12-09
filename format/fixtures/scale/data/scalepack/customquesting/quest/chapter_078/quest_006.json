@@ -1,0 +1,49 @@
+{
+  "title": "River with of basic",
+  "subtitle": "Mine upgrade build",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_005"
+  ],
+  "visibility": "locked",
+  "description": "Animal storage build forest river build. Portal bridge craft bridge tame fish mine wind your mine. Copper dark basic ancient brew light power breed dig forest brew. Bridge dragon fish light village find rune. Advanced power tower storage trade deep crop copper. Crop brew gold light light steam portal forest crystal advanced deep build forest. Deep iron rune light enchant dragon seed stone deep power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      }
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Brew mine copper the",
+  "subtitle": "Bridge find village forge",
+  "icon": "minecraft:wheat",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_022"
+  ],
+  "visibility": "secret",
+  "description": "Deep crystal trade build explore machine gold river iron fish mine fire craft water. Automate grow farm trade water for find basic trade upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 8
+    }
+  ]
+}

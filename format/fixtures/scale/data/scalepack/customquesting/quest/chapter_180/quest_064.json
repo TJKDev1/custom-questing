@@ -1,0 +1,21 @@
+{
+  "title": "Crop spell gold end",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_061"
+  ],
+  "description": "The trade build automate stone plant. Upgrade farm mine light forest animal dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 56
+    }
+  ]
+}

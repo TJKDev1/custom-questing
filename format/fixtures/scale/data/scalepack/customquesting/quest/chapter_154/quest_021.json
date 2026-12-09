@@ -1,0 +1,26 @@
+{
+  "title": "Wind collect craft steam",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_154/quest_017"
+  ],
+  "description": "Smelt farm animal copper water farm upgrade seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

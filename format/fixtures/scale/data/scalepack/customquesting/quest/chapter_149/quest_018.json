@@ -1,0 +1,30 @@
+{
+  "title": "With your",
+  "subtitle": "Wind seed grow power brew bridge",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_149/quest_012"
+  ],
+  "description": "Crystal crop fire craft automate fish rune find power ancient spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

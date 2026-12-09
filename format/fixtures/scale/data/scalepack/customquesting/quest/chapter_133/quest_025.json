@@ -1,0 +1,29 @@
+{
+  "title": "Explore power your forest",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_133/quest_021"
+  ],
+  "description": "Automate copper power river copper crop crop iron bridge machine spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

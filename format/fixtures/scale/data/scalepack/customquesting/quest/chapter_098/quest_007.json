@@ -1,0 +1,29 @@
+{
+  "title": "Spell grow bridge village",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_006"
+  ],
+  "description": "Breed engine dark enchant light nether find trade farm bridge deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

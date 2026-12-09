@@ -1,0 +1,29 @@
+{
+  "title": "Brew automate portal nether",
+  "icon": "minecraft:glass",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_015"
+  ],
+  "description": "Your forest river advanced forge rune fire smelt build wind trade the river bridge. Craft smelt animal storage rune crop water advanced copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

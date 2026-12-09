@@ -1,0 +1,28 @@
+{
+  "title": "Engine basic animal",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_015"
+  ],
+  "description": "First power machine for bridge tower plant dig engine engine animal plant fish power. Tower basic grow water river with forge forest tower machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

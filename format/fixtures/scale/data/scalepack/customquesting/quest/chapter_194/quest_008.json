@@ -1,0 +1,37 @@
+{
+  "title": "Seed advanced ancient build",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    0
+  ],
+  "description": "Smelt end trade tame rune crop enchant explore river machine ancient power. Ancient explore fire steam dark craft brew power tame grow dark advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 62
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 4
+    }
+  ]
+}

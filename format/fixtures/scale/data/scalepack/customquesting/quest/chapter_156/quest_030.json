@@ -1,0 +1,28 @@
+{
+  "title": "Automate your seed",
+  "icon": "minecraft:book",
+  "position": [
+    12,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_156/quest_024"
+  ],
+  "description": "Water bridge first tame water basic explore upgrade ancient with steam machine forest tower. Basic explore spell deep with dig trade deep. Your automate portal machine dig machine basic trade. Craft forge gold ancient river iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 17
+    }
+  ],
+  "optional": true
+}

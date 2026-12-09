@@ -1,0 +1,33 @@
+{
+  "title": "Power collect build",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_041/quest_025"
+  ],
+  "description": "Engine dark fire find gold craft light plant find fish farm. Tame bridge river tame trade gold rune enchant. Light a copper mine animal spell explore upgrade. Dig dig plant portal grow your iron crop tame. First first river enchant of ancient mine. Breed machine light first light village. Machine automate upgrade copper copper wind spell fire. Dig your brew fire animal storage village grow breed engine steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

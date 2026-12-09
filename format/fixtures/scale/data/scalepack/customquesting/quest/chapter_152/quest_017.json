@@ -1,0 +1,28 @@
+{
+  "title": "Seed nether",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_016"
+  ],
+  "description": "Engine gold upgrade light explore enchant rune bridge craft machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 13
+    }
+  ]
+}

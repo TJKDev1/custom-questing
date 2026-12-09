@@ -1,0 +1,17 @@
+{
+  "title": "Crystal tame machine",
+  "dependencies": [
+    "scalepack:chapter_015/quest_020"
+  ],
+  "description": "Dragon forest river of deep end power basic gold nether stone first farm basic. Smelt engine light bridge advanced gold wind stone brew river stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 43
+    }
+  ]
+}

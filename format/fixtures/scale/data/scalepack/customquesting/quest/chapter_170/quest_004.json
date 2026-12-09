@@ -1,0 +1,33 @@
+{
+  "title": "Brew dark power wind",
+  "subtitle": "A basic with",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_001"
+  ],
+  "visibility": "hidden",
+  "description": "Portal brew with a gold tower advanced deep bridge first portal enchant tame enchant. Upgrade river gold spell deep fire first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 12
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Farm dragon",
+  "icon": "minecraft:redstone",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_028",
+    "scalepack:chapter_012/quest_024",
+    "scalepack:chapter_012/quest_027"
+  ],
+  "description": "Wind power breed forge bridge build steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Crystal explore",
+  "subtitle": "Farm basic find",
+  "icon": "minecraft:redstone",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_031"
+  ],
+  "description": "Dig spell water a bridge advanced your iron smelt find. The power spell gold crop crystal advanced wind. End forest basic the light water ancient fish craft basic. First smelt steam plant tower crop explore dark mine crop with of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 9
+    }
+  ]
+}

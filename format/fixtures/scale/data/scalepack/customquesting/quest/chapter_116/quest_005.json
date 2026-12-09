@@ -1,0 +1,22 @@
+{
+  "title": "Machine storage machine village",
+  "icon": "minecraft:bread",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_002"
+  ],
+  "description": "Dark first iron for brew deep farm smelt crop trade dark collect. Mine breed wind grow gold water copper spell forest animal iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 45
+    }
+  ]
+}

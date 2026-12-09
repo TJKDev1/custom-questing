@@ -1,0 +1,17 @@
+{
+  "title": "Deep power",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_036"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Machine farm",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_006/quest_002",
+      "scalepack:chapter_006/quest_001"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 2
+    }
+  ]
+}

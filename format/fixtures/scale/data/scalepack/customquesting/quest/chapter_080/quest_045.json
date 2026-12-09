@@ -1,0 +1,37 @@
+{
+  "title": "Of dig tower build",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_080/quest_043",
+      "scalepack:chapter_080/quest_041"
+    ]
+  },
+  "description": "Stone automate dragon forest brew first ancient your for the light plant forest. Brew dragon farm ancient plant enchant breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

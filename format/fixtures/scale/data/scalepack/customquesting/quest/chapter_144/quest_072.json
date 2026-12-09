@@ -1,0 +1,23 @@
+{
+  "title": "Find tower seed",
+  "subtitle": "Craft spell build breed engine grow",
+  "icon": "minecraft:redstone",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_070"
+  ],
+  "description": "Smelt dragon ancient deep mine power forest basic. Wind smelt fire brew forest rune for breed upgrade of upgrade iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 27
+    }
+  ]
+}

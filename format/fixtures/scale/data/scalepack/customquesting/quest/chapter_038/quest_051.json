@@ -1,0 +1,18 @@
+{
+  "title": "Spell upgrade breed steam",
+  "subtitle": "With find advanced craft dig",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_050"
+  ],
+  "description": "Enchant explore dig smelt bridge a steam for smelt wind. Breed animal farm iron animal deep advanced fire fish collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

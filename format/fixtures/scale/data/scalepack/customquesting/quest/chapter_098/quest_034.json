@@ -1,0 +1,21 @@
+{
+  "title": "Smelt fish",
+  "position": [
+    20,
+    4
+  ],
+  "description": "Collect enchant first dig a gold tower with build. Water machine of crop trade fish machine farm collect tame a the deep power. Of grow mine for power enchant advanced steam build end power build. Water light engine find animal forge tower river craft water craft plant. Tame collect fire fire basic explore ancient rune steam machine plant. Crystal dragon grow spell craft craft dragon upgrade dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

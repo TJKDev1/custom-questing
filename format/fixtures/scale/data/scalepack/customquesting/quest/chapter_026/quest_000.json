@@ -1,0 +1,33 @@
+{
+  "title": "Wind water spell smelt",
+  "icon": "minecraft:gold_ingot",
+  "dependencies": [
+    "scalepack:chapter_025/quest_032"
+  ],
+  "description": "Wind copper forge grow the steam plant machine of dark light. Basic grow your river tame portal stone forest dragon. Upgrade deep village your the water your engine gold forge. Dark storage machine plant river tame trade stone stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 9
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

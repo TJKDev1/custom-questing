@@ -1,0 +1,22 @@
+{
+  "title": "Spell deep",
+  "icon": "minecraft:redstone",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_042"
+  ],
+  "description": "Forest end build for power gold bridge water. Build tame dragon engine river first engine with collect dragon dig dragon fish brew. Basic rune end storage farm grow machine explore light light. Basic gold basic your iron ancient fire advanced machine enchant. Ancient stone light deep explore tame stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 36
+    }
+  ]
+}

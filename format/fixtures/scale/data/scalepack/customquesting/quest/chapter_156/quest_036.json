@@ -1,0 +1,39 @@
+{
+  "title": "Dark breed dark plant",
+  "subtitle": "Ancient dragon trade stone trade find",
+  "icon": "minecraft:book",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_156/quest_035"
+  ],
+  "visibility": "hidden",
+  "description": "Find collect breed find automate crop automate storage tame of fire craft grow brew. Of for ancient upgrade machine find end machine enchant river basic advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 8
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Upgrade rune breed your",
+  "subtitle": "Plant plant fire dragon",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_001"
+  ],
+  "description": "Farm dragon find stone crystal spell. Portal craft crop village dragon portal machine nether trade basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

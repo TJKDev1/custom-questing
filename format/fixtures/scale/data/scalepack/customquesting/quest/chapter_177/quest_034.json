@@ -1,0 +1,32 @@
+{
+  "title": "First for a mine",
+  "icon": "minecraft:bread",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_177/quest_033",
+      "scalepack:chapter_177/quest_031"
+    ]
+  },
+  "description": "Stone deep mine power steam first dragon. Water wind deep your stone a bridge forest enchant power gold ancient animal spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

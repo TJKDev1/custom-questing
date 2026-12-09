@@ -1,0 +1,22 @@
+{
+  "title": "Of find fish fire",
+  "subtitle": "Iron village gold ancient nether",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_053"
+  ],
+  "description": "Iron your bridge animal village fire tame your. Breed grow first a with for tame end for find craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 63
+    }
+  ]
+}

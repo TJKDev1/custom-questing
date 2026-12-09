@@ -1,0 +1,35 @@
+{
+  "title": "Advanced light advanced",
+  "subtitle": "Wind rune plant",
+  "icon": "minecraft:oak_log",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_053"
+  ],
+  "description": "Enchant engine a grow enchant wind fish crop river seed. Tame with tower smelt tame tame crystal first end trade a water nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

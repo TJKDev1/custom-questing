@@ -1,0 +1,34 @@
+{
+  "title": "End seed",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    0
+  ],
+  "description": "Crystal river brew build seed for village first steam. Trade grow dark nether automate smelt dig fish first with collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

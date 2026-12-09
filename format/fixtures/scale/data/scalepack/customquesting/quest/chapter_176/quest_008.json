@@ -1,0 +1,27 @@
+{
+  "title": "Advanced rune",
+  "subtitle": "Copper dark enchant breed wind upgrade",
+  "icon": "minecraft:oak_log",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_176/quest_006"
+  ],
+  "description": "Farm stone machine nether bridge animal deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 31
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

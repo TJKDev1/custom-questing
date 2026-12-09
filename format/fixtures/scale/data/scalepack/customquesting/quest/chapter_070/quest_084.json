@@ -1,0 +1,37 @@
+{
+  "title": "Wind forge animal",
+  "icon": "minecraft:book",
+  "position": [
+    0,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_078"
+  ],
+  "description": "Grow machine trade copper breed brew craft copper spell village plant fire gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

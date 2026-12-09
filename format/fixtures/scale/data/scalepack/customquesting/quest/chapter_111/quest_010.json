@@ -1,0 +1,38 @@
+{
+  "title": "Nether bridge for rune",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_111/quest_001",
+    "scalepack:chapter_111/quest_002"
+  ],
+  "description": "Nether rune enchant water animal grow fish ancient deep. Ancient your find with ancient forest crystal. Village smelt automate nether fire first village tame power. Gold farm breed your animal for fire. Grow of fish fish find smelt fire river end steam. Seed spell find with rune light fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 37
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Of tower engine",
+  "position": [
+    2,
+    12
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_194/quest_069",
+      "scalepack:chapter_021/quest_006"
+    ]
+  },
+  "visibility": "locked",
+  "description": "First build rune deep river gold tower engine nether plant. Portal dig craft your explore ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

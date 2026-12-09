@@ -1,0 +1,29 @@
+{
+  "title": "Advanced village forge",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_000"
+  ],
+  "description": "Build gold for seed copper crop for light forge a. Find the advanced crystal tame tame farm advanced water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 12
+    }
+  ]
+}

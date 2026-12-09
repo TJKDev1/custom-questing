@@ -1,0 +1,17 @@
+{
+  "title": "Dig crop animal",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_065/quest_012"
+  ],
+  "description": "Plant rune machine portal find bridge upgrade machine machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

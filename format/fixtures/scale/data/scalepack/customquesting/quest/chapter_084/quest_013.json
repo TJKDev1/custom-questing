@@ -1,0 +1,26 @@
+{
+  "title": "Enchant spell trade",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_010"
+  ],
+  "description": "Brew spell collect stone tower farm. Light upgrade plant machine trade upgrade crystal find find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

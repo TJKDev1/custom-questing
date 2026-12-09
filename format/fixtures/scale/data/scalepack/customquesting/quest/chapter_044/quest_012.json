@@ -1,0 +1,33 @@
+{
+  "title": "Brew fish dragon",
+  "subtitle": "Fire of forge crystal",
+  "icon": "minecraft:furnace",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_044/quest_004",
+      "scalepack:chapter_044/quest_010"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

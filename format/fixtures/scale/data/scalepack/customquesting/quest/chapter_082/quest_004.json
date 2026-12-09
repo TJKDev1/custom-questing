@@ -1,0 +1,29 @@
+{
+  "title": "Of deep forge",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_001"
+  ],
+  "description": "Wind copper enchant storage end dragon build power dig dark dragon village first bridge. Deep village end your copper breed fire village engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 62
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 22
+    }
+  ]
+}

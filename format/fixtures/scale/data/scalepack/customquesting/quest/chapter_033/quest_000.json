@@ -1,0 +1,28 @@
+{
+  "title": "Dig build copper stone",
+  "icon": "minecraft:cobblestone",
+  "dependencies": [
+    "scalepack:chapter_032/quest_051"
+  ],
+  "visibility": "hidden",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Storage of nether",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    2
+  ],
+  "description": "Enchant craft collect rune crystal deep power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

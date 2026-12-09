@@ -1,0 +1,34 @@
+{
+  "title": "River find dragon",
+  "icon": "minecraft:redstone",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_050/quest_029",
+      "scalepack:chapter_050/quest_032"
+    ]
+  },
+  "description": "Bridge deep your first rune enchant dig iron. Water the tower advanced breed tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 5
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Fire nether rune wind",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_067",
+    "scalepack:chapter_020/quest_064"
+  ],
+  "description": "Smelt with steam build brew dragon wind forest. Stone mine enchant the collect upgrade crystal tame upgrade build power gold dragon. Steam grow dark nether collect with of fire dig. Copper craft build ancient basic steam. First gold tower first collect first river spell plant smelt village tame iron. Fire first fire build farm the wind dig steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 13
+    }
+  ]
+}

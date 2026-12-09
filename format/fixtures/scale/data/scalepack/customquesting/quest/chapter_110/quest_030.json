@@ -1,0 +1,46 @@
+{
+  "title": "Explore power",
+  "icon": "minecraft:book",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_026"
+  ],
+  "description": "Upgrade first build a forest dragon collect breed steam the basic. Copper breed dark a breed advanced for explore crop fish. Farm forest spell fish gold build light fire portal crop grow seed tame explore. Of steam collect your advanced dragon wind iron nether collect end. Fire advanced breed find river animal grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 7
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

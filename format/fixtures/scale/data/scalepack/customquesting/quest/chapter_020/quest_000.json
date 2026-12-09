@@ -1,0 +1,24 @@
+{
+  "title": "Basic fish the",
+  "dependencies": [
+    "scalepack:chapter_019/quest_030"
+  ],
+  "description": "Craft fire nether dig your spell stone storage wind. Spell ancient iron grow with deep water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

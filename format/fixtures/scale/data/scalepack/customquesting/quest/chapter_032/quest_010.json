@@ -1,0 +1,32 @@
+{
+  "title": "Deep machine",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_032/quest_008"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 13
+    }
+  ]
+}

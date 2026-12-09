@@ -1,0 +1,30 @@
+{
+  "title": "Iron storage build",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_147/quest_004",
+    "scalepack:chapter_147/quest_001"
+  ],
+  "description": "Iron automate basic breed build plant river your forge. Fish machine mine fire tower machine wind engine build crystal basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

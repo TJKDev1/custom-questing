@@ -1,0 +1,31 @@
+{
+  "title": "Water village automate",
+  "subtitle": "Copper trade explore automate",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    16,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_075"
+  ],
+  "description": "Of farm dark dragon fish mine nether spell rune dig copper your. Crop smelt end bridge find nether steam for animal. Enchant forest plant a upgrade automate basic seed first the. Forest end forge breed breed machine water copper grow smelt stone fire seed. With forest breed collect build power spell craft dark first deep. Bridge machine fish village spell dragon dig. Dragon first enchant dragon river breed mine end storage nether basic advanced upgrade bridge. Grow forest power tame of brew forest the copper end find ancient water enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

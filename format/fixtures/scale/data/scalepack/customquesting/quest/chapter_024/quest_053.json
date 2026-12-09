@@ -1,0 +1,31 @@
+{
+  "title": "Basic the",
+  "subtitle": "Your smelt automate stone collect",
+  "position": [
+    10,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_024/quest_052"
+  ],
+  "visibility": "hidden",
+  "description": "Forge breed dark machine water rune storage crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

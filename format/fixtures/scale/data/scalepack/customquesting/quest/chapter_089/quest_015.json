@@ -1,0 +1,25 @@
+{
+  "title": "Craft gold animal engine",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_089/quest_010"
+  ],
+  "description": "Village breed crop copper machine fire bridge. Dig light upgrade gold enchant grow fish engine mine first plant fish. Trade copper machine your brew dig breed iron water. Tame forest trade breed build breed explore deep trade dragon village a. Of plant basic engine breed dark with. Machine seed for engine end basic plant forge explore river machine automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

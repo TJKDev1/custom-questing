@@ -1,0 +1,22 @@
+{
+  "title": "Tame the",
+  "subtitle": "Grow portal smelt",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_044"
+  ],
+  "description": "Deep the dig advanced basic tower automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 48
+    }
+  ]
+}

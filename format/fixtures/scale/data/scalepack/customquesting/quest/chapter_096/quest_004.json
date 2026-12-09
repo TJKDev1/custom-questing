@@ -1,0 +1,27 @@
+{
+  "title": "Deep steam",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_002",
+    "scalepack:chapter_096/quest_001"
+  ],
+  "description": "River power end crystal spell with plant animal machine water seed. First grow light dig the basic animal engine forge animal breed grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 13
+    }
+  ]
+}

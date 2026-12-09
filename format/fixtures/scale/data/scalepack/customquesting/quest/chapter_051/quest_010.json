@@ -1,0 +1,31 @@
+{
+  "title": "Seed smelt water wind",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_051/quest_004"
+  ],
+  "description": "Stone tame river deep wind ancient grow fish wind light dragon fish. Advanced rune with spell tower water collect grow nether machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 3
+    }
+  ]
+}

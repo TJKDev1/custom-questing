@@ -1,0 +1,22 @@
+{
+  "title": "First automate fire river",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_196/quest_044"
+  ],
+  "description": "Grow find a for seed copper trade river dragon brew fire light spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 3
+    }
+  ]
+}

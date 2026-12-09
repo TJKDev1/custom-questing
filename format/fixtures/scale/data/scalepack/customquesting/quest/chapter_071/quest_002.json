@@ -1,0 +1,26 @@
+{
+  "title": "Plant trade find",
+  "subtitle": "Brew breed collect fish dark",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_071/quest_001",
+      "scalepack:chapter_071/quest_000"
+    ]
+  },
+  "description": "Enchant dark first nether stone first gold enchant basic portal upgrade crystal craft mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 15
+    }
+  ]
+}

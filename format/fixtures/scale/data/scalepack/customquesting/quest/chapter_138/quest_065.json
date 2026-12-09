@@ -1,0 +1,39 @@
+{
+  "title": "Forge basic stone",
+  "subtitle": "Plant trade river",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_061",
+    "scalepack:chapter_138/quest_063"
+  ],
+  "description": "Portal find mine plant fire forge deep smelt breed. Steam mine fish seed wind brew wind river a tame crystal explore grow. Collect collect wind rune gold build crop upgrade gold tower. Breed engine smelt advanced of water steam machine farm forest automate stone brew. Advanced crop steam dig of mine plant for basic. Of mine a seed gold trade crop farm. For mine stone forge basic river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 16
+    }
+  ]
+}

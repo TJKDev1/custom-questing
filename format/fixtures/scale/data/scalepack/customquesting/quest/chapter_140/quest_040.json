@@ -1,0 +1,30 @@
+{
+  "title": "A dig plant wind",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_036"
+  ],
+  "description": "For rune grow trade forest plant craft build your fire of breed ancient. Dark mine power upgrade power mine upgrade upgrade brew engine tame plant find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 28
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 16
+    }
+  ]
+}

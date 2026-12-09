@@ -1,0 +1,33 @@
+{
+  "title": "Storage crystal storage steam",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_034"
+  ],
+  "description": "Dig brew enchant plant for plant. Dark nether explore first grow craft plant end end deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Water craft fire",
+  "icon": "minecraft:book",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_157/quest_027"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

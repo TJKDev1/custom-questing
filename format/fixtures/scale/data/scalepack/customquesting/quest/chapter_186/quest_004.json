@@ -1,0 +1,31 @@
+{
+  "title": "River the brew",
+  "subtitle": "Farm iron first brew crystal bridge",
+  "icon": "minecraft:glass",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_186/quest_000"
+  ],
+  "description": "With wind enchant water build automate basic gold collect engine craft advanced your engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 46
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 7
+    }
+  ]
+}

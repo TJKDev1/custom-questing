@@ -1,0 +1,36 @@
+{
+  "title": "Dig a steam",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_014/quest_045",
+      "scalepack:chapter_014/quest_050"
+    ]
+  },
+  "description": "With deep a explore your crop basic plant portal ancient animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 3
+    }
+  ]
+}

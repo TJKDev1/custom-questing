@@ -1,0 +1,38 @@
+{
+  "title": "Dragon smelt",
+  "icon": "minecraft:wheat",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_021"
+  ],
+  "description": "Water farm storage trade find engine craft storage machine engine trade build light village. Crop engine river enchant bridge smelt gold crystal power advanced breed spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 47
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 25
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 56
+    }
+  ]
+}

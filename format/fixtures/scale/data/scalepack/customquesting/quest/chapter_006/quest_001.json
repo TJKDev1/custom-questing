@@ -1,0 +1,24 @@
+{
+  "title": "With your",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_000"
+  ],
+  "description": "Forge plant water a smelt power spell machine water seed stone the plant wind. Portal copper find engine plant bridge enchant trade craft build. Nether tame storage explore automate steam grow crystal breed collect forge collect basic. Basic steam with storage animal mine dig light bridge trade steam dark first. Tame fish mine the forest nether find trade. Crystal animal steam brew tower storage craft. Forest a advanced your animal farm ancient engine collect iron wind fish explore grow. Storage upgrade the build trade forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

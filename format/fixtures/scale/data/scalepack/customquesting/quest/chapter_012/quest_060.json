@@ -1,0 +1,29 @@
+{
+  "title": "Upgrade enchant",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_056"
+  ],
+  "description": "Brew first spell crop a engine. Enchant dark for breed mine find wind crystal with crystal stone deep village build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

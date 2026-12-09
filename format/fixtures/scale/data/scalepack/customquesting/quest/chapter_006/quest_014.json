@@ -1,0 +1,26 @@
+{
+  "title": "Your trade tame",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_010"
+  ],
+  "visibility": "secret",
+  "description": "Farm copper smelt for first grow. Farm river advanced grow farm a end light gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

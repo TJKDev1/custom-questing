@@ -1,0 +1,27 @@
+{
+  "title": "For your",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_060"
+  ],
+  "description": "Ancient upgrade a copper dig brew grow. Village for breed crystal crystal tower. Iron automate collect advanced nether mine nether first. Collect ancient seed upgrade gold copper dig brew ancient nether seed forest. Village explore tower power light power crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 8
+    }
+  ]
+}

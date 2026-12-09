@@ -1,0 +1,29 @@
+{
+  "title": "End first spell enchant",
+  "icon": "minecraft:wheat",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_054"
+  ],
+  "description": "End village steam ancient storage for craft river. Portal mine engine farm portal portal collect dragon mine ancient fire seed. Rune plant craft brew light craft dragon of. Craft animal village dark stone automate crystal fire with plant dark tame. Explore build fire tame seed crystal water dig explore portal a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

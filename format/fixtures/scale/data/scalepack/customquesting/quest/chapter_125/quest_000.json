@@ -1,0 +1,26 @@
+{
+  "title": "Light seed tame of",
+  "subtitle": "Village dark of build stone",
+  "icon": "minecraft:redstone",
+  "description": "Portal enchant trade nether your first ancient spell trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 6
+    }
+  ]
+}

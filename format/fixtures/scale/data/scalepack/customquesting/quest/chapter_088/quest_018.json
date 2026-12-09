@@ -1,0 +1,24 @@
+{
+  "title": "Water upgrade machine deep",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_009",
+    "scalepack:chapter_088/quest_008"
+  ],
+  "visibility": "hidden",
+  "description": "For crystal tower automate explore deep river mine your upgrade of first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 16
+    }
+  ]
+}

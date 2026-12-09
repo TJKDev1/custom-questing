@@ -1,0 +1,34 @@
+{
+  "title": "Iron seed power wind",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_041/quest_016",
+      "scalepack:chapter_041/quest_020",
+      "scalepack:chapter_041/quest_021"
+    ]
+  },
+  "description": "Water wind ancient mine forge river nether a build wind end breed a brew. Dark ancient your fire nether first steam machine gold tame farm farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 3
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 10
+    }
+  ]
+}

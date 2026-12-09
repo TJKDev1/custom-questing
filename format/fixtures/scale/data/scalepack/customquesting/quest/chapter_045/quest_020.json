@@ -1,0 +1,34 @@
+{
+  "title": "Seed seed upgrade",
+  "subtitle": "Smelt build deep forest",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_045/quest_014"
+  ],
+  "description": "Dark animal smelt nether smelt breed trade grow rune village crop advanced enchant your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

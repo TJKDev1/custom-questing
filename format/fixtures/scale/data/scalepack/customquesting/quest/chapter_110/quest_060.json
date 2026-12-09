@@ -1,0 +1,26 @@
+{
+  "title": "Water crystal crop light",
+  "position": [
+    0,
+    10
+  ],
+  "description": "Stone crop power crystal advanced enchant forest dig.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

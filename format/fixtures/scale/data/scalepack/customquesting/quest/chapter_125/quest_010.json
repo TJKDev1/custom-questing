@@ -1,0 +1,31 @@
+{
+  "title": "Wind the machine",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_125/quest_006"
+  ],
+  "description": "Steam ancient upgrade gold crop find a power deep nether dig. Rune farm rune breed machine farm deep stone plant wind automate storage copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 9
+    }
+  ]
+}

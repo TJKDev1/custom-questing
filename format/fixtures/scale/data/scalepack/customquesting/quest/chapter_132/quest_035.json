@@ -1,0 +1,24 @@
+{
+  "title": "Collect power steam steam",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_132/quest_034",
+      "scalepack:chapter_132/quest_030"
+    ]
+  },
+  "description": "Breed deep the tower nether fish advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 58
+    }
+  ]
+}

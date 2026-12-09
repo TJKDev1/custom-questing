@@ -1,0 +1,23 @@
+{
+  "title": "Build dark automate dark",
+  "subtitle": "Deep animal crop",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_085/quest_022"
+  ],
+  "description": "Forge automate fish brew basic animal storage copper first build power engine end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 35
+    }
+  ]
+}

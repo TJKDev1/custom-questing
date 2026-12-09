@@ -1,0 +1,33 @@
+{
+  "title": "Copper advanced forge",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_087"
+  ],
+  "description": "Farm forge light steam your dark collect tame farm. Light fire copper crystal forest collect light mine storage tower build tame power upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

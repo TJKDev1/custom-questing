@@ -1,0 +1,30 @@
+{
+  "title": "Ancient portal of trade",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_019"
+  ],
+  "description": "Dragon spell your fire river seed portal water basic portal first steam iron. Grow with river bridge upgrade farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 51
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 44
+    }
+  ]
+}

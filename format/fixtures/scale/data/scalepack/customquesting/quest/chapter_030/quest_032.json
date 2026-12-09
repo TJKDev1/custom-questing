@@ -1,0 +1,25 @@
+{
+  "title": "Water water dark",
+  "icon": "minecraft:diamond",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_030"
+  ],
+  "description": "Breed a deep forge fish power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

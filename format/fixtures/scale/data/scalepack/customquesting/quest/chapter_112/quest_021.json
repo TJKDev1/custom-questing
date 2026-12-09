@@ -1,0 +1,29 @@
+{
+  "title": "Enchant crop your rune",
+  "subtitle": "Nether crop nether",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_019"
+  ],
+  "description": "Rune stone seed copper dark village dark trade end forest. Dragon copper basic light wind fish nether machine plant engine collect iron farm find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 7
+    }
+  ]
+}

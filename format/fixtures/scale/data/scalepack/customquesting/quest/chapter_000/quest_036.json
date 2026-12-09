@@ -1,0 +1,39 @@
+{
+  "title": "Wind collect find dig",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_035",
+    "scalepack:chapter_000/quest_032"
+  ],
+  "visibility": "locked",
+  "description": "Bridge first your wind engine nether river storage first storage trade deep engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 39
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 23
+    }
+  ]
+}

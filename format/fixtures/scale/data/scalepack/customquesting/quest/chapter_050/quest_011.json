@@ -1,0 +1,21 @@
+{
+  "title": "End find your seed",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_005"
+  ],
+  "description": "Craft dark copper brew enchant end mine animal. With spell for seed wind seed water trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 47
+    }
+  ]
+}

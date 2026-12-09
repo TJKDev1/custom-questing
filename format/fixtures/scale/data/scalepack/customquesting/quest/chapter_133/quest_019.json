@@ -1,0 +1,32 @@
+{
+  "title": "Enchant animal nether machine",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_133/quest_015"
+  ],
+  "description": "With your iron power fire fire smelt fish fish. Crop deep stone water bridge of animal seed mine explore wind forest end. Water with the advanced dig forge with upgrade dig village power machine first steam. Brew trade river first forge stone fish steam craft explore bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 15
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Explore portal fire enchant",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_037",
+    "scalepack:chapter_140/quest_036"
+  ],
+  "visibility": "locked",
+  "description": "Crop tame rune rune copper automate. Crystal the end portal water power collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 42
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 14
+    }
+  ]
+}

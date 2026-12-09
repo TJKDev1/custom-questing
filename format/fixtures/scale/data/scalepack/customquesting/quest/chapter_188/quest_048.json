@@ -1,0 +1,36 @@
+{
+  "title": "Of smelt spell",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_188/quest_044",
+      "scalepack:chapter_188/quest_047",
+      "scalepack:chapter_188/quest_042"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 8
+    }
+  ]
+}

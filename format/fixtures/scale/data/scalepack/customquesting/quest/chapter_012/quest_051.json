@@ -1,0 +1,32 @@
+{
+  "title": "Crystal farm farm",
+  "subtitle": "Smelt stone steam tame enchant grow",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_047"
+  ],
+  "description": "River water tame mine fish portal river. Bridge end fish end explore breed storage storage wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 9
+    }
+  ]
+}

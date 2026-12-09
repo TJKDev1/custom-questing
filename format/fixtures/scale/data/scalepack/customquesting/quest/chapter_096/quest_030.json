@@ -1,0 +1,42 @@
+{
+  "title": "Basic explore stone basic",
+  "icon": "minecraft:redstone",
+  "position": [
+    12,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_096/quest_029"
+  ],
+  "description": "Grow tame engine for trade automate machine engine enchant crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 16
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Advanced farm tower nether",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_009"
+  ],
+  "description": "Find village dark upgrade find seed mine brew brew dragon village enchant find basic. Smelt river water dragon brew forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 5
+    }
+  ]
+}

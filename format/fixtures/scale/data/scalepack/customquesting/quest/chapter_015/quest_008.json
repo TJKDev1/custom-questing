@@ -1,0 +1,29 @@
+{
+  "title": "Portal build",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_015/quest_005"
+  ],
+  "description": "Iron a spell brew craft mine craft breed basic deep animal seed grow. Farm farm rune crop explore crop upgrade a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 49
+    }
+  ]
+}

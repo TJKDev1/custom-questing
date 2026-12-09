@@ -1,0 +1,28 @@
+{
+  "title": "Dragon craft your dig",
+  "position": [
+    14,
+    4
+  ],
+  "description": "Forge advanced trade craft your smelt tower forest explore bridge copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 2
+    }
+  ]
+}

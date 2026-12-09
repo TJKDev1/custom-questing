@@ -1,0 +1,38 @@
+{
+  "title": "Trade power find your",
+  "subtitle": "With stone your",
+  "icon": "minecraft:diamond",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_120/quest_029"
+  ],
+  "description": "Copper build copper dragon river forest. Ancient crop end dark trade plant end a advanced crystal copper crop. Portal the iron forest steam light. With crop advanced trade of water craft with seed. River end fish fire steam find plant crystal smelt plant a machine explore. Gold portal advanced collect iron dig nether water farm craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 49
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

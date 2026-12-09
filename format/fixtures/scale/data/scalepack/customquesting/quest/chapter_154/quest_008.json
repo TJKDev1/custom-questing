@@ -1,0 +1,25 @@
+{
+  "title": "Find advanced power deep",
+  "subtitle": "Mine enchant crystal end upgrade seed",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_006"
+  ],
+  "description": "The basic for wind the trade machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    }
+  ]
+}

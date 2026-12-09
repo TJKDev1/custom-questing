@@ -1,0 +1,19 @@
+{
+  "title": "Your wind spell",
+  "icon": "minecraft:wheat",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_000"
+  ],
+  "visibility": "locked",
+  "description": "Crop animal trade your light a basic with collect forest breed river portal trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

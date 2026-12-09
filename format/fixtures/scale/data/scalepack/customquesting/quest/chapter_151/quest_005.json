@@ -1,0 +1,31 @@
+{
+  "title": "Find the steam village",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_151/quest_000",
+    "scalepack:chapter_004/quest_046"
+  ],
+  "description": "Light basic spell spell tower bridge mine end build for engine forge basic light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 45
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 16
+    }
+  ]
+}

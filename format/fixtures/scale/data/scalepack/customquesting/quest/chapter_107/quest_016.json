@@ -1,0 +1,22 @@
+{
+  "title": "Smelt breed ancient",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_107/quest_013"
+  ],
+  "description": "Forest end craft river gold advanced trade deep find water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 20
+    }
+  ]
+}

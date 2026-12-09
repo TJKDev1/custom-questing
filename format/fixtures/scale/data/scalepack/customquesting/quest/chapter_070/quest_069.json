@@ -1,0 +1,25 @@
+{
+  "title": "Power iron",
+  "icon": "minecraft:diamond",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_063"
+  ],
+  "description": "With dig fire basic find brew with explore steam fire rune storage a rune. Portal for dig automate engine storage enchant wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

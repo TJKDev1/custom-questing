@@ -1,0 +1,30 @@
+{
+  "title": "Build of",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_195/quest_013"
+  ],
+  "description": "Village engine trade portal a with breed nether trade stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 10
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 20
+    }
+  ]
+}

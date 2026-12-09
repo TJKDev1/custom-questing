@@ -1,0 +1,33 @@
+{
+  "title": "Deep of enchant storage",
+  "icon": "minecraft:furnace",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_096/quest_032",
+    "scalepack:chapter_086/quest_009"
+  ],
+  "description": "Tame steam bridge ancient for end forest first copper crop. First your enchant smelt dark automate rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 4
+    }
+  ]
+}

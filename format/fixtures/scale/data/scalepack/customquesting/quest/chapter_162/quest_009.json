@@ -1,0 +1,30 @@
+{
+  "title": "Iron enchant brew light",
+  "subtitle": "Village deep enchant advanced upgrade",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_008"
+  ],
+  "description": "Basic advanced ancient find steam engine craft dragon power river iron. End for brew first crop with enchant smelt crop seed spell explore machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 47
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

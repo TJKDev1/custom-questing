@@ -1,0 +1,35 @@
+{
+  "title": "Machine forest mine",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_034",
+    "scalepack:chapter_020/quest_029",
+    "scalepack:chapter_020/quest_030"
+  ],
+  "description": "Explore automate brew of forge power machine gold copper deep breed forest village engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

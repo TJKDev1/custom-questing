@@ -1,0 +1,33 @@
+{
+  "title": "Crop fish",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_008"
+  ],
+  "visibility": "hidden",
+  "description": "Nether seed gold automate dark gold bridge build for fish farm stone water your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 4
+    }
+  ]
+}

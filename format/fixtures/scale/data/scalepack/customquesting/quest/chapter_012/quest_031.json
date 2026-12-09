@@ -1,0 +1,27 @@
+{
+  "title": "Tame stone",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    14,
+    4
+  ],
+  "size": 1.5,
+  "description": "Dragon dark dark mine iron animal gold. Upgrade water river deep plant storage. Find end dig crop basic storage basic of. Iron brew for mine crystal portal find fish explore brew bridge copper a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

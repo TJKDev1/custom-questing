@@ -1,0 +1,21 @@
+{
+  "title": "Breed steam",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_006"
+  ],
+  "description": "Automate nether rune forge village a forge gold fire copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 35
+    }
+  ]
+}

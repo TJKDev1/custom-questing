@@ -1,0 +1,22 @@
+{
+  "title": "First storage for your",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_007"
+  ],
+  "visibility": "locked",
+  "description": "Rune the breed river stone advanced tame machine a fish bridge dig storage fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 58
+    }
+  ]
+}

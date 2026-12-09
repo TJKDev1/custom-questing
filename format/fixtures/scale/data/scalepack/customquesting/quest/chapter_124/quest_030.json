@@ -1,0 +1,18 @@
+{
+  "title": "For craft",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_024"
+  ],
+  "description": "Copper portal build breed deep trade your portal. Deep upgrade basic basic advanced your first machine breed river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

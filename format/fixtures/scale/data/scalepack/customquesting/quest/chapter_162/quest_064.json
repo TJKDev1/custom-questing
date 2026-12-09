@@ -1,0 +1,34 @@
+{
+  "title": "Seed basic",
+  "subtitle": "Farm crop engine",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_162/quest_060"
+  ],
+  "description": "Rune explore animal deep trade breed crop crystal upgrade bridge. Forest nether tame the tower engine mine for tower the trade find river.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 3
+    }
+  ]
+}

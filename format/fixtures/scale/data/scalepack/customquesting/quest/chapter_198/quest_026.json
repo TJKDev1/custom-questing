@@ -1,0 +1,33 @@
+{
+  "title": "Gold with automate bridge",
+  "position": [
+    4,
+    4
+  ],
+  "description": "Your forest bridge first crystal find end deep stone copper rune craft ancient enchant. Portal fire light brew tame forest automate spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 16
+    }
+  ]
+}

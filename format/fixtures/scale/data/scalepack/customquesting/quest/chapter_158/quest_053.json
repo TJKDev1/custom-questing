@@ -1,0 +1,19 @@
+{
+  "title": "Forge portal",
+  "subtitle": "Storage light iron storage spell",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_050",
+    "scalepack:chapter_158/quest_045"
+  ],
+  "description": "Stone automate rune of farm power forest seed iron craft tower dragon tower. Tower basic tower deep copper a spell first your grow bridge upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

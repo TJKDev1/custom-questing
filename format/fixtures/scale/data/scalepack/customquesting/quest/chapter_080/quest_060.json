@@ -1,0 +1,22 @@
+{
+  "title": "Forge brew dragon",
+  "icon": "minecraft:glass",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_054"
+  ],
+  "description": "Build machine plant grow steam dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 42
+    }
+  ]
+}

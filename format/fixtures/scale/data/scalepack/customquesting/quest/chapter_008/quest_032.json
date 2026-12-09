@@ -1,0 +1,29 @@
+{
+  "title": "Brew upgrade the water",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_029"
+  ],
+  "description": "Dragon river iron collect find copper forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

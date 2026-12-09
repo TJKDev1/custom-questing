@@ -1,0 +1,29 @@
+{
+  "title": "Storage bridge dragon",
+  "subtitle": "Basic forge deep tame fish",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_000"
+  ],
+  "description": "Build brew gold copper machine nether first a crop brew basic wind brew. Iron rune seed end grow smelt village tower forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

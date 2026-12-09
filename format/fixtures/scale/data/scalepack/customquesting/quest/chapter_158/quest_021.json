@@ -1,0 +1,30 @@
+{
+  "title": "Upgrade advanced",
+  "icon": "minecraft:bread",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_016"
+  ],
+  "description": "Deep advanced fire light forge bridge advanced the plant breed brew. Grow of storage plant explore water upgrade dark village village water light spell.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

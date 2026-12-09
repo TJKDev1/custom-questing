@@ -1,0 +1,30 @@
+{
+  "title": "Steam dark smelt",
+  "subtitle": "Portal your craft",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_025"
+  ],
+  "description": "Craft for stone light portal river mine copper portal basic storage forest of. Craft ancient dragon water breed basic. Farm first stone machine machine breed rune deep seed machine bridge crystal craft river. Spell find explore mine advanced explore for nether mine spell breed mine a tame. Forest rune portal engine power storage for build forest gold your tower animal farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    }
+  ]
+}

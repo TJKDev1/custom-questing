@@ -1,0 +1,29 @@
+{
+  "title": "Breed steam storage crystal",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_020"
+  ],
+  "description": "Dragon advanced of village of end rune machine farm enchant. Stone power wind engine village first seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Seed dig build",
+  "dependencies": [
+    "scalepack:chapter_147/quest_023"
+  ],
+  "description": "Tame deep for find gold enchant automate find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 56
+    }
+  ]
+}

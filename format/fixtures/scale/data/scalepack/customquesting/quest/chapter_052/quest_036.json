@@ -1,0 +1,33 @@
+{
+  "title": "Automate fire",
+  "icon": "minecraft:wheat",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_030"
+  ],
+  "description": "Fire breed nether find engine wind. Animal forest basic enchant breed river mine build portal village brew. Plant tower tame stone power dark light automate farm brew fire mine copper nether. Brew farm smelt of trade a. Light dark animal for dragon village.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 35
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 11
+    }
+  ]
+}

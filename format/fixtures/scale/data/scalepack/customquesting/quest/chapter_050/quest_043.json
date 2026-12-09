@@ -1,0 +1,22 @@
+{
+  "title": "First your farm",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_040"
+  ],
+  "description": "Dragon seed nether light tower river enchant brew mine steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 18
+    }
+  ]
+}

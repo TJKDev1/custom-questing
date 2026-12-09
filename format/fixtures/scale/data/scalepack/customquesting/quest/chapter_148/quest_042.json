@@ -1,0 +1,33 @@
+{
+  "title": "Power first",
+  "icon": "minecraft:redstone",
+  "position": [
+    12,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_148/quest_041",
+    "scalepack:chapter_148/quest_040",
+    "scalepack:chapter_148/quest_032"
+  ],
+  "description": "Wind explore with forest enchant seed iron machine. Your wind a with forge fish water power for basic a dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 43
+    }
+  ]
+}

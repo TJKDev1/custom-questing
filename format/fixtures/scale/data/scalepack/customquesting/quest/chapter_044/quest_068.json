@@ -1,0 +1,38 @@
+{
+  "title": "River plant",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_067"
+  ],
+  "visibility": "hidden",
+  "description": "Tower fire of village machine tame dig for first machine river first seed power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 6
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 5
+    }
+  ],
+  "optional": true
+}

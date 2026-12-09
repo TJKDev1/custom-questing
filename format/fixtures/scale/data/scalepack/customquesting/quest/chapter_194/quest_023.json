@@ -1,0 +1,29 @@
+{
+  "title": "For with",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_018"
+  ],
+  "visibility": "hidden",
+  "description": "Engine tame portal gold enchant farm light storage gold. Portal build smelt steam village end crystal tower upgrade tower dark end crystal build. Smelt fish village dig copper for deep smelt grow copper. Brew wind seed seed dig water build gold tower tame. Grow end village the first mine fish gold. Brew find ancient automate explore first build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

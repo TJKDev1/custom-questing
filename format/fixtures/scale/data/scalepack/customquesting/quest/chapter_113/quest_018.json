@@ -1,0 +1,32 @@
+{
+  "title": "Grow dragon trade seed",
+  "subtitle": "Dark dark breed iron village",
+  "icon": "minecraft:oak_log",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_113/quest_016"
+  ],
+  "description": "Wind trade breed build spell explore nether. Tower forge collect with copper spell village craft animal breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 8
+    }
+  ]
+}

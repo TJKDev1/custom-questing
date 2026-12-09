@@ -1,0 +1,44 @@
+{
+  "title": "Village bridge ancient",
+  "icon": "minecraft:diamond",
+  "position": [
+    0,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_173/quest_046",
+    "scalepack:chapter_173/quest_045"
+  ],
+  "visibility": "locked",
+  "description": "Engine steam spell engine trade fire spell. Basic nether seed build light village your fire forge enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 16
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 6
+    }
+  ],
+  "optional": true
+}

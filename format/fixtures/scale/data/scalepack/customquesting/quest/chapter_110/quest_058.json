@@ -1,0 +1,29 @@
+{
+  "title": "End with animal farm",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_055"
+  ],
+  "description": "Gold forge breed the tame your dig advanced. Crop forest water crop a copper fish breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

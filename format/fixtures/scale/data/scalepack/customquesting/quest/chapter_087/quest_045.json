@@ -1,0 +1,29 @@
+{
+  "title": "Forge farm steam",
+  "subtitle": "Find nether mine village smelt enchant",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_087/quest_040"
+  ],
+  "description": "Grow forge village basic fire engine spell machine plant crystal craft stone stone mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

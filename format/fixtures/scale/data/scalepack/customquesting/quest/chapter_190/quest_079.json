@@ -1,0 +1,27 @@
+{
+  "title": "Iron your engine",
+  "position": [
+    14,
+    12
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_190/quest_078",
+      "scalepack:chapter_190/quest_074"
+    ]
+  },
+  "description": "Automate engine portal farm spell village first. Dragon brew mine engine first fire wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

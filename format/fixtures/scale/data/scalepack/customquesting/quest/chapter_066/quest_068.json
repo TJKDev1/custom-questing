@@ -1,0 +1,22 @@
+{
+  "title": "Craft your animal steam",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    16,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_063"
+  ],
+  "description": "Gold wind mine gold mine explore mine. Automate machine river end water automate upgrade explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 59
+    }
+  ]
+}

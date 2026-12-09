@@ -1,0 +1,41 @@
+{
+  "title": "Wind dark",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_049"
+  ],
+  "visibility": "secret",
+  "description": "Steam forest bridge with ancient mine farm bridge brew spell for fire. Plant mine grow tame plant stone plant plant farm tame copper collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 9
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 2
+    }
+  ]
+}

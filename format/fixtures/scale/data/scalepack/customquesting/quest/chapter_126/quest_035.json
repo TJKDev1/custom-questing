@@ -1,0 +1,27 @@
+{
+  "title": "Mine steam deep",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_033"
+  ],
+  "description": "Storage farm mine machine with nether smelt nether end. Of seed with dragon of forest storage storage craft enchant gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 8
+    }
+  ]
+}

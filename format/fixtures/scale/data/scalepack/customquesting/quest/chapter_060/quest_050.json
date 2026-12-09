@@ -1,0 +1,37 @@
+{
+  "title": "Light automate nether village",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_049"
+  ],
+  "description": "Water forge dark basic brew breed seed deep build portal bridge the gold seed. Fish crop basic wind tower craft fire your tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 15
+    }
+  ]
+}

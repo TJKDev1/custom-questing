@@ -1,0 +1,20 @@
+{
+  "title": "Engine rune",
+  "subtitle": "Animal steam gold",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_038"
+  ],
+  "description": "Gold bridge automate brew dig advanced mine explore end tower dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Basic fish tame copper",
+  "subtitle": "Automate machine craft dark your farm",
+  "position": [
+    2,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_045/quest_000"
+  ],
+  "description": "Tame trade bridge rune deep automate crop village storage nether. Spell trade village a seed engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 55
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 44
+    }
+  ]
+}

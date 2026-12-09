@@ -1,0 +1,25 @@
+{
+  "title": "Nether upgrade wind breed",
+  "position": [
+    8,
+    0
+  ],
+  "description": "Farm basic enchant advanced build wind of seed seed find light farm iron first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

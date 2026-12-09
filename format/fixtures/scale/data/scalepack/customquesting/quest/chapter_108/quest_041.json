@@ -1,0 +1,33 @@
+{
+  "title": "For fish",
+  "icon": "minecraft:redstone",
+  "position": [
+    10,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_108/quest_040"
+  ],
+  "description": "Village end river advanced fish advanced tower first copper crystal dig gold copper. Automate crop build light rune tower for plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 6
+    }
+  ]
+}

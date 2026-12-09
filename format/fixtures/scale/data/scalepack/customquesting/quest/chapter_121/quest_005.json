@@ -1,0 +1,42 @@
+{
+  "title": "Forest crystal your",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    0
+  ],
+  "description": "Bridge explore forge nether of your iron crop bridge tower your rune collect. Deep a ancient mine power storage enchant. Rune farm deep portal grow farm mine water fire forge forge advanced breed. Grow basic enchant the wind enchant river village breed mine tower forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 25
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 5
+    }
+  ]
+}

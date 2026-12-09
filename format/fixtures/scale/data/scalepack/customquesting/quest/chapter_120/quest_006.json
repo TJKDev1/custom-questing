@@ -1,0 +1,29 @@
+{
+  "title": "Grow wind fish",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_120/quest_002"
+  ],
+  "description": "Stone dig plant storage machine bridge rune collect end the trade tame. Tame find dragon end gold power first your dark a deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 17
+    }
+  ]
+}

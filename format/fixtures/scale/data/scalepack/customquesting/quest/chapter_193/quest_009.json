@@ -1,0 +1,27 @@
+{
+  "title": "Enchant stone",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_193/quest_006"
+  ],
+  "description": "Tame the power end build fire grow crystal. Basic farm breed mine fish upgrade tower farm ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 9
+    }
+  ]
+}

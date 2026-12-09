@@ -1,0 +1,23 @@
+{
+  "title": "Copper tower tame",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_007/quest_019",
+    "scalepack:chapter_007/quest_017",
+    "scalepack:chapter_007/quest_013"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 64
+    }
+  ]
+}

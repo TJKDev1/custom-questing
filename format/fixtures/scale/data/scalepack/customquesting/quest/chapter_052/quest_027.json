@@ -1,0 +1,30 @@
+{
+  "title": "Copper fish for",
+  "icon": "minecraft:bread",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_022",
+    "scalepack:chapter_052/quest_019"
+  ],
+  "description": "Trade smelt of farm breed nether a spell automate crystal engine farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Farm copper breed seed",
+  "position": [
+    20,
+    2
+  ],
+  "description": "Copper advanced rune water dragon crystal bridge tower. For copper crop trade water upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

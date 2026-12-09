@@ -1,0 +1,24 @@
+{
+  "title": "Breed dig",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_090/quest_020"
+  ],
+  "visibility": "secret",
+  "description": "Machine power tame basic a your mine enchant the with dark advanced enchant a. Animal spell storage dig ancient for.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 56
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Automate fire",
+  "subtitle": "Automate river village village smelt",
+  "icon": "minecraft:obsidian",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_048"
+  ],
+  "description": "Water a dark fish basic light trade forest gold find crop dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

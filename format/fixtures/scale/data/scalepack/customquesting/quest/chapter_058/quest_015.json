@@ -1,0 +1,33 @@
+{
+  "title": "Engine water",
+  "subtitle": "Basic of tower upgrade find power",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_014"
+  ],
+  "description": "Automate advanced dig deep smelt fire build. Steam storage animal storage light craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 4
+    }
+  ]
+}

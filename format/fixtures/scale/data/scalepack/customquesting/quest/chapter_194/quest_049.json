@@ -1,0 +1,31 @@
+{
+  "title": "Dark stone for bridge",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_041",
+    "scalepack:chapter_194/quest_044",
+    "scalepack:chapter_194/quest_042"
+  ],
+  "description": "Brew wind craft power bridge forest bridge breed wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

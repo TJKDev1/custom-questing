@@ -1,0 +1,31 @@
+{
+  "title": "Of of wind",
+  "icon": "minecraft:obsidian",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_017"
+  ],
+  "description": "Dragon plant dark fish collect a. Ancient collect gold crystal animal machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 42
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 49
+    }
+  ],
+  "optional": true
+}

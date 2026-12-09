@@ -1,0 +1,37 @@
+{
+  "title": "Plant crystal seed automate",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_037/quest_027"
+  ],
+  "description": "Of light enchant steam wind crystal trade end basic tame bridge copper village forge. Trade crystal animal trade village find dark find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 50
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

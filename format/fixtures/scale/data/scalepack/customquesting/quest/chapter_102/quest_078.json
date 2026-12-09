@@ -1,0 +1,29 @@
+{
+  "title": "Nether build forest",
+  "position": [
+    12,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_075",
+    "scalepack:chapter_000/quest_027"
+  ],
+  "description": "Storage copper dig steam deep ancient engine dark dig dragon breed smelt build fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

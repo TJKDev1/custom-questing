@@ -1,0 +1,31 @@
+{
+  "title": "Mine fire brew",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_047",
+    "scalepack:chapter_048/quest_041",
+    "scalepack:chapter_048/quest_042"
+  ],
+  "description": "Dragon water storage portal dark power trade storage. Steam with dig find engine plant crop your the fish forge water wind plant.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

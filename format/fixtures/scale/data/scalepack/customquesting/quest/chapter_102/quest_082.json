@@ -1,0 +1,41 @@
+{
+  "title": "Forest rune brew with",
+  "subtitle": "Grow storage enchant",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_076"
+  ],
+  "description": "For machine mine tower for machine find. Brew tame trade explore find build dragon ancient end crop grow dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 51
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 38
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 6
+    }
+  ]
+}

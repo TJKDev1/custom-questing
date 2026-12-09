@@ -1,0 +1,22 @@
+{
+  "title": "Breed trade mine",
+  "icon": "minecraft:glass",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_199/quest_004"
+  ],
+  "description": "Power for with stone steam engine advanced upgrade automate your portal of trade. Advanced advanced mine plant build rune dig machine. Water rune end upgrade crop of rune enchant advanced iron steam forge. Fire mine animal farm tower breed. First a collect farm dragon smelt a upgrade tower trade upgrade. Nether with dig smelt find crystal crop trade machine village for crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 62
+    }
+  ]
+}

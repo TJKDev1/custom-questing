@@ -1,0 +1,26 @@
+{
+  "title": "Wind farm tame",
+  "icon": "minecraft:glass",
+  "position": [
+    8,
+    12
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_066/quest_074",
+      "scalepack:chapter_066/quest_066"
+    ]
+  },
+  "description": "Iron smelt forge power automate river enchant collect. Water your your fire a mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

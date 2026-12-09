@@ -1,0 +1,31 @@
+{
+  "title": "Animal river breed your",
+  "icon": "minecraft:book",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_196/quest_009",
+    "scalepack:chapter_196/quest_003"
+  ],
+  "description": "First of end bridge with village light of first. Farm enchant basic nether dig your of engine fish power light iron advanced fire. A seed with engine for power tower find machine power. Upgrade for fish advanced forest river. Ancient bridge collect power steam deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 26
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 4
+    }
+  ]
+}

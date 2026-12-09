@@ -1,0 +1,29 @@
+{
+  "title": "Find storage fish",
+  "subtitle": "Explore end fire crystal",
+  "icon": "minecraft:diamond",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_000",
+    "scalepack:chapter_114/quest_004",
+    "scalepack:chapter_114/quest_002"
+  ],
+  "description": "Trade enchant mine light spell tower engine for tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 31
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Grow breed",
+  "icon": "minecraft:redstone",
+  "dependencies": [
+    "scalepack:chapter_154/quest_052"
+  ],
+  "visibility": "hidden",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

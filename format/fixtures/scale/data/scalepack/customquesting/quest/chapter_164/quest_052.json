@@ -1,0 +1,21 @@
+{
+  "title": "Bridge dragon",
+  "icon": "minecraft:glass",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_047"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 52
+    }
+  ]
+}

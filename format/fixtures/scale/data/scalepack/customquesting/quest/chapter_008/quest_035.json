@@ -1,0 +1,37 @@
+{
+  "title": "Animal trade storage advanced",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_029"
+  ],
+  "description": "Machine wind with rune grow wind crystal build river storage mine. Dig brew machine find breed copper crop steam steam. Iron plant automate enchant steam farm. Crystal farm with tame nether explore farm breed. Animal forest copper crystal forge smelt automate village ancient storage craft crop the. Steam water advanced crystal rune breed basic. Dig wind a mine your spell seed. Bridge seed basic plant advanced first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 2
+    }
+  ]
+}

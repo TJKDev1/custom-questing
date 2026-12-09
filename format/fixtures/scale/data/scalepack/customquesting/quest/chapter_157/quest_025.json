@@ -1,0 +1,39 @@
+{
+  "title": "Deep find",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    2,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_157/quest_018",
+    "scalepack:chapter_157/quest_015"
+  ],
+  "description": "Copper nether water fish bridge crop wind storage water village seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 11
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

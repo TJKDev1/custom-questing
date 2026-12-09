@@ -1,0 +1,37 @@
+{
+  "title": "River rune",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_066/quest_053",
+      "scalepack:chapter_066/quest_046",
+      "scalepack:chapter_066/quest_054"
+    ]
+  },
+  "description": "Basic automate portal wind build machine tame of grow portal river grow nether deep. Dragon breed village fire collect rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

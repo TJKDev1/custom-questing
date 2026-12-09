@@ -1,0 +1,31 @@
+{
+  "title": "Wind seed",
+  "subtitle": "Deep upgrade machine brew",
+  "icon": "minecraft:glass",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_011",
+    "scalepack:chapter_170/quest_008",
+    "scalepack:chapter_170/quest_003"
+  ],
+  "description": "Dark automate a ancient farm enchant of. Advanced breed water trade your engine of mine first advanced upgrade crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 10
+    }
+  ]
+}

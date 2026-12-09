@@ -1,0 +1,35 @@
+{
+  "title": "Dragon enchant dark steam",
+  "subtitle": "Crystal forest wind with fire dark",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_054/quest_042",
+    "scalepack:chapter_054/quest_038",
+    "scalepack:chapter_054/quest_045"
+  ],
+  "description": "Forest fish your rune build wind craft steam trade enchant find brew rune for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 4
+    }
+  ]
+}

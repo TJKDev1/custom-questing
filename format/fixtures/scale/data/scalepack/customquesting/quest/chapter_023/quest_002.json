@@ -1,0 +1,22 @@
+{
+  "title": "Storage upgrade trade iron",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_023/quest_000"
+  ],
+  "description": "Crystal build advanced the bridge storage village light brew ancient of first portal explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 32
+    }
+  ]
+}

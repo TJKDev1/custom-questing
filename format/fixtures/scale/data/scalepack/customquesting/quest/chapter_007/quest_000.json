@@ -1,0 +1,24 @@
+{
+  "title": "Basic tower copper",
+  "icon": "minecraft:book",
+  "visibility": "locked",
+  "description": "Machine fire portal forge collect dragon. Light power steam seed water plant storage of with rune stone enchant advanced upgrade.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Water advanced copper tower",
+  "dependencies": [
+    "scalepack:chapter_031/quest_019"
+  ],
+  "description": "Brew end find wind machine of with. Steam breed with enchant wind first breed wind animal dark ancient enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 7
+    }
+  ]
+}

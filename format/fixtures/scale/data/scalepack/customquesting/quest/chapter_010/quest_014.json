@@ -1,0 +1,32 @@
+{
+  "title": "Plant tower nether",
+  "icon": "minecraft:wheat",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_010/quest_010",
+      "scalepack:chapter_010/quest_006"
+    ]
+  },
+  "description": "The ancient a engine portal rune nether bridge steam smelt grow forest steam. Breed river a brew end fish deep tower tame find the breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 4
+    }
+  ]
+}

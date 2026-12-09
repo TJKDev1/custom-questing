@@ -1,0 +1,26 @@
+{
+  "title": "Grow deep",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_146/quest_058",
+      "scalepack:chapter_146/quest_059",
+      "scalepack:chapter_146/quest_054"
+    ]
+  },
+  "description": "Tame forge engine upgrade portal automate tower find forest plant river. Advanced storage spell nether crystal a a copper gold smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 37
+    }
+  ]
+}

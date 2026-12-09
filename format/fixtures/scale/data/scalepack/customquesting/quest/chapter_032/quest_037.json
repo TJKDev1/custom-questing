@@ -1,0 +1,29 @@
+{
+  "title": "Breed craft river",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_032/quest_030",
+      "scalepack:chapter_032/quest_032",
+      "scalepack:chapter_032/quest_027"
+    ]
+  },
+  "description": "Dig fish trade gold river river farm. Tame tame bridge gold end smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

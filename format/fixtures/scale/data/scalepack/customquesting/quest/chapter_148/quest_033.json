@@ -1,0 +1,34 @@
+{
+  "title": "Tower a find",
+  "icon": "minecraft:oak_log",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_030"
+  ],
+  "description": "Forge a farm breed collect forest grow plant nether crop find breed dig. Basic find your explore collect farm tower dig deep crop seed forge crystal village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

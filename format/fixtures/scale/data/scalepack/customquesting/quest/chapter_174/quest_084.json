@@ -1,0 +1,39 @@
+{
+  "title": "Power craft",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    0,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_078",
+    "scalepack:chapter_174/quest_080",
+    "scalepack:chapter_174/quest_081"
+  ],
+  "description": "Forest mine farm breed light animal smelt machine light forge storage crop power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 5
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

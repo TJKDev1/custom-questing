@@ -1,0 +1,29 @@
+{
+  "title": "Dragon mine engine",
+  "icon": "minecraft:furnace",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_003"
+  ],
+  "description": "Water enchant forge dark gold plant brew. Crystal machine ancient plant water explore dark steam breed crystal first power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 12
+    }
+  ],
+  "optional": true
+}

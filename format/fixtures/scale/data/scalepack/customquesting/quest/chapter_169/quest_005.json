@@ -1,0 +1,28 @@
+{
+  "title": "Copper stone portal forest",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_169/quest_003"
+  ],
+  "description": "Storage your mine dragon dark water of river. First dark tame stone steam bridge brew mine wind of animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 60
+    }
+  ]
+}

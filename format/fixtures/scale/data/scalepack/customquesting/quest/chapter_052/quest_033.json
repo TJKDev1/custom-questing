@@ -1,0 +1,30 @@
+{
+  "title": "End engine animal storage",
+  "icon": "minecraft:obsidian",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_031"
+  ],
+  "visibility": "hidden",
+  "description": "Wind machine your rune tower breed bridge basic ancient water fire tower power your. Water deep animal build with forest find tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

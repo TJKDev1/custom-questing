@@ -1,0 +1,33 @@
+{
+  "title": "Advanced river dig",
+  "subtitle": "Forest the deep brew nether spell",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_009",
+    "scalepack:chapter_158/quest_010",
+    "scalepack:chapter_158/quest_011"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 56
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 10
+    }
+  ]
+}

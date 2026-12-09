@@ -1,0 +1,33 @@
+{
+  "title": "Tame breed plant dig",
+  "subtitle": "Seed animal portal breed smelt animal",
+  "icon": "minecraft:book",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_025"
+  ],
+  "description": "Copper forest trade trade rune breed animal light tame basic storage collect power. Steam portal dark advanced water machine stone river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 9
+    }
+  ]
+}

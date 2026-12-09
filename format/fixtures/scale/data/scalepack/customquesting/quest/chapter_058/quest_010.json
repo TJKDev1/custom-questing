@@ -1,0 +1,23 @@
+{
+  "title": "Dig build crystal",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_005"
+  ],
+  "description": "Nether animal engine tame dragon village explore craft tame wind stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 10
+    }
+  ],
+  "optional": true
+}

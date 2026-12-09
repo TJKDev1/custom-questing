@@ -1,0 +1,18 @@
+{
+  "title": "Mine wind",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_043"
+  ],
+  "description": "Crystal nether smelt basic collect dig nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Ancient plant",
+  "icon": "minecraft:obsidian",
+  "dependencies": [
+    "scalepack:chapter_149/quest_020"
+  ],
+  "description": "Portal smelt stone plant portal crystal deep farm stone upgrade. Seed nether river trade upgrade deep collect with end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

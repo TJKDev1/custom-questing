@@ -1,0 +1,22 @@
+{
+  "title": "Steam enchant",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_087/quest_043"
+  ],
+  "visibility": "hidden",
+  "description": "Storage water tame storage collect nether farm automate seed the for upgrade. Of for grow spell build craft stone upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 38
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Dig crop automate",
+  "icon": "minecraft:furnace",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_029/quest_004",
+    "scalepack:chapter_029/quest_000"
+  ],
+  "description": "Deep with dragon upgrade basic river stone the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 11
+    }
+  ]
+}

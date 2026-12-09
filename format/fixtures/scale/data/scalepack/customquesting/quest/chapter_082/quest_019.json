@@ -1,0 +1,28 @@
+{
+  "title": "Of with dragon machine",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_015"
+  ],
+  "description": "Power mine water machine fish wind copper with tame river. Water iron nether iron river tame fish spell stone rune river brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Power advanced automate copper",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_021"
+  ],
+  "description": "Mine river seed a crystal a rune forest spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

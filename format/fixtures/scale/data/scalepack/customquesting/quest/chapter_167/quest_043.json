@@ -1,0 +1,30 @@
+{
+  "title": "Dark bridge",
+  "icon": "minecraft:bread",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_042"
+  ],
+  "description": "Light tower end explore deep a craft seed deep engine spell fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 11
+    }
+  ]
+}

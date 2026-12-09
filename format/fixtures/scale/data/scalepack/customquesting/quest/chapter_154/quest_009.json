@@ -1,0 +1,21 @@
+{
+  "title": "Advanced power",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_154/quest_002",
+    "scalepack:chapter_154/quest_000"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 48
+    }
+  ]
+}

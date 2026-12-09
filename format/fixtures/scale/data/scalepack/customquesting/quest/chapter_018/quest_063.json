@@ -1,0 +1,35 @@
+{
+  "title": "Find grow bridge",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_018/quest_056",
+      "scalepack:chapter_018/quest_062"
+    ]
+  },
+  "description": "Collect water end forge enchant copper tame end fish upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 5
+    }
+  ]
+}

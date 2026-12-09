@@ -1,0 +1,18 @@
+{
+  "title": "Upgrade farm",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_011"
+  ],
+  "description": "Ancient first animal iron light storage ancient river river forest wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

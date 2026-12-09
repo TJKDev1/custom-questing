@@ -1,0 +1,38 @@
+{
+  "title": "Basic portal automate forge",
+  "subtitle": "Grow forge basic end",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_091/quest_032"
+  ],
+  "description": "Craft forest stone iron crystal for seed forge portal deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 63
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

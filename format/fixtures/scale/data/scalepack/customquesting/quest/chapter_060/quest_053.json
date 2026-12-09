@@ -1,0 +1,27 @@
+{
+  "title": "Engine steam",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_060/quest_048"
+  ],
+  "description": "Find explore a ancient seed plant smelt portal tame crop machine fire tame river. Ancient advanced bridge first tower craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 16
+    }
+  ]
+}

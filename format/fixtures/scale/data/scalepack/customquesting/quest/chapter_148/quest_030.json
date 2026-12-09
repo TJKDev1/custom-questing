@@ -1,0 +1,37 @@
+{
+  "title": "End explore portal steam",
+  "subtitle": "Advanced find fish mine of find",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_028"
+  ],
+  "description": "Tame rune the animal forge dark. Forge smelt plant engine nether plant copper trade end brew smelt farm the dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 16
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

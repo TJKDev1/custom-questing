@@ -1,0 +1,38 @@
+{
+  "title": "For light",
+  "position": [
+    6,
+    12
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_162/quest_074",
+      "scalepack:chapter_162/quest_069",
+      "scalepack:chapter_162/quest_067"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 5
+    }
+  ]
+}

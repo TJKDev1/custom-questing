@@ -1,0 +1,33 @@
+{
+  "title": "First upgrade",
+  "subtitle": "Engine build village",
+  "icon": "minecraft:glass",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_003/quest_030"
+  ],
+  "description": "The enchant collect tame copper enchant forest basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 7
+    }
+  ]
+}

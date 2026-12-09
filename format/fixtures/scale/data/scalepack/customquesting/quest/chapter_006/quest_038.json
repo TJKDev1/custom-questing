@@ -1,0 +1,43 @@
+{
+  "title": "Dark ancient",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_033",
+    "scalepack:chapter_006/quest_031",
+    "scalepack:chapter_006/quest_030"
+  ],
+  "visibility": "secret",
+  "description": "Enchant crop with your rune tame your fish craft spell dig iron machine. Tame spell brew tame basic river wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 10
+    }
+  ]
+}

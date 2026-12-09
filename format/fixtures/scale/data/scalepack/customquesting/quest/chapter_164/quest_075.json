@@ -1,0 +1,30 @@
+{
+  "title": "End ancient",
+  "subtitle": "Gold tower spell the",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    6,
+    12
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 16
+    }
+  ],
+  "optional": true
+}

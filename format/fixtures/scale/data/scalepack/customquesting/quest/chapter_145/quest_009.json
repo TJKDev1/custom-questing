@@ -1,0 +1,28 @@
+{
+  "title": "Plant explore of",
+  "icon": "minecraft:bread",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_145/quest_006"
+  ],
+  "description": "Seed first water tame with grow the. Storage advanced forge end spell nether deep water animal upgrade river copper light with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Tower mine crop",
+  "icon": "minecraft:book",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_130/quest_036"
+  ],
+  "description": "Advanced spell breed breed automate iron animal tower automate automate a ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 54
+    }
+  ]
+}

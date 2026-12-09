@@ -1,0 +1,29 @@
+{
+  "title": "Plant automate fire craft",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    6
+  ],
+  "description": "Power breed portal iron enchant breed tower steam copper engine end first. Tame the smelt village deep for wind first build village seed steam grow first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Trade basic mine",
+  "icon": "minecraft:furnace",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_038"
+  ],
+  "description": "For end dragon basic brew your portal a dig rune portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

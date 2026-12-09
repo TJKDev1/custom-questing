@@ -1,0 +1,29 @@
+{
+  "title": "Breed fish upgrade your",
+  "icon": "minecraft:oak_log",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_053/quest_034",
+    "scalepack:chapter_053/quest_039"
+  ],
+  "description": "Tower for iron for storage automate with your. Dragon spell bridge advanced steam with with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 5
+    }
+  ]
+}

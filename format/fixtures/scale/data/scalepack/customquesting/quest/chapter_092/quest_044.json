@@ -1,0 +1,35 @@
+{
+  "title": "Power farm",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_092/quest_038"
+  ],
+  "description": "Dark basic gold rune machine enchant. Light dragon forest gold village storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

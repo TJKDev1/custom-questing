@@ -1,0 +1,29 @@
+{
+  "title": "Nether brew spell spell",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_001"
+  ],
+  "visibility": "hidden",
+  "description": "Gold automate trade animal first nether for a gold tower build advanced farm nether. Trade explore the dark collect for find spell storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

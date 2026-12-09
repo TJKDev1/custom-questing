@@ -1,0 +1,23 @@
+{
+  "title": "River grow",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_069/quest_017"
+  ],
+  "visibility": "hidden",
+  "description": "Dark copper crystal plant dragon brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 49
+    }
+  ]
+}

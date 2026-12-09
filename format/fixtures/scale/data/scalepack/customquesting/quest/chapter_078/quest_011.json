@@ -1,0 +1,41 @@
+{
+  "title": "Spell power forest automate",
+  "icon": "minecraft:oak_log",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_008"
+  ],
+  "visibility": "secret",
+  "description": "Basic portal dragon enchant dark explore engine basic mine tame gold your. Your explore trade ancient farm wind basic wind gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 9
+    }
+  ]
+}

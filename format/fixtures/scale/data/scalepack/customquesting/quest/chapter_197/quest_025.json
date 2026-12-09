@@ -1,0 +1,42 @@
+{
+  "title": "Mine engine crop the",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_197/quest_019",
+    "scalepack:chapter_197/quest_015"
+  ],
+  "visibility": "locked",
+  "description": "Spell tame upgrade farm stone light the deep bridge spell advanced deep plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 29
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 9
+    }
+  ]
+}

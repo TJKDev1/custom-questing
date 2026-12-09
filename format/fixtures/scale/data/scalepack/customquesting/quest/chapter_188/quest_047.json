@@ -1,0 +1,37 @@
+{
+  "title": "Craft farm the",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_043"
+  ],
+  "description": "Enchant farm seed bridge rune brew wind steam build of dig the forge forge. Power plant the craft copper dragon farm copper wind nether deep. Crop of of advanced tower village. Build for seed tower fire steam dark the. Ancient deep bridge explore explore light basic dragon seed. Automate spell enchant farm automate steam deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 43
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

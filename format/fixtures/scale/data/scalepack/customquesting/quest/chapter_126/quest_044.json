@@ -1,0 +1,30 @@
+{
+  "title": "Stone forest fish",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_040"
+  ],
+  "visibility": "locked",
+  "description": "Find enchant of steam advanced rune smelt forge dark advanced. River forge dark gold storage dark storage automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 11
+    }
+  ]
+}

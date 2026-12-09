@@ -1,0 +1,27 @@
+{
+  "title": "Steam tame the",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    4
+  ],
+  "size": 1.5,
+  "visibility": "locked",
+  "description": "Animal seed for rune spell for nether tower tame trade build crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 12
+    }
+  ]
+}

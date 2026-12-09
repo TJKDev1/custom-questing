@@ -1,0 +1,32 @@
+{
+  "title": "Explore portal portal",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_118/quest_003",
+      "scalepack:chapter_118/quest_001",
+      "scalepack:chapter_118/quest_002"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    }
+  ]
+}

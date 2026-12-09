@@ -1,0 +1,23 @@
+{
+  "title": "Rune smelt",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_149/quest_000"
+  ],
+  "visibility": "hidden",
+  "description": "Nether machine dark water fire machine machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 12
+    }
+  ]
+}

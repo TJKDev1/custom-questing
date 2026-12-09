@@ -1,0 +1,32 @@
+{
+  "title": "Engine machine breed build",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_029"
+  ],
+  "description": "Tower rune iron explore the upgrade. Fire fire end with forest forest with build first animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 4
+    }
+  ]
+}

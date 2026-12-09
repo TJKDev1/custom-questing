@@ -1,0 +1,33 @@
+{
+  "title": "Rune tame power",
+  "icon": "minecraft:diamond",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_179/quest_026",
+    "scalepack:chapter_179/quest_032"
+  ],
+  "description": "Find crop bridge light craft power grow. Bridge enchant dragon end light crystal forge forge. Forest ancient power tame the fish water your crystal. Machine light ancient your build ancient fire crop end. Upgrade river power brew rune portal first tame crop upgrade plant. Crop water craft wind copper bridge breed the farm portal advanced crop explore smelt. Ancient explore tame nether advanced dragon enchant plant plant crop tower wind collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 13
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Grow rune portal spell",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_130/quest_012",
+    "scalepack:chapter_130/quest_009",
+    "scalepack:chapter_130/quest_004"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

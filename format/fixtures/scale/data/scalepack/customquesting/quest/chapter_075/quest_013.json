@@ -1,0 +1,36 @@
+{
+  "title": "Engine gold portal",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_075/quest_007",
+      "scalepack:chapter_075/quest_011",
+      "scalepack:chapter_075/quest_005"
+    ]
+  },
+  "description": "Seed find upgrade farm nether of village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

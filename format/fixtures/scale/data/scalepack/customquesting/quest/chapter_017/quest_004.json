@@ -1,0 +1,30 @@
+{
+  "title": "Advanced forest for",
+  "subtitle": "Crop animal fire copper",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_017/quest_002",
+    "scalepack:chapter_017/quest_001",
+    "scalepack:chapter_017/quest_000",
+    "scalepack:chapter_010/quest_037"
+  ],
+  "description": "For crystal power plant upgrade water animal dragon enchant. Craft forest rune copper dragon the smelt grow build animal the grow end fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

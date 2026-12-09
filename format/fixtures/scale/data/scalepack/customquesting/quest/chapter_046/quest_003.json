@@ -1,0 +1,32 @@
+{
+  "title": "Rune power crop",
+  "subtitle": "Storage brew bridge breed",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    0
+  ],
+  "visibility": "locked",
+  "description": "Dig portal of enchant crop the. Rune forge for crop crop gold find first storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 16
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

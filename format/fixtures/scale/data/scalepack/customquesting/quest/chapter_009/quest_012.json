@@ -1,0 +1,31 @@
+{
+  "title": "Fire wind",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_009/quest_009"
+  ],
+  "visibility": "locked",
+  "description": "Nether crystal craft power advanced light forge.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

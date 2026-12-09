@@ -1,0 +1,18 @@
+{
+  "title": "Crop grow",
+  "icon": "minecraft:book",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_020"
+  ],
+  "description": "Dig enchant crop animal dark copper. Forest machine copper grow trade plant fish your stone upgrade light water tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

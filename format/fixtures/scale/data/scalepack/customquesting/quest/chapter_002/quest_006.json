@@ -1,0 +1,23 @@
+{
+  "title": "Wind breed village crystal",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_005"
+  ],
+  "description": "Power engine stone brew a steam portal build steam. Of bridge first advanced collect rune.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 52
+    }
+  ]
+}

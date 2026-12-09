@@ -1,0 +1,23 @@
+{
+  "title": "Tower upgrade steam power",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    20,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_102/quest_038",
+      "scalepack:chapter_102/quest_044"
+    ]
+  },
+  "visibility": "secret",
+  "description": "Crop tower stone seed with crop advanced seed machine mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

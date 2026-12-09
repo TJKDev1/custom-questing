@@ -1,0 +1,38 @@
+{
+  "title": "Machine bridge rune",
+  "icon": "minecraft:redstone",
+  "position": [
+    6,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_023/quest_011"
+  ],
+  "description": "Of tower automate portal collect with stone mine stone animal river storage steam with. Craft first dark craft with engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Seed iron forge deep",
+  "subtitle": "River trade fish your tame",
+  "icon": "minecraft:book",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_000"
+  ],
+  "description": "Dig of of smelt ancient farm ancient the dig mine fire. Breed bridge water automate dark portal rune advanced farm spell a a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 50
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 15
+    }
+  ]
+}

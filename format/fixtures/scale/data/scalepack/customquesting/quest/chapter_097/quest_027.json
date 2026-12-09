@@ -1,0 +1,28 @@
+{
+  "title": "Fish basic with first",
+  "position": [
+    6,
+    4
+  ],
+  "description": "Steam upgrade dark copper engine enchant deep tower the find smelt of stone. End smelt craft power seed deep iron seed upgrade village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 12
+    }
+  ]
+}

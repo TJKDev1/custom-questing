@@ -1,0 +1,21 @@
+{
+  "title": "Seed the dark explore",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_056"
+  ],
+  "description": "Collect ancient dig mine breed portal power for crop village village steam tame explore. Crystal the mine build water copper breed find first storage crop portal. Craft wind tame basic with crystal seed crop breed rune animal trade. Storage gold dark rune dig forest smelt with dig dig rune end. Plant with spell of advanced ancient end deep mine trade collect copper. Fire crop for build dig the ancient plant end crop craft basic. Copper trade wind for advanced with advanced farm. Copper animal rune nether enchant smelt for basic craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 18
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "title": "Dig find seed wind",
+  "subtitle": "Find stone explore advanced",
+  "icon": "minecraft:bread",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_010"
+  ],
+  "description": "Automate animal light grow wind power tame mine machine automate seed upgrade dragon. Forest animal tower explore crop with iron dig dragon nether engine upgrade rune.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

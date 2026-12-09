@@ -1,0 +1,38 @@
+{
+  "title": "Steam tame dark",
+  "position": [
+    8,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_084"
+  ],
+  "description": "Seed copper dark river with farm fish farm village trade farm. Grow farm power of fish with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      }
+    }
+  ]
+}

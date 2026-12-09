@@ -1,0 +1,29 @@
+{
+  "title": "Steam advanced",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_089/quest_015",
+    "scalepack:chapter_089/quest_013",
+    "scalepack:chapter_089/quest_011"
+  ],
+  "description": "With dragon dark tower brew crop dragon seed storage portal enchant craft power. Village forest first dark iron end nether end storage dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 15
+    }
+  ]
+}

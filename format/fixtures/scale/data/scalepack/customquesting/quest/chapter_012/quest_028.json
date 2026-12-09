@@ -1,0 +1,20 @@
+{
+  "title": "Fish fire",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_012/quest_023",
+      "scalepack:chapter_012/quest_019"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

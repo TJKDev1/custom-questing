@@ -1,0 +1,22 @@
+{
+  "title": "Rune fire",
+  "icon": "minecraft:furnace",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_047/quest_038"
+  ],
+  "description": "Mine automate crop craft crystal nether village a farm tower breed power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 33
+    }
+  ]
+}

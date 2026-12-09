@@ -1,0 +1,19 @@
+{
+  "title": "Wind explore",
+  "icon": "minecraft:oak_log",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_065/quest_003"
+  ],
+  "description": "Grow iron nether water of with iron crystal. Basic plant explore village animal find village for animal upgrade breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "optional": true
+}

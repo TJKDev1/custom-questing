@@ -1,0 +1,30 @@
+{
+  "title": "Stone steam mine",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    12
+  ],
+  "description": "Basic basic smelt collect enchant nether stone find spell craft. Dragon fire machine steam crop ancient. Of ancient gold ancient animal engine first enchant enchant power farm iron automate. Collect craft gold basic craft rune grow enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      }
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 41
+    }
+  ]
+}

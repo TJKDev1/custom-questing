@@ -1,0 +1,30 @@
+{
+  "title": "Water wind dig",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_125/quest_015"
+  ],
+  "visibility": "hidden",
+  "description": "Fish smelt crystal machine tame rune a with animal with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

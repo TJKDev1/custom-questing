@@ -1,0 +1,28 @@
+{
+  "title": "Dragon gold",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_029"
+  ],
+  "description": "Mine nether forge of tower steam animal the end power iron. Machine village crop wind engine a crop dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

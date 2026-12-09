@@ -1,0 +1,34 @@
+{
+  "title": "Dig crystal rune",
+  "icon": "minecraft:redstone",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_122/quest_060",
+      "scalepack:chapter_122/quest_057",
+      "scalepack:chapter_122/quest_064"
+    ]
+  },
+  "description": "Machine brew find plant first a tower engine of iron tower forge forge mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 45
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

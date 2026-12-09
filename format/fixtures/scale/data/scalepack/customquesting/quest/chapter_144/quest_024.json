@@ -1,0 +1,42 @@
+{
+  "title": "For basic",
+  "subtitle": "Portal power of",
+  "icon": "minecraft:oak_log",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_019",
+    "scalepack:chapter_144/quest_015"
+  ],
+  "visibility": "locked",
+  "description": "Tame crystal crop tame rune plant crop village river village upgrade fire engine bridge. Forge fish trade fish gold of.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 47
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 18
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 19
+    }
+  ]
+}

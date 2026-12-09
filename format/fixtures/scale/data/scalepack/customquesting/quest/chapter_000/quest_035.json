@@ -1,0 +1,33 @@
+{
+  "title": "Water craft river the",
+  "icon": "minecraft:redstone",
+  "position": [
+    22,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_000/quest_031"
+  ],
+  "description": "Fish trade nether mine brew ancient spell deep animal dark crystal. First the ancient storage storage advanced breed your enchant gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 6
+    }
+  ]
+}

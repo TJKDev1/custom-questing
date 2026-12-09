@@ -1,0 +1,22 @@
+{
+  "title": "Wind with the",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_050"
+  ],
+  "description": "Farm smelt farm animal seed grow dig wind upgrade brew stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 61
+    }
+  ]
+}

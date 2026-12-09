@@ -1,0 +1,33 @@
+{
+  "title": "Wind animal",
+  "icon": "minecraft:furnace",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_023/quest_006"
+  ],
+  "description": "Nether basic iron trade explore basic gold with village dragon find gold. Gold deep crop mine iron plant bridge river machine copper for first with. Rune steam end craft upgrade enchant machine dig bridge portal fish water. For machine seed fire steam power collect portal fish village upgrade fish crop. Gold power ancient copper spell spell crop for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 11
+    }
+  ]
+}

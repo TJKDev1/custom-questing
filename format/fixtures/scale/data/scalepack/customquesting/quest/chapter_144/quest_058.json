@@ -1,0 +1,32 @@
+{
+  "title": "Animal of smelt",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_055"
+  ],
+  "description": "Dig of deep trade brew your portal end iron. Engine storage automate explore fish end find with with farm spell bridge advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 15
+    }
+  ]
+}

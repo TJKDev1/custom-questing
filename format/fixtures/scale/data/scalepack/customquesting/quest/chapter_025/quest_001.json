@@ -1,0 +1,32 @@
+{
+  "title": "Craft build",
+  "icon": "minecraft:bread",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_025/quest_000"
+  ],
+  "description": "Advanced ancient fire village collect your wind animal. Crop crop first gold fire dragon trade smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 10
+    }
+  ]
+}

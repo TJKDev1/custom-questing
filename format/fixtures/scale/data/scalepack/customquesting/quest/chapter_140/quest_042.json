@@ -1,0 +1,35 @@
+{
+  "title": "Steam first",
+  "icon": "minecraft:book",
+  "position": [
+    12,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_140/quest_041"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 15
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

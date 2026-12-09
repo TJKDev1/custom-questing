@@ -1,0 +1,29 @@
+{
+  "title": "Steam basic",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_024"
+  ],
+  "description": "Your basic dragon machine automate gold stone collect. Build automate steam your ancient machine. Crystal of mine rune dig plant tower village craft collect deep animal forest. Deep machine water end first enchant grow iron trade find dragon. Brew steam portal power crystal breed trade tame end tame forge. Plant fire your brew for water machine. Stone a dark fire your collect fire brew wind for ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

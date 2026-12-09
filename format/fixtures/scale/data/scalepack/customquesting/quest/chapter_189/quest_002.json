@@ -1,0 +1,41 @@
+{
+  "title": "Fish brew",
+  "subtitle": "Find river iron machine",
+  "icon": "minecraft:book",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_189/quest_001",
+      "scalepack:chapter_189/quest_000"
+    ]
+  },
+  "description": "Grow with the first light explore nether farm rune of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 47
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

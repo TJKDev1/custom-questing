@@ -1,0 +1,22 @@
+{
+  "title": "Water steam wind stone",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_039"
+  ],
+  "description": "Power the village breed upgrade iron. Build machine copper portal animal forest first nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 23
+    }
+  ]
+}

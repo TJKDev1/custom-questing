@@ -1,0 +1,18 @@
+{
+  "title": "Advanced gold",
+  "icon": "minecraft:oak_log",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_157/quest_007"
+  ],
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

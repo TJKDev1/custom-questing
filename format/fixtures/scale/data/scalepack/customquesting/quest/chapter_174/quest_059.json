@@ -1,0 +1,23 @@
+{
+  "title": "Deep rune",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_052",
+    "scalepack:chapter_174/quest_054"
+  ],
+  "description": "Crop portal your brew farm dark seed rune upgrade plant forest fire gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 5
+    }
+  ]
+}

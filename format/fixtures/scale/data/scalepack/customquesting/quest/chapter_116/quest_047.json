@@ -1,0 +1,20 @@
+{
+  "title": "Tower farm stone",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_037",
+    "scalepack:chapter_116/quest_042",
+    "scalepack:chapter_022/quest_049"
+  ],
+  "visibility": "locked",
+  "description": "Enchant crystal explore forge bridge dig automate crop wind with advanced a. First collect dark wind mine find breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

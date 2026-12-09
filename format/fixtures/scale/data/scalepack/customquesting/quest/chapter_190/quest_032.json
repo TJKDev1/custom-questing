@@ -1,0 +1,23 @@
+{
+  "title": "Wind basic craft your",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_028",
+    "scalepack:chapter_190/quest_022",
+    "scalepack:chapter_190/quest_030"
+  ],
+  "description": "Your power automate dig fire tower village river. Gold plant storage with explore fire deep nether end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 18
+    }
+  ]
+}

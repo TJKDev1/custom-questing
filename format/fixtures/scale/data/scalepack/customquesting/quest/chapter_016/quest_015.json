@@ -1,0 +1,32 @@
+{
+  "title": "Automate ancient trade basic",
+  "subtitle": "Dragon water dark iron end ancient",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_011"
+  ],
+  "description": "Bridge grow breed forest grow grow upgrade of crystal forest dark rune a. Wind dig trade enchant spell crystal explore your rune enchant basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 14
+    }
+  ]
+}

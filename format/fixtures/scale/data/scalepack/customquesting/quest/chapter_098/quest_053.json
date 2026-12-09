@@ -1,0 +1,35 @@
+{
+  "title": "Farm portal crop",
+  "subtitle": "Forest dig enchant forge",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_049"
+  ],
+  "description": "Storage crop light brew basic automate the upgrade build light bridge farm plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 320
+    }
+  ]
+}

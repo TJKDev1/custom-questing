@@ -1,0 +1,27 @@
+{
+  "title": "Gold for",
+  "subtitle": "Village animal copper river",
+  "icon": "minecraft:redstone",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_013",
+    "scalepack:chapter_152/quest_016",
+    "scalepack:chapter_152/quest_017"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

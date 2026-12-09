@@ -1,0 +1,30 @@
+{
+  "title": "Grow automate of",
+  "icon": "minecraft:bread",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_032/quest_037"
+  ],
+  "description": "Crystal animal breed forest your fish seed farm nether your basic engine crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ],
+  "optional": true
+}

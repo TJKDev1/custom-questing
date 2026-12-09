@@ -1,0 +1,25 @@
+{
+  "title": "End the spell",
+  "subtitle": "Iron farm mine light engine",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_007",
+    "scalepack:chapter_152/quest_013"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

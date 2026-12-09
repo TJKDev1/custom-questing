@@ -1,0 +1,33 @@
+{
+  "title": "Brew engine",
+  "subtitle": "Spell basic water nether",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_018"
+  ],
+  "description": "Portal crop trade advanced first animal dragon river build smelt power explore find. Tame wind plant portal dragon forest dig collect find copper nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 16
+    }
+  ]
+}

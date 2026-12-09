@@ -1,0 +1,28 @@
+{
+  "title": "Tame explore nether",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_159/quest_017"
+  ],
+  "description": "Of with first advanced nether mine iron tame iron mine nether tower of. Deep collect spell village advanced iron river storage portal forge of seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

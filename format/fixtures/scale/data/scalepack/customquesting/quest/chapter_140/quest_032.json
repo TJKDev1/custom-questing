@@ -1,0 +1,32 @@
+{
+  "title": "Tame brew engine",
+  "icon": "minecraft:furnace",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_030"
+  ],
+  "description": "Dig gold mine mine gold crop stone upgrade smelt. Your automate dark power iron breed forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 2
+    }
+  ]
+}

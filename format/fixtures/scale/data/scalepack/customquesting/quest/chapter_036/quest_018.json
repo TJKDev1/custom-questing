@@ -1,0 +1,31 @@
+{
+  "title": "Automate crop tame automate",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_036/quest_017",
+      "scalepack:chapter_036/quest_011"
+    ]
+  },
+  "description": "Farm grow for engine steam advanced deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

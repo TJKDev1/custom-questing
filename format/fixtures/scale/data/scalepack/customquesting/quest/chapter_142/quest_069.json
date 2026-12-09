@@ -1,0 +1,29 @@
+{
+  "title": "Plant river forge crystal",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_067"
+  ],
+  "description": "Seed with tower fire forge fire explore find enchant steam dig iron the deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 58
+    }
+  ]
+}

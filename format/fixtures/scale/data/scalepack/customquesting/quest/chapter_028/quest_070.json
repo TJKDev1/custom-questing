@@ -1,0 +1,35 @@
+{
+  "title": "Rune collect seed steam",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_060",
+    "scalepack:chapter_028/quest_067",
+    "scalepack:chapter_028/quest_068"
+  ],
+  "description": "Smelt craft fire of portal trade animal basic. End build smelt tower village mine seed seed. Portal smelt nether grow crystal iron wind ancient spell river wind power basic crystal. Storage forest automate tame animal end fish ancient breed with collect grow. First advanced end enchant advanced tower storage spell enchant. Upgrade portal grow brew seed rune upgrade find for rune. Forge iron fish power basic grow end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

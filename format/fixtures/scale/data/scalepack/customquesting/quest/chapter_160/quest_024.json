@@ -1,0 +1,33 @@
+{
+  "title": "Collect river",
+  "subtitle": "For crystal mine portal first",
+  "icon": "minecraft:glass",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_020"
+  ],
+  "description": "Of fire nether tame animal find copper brew end with gold fish your. Basic automate ancient machine tame storage power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 15
+    }
+  ]
+}

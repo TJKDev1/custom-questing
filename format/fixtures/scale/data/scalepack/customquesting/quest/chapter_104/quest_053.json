@@ -1,0 +1,32 @@
+{
+  "title": "Grow forest build with",
+  "icon": "minecraft:glass",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_047"
+  ],
+  "description": "Iron a wind collect brew find. Grow farm dragon mine of bridge ancient portal river storage storage copper storage basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Grow explore build animal",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_019/quest_026"
+  ],
+  "visibility": "hidden",
+  "description": "Explore wind gold stone river automate end wind collect grow for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

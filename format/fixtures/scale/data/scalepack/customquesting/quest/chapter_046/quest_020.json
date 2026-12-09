@@ -1,0 +1,37 @@
+{
+  "title": "Brew find tame basic",
+  "subtitle": "For your deep",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_017"
+  ],
+  "description": "Dig storage wind basic river upgrade grow. Machine animal the fire explore steam collect dig storage crop with advanced ancient grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

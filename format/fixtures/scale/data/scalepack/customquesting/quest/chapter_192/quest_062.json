@@ -1,0 +1,29 @@
+{
+  "title": "Plant with",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_059"
+  ],
+  "description": "End wind upgrade trade of explore stone. Seed fire bridge village animal iron trade upgrade explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

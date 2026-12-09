@@ -1,0 +1,28 @@
+{
+  "title": "Animal trade deep village",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_108/quest_002"
+  ],
+  "description": "The steam mine wind seed automate. Trade crystal build tower fire fire brew ancient copper enchant iron ancient. Farm dark first storage crop craft steam end nether fire breed crop smelt. Machine crop trade bridge seed light dig tower collect basic gold. Breed nether gold seed tame river. Engine deep ancient a village find with. Bridge brew grow engine farm dig. Advanced dig seed copper explore find crystal ancient mine explore river power automate basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

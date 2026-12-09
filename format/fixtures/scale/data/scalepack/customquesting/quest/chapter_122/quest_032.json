@@ -1,0 +1,31 @@
+{
+  "title": "Machine bridge smelt steam",
+  "icon": "minecraft:obsidian",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_030",
+    "scalepack:chapter_122/quest_028",
+    "scalepack:chapter_122/quest_031"
+  ],
+  "description": "Wind portal iron dragon with the deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

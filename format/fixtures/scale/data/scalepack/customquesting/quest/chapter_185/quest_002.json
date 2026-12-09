@@ -1,0 +1,30 @@
+{
+  "title": "Water mine",
+  "icon": "minecraft:oak_log",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_185/quest_000"
+  ],
+  "description": "Forest dig nether of power light village plant rune build grow. Stone trade iron dragon dig brew water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 120
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "title": "Tame trade automate nether",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_001/quest_009"
+  ],
+  "description": "Storage rune copper find brew nether rune dragon farm. Seed explore your storage wind light portal spell village dark. Brew forest build trade rune build craft crystal forest forge advanced village first spell. Rune river smelt portal fish village first forest forge. The brew seed water portal bridge brew grow smelt crystal engine. End spell water enchant stone iron brew with grow mine. Brew nether village crop dig brew gold crop dragon dig the light dark iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      }
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 15
+    }
+  ]
+}

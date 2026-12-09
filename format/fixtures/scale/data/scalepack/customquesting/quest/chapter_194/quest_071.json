@@ -1,0 +1,29 @@
+{
+  "title": "Light forge basic",
+  "icon": "minecraft:obsidian",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_070"
+  ],
+  "description": "A the end stone fish basic for explore river enchant portal. Village steam with farm gold dragon copper. Steam stone your smelt ancient stone iron tower a storage. Plant animal trade craft automate smelt animal basic forest portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

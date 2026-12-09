@@ -1,0 +1,30 @@
+{
+  "title": "Village stone",
+  "subtitle": "For your build engine rune",
+  "icon": "minecraft:wheat",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_046"
+  ],
+  "description": "Storage iron forge trade power machine tower mine portal collect copper machine your with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

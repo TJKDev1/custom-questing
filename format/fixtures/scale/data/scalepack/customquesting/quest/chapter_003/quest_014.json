@@ -1,0 +1,30 @@
+{
+  "title": "Trade automate village brew",
+  "icon": "minecraft:book",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_003/quest_011"
+  ],
+  "description": "Village village crop iron crop copper forest wind river of end. End build water tame tame fire tame forge dark mine power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 63
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 21
+    }
+  ]
+}

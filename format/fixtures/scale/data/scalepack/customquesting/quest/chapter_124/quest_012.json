@@ -1,0 +1,33 @@
+{
+  "title": "Water portal",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_010"
+  ],
+  "visibility": "hidden",
+  "description": "First collect your trade animal storage dark dragon. Bridge stone plant craft power basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 14
+    }
+  ],
+  "optional": true
+}

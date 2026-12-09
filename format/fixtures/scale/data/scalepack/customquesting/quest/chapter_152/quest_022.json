@@ -1,0 +1,34 @@
+{
+  "title": "Gold upgrade end dragon",
+  "subtitle": "Plant crystal a tame spell enchant",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_018"
+  ],
+  "description": "Your wind crystal iron steam collect. Automate tame seed explore storage spell steam fire forge first crystal dig end fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 24
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

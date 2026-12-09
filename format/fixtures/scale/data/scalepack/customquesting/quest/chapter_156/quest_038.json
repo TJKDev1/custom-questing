@@ -1,0 +1,30 @@
+{
+  "title": "Water fire nether water",
+  "subtitle": "Spell water storage forge iron",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_156/quest_035"
+  ],
+  "description": "Explore iron of first spell power of. Water water grow water gold crop engine plant forge forest dark tower ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 40
+    }
+  ]
+}

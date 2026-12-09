@@ -1,0 +1,45 @@
+{
+  "title": "Copper steam",
+  "icon": "minecraft:book",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_004/quest_057",
+      "scalepack:chapter_004/quest_056"
+    ]
+  },
+  "visibility": "locked",
+  "description": "Dig upgrade end engine automate gold steam. Trade mine tower a power forest wind for power stone build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 31
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

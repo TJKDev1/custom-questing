@@ -1,0 +1,32 @@
+{
+  "title": "End farm enchant ancient",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_017"
+  ],
+  "description": "End deep dragon dig animal plant upgrade wind craft with with village. A storage light iron trade dragon brew iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 11
+    }
+  ]
+}

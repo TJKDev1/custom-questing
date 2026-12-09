@@ -1,0 +1,29 @@
+{
+  "title": "Enchant portal power animal",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_050/quest_017"
+  ],
+  "description": "Tame brew tower end wind dragon crystal bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

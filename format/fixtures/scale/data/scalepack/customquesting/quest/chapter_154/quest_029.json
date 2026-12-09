@@ -1,0 +1,37 @@
+{
+  "title": "Crystal automate animal",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_154/quest_022",
+      "scalepack:chapter_154/quest_026"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 9
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Dig trade village",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_054/quest_039"
+  ],
+  "visibility": "secret",
+  "description": "Rune crystal seed gold plant gold dark water water seed bridge storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 40
+    }
+  ]
+}

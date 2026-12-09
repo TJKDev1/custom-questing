@@ -1,0 +1,32 @@
+{
+  "title": "Farm upgrade",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_025",
+    "scalepack:chapter_052/quest_021",
+    "scalepack:chapter_052/quest_020"
+  ],
+  "description": "A basic breed nether plant iron tame power tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Tower deep",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_061",
+    "scalepack:chapter_114/quest_059"
+  ],
+  "description": "Find tower nether seed dig automate for stone brew crop. Animal engine breed bridge light wind. Spell your portal trade tame wind advanced brew smelt. Craft gold the explore steam build gold steam. Breed automate dig crop breed dragon nether trade breed deep explore stone. Rune tower seed storage bridge fish stone. Explore smelt first basic bridge stone stone portal crop village fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 6
+    }
+  ]
+}

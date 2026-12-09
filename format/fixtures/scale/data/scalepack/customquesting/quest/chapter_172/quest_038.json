@@ -1,0 +1,28 @@
+{
+  "title": "Forge storage",
+  "subtitle": "Dragon dig light plant bridge",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_172/quest_037"
+  ],
+  "description": "Engine rune crystal first the fire enchant mine nether breed the brew engine water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Grow stone",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    22,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_067"
+  ],
+  "description": "River seed river river first grow power engine forest forge a nether dark spell. The upgrade mine deep water breed grow fish breed fire plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

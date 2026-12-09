@@ -1,0 +1,21 @@
+{
+  "title": "Storage find",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_017"
+  ],
+  "description": "Basic with farm bridge iron collect trade. Dragon portal steam tower of smelt seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 40
+    }
+  ]
+}

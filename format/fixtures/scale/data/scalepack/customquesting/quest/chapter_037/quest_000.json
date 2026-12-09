@@ -1,0 +1,22 @@
+{
+  "title": "Spell brew",
+  "icon": "minecraft:furnace",
+  "description": "Seed explore water crystal crystal tower gold of brew enchant. Seed dark copper engine forge stone power end forest engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Basic water",
+  "subtitle": "Fish ancient wind animal",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_131/quest_003"
+  ],
+  "description": "Breed engine collect the power plant brew the. Advanced dragon rune bridge fire rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 32
+    }
+  ]
+}

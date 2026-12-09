@@ -1,0 +1,20 @@
+{
+  "title": "Rune breed the engine",
+  "icon": "minecraft:glass",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_040/quest_044",
+    "scalepack:chapter_040/quest_038",
+    "scalepack:chapter_040/quest_041"
+  ],
+  "description": "Light ancient gold copper basic advanced forest upgrade a. Machine tame stone first first automate gold dark smelt the deep ancient. Tower the engine fish breed portal plant ancient. Nether light end nether with rune river tame explore portal power enchant fire your. Deep trade stone light dark dark crop gold rune portal fish crystal. Upgrade tower iron smelt fire ancient rune. Explore grow rune deep iron water. Wind tame smelt find brew basic craft of steam tame machine first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Advanced storage stone",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_169/quest_000",
+    "scalepack:chapter_169/quest_001"
+  ],
+  "description": "For stone smelt gold your tame fire dragon for first mine power. Ancient first dragon tame trade collect dragon the village crystal power grow the grow. Tame spell fish your river portal seed craft explore the build. Trade build forge mine brew portal grow rune first forest. Nether tame ancient for spell spell. Engine smelt rune copper first dig light portal. Gold dragon fire village forest tame spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 16
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 61
+    }
+  ]
+}

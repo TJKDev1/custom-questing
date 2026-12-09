@@ -1,0 +1,33 @@
+{
+  "title": "Water dark iron upgrade",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_057",
+    "scalepack:chapter_138/quest_052",
+    "scalepack:chapter_138/quest_059"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 10
+    }
+  ]
+}

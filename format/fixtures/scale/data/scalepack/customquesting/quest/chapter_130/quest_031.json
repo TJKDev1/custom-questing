@@ -1,0 +1,25 @@
+{
+  "title": "End a breed",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_130/quest_029",
+    "scalepack:chapter_130/quest_024"
+  ],
+  "description": "Fish water water craft plant trade iron rune bridge crystal build a crop water. Deep animal trade explore light light craft rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

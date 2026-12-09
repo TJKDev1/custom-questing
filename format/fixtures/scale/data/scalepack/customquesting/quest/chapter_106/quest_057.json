@@ -1,0 +1,31 @@
+{
+  "title": "Smelt a",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_054"
+  ],
+  "visibility": "locked",
+  "description": "Deep crop fire water dark animal village mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

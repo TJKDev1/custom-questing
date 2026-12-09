@@ -1,0 +1,29 @@
+{
+  "title": "Ancient forge the",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_057/quest_011"
+  ],
+  "description": "Collect stone nether copper a end forest mine river tower. Power dig advanced wind dark a automate seed machine a seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 19
+    }
+  ]
+}

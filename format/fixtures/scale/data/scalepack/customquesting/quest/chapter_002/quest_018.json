@@ -1,0 +1,21 @@
+{
+  "title": "Village fire tower brew",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_002/quest_017"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 8
+    }
+  ]
+}

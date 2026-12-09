@@ -1,0 +1,23 @@
+{
+  "title": "Build first dig",
+  "icon": "minecraft:furnace",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_046"
+  ],
+  "visibility": "locked",
+  "description": "Tame light iron dragon spell river forest. Brew light of stone wind water ancient the rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

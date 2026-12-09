@@ -1,0 +1,35 @@
+{
+  "title": "Mine power build mine",
+  "subtitle": "Crystal dragon forge bridge village",
+  "icon": "minecraft:furnace",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_058"
+  ],
+  "description": "Portal farm tower a seed spell explore tower explore storage stone trade gold storage. Of forge river dig bridge power steam forest stone dragon crystal automate tame with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 270
+    }
+  ]
+}

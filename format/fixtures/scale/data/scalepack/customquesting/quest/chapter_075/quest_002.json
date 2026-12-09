@@ -1,0 +1,26 @@
+{
+  "title": "Wind basic",
+  "subtitle": "Mine ancient craft",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_075/quest_000"
+  ],
+  "description": "Animal ancient wind trade fish water gold. Fire fire nether grow basic bridge a end trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

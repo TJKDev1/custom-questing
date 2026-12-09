@@ -1,0 +1,36 @@
+{
+  "title": "Grow crop",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_122/quest_056",
+      "scalepack:chapter_122/quest_054"
+    ]
+  },
+  "visibility": "locked",
+  "description": "End fish with build fire fire brew smelt with. Village upgrade with dragon light smelt portal fire tower first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 5
+    }
+  ]
+}

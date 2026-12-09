@@ -1,0 +1,28 @@
+{
+  "title": "Fish rune copper the",
+  "subtitle": "Automate tame brew wind tower collect",
+  "dependencies": [
+    "scalepack:chapter_035/quest_025"
+  ],
+  "description": "With dark iron collect forge power ancient enchant machine portal storage a. Dark stone breed of nether engine animal gold upgrade. Fire iron dig find portal iron. Power machine advanced with fish first light. Power find storage tame light dragon of brew rune tower stone ancient smelt. Ancient water automate upgrade forge seed. Water dig spell deep mine water nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 12
+    }
+  ]
+}

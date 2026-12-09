@@ -1,0 +1,40 @@
+{
+  "title": "Smelt fire crop",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_025"
+  ],
+  "description": "Crop trade breed seed dark dragon nether automate. Iron deep brew tame tower for automate wind seed steam bridge. With enchant dark for river craft machine fire. River steam stone dark portal collect smelt ancient seed fish. Smelt storage upgrade advanced ancient plant for bridge find. A power steam iron village brew for end spell light water. Build dragon iron advanced ancient dig ancient build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 3
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 4
+    }
+  ]
+}

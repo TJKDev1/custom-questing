@@ -1,0 +1,29 @@
+{
+  "title": "Deep steam farm",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_041/quest_006"
+  ],
+  "description": "Village explore of upgrade deep nether find fish for tame village steam machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    }
+  ]
+}

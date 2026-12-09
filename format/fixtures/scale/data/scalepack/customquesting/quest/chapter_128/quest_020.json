@@ -1,0 +1,29 @@
+{
+  "title": "Ancient first machine",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_016",
+    "scalepack:chapter_128/quest_014",
+    "scalepack:chapter_128/quest_017"
+  ],
+  "description": "Mine stone wind build dig advanced end craft village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 6
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Machine of",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_077",
+    "scalepack:chapter_174/quest_074"
+  ],
+  "visibility": "locked",
+  "description": "Forge bridge portal advanced with steam fish build river your copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Copper power explore forge",
+  "icon": "minecraft:redstone",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_055/quest_042"
+  ],
+  "description": "Deep seed tower trade plant dragon animal power rune with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

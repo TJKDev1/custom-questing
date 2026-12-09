@@ -1,0 +1,26 @@
+{
+  "title": "Your deep river for",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_173/quest_031",
+    "scalepack:chapter_173/quest_034"
+  ],
+  "description": "Tower crystal nether engine seed deep storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Forge gold enchant light",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    0
+  ],
+  "description": "Fish deep of trade spell automate power storage collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

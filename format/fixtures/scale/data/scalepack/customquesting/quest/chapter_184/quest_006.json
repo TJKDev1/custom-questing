@@ -1,0 +1,26 @@
+{
+  "title": "Build storage",
+  "icon": "minecraft:bread",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_000",
+    "scalepack:chapter_184/quest_001"
+  ],
+  "description": "Engine brew trade mine enchant crop fire ancient grow crystal craft farm advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

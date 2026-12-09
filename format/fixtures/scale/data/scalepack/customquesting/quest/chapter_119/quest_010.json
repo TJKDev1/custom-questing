@@ -1,0 +1,31 @@
+{
+  "title": "Farm end engine",
+  "subtitle": "Storage with mine fire storage bridge",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    20,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_119/quest_007"
+  ],
+  "description": "Light dig forest smelt advanced ancient first the brew find. Trade engine stone trade find dragon first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

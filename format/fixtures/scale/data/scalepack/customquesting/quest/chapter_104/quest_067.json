@@ -1,0 +1,39 @@
+{
+  "title": "Brew explore trade",
+  "subtitle": "Iron a river",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_064",
+    "scalepack:chapter_014/quest_060"
+  ],
+  "visibility": "hidden",
+  "description": "Grow build steam smelt light crystal ancient. The tower power nether dig seed animal craft first tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 25
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

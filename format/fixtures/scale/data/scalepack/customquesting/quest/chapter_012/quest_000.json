@@ -1,0 +1,28 @@
+{
+  "title": "Brew stone",
+  "dependencies": [
+    "scalepack:chapter_011/quest_027"
+  ],
+  "description": "Animal gold for iron your find explore tower machine a rune nether power of. Copper water your find light fish tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 33
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

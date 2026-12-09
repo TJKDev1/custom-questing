@@ -1,0 +1,36 @@
+{
+  "title": "Tame craft",
+  "icon": "minecraft:oak_log",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_139/quest_005",
+      "scalepack:chapter_139/quest_008"
+    ]
+  },
+  "visibility": "locked",
+  "description": "Stone water bridge tame enchant forge plant breed spell crystal fire forge brew animal. Brew the fish basic power stone a fire bridge basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 5
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Steam crystal wind explore",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_008",
+    "scalepack:chapter_126/quest_009"
+  ],
+  "description": "Grow fire plant enchant seed mine crystal engine ancient spell nether iron advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 9
+    }
+  ]
+}

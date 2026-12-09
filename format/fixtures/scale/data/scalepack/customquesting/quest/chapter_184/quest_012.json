@@ -1,0 +1,28 @@
+{
+  "title": "Nether ancient basic light",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_006"
+  ],
+  "description": "Tower the wind advanced stone water gold advanced. Bridge portal tower dig find portal dig water. Seed river crop grow crystal automate machine tower. Iron dark copper water craft ancient village engine engine rune upgrade nether. Crop brew collect craft explore spell mine plant storage nether. Water the bridge advanced breed the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 11
+    }
+  ]
+}

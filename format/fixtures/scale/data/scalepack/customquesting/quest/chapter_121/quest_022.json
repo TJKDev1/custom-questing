@@ -1,0 +1,32 @@
+{
+  "title": "Forest rune",
+  "icon": "minecraft:book",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_121/quest_017"
+  ],
+  "description": "Machine portal storage animal storage build with find machine. Bridge basic nether farm automate machine dig ancient a crystal light wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 16
+    }
+  ]
+}

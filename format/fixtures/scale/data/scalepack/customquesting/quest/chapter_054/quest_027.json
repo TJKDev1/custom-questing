@@ -1,0 +1,43 @@
+{
+  "title": "Copper plant",
+  "subtitle": "Storage mine collect plant fish tower",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_054/quest_023"
+  ],
+  "visibility": "hidden",
+  "description": "Crop dragon advanced mine ancient river upgrade advanced automate power crystal engine. Of deep iron smelt automate craft brew breed brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 34
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

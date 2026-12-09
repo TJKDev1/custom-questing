@@ -1,0 +1,25 @@
+{
+  "title": "Advanced a power upgrade",
+  "icon": "minecraft:wheat",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_095/quest_018"
+  ],
+  "description": "Forge basic brew nether deep wind smelt of seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

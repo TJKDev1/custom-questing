@@ -1,0 +1,33 @@
+{
+  "title": "Machine mine storage",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_058/quest_054",
+    "scalepack:chapter_058/quest_051",
+    "scalepack:chapter_058/quest_053"
+  ],
+  "description": "Tame copper build crystal copper breed dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 15
+    }
+  ]
+}

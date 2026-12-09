@@ -1,0 +1,22 @@
+{
+  "title": "Portal upgrade a portal",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    18,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_053/quest_027"
+  ],
+  "description": "End animal fire animal first animal enchant advanced fish fish upgrade. Stone light crystal storage basic storage steam copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 61
+    }
+  ]
+}

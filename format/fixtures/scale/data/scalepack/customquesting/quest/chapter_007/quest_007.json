@@ -1,0 +1,18 @@
+{
+  "title": "Engine collect crop",
+  "icon": "minecraft:furnace",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_007/quest_003"
+  ],
+  "visibility": "hidden",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

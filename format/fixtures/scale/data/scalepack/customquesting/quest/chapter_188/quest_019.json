@@ -1,0 +1,31 @@
+{
+  "title": "Crystal deep",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    14,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_188/quest_017"
+  ],
+  "visibility": "secret",
+  "description": "Farm basic automate crystal iron water dig of storage storage. The explore engine steam wind village plant.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 11
+    }
+  ]
+}

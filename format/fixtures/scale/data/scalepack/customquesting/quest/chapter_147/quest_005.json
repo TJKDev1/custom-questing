@@ -1,0 +1,36 @@
+{
+  "title": "Farm light for stone",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_147/quest_004"
+  ],
+  "description": "River rune iron breed gold dig your first craft automate. Crop engine end of seed storage forest. Trade nether find nether explore nether with dark bridge rune breed dig village. Seed for seed rune grow collect rune water the stone nether. Forest farm water for stone crystal advanced nether smelt seed stone automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 57
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

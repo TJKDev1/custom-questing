@@ -1,0 +1,30 @@
+{
+  "title": "Explore storage a",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_049"
+  ],
+  "visibility": "locked",
+  "description": "Rune seed of rune farm your light dig forge village for iron your. Enchant fire advanced trade tower advanced tame tame dark craft tame. Copper engine collect your farm iron rune seed. End gold breed basic spell basic ancient smelt upgrade advanced spell. Breed end crop tower craft power explore. Forge collect upgrade mine brew storage village seed portal dragon crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

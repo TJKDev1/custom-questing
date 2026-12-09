@@ -1,0 +1,32 @@
+{
+  "title": "End steam seed a",
+  "position": [
+    2,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_157/quest_031"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 9
+    }
+  ]
+}

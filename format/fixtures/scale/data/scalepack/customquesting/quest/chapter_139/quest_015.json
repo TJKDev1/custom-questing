@@ -1,0 +1,35 @@
+{
+  "title": "Bridge seed for village",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_139/quest_013",
+    "scalepack:chapter_080/quest_038"
+  ],
+  "description": "Iron fish rune build stone light of animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 12
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

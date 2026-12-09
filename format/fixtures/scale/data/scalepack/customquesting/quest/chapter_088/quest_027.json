@@ -1,0 +1,32 @@
+{
+  "title": "Light end",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_023"
+  ],
+  "description": "Crystal tower smelt light explore fish. Trade power advanced bridge deep the gold dark farm ancient village. Gold animal wind advanced bridge water upgrade with river machine. Machine rune dig light advanced ancient end light forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 10
+    }
+  ]
+}

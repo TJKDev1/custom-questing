@@ -1,0 +1,29 @@
+{
+  "title": "Storage storage ancient grow",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    0,
+    2
+  ],
+  "description": "Plant forge steam trade your your fish bridge animal copper animal seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 13
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Deep animal",
+  "icon": "minecraft:bread",
+  "position": [
+    8,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_138/quest_050"
+  ],
+  "description": "Enchant breed stone build animal advanced build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 26
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 16
+    }
+  ]
+}

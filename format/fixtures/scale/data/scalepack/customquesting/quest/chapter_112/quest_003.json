@@ -1,0 +1,26 @@
+{
+  "title": "First steam village tame",
+  "subtitle": "Stone gold copper light tame",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_000"
+  ],
+  "description": "Deep tower forge water bridge engine farm plant first advanced machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

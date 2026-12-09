@@ -1,0 +1,21 @@
+{
+  "title": "Dark iron smelt",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_052/quest_002"
+  ],
+  "description": "First grow crystal machine deep automate. River light collect rune wind copper steam rune power iron village dragon trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 50
+    }
+  ]
+}

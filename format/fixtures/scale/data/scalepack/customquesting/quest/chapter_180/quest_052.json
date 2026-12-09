@@ -1,0 +1,26 @@
+{
+  "title": "Gold stone dark",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_050"
+  ],
+  "description": "Upgrade copper tower dig mine basic end with explore rune. Dragon brew wind mine fish forest storage upgrade grow explore forge bridge crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 52
+    }
+  ]
+}

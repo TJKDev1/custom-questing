@@ -1,0 +1,38 @@
+{
+  "title": "Basic collect wind fish",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_046"
+  ],
+  "visibility": "locked",
+  "description": "End enchant spell find basic breed dragon forest end explore. Plant portal copper explore spell rune build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 12
+    }
+  ]
+}

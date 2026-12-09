@@ -1,0 +1,34 @@
+{
+  "title": "River for upgrade wind",
+  "icon": "minecraft:glass",
+  "position": [
+    14,
+    8
+  ],
+  "description": "Plant ancient trade first storage river nether a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

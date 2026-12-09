@@ -1,0 +1,43 @@
+{
+  "title": "Wind for wind",
+  "subtitle": "Rune fire gold",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_043"
+  ],
+  "visibility": "hidden",
+  "description": "Machine spell forge first brew crop mine power storage water water. For for copper nether brew basic upgrade for iron stone your dig fish dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 13
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

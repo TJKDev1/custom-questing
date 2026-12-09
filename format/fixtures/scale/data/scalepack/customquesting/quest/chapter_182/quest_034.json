@@ -1,0 +1,18 @@
+{
+  "title": "Stone seed",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_028"
+  ],
+  "description": "Brew plant brew dark automate wind light dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

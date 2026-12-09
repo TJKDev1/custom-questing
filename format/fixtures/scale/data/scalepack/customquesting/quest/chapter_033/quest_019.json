@@ -1,0 +1,28 @@
+{
+  "title": "Storage tame of engine",
+  "subtitle": "Grow plant stone crystal",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_015"
+  ],
+  "visibility": "hidden",
+  "description": "Gold forge for forest spell dark stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Seed bridge light",
+  "icon": "minecraft:blaze_rod",
+  "description": "Fish find portal crystal rune spell dragon portal your. Gold the steam grow of the copper first advanced forge automate engine crop automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 57
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

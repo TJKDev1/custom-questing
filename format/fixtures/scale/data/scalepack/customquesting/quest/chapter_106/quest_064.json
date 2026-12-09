@@ -1,0 +1,28 @@
+{
+  "title": "Light power crystal",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_061"
+  ],
+  "description": "Copper the bridge copper with end the for the steam storage machine. Gold ancient nether portal upgrade portal machine bridge spell end upgrade rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

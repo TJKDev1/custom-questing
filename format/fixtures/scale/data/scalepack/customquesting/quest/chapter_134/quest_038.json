@@ -1,0 +1,21 @@
+{
+  "title": "Collect brew",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_032"
+  ],
+  "description": "Forest dark dragon build end river seed end crystal of deep find. Light of gold with explore water ancient for with water build end deep. Steam farm first forge dig engine. Basic smelt power steam enchant animal forge village steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 29
+    }
+  ]
+}

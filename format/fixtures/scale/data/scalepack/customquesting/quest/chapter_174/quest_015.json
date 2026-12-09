@@ -1,0 +1,37 @@
+{
+  "title": "Brew bridge",
+  "subtitle": "Dragon dragon trade basic advanced",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_011"
+  ],
+  "description": "Craft wind iron a basic deep light gold gold steam breed. Breed your advanced with build river explore village dragon fish a fish dark find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 16
+    }
+  ]
+}

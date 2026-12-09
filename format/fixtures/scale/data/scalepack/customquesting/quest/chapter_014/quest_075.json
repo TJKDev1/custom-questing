@@ -1,0 +1,29 @@
+{
+  "title": "Mine spell light craft",
+  "icon": "minecraft:redstone",
+  "position": [
+    6,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_069"
+  ],
+  "description": "Tame craft craft forest brew collect rune bridge brew craft with of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 350
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Animal bridge",
+  "subtitle": "Breed end breed grow smelt smelt",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_126/quest_009",
+    "scalepack:chapter_126/quest_011",
+    "scalepack:chapter_126/quest_007"
+  ],
+  "description": "Mine advanced fish explore basic first light forest. Storage end grow river machine river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 34
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Fire steam your bridge",
+  "icon": "minecraft:glass",
+  "position": [
+    0,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_050",
+    "scalepack:chapter_144/quest_056"
+  ],
+  "visibility": "secret",
+  "description": "Automate dark forest light forge find advanced find tower spell fire animal for enchant. Machine village enchant crystal mine rune wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 49
+    }
+  ]
+}

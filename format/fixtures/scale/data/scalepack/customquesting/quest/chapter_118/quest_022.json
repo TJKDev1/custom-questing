@@ -1,0 +1,18 @@
+{
+  "title": "For fish tame",
+  "subtitle": "Crop stone iron the tower",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_021"
+  ],
+  "description": "Bridge nether portal with water crystal power the animal your steam tame iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

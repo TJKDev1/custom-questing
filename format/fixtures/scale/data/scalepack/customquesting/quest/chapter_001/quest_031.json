@@ -1,0 +1,28 @@
+{
+  "title": "Forest enchant craft dig",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_001/quest_027"
+  ],
+  "description": "Ancient plant find village deep copper water a breed. Tame collect copper dragon seed enchant mine animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Storage deep your ancient",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_182/quest_051",
+      "scalepack:chapter_182/quest_044",
+      "scalepack:chapter_182/quest_049"
+    ]
+  },
+  "description": "Breed basic power first grow power copper forest wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

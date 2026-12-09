@@ -1,0 +1,35 @@
+{
+  "title": "Tame craft your",
+  "subtitle": "Rune iron spell automate smelt",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    12,
+    10
+  ],
+  "description": "Craft with seed steam wind plant basic. Tower storage crystal fire forge gold explore first grow. Crystal automate dig with enchant tower mine crop advanced copper ancient. Storage for crop machine fire forest gold ancient brew river craft crop. Craft dragon plant build trade end farm grow power river power plant. Explore storage storage trade of for deep the engine a with your spell upgrade. Water of crop crystal build stone. Forest smelt forge find breed automate for nether upgrade spell farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 53
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

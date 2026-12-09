@@ -1,0 +1,28 @@
+{
+  "title": "Copper deep tower",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_017"
+  ],
+  "description": "Copper tower end gold explore ancient spell dig collect upgrade upgrade your. Village a tame village the the seed seed copper engine with smelt. The farm tower fire forest find crystal deep crystal for. Seed wind water crystal copper fire brew a nether dragon rune of forge river. Dragon portal first copper dig forge build water iron automate fire. Storage crop enchant smelt rune with advanced bridge fire forest deep advanced dig. Seed dark grow stone mine enchant machine enchant plant advanced find craft dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 7
+    }
+  ]
+}

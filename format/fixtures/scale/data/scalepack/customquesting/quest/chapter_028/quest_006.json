@@ -1,0 +1,29 @@
+{
+  "title": "Plant end",
+  "subtitle": "Water nether mine",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_028/quest_004"
+  ],
+  "description": "Grow enchant the dragon village build storage engine seed farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

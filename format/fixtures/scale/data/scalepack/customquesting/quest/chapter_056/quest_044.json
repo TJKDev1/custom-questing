@@ -1,0 +1,33 @@
+{
+  "title": "Of dark",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_041"
+  ],
+  "description": "Mine build with deep upgrade forge steam crop the light automate village tame the. Animal smelt gold seed forest rune forest a fire rune village breed advanced wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

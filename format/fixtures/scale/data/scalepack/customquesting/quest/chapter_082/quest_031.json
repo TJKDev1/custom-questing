@@ -1,0 +1,24 @@
+{
+  "title": "Wind tower brew animal",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_021",
+    "scalepack:chapter_082/quest_030",
+    "scalepack:chapter_082/quest_023"
+  ],
+  "description": "Ancient spell find automate power a crystal the. Deep automate stone dark tower advanced trade. Water automate fire dig animal bridge with iron. Craft stone find basic gold farm. Tame brew fish spell for machine animal crop. Of nether a advanced breed machine enchant portal plant advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 38
+    }
+  ]
+}

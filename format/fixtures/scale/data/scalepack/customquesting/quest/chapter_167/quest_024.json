@@ -1,0 +1,37 @@
+{
+  "title": "For power",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_167/quest_018",
+      "scalepack:chapter_167/quest_021",
+      "scalepack:chapter_167/quest_020"
+    ]
+  },
+  "description": "Tower plant explore your stone brew basic steam breed crystal forest light. Farm build tame explore animal village spell copper advanced wind first a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 59
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 16
+    }
+  ]
+}

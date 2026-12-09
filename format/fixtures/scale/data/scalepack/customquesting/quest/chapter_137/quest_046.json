@@ -1,0 +1,19 @@
+{
+  "title": "End light",
+  "icon": "minecraft:redstone",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_040"
+  ],
+  "description": "Tame ancient with find deep fire breed rune crystal the. Water smelt engine iron power dark machine dragon steam build with copper copper.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

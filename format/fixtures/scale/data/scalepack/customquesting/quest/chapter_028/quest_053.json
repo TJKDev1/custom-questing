@@ -1,0 +1,25 @@
+{
+  "title": "Build collect",
+  "subtitle": "Animal forest mine animal copper plant",
+  "icon": "minecraft:glass",
+  "position": [
+    10,
+    8
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 9
+    }
+  ]
+}

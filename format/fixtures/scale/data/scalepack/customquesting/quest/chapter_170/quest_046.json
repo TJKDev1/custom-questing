@@ -1,0 +1,21 @@
+{
+  "title": "Deep smelt",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_170/quest_042"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 30
+    }
+  ]
+}

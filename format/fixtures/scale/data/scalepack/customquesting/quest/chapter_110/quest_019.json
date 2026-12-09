@@ -1,0 +1,28 @@
+{
+  "title": "Crystal first crystal",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_110/quest_017"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 7
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Animal portal",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_032"
+  ],
+  "visibility": "hidden",
+  "description": "Gold seed mine water first enchant farm craft animal seed spell seed trade dragon. Steam ancient grow find fish machine collect portal iron deep iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 2
+    }
+  ]
+}

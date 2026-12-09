@@ -1,0 +1,34 @@
+{
+  "title": "Power brew",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    20,
+    2
+  ],
+  "description": "Find dig fish rune portal machine with light stone dragon end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 34
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

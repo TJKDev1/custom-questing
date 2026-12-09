@@ -1,0 +1,17 @@
+{
+  "title": "With dark gold smelt",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_020"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

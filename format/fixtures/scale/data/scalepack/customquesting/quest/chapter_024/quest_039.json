@@ -1,0 +1,28 @@
+{
+  "title": "Tame nether grow for",
+  "icon": "minecraft:bread",
+  "position": [
+    6,
+    6
+  ],
+  "visibility": "locked",
+  "description": "Storage upgrade rune forest dragon find engine tame first explore dragon. Your deep trade deep machine breed collect deep a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 13
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 39
+    }
+  ]
+}

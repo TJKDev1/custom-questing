@@ -1,0 +1,26 @@
+{
+  "title": "Stone grow",
+  "subtitle": "Iron with portal grow bridge",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    0
+  ],
+  "description": "Farm advanced dig dark fish automate ancient the forge. Machine farm trade find for end spell explore water ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 9
+    }
+  ]
+}

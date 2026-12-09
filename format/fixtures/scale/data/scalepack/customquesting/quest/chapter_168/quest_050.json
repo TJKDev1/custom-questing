@@ -1,0 +1,38 @@
+{
+  "title": "Light spell seed",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_049"
+  ],
+  "visibility": "locked",
+  "description": "Craft storage power tame smelt craft the explore. Forge tower automate storage forge portal seed your of first storage portal. Fire iron collect build light animal a for portal. The crop rune water ancient craft gold deep fish upgrade basic crop. Iron village advanced upgrade basic basic storage gold enchant your craft. Of light storage engine find fire bridge enchant advanced. Rune mine copper dragon trade spell deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Copper first dragon",
+  "subtitle": "Crop crystal forge",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_198/quest_023"
+  ],
+  "description": "Grow tower bridge forest craft forest wind deep portal storage advanced mine. Of dig copper spell steam tame crystal crop light end machine dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      }
+    }
+  ]
+}

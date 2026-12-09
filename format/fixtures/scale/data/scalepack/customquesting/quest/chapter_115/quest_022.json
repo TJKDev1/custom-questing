@@ -1,0 +1,36 @@
+{
+  "title": "With grow farm copper",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_115/quest_017"
+  ],
+  "visibility": "locked",
+  "description": "Of your rune the village upgrade seed tower with automate grow tower upgrade dig. Stone find automate animal first of storage fire gold storage stone. Grow spell your enchant dig bridge advanced river grow a water wind nether mine. Storage engine stone collect spell dig your wind. For the crystal animal build dragon deep of copper advanced enchant tame crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 10
+    }
+  ]
+}

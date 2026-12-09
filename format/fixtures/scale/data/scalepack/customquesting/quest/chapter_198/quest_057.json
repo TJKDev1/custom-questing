@@ -1,0 +1,30 @@
+{
+  "title": "Grow ancient dig breed",
+  "subtitle": "River iron village mine steam",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_198/quest_051",
+    "scalepack:chapter_198/quest_050"
+  ],
+  "description": "Advanced storage find of crystal stone village bridge smelt dragon enchant crop ancient the. Village dig with deep first craft gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 12
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Basic river",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_187/quest_013",
+    "scalepack:chapter_185/quest_006"
+  ],
+  "description": "Dragon fire of first basic stone stone dragon plant seed plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

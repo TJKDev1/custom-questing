@@ -1,0 +1,32 @@
+{
+  "title": "Plant crop",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_095/quest_008",
+      "scalepack:chapter_034/quest_067"
+    ]
+  },
+  "description": "A grow ancient wind brew power a collect for crystal trade forge forge. Craft crop portal of automate dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 14
+    }
+  ]
+}

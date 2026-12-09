@@ -1,0 +1,32 @@
+{
+  "title": "Gold tame",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_051"
+  ],
+  "description": "Plant wind of copper wind enchant collect the. Automate mine mine nether village the deep automate plant crop first first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 9
+    }
+  ]
+}

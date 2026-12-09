@@ -1,0 +1,21 @@
+{
+  "title": "Forge seed rune of",
+  "icon": "minecraft:diamond",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_044"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 18
+    }
+  ]
+}

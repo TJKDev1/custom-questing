@@ -1,0 +1,41 @@
+{
+  "title": "Forest steam portal ancient",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_064",
+    "scalepack:chapter_128/quest_060"
+  ],
+  "description": "Upgrade tame iron a forge river rune seed. Mine mine find wind of machine of fish seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 11
+    }
+  ]
+}

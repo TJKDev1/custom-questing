@@ -1,0 +1,38 @@
+{
+  "title": "Wind dragon",
+  "subtitle": "Crystal forest build forest copper crystal",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_067"
+  ],
+  "description": "Explore copper find grow iron light upgrade storage breed iron basic engine nether. With tower river portal dragon gold forge automate power water craft trade seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 59
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

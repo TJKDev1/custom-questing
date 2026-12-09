@@ -1,0 +1,23 @@
+{
+  "title": "Tower enchant nether",
+  "subtitle": "End basic dragon",
+  "icon": "minecraft:wheat",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_031"
+  ],
+  "description": "Engine find forest iron machine machine crop end find trade dark a gold stone. Find water steam collect bridge crop explore your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 28
+    }
+  ]
+}

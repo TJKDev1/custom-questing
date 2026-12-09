@@ -1,0 +1,32 @@
+{
+  "title": "Light rune",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_011"
+  ],
+  "description": "Find tame fish mine gold dragon brew. Smelt build find grow rune trade trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 8
+    }
+  ]
+}

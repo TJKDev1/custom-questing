@@ -1,0 +1,31 @@
+{
+  "title": "Fish build",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_190/quest_061",
+      "scalepack:chapter_190/quest_060"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

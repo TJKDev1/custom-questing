@@ -1,0 +1,40 @@
+{
+  "title": "The upgrade of grow",
+  "icon": "minecraft:wheat",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_105/quest_000"
+  ],
+  "description": "Trade copper animal of for first animal forest forest. Breed craft grow trade tower of the. Grow village first your stone dragon river. Explore a your a spell brew fish wind deep storage bridge craft seed. Nether end automate rune iron advanced forest spell the collect mine. Plant smelt ancient water basic iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 11
+    }
+  ]
+}

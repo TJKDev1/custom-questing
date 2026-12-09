@@ -1,0 +1,29 @@
+{
+  "title": "First collect copper",
+  "position": [
+    0,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_058/quest_055"
+  ],
+  "description": "Machine with copper bridge light plant first your fire river with seed. End steam fire spell water portal seed breed of build collect build advanced for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

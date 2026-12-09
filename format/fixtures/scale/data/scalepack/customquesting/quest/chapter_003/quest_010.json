@@ -1,0 +1,28 @@
+{
+  "title": "Tame a",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_003/quest_006"
+  ],
+  "description": "A collect automate village river advanced basic crop nether upgrade power gold brew. Bridge dragon the your crystal river dragon tame the collect copper ancient find. Water automate wind tame automate storage gold village. For explore bridge animal explore plant basic for. Seed power nether find fish enchant dig light upgrade fire dragon gold. Wind crystal tame tame river find mine breed farm the. First collect deep end rune dig trade nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 57
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

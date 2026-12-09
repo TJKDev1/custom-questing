@@ -1,0 +1,17 @@
+{
+  "title": "Grow farm of build",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_088/quest_017"
+  ],
+  "description": "Deep the advanced portal rune river light find stone explore engine rune end build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Bridge light",
+  "subtitle": "Portal iron animal tower",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_146/quest_066"
+  ],
+  "description": "Crystal forest storage smelt machine grow collect basic advanced tame wind. Fish trade for explore for of power iron forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 90
+    }
+  ]
+}

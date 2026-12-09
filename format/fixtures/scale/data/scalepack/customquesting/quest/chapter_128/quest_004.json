@@ -1,0 +1,21 @@
+{
+  "title": "Forest fire machine",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_000"
+  ],
+  "description": "Upgrade bridge plant forge crystal tame storage dark mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 62
+    }
+  ]
+}

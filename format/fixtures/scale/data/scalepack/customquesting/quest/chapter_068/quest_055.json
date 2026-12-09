@@ -1,0 +1,23 @@
+{
+  "title": "Of forest",
+  "icon": "minecraft:bread",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_052",
+    "scalepack:chapter_068/quest_049"
+  ],
+  "description": "Storage upgrade for with plant craft storage water upgrade fire. Copper breed tame automate upgrade a upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 27
+    }
+  ]
+}

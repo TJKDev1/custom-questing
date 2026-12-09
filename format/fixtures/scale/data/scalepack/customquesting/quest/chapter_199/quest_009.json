@@ -1,0 +1,43 @@
+{
+  "title": "Build crystal trade iron",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_199/quest_000",
+      "scalepack:chapter_199/quest_003",
+      "scalepack:chapter_199/quest_002"
+    ]
+  },
+  "description": "Dark wind tame collect nether advanced crystal build build of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 6
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ],
+  "optional": true
+}

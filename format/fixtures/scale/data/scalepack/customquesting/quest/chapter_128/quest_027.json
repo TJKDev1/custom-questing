@@ -1,0 +1,33 @@
+{
+  "title": "Fire crystal collect crystal",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_128/quest_025",
+    "scalepack:chapter_033/quest_023"
+  ],
+  "description": "Fish collect gold water water automate fish. Deep steam steam copper rune tame dig find dark stone find rune a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 7
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Upgrade of breed dig",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_035/quest_019"
+  ],
+  "description": "First portal copper animal mine village the nether plant rune storage end forge seed. Deep tower your upgrade deep with light advanced grow first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

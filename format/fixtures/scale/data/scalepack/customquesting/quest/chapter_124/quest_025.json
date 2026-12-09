@@ -1,0 +1,32 @@
+{
+  "title": "Storage river wind",
+  "subtitle": "Machine storage plant a",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_015",
+    "scalepack:chapter_124/quest_020",
+    "scalepack:chapter_124/quest_017"
+  ],
+  "description": "Tame explore end steam breed brew deep dragon tame. A craft seed upgrade power forge farm spell fire fire enchant brew craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

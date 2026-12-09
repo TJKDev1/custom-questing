@@ -1,0 +1,38 @@
+{
+  "title": "Find end power",
+  "subtitle": "Portal grow light find iron tame",
+  "icon": "minecraft:furnace",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_051"
+  ],
+  "description": "Collect crop of basic brew find seed engine. Crystal of light enchant mine crop find explore steam explore spell enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 10
+    }
+  ]
+}

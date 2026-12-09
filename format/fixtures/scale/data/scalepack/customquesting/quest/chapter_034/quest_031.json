@@ -1,0 +1,22 @@
+{
+  "title": "Dragon enchant",
+  "position": [
+    14,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_034/quest_030"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 11
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,32 @@
+{
+  "title": "Find grow crop",
+  "icon": "minecraft:bread",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_038"
+  ],
+  "description": "Crop fish light spell plant find collect. Forge brew portal crop enchant for storage smelt brew with power basic dark build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 10
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Animal steam fish engine",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_068/quest_048",
+      "scalepack:chapter_068/quest_045",
+      "scalepack:chapter_068/quest_050"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 9
+    }
+  ]
+}

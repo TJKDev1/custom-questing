@@ -1,0 +1,33 @@
+{
+  "title": "Trade bridge storage grow",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_000/quest_001",
+    "scalepack:chapter_000/quest_010"
+  ],
+  "description": "Village dig steam brew light crystal advanced with crop seed breed. Smelt steam fire animal gold light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 15
+    }
+  ]
+}

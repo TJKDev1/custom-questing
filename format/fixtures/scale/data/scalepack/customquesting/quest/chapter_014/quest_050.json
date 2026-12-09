@@ -1,0 +1,29 @@
+{
+  "title": "Your storage",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_044"
+  ],
+  "description": "Craft portal smelt for river of copper water ancient nether. Forest animal tower crop storage bridge forest gold iron water plant rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

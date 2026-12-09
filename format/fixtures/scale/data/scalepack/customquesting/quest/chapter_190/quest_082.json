@@ -1,0 +1,32 @@
+{
+  "title": "Breed the engine machine",
+  "position": [
+    20,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_079"
+  ],
+  "description": "Stone grow ancient collect mine dark iron tame tower enchant. Ancient automate plant portal grow tower deep ancient mine explore gold iron power collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 6
+    }
+  ]
+}

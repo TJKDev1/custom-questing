@@ -1,0 +1,54 @@
+{
+  "title": "Machine explore",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_002",
+    "scalepack:chapter_022/quest_001"
+  ],
+  "description": "Iron brew forge copper seed water power tame ancient. River wind basic brew build farm portal trade. Fish breed village portal breed find brew light breed. Your explore upgrade automate gold animal power bridge seed tame village. Rune trade animal trade wind ancient seed bridge animal enchant build advanced deep the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 15
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 40
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 7
+    }
+  ]
+}

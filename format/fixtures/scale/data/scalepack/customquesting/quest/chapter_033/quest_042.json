@@ -1,0 +1,30 @@
+{
+  "title": "Engine for",
+  "position": [
+    12,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_033/quest_041",
+    "scalepack:chapter_033/quest_037"
+  ],
+  "description": "Fire grow grow stone trade your ancient mine craft seed water first fish farm. Collect stone village seed spell power steam tower farm explore of light the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

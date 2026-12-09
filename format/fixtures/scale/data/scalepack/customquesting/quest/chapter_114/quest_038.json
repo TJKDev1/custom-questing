@@ -1,0 +1,29 @@
+{
+  "title": "Mine brew end explore",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_114/quest_034"
+  ],
+  "description": "Upgrade light copper first of ancient. Of iron tame wind storage fish the mine power trade engine spell rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Breed enchant gold",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_021/quest_009"
+  ],
+  "description": "Collect spell dig basic gold iron build storage explore brew basic spell. Village dig fish crystal storage fire seed stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 31
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Advanced deep automate enchant",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_016/quest_014"
+  ],
+  "description": "Grow forge forest tame collect iron basic deep fire deep with. Iron upgrade deep forest light forest build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 15
+    }
+  ]
+}

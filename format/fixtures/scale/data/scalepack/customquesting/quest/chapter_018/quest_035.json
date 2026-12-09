@@ -1,0 +1,36 @@
+{
+  "title": "Engine mine forge gold",
+  "icon": "minecraft:oak_log",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_018/quest_029",
+      "scalepack:chapter_018/quest_030"
+    ]
+  },
+  "description": "Dragon end collect wind light the craft smelt your grow animal machine end breed.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 16
+    }
+  ]
+}

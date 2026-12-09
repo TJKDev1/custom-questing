@@ -1,0 +1,50 @@
+{
+  "title": "Iron rune gold enchant",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_190/quest_031",
+      "scalepack:chapter_190/quest_038",
+      "scalepack:chapter_176/quest_035"
+    ]
+  },
+  "visibility": "locked",
+  "description": "Copper dark build craft find gold crystal plant wind wind ancient tame steam steam. Water water crystal gold brew crystal the find explore copper.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 39
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Forge deep",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_178/quest_025"
+  ],
+  "description": "Water find breed crop spell crop upgrade crystal machine engine village bridge breed automate. Crystal engine dragon grow dragon gold fire for the portal plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 20
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Crystal portal craft plant",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    2,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_066/quest_081",
+    "scalepack:chapter_066/quest_079"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

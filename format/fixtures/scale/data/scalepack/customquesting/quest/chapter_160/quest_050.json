@@ -1,0 +1,30 @@
+{
+  "title": "Forest plant copper",
+  "subtitle": "Basic fire first grow",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    8
+  ],
+  "description": "Fish explore the steam engine tower the water portal fish end brew machine river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 2
+    }
+  ]
+}

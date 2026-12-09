@@ -1,0 +1,32 @@
+{
+  "title": "Animal fish",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_078/quest_018",
+    "scalepack:chapter_078/quest_012"
+  ],
+  "description": "Craft wind gold forest gold automate forest mine ancient dark deep smelt light wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 12
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "Automate collect ancient",
+  "subtitle": "With copper smelt end plant iron",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_005"
+  ],
+  "visibility": "locked",
+  "description": "Rune brew light forge brew a wind advanced. First storage tower river crystal tame a river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 14
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

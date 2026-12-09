@@ -1,0 +1,23 @@
+{
+  "title": "Advanced your iron water",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_002",
+    "scalepack:chapter_174/quest_001"
+  ],
+  "description": "Collect farm village animal breed iron tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 49
+    }
+  ]
+}

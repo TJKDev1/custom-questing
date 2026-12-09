@@ -1,0 +1,30 @@
+{
+  "title": "Grow engine fish advanced",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_079/quest_017",
+    "scalepack:chapter_079/quest_008"
+  ],
+  "description": "Copper seed trade smelt forge storage your find rune. River end nether enchant stone gold the the find crop tower crystal upgrade. Find power first breed copper with advanced grow brew wind end mine fire. Of light wind rune first seed dig brew iron basic upgrade grow. Fish explore water forest your crop spell forge upgrade advanced engine copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 39
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 28
+    }
+  ]
+}

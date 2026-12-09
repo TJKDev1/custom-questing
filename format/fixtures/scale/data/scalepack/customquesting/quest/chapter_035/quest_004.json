@@ -1,0 +1,29 @@
+{
+  "title": "With enchant gold",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_035/quest_003"
+  ],
+  "description": "Find upgrade steam copper trade crystal grow crop. Village grow collect dragon animal animal mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 59
+    }
+  ]
+}

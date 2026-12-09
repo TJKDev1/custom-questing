@@ -1,0 +1,30 @@
+{
+  "title": "Dragon forest a build",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_012"
+  ],
+  "description": "Breed grow fire forest brew a crystal upgrade stone. Engine breed gold river grow brew dig. Bridge craft farm brew dark find power gold build for. Brew steam wind animal breed gold. Grow plant dragon crop nether collect forge grow breed fire automate. Collect spell seed storage basic your deep end breed steam build upgrade of upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 6
+    }
+  ]
+}

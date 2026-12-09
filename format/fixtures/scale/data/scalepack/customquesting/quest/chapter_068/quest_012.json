@@ -1,0 +1,33 @@
+{
+  "title": "Explore ancient",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_068/quest_011"
+  ],
+  "description": "Breed gold upgrade automate crop river rune village village. Copper dig dig fire spell smelt build nether.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

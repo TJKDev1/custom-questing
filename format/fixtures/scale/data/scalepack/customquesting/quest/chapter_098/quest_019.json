@@ -1,0 +1,29 @@
+{
+  "title": "Power smelt",
+  "icon": "minecraft:wheat",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_015"
+  ],
+  "description": "Machine rune trade light first craft build water gold. Breed copper basic your engine dark mine collect storage copper with craft basic. Engine storage farm forge bridge forge fish trade crystal copper machine your spell. Smelt storage power your dragon copper spell seed of. Grow dig plant automate crystal power seed collect tower trade enchant first portal enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

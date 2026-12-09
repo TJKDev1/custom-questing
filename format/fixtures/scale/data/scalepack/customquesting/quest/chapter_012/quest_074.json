@@ -1,0 +1,29 @@
+{
+  "title": "Engine forest automate fish",
+  "subtitle": "Bridge basic build",
+  "icon": "minecraft:diamond",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_068"
+  ],
+  "description": "Nether spell deep explore farm light breed explore advanced dark rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 8
+    }
+  ]
+}

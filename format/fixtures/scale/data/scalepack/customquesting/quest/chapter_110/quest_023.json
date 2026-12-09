@@ -1,0 +1,24 @@
+{
+  "title": "Build forest collect",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_020"
+  ],
+  "description": "Breed light crop plant stone upgrade rune ancient dark rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

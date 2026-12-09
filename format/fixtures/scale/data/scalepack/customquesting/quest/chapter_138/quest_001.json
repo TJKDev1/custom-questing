@@ -1,0 +1,22 @@
+{
+  "title": "Bridge nether crop dark",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_000"
+  ],
+  "description": "Engine for fish tame dragon end light forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 48
+    }
+  ]
+}

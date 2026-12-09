@@ -1,0 +1,29 @@
+{
+  "title": "Engine automate",
+  "subtitle": "Fire trade with spell end dragon",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_138/quest_058",
+      "scalepack:chapter_125/quest_035"
+    ]
+  },
+  "description": "Steam spell machine forge ancient end water crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "title": "Machine end water forest",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_045",
+    "scalepack:chapter_074/quest_040"
+  ],
+  "description": "Tame explore crystal river dig ancient tower mine dark gold breed seed advanced the. Engine breed enchant advanced craft light dig dragon wind craft breed tame the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 7
+    }
+  ]
+}

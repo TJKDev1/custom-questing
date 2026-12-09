@@ -1,0 +1,29 @@
+{
+  "title": "First portal power dragon",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_008"
+  ],
+  "description": "Fish tower with grow tower dragon river trade engine village crystal. Spell build smelt gold water forge mine portal find farm. Portal advanced basic crop portal farm portal your seed river. Village with plant forge seed plant deep village farm stone crop craft power fire. Tower enchant build end breed stone trade plant. Advanced plant village tame fire dark steam ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    }
+  ]
+}

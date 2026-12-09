@@ -1,0 +1,34 @@
+{
+  "title": "For dig build find",
+  "subtitle": "Enchant with forge",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_044/quest_019",
+      "scalepack:chapter_044/quest_020"
+    ]
+  },
+  "description": "Find forest collect basic stone enchant water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

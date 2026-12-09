@@ -1,0 +1,34 @@
+{
+  "title": "Storage craft nether power",
+  "subtitle": "Village tame seed ancient dragon dig",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_001",
+    "scalepack:chapter_080/quest_002",
+    "scalepack:chapter_080/quest_003"
+  ],
+  "description": "Tame wind farm portal wind with village steam machine. Basic seed stone water craft find animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 5
+    }
+  ]
+}

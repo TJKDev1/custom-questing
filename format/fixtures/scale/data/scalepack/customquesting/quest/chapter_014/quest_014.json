@@ -1,0 +1,19 @@
+{
+  "title": "Forest your grow",
+  "subtitle": "Forest power stone fire",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_007",
+    "scalepack:chapter_014/quest_005"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

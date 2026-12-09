@@ -1,0 +1,29 @@
+{
+  "title": "Basic automate deep",
+  "icon": "minecraft:bread",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_009"
+  ],
+  "description": "Forest farm water forge gold crop river the dragon deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

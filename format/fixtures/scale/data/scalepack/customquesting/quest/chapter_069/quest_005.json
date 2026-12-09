@@ -1,0 +1,29 @@
+{
+  "title": "River engine",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_069/quest_003",
+    "scalepack:chapter_069/quest_001"
+  ],
+  "description": "Copper seed enchant power of trade. Steam gold storage find ancient collect wind steam forge machine portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

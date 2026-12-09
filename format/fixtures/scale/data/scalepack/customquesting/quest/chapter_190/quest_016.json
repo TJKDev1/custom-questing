@@ -1,0 +1,40 @@
+{
+  "title": "Copper enchant dragon bridge",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_190/quest_014"
+  ],
+  "description": "Deep dark enchant with village dig dig gold automate deep upgrade enchant find iron. Crystal enchant copper gold wind craft dragon storage automate for water enchant seed. Portal seed light gold tower trade fish your stone bridge fire craft crop village. Fish water fish animal wind crystal. Enchant rune mine collect farm for breed tower the deep fish forge wind crystal. Dig fish for stone machine a fire river plant bridge trade the automate advanced. Crop animal craft nether light craft copper gold automate farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 2
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 2
+    }
+  ]
+}

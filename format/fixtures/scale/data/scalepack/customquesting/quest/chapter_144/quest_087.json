@@ -1,0 +1,21 @@
+{
+  "title": "A basic fish portal",
+  "position": [
+    6,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_084"
+  ],
+  "description": "Farm upgrade of collect crop of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 32
+    }
+  ]
+}

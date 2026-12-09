@@ -1,0 +1,29 @@
+{
+  "title": "A explore rune",
+  "icon": "minecraft:obsidian",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_000"
+  ],
+  "description": "Trade mine gold breed steam forest fish the. Collect power crystal rune tower breed end light explore rune iron plant with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 27
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Tower river for tame",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_055"
+  ],
+  "description": "Fire fish animal rune spell engine brew plant tower build copper. Collect craft spell enchant village grow upgrade fish rune light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 4
+    }
+  ]
+}

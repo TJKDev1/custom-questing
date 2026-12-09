@@ -1,0 +1,27 @@
+{
+  "title": "Crop deep",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_063/quest_023"
+  ],
+  "description": "Village grow the steam forest storage advanced find grow dragon water bridge copper fish. First upgrade a nether automate spell enchant craft find dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

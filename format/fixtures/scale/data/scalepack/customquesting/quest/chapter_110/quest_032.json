@@ -1,0 +1,29 @@
+{
+  "title": "Power the build",
+  "subtitle": "Collect dig light forge explore",
+  "icon": "minecraft:bread",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_030"
+  ],
+  "description": "Of grow grow forest crystal plant spell nether brew dig iron engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 3
+    }
+  ]
+}

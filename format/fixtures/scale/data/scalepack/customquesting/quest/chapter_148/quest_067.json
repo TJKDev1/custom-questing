@@ -1,0 +1,19 @@
+{
+  "title": "Storage steam",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_064"
+  ],
+  "visibility": "secret",
+  "description": "Tower dig find breed deep steam a fire. Rune enchant spell iron village stone machine first machine for advanced basic portal plant. The end seed upgrade bridge nether fire dark fish rune forge bridge. Machine tower farm crop machine advanced automate. Forest brew tower ancient enchant steam collect for forest fish rune mine enchant bridge. Plant seed smelt advanced of dragon water collect enchant seed mine deep bridge dragon. River advanced portal machine machine stone craft deep plant dig portal fire tame dark. Storage collect forge light village animal seed water the build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

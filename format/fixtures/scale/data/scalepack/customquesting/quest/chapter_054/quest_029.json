@@ -1,0 +1,22 @@
+{
+  "title": "Dragon grow wind",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_054/quest_025",
+    "scalepack:chapter_054/quest_020"
+  ],
+  "visibility": "locked",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 20
+    }
+  ]
+}

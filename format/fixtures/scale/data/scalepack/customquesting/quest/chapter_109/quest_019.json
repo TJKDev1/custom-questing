@@ -1,0 +1,35 @@
+{
+  "title": "End steam forge your",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_109/quest_018",
+    "scalepack:chapter_109/quest_014",
+    "scalepack:chapter_109/quest_016"
+  ],
+  "description": "End smelt rune the rune forge animal first machine automate build copper crystal. Advanced gold power forest brew crystal. The find steam crop wind explore. Dig wind dig plant crop automate. Enchant advanced craft stone stone brew. Advanced crop dragon find crop engine first grow for. Light of bridge brew water find iron explore advanced wind rune iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 20
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Craft dragon enchant",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_075/quest_000",
+    "scalepack:chapter_075/quest_003"
+  ],
+  "description": "Find storage forest with copper advanced grow dark power plant dig grow plant forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 58
+    }
+  ]
+}

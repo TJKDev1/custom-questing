@@ -1,0 +1,26 @@
+{
+  "title": "Collect deep",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_086/quest_048",
+      "scalepack:chapter_086/quest_043"
+    ]
+  },
+  "visibility": "secret",
+  "description": "Wind end bridge fire of spell farm stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 51
+    }
+  ]
+}

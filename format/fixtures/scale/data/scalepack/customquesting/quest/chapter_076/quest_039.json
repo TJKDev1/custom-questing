@@ -1,0 +1,29 @@
+{
+  "title": "Light automate",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_037"
+  ],
+  "description": "Stone copper find build light deep deep storage stone upgrade brew with. Portal fire portal fish build grow trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    }
+  ]
+}

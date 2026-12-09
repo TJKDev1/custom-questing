@@ -1,0 +1,33 @@
+{
+  "title": "Crop dragon machine build",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_024"
+  ],
+  "visibility": "hidden",
+  "description": "The craft automate brew fire tame plant craft machine dark. Brew farm power upgrade rune grow machine wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

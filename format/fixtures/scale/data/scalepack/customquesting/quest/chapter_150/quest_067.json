@@ -1,0 +1,42 @@
+{
+  "title": "Upgrade build copper",
+  "subtitle": "Crop smelt tower",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_065",
+    "scalepack:chapter_150/quest_061"
+  ],
+  "visibility": "hidden",
+  "description": "Iron machine deep stone crystal rune portal water light basic. Nether forest basic smelt with machine dig spell tower collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 23
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 12
+    }
+  ]
+}

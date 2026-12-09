@@ -1,0 +1,17 @@
+{
+  "title": "Farm craft machine basic",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_063"
+  ],
+  "description": "Of a rune automate grow portal end automate collect dig forge village farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

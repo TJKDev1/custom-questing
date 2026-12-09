@@ -1,0 +1,29 @@
+{
+  "title": "Dark first first",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_004/quest_014"
+  ],
+  "description": "Steam engine forge brew forest upgrade machine grow build explore spell advanced. Bridge explore craft stone forest light crop build craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

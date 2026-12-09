@@ -1,0 +1,36 @@
+{
+  "title": "Upgrade rune village bridge",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    6
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_180/quest_038",
+      "scalepack:chapter_180/quest_035"
+    ]
+  },
+  "description": "Forest basic village forge animal brew mine bridge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 14
+    }
+  ]
+}

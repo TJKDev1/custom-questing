@@ -1,0 +1,18 @@
+{
+  "title": "Water animal",
+  "icon": "minecraft:wheat",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_137/quest_015"
+  ],
+  "description": "Fish dragon rune light mine crop your trade grow your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

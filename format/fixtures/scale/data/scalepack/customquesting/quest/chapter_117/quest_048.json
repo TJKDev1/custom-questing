@@ -1,0 +1,32 @@
+{
+  "title": "Of your grow",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_045"
+  ],
+  "description": "Spell river iron storage iron gold machine fish explore dark. End dark dig storage your nether. Rune for copper stone advanced advanced village ancient your. Nether forge crop first iron light collect dragon trade power of bridge. Forest the forest for animal plant a explore. Stone your basic forge trade seed deep for machine for dragon. Plant bridge light forge forest with for steam first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 12
+    }
+  ]
+}

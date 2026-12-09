@@ -1,0 +1,24 @@
+{
+  "title": "Dig build",
+  "icon": "minecraft:redstone",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_066",
+    "scalepack:chapter_192/quest_070"
+  ],
+  "visibility": "secret",
+  "description": "Animal seed fire deep animal gold nether rune dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 15
+    }
+  ]
+}

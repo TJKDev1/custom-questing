@@ -1,0 +1,22 @@
+{
+  "title": "Farm deep gold engine",
+  "icon": "minecraft:wheat",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_057"
+  ],
+  "description": "Steam water nether forge crystal dig brew trade ancient enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 8
+    }
+  ]
+}

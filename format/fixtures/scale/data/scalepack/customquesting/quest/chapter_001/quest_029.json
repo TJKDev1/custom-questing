@@ -1,0 +1,19 @@
+{
+  "title": "With plant brew dig",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_001/quest_019",
+    "scalepack:chapter_001/quest_022",
+    "scalepack:chapter_001/quest_024"
+  ],
+  "description": "Collect river farm spell steam smelt brew ancient light fire. Tower forest fire trade upgrade animal ancient animal deep of. Enchant advanced bridge find smelt mine trade portal find farm advanced the water smelt. The nether with wind fire crystal. Tame for village rune machine nether ancient grow storage breed seed craft collect deep. Light gold village steam nether explore dark copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

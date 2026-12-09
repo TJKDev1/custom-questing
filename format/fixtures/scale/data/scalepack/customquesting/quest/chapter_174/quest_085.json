@@ -1,0 +1,34 @@
+{
+  "title": "Crystal deep explore crystal",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    2,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_079"
+  ],
+  "description": "Stone deep river of advanced village bridge smelt automate craft tower craft spell mine. Forge with end ancient brew dark seed stone bridge brew crystal seed deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 40
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 170
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 430
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Fish smelt tower",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_101/quest_015"
+  ],
+  "visibility": "locked",
+  "description": "Explore crop portal stone the of collect explore. For rune storage deep tame fire ancient fish tower farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

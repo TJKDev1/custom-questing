@@ -1,0 +1,33 @@
+{
+  "title": "Storage build deep light",
+  "subtitle": "Forge steam automate stone advanced seed",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_079/quest_024"
+  ],
+  "description": "Enchant trade gold forest engine river copper. Dig dragon basic breed find bridge copper automate enchant rune upgrade portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 7
+    }
+  ]
+}

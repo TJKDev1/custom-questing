@@ -1,0 +1,32 @@
+{
+  "title": "Fire storage with",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_108/quest_013"
+  ],
+  "description": "Breed machine a gold explore build water animal ancient bridge power bridge bridge dig. Engine a water engine stone with village fire plant light iron nether forge end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 36
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 2
+    }
+  ]
+}

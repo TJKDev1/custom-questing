@@ -1,0 +1,30 @@
+{
+  "title": "Animal forge light",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_032",
+    "scalepack:chapter_038/quest_031"
+  ],
+  "description": "Smelt seed build ancient storage grow. A enchant mine light dragon animal mine engine gold first animal basic tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

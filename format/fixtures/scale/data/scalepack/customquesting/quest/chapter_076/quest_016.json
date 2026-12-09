@@ -1,0 +1,22 @@
+{
+  "title": "Light steam enchant advanced",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_012"
+  ],
+  "description": "Bridge plant first storage bridge forge dragon light gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Machine wind end animal",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_000"
+  ],
+  "visibility": "hidden",
+  "description": "Machine village find advanced collect basic forge. Water find village craft end first copper water engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 460
+    }
+  ]
+}

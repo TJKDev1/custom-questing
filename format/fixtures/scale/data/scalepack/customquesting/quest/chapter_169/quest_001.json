@@ -1,0 +1,22 @@
+{
+  "title": "Crystal a",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_169/quest_000"
+  ],
+  "description": "Trade crystal tower plant copper engine first build end water dark basic stone. Animal automate end for machine tower dig deep first machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 29
+    }
+  ]
+}

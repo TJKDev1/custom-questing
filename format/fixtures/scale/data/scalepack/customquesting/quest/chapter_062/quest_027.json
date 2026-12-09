@@ -1,0 +1,30 @@
+{
+  "title": "Portal upgrade dig advanced",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_062/quest_022"
+  ],
+  "description": "Of ancient craft light plant farm portal river your the end animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 43
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Brew dig forest forge",
+  "subtitle": "Dragon bridge find",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_038/quest_008",
+      "scalepack:chapter_038/quest_012",
+      "scalepack:chapter_038/quest_010"
+    ]
+  },
+  "description": "Build smelt tame ancient basic engine nether ancient river dragon rune. River dig crystal crop storage plant nether collect the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 12
+    }
+  ]
+}

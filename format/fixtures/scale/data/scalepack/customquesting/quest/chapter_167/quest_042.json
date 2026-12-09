@@ -1,0 +1,22 @@
+{
+  "title": "Advanced dark",
+  "icon": "minecraft:redstone",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_167/quest_038"
+  ],
+  "description": "Upgrade upgrade forest ancient plant seed crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 14
+    }
+  ]
+}

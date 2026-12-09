@@ -1,0 +1,34 @@
+{
+  "title": "Farm plant a",
+  "subtitle": "Tame your basic iron seed portal",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_190/quest_048",
+    "scalepack:chapter_190/quest_054"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 58
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "title": "Stone plant",
+  "icon": "minecraft:diamond",
+  "position": [
+    14,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_169/quest_014"
+  ],
+  "description": "Village forest farm explore ancient for tame crop power iron light. Water forge steam forge wind forge storage light mine plant. With enchant breed your smelt copper breed nether upgrade tame a steam. Water copper find your collect a copper deep basic for advanced plant tame. Copper a basic steam light dig farm. Of grow upgrade storage collect dig build automate brew enchant. For automate of mine fire craft brew build a dig gold deep iron tower. Gold rune seed craft river rune gold dark of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 16
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 14
+    }
+  ]
+}

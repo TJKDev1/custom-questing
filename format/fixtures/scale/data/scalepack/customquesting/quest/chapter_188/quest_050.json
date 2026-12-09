@@ -1,0 +1,35 @@
+{
+  "title": "Deep collect smelt",
+  "icon": "minecraft:wheat",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_188/quest_047"
+  ],
+  "description": "Forge gold storage plant ancient dark. Machine spell portal basic crystal upgrade mine fish breed fire. Forest ancient light explore dark tower forge first your portal smelt. Gold a forest deep craft copper. Gold copper brew spell your farm find dragon grow iron fish steam advanced. Collect explore crop first village steam forge dig breed animal river the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 3
+    }
+  ]
+}

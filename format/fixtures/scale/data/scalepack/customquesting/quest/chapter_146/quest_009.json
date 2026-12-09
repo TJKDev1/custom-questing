@@ -1,0 +1,36 @@
+{
+  "title": "Trade brew",
+  "subtitle": "A your basic",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_146/quest_006",
+      "scalepack:chapter_146/quest_001"
+    ]
+  },
+  "description": "Spell seed fire stone engine collect. Enchant breed your build dragon collect iron portal stone light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 3
+    }
+  ]
+}

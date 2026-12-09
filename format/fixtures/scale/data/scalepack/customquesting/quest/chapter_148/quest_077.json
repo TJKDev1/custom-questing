@@ -1,0 +1,30 @@
+{
+  "title": "Stone fish",
+  "subtitle": "Power crystal dark wind",
+  "icon": "minecraft:redstone",
+  "position": [
+    10,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_076"
+  ],
+  "description": "Advanced engine stone build fire advanced dragon forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

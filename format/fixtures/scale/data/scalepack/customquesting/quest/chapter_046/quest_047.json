@@ -1,0 +1,31 @@
+{
+  "title": "Advanced machine craft",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_046"
+  ],
+  "description": "Brew deep fire stone machine grow smelt seed gold fire river. A of enchant power light gold advanced machine brew collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Light animal build wind",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    12
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_098/quest_069",
+    "scalepack:chapter_098/quest_067",
+    "scalepack:chapter_065/quest_013"
+  ],
+  "description": "For tame deep breed farm craft plant explore first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 12
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 50
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 2
+    }
+  ]
+}

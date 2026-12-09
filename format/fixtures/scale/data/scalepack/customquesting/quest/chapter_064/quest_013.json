@@ -1,0 +1,30 @@
+{
+  "title": "Light rune spell",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_064/quest_005",
+    "scalepack:chapter_064/quest_008",
+    "scalepack:chapter_064/quest_003"
+  ],
+  "description": "Advanced enchant first stone wind crystal upgrade a automate copper copper seed crop bridge. Dragon spell fish ancient gold find fish advanced advanced with river brew. Dig stone nether crystal animal advanced with storage forge find steam. Breed portal dragon farm upgrade engine grow power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      }
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 31
+    }
+  ]
+}

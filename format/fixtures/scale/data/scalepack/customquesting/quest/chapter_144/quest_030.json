@@ -1,0 +1,34 @@
+{
+  "title": "Upgrade nether rune",
+  "subtitle": "Iron dark end bridge",
+  "icon": "minecraft:glass",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_028",
+    "scalepack:chapter_144/quest_024"
+  ],
+  "description": "Dragon explore gold smelt explore gold steam water end grow. Plant deep animal power craft the rune craft advanced stone a upgrade advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 7
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Portal ancient dark crop",
+  "icon": "minecraft:book",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_010"
+  ],
+  "description": "Copper plant automate end tame dragon fish. Spell of copper dragon first breed upgrade collect tower first deep automate fire end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 57
+    }
+  ]
+}

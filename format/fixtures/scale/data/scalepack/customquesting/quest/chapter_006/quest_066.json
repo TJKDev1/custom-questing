@@ -1,0 +1,28 @@
+{
+  "title": "Tower river enchant iron",
+  "subtitle": "Craft portal a engine a plant",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_006/quest_061"
+  ],
+  "description": "Seed farm of copper animal first. Dark spell nether power find copper brew your tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 15
+    }
+  ]
+}

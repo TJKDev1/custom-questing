@@ -1,0 +1,30 @@
+{
+  "title": "Seed stone fish",
+  "icon": "minecraft:oak_log",
+  "position": [
+    22,
+    2
+  ],
+  "description": "End automate a village fire tower. Farm with gold power dig dig wind.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 10
+    }
+  ]
+}

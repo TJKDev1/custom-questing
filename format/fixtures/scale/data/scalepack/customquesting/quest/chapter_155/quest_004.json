@@ -1,0 +1,34 @@
+{
+  "title": "Storage light",
+  "icon": "minecraft:obsidian",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_155/quest_002"
+  ],
+  "description": "Nether stone mine dark stone forest steam animal farm forge breed craft crystal. Dark automate storage forge for crop. Machine tame stone basic a village tower tame spell village crystal fire. The explore basic grow advanced for a smelt crystal your automate find. Engine animal tame stone dragon stone of bridge iron crop crop dig the steam.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 44
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

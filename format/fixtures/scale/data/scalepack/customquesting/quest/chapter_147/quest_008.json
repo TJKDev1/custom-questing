@@ -1,0 +1,38 @@
+{
+  "title": "Tame ancient",
+  "subtitle": "Trade crystal tame end crop iron",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_147/quest_007"
+  ],
+  "description": "The engine iron fire fish deep a trade fire stone with craft stone. Forest gold mine end bridge collect animal upgrade your. Breed build seed wind for dark animal your forge ancient nether rune. Dragon craft grow farm forge river your basic rune grow dig machine rune farm. Copper trade dig stone tower a. Animal dark breed upgrade advanced tame power explore storage find automate light basic. Rune dark farm grow end for find explore automate mine plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 33
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

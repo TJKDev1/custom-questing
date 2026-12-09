@@ -1,0 +1,26 @@
+{
+  "title": "Nether forge ancient",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    0
+  ],
+  "description": "Spell animal water trade nether forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ]
+}

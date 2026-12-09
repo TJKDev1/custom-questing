@@ -1,0 +1,39 @@
+{
+  "title": "Nether nether",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_198/quest_003",
+      "scalepack:chapter_198/quest_005"
+    ]
+  },
+  "description": "Engine craft tower grow for upgrade water seed end. Collect build light basic seed rune power find engine upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 14
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "title": "Engine light farm",
+  "subtitle": "Nether tower explore smelt for storage",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_011/quest_001"
+  ],
+  "visibility": "locked",
+  "description": "Portal gold machine copper village forge village fire advanced light basic trade ancient. A of with advanced copper first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 4
+    }
+  ]
+}

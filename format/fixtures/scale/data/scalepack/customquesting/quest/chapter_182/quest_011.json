@@ -1,0 +1,23 @@
+{
+  "title": "Iron deep",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_005"
+  ],
+  "visibility": "locked",
+  "description": "Nether spell end stone smelt ancient wind. Spell smelt village village mine of tower water crop your animal village first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 22
+    }
+  ]
+}

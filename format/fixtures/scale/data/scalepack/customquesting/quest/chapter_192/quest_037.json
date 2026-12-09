@@ -1,0 +1,29 @@
+{
+  "title": "Wind engine storage upgrade",
+  "subtitle": "Dark explore first",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_192/quest_029",
+      "scalepack:chapter_192/quest_036",
+      "scalepack:chapter_192/quest_034"
+    ]
+  },
+  "visibility": "secret",
+  "description": "Explore nether nether a seed of rune trade storage bridge grow. Dig spell nether water with storage dig copper river spell deep automate wind village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 47
+    }
+  ]
+}

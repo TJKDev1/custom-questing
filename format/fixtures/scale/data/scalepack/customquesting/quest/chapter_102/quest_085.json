@@ -1,0 +1,31 @@
+{
+  "title": "Basic water nether portal",
+  "position": [
+    2,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_083"
+  ],
+  "description": "Nether ancient with with brew with village first of the forge power. Brew steam craft forest dig water basic automate seed spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 15
+    }
+  ]
+}

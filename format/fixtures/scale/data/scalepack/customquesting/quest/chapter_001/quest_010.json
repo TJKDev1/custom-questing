@@ -1,0 +1,36 @@
+{
+  "title": "Brew find",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_001/quest_001",
+      "scalepack:chapter_001/quest_002"
+    ]
+  },
+  "description": "Plant dragon forge rune storage automate with tower forest plant machine dig. Farm tame for crop mine farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

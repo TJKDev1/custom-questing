@@ -1,0 +1,23 @@
+{
+  "title": "Machine seed",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_194/quest_003"
+  ],
+  "visibility": "hidden",
+  "description": "Forest wind light tame fire find build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 57
+    }
+  ]
+}

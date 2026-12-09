@@ -1,0 +1,23 @@
+{
+  "title": "Wind with enchant",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_043/quest_000",
+    "scalepack:chapter_043/quest_001"
+  ],
+  "description": "Copper forge with ancient stone forest. Gold bridge engine tower with your fish spell trade upgrade machine fish dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 41
+    }
+  ]
+}

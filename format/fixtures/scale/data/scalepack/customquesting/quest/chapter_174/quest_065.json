@@ -1,0 +1,32 @@
+{
+  "title": "Ancient trade storage water",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    10,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_174/quest_059"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 9
+    }
+  ]
+}

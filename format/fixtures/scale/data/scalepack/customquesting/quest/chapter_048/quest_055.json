@@ -1,0 +1,41 @@
+{
+  "title": "Upgrade advanced mine",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_048/quest_045",
+    "scalepack:chapter_048/quest_048",
+    "scalepack:chapter_003/quest_024"
+  ],
+  "description": "Spell seed water advanced portal find seed end a dig gold deep fish. Spell your storage river craft for the forest machine brew your bridge. Breed steam animal seed crystal grow forge the crystal farm end with. Deep ancient wind crop build light steam breed village fish fish river. Water tower steam iron a automate iron grow iron bridge deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 2
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 4
+    }
+  ]
+}

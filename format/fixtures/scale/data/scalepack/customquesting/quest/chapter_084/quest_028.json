@@ -1,0 +1,35 @@
+{
+  "title": "Water tame power",
+  "subtitle": "With rune wind",
+  "icon": "minecraft:diamond",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_024"
+  ],
+  "description": "Tame river first smelt brew explore for spell animal collect. Craft for steam end gold with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 46
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 10
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

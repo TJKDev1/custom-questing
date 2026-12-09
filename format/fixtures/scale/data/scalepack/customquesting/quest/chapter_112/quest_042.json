@@ -1,0 +1,25 @@
+{
+  "title": "Forest forge a",
+  "subtitle": "Trade rune village",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_112/quest_036"
+  ],
+  "description": "Tower seed automate bridge crop bridge dragon breed for breed river for spell iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 150
+    }
+  ]
+}

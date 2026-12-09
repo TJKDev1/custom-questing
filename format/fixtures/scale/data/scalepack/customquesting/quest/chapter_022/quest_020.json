@@ -1,0 +1,22 @@
+{
+  "title": "Steam steam",
+  "icon": "minecraft:bread",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_015"
+  ],
+  "description": "Light dig dragon breed collect forge brew. Grow build fish storage portal tower dark build plant engine bridge a river fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 48
+    }
+  ]
+}

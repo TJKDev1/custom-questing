@@ -1,0 +1,33 @@
+{
+  "title": "Basic wind tame plant",
+  "icon": "minecraft:redstone",
+  "position": [
+    0,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_071"
+  ],
+  "visibility": "locked",
+  "description": "Advanced first engine fish brew trade collect deep build ancient. Bridge wind light brew end forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 4
+    }
+  ]
+}

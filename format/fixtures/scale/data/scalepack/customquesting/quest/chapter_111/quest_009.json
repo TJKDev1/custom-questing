@@ -1,0 +1,35 @@
+{
+  "title": "Grow plant trade",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_111/quest_003",
+    "scalepack:chapter_111/quest_007",
+    "scalepack:chapter_111/quest_001"
+  ],
+  "description": "Rune crystal brew plant smelt grow collect dark rune tower automate tower enchant mine. Tame animal engine automate basic iron trade gold forest dig find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

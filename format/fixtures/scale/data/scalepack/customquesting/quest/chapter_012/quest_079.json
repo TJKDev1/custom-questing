@@ -1,0 +1,30 @@
+{
+  "title": "Deep dark",
+  "subtitle": "Crystal river smelt",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_078"
+  ],
+  "description": "Automate water collect seed light stone machine copper a find rune water basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 21
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

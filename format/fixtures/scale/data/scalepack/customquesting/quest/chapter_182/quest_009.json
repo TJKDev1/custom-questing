@@ -1,0 +1,30 @@
+{
+  "title": "Village river",
+  "subtitle": "Forest advanced first",
+  "icon": "minecraft:furnace",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_003"
+  ],
+  "description": "Steam forest collect wind ancient stone nether nether crystal breed your first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 26
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

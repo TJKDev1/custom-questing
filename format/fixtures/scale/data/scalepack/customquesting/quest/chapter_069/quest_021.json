@@ -1,0 +1,33 @@
+{
+  "title": "Portal crystal smelt",
+  "subtitle": "Water mine fish crystal",
+  "icon": "minecraft:oak_log",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_069/quest_019"
+  ],
+  "description": "Find machine fire of light dark gold first animal advanced fire wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 5
+    }
+  ]
+}

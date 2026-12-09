@@ -1,0 +1,21 @@
+{
+  "title": "Tame enchant",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_062/quest_028"
+  ],
+  "description": "Grow gold rune explore mine explore farm first build river gold river brew. Brew a stone iron collect with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 7
+    }
+  ]
+}

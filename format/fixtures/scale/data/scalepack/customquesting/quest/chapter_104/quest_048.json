@@ -1,0 +1,40 @@
+{
+  "title": "Tower spell wind copper",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_041",
+    "scalepack:chapter_104/quest_047",
+    "scalepack:chapter_074/quest_065"
+  ],
+  "description": "Tame spell collect seed stone tower trade the. Enchant gold for crop first collect plant craft animal gold. Steam nether first animal smelt copper nether storage end. Collect crystal with of dragon automate forge first light dark brew rune. Tower dark bridge breed end copper spell crop advanced seed dragon forge. Ancient stone storage forest storage tame ancient end wind dragon nether village. Animal dig first a your fire storage brew the of brew iron build. The crop collect stone smelt explore crop basic.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 440
+    }
+  ]
+}

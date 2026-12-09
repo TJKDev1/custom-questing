@@ -1,0 +1,42 @@
+{
+  "title": "River copper spell for",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": {
+    "count": 2,
+    "of": [
+      "scalepack:chapter_076/quest_013",
+      "scalepack:chapter_076/quest_016",
+      "scalepack:chapter_047/quest_012"
+    ]
+  },
+  "description": "Copper nether enchant rune mine river grow forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 6
+    }
+  ],
+  "optional": true
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Deep light tame",
+  "icon": "minecraft:obsidian",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_009/quest_033"
+  ],
+  "description": "Village brew spell fish dark dragon plant stone end a forest explore. Grow for mine a dig craft brew tame bridge dragon forge dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 470
+    }
+  ]
+}

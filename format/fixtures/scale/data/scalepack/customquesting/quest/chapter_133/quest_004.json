@@ -1,0 +1,23 @@
+{
+  "title": "Collect find portal",
+  "icon": "minecraft:book",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_133/quest_002",
+    "scalepack:chapter_133/quest_000",
+    "scalepack:chapter_133/quest_001"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 18
+    }
+  ]
+}

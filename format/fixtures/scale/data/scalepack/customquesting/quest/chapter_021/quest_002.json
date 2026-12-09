@@ -1,0 +1,38 @@
+{
+  "title": "Rune smelt",
+  "subtitle": "River first craft of breed your",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_021/quest_001",
+    "scalepack:chapter_021/quest_000"
+  ],
+  "description": "Steam portal steam copper fire a spell mine tame enchant animal tame light. Forge spell mine steam fire light first water bridge dragon basic steam spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 50
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 4
+    }
+  ]
+}

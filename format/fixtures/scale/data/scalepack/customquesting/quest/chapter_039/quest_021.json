@@ -1,0 +1,34 @@
+{
+  "title": "Brew with a collect",
+  "subtitle": "Machine copper a copper plant",
+  "icon": "minecraft:redstone",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_039/quest_018"
+  ],
+  "description": "Basic ancient iron tame ancient breed. Nether tower forge water dark smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 6
+    }
+  ],
+  "optional": true
+}

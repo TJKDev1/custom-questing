@@ -1,0 +1,24 @@
+{
+  "title": "Automate light",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_173/quest_027",
+    "scalepack:chapter_173/quest_032",
+    "scalepack:chapter_173/quest_030"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 58
+    }
+  ]
+}

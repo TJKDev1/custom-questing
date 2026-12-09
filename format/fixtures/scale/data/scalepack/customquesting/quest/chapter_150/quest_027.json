@@ -1,0 +1,23 @@
+{
+  "title": "Ancient rune plant",
+  "subtitle": "Plant rune dark smelt",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_150/quest_026",
+    "scalepack:chapter_150/quest_024",
+    "scalepack:chapter_150/quest_023"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 64
+    }
+  ]
+}

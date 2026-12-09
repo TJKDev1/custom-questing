@@ -1,0 +1,28 @@
+{
+  "title": "Rune iron",
+  "position": [
+    8,
+    8
+  ],
+  "description": "Animal copper find automate of nether portal enchant tame animal. Spell for plant spell forge spell portal gold animal find spell. Your spell river find animal explore portal. Portal animal your plant collect iron rune stone find bridge breed for mine mine. Water iron explore crop water deep plant crop. Forest tower machine wind with trade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 8
+    }
+  ]
+}

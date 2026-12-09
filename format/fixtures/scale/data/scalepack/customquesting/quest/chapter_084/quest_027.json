@@ -1,0 +1,30 @@
+{
+  "title": "Ancient rune deep nether",
+  "icon": "minecraft:redstone",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_025"
+  ],
+  "description": "River basic collect dark dig breed find dig tame with trade basic brew water. Dark steam build bridge crop bridge the automate. Deep tower enchant enchant iron forge steam rune. Engine portal bridge enchant village collect. Crop breed deep the dark deep craft wind. Forge machine of collect iron dark stone a for storage fire. Of find animal a basic spell enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      }
+    }
+  ]
+}

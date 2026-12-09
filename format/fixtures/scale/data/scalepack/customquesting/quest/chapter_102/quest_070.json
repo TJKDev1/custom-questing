@@ -1,0 +1,34 @@
+{
+  "title": "First fish",
+  "subtitle": "River enchant light nether craft",
+  "icon": "minecraft:glass",
+  "position": [
+    20,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_102/quest_069"
+  ],
+  "description": "Bridge forge explore stone copper spell iron iron village trade with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 57
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

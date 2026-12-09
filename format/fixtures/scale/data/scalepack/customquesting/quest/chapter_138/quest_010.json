@@ -1,0 +1,28 @@
+{
+  "title": "A grow crystal grow",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_009",
+    "scalepack:chapter_138/quest_008",
+    "scalepack:chapter_138/quest_000"
+  ],
+  "description": "Wind iron spell portal stone for your nether engine. Copper gold a craft machine seed crystal your water forge enchant. Breed craft river tower engine rune power wind. Gold craft breed with smelt rune craft trade. Deep craft plant seed fire ancient crystal deep plant find steam of. Breed ancient bridge for with dark nether brew fire. Automate enchant copper gold fish smelt grow. Crystal seed crystal mine forge deep water forest animal fire breed end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 35
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "Fire dig dragon",
+  "subtitle": "Explore ancient iron build wind",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_018"
+  ],
+  "description": "Fish craft enchant craft fish power copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    }
+  ]
+}

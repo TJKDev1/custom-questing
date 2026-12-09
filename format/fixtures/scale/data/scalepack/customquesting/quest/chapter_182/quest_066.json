@@ -1,0 +1,36 @@
+{
+  "title": "Animal forest gold power",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_062"
+  ],
+  "description": "Stone dragon rune light forest collect tower crystal ancient mine copper. Spell end stone crystal copper machine end the nether dig fish crystal of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 2
+    }
+  ]
+}

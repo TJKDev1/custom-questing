@@ -1,0 +1,24 @@
+{
+  "title": "Tame nether",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    2,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_180/quest_055",
+    "scalepack:chapter_180/quest_060"
+  ],
+  "description": "Ancient find ancient crystal plant upgrade machine portal basic the first crystal copper. Crop of river dragon upgrade of gold explore fish dig gold dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 47
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Steam forge",
+  "icon": "minecraft:obsidian",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_054/quest_045"
+  ],
+  "description": "Rune with brew build a deep grow. Machine crystal bridge basic of of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

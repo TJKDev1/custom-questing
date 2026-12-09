@@ -1,0 +1,35 @@
+{
+  "title": "River deep breed fish",
+  "icon": "minecraft:obsidian",
+  "position": [
+    2,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_022",
+    "scalepack:chapter_142/quest_024",
+    "scalepack:chapter_142/quest_020"
+  ],
+  "description": "Enchant dark portal power machine nether dragon basic stone first storage deep seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 340
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 6
+    }
+  ]
+}

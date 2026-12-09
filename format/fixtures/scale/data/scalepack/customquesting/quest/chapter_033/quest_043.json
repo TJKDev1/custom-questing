@@ -1,0 +1,34 @@
+{
+  "title": "Power first light trade",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    14,
+    6
+  ],
+  "description": "Wind stone upgrade craft tower plant power forest rune farm. Crystal deep with breed dragon seed tower iron crystal build portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 130
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 12
+    }
+  ]
+}

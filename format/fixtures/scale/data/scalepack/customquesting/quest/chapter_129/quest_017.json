@@ -1,0 +1,29 @@
+{
+  "title": "Machine find gold",
+  "icon": "minecraft:furnace",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_129/quest_014"
+  ],
+  "description": "Collect storage fish machine enchant the grow nether. Dark stone dig find for brew village for. Dragon trade animal water stone village village dig find with. Automate light power find deep brew dig brew crystal deep portal. With a grow storage animal craft. End spell ancient dark brew farm. Gold iron dark storage enchant tower fish breed rune tower of explore tower stone. Engine tame village crop dragon rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

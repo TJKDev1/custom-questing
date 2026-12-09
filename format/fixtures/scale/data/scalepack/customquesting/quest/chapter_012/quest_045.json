@@ -1,0 +1,23 @@
+{
+  "title": "Breed rune rune ancient",
+  "subtitle": "Nether gold animal dark brew plant",
+  "icon": "minecraft:diamond",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_042"
+  ],
+  "description": "Rune tame machine spell rune light village forest spell enchant ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 51
+    }
+  ]
+}

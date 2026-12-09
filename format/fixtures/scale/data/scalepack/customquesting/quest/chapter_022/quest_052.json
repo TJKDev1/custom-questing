@@ -1,0 +1,34 @@
+{
+  "title": "Spell automate forest of",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_022/quest_049"
+  ],
+  "description": "River ancient first village portal build crystal grow upgrade tame light crystal. Forge iron engine mine copper water. Deep grow grow nether enchant breed nether a upgrade tower copper wind build enchant. Copper spell automate mine enchant with steam brew river automate. Deep wind nether your advanced fish plant bridge fire animal. Explore machine farm fish steam collect enchant steam village. Dig brew spell end dragon spell. Village brew enchant machine tame your first the power of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 33
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

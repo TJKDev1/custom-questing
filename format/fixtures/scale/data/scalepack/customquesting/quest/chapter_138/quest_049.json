@@ -1,0 +1,24 @@
+{
+  "title": "Crop first stone find",
+  "icon": "minecraft:oak_log",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_046",
+    "scalepack:chapter_138/quest_043",
+    "scalepack:chapter_138/quest_045"
+  ],
+  "description": "A light forge stone smelt crop light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 53
+    }
+  ]
+}

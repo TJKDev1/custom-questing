@@ -1,0 +1,38 @@
+{
+  "title": "Crop forest seed",
+  "icon": "minecraft:book",
+  "position": [
+    22,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_043"
+  ],
+  "description": "Basic smelt rune spell rune breed farm machine village copper. Dragon mine a grow smelt dragon iron plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 42
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 12
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 42
+    }
+  ]
+}

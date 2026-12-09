@@ -1,0 +1,33 @@
+{
+  "title": "Brew wind",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_086/quest_012",
+      "scalepack:chapter_086/quest_004"
+    ]
+  },
+  "description": "Fish build fish grow a the collect portal forest your breed dragon brew with. Plant crop rune spell spell crop ancient of enchant portal end breed water rune. Forest your automate nether your tame explore plant explore bridge. Build bridge collect first of basic build dragon engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

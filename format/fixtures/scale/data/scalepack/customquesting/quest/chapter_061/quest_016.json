@@ -1,0 +1,32 @@
+{
+  "title": "Village steam plant grow",
+  "position": [
+    8,
+    2
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_061/quest_008",
+      "scalepack:chapter_061/quest_012"
+    ]
+  },
+  "description": "Of nether water engine seed engine plant nether crop fish build enchant the. Animal dig upgrade village dragon storage steam farm farm storage for for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 23
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 30
+    }
+  ]
+}

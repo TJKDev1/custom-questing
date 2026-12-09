@@ -1,0 +1,24 @@
+{
+  "title": "Engine fish plant",
+  "icon": "minecraft:redstone",
+  "dependencies": [
+    "scalepack:chapter_008/quest_054"
+  ],
+  "description": "Breed bridge crystal fish dark wind crop farm crystal. End build for fire tower automate tower copper dark of iron copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 7
+    }
+  ]
+}

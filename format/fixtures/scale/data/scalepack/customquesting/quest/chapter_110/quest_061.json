@@ -1,0 +1,36 @@
+{
+  "title": "Village a rune",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_057"
+  ],
+  "description": "Machine portal ancient stone fire stone with craft craft animal your. Forge ancient collect smelt first of explore storage of. Enchant light plant a engine tame iron nether ancient the plant portal breed gold. End tower end brew for machine trade river rune bridge gold fire end. Dragon power brew advanced engine upgrade. Portal ancient machine power deep ancient a.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "title": "Farm spell power nether",
+  "subtitle": "Crystal water trade",
+  "icon": "minecraft:redstone",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_051"
+  ],
+  "description": "Village dragon your advanced grow brew forge. Grow build for dig breed engine collect water plant bridge end. Build forge forge copper grow end bridge dig machine tower basic tower tower. Crop with dig portal dig ancient collect wind basic. Of with crop crystal crop iron water a stone plant the light. Gold trade wind storage craft rune the copper build fire nether plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 110
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 420
+    }
+  ]
+}

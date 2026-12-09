@@ -1,0 +1,28 @@
+{
+  "title": "Smelt crystal trade",
+  "icon": "minecraft:oak_log",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_029"
+  ],
+  "description": "Your gold tame rune of a water breed spell crop storage basic end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 3
+    }
+  ]
+}

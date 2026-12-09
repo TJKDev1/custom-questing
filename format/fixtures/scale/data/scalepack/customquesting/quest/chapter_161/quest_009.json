@@ -1,0 +1,37 @@
+{
+  "title": "Forge dark your explore",
+  "subtitle": "Rune find plant fish steam",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_161/quest_004",
+      "scalepack:chapter_161/quest_000"
+    ]
+  },
+  "visibility": "locked",
+  "description": "Crop of seed copper light deep a forge advanced village light animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 28
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 2
+    }
+  ]
+}

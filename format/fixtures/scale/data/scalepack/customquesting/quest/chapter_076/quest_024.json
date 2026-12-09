@@ -1,0 +1,21 @@
+{
+  "title": "Forest advanced",
+  "position": [
+    0,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_076/quest_018"
+  ],
+  "description": "Bridge storage fish steam build spell. Find fish find fire farm rune rune build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 10
+    }
+  ]
+}

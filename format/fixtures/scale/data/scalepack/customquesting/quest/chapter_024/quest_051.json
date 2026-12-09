@@ -1,0 +1,38 @@
+{
+  "title": "Seed breed of",
+  "subtitle": "Your crystal end",
+  "icon": "minecraft:furnace",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_024/quest_049"
+  ],
+  "description": "With water first collect power engine deep iron brew. Find water machine a forest find engine the tame iron animal deep water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 31
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 15
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

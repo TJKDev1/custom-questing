@@ -1,0 +1,21 @@
+{
+  "title": "Trade deep brew basic",
+  "position": [
+    4,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_148/quest_070"
+  ],
+  "description": "Smelt tame collect find first build light. Smelt nether automate upgrade fire portal of portal nether crop seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 6
+    }
+  ]
+}

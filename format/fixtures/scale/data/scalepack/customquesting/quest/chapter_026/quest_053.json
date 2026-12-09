@@ -1,0 +1,32 @@
+{
+  "title": "Brew end upgrade",
+  "icon": "minecraft:obsidian",
+  "position": [
+    10,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_026/quest_048"
+  ],
+  "description": "Power end crystal stone smelt storage forest find. End animal engine a dragon with stone of water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 25
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 11
+    }
+  ]
+}

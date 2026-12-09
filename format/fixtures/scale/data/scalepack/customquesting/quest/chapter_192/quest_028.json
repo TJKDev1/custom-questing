@@ -1,0 +1,30 @@
+{
+  "title": "Explore plant steam explore",
+  "position": [
+    8,
+    4
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_192/quest_027",
+    "scalepack:chapter_098/quest_024"
+  ],
+  "description": "Enchant water village water iron your storage machine with steam basic nether portal. First nether first your ancient brew bridge forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

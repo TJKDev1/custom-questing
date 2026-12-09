@@ -1,0 +1,32 @@
+{
+  "title": "Copper seed ancient for",
+  "icon": "minecraft:obsidian",
+  "position": [
+    6,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_104/quest_060"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 14
+    }
+  ]
+}

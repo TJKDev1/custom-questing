@@ -1,0 +1,30 @@
+{
+  "title": "For advanced advanced farm",
+  "icon": "minecraft:furnace",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_179/quest_017"
+  ],
+  "description": "Craft deep water fish river water river rune trade rune fish fire wind copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 18
+    }
+  ]
+}

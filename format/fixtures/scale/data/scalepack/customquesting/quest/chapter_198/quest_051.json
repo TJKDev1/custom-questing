@@ -1,0 +1,27 @@
+{
+  "title": "Machine river automate",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_198/quest_049"
+  ],
+  "description": "Ancient river portal basic copper craft copper dragon basic portal.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    }
+  ],
+  "optional": true
+}

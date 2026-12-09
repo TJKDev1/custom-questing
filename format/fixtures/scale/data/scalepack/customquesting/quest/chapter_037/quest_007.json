@@ -1,0 +1,29 @@
+{
+  "title": "With trade deep",
+  "icon": "minecraft:book",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_037/quest_006"
+  ],
+  "description": "Brew basic seed crystal for machine crop iron steam. Animal wind upgrade explore basic advanced stone seed river mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 240
+    }
+  ]
+}

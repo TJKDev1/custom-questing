@@ -1,0 +1,23 @@
+{
+  "title": "River deep",
+  "subtitle": "A stone nether dark forest fish",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    20,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_017"
+  ],
+  "description": "Fire plant dragon fire power craft machine grow copper. Breed build basic first plant dig a steam seed wind plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 12
+    }
+  ]
+}

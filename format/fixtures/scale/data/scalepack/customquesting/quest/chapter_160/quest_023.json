@@ -1,0 +1,25 @@
+{
+  "title": "Mine crystal",
+  "icon": "minecraft:oak_log",
+  "position": [
+    22,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_160/quest_013",
+    "scalepack:chapter_160/quest_022",
+    "scalepack:chapter_160/quest_019",
+    "scalepack:chapter_137/quest_042"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 14
+    }
+  ]
+}

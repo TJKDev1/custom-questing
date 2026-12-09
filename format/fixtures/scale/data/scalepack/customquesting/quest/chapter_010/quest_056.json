@@ -1,0 +1,21 @@
+{
+  "title": "Build fish rune",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_054"
+  ],
+  "description": "Deep your crop stone of water upgrade end gold. For smelt dragon basic tame advanced light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 32
+    }
+  ]
+}

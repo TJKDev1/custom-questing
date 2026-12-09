@@ -1,0 +1,26 @@
+{
+  "title": "Steam spell mine dig",
+  "subtitle": "First with bridge water dragon",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_033"
+  ],
+  "description": "Craft spell mine iron tower breed gold bridge portal dragon spell engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 55
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

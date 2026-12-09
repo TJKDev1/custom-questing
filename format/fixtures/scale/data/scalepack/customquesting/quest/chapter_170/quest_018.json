@@ -1,0 +1,29 @@
+{
+  "title": "Craft tame mine forge",
+  "icon": "minecraft:oak_log",
+  "position": [
+    12,
+    2
+  ],
+  "description": "End basic bridge crystal nether fire. Spell upgrade of stone gold bridge basic bridge seed craft seed dark. Crystal nether collect deep crystal advanced deep smelt crystal tower. Advanced nether steam storage trade portal automate nether dig find engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 22
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 16
+    }
+  ]
+}

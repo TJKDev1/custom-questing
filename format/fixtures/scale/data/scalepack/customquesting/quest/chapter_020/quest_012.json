@@ -1,0 +1,23 @@
+{
+  "title": "Grow build first",
+  "icon": "minecraft:oak_log",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_006",
+    "scalepack:chapter_020/quest_004"
+  ],
+  "description": "Grow fire machine for advanced crop. For find a stone basic crystal rune enchant enchant mine engine find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 43
+    }
+  ]
+}

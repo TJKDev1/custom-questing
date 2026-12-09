@@ -1,0 +1,22 @@
+{
+  "title": "Forest machine enchant collect",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    2,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_000"
+  ],
+  "description": "Water forge crop trade your crystal enchant brew power tame copper. Farm ancient crystal plant wind tame craft with your engine mine light advanced forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 15
+    }
+  ]
+}

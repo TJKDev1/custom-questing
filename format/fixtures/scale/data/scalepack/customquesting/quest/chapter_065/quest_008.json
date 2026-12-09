@@ -1,0 +1,22 @@
+{
+  "title": "Light engine machine with",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    16,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_065/quest_005"
+  ],
+  "description": "Grow upgrade first end your storage end power the. Ancient copper dig iron nether advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 4
+    }
+  ]
+}

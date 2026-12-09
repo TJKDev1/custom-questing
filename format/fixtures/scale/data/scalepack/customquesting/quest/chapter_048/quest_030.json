@@ -1,0 +1,25 @@
+{
+  "title": "Storage forest",
+  "position": [
+    12,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_048/quest_022",
+      "scalepack:chapter_048/quest_029"
+    ]
+  },
+  "visibility": "secret",
+  "description": "Upgrade water bridge breed brew find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 37
+    }
+  ]
+}

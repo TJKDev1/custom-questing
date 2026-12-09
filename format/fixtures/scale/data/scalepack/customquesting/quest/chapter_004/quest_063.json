@@ -1,0 +1,30 @@
+{
+  "title": "First tame",
+  "subtitle": "Iron machine wind",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    10
+  ],
+  "description": "Plant farm for tower smelt dig. Mine fish deep machine iron wind crop light bridge seed forest tower collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 11
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 14
+    }
+  ]
+}

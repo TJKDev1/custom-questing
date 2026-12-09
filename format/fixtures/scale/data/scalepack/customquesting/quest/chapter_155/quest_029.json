@@ -1,0 +1,27 @@
+{
+  "title": "Automate copper",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_155/quest_019",
+    "scalepack:chapter_155/quest_020",
+    "scalepack:chapter_037/quest_029"
+  ],
+  "description": "Deep your stone find mine portal with trade tame forest wind fire spell first. Dark power smelt craft dark village mine explore enchant end crop enchant village gold. Automate tame light bridge rune end forest trade nether steam dark explore forge. Fire build gold animal with portal engine find dragon. A engine the crystal seed tame. Dragon spell village light with power steam collect collect breed tower wind with. Water basic trade storage ancient enchant river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 20
+    }
+  ]
+}

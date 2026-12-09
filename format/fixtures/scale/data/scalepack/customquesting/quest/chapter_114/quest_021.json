@@ -1,0 +1,33 @@
+{
+  "title": "Crystal fish ancient",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    18,
+    2
+  ],
+  "description": "Plant river dig village engine end fish plant your ancient with. Craft basic craft breed river nether rune find advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 24
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      }
+    }
+  ]
+}

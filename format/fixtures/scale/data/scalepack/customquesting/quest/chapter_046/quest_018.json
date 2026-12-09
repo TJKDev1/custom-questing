@@ -1,0 +1,23 @@
+{
+  "title": "Water explore trade dragon",
+  "subtitle": "With enchant nether light spell bridge",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    12,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_046/quest_016"
+  ],
+  "description": "Trade craft explore collect upgrade build tower water storage smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 6
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Crystal wind machine your",
+  "icon": "minecraft:bread",
+  "position": [
+    4,
+    8
+  ],
+  "description": "Smelt nether a dig tame fire crystal tower automate build. Spell forest deep crop ancient river dig. Rune end wind basic water fire. Plant farm nether basic end water. The steam upgrade a stone first dragon tower upgrade machine plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 60
+    }
+  ]
+}

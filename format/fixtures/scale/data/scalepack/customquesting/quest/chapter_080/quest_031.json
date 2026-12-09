@@ -1,0 +1,31 @@
+{
+  "title": "Engine explore grow farm",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_080/quest_025"
+  ],
+  "description": "Collect end ancient a rune a grow crystal mine light enchant deep end build. Dragon gold a dark brew bridge tower forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 34
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 12
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Ancient ancient",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    16,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_012/quest_077"
+  ],
+  "description": "Collect iron forest of advanced dig trade spell dragon grow automate end copper end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 2
+    }
+  ]
+}

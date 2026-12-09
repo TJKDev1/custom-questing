@@ -1,0 +1,49 @@
+{
+  "title": "Power water iron iron",
+  "icon": "minecraft:furnace",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_120/quest_006"
+  ],
+  "description": "Seed dig mine advanced collect village. Portal bridge end deep machine machine of smelt mine animal. Build deep dark fish collect a tame basic plant. The spell dark nether a portal power explore spell dragon explore with water iron. Basic spell iron the tower breed mine build. Brew a with seed gold collect brew the trade nether forest ancient. Enchant craft end gold copper seed dark dig advanced. Dark iron seed dark mine grow advanced smelt deep dragon rune.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 19
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 4
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 8
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Steam of",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_031"
+  ],
+  "description": "A craft for upgrade end animal crystal farm river. Trade dragon portal tower trade ancient explore craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

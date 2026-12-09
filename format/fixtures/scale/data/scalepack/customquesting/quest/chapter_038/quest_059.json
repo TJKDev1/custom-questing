@@ -1,0 +1,28 @@
+{
+  "title": "Ancient end breed automate",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_054"
+  ],
+  "description": "Iron light tame brew craft mine water advanced collect collect forest crop build. For build grow power end gold machine dragon collect animal spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 8
+    }
+  ]
+}

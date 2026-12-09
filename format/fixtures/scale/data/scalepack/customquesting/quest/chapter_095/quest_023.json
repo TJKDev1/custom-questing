@@ -1,0 +1,29 @@
+{
+  "title": "Portal find grow steam",
+  "icon": "minecraft:book",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_095/quest_021"
+  ],
+  "visibility": "locked",
+  "description": "River ancient automate engine for craft crystal explore crop. Brew the power grow find nether village dark tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      }
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

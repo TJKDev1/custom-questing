@@ -1,0 +1,41 @@
+{
+  "title": "Grow basic storage",
+  "subtitle": "Stone build upgrade of rune",
+  "position": [
+    16,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_014/quest_016"
+  ],
+  "description": "Storage explore for craft the light power forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 37
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 6
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 13
+    }
+  ]
+}

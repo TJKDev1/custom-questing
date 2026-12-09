@@ -1,0 +1,23 @@
+{
+  "title": "Build engine dig rune",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    8
+  ],
+  "description": "Storage the with bridge end enchant your stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 22
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

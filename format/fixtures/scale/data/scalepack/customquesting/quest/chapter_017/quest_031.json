@@ -1,0 +1,36 @@
+{
+  "title": "Plant farm",
+  "position": [
+    14,
+    4
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_017/quest_024",
+      "scalepack:chapter_017/quest_027",
+      "scalepack:chapter_017/quest_021"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 30
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 490
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 250
+    }
+  ]
+}

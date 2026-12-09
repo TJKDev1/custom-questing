@@ -1,0 +1,18 @@
+{
+  "title": "Dark upgrade build the",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_060"
+  ],
+  "visibility": "locked",
+  "description": "Automate fish mine enchant automate of with. Farm dragon iron dragon tame dragon crop end automate spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

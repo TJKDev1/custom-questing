@@ -1,0 +1,22 @@
+{
+  "title": "Advanced river fish explore",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_049/quest_006"
+  ],
+  "visibility": "locked",
+  "description": "Steam the with bridge ancient a stone find mine wind dig dig. Trade brew stone advanced portal copper seed nether breed grow storage village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

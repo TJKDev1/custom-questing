@@ -1,0 +1,31 @@
+{
+  "title": "Craft build the",
+  "icon": "minecraft:wheat",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_074/quest_030",
+    "scalepack:chapter_071/quest_002"
+  ],
+  "description": "Tame dragon fish seed of iron your stone your seed trade with tower grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 55
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 3
+    }
+  ]
+}

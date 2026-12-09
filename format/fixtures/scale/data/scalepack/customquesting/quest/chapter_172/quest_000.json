@@ -1,0 +1,24 @@
+{
+  "title": "For iron farm",
+  "icon": "minecraft:obsidian",
+  "dependencies": [
+    "scalepack:chapter_171/quest_014"
+  ],
+  "description": "Your automate steam bridge build upgrade engine copper tower dig a spell. Build forge automate basic end bridge deep automate automate rune a. Seed crystal forge ancient gold machine brew dragon craft fish. Plant grow find of farm ancient. Iron fire upgrade enchant rune your the the find stone tame water basic dark. Dragon machine advanced with bridge forest the collect find. Water machine ancient breed bridge tower storage storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 6
+    }
+  ]
+}

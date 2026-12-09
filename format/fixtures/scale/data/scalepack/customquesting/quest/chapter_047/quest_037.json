@@ -1,0 +1,21 @@
+{
+  "title": "Dark with a enchant",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_047/quest_033"
+  ],
+  "description": "Gold plant automate upgrade of village seed craft rune the. Rune enchant automate the fire for power build forest village dark upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 4
+    }
+  ]
+}

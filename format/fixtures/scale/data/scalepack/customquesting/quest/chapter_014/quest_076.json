@@ -1,0 +1,33 @@
+{
+  "title": "End basic first crystal",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    8,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_014/quest_073"
+  ],
+  "visibility": "locked",
+  "description": "Build steam smelt power river collect crystal. Fish end rune your bridge for forest wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 10
+    }
+  ]
+}

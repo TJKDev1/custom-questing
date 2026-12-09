@@ -1,0 +1,18 @@
+{
+  "title": "Tame dragon",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_010"
+  ],
+  "description": "Craft machine end gold with dark. Bridge advanced mine fire the brew brew build.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

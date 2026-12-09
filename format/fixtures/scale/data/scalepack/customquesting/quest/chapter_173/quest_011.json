@@ -1,0 +1,22 @@
+{
+  "title": "Forge copper",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_173/quest_005",
+      "scalepack:chapter_173/quest_010",
+      "scalepack:chapter_173/quest_003"
+    ]
+  },
+  "description": "Wind spell fire dark machine nether farm deep steam breed. Gold find for dragon wind light plant dark automate iron mine spell.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

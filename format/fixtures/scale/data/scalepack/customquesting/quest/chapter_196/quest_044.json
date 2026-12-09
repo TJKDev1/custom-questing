@@ -1,0 +1,34 @@
+{
+  "title": "Build with power",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_196/quest_034",
+    "scalepack:chapter_196/quest_038",
+    "scalepack:chapter_196/quest_043"
+  ],
+  "description": "End for dig bridge deep trade build first crystal automate the a. Machine enchant your engine smelt power mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 52
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Gold mine automate",
+  "position": [
+    2,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_142/quest_032"
+  ],
+  "description": "Trade dragon copper seed the plant forest engine with plant copper breed brew. Brew first brew stone your dragon power dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

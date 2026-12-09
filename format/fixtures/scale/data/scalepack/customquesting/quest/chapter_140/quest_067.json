@@ -1,0 +1,34 @@
+{
+  "title": "Of collect grow of",
+  "icon": "minecraft:obsidian",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_140/quest_061",
+      "scalepack:chapter_140/quest_057"
+    ]
+  },
+  "description": "Storage crop gold ancient power tower crystal fire spell river breed deep. Of smelt craft breed stone for with with forge animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 320
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

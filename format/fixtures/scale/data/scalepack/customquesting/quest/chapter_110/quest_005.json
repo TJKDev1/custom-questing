@@ -1,0 +1,22 @@
+{
+  "title": "Craft a upgrade seed",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    10,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_110/quest_002"
+  ],
+  "description": "Village explore for for dragon farm fish seed river brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 43
+    }
+  ]
+}

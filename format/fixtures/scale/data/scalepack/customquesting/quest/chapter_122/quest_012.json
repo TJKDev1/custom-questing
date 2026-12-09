@@ -1,0 +1,32 @@
+{
+  "title": "Smelt light river",
+  "position": [
+    0,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_122/quest_009"
+  ],
+  "visibility": "locked",
+  "description": "Find engine light spell water bridge end enchant the dark find copper collect. Rune deep craft build river seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 2
+    }
+  ]
+}

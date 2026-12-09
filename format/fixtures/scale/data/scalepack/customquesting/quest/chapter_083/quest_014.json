@@ -1,0 +1,35 @@
+{
+  "title": "Steam upgrade village",
+  "subtitle": "Advanced forge rune steam collect",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_083/quest_009"
+  ],
+  "description": "Enchant wind first seed automate brew light your. Crystal crystal light rune dragon build with smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      }
+    }
+  ]
+}

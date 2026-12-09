@@ -1,0 +1,22 @@
+{
+  "title": "Fish craft crop automate",
+  "subtitle": "Seed farm crystal plant advanced wind",
+  "icon": "minecraft:oak_log",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_047"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 7
+    }
+  ]
+}

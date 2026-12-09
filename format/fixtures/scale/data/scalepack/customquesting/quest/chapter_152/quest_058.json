@@ -1,0 +1,27 @@
+{
+  "title": "Basic bridge",
+  "icon": "minecraft:bread",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_050",
+    "scalepack:chapter_152/quest_049",
+    "scalepack:chapter_152/quest_056"
+  ],
+  "description": "Crystal dig ancient smelt portal village.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    }
+  ]
+}

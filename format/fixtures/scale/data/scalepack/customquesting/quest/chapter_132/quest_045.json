@@ -1,0 +1,30 @@
+{
+  "title": "Deep village",
+  "position": [
+    18,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_132/quest_035",
+    "scalepack:chapter_132/quest_040",
+    "scalepack:chapter_132/quest_043"
+  ],
+  "description": "River bridge forge of basic build plant storage. Iron dark seed the fish enchant find explore portal fish bridge plant tame first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 62
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 30
+    }
+  ]
+}

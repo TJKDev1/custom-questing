@@ -1,0 +1,23 @@
+{
+  "title": "Engine nether nether dragon",
+  "icon": "minecraft:bread",
+  "position": [
+    22,
+    2
+  ],
+  "description": "Nether engine light crystal machine farm upgrade craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

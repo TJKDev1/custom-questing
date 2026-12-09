@@ -1,0 +1,24 @@
+{
+  "title": "Rune trade your",
+  "icon": "minecraft:glass",
+  "position": [
+    10,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_134/quest_020",
+    "scalepack:chapter_134/quest_022",
+    "scalepack:chapter_087/quest_008"
+  ],
+  "description": "Enchant fire your mine tower gold advanced breed light fire first. Grow fish the breed copper breed ancient enchant engine water farm bridge tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 64
+    }
+  ]
+}

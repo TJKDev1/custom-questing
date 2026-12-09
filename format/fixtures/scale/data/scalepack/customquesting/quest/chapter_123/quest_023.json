@@ -1,0 +1,45 @@
+{
+  "title": "Village of",
+  "icon": "minecraft:wheat",
+  "position": [
+    22,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_123/quest_020",
+    "scalepack:chapter_123/quest_017",
+    "scalepack:chapter_123/quest_019"
+  ],
+  "description": "Stone a fire engine animal spell plant basic seed tower with upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 52
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 160
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

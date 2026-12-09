@@ -1,0 +1,22 @@
+{
+  "title": "Forest farm a",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_196/quest_021"
+  ],
+  "description": "Rune copper fish the build the tame trade enchant a. Dig craft machine advanced dragon collect grow gold of storage your collect tower.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 59
+    }
+  ]
+}

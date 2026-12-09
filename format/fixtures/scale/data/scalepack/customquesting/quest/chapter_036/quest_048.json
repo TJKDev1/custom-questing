@@ -1,0 +1,32 @@
+{
+  "title": "Automate crystal",
+  "icon": "minecraft:obsidian",
+  "position": [
+    0,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_036/quest_047",
+    "scalepack:chapter_036/quest_044",
+    "scalepack:chapter_036/quest_042"
+  ],
+  "description": "Farm bridge fire the ancient rune. Find storage craft tame automate farm portal farm trade for upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      }
+    }
+  ],
+  "optional": true
+}

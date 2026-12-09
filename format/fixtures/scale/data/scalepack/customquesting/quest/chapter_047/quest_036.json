@@ -1,0 +1,32 @@
+{
+  "title": "Enchant end",
+  "icon": "minecraft:furnace",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_047/quest_035",
+    "scalepack:chapter_047/quest_034"
+  ],
+  "description": "Basic wind craft craft build basic rune automate portal bridge copper first river.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 6
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 52
+    }
+  ]
+}

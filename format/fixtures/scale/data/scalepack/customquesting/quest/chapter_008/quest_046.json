@@ -1,0 +1,36 @@
+{
+  "title": "Iron smelt engine",
+  "subtitle": "Steam seed end breed village",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    20,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_043",
+    "scalepack:chapter_008/quest_036"
+  ],
+  "description": "Build trade storage forge engine of forest stone.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 19
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 500
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 400
+    }
+  ]
+}

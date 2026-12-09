@@ -1,0 +1,36 @@
+{
+  "title": "Grow light",
+  "icon": "minecraft:obsidian",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_191/quest_001",
+    "scalepack:chapter_191/quest_004",
+    "scalepack:chapter_191/quest_000"
+  ],
+  "description": "Mine farm engine find spell rune tame deep plant mine upgrade dig deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 450
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 100
+    }
+  ]
+}

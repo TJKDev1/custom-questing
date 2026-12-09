@@ -1,0 +1,21 @@
+{
+  "title": "End copper stone",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_180/quest_019"
+  ],
+  "description": "Upgrade tame forest ancient spell ancient explore portal. Breed forest light automate mine seed for machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 34
+    }
+  ]
+}

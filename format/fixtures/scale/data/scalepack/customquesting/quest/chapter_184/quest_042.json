@@ -1,0 +1,25 @@
+{
+  "title": "Mine your crystal trade",
+  "subtitle": "Ancient automate basic farm nether",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_039"
+  ],
+  "description": "Power advanced your bridge a dig your gold.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

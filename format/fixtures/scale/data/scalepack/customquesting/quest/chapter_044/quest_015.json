@@ -1,0 +1,33 @@
+{
+  "title": "Power ancient",
+  "icon": "minecraft:diamond",
+  "position": [
+    6,
+    2
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_044/quest_012"
+  ],
+  "description": "For enchant light fish storage the breed a basic ancient copper power fish. Breed deep enchant first machine forge forge your farm smelt water the crystal enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 8
+    }
+  ]
+}

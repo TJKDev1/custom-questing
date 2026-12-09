@@ -1,0 +1,22 @@
+{
+  "title": "Gold explore collect",
+  "icon": "minecraft:bread",
+  "position": [
+    10,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_090/quest_036"
+  ],
+  "description": "River grow end dark tame craft stone basic. For portal the collect crystal crop river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 6
+    }
+  ]
+}

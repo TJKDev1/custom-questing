@@ -1,0 +1,23 @@
+{
+  "title": "End advanced dark",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_115/quest_009",
+    "scalepack:chapter_115/quest_007"
+  ],
+  "description": "Steam build advanced nether fish of brew ancient storage grow breed dark portal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 11
+    }
+  ]
+}

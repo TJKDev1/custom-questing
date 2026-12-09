@@ -1,0 +1,22 @@
+{
+  "title": "Tower dark",
+  "icon": "minecraft:wheat",
+  "position": [
+    2,
+    12
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_069"
+  ],
+  "description": "Collect advanced wind light fish breed light river seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 51
+    }
+  ]
+}

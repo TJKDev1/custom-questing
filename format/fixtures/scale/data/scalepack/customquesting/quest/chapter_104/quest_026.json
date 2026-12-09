@@ -1,0 +1,31 @@
+{
+  "title": "Dragon dark explore",
+  "subtitle": "Rune deep fish water engine",
+  "icon": "minecraft:furnace",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_104/quest_024"
+  ],
+  "visibility": "hidden",
+  "description": "Your engine for plant your trade. Breed forest brew mine explore grow village forest engine advanced plant forge.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 7
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

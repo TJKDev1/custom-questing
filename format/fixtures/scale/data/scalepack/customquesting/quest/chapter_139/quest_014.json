@@ -1,0 +1,30 @@
+{
+  "title": "Rune rune",
+  "subtitle": "Copper first grow",
+  "position": [
+    4,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_139/quest_012"
+  ],
+  "description": "Copper power tame forge crystal spell for portal explore farm breed smelt.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 2
+    }
+  ]
+}

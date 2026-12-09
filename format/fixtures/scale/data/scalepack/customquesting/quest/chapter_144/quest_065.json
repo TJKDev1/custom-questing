@@ -1,0 +1,33 @@
+{
+  "title": "Upgrade upgrade craft",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_144/quest_062",
+      "scalepack:chapter_144/quest_055",
+      "scalepack:chapter_144/quest_056"
+    ]
+  },
+  "description": "Tower explore gold breed river forge upgrade bridge fish automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 210
+    }
+  ]
+}

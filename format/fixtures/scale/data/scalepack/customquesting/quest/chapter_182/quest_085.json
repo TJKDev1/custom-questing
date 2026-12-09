@@ -1,0 +1,23 @@
+{
+  "title": "River storage",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    2,
+    14
+  ],
+  "dependencies": [
+    "scalepack:chapter_182/quest_080"
+  ],
+  "visibility": "hidden",
+  "description": "Rune advanced tame wind dark steam forge rune basic smelt animal steam the ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 57
+    }
+  ]
+}

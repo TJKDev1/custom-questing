@@ -1,0 +1,26 @@
+{
+  "title": "Dig collect advanced",
+  "icon": "minecraft:bread",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_018/quest_029"
+  ],
+  "description": "Dark copper trade fire iron tower plant mine the advanced end deep. With the stone of farm grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 57
+    }
+  ]
+}

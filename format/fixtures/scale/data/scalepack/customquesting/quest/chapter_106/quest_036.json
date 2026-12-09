@@ -1,0 +1,33 @@
+{
+  "title": "The build forest",
+  "position": [
+    0,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_106/quest_029",
+    "scalepack:chapter_106/quest_034",
+    "scalepack:chapter_106/quest_031"
+  ],
+  "description": "Stone of basic deep ancient copper bridge find power. Crystal engine village find the ancient find nether craft end mine build your dragon. Mine forge for of spell the the crop upgrade iron enchant for copper. Seed enchant with steam gold steam spell fire trade seed power farm copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 48
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 12
+    }
+  ]
+}

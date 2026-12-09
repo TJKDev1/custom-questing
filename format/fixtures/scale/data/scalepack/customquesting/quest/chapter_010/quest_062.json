@@ -1,0 +1,21 @@
+{
+  "title": "First machine",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_010/quest_060"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 63
+    }
+  ]
+}

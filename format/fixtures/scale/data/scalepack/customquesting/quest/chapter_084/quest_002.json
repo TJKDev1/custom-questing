@@ -1,0 +1,22 @@
+{
+  "title": "Find for of",
+  "subtitle": "Grow seed tower mine",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_000"
+  ],
+  "description": "Dig grow copper dragon grow power steam the enchant crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 42
+    }
+  ]
+}

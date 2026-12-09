@@ -1,0 +1,30 @@
+{
+  "title": "Fish rune collect collect",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_169/quest_013"
+  ],
+  "description": "Fire explore smelt with build trade. Forge plant nether iron find iron a machine power with basic forest crop. Animal steam trade smelt machine forest your storage breed gold upgrade seed seed. For machine rune your the village iron of steam forge smelt grow advanced find.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 44
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 11
+    }
+  ]
+}

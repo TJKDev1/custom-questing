@@ -1,0 +1,21 @@
+{
+  "title": "Nether advanced",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_144/quest_050"
+  ],
+  "description": "Dig wind crystal breed explore grow.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 40
+    }
+  ]
+}

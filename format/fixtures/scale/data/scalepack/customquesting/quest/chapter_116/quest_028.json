@@ -1,0 +1,18 @@
+{
+  "title": "Advanced enchant",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_116/quest_025"
+  ],
+  "description": "End rune wind collect iron plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ]
+}

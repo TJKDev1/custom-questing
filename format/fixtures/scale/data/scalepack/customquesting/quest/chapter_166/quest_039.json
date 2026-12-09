@@ -1,0 +1,28 @@
+{
+  "title": "Spell dragon forest upgrade",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_166/quest_035"
+  ],
+  "description": "Storage gold storage smelt advanced for. Trade portal your ancient forge first upgrade animal tower basic tame fish ancient machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 11
+    }
+  ]
+}

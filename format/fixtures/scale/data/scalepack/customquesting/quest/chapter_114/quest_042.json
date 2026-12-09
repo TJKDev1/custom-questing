@@ -1,0 +1,28 @@
+{
+  "title": "Dark upgrade steam",
+  "subtitle": "Storage seed first end",
+  "icon": "minecraft:furnace",
+  "position": [
+    12,
+    6
+  ],
+  "description": "Plant ancient storage basic machine first the basic collect farm dark enchant. Find crystal plant for power portal river basic.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 20
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 7
+    }
+  ]
+}

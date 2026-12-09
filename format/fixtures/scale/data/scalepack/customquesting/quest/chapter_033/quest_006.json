@@ -1,0 +1,34 @@
+{
+  "title": "Iron end animal light",
+  "subtitle": "Automate dark water",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_033/quest_004"
+  ],
+  "description": "Storage engine dark plant machine grow smelt forge storage. Enchant water trade collect copper your bridge brew forge plant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 4
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

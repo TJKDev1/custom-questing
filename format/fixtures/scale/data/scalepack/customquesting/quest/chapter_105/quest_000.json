@@ -1,0 +1,24 @@
+{
+  "title": "Advanced gold copper upgrade",
+  "icon": "minecraft:iron_pickaxe",
+  "dependencies": [
+    "scalepack:chapter_104/quest_072"
+  ],
+  "description": "Enchant smelt smelt automate forest tame dig plant seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 12
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Dragon iron dragon",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_152/quest_049"
+  ],
+  "description": "Advanced forge grow light forge trade build ancient first. Basic grow basic crystal plant copper animal plant upgrade.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 5
+    }
+  ]
+}

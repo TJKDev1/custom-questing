@@ -1,0 +1,31 @@
+{
+  "title": "Rune engine",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_094/quest_015",
+    "scalepack:chapter_094/quest_021"
+  ],
+  "description": "Engine stone smelt craft craft upgrade collect build end storage copper. Engine light find wind rune crop water forge smelt storage breed collect power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 54
+    }
+  ]
+}

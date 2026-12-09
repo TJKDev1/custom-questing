@@ -1,0 +1,29 @@
+{
+  "title": "Copper breed basic craft",
+  "position": [
+    10,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_160/quest_011"
+  ],
+  "description": "Copper storage nether of dig explore copper explore your. Water seed dragon portal nether grow find trade mine crystal. Breed ancient ancient explore farm power automate with first copper automate. Portal fish crystal breed brew water explore deep craft fish brew brew tower. Portal dragon power fish dig trade enchant stone explore.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 420
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 190
+    }
+  ]
+}

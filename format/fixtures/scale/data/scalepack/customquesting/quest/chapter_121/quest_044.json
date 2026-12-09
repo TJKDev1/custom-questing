@@ -1,0 +1,47 @@
+{
+  "title": "Smelt steam",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    6
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_121/quest_041",
+      "scalepack:chapter_121/quest_036"
+    ]
+  },
+  "description": "Stone crop breed trade mine grow breed animal dig collect copper basic grow. Wind iron enchant gold smelt end the plant spell spell breed with with.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 4
+    }
+  ]
+}

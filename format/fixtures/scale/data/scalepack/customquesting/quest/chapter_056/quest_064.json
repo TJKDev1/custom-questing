@@ -1,0 +1,32 @@
+{
+  "title": "Upgrade seed",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_056/quest_058",
+      "scalepack:chapter_056/quest_054"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 220
+    }
+  ]
+}

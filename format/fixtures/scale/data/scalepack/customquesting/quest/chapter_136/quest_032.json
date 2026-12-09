@@ -1,0 +1,26 @@
+{
+  "title": "Forest automate forest",
+  "subtitle": "Crystal copper nether advanced your spell",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_136/quest_027"
+  ],
+  "description": "Build copper iron basic of storage animal end collect. Iron basic light grow water mine first.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    }
+  ]
+}

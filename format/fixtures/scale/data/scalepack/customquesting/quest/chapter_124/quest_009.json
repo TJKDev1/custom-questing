@@ -1,0 +1,22 @@
+{
+  "title": "Crystal crystal",
+  "icon": "minecraft:book",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_124/quest_003"
+  ],
+  "description": "Mine rune build storage copper light farm fire rune storage. Power light your craft plant light of of forge a crop.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 60
+    }
+  ]
+}

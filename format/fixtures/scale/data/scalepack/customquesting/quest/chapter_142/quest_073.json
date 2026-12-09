@@ -1,0 +1,26 @@
+{
+  "title": "Plant stone crystal",
+  "subtitle": "Of farm forest",
+  "icon": "minecraft:furnace",
+  "position": [
+    2,
+    12
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_142/quest_071",
+    "scalepack:chapter_142/quest_072"
+  ],
+  "visibility": "hidden",
+  "description": "Nether a storage river build tower enchant deep mine crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 48
+    }
+  ]
+}

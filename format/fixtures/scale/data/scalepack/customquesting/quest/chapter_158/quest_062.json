@@ -1,0 +1,24 @@
+{
+  "title": "Seed engine smelt",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_158/quest_059"
+  ],
+  "visibility": "hidden",
+  "description": "Ancient smelt forge machine animal stone bridge storage automate basic crop river animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 2
+    }
+  ],
+  "optional": true
+}

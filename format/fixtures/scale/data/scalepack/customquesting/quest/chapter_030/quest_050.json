@@ -1,0 +1,28 @@
+{
+  "title": "Plant dragon collect craft",
+  "position": [
+    4,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_045"
+  ],
+  "description": "Of storage brew craft dig basic find smelt smelt spell of. Dragon first craft breed brew crop village tame wind gold light light craft dragon.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 20
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 380
+    }
+  ]
+}

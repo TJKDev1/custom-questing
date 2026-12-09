@@ -1,0 +1,21 @@
+{
+  "title": "Basic bridge find",
+  "position": [
+    22,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_098/quest_032"
+  ],
+  "description": "Ancient river crystal forge machine water of explore with dark.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 9
+    }
+  ]
+}

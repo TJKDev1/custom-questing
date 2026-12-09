@@ -1,0 +1,30 @@
+{
+  "title": "Light craft fire",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_023/quest_017"
+  ],
+  "description": "Dragon portal steam bridge automate smelt of first mine seed nether. Spell tame deep bridge village tower plant bridge. Power your forge upgrade automate brew brew the basic with dig advanced. Steam portal of seed fire copper automate upgrade ancient crystal gold ancient. First enchant crop smelt power rune seed explore power crystal engine. Bridge wind basic storage animal the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 2
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 42
+    }
+  ]
+}

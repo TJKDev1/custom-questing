@@ -1,0 +1,29 @@
+{
+  "title": "Animal engine steam wind",
+  "subtitle": "Nether crop breed",
+  "position": [
+    18,
+    0
+  ],
+  "description": "Enchant animal collect rune craft forest. Craft deep dragon portal breed advanced explore plant smelt fish ancient dragon craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 63
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 2
+    }
+  ]
+}

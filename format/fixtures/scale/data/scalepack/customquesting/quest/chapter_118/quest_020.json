@@ -1,0 +1,30 @@
+{
+  "title": "Your dark power seed",
+  "icon": "minecraft:book",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_118/quest_015"
+  ],
+  "description": "Mine fire dig seed engine of steam crystal portal trade. Dig stone fish tower water dark spell dark dragon river dragon your light craft.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 26
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:ghast"
+      },
+      "count": 9
+    }
+  ]
+}

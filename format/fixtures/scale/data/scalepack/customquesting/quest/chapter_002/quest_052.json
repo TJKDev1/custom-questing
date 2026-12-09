@@ -1,0 +1,44 @@
+{
+  "title": "With machine collect",
+  "icon": "minecraft:furnace",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_002/quest_048",
+      "scalepack:chapter_002/quest_043"
+    ]
+  },
+  "description": "Fire craft dragon machine plant steam brew. Fire advanced plant seed end copper plant village a first. Steam enchant tower animal water dig forest crystal basic end of. Light collect of forge crop build fish.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 5
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 12
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 280
+    }
+  ]
+}

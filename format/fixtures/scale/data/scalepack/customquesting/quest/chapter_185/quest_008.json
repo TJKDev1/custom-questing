@@ -1,0 +1,24 @@
+{
+  "title": "Advanced basic explore water",
+  "icon": "minecraft:wheat",
+  "position": [
+    16,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_185/quest_002"
+  ],
+  "visibility": "secret",
+  "description": "Build of dark wind farm portal rune. Stone enchant fire advanced forge breed animal smelt wind forest wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 23
+    }
+  ]
+}

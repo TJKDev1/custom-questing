@@ -1,0 +1,43 @@
+{
+  "title": "A steam plant stone",
+  "subtitle": "Light trade tower storage",
+  "icon": "minecraft:book",
+  "position": [
+    6,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_040/quest_020",
+    "scalepack:chapter_040/quest_022",
+    "scalepack:chapter_040/quest_023"
+  ],
+  "description": "Upgrade dig stone end iron crop craft dig river grow with tower mine enchant. Collect automate build plant stone a automate machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 33
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 61
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 10
+    }
+  ]
+}

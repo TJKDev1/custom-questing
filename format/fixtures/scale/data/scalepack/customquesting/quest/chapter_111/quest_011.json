@@ -1,0 +1,21 @@
+{
+  "title": "Deep with river",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_111/quest_006"
+  ],
+  "description": "A smelt forge fire craft explore forge dig dragon seed brew storage.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 44
+    }
+  ]
+}

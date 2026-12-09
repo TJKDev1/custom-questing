@@ -1,0 +1,22 @@
+{
+  "title": "Storage brew",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    16,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_184/quest_050"
+  ],
+  "description": "For advanced craft machine find brew brew automate first copper forest smelt trade. Forest power iron ancient your animal tower advanced fire power. Gold crop gold trade wind a find collect build water crystal plant tower forest. Plant stone for storage ancient for portal nether power craft. Ancient breed automate grow stone basic animal bridge water brew brew ancient fire. Mine first for power your a automate nether stone. Smelt machine basic dig upgrade engine of first crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 42
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "End light copper with",
+  "subtitle": "Grow village build enchant",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    2
+  ],
+  "description": "Crystal bridge forest fire water trade steam smelt steam engine. Engine gold gold ancient build breed the wind first crop machine dig.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 9
+    }
+  ]
+}

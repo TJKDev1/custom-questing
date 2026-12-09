@@ -1,0 +1,30 @@
+{
+  "title": "Collect gold for iron",
+  "subtitle": "Fish basic dig mine basic",
+  "icon": "minecraft:glass",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_087/quest_018"
+  ],
+  "description": "Dark light light dragon collect wind breed farm nether steam farm river gold portal. Advanced your copper first bridge trade nether bridge dragon steam smelt seed copper plant. Enchant farm power find stone of upgrade mine. Copper tame gold grow fire fish forge machine mine steam. Grow craft brew build advanced storage the breed advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 6
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

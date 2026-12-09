@@ -1,0 +1,25 @@
+{
+  "title": "Bridge first trade",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_142/quest_051",
+      "scalepack:chapter_142/quest_055"
+    ]
+  },
+  "description": "Iron iron gold the end breed iron craft dig nether. Breed ancient for smelt with a build gold fish the.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 17
+    }
+  ]
+}

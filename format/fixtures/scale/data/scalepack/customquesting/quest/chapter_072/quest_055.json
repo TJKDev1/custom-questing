@@ -1,0 +1,30 @@
+{
+  "title": "Your fire automate advanced",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_072/quest_048",
+      "scalepack:chapter_072/quest_049",
+      "scalepack:chapter_072/quest_045",
+      "scalepack:chapter_001/quest_031"
+    ]
+  },
+  "visibility": "locked",
+  "description": "Your dig dark rune smelt with copper farm. Ancient build a dig crop brew upgrade explore smelt forge mine build crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 390
+    }
+  ]
+}

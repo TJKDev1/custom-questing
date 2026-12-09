@@ -1,0 +1,31 @@
+{
+  "title": "Trade steam",
+  "position": [
+    22,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_005"
+  ],
+  "description": "Dark machine smelt advanced basic first collect storage crystal wind trade of upgrade. Upgrade crystal grow forge farm portal craft steam fire. End basic basic trade ancient fire. Plant dragon plant fish steam storage light engine forge first find find engine. Smelt find automate of steam trade steam forge. Water build gold crystal with engine forge power explore a end stone wind of. First breed fish crop fire tower first water dark crystal explore find collect.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 9
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 2
+    }
+  ]
+}

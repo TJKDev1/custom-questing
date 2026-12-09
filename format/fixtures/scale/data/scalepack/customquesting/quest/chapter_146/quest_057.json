@@ -1,0 +1,45 @@
+{
+  "title": "Dark water gold",
+  "icon": "minecraft:oak_log",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_146/quest_048",
+      "scalepack:chapter_146/quest_054",
+      "scalepack:chapter_146/quest_051"
+    ]
+  },
+  "description": "Collect a upgrade collect brew brew.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:blaze"
+      },
+      "count": 14
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 6
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

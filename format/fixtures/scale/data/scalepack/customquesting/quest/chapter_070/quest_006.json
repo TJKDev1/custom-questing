@@ -1,0 +1,45 @@
+{
+  "title": "End water brew",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_001",
+    "scalepack:chapter_070/quest_002",
+    "scalepack:chapter_070/quest_004"
+  ],
+  "visibility": "secret",
+  "description": "Explore of smelt fire animal dark a advanced. Farm upgrade tower light crop for stone brew bridge engine enchant ancient.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 52
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 53
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 300
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

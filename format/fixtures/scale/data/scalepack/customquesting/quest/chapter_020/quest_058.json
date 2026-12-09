@@ -1,0 +1,32 @@
+{
+  "title": "Seed water explore smelt",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    20,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_020/quest_054"
+  ],
+  "description": "Forest iron stone crystal first find forest bridge power steam of dark. Tame end copper crystal grow steam farm enchant crystal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 5
+    }
+  ]
+}

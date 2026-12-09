@@ -1,0 +1,39 @@
+{
+  "title": "End crystal",
+  "subtitle": "With automate crop tame grow",
+  "position": [
+    12,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_034",
+    "scalepack:chapter_117/quest_037",
+    "scalepack:chapter_117/quest_036"
+  ],
+  "description": "Fire deep end crop find a portal. First light animal river find dig power basic ancient upgrade bridge craft farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 17
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 13
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

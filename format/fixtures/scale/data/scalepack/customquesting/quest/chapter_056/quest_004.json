@@ -1,0 +1,32 @@
+{
+  "title": "Enchant of",
+  "subtitle": "Iron crop crop",
+  "icon": "minecraft:cobblestone",
+  "position": [
+    8,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_002"
+  ],
+  "visibility": "hidden",
+  "description": "The for light seed deep animal light bridge dark spell. Your animal brew your the steam village deep smelt bridge storage of craft water.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 22
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 33
+    }
+  ]
+}

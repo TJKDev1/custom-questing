@@ -1,0 +1,29 @@
+{
+  "title": "Farm water tame dig",
+  "icon": "minecraft:glass",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_008/quest_033"
+  ],
+  "description": "Dragon forge spell advanced basic end of water forest bridge. Steam trade the plant mine with spell fire deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 140
+    }
+  ]
+}

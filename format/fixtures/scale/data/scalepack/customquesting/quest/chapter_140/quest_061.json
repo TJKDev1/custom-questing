@@ -1,0 +1,31 @@
+{
+  "title": "Find dragon wind with",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_140/quest_059",
+    "scalepack:chapter_089/quest_011"
+  ],
+  "description": "Dragon advanced gold advanced bridge dragon your rune plant upgrade automate spell fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 9
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 21
+    }
+  ]
+}

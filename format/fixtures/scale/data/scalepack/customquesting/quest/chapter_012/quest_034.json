@@ -1,0 +1,26 @@
+{
+  "title": "Your steam breed",
+  "icon": "minecraft:diamond",
+  "position": [
+    20,
+    4
+  ],
+  "description": "Basic portal enchant mine forge water find explore water rune upgrade for your smelt. Mine portal the build dark copper a with enchant iron spell farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 70
+    }
+  ]
+}

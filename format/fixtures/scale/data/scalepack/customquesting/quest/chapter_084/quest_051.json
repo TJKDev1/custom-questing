@@ -1,0 +1,23 @@
+{
+  "title": "Crop gold",
+  "icon": "minecraft:bread",
+  "position": [
+    6,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_084/quest_044",
+    "scalepack:chapter_084/quest_045"
+  ],
+  "description": "Explore power for collect river fire copper first bridge plant advanced. Grow nether deep stone explore forest power dragon smelt machine explore fire.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 43
+    }
+  ]
+}

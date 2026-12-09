@@ -1,0 +1,29 @@
+{
+  "title": "Tame a dark",
+  "position": [
+    18,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_056/quest_003"
+  ],
+  "visibility": "hidden",
+  "description": "Smelt with automate trade animal the first your tower tower advanced mine breed breed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 60
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

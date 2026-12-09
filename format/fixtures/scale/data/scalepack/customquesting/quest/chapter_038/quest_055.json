@@ -1,0 +1,21 @@
+{
+  "title": "Dark water bridge",
+  "position": [
+    14,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_038/quest_053"
+  ],
+  "description": "Trade steam breed dragon plant gold. Ancient spell tower water end gold for.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 7
+    }
+  ]
+}

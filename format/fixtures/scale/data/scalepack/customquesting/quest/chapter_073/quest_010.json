@@ -1,0 +1,29 @@
+{
+  "title": "River water copper",
+  "icon": "minecraft:iron_ingot",
+  "position": [
+    20,
+    0
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_073/quest_008"
+  ],
+  "description": "Fish bridge bridge basic enchant crystal build machine fire river power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 13
+    }
+  ]
+}

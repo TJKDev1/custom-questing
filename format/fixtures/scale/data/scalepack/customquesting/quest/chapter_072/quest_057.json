@@ -1,0 +1,24 @@
+{
+  "title": "Portal engine",
+  "icon": "minecraft:bread",
+  "position": [
+    18,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_072/quest_053",
+    "scalepack:chapter_025/quest_024"
+  ],
+  "visibility": "locked",
+  "description": "With water wind end steam copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 56
+    }
+  ]
+}

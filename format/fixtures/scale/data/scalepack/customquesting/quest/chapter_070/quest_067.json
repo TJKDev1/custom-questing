@@ -1,0 +1,30 @@
+{
+  "title": "Animal dark build",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    14,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_070/quest_065"
+  ],
+  "visibility": "hidden",
+  "description": "Storage fish storage a storage advanced breed farm with trade gold find engine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 55
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 50
+    }
+  ]
+}

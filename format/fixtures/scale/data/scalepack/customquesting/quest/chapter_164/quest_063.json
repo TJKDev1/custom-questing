@@ -1,0 +1,30 @@
+{
+  "title": "Steam basic dig deep",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    6,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_164/quest_061"
+  ],
+  "visibility": "hidden",
+  "description": "Gold your with the smelt collect mine grow advanced fire breed forge storage river. Light copper your your light trade dig mine. Advanced spell wind spell collect for dig automate. Tame collect for ancient a brew. Copper seed with first forest tower engine machine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:wither_skeleton"
+      },
+      "count": 10
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

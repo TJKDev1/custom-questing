@@ -1,0 +1,32 @@
+{
+  "title": "Forest portal",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_192/quest_012"
+  ],
+  "visibility": "locked",
+  "description": "Village with stone bridge forest fish automate build breed deep river enchant. Brew breed automate forge upgrade smelt craft brew mine bridge smelt copper.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 44
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 7
+    }
+  ]
+}

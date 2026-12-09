@@ -1,0 +1,33 @@
+{
+  "title": "Fish stone",
+  "icon": "minecraft:oak_log",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_044/quest_021"
+  ],
+  "description": "Copper tame nether tower spell wind. Plant iron plant your iron animal copper your basic your.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:zombie"
+      },
+      "count": 18
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 13
+    }
+  ],
+  "optional": true
+}

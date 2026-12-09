@@ -1,0 +1,24 @@
+{
+  "title": "Dragon enchant",
+  "icon": "minecraft:glass",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_002/quest_036",
+      "scalepack:chapter_002/quest_031"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 28
+    }
+  ]
+}

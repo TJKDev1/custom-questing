@@ -1,0 +1,30 @@
+{
+  "title": "Village build rune for",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_108/quest_047"
+  ],
+  "description": "Advanced machine mine craft tower collect steam village nether steam seed fish explore. Seed advanced automate portal explore automate farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 4
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 34
+    }
+  ]
+}

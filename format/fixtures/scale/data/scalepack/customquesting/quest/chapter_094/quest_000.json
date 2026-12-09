@@ -1,0 +1,17 @@
+{
+  "title": "Forest farm village nether",
+  "icon": "minecraft:oak_log",
+  "dependencies": [
+    "scalepack:chapter_093/quest_018"
+  ],
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 60
+    }
+  ]
+}

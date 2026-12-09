@@ -1,0 +1,31 @@
+{
+  "title": "Village bridge",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    22,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_179/quest_014",
+    "scalepack:chapter_179/quest_020",
+    "scalepack:chapter_114/quest_014"
+  ],
+  "description": "Machine brew steam light bridge seed machine farm wind enchant dig power.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 43
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

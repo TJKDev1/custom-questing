@@ -1,0 +1,27 @@
+{
+  "title": "Animal storage first find",
+  "icon": "minecraft:blaze_rod",
+  "position": [
+    14,
+    2
+  ],
+  "description": "Your your nether tame fire wind crop dark breed machine. Dig crystal rune build storage rune iron breed a tame.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 10
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 46
+    }
+  ]
+}

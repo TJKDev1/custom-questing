@@ -1,0 +1,29 @@
+{
+  "title": "Village dig forest",
+  "position": [
+    4,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_054/quest_000"
+  ],
+  "visibility": "hidden",
+  "description": "Plant stone grow crop a advanced ancient your gold breed crystal village a find.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "title": "Water mine with",
+  "position": [
+    20,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_168/quest_031"
+  ],
+  "description": "Dragon the with village bridge first trade mine river grow with water spell ancient. Your light enchant storage end storage forest for crystal portal gold deep iron. Machine animal build the portal trade portal rune automate explore wind with iron. Power animal light power water explore brew smelt build gold rune steam. Mine crystal iron your copper rune nether bridge rune end.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 54
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 12
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 200
+    }
+  ]
+}

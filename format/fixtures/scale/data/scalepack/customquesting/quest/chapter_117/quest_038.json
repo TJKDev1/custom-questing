@@ -1,0 +1,39 @@
+{
+  "title": "Fish copper grow craft",
+  "position": [
+    4,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_117/quest_035"
+  ],
+  "description": "Storage advanced breed automate find mine end rune enchant dig river. Trade water a automate nether river automate engine automate for. First iron river machine animal mine iron end of. Crop find tower mine dark enchant. Crystal nether light mine upgrade grow tame light explore explore engine engine portal. Tower tower engine power water storage your collect nether crystal farm.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 8
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 15
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:cobblestone"
+      },
+      "count": 6
+    }
+  ]
+}

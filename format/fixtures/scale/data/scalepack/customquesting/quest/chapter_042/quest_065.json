@@ -1,0 +1,27 @@
+{
+  "title": "Storage iron village dig",
+  "position": [
+    10,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_042/quest_063"
+  ],
+  "description": "Craft end spell automate fish steam forest engine. Power end grow river seed advanced trade wind deep nether mine.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:blaze_rod"
+      },
+      "count": 9
+    }
+  ]
+}

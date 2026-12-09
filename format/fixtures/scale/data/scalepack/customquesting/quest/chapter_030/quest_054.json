@@ -1,0 +1,29 @@
+{
+  "title": "Deep basic crystal storage",
+  "icon": "minecraft:diamond",
+  "position": [
+    12,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_030/quest_051"
+  ],
+  "description": "Fish breed grow end breed tame river bridge dragon your automate seed end trade. Crystal nether stone plant tame iron a forge smelt tame water. Collect rune copper brew crop mine end steam ancient enchant smelt dark. Farm craft smelt fire nether spell smelt smelt collect fish crystal explore automate.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:creeper"
+      },
+      "count": 5
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 480
+    }
+  ]
+}

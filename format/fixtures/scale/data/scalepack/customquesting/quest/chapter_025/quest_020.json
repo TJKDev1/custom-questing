@@ -1,0 +1,34 @@
+{
+  "title": "Collect the grow storage",
+  "position": [
+    16,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_025/quest_016",
+    "scalepack:chapter_025/quest_018",
+    "scalepack:chapter_025/quest_010"
+  ],
+  "description": "Water farm engine village the portal. Ancient gold crop forge iron basic find nether dark enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 23
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 290
+    }
+  ]
+}

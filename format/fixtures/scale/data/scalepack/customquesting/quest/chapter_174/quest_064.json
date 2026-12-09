@@ -1,0 +1,37 @@
+{
+  "title": "Bridge basic the",
+  "icon": "minecraft:book",
+  "position": [
+    8,
+    10
+  ],
+  "dependencies": [
+    "scalepack:chapter_174/quest_060"
+  ],
+  "description": "Ancient collect bridge mine light crop. A steam power machine build portal fish. Fire rune portal portal collect seed automate find smelt tower. Dragon seed spell ancient with farm explore tame. Mine portal machine gold dragon deep dig farm mine river craft power collect seed.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 32
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 180
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 16
+    }
+  ]
+}

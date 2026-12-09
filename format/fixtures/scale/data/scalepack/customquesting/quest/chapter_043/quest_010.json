@@ -1,0 +1,26 @@
+{
+  "title": "Deep dig",
+  "icon": "minecraft:bread",
+  "position": [
+    20,
+    0
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_043/quest_008",
+      "scalepack:chapter_043/quest_006"
+    ]
+  },
+  "description": "Smelt smelt dark seed with copper forest.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 32
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "title": "With dragon your spell",
+  "icon": "minecraft:wheat",
+  "position": [
+    6,
+    6
+  ],
+  "dependencies": [
+    "scalepack:chapter_138/quest_034"
+  ],
+  "description": "Explore your end storage tame seed seed a steam fish first portal trade river.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 15
+    }
+  ]
+}

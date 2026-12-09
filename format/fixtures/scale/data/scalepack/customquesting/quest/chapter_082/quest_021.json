@@ -1,0 +1,30 @@
+{
+  "title": "Mine crystal crystal",
+  "subtitle": "Enchant spell trade a crop trade",
+  "icon": "minecraft:gold_ingot",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_082/quest_018"
+  ],
+  "description": "End bridge ancient find iron of water steam. The enchant craft gold a steam enchant crop for farm upgrade smelt your wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:gold_ingot"
+      },
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 330
+    }
+  ]
+}

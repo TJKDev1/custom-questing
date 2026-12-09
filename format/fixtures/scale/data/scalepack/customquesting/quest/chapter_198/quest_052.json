@@ -1,0 +1,30 @@
+{
+  "title": "Build mine",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    8
+  ],
+  "dependencies": [
+    "scalepack:chapter_198/quest_049"
+  ],
+  "visibility": "secret",
+  "description": "Forest nether river spell river spell dark dig tower engine machine of.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:spider"
+      },
+      "count": 17
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 80
+    }
+  ]
+}

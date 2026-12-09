@@ -1,0 +1,42 @@
+{
+  "title": "Light brew",
+  "subtitle": "Nether engine a a mine build",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    4,
+    4
+  ],
+  "dependencies": [
+    "scalepack:chapter_127/quest_023",
+    "scalepack:chapter_068/quest_017"
+  ],
+  "visibility": "hidden",
+  "description": "With seed end ancient plant ancient portal gold village rune end engine copper storage.",
+  "tasks_required": "any",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:obsidian"
+      },
+      "count": 51
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:xp",
+      "points": 260
+    }
+  ]
+}

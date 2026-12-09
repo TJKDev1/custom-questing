@@ -1,0 +1,33 @@
+{
+  "title": "Basic river",
+  "icon": "minecraft:diamond",
+  "position": [
+    18,
+    2
+  ],
+  "dependencies": {
+    "count": 1,
+    "of": [
+      "scalepack:chapter_118/quest_013",
+      "scalepack:chapter_118/quest_012"
+    ]
+  },
+  "description": "Of upgrade steam light basic automate bridge spell explore forest fish craft dig wind.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:checkmark"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 360
+    }
+  ]
+}

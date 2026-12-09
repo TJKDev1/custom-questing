@@ -1,0 +1,32 @@
+{
+  "title": "End forest plant",
+  "icon": "minecraft:bread",
+  "position": [
+    18,
+    10
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_102/quest_061",
+      "scalepack:chapter_102/quest_060"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:wheat"
+      },
+      "count": 62
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 13
+    }
+  ]
+}

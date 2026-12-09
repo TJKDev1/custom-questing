@@ -1,0 +1,31 @@
+{
+  "title": "For plant brew",
+  "icon": "minecraft:ender_pearl",
+  "position": [
+    22,
+    6
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_117/quest_042"
+  ],
+  "visibility": "hidden",
+  "description": "Advanced grow forest water dig village collect storage crystal upgrade of. Nether plant collect tame dark end build.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_pickaxe"
+      },
+      "count": 64
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

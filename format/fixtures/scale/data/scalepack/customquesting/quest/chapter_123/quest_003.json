@@ -1,0 +1,30 @@
+{
+  "title": "Mine engine crop smelt",
+  "subtitle": "Basic fish farm",
+  "icon": "minecraft:iron_pickaxe",
+  "position": [
+    6,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_123/quest_000"
+  ],
+  "description": "Machine steam first your your forge. River seed engine light the automate find fish advanced.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:ender_pearl"
+      },
+      "count": 16
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 310
+    }
+  ]
+}

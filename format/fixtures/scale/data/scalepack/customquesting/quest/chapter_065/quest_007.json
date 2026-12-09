@@ -1,0 +1,29 @@
+{
+  "title": "Spell tower",
+  "position": [
+    14,
+    0
+  ],
+  "dependencies": [
+    "scalepack:chapter_065/quest_004",
+    "scalepack:chapter_047/quest_015"
+  ],
+  "description": "Your river dark iron trade farm build river animal. A wind spell engine forest for forest end seed storage trade. Crop advanced explore seed seed wind animal grow steam collect. The breed deep steam advanced grow bridge crop fish your dig river stone light.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:book"
+      },
+      "count": 29
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

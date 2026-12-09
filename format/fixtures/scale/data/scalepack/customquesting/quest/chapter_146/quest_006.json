@@ -1,0 +1,45 @@
+{
+  "title": "Trade tower village forest",
+  "subtitle": "Portal upgrade engine bridge find",
+  "position": [
+    12,
+    0
+  ],
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_146/quest_004",
+      "scalepack:chapter_146/quest_005",
+      "scalepack:chapter_146/quest_000"
+    ]
+  },
+  "description": "Tame village automate your plant storage plant spell river fish animal.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:bread"
+      },
+      "count": 21
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:diamond"
+      },
+      "count": 49
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 410
+    }
+  ]
+}

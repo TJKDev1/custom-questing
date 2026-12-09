@@ -1,0 +1,39 @@
+{
+  "title": "Farm the first fish",
+  "icon": "minecraft:redstone",
+  "position": [
+    2,
+    2
+  ],
+  "dependencies": [
+    "scalepack:chapter_189/quest_005",
+    "scalepack:chapter_189/quest_006"
+  ],
+  "visibility": "hidden",
+  "description": "Bridge dig village breed explore farm dragon gold. Ancient animal your steam with machine mine enchant.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:redstone"
+      },
+      "count": 41
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:xp",
+      "points": 370
+    },
+    {
+      "id": "reward2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:glass"
+      },
+      "count": 8
+    }
+  ]
+}

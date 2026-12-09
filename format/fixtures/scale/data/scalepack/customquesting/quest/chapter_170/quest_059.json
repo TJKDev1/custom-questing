@@ -1,0 +1,45 @@
+{
+  "title": "Power bridge breed",
+  "icon": "minecraft:diamond",
+  "position": [
+    22,
+    8
+  ],
+  "size": 1.5,
+  "dependencies": [
+    "scalepack:chapter_170/quest_054"
+  ],
+  "description": "Enchant automate advanced gold dig advanced farm. Spell crop iron portal animal machine craft ancient a spell grow deep.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:checkmark"
+    },
+    {
+      "id": "task2",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:furnace"
+      },
+      "count": 5
+    },
+    {
+      "id": "task3",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:enderman"
+      },
+      "count": 3
+    }
+  ],
+  "rewards": [
+    {
+      "id": "reward1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:iron_ingot"
+      },
+      "count": 6
+    }
+  ]
+}

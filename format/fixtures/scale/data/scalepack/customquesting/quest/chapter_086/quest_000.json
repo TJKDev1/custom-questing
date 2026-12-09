@@ -1,0 +1,14 @@
+{
+  "title": "With plant plant",
+  "icon": "minecraft:ender_pearl",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:kill",
+      "entity": {
+        "id": "minecraft:skeleton"
+      },
+      "count": 5
+    }
+  ]
+}

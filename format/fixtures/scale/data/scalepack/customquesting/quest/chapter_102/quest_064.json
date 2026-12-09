@@ -1,0 +1,26 @@
+{
+  "title": "Village seed brew a",
+  "icon": "minecraft:oak_log",
+  "position": [
+    8,
+    10
+  ],
+  "size": 1.5,
+  "dependencies": {
+    "any": [
+      "scalepack:chapter_102/quest_054",
+      "scalepack:chapter_102/quest_058"
+    ]
+  },
+  "description": "Iron your farm of dig brew water iron.",
+  "tasks": [
+    {
+      "id": "task1",
+      "type": "customquesting:item",
+      "item": {
+        "id": "minecraft:oak_log"
+      },
+      "count": 39
+    }
+  ]
+}
