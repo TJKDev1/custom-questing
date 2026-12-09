@@ -221,7 +221,7 @@ Loaders are the ones with a Minecraft 1.21.1 build on Modrinth, checked 2026-12-
 | JEI | NeoForge, Fabric | `RecipeViewerBridge` |
 | REI | NeoForge, Fabric | `RecipeViewerBridge` |
 | EMI | NeoForge, Fabric | `RecipeViewerBridge` |
-| Ponder | NeoForge, inside Create 6. Fabric only inside another mod | Link scheme; "hold to ponder" on items in the book; `ponder` task pending [the open decision](DESIGN.md#open-decisions). See [Ponder](#ponder) |
+| Ponder | NeoForge, inside Create 6. Fabric only inside another mod | Link scheme; "hold to ponder" on items in the book; no `ponder` task in Stable 1.0. See [Ponder](#ponder) |
 | Patchouli | NeoForge, Fabric | Link scheme |
 | GuideME | NeoForge | Link scheme |
 | Modonomicon | NeoForge, Fabric | Link scheme; `guide_read` counter task, because Modonomicon tracks read entries; a Modonomicon unlock condition that checks quest completion |
@@ -298,6 +298,8 @@ What limits the task:
 
 - Clicking the end of the progress bar calls `PonderUI.seekToTime(getTotalTime())`, which ticks the scene to the end at once and sets it finished. `isFinished()` can't tell watching from skipping. Otherwise a scene advances at most one tick per client tick, so a jump of more than one in `getCurrentTime()` between two client ticks is a seek.
 - Completion is known only on the client, so a modified client can complete a `ponder` task. The scene registry is client-side as well: `PonderCommand` passes the id of `/ponder <id>` to the client unchecked, and the server can't validate a scene id.
+
+Stable 1.0 has no `ponder` task: every other task is checked on the server, and this one would trust the client ([issue #219](https://github.com/TJKDev1/custom-questing/issues/219)). Ponder stays a link scheme.
 
 If we later want an event instead of polling, the smallest upstream change is a static callback list on `PonderUI`, shaped like the existing `PonderTooltipHandler.registerHoveredPonderStackCallback`, that `PonderUI.tick()` calls the first time the active scene reports `isFinished()`.
 

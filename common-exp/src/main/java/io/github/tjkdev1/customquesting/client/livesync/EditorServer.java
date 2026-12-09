@@ -55,8 +55,8 @@ public final class EditorServer implements AutoCloseable {
         this.acceptor = Thread.ofVirtual().name("customquesting-editor-accept").start(this::accept);
     }
 
-    // hostedOrigins: origins of the hosted web editor, such as "https://editor.example". The editor site's domain is
-    // an open decision in docs/DESIGN.md, so callers pass none and only the server's own origin is allowed.
+    // hostedOrigins: origins of the hosted web editor, "https://tjkdev1.github.io" per docs/EDITORS.md. No caller
+    // passes one yet, so only the server's own origin is allowed.
     public static EditorServer start(Set<String> hostedOrigins) {
         var random = new SecureRandom();
         byte[] token = new byte[32];
