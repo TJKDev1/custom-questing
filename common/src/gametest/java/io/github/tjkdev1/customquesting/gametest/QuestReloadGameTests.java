@@ -236,15 +236,18 @@ public final class QuestReloadGameTests {
         return ResourceLocation.fromNamespaceAndPath("customquesting", file.substring(0, file.length() - 5));
     }
 
-    // The loader's reload with no other listeners to wait for.
+    // The loader's reload with no other listeners to wait for. The server's data packs reload first: a resource manager
+    // lists each pack's namespaces when it opens, so data/examplepack/ is missing from it unless an earlier batch
+    // reloaded after copying the pack, and the order of batches changes as tests are added.
     private static CompletableFuture<Void> load(QuestLoader loader, MinecraftServer server) {
-        return loader.reload(
-                CompletableFuture::completedFuture,
-                server.getResourceManager(),
-                InactiveProfiler.INSTANCE,
-                InactiveProfiler.INSTANCE,
-                Util.backgroundExecutor(),
-                server);
+        return server.reloadResources(server.getPackRepository().getSelectedIds())
+                .thenCompose(unused -> loader.reload(
+                        CompletableFuture::completedFuture,
+                        server.getResourceManager(),
+                        InactiveProfiler.INSTANCE,
+                        InactiveProfiler.INSTANCE,
+                        Util.backgroundExecutor(),
+                        server));
     }
 
     private static Quest quest(QuestLoader loader, String path) {
