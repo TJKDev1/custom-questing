@@ -29,14 +29,14 @@ import net.minecraft.server.packs.metadata.pack.PackMetadataSection;
 // Chapters run from 10 to 90 quests, mostly chains with some branches and joins, and an occasional link to an earlier
 // chapter.
 public final class ScaleFixture {
-    static final String NAMESPACE = "scalepack";
+    public static final String NAMESPACE = "scalepack";
     static final int CHAPTERS = 200;
-    static final int QUESTS = 10_000;
+    public static final int QUESTS = 10_000;
 
     // No task or reward type is registered yet. These read and write the fields the generated files use, so decoding
     // reads every field; each task and reward issue replaces its stand-in with the real type.
-    static final TypeRegistry<TaskType<?>> TASK_TYPES = new TypeRegistry<>();
-    static final TypeRegistry<RewardType<?>> REWARD_TYPES = new TypeRegistry<>();
+    public static final TypeRegistry<TaskType<?>> TASK_TYPES = new TypeRegistry<>();
+    public static final TypeRegistry<RewardType<?>> REWARD_TYPES = new TypeRegistry<>();
     private static final TaskType<Counted> ITEM_TASK =
             new TaskType<>(type("item"), Counted.codec("item"), false, List.of());
     private static final TaskType<Counted> KILL_TASK =

@@ -198,7 +198,7 @@ Performance is a feature of this mod, not a cleanup task. Budgets apply to the s
 
 Vanilla's own trigger dispatch allocates per event, so the allocation budget starts where our listener is called.
 
-[#264](https://github.com/TJKDev1/custom-questing/issues/264) measures the quest-only reload and the memory budget. `ScaleBenchmark` times the two steps of a load, on one thread, for the whole scale fixture:
+`ScaleBenchmark` times the two steps of a load, on one thread, for the whole scale fixture:
 
 | Step | Time | Allocated |
 |---|---|---|
@@ -206,6 +206,16 @@ Vanilla's own trigger dispatch allocates per event, so the allocation budget sta
 | Link the decoded quests into a `QuestIndex` | 6.8 ms | 4.2 MB |
 
 Measured on the [reference machine](#measuring) with `./gradlew :common:jmh --args="ScaleBenchmark -prof gc -f 3"`: the mean of 3 forks of 5 two-second iterations, after 5 warm-up iterations. The task and reward types are stand-ins that read only the fields the fixture uses.
+
+The first measurements of the two scale fixture budgets:
+
+| Benchmark | Measured | Budget |
+|---|---|---|
+| Quest-only reload after one quest file changed | 203 ms, 13 MB allocated | Under 1 s |
+| Server memory held by the loaded scale fixture | 18.5 MB | Under 64 MB |
+
+- **Reload:** `ReloadBenchmark` lists the quest folder, decodes the changed file and links the whole book again. Measured on the reference machine with `./gradlew :common:jmh --args="ReloadBenchmark -prof gc -f 3"`, with the same iterations as above, while other builds kept every core busy. The error is ±49 ms.
+- **Memory:** `./gradlew :common:scaleMemory` loads the fixture twice and takes the heap in use after full collections, before and after the second load. It fails above the budget, and the `allocations` job runs it on every PR. Three runs gave 18.5 MB each.
 
 ### Measuring
 
