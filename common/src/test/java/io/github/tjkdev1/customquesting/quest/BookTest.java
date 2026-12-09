@@ -57,6 +57,14 @@ class BookTest {
     }
 
     @Test
+    void fractionalFormatIsInvalid() {
+        assertEquals(
+                new DecodeError(
+                        "/format", DecodeError.Reason.INVALID_VALUE, "Not a whole number that fits in an int: 1.9"),
+                error(Book.CODEC, "{\"format\":1.9}"));
+    }
+
+    @Test
     void chapterGroupWithoutTitleIsAnErrorAtItsIndex() {
         assertEquals(
                 new DecodeError("/chapter_groups/1/title", DecodeError.Reason.MISSING_FIELD, ""),

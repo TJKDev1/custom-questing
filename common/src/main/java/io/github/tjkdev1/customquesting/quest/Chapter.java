@@ -21,7 +21,7 @@ public record Chapter(
                             FormatVersion.FIELD.forGetter(Chapter::format),
                             Fields.optional("book", ResourceLocation.CODEC)
                                     .forGetter(chapter -> Optional.ofNullable(chapter.book)),
-                            Fields.optional("order", Codec.INT, 0).forGetter(Chapter::order),
+                            Fields.optional("order", Fields.INT, 0).forGetter(Chapter::order),
                             Fields.required("title", QuestText.CODEC).forGetter(Chapter::title),
                             Fields.optional("icon", ResourceLocation.CODEC)
                                     .forGetter(chapter -> Optional.ofNullable(chapter.icon)),

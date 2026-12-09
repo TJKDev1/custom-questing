@@ -8,12 +8,11 @@ import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.MapCodec;
 import java.util.List;
 import java.util.function.UnaryOperator;
-import net.minecraft.util.ExtraCodecs;
 
 // Checks the format field of a book or chapter file and migrates an older file before decoding it.
 final class FormatVersion {
     static final int CURRENT = 1;
-    static final MapCodec<Integer> FIELD = Fields.required("format", ExtraCodecs.POSITIVE_INT);
+    static final MapCodec<Integer> FIELD = Fields.required("format", Fields.POSITIVE_INT);
     // Migration i turns format i + 1 into format i + 2, so the list has CURRENT - 1 entries.
     private static final List<UnaryOperator<Dynamic<?>>> MIGRATIONS = List.of();
 
