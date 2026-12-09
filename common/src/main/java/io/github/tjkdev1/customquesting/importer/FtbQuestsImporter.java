@@ -1,0 +1,546 @@
+package io.github.tjkdev1.customquesting.importer;
+
+import com.mojang.serialization.Codec;
+import io.github.tjkdev1.customquesting.CustomQuesting;
+import io.github.tjkdev1.customquesting.quest.Book;
+import io.github.tjkdev1.customquesting.quest.CanonicalWriter;
+import io.github.tjkdev1.customquesting.quest.Chapter;
+import io.github.tjkdev1.customquesting.quest.Dependencies;
+import io.github.tjkdev1.customquesting.quest.Quest;
+import io.github.tjkdev1.customquesting.quest.QuestText;
+import io.github.tjkdev1.customquesting.quest.TypeRegistry;
+import io.github.tjkdev1.customquesting.quest.Visibility;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Stream;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.nbt.CollectionTag;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.NumericTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import org.jspecify.annotations.Nullable;
+
+// Converts the chapters and quests of an FTB Quests book to our files, and lists everything it couldn't convert
+// exactly. Field meanings follow dev.ftb.mods.ftbquests.quest.BaseQuestFile, Chapter and Quest. See
+// docs/COMPAT.md#importers.
+public final class FtbQuestsImporter {
+    static final String NAMESPACE = "ftbquests";
+
+    private static final String DEFAULT_LOCALE = "en_us";
+    private static final Map<String, String> SHAPES = Map.of(
+            "circle", "circle",
+            "square", "square",
+            "rsquare", "rounded_square",
+            "diamond", "diamond",
+            "hexagon", "hexagon");
+    private static final Set<String> CHAPTER_FIELDS = Set.of(
+            "id",
+            "group",
+            "order_index",
+            "filename",
+            "title",
+            "subtitle",
+            "icon",
+            "quests",
+            "quest_links",
+            "images",
+            "default_quest_shape",
+            "default_quest_size",
+            "hide_quest_until_deps_visible",
+            "hide_quest_until_deps_complete");
+    private static final Set<String> QUEST_FIELDS = Set.of(
+            "id",
+            "title",
+            "subtitle",
+            "description",
+            "icon",
+            "x",
+            "y",
+            "shape",
+            "size",
+            "dependencies",
+            "dependency_requirement",
+            "min_required_dependencies",
+            "invisible",
+            "invisible_until_tasks",
+            "hide",
+            "hide_until_deps_visible",
+            "hide_until_deps_complete",
+            "optional",
+            "tasks",
+            "rewards");
+    private static final Codec<Quest> QUEST_CODEC = Quest.codec(new TypeRegistry<>(), new TypeRegistry<>(), false);
+
+    private final Path source;
+    private final HolderLookup.Provider registries;
+    private final List<String> report = new ArrayList<>();
+    private CompoundTag lang = new CompoundTag();
+    private String defaultShape = "";
+
+    private FtbQuestsImporter(Path source, HolderLookup.Provider registries) {
+        this.source = source;
+        this.registries = registries;
+    }
+
+    public record Result(int chapters, int quests, List<String> report) {}
+
+    private record FtbChapter(String file, CompoundTag nbt, int group) {}
+
+    // source is FTB Quests' folder, config/ftbquests/quests. Writes into data/ftbquests/customquesting/ under pack,
+    // which must not exist yet, so an import never overwrites files.
+    public static Result run(Path source, Path pack, HolderLookup.Provider registries) {
+        Path target = pack.resolve("data").resolve(NAMESPACE).resolve(CustomQuesting.MOD_ID);
+        if (!Files.isDirectory(source.resolve("chapters"))) {
+            throw new IllegalArgumentException(source + " has no chapters folder");
+        }
+        if (Files.exists(target)) {
+            throw new IllegalArgumentException(target + " already exists. Move it away to import again");
+        }
+        return new FtbQuestsImporter(source, registries).convert(target);
+    }
+
+    private Result convert(Path target) {
+        CompoundTag settings = Files.exists(source.resolve("data.snbt")) ? read("data.snbt") : new CompoundTag();
+        String locale = settings.getString("fallback_locale").isEmpty()
+                ? DEFAULT_LOCALE
+                : settings.getString("fallback_locale");
+        defaultShape = settings.getString("default_quest_shape");
+        readLang(locale);
+
+        List<Book.ChapterGroup> groups = new ArrayList<>();
+        Map<Long, Integer> groupIndexes = new HashMap<>();
+        if (Files.exists(source.resolve("chapter_groups.snbt"))) {
+            Set<String> keys = new HashSet<>();
+            ListTag list = read("chapter_groups.snbt").getList("chapter_groups", Tag.TAG_COMPOUND);
+            for (int i = 0; i < list.size(); i++) {
+                CompoundTag group = list.getCompound(i);
+                long id = id(group.get("id"));
+                String where = "chapter_groups.snbt, group " + code(id);
+                Set<String> problems = new LinkedHashSet<>();
+                String title = plain(text(group, "title", "chapter_group", id, "title"), problems, "title");
+                groupIndexes.put(id, groups.size());
+                groups.add(new Book.ChapterGroup(
+                        unique(slug(title, id), keys), title(title, code(id)), icon(group, problems)));
+                report(where, problems);
+            }
+        }
+
+        List<FtbChapter> chapters = new ArrayList<>();
+        try (Stream<Path> files = Files.list(source.resolve("chapters"))) {
+            for (Path path : files.filter(path -> path.toString().endsWith(".snbt"))
+                    .sorted()
+                    .toList()) {
+                String name = "chapters/" + path.getFileName();
+                CompoundTag nbt = read(name);
+                chapters.add(new FtbChapter(name, nbt, groupIndexes.getOrDefault(id(nbt.get("group")), -1)));
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        // FTB Quests lists the chapters of the default group first, then each group's, each by order_index.
+        chapters.sort(Comparator.comparingInt(FtbChapter::group)
+                .thenComparingInt(chapter -> chapter.nbt().getInt("order_index")));
+
+        Map<Long, ResourceLocation> questIds = new HashMap<>();
+        Set<Long> chapterIds = new HashSet<>();
+        List<String> chapterPaths = new ArrayList<>();
+        List<List<ResourceLocation>> chapterQuests = new ArrayList<>();
+        Set<String> paths = new HashSet<>();
+        for (FtbChapter chapter : chapters) {
+            String file = chapter.file();
+            String name = file.substring("chapters/".length(), file.length() - ".snbt".length());
+            String path = unique(slug(name, id(chapter.nbt().get("id"))), paths);
+            chapterPaths.add(path);
+            chapterIds.add(id(chapter.nbt().get("id")));
+            Set<String> questPaths = new HashSet<>();
+            List<ResourceLocation> ids = new ArrayList<>();
+            ListTag quests = chapter.nbt().getList("quests", Tag.TAG_COMPOUND);
+            for (int i = 0; i < quests.size(); i++) {
+                CompoundTag quest = quests.getCompound(i);
+                long id = id(quest.get("id"));
+                String title = FtbText.plain(text(quest, "title", "quest", id, "title"), registries, problem -> {});
+                ResourceLocation questId = ResourceLocation.fromNamespaceAndPath(
+                        NAMESPACE, path + "/" + unique(slug(title, id), questPaths));
+                questIds.put(id, questId);
+                ids.add(questId);
+            }
+            chapterQuests.add(ids);
+        }
+
+        if (!groups.isEmpty()) {
+            write(
+                    target.resolve("book").resolve("quests.json"),
+                    "book.json",
+                    Book.CODEC,
+                    new Book(
+                            Book.DEFAULT.format(),
+                            Book.DEFAULT.experimental(),
+                            Book.DEFAULT.theme(),
+                            Book.DEFAULT.claim(),
+                            groups,
+                            Book.DEFAULT.keybind(),
+                            Book.DEFAULT.inventoryButton(),
+                            Book.DEFAULT.bookItem()));
+        }
+        int questCount = 0;
+        for (int order = 0; order < chapters.size(); order++) {
+            FtbChapter chapter = chapters.get(order);
+            String path = chapterPaths.get(order);
+            writeChapter(target.resolve("chapter").resolve(path + ".json"), path, chapter, order, groups);
+            ListTag quests = chapter.nbt().getList("quests", Tag.TAG_COMPOUND);
+            for (int i = 0; i < quests.size(); i++) {
+                CompoundTag quest = quests.getCompound(i);
+                ResourceLocation id = chapterQuests.get(order).get(i);
+                Path file = target.resolve("quest").resolve(id.getPath() + ".json");
+                writeQuest(file, chapter, quest, id, questIds, chapterIds);
+                questCount++;
+            }
+        }
+        return new Result(chapters.size(), questCount, List.copyOf(report));
+    }
+
+    private void writeChapter(Path file, String path, FtbChapter chapter, int order, List<Book.ChapterGroup> groups) {
+        CompoundTag nbt = chapter.nbt();
+        long id = id(nbt.get("id"));
+        Set<String> problems = new LinkedHashSet<>();
+        String title = plain(text(nbt, "title", "chapter", id, "title"), problems, "title");
+        List<String> subtitle = lines(nbt, "subtitle", "chapter", id, "chapter_subtitle");
+        String description = String.join(
+                "\n",
+                subtitle.stream().map(line -> plain(line, problems, "subtitle")).toList());
+        reportUnknownFields(nbt, CHAPTER_FIELDS, problems);
+        int links = nbt.getList("quest_links", Tag.TAG_COMPOUND).size();
+        if (links > 0) {
+            problems.add(links + " quest links not converted");
+        }
+        int images = nbt.getList("images", Tag.TAG_COMPOUND).size();
+        if (images > 0) {
+            problems.add(images + " images not converted");
+        }
+        write(
+                file,
+                "chapter.json",
+                Chapter.CODEC,
+                new Chapter(
+                        Book.DEFAULT.format(),
+                        null,
+                        order,
+                        title(title, path),
+                        icon(nbt, problems),
+                        description.isEmpty() ? null : new QuestText.Literal(description),
+                        chapter.group() < 0 ? null : groups.get(chapter.group()).id(),
+                        List.of()));
+        report(chapter.file(), problems);
+    }
+
+    private void writeQuest(
+            Path file,
+            FtbChapter chapter,
+            CompoundTag nbt,
+            ResourceLocation questId,
+            Map<Long, ResourceLocation> questIds,
+            Set<Long> chapterIds) {
+        long id = id(nbt.get("id"));
+        CompoundTag chapterNbt = chapter.nbt();
+        Set<String> problems = new LinkedHashSet<>();
+        String title = plain(text(nbt, "title", "quest", id, "title"), problems, "title");
+        if (title.isEmpty()) {
+            problems.add("no title, so it's titled with its FTB Quests id");
+        }
+        String subtitle = plain(text(nbt, "subtitle", "quest", id, "quest_subtitle"), problems, "subtitle");
+        List<String> description = lines(nbt, "description", "quest", id, "quest_desc");
+        Dependencies dependencies = dependencies(nbt, questIds, chapterIds, problems);
+        boolean hasDependencies = !dependencies.equals(new Dependencies.All(List.of()));
+        reportUnknownFields(nbt, QUEST_FIELDS, problems);
+        // TODO(#231): convert tasks and rewards.
+        int tasks = nbt.getList("tasks", Tag.TAG_COMPOUND).size();
+        if (tasks > 0) {
+            problems.add(tasks + " tasks not converted");
+        }
+        int rewards = nbt.getList("rewards", Tag.TAG_COMPOUND).size();
+        if (rewards > 0) {
+            problems.add(rewards + " rewards not converted");
+        }
+        double size = nbt.getDouble("size") > 0
+                ? nbt.getDouble("size")
+                : chapterNbt.contains("default_quest_size", Tag.TAG_DOUBLE)
+                        ? chapterNbt.getDouble("default_quest_size")
+                        : 1;
+        write(
+                file,
+                "quest.json",
+                QUEST_CODEC,
+                new Quest(
+                        title(title, code(id)),
+                        subtitle.isEmpty() ? null : new QuestText.Literal(subtitle),
+                        icon(nbt, problems),
+                        new Quest.Position((float) nbt.getDouble("x"), (float) nbt.getDouble("y")),
+                        shape(nbt, chapterNbt, problems),
+                        size > 0 ? (float) size : 1,
+                        dependencies,
+                        visibility(nbt, chapterNbt, hasDependencies, problems),
+                        description.isEmpty()
+                                ? null
+                                : new QuestText.Literal(FtbText.markup(
+                                        description, registries, problem -> problems.add("description: " + problem))),
+                        Quest.TasksRequired.ALL,
+                        List.of(),
+                        List.of(),
+                        nbt.getBoolean("optional"),
+                        null,
+                        List.of(),
+                        null));
+        report(chapter.file() + ", quest " + code(id) + " (" + questId + ")", problems);
+    }
+
+    private Dependencies dependencies(
+            CompoundTag nbt, Map<Long, ResourceLocation> questIds, Set<Long> chapterIds, Set<String> problems) {
+        List<Long> ids = new ArrayList<>();
+        if (nbt.contains("dependencies", Tag.TAG_INT_ARRAY)) {
+            for (int id : nbt.getIntArray("dependencies")) {
+                ids.add((long) id);
+            }
+        } else {
+            ListTag list = nbt.getList("dependencies", Tag.TAG_STRING);
+            for (int i = 0; i < list.size(); i++) {
+                ids.add(id(list.get(i)));
+            }
+        }
+        Set<ResourceLocation> quests = new LinkedHashSet<>();
+        for (long id : ids) {
+            ResourceLocation quest = questIds.get(id);
+            if (quest != null) {
+                quests.add(quest);
+            } else if (chapterIds.contains(id)) {
+                problems.add("dependency on chapter " + code(id) + " not converted");
+            } else {
+                problems.add("dependency " + code(id) + " names no quest and was dropped");
+            }
+        }
+        List<ResourceLocation> list = List.copyOf(quests);
+        String requirement = nbt.getString("dependency_requirement");
+        if (requirement.endsWith("_started")) {
+            problems.add("dependency_requirement " + requirement + " became completed");
+        }
+        int min = nbt.getInt("min_required_dependencies");
+        if (min > list.size()) {
+            problems.add("min_required_dependencies " + min + " is more than the " + list.size()
+                    + " dependencies, so FTB Quests never unlocks it; it now needs all of them");
+        }
+        if (min > 0 && min < list.size()) {
+            return new Dependencies.CountOf(min, list);
+        }
+        if (min <= 0 && requirement.startsWith("one_") && list.size() > 1) {
+            return new Dependencies.Any(list);
+        }
+        return new Dependencies.All(list);
+    }
+
+    // FTB Quests shows a quest once any dependency is visible, or as its flags say. The chapter's flags apply when the
+    // quest doesn't set its own.
+    private static Visibility visibility(
+            CompoundTag nbt, CompoundTag chapter, boolean hasDependencies, Set<String> problems) {
+        if (nbt.getBoolean("invisible")) {
+            if (nbt.getInt("invisible_until_tasks") > 0) {
+                problems.add("invisible_until_tasks not converted: it stays secret until completed");
+            }
+            return Visibility.SECRET;
+        }
+        if (hasDependencies && flag(nbt, "hide_until_deps_complete", chapter, "hide_quest_until_deps_complete")) {
+            return Visibility.HIDDEN;
+        }
+        String hideUntilVisible = nbt.contains("hide") ? "hide" : "hide_until_deps_visible";
+        if (hasDependencies && flag(nbt, hideUntilVisible, chapter, "hide_quest_until_deps_visible")) {
+            problems.add("hide_until_deps_visible not converted: it's always visible");
+        }
+        return Visibility.VISIBLE;
+    }
+
+    private static boolean flag(CompoundTag nbt, String key, CompoundTag chapter, String chapterKey) {
+        return nbt.contains(key) ? nbt.getBoolean(key) : chapter.getBoolean(chapterKey);
+    }
+
+    private @Nullable String shape(CompoundTag nbt, CompoundTag chapter, Set<String> problems) {
+        String shape = nbt.getString("shape");
+        for (String fallback : List.of(chapter.getString("default_quest_shape"), defaultShape)) {
+            if (shape.isEmpty() || shape.equals("default")) {
+                shape = fallback;
+            }
+        }
+        if (shape.isEmpty() || shape.equals("default")) {
+            return null;
+        }
+        String converted = SHAPES.get(shape);
+        if (converted == null) {
+            problems.add("shape " + shape + " not converted");
+        }
+        return converted;
+    }
+
+    // The icon is an item stack. Only its item converts, and only if the game has it.
+    private @Nullable ResourceLocation icon(CompoundTag nbt, Set<String> problems) {
+        String item = switch (nbt.get("icon")) {
+            case StringTag string -> string.getAsString();
+            case CompoundTag stack -> {
+                if (stack.contains("components") || stack.contains("tag")) {
+                    problems.add("icon components not converted");
+                }
+                yield stack.getString("id");
+            }
+            case null, default -> "";
+        };
+        if (item.isEmpty()) {
+            return null;
+        }
+        ResourceLocation id = ResourceLocation.tryParse(item);
+        if (id == null
+                || registries
+                        .lookupOrThrow(Registries.ITEM)
+                        .get(ResourceKey.create(Registries.ITEM, id))
+                        .isEmpty()) {
+            problems.add("icon " + item + " isn't an item in this game");
+            return null;
+        }
+        return id;
+    }
+
+    private static void reportUnknownFields(CompoundTag nbt, Set<String> converted, Set<String> problems) {
+        nbt.getAllKeys().stream()
+                .filter(key -> !converted.contains(key) && !isDefault(nbt.get(key)))
+                .sorted()
+                .forEach(key -> problems.add("field " + key + " not converted"));
+    }
+
+    // FTB Quests writes some fields even when they hold their default, which needs no conversion.
+    private static boolean isDefault(@Nullable Tag tag) {
+        return switch (tag) {
+            case NumericTag number -> number.getAsDouble() == 0;
+            case StringTag string -> string.getAsString().isEmpty();
+            case CollectionTag<?> collection -> collection.isEmpty();
+            case CompoundTag compound -> compound.isEmpty();
+            case null, default -> false;
+        };
+    }
+
+    // A legacy file keeps the text in the object; a newer one keeps it in lang/<locale>.snbt under <kind>.<id>.<key>.
+    private String text(CompoundTag nbt, String legacyKey, String kind, long id, String key) {
+        if (nbt.contains(legacyKey, Tag.TAG_STRING)) {
+            return nbt.getString(legacyKey);
+        }
+        return lang.getString(kind + "." + code(id) + "." + key);
+    }
+
+    private List<String> lines(CompoundTag nbt, String legacyKey, String kind, long id, String key) {
+        String langKey = kind + "." + code(id) + "." + key;
+        Tag tag = nbt.contains(legacyKey, Tag.TAG_LIST) ? nbt.get(legacyKey) : lang.get(langKey);
+        return switch (tag) {
+            case ListTag list -> list.stream().map(Tag::getAsString).toList();
+            case StringTag string -> List.of(string.getAsString());
+            case null, default -> List.of();
+        };
+    }
+
+    private String plain(String text, Set<String> problems, String field) {
+        return FtbText.plain(text, registries, problem -> problems.add(field + ": " + problem));
+    }
+
+    private void readLang(String locale) {
+        Path folder = source.resolve("lang");
+        if (!Files.isDirectory(folder)) {
+            return;
+        }
+        try (Stream<Path> files = Files.list(folder)) {
+            for (Path path : files.sorted().toList()) {
+                String name = path.getFileName().toString();
+                if (name.equals(locale + ".snbt")) {
+                    lang = read("lang/" + name);
+                } else {
+                    report.add("lang/" + name + ": not converted; only " + locale + " was");
+                }
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private CompoundTag read(String file) {
+        try {
+            return SnbtReader.read(Files.readString(source.resolve(file), StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException(file + ": " + e.getMessage(), e);
+        }
+    }
+
+    private void report(String where, Set<String> problems) {
+        problems.forEach(problem -> report.add(where + ": " + problem));
+    }
+
+    private static <A> void write(Path file, String schema, Codec<A> codec, A value) {
+        try {
+            Files.createDirectories(file.getParent());
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        CanonicalWriter.write(file, schema, codec, value);
+    }
+
+    private static QuestText title(String text, String fallback) {
+        return new QuestText.Literal(text.isEmpty() ? fallback : text);
+    }
+
+    // Ids are paths, so a title becomes lowercase words joined by _. A title without letters or digits uses the id.
+    private static String slug(String text, long id) {
+        String slug =
+                text.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]+", "_").replaceAll("^_+|_+$", "");
+        return slug.isEmpty() ? code(id).toLowerCase(Locale.ROOT) : slug;
+    }
+
+    private static String unique(String slug, Set<String> taken) {
+        String candidate = slug;
+        for (int n = 2; !taken.add(candidate); n++) {
+            candidate = slug + "_" + n;
+        }
+        return candidate;
+    }
+
+    // FTB Quests writes ids as 16 hex digits, sometimes after #, and older files as numbers.
+    private static long id(@Nullable Tag tag) {
+        return switch (tag) {
+            case NumericTag number -> number.getAsLong();
+            case StringTag string -> {
+                String hex = string.getAsString().startsWith("#")
+                        ? string.getAsString().substring(1)
+                        : string.getAsString();
+                try {
+                    yield Long.parseUnsignedLong(hex, 16);
+                } catch (NumberFormatException notHex) {
+                    yield 0;
+                }
+            }
+            case null, default -> 0;
+        };
+    }
+
+    private static String code(long id) {
+        return String.format(Locale.ROOT, "%016X", id);
+    }
+}

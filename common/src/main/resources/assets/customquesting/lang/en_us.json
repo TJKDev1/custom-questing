@@ -10,6 +10,8 @@
   "customquesting.command.inspect.frontier": "%s quests are available and incomplete.",
   "customquesting.command.inspect.quest": "%s is %s.",
   "customquesting.command.inspect.task": "Task %s: count %s.",
+  "customquesting.command.import.success": "Imported %1$s chapters and %2$s quests into config/customquesting/pack/data/ftbquests. config/customquesting/import/ftbquests.txt lists %3$s things not converted exactly. Run /customquesting reload to load the quests.",
+  "customquesting.command.import.failed": "Couldn't import config/ftbquests/quests: %s.",
   "customquesting.command.editor.success": "Wrote %s entries to %s.",
   "customquesting.command.editor.exported": "Wrote %s registries and %s advancements to %s. Run this again after changing the mod list.",
   "customquesting.command.editor.exported_remote": "Wrote %s registries and %s advancements to %s. This server doesn't send world generation registries other than biomes, or the advancements you can't see, so those lists are incomplete. Export in singleplayer for full lists.",

@@ -1,0 +1,18 @@
+{
+	chapter.1000000000000001.chapter_subtitle: ["Your first steps"]
+	chapter.1000000000000001.title: "Getting Started"
+	chapter.1000000000000002.title: "&6Mining"
+	chapter_group.5A1B2C3D4E5F6071.title: "Industry"
+	quest.2000000000000001.quest_desc: [
+		"Every journey starts with &lwood&r."
+		""
+		"Hold &oleft click&r on a log. Don't use 2*2 <tricks>."
+		"{@pagebreak}"
+		"{image:ftbquests:textures/logo.png width:50 height:20}"
+	]
+	quest.2000000000000001.quest_subtitle: "Wood first"
+	quest.2000000000000001.title: "Punch a Tree"
+	quest.2000000000000002.title: "Stone Age"
+	quest.2000000000000003.title: "Stone Age"
+	quest.3000000000000001.title: "Iron"
+}

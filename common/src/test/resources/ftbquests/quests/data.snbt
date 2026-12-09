@@ -1,0 +1,5 @@
+{
+	default_quest_shape: ""
+	fallback_locale: "en_us"
+	version: 13
+}

@@ -2,6 +2,7 @@ package io.github.tjkdev1.customquesting.fabric;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.admin.QuestAdminCommand;
+import io.github.tjkdev1.customquesting.importer.ImportCommand;
 import io.github.tjkdev1.customquesting.pack.PackEditor;
 import io.github.tjkdev1.customquesting.pack.PackWatcher;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
@@ -63,6 +64,7 @@ public final class CustomQuestingFabric implements ModInitializer {
         CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> {
             QuestReloadCommand.register(dispatcher, QUEST_LOADER);
             QuestAdminCommand.register(dispatcher, QUEST_LOADER::index);
+            ImportCommand.register(dispatcher, FabricLoader.getInstance().getConfigDir());
         });
         ServerLifecycleEvents.SERVER_STARTED.register(server -> PackWatcher.serverStarted(server, QUEST_LOADER));
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> PackWatcher.serverStopping());
