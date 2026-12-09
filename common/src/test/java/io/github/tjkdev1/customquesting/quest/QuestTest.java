@@ -25,7 +25,7 @@ class QuestTest {
         assertNull(quest.icon());
         assertEquals(new Quest.Position(0, 0), quest.position());
         assertNull(quest.shape());
-        assertEquals(1.0F, quest.size());
+        assertEquals(1.0, quest.size());
         assertEquals(new Dependencies.All(List.of()), quest.dependencies());
         assertEquals(Visibility.VISIBLE, quest.visibility());
         assertNull(quest.description());
