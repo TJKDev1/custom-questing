@@ -37,7 +37,7 @@ A filter sets `id` or `tag`, never both, and can leave out both only when it set
 
 Every file has one canonical serialization: two-space indent, keys in schema order, default values omitted, trailing newline. Arrays and objects put each element on its own line, as `JSON.stringify(value, null, 2)` writes them. Both editors write canonical form, so saving an unchanged quest produces no diff. Both implementations test against the same files in `format/fixtures/canonical/`, a pack that uses every schema field and every task and reward type.
 
-Schema order is the order in which the schema first names a key. The schema is read through `$ref` first, then `properties`, then the members of `allOf`, `anyOf` and `oneOf`, then the `then` of each `if` that matches. A task therefore starts with `id` and `type`, then its type's own fields, then `count`, `distinct` and `automation`. Keys the schema doesn't name, such as those inside `components` or `predicate`, keep the order they were written in.
+Schema order is the order in which the schema first names a key. The schema is read through `$ref` first, then `properties`, then the members of `allOf`, `anyOf` and `oneOf`, then the `then` of each `if` that matches. A task therefore starts with `id` and `type`, then its type's own fields, then `count`, `distinct` and `automation`. Keys the schema doesn't name, such as those inside `components` or `predicate`, keep the order they were written in. The web editor is the exception for keys that look like array indices, such as `"1"`: JavaScript objects put those first, in ascending order. No schema field is named that way.
 
 Files are written to a temporary file and renamed over the original, so a crash never leaves half a quest on disk.
 
