@@ -108,7 +108,7 @@ Without the cancel in step 3, vanilla's `award` would still neither save nor sen
 - The JMH loop allocates 40 B per event at 100 listeners and 96 B at 1,000, in the parts copied from vanilla: iterating the `HashSet` and testing the item predicates. `award` on its own allocates nothing. In six later runs the loop allocated 0 or 40 B at 10 and 100 listeners, and 64 to 96 B at 1,000, depending on what the JIT removed in each fork, so the [allocation check](../CONTRIBUTING.md#allocation-check) leaves it out.
 - Step 4 passes. 100 listeners add 1.9 µs per event on NeoForge, so 20 players fit in 5% of a tick at up to 65 such events per player per tick. The 0.25 ms server tick budget in [DESIGN.md](DESIGN.md#budgets) allows 6 per player per tick, with all 100 listeners on one trigger. No filtering by condition is needed.
 
-**Modded triggers.** On 2026-12-07 the script, given the Minecraft jar for each loader's names so it could follow parents into vanilla classes, read the 1.21.1 jars on Modrinth of every mod in [Integrations](#integrations) that publishes there, with their required dependencies: 52 projects for NeoForge and 37 for Fabric. FTB Teams and Argonauts aren't on Modrinth, and Ponder ships inside Create.
+**Modded triggers.** On 2026-12-07 the script, given the Minecraft jar for each loader's names so it could follow parents into vanilla classes, read the 1.21.1 jars on Modrinth of every mod in [Integrations](#integrations) that publishes there, with their required dependencies: 52 projects for NeoForge and 37 for Fabric. FTB Teams isn't on Modrinth. Argonauts is there as Odyssey Allies, with no build tagged 1.21.1. Ponder ships inside Create.
 
 - It found 17 trigger classes in the NeoForge jars and 8 in the Fabric jars. All but four extend `SimpleCriterionTrigger`.
 - The four are `CriterionTriggerBase` and `SimpleCreateTrigger` in Create 6.0.10, and Numismatics 1.1.0's copies of both. Read with `javap`: `CriterionTriggerBase` keeps a set of listeners per `PlayerAdvancements`, collects the matching ones into a list, then calls `Listener.run` on each. Tasks work with them.
@@ -229,7 +229,7 @@ Loaders are the ones with a Minecraft 1.21.1 build on Modrinth, checked 2026-12-
 | Modonomicon | NeoForge, Fabric | Link scheme; `guide_read` counter task, because Modonomicon tracks read entries; a Modonomicon unlock condition that checks quest completion |
 | Lavender | Fabric | Link scheme |
 | FTB Teams (`ftbteams`) | NeoForge, Fabric, from FTB's Maven and CurseForge | `TeamProvider` |
-| Argonauts | Not on Modrinth | `TeamProvider` |
+| Argonauts (`argonauts`), now named Odyssey Allies | NeoForge, Fabric, from Team Resourceful's Maven and from Modrinth, where its 2.0.0 build is tagged 1.21 | `TeamProvider` (guilds) |
 | Open Parties and Claims (`openpartiesandclaims`) | NeoForge, Fabric, from Modrinth's Maven | `TeamProvider` (parties). The mod has no event for party changes, so a mixin on its `PartyManager` reports them |
 | KubeJS | NeoForge | Quest events, functions to complete and reset quests, KubeJS stages as a player value |
 | AStages | NeoForge | Player value (stages), writable |

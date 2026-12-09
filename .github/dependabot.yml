@@ -14,6 +14,9 @@ registries:
   architectury:
     type: maven-repository
     url: https://maven.architectury.dev
+  teamresourceful:
+    type: maven-repository
+    url: https://maven.teamresourceful.com/repository/maven-public
 updates:
   # Workflow changes need the owner's owner-approved label, so updates come as one grouped PR a month.
   - package-ecosystem: github-actions
@@ -32,7 +35,7 @@ updates:
     schedule:
       interval: monthly
     target-branch: dev
-    registries: [fabric, neoforged, ftb, architectury]
+    registries: [fabric, neoforged, ftb, architectury, teamresourceful]
     commit-message:
       prefix: build
     groups:

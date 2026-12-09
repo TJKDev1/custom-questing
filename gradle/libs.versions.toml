@@ -15,6 +15,14 @@ architectury = "13.0.8"
 # Forge Config API Port nests NightConfig in its jar, which a development run doesn't load, so the Fabric GameTest
 # runs add it.
 night-config = "3.8.0"
+# compat/argonauts compiles against Odyssey Allies, the new name of Argonauts. The GameTest runs with it also install the
+# Resourceful Lib and Olympus versions its 2.0.0 POM names. On Fabric they also need the libraries those jars nest,
+# because Loom doesn't load the nested jars of a mod dependency.
+odyssey-allies = "2.0.0"
+resourcefullib = "3.0.12"
+olympus = "1.0.19"
+bytecodecs = "1.1.2"
+yabn = "1.0.3"
 # Only scripts/check_production_server.py uses it, to install a production Fabric server.
 fabric-installer = "1.1.2"
 moddev = "2.0.149"
@@ -60,6 +68,13 @@ openpartiesandclaims-fabric = { module = "maven.modrinth:open-parties-and-claims
 forge-config-api-port-fabric = { module = "maven.modrinth:forge-config-api-port", version = "v21.1.6-1.21.1-Fabric" }
 night-config-core = { module = "com.electronwill.night-config:core", version.ref = "night-config" }
 night-config-toml = { module = "com.electronwill.night-config:toml", version.ref = "night-config" }
+odyssey-allies-neoforge = { module = "earth.terrarium.odyssey_allies:odyssey_allies-neoforge-1.21", version.ref = "odyssey-allies" }
+odyssey-allies-fabric = { module = "earth.terrarium.odyssey_allies:odyssey_allies-fabric-1.21", version.ref = "odyssey-allies" }
+resourcefullib-neoforge = { module = "com.teamresourceful.resourcefullib:resourcefullib-neoforge-1.21", version.ref = "resourcefullib" }
+resourcefullib-fabric = { module = "com.teamresourceful.resourcefullib:resourcefullib-fabric-1.21", version.ref = "resourcefullib" }
+olympus-fabric = { module = "earth.terrarium.olympus:olympus-fabric-1.21", version.ref = "olympus" }
+bytecodecs = { module = "com.teamresourceful:bytecodecs", version.ref = "bytecodecs" }
+yabn = { module = "com.teamresourceful:yabn", version.ref = "yabn" }
 jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
 jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "jetbrains-annotations" }
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }

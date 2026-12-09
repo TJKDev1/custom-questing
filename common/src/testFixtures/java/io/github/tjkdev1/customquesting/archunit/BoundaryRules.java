@@ -13,6 +13,7 @@ public final class BoundaryRules {
     // io.github.tjkdev1.customquesting.compat.<modid>. A new module adds its mod here.
     private static final Map<String, List<String>> MOD_PACKAGES = Map.of(
             "examplemod", List.of("io.github.tjkdev1.examplemod.."),
+            "argonauts", List.of("earth.terrarium.argonauts.."),
             "ftbteams", List.of("dev.ftb.mods.ftbteams.."),
             "openpartiesandclaims", List.of("xaero.pac.."));
 
