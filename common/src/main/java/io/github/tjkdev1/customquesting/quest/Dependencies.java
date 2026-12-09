@@ -81,8 +81,7 @@ public sealed interface Dependencies {
     record CountOf(int count, List<ResourceLocation> quests) implements Dependencies {
         static final Codec<CountOf> CODEC = Fields.validate(
                 RecordCodecBuilder.<CountOf>create(instance -> instance.group(
-                                Fields.required("count", ExtraCodecs.POSITIVE_INT)
-                                        .forGetter(CountOf::count),
+                                Fields.required("count", Fields.POSITIVE_INT).forGetter(CountOf::count),
                                 Fields.required("of", Fields.questIds()).forGetter(CountOf::quests))
                         .apply(instance, CountOf::new)),
                 countOf -> countOf.count <= countOf.quests.size()

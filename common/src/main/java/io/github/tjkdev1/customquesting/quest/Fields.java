@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.quest;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
+import com.mojang.serialization.Decoder;
 import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.MapLike;
@@ -26,6 +27,20 @@ public final class Fields {
             Codec.STRING.validate(key -> KEY_PATTERN.matcher(key).matches()
                     ? DataResult.success(key)
                     : DataResult.error(() -> "Not a valid id, which uses only a to z, 0 to 9, _, . and -: " + key));
+    // Codec.INT truncates 1.9 to 1, where the schema's integer type rejects it.
+    static final Codec<Integer> INT = Codec.of(Codec.INT, new Decoder<>() {
+        @Override
+        public <T> DataResult<Pair<Integer, T>> decode(DynamicOps<T> ops, T input) {
+            return ops.getNumberValue(input).flatMap(number -> {
+                double value = number.doubleValue();
+                return value == Math.rint(value) && value >= Integer.MIN_VALUE && value <= Integer.MAX_VALUE
+                        ? DataResult.success(Pair.of((int) value, ops.empty()))
+                        : DataResult.error(() -> "Not a whole number that fits in an int: " + number);
+            });
+        }
+    });
+    static final Codec<Integer> POSITIVE_INT = INT.validate(value ->
+            value > 0 ? DataResult.success(value) : DataResult.error(() -> "Value must be positive: " + value));
 
     private Fields() {}
 

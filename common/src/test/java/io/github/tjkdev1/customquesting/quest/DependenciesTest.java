@@ -118,6 +118,13 @@ class DependenciesTest {
     }
 
     @Test
+    void fractionalCountIsRejectedNamingTheField() {
+        assertEquals(
+                "count: Not a whole number that fits in an int: 1.9",
+                error("{\"count\":1.9,\"of\":[\"examplepack:start/iron\",\"examplepack:start/gold\"]}"));
+    }
+
+    @Test
     void countAboveTheNumberOfQuestsIsRejectedNamingTheField() {
         assertEquals(
                 "count: 3 is more than the 2 quests in of",
