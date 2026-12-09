@@ -15,7 +15,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 // Public parts of chapters on disk, one folder per server, one file per hash. A file whose text doesn't hash to its
-// name reads as missing, so a write cut short is fetched again.
+// name reads as missing, so a write cut short is fetched again under the next manifest.
 public final class ChapterCache {
     private static final Logger LOGGER = LoggerFactory.getLogger(ChapterCache.class);
     private static final HexFormat HEX = HexFormat.of();

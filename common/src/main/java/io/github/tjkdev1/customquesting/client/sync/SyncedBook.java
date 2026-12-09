@@ -28,6 +28,9 @@ public final class SyncedBook {
     private final ChapterManifest manifest;
     private final Map<ResourceLocation, Long> hashes = new HashMap<>();
     private final Set<ResourceLocation> requested = new HashSet<>();
+    // The server answers each chapter once per manifest, so a part stays here too in case its cache file can't be
+    // written or read back.
+    private final Map<ResourceLocation, String> received = new HashMap<>();
     private final ChapterCache cache;
     private final Consumer<ChapterRequest> send;
 
@@ -106,12 +109,16 @@ public final class SyncedBook {
         return manifest;
     }
 
-    // The chapter's public part if it's cached. Otherwise asks the server for it, once per manifest, and returns empty.
-    // Open it again once it arrives.
+    // The chapter's public part if it arrived under this manifest or is cached. Otherwise asks the server for it, once
+    // per manifest, and returns empty. Open it again once it arrives.
     public Optional<String> open(ResourceLocation chapter) {
         Long hash = hashes.get(chapter);
         if (hash == null) {
             throw new IllegalArgumentException("Chapter " + chapter + " isn't in the manifest");
+        }
+        String quests = received.get(chapter);
+        if (quests != null) {
+            return Optional.of(quests);
         }
         Optional<String> cached = cache.read(hash);
         if (cached.isEmpty() && requested.add(chapter)) {
@@ -141,6 +148,7 @@ public final class SyncedBook {
         Long expected = hashes.get(chapter.chapter());
         long hash = PublicChapter.hash(chapter.quests());
         if (expected != null && expected == hash) {
+            received.put(chapter.chapter(), chapter.quests());
             cache.write(hash, chapter.quests());
         }
     }

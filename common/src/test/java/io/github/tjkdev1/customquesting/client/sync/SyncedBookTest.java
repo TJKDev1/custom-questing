@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -81,6 +82,20 @@ class SyncedBookTest {
         assertEquals(Optional.empty(), book.open(START));
         assertEquals(
                 Optional.empty(), new ChapterCache(root, "server example.org").read(PublicChapter.hash(NETHER_QUESTS)));
+    }
+
+    @Test
+    void partWhoseCacheWriteFailedOpensUntilTheNextManifest() throws IOException {
+        String server = "server example.org";
+        Files.writeString(root.resolve(HexFormat.of().toHexDigits(PublicChapter.hash(server))), "not a folder");
+        SyncedBook book = book(server, Map.of(START, START_QUESTS));
+        book.open(START);
+        book.receive(new PublicChapter(START, START_QUESTS));
+        sent.clear();
+
+        assertEquals(Optional.of(START_QUESTS), book.open(START));
+        assertEquals(List.of(), sent);
+        assertEquals(Optional.empty(), book(server, Map.of(START, START_QUESTS)).open(START));
     }
 
     @Test
