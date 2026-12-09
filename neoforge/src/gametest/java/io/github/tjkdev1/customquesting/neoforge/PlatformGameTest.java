@@ -1,6 +1,7 @@
 package io.github.tjkdev1.customquesting.neoforge;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
+import io.github.tjkdev1.customquesting.gametest.EditorDataGameTests;
 import io.github.tjkdev1.customquesting.gametest.NetworkGameTests;
 import io.github.tjkdev1.customquesting.gametest.PermissionGameTests;
 import io.github.tjkdev1.customquesting.platform.Platform;
@@ -66,5 +67,10 @@ public final class PlatformGameTest {
     @GameTestGenerator
     public static List<TestFunction> permissions() {
         return PermissionGameTests.create(CustomQuesting.MOD_ID + ":empty");
+    }
+
+    @GameTestGenerator
+    public static List<TestFunction> editorData() {
+        return EditorDataGameTests.create(CustomQuesting.MOD_ID + ":empty");
     }
 }

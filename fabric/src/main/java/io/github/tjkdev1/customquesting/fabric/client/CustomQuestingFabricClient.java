@@ -2,6 +2,7 @@ package io.github.tjkdev1.customquesting.fabric.client;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.client.UiTestKey;
+import io.github.tjkdev1.customquesting.client.editor.EditorExportCommand;
 import io.github.tjkdev1.customquesting.client.livesync.EditorCommand;
 import io.github.tjkdev1.customquesting.client.theme.ThemeLoader;
 import io.github.tjkdev1.customquesting.network.ProtocolVersion;
@@ -49,6 +50,11 @@ public final class CustomQuestingFabricClient implements ClientModInitializer {
                 ProtocolVersion.TYPE,
                 (server, context) ->
                         context.client().execute(() -> context.responseSender().sendPacket(ProtocolVersion.current())));
+        ClientCommandRegistrationCallback.EVENT.register((dispatcher, context) -> EditorExportCommand.register(
+                dispatcher,
+                FabricLoader.getInstance().getConfigDir(),
+                FabricClientCommandSource::sendFeedback,
+                FabricClientCommandSource::sendError));
         if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
             KeyBindingHelper.registerKeyBinding(UiTestKey.KEY);
             ClientTickEvents.END_CLIENT_TICK.register(UiTestKey::openScreenOnPress);

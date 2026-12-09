@@ -9,7 +9,7 @@ export interface GlyphRange {
 	readonly boldAdvance: number;
 }
 
-// Reads editor-data/glyph-widths.json, which /customquesting editor export writes with GlyphWidths.CODEC.
+// Reads editor-data/glyph-widths.json, which /customquesting-editor export writes with GlyphWidths.CODEC.
 export function parseGlyphWidths(json: unknown): GlyphRange[] {
 	const ranges = isRecord(json) ? json.ranges : undefined;
 	if (!Array.isArray(ranges)) {

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Custom Questing editor data: registries",
+  "description": "editor-data/registries.json, written by /customquesting-editor export. Every list is sorted by id.",
+  "type": "object",
+  "properties": {
+    "registries": {
+      "description": "Every registry the export could read, such as minecraft:item, minecraft:worldgen/biome and minecraft:trigger_type.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "$ref": "../defs.json#/$defs/resource_location" },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "$ref": "../defs.json#/$defs/resource_location" },
+                "name": { "type": "string", "description": "The entry's name in the language of the client that ran the export. Missing when the game has no name for it." }
+              },
+              "required": ["id"],
+              "additionalProperties": false
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": { "$ref": "../defs.json#/$defs/resource_location", "description": "No leading #." },
+                "entries": {
+                  "description": "The ids of the entries in the tag, with nested tags already expanded.",
+                  "type": "array",
+                  "items": { "$ref": "../defs.json#/$defs/resource_location" }
+                }
+              },
+              "required": ["id", "entries"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["id", "entries", "tags"],
+        "additionalProperties": false
+      }
+    },
+    "advancements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "$ref": "../defs.json#/$defs/resource_location" },
+          "title": { "type": "string", "description": "The title on the advancements screen. Missing for advancements that aren't shown there, such as recipe unlocks." }
+        },
+        "required": ["id"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["registries", "advancements"],
+  "additionalProperties": false
+}

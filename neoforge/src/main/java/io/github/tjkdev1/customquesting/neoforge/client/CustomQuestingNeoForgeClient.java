@@ -2,9 +2,11 @@ package io.github.tjkdev1.customquesting.neoforge.client;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.client.UiTestKey;
+import io.github.tjkdev1.customquesting.client.editor.EditorExportCommand;
 import io.github.tjkdev1.customquesting.client.livesync.EditorCommand;
 import io.github.tjkdev1.customquesting.client.theme.ThemeLoader;
 import net.minecraft.client.Minecraft;
+import net.minecraft.commands.CommandSourceStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -21,6 +23,13 @@ public final class CustomQuestingNeoForgeClient {
     public CustomQuestingNeoForgeClient(IEventBus modBus) {
         modBus.addListener(
                 RegisterClientReloadListenersEvent.class, event -> event.registerReloadListener(ThemeLoader.INSTANCE));
+        NeoForge.EVENT_BUS.addListener(
+                RegisterClientCommandsEvent.class,
+                event -> EditorExportCommand.register(
+                        event.getDispatcher(),
+                        FMLPaths.CONFIGDIR.get(),
+                        (source, message) -> source.sendSuccess(() -> message, false),
+                        CommandSourceStack::sendFailure));
         if (!FMLEnvironment.production) {
             modBus.addListener(RegisterKeyMappingsEvent.class, event -> event.register(UiTestKey.KEY));
             NeoForge.EVENT_BUS.addListener(
