@@ -104,6 +104,7 @@ tasks.check {
 
 val jmh = tasks.register<JavaExec>("jmh") {
     description = "Runs the JMH benchmarks with the GC profiler, which reports allocations per operation."
+    mainClass = "org.openjdk.jmh.Main"
     args("-prof", "gc")
 }
 
@@ -113,12 +114,13 @@ val jmh = tasks.register<JavaExec>("jmh") {
 // the JIT's escape analysis removes in that fork.
 val jmhAllocations = tasks.register<JavaExec>("jmhAllocations") {
     description = "Runs the JMH benchmarks briefly and writes allocations per operation for scripts/check_allocations.py."
+    mainClass = "org.openjdk.jmh.Main"
     val results = layout.buildDirectory.file("jmh/allocations.json")
     outputs.file(results)
     args("-prof", "gc", "-f", "1", "-wi", "3", "-w", "500ms", "-i", "3", "-r", "500ms", "-rf", "json")
     args("-e", "CriterionTaskBenchmark.dispatch")
-    // Decoding and linking 10,000 quests allocate more as the book format grows; the nightly benchmarks report them.
-    args("-e", "ScaleBenchmark")
+    // Loading 10,000 quests allocates more as the book format grows; the nightly benchmarks report it.
+    args("-e", "ScaleBenchmark", "-e", "ReloadBenchmark")
     argumentProviders.add { listOf("-rff", results.get().asFile.absolutePath) }
     // A failed run must not leave an older run's results for the check to read.
     doFirst { results.get().asFile.delete() }
@@ -147,12 +149,19 @@ tasks.register<JavaExec>("scaleFixture") {
     }
 }
 
-jmh.configure { systemProperty("customquesting.scaleFixture", scaleFixture.absolutePath) }
+// Fails above the memory budget in docs/DESIGN.md#budgets.
+val scaleMemory = tasks.register<JavaExec>("scaleMemory") {
+    description = "Measures the heap held by the loaded scale fixture against its budget."
+    mainClass = "io.github.tjkdev1.customquesting.pack.ScaleMemory"
+}
 
-listOf(jmh, jmhAllocations).forEach {
+listOf(jmh, scaleMemory).forEach {
+    it.configure { systemProperty("customquesting.scaleFixture", scaleFixture.absolutePath) }
+}
+
+listOf(jmh, jmhAllocations, scaleMemory).forEach {
     it.configure {
         classpath = benchmarks.runtimeClasspath
-        mainClass = "org.openjdk.jmh.Main"
         // Benchmarks that bootstrap Minecraft write logs/ in the working directory, as PIT's minions do.
         workingDir = temporaryDir
         doFirst { workingDir.mkdirs() }
