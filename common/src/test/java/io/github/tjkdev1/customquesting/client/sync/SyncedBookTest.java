@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Stream;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -83,6 +84,15 @@ class SyncedBookTest {
     }
 
     @Test
+    void openingAChapterTwiceBeforeItArrivesSendsOneRequest() {
+        SyncedBook book = book("server example.org", Map.of(START, START_QUESTS));
+        book.open(START);
+        book.open(START);
+
+        assertEquals(List.of(new ChapterRequest(START)), sent);
+    }
+
+    @Test
     void partTheClientDidNotAskForIsDropped() {
         SyncedBook book = book("server example.org", Map.of(START, START_QUESTS));
         book.receive(new PublicChapter(START, START_QUESTS));
@@ -110,8 +120,26 @@ class SyncedBookTest {
         assertEquals(Optional.of(START_QUESTS), cache.read(PublicChapter.hash(START_QUESTS)));
         assertEquals(Optional.empty(), cache.read(PublicChapter.hash(NETHER_QUESTS)));
         assertEquals(Optional.of(NETHER_QUESTS), other.read(PublicChapter.hash(NETHER_QUESTS)));
-        try (var files = Files.walk(root)) {
+        try (Stream<Path> files = Files.walk(root)) {
             assertEquals(2, files.filter(Files::isRegularFile).count());
+        }
+    }
+
+    @Test
+    void editedChapterKeepsOnlyItsNewVersionOnDisk() throws IOException {
+        String edited = "{\"examplepack:start/wood\":{\"title\":\"Punch Two Trees\"}}";
+        SyncedBook before = book("server example.org", Map.of(START, START_QUESTS));
+        before.open(START);
+        before.receive(new PublicChapter(START, START_QUESTS));
+        SyncedBook after = book("server example.org", Map.of(START, edited));
+        after.open(START);
+        after.receive(new PublicChapter(START, edited));
+
+        ChapterCache cache = new ChapterCache(root, "server example.org");
+        assertEquals(Optional.empty(), cache.read(PublicChapter.hash(START_QUESTS)));
+        assertEquals(Optional.of(edited), cache.read(PublicChapter.hash(edited)));
+        try (Stream<Path> files = Files.walk(root)) {
+            assertEquals(1, files.filter(Files::isRegularFile).count());
         }
     }
 
@@ -134,7 +162,7 @@ class SyncedBookTest {
         ChapterCache cache = new ChapterCache(root, "server example.org");
         long hash = PublicChapter.hash(START_QUESTS);
         cache.write(hash, START_QUESTS);
-        try (var files = Files.walk(root)) {
+        try (Stream<Path> files = Files.walk(root)) {
             for (Path file : files.filter(Files::isRegularFile).toList()) {
                 Files.writeString(file, START_QUESTS.substring(0, 10));
             }

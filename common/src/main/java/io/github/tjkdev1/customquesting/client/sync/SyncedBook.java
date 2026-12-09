@@ -102,16 +102,15 @@ public final class SyncedBook {
         return manifest;
     }
 
-    // The chapter's public part if it's cached. Otherwise asks the server for it and returns empty; open it again once
-    // it arrives.
+    // The chapter's public part if it's cached. Otherwise asks the server for it, once per manifest, and returns empty.
+    // Open it again once it arrives.
     public Optional<String> open(ResourceLocation chapter) {
         Long hash = hashes.get(chapter);
         if (hash == null) {
             throw new IllegalArgumentException("Chapter " + chapter + " isn't in the manifest");
         }
         Optional<String> cached = cache.read(hash);
-        if (cached.isEmpty()) {
-            requested.add(chapter);
+        if (cached.isEmpty() && requested.add(chapter)) {
             send.accept(new ChapterRequest(chapter));
         }
         return cached;
