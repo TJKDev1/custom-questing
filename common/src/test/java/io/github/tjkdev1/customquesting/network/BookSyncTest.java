@@ -306,5 +306,7 @@ class BookSyncTest {
         assertNull(sync.answer(UUID.randomUUID(), id("start")));
         sync.manifestFor(PLAYER, true);
         assertSame(start, sync.answer(PLAYER, id("start")));
+        sync.loggedOut(PLAYER);
+        assertNull(sync.answer(PLAYER, id("start")));
     }
 }

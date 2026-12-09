@@ -179,6 +179,10 @@ public final class BookSync {
         }
     }
 
+    public void loggedOut(UUID player) {
+        sent.remove(player);
+    }
+
     // The part to send for a player's request. Null for a chapter the book doesn't have, such as one a reload removed
     // after the client asked, for a player who hasn't been sent this manifest, and for a chapter the player was already
     // sent since their last manifest. Every team sees every chapter until chapter unlock conditions arrive.

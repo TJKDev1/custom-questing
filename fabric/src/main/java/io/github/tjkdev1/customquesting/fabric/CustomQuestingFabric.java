@@ -82,8 +82,10 @@ public final class CustomQuestingFabric implements ModInitializer {
             QuestStates.of(server, QUEST_LOADER.index()).loggedIn(team);
             new RewardClaims(server, QUEST_LOADER::index).claimAuto(handler.getPlayer());
         });
-        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
-                QuestStates.loggedOut(server, handler.getPlayer().getUUID()));
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
+            QuestStates.loggedOut(server, handler.getPlayer().getUUID());
+            QUEST_LOADER.sync().loggedOut(handler.getPlayer().getUUID());
+        });
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) ->
                 new RewardClaims(newPlayer.server, QUEST_LOADER::index).claimAuto(newPlayer));
         ServerLifecycleEvents.SERVER_STARTED.register(

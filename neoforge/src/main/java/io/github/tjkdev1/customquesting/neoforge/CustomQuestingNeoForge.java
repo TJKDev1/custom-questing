@@ -88,6 +88,7 @@ public final class CustomQuestingNeoForge {
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedOutEvent.class, event -> {
             if (event.getEntity() instanceof ServerPlayer player) {
                 QuestStates.loggedOut(player.server, player.getUUID());
+                QUEST_LOADER.sync().loggedOut(player.getUUID());
             }
         });
         NeoForge.EVENT_BUS.addListener(

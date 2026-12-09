@@ -92,6 +92,32 @@ class SyncedBookTest {
         assertEquals(List.of(new ChapterRequest(START)), sent);
     }
 
+    // The server handles the request after a reload and answers once from the new book, which changed the chapter.
+    @Test
+    void requestSentBeforeAReloadIsAnsweredUnderTheNewManifest() {
+        String edited = "{\"examplepack:start/wood\":{\"title\":\"Punch Two Trees\"}}";
+        SyncedBook before = book("server example.org", Map.of(START, START_QUESTS, NETHER, NETHER_QUESTS));
+        before.open(START);
+        before.open(NETHER);
+        SyncedBook after = book("server example.org", Map.of(START, edited));
+        after.keepRequests(before);
+        after.receive(new PublicChapter(START, edited));
+
+        assertEquals(Optional.of(edited), after.open(START));
+        assertEquals(List.of(new ChapterRequest(START), new ChapterRequest(NETHER)), sent);
+    }
+
+    @Test
+    void requestSentBeforeAReloadIsNotSentAgain() {
+        SyncedBook before = book("server example.org", Map.of(START, START_QUESTS));
+        before.open(START);
+        SyncedBook after = book("server example.org", Map.of(START, START_QUESTS));
+        after.keepRequests(before);
+
+        assertEquals(Optional.empty(), after.open(START));
+        assertEquals(List.of(new ChapterRequest(START)), sent);
+    }
+
     @Test
     void partTheClientDidNotAskForIsDropped() {
         SyncedBook book = book("server example.org", Map.of(START, START_QUESTS));

@@ -67,10 +67,14 @@ public final class SyncedBook {
                                 .resolve(CustomQuesting.MOD_ID)
                                 .resolve("cache"),
                         serverIdentity(minecraft));
-                use(new SyncedBook(
+                SyncedBook book = new SyncedBook(
                         manifest,
                         cache,
-                        request -> minecraft.getConnection().send(new ServerboundCustomPayloadPacket(request))));
+                        request -> minecraft.getConnection().send(new ServerboundCustomPayloadPacket(request)));
+                if (current != null) {
+                    book.keepRequests(current);
+                }
+                use(book);
             }
             case PublicChapter chapter -> {
                 if (current != null) {
@@ -114,6 +118,16 @@ public final class SyncedBook {
             send.accept(new ChapterRequest(chapter));
         }
         return cached;
+    }
+
+    // A request sent under the previous manifest may be answered after this one, from the book this one describes. The
+    // server answers each chapter once per manifest, so the client waits for that answer instead of asking again.
+    void keepRequests(SyncedBook previous) {
+        for (ResourceLocation chapter : previous.requested) {
+            if (hashes.containsKey(chapter)) {
+                requested.add(chapter);
+            }
+        }
     }
 
     // A part the client didn't ask for is dropped, so a server can't fill the cache. So is one that doesn't match the
