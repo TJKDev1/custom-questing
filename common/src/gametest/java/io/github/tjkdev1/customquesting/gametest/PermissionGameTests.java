@@ -1,5 +1,6 @@
 package io.github.tjkdev1.customquesting.gametest;
 
+import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.platform.Platform;
 import io.github.tjkdev1.customquesting.platform.QuestPermission;
 import java.util.List;
@@ -36,7 +37,15 @@ public final class PermissionGameTests {
                         100,
                         0L,
                         true,
-                        PermissionGameTests::consoleGetsGamemasterNodes));
+                        PermissionGameTests::consoleGetsGamemasterNodes),
+                new TestFunction(
+                        BATCH,
+                        "permission.reloadneedseditnode",
+                        emptyStructure,
+                        100,
+                        0L,
+                        true,
+                        PermissionGameTests::reloadNeedsEditNode));
     }
 
     private static void levelsDecideWithoutPermissionsMod(GameTestHelper helper) {
@@ -64,6 +73,30 @@ public final class PermissionGameTests {
     private static void consoleGetsGamemasterNodes(GameTestHelper helper) {
         assertPermissions(helper, helper.getLevel().getServer().createCommandSourceStack(), true, "the server console");
         helper.succeed();
+    }
+
+    private static void reloadNeedsEditNode(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        ServerPlayer player = TestPlayers.join(server);
+        try {
+            helper.assertFalse(
+                    canReload(player.createCommandSourceStack()), "a player without customquesting.edit can reload");
+            op(server, player, Commands.LEVEL_GAMEMASTERS);
+            helper.assertTrue(
+                    canReload(player.createCommandSourceStack()), "a player with customquesting.edit can't reload");
+        } finally {
+            server.getPlayerList().getOps().remove(player.getGameProfile());
+            TestPlayers.leave(player);
+        }
+        helper.succeed();
+    }
+
+    public static boolean canReload(CommandSourceStack source) {
+        return source.getServer()
+                .getCommands()
+                .getDispatcher()
+                .findNode(List.of(CustomQuesting.MOD_ID, "reload"))
+                .canUse(source);
     }
 
     private static void op(MinecraftServer server, ServerPlayer player, int level) {

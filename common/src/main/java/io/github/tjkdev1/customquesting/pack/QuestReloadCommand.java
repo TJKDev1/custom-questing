@@ -2,6 +2,8 @@ package io.github.tjkdev1.customquesting.pack;
 
 import com.mojang.brigadier.CommandDispatcher;
 import io.github.tjkdev1.customquesting.CustomQuesting;
+import io.github.tjkdev1.customquesting.platform.Platform;
+import io.github.tjkdev1.customquesting.platform.QuestPermission;
 import java.util.Locale;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -14,7 +16,7 @@ public final class QuestReloadCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, QuestLoader loader) {
         dispatcher.register(Commands.literal(CustomQuesting.MOD_ID)
                 .then(Commands.literal("reload")
-                        .requires(source -> source.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .requires(source -> Platform.CURRENT.hasPermission(source, QuestPermission.EDIT))
                         .executes(context -> reload(context.getSource(), loader))));
     }
 
