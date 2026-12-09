@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.StringRepresentable;
 import org.jspecify.annotations.Nullable;
 
@@ -18,7 +17,7 @@ public record Quest(
         @Nullable ResourceLocation icon,
         Position position,
         @Nullable String shape,
-        float size,
+        double size,
         Dependencies dependencies,
         Visibility visibility,
         @Nullable QuestText description,
@@ -29,6 +28,10 @@ public record Quest(
         @Nullable Claim claim,
         List<ResourceLocation> previousIds,
         @Nullable String notes) {
+    // Doubles, not floats, read a JSON number as JavaScript does, so the canonical writer gives it back unchanged.
+    private static final Codec<Double> POSITIVE_DOUBLE = Codec.DOUBLE.validate(
+            size -> size > 0 ? DataResult.success(size) : DataResult.error(() -> "Value must be positive: " + size));
+
     // A quest file has no experimental field of its own, so the book's flag reaches the codec here.
     public static Codec<Quest> codec(
             TypeRegistry<TaskType<?>> taskTypes, TypeRegistry<RewardType<?>> rewardTypes, boolean experimental) {
@@ -43,8 +46,7 @@ public record Quest(
                                         .forGetter(Quest::position),
                                 Fields.optional("shape", Fields.KEY)
                                         .forGetter(quest -> Optional.ofNullable(quest.shape)),
-                                Fields.optional("size", ExtraCodecs.POSITIVE_FLOAT, 1.0F)
-                                        .forGetter(Quest::size),
+                                Fields.optional("size", POSITIVE_DOUBLE, 1.0).forGetter(Quest::size),
                                 Fields.optional("dependencies", Dependencies.CODEC, new Dependencies.All(List.of()))
                                         .forGetter(Quest::dependencies),
                                 Fields.optional("visibility", Visibility.CODEC, Visibility.VISIBLE)
@@ -120,9 +122,9 @@ public record Quest(
     }
 
     // Vec2 has no equals(Object), so it can't serve as a record field or a codec default.
-    public record Position(float x, float y) {
+    public record Position(double x, double y) {
         static final Position ORIGIN = new Position(0, 0);
-        static final Codec<Position> CODEC = Codec.FLOAT
+        static final Codec<Position> CODEC = Codec.DOUBLE
                 .listOf()
                 .comapFlatMap(
                         xy -> xy.size() == 2

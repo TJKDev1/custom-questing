@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.google.gson.JsonParser;
+import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -54,6 +55,30 @@ class CanonicalWriterTest {
         value.put("object", Map.of());
         value.put("flag", true);
         assertEquals("{\n  \"list\": [],\n  \"object\": {},\n  \"flag\": true\n}\n", text(value));
+    }
+
+    @Test
+    void numbersAFloatCantHoldWriteBackUnchanged(@TempDir Path folder) {
+        String json = """
+                {
+                  "title": "Iron",
+                  "position": [
+                    3.3333333333333335,
+                    16777217
+                  ],
+                  "size": 1.1
+                }
+                """;
+        Codec<Quest> codec = Quest.codec(new TypeRegistry<>(), new TypeRegistry<>(), false);
+        Path file = folder.resolve("quest.json");
+
+        CanonicalWriter.write(
+                file,
+                "quest.json",
+                codec,
+                codec.parse(JsonOps.INSTANCE, JsonParser.parseString(json)).getOrThrow());
+
+        assertEquals(json, FixturePackTest.read(file));
     }
 
     @Test

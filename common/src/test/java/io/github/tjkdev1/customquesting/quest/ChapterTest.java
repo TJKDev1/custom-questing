@@ -23,7 +23,7 @@ class ChapterTest {
     @Test
     void backgroundLayerParallaxDefaultsToOne() {
         assertEquals(
-                List.of(new Chapter.BackgroundLayer(ResourceLocation.parse("examplepack:sky"), 1.0F)),
+                List.of(new Chapter.BackgroundLayer(ResourceLocation.parse("examplepack:sky"), 1.0)),
                 Chapter.CODEC
                         .parse(
                                 JsonOps.INSTANCE,

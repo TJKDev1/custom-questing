@@ -43,10 +43,10 @@ public record Chapter(
                                     group.orElse(null),
                                     background))));
 
-    public record BackgroundLayer(ResourceLocation texture, float parallax) {
+    public record BackgroundLayer(ResourceLocation texture, double parallax) {
         static final Codec<BackgroundLayer> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                         Fields.required("texture", ResourceLocation.CODEC).forGetter(BackgroundLayer::texture),
-                        Fields.optional("parallax", Codec.floatRange(0, Float.MAX_VALUE), 1.0F)
+                        Fields.optional("parallax", Codec.doubleRange(0, Double.MAX_VALUE), 1.0)
                                 .forGetter(BackgroundLayer::parallax))
                 .apply(instance, BackgroundLayer::new));
     }
