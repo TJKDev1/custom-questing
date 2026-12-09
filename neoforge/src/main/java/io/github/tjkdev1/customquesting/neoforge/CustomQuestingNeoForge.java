@@ -2,6 +2,7 @@ package io.github.tjkdev1.customquesting.neoforge;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.admin.QuestAdminCommand;
+import io.github.tjkdev1.customquesting.pack.PackEditor;
 import io.github.tjkdev1.customquesting.pack.PackWatcher;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.pack.QuestPackSource;
@@ -42,6 +43,7 @@ public final class CustomQuestingNeoForge {
                 event.addRepositorySource(new QuestPackSource(FMLPaths.CONFIGDIR.get()));
             }
         });
+        PackEditor.register(QUEST_LOADER);
         NeoForge.EVENT_BUS.addListener(AddReloadListenerEvent.class, event -> event.addListener(QUEST_LOADER));
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, event -> {
             QuestReloadCommand.register(event.getDispatcher(), QUEST_LOADER);

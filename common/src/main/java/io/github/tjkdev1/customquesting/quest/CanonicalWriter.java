@@ -24,12 +24,17 @@ public final class CanonicalWriter {
 
     // schema is the file's schema in format/schema/: book.json, chapter.json or quest.json.
     public static <A> void write(Path file, String schema, Codec<A> codec, A value) {
+        write(file, format(schema, codec, value));
+    }
+
+    public static <A> String format(String schema, Codec<A> codec, A value) {
         Object json = codec.encodeStart(JavaOps.INSTANCE, value).getOrThrow();
-        replace(file, text(ORDER.canonical(json, ORDER.root(schema))).getBytes(StandardCharsets.UTF_8));
+        return text(ORDER.canonical(json, ORDER.root(schema)));
     }
 
     // Written next to the file and renamed over it, so a crash leaves the old file or the new one, never part of one.
-    private static void replace(Path file, byte[] bytes) {
+    public static void write(Path file, String text) {
+        byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
         Path temporary = file.resolveSibling(file.getFileName() + ".tmp");
         try {
             try (FileChannel channel = FileChannel.open(

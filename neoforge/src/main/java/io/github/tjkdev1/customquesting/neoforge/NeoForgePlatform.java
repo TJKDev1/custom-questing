@@ -88,6 +88,16 @@ public final class NeoForgePlatform implements Platform {
         }));
     }
 
+    // NeoForge takes a handler for the client side too. No client screen reads these payloads yet.
+    @Override
+    public <T extends CustomPacketPayload> void registerClientBound(
+            CustomPacketPayload.Type<T> type, StreamCodec<? super RegistryFriendlyByteBuf, T> codec) {
+        if (payloadsRegistered) {
+            throw new IllegalStateException("Payload " + type.id() + " registered after RegisterPayloadHandlersEvent");
+        }
+        PAYLOADS.add(registrar -> registrar.playToClient(type, codec, (payload, context) -> {}));
+    }
+
     // Every payload is optional and NeoForge's version of each stays at 1, so NeoForge's own negotiation lets a client
     // without the mod, or with another protocol, through to ProtocolCheck. Its refusal names both mod versions;
     // NeoForge's names neither. The registrar runs handlers on the server thread.

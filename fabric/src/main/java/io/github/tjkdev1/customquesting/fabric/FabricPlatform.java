@@ -75,6 +75,12 @@ public final class FabricPlatform implements Platform {
                 type, (payload, context) -> handler.accept(payload, context.player()));
     }
 
+    @Override
+    public <T extends CustomPacketPayload> void registerClientBound(
+            CustomPacketPayload.Type<T> type, StreamCodec<? super RegistryFriendlyByteBuf, T> codec) {
+        PayloadTypeRegistry.playS2C().register(type, codec);
+    }
+
     static void registerProtocolCheck() {
         PayloadTypeRegistry.configurationS2C().register(ProtocolVersion.TYPE, ProtocolVersion.STREAM_CODEC);
         PayloadTypeRegistry.configurationC2S().register(ProtocolVersion.TYPE, ProtocolVersion.STREAM_CODEC);

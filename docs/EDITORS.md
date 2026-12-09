@@ -153,6 +153,19 @@ Live sync and editor plugins are the two places where the mod accepts input from
 - Every edit is checked for permission, base hash, schema validity and size, and rate limited per player.
 - Every applied edit is logged with player, file and time in `logs/customquesting-edits.log`.
 
+An in-game edit is a `customquesting:file_edit` payload with a file id, such as `examplepack:customquesting/quest/main/start.json`, a base hash and the file's new content. The server answers each one with a `customquesting:file_edit_result` payload: the outcome, a translated message, and for a stale edit, the file on disk. It checks, in this order:
+
+| Check | Rejected when |
+|---|---|
+| Permission | The player lacks `customquesting.edit` |
+| Rate | The player sent 20 edits in the last 10 seconds. Every edit from a player with the permission counts, rejected or not |
+| Size | The content is over 65,536 UTF-8 bytes, or the file on disk is |
+| File | The id isn't a book, chapter or quest file, or a path segment is `.`, `..` or a name Windows reserves, such as `con` |
+| Codec | The content doesn't decode as that kind of file. A quest decodes with its book's `experimental` flag from the last load |
+| Base hash | It doesn't match the file on disk. The hash is the SHA-256 of the file's bytes in lowercase hex, or empty for a file that doesn't exist yet |
+
+The first five run on the server thread. The hash check and the write run on an IO thread, one edit at a time, so no edit's hash check runs while another edit is writing. An accepted edit is written in canonical form to the file in `config/customquesting/pack/data/`, and its log line holds the UTC time, the player's name and UUID, and the file id. The quest-only reload follows on the server thread.
+
 **Editor plugins:**
 
 - Run in a sandboxed iframe with no file system or network access.

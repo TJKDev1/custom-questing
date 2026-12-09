@@ -6,6 +6,7 @@ import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.JsonOps;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.quest.Book;
+import io.github.tjkdev1.customquesting.quest.CanonicalWriter;
 import io.github.tjkdev1.customquesting.quest.Chapter;
 import io.github.tjkdev1.customquesting.quest.DecodeError;
 import io.github.tjkdev1.customquesting.quest.Quest;
@@ -13,6 +14,7 @@ import io.github.tjkdev1.customquesting.quest.QuestIndex;
 import io.github.tjkdev1.customquesting.quest.RewardType;
 import io.github.tjkdev1.customquesting.quest.TaskType;
 import io.github.tjkdev1.customquesting.quest.TypeRegistry;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
@@ -38,6 +40,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 import java.util.stream.Stream;
+import net.minecraft.FileUtil;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
@@ -152,6 +155,48 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
         modified = markUnread(listed, update);
         logSummary(System.nanoTime() - start, errors);
         return update.chapters();
+    }
+
+    // The pack folder's copy of a book, chapter or quest file, by file id. Empty for any other file, and for a path
+    // with
+    // a segment such as .. or a name Windows reserves.
+    public Optional<Path> folderFile(ResourceLocation file) {
+        if (Kind.of(file) == null) {
+            return Optional.empty();
+        }
+        return FileUtil.decomposePath(file.getNamespace() + "/" + file.getPath())
+                .result()
+                .map(segments -> FileUtil.resolvePath(data, segments))
+                .filter(path -> FileUtil.isPathPortable(data.relativize(path)));
+    }
+
+    // content decoded as the file folderFile accepted and laid out in canonical form, or the first decode error. A
+    // quest decodes with its book's experimental flag as last loaded.
+    public Either<String, DecodeError> canonical(ResourceLocation file, String content) {
+        Kind kind = Kind.of(file);
+        if (kind == null) {
+            throw new IllegalArgumentException(file + " isn't a book, chapter or quest file");
+        }
+        return switch (kind) {
+            case BOOK -> canonical(file, content, kind, Book.CODEC);
+            case CHAPTER -> canonical(file, content, kind, Chapter.CODEC);
+            case QUEST ->
+                canonical(
+                        file,
+                        content,
+                        kind,
+                        isExperimental(kind.id(file), withDefault(decoded.books()), decoded.chapters())
+                                ? experimentalQuest
+                                : stableQuest);
+        };
+    }
+
+    private static <T> Either<String, DecodeError> canonical(
+            ResourceLocation file, String content, Kind kind, Codec<T> codec) {
+        byte[] bytes = content.getBytes(StandardCharsets.UTF_8);
+        return read(file, codec, id -> Optional.of(() -> new ByteArrayInputStream(bytes)))
+                .orElseThrow(() -> new IllegalStateException("Reading " + file + " from memory failed"))
+                .mapLeft(value -> CanonicalWriter.format(kind.schema(), codec, value));
     }
 
     // Decodes files over previous; a file the lookup can't find is removed. Books and chapters decode first, because a
@@ -477,9 +522,15 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
         QUEST("quest");
 
         private final String prefix;
+        private final String schema;
 
         Kind(String folder) {
             this.prefix = DIRECTORY + "/" + folder + "/";
+            this.schema = folder + EXTENSION;
+        }
+
+        String schema() {
+            return schema;
         }
 
         // Null for any other file under customquesting/.
