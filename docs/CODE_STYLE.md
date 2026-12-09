@@ -119,7 +119,7 @@ SLF4J, one logger per class. `error` means a person has to act. `warn` means som
 
 ### Tests
 
-- Pure logic (parsing, dependency resolution, layout, migrations) has JUnit 5 tests in `common`.
+- Pure logic (parsing, dependency resolution, layout, migrations) has JUnit tests in `common`.
 - Behavior that needs a world (task completion, rewards, sync) has GameTests that run on both loaders.
 - Format changes come with fixtures in `format/fixtures/`, which the editor tests read too.
 - Test names describe behavior: `hiddenQuestIsNotSentBeforeDependenciesComplete`, not `testHidden2`.
