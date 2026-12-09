@@ -8,7 +8,7 @@ Both editors write [canonical form](FORMAT.md#canonical-form) and test against t
 
 | | Stable 1.0 | With experimental features |
 |---|---|---|
-| Web editor | Complete: map, dependencies, every task and reward form, Markdown text with preview, linter | Everything in [FEATURES.md](FEATURES.md#editing) |
+| Web editor | Complete: map, dependencies, every task and reward form, Markdown text with preview | Everything in [FEATURES.md](FEATURES.md#editing) |
 | In-game editor | Quest placement, dependencies, task and reward forms, plain Markdown text | The same as the web editor, except tools that only make sense outside the game |
 
 Full parity costs every editing feature twice, on top of a text editor we build ourselves. Stable 1.0 limits the in-game editor to quick edits so the stable release ships; parity is the goal for the experimental features. Tools that exist only in the web editor, such as wiki export and pack manifest reading, are marked in FEATURES.md.
@@ -25,9 +25,9 @@ One web app, delivered three ways:
 
 | Delivery | How it reaches files and the game |
 |---|---|
-| Hosted site | Opens a pack folder through the File System Access API in Chromium; other browsers import and export a zip |
+| Hosted site | At `https://tjkdev1.github.io/custom-questing/`, deployed from CI to GitHub Pages. Opens a pack folder through the File System Access API in Chromium; other browsers import and export a zip |
 | Served by the game client | The client mod serves the editor on localhost and relays live edits to the game |
-| Desktop app | The same build in a desktop wrapper with direct file access |
+| Desktop app | Experimental, not in Stable 1.0. The same build in a desktop wrapper with direct file access. For Stable 1.0, the hosted site and the editor served by the game client cover the same uses |
 
 The editor needs item names, icons and tags for whatever mods the pack has. Minecraft's assets can't be redistributed and every pack differs, so the mod exports them. `/customquesting editor export`, a client command, writes `editor-data/` into the pack folder:
 
@@ -116,7 +116,7 @@ Live sync and editor plugins are the two places where the mod accepts input from
 - Listens on 127.0.0.1 only, while the editor session is open, on a port drawn with `SecureRandom` from 49152 to 65535. The operating system's own choice isn't random: Windows hands out ports in order.
 - The session token, 32 random bytes, is passed in the URL fragment, which browsers never send to servers or put in logs. The editor page hands it to the WebSocket as the `token` query parameter, because a browser's WebSocket constructor can't set headers. The server compares it with `MessageDigest.isEqual`, whose time doesn't depend on where the first differing byte is. The token dies when the session closes or the game exits.
 - Rejects requests whose `Host` isn't `127.0.0.1:<port>` or `localhost:<port>`, with status 421. This blocks DNS rebinding.
-- Rejects WebSocket handshakes whose `Origin` is missing or isn't the hosted editor or the local server itself, with status 403, so other web pages can't reach it. Browsers always send `Origin` with a WebSocket handshake. Until the [editor site's domain](DESIGN.md#open-decisions) is decided, only the local server's own origin is allowed: `EditorServer.start` takes the hosted origins, and nothing passes one yet.
+- Rejects WebSocket handshakes whose `Origin` is missing or isn't the hosted editor or the local server itself, with status 403, so other web pages can't reach it. Browsers always send `Origin` with a WebSocket handshake. The hosted editor's origin is `https://tjkdev1.github.io`. Every GitHub Pages site of that account shares the origin, so each of them is trusted too. Moving the editor to its own domain means changing the origin in a release. `EditorServer.start` takes the hosted origins, and nothing passes one yet.
 
 **Edits that grant power need a confirmation in game.** A live edit that adds or changes a `command` reward, a `loot_table` reward, or an item reward above the stack size is held until the editing player confirms it in the game client. A compromised hosted site can propose such an edit but can't apply it.
 

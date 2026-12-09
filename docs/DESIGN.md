@@ -302,6 +302,8 @@ An optional library that one loader calls, such as fabric-permissions-api for pe
 
 The `customquesting-api` artifact lets other mods register task types, reward types, resource types, stores, player values, conditions, link schemes, hint consumers and text tags, and listen to quest events. A task type is a codec, a stream codec, a client renderer and a progress handler.
 
+The mod id is `customquesting`. The artifact publishes to Maven Central under the group `io.github.tjkdev1.customquesting`; see [RELEASES.md](RELEASES.md#publishing).
+
 At Stable 1.0, task and reward registration and quest events are frozen: they don't break within a major version. Every other part of the API carries `@ApiStatus.Experimental` until an official addon or a tier 2 integration has used it; see [RELEASES.md](RELEASES.md#versions).
 
 ## Addons
@@ -331,8 +333,4 @@ Official addons are built while their parts of the API are still experimental. E
 
 ## Open decisions
 
-- **Maven host** for the API artifact. The mod id is `customquesting` and the Maven group is `io.github.tjkdev1.customquesting`.
-- **`ponder` task.** Ponder has no completion event, but the client can read completion through public methods; see [COMPAT.md](COMPAT.md#scene-completion). Decide whether a task that the client reports is acceptable, given that a modified client can complete it, and whether a scene skipped to the end counts.
 - **Editor UI framework:** decided: React 19. See [EDITORS.md](EDITORS.md#web-editor).
-- **Desktop wrapper** for the editor app.
-- **Editor site domain**, which the security rules in [EDITORS.md](EDITORS.md#security) name as a trusted origin.
