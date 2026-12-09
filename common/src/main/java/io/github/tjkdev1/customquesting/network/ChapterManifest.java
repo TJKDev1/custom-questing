@@ -17,6 +17,11 @@ import org.jspecify.annotations.Nullable;
 // Sent on join and after every reload: the book's settings and its chapters in order, each with the hash of its public
 // part. problems is empty for players below permission level 2. See docs/DESIGN.md#sync.
 public record ChapterManifest(Book book, List<Entry> chapters, List<Problem> problems) implements CustomPacketPayload {
+    // A large book can have thousands of problems, and a dependency cycle names every quest in it. Cut to these limits,
+    // the operator manifest stays under 1 MiB; the server log lists every problem in full.
+    public static final int MAX_PROBLEMS = 500;
+    static final int MAX_TEXT = 256;
+
     public static final Type<ChapterManifest> TYPE =
             new Type<>(ResourceLocation.fromNamespaceAndPath(CustomQuesting.MOD_ID, "chapter_manifest"));
 
@@ -62,18 +67,21 @@ public record ChapterManifest(Book book, List<Entry> chapters, List<Problem> pro
                         new Entry(id, title, icon.orElse(null), group.orElse(null), order, hash));
     }
 
-    // An error or warning the loader reported for a quest in one of the chapters. position is null if decoding
-    // stopped before it.
+    // An error or warning the loader reported for a quest in one of the chapters, or for a whole chapter, whose id is
+    // then in quest. position is null if decoding stopped before it.
     public record Problem(ResourceLocation quest, Quest.@Nullable Position position, DecodeError error) {
         private static final StreamCodec<FriendlyByteBuf, Quest.Position> POSITION = StreamCodec.composite(
                 ByteBufCodecs.FLOAT, Quest.Position::x, ByteBufCodecs.FLOAT, Quest.Position::y, Quest.Position::new);
 
+        private static final StreamCodec<FriendlyByteBuf, String> TEXT =
+                ByteBufCodecs.stringUtf8(MAX_TEXT).<FriendlyByteBuf>cast().map(text -> text, Problem::cut);
+
         private static final StreamCodec<FriendlyByteBuf, DecodeError> ERROR = StreamCodec.composite(
-                ByteBufCodecs.STRING_UTF8,
+                TEXT,
                 DecodeError::path,
                 ByteBufCodecs.STRING_UTF8.map(DecodeError.Reason::valueOf, DecodeError.Reason::name),
                 DecodeError::reason,
-                ByteBufCodecs.STRING_UTF8,
+                TEXT,
                 DecodeError::value,
                 DecodeError::new);
 
@@ -85,5 +93,17 @@ public record ChapterManifest(Book book, List<Entry> chapters, List<Problem> pro
                 ERROR,
                 Problem::error,
                 (quest, position, error) -> new Problem(quest, position.orElse(null), error));
+
+        // Ends with an ellipsis when cut, and never splits a surrogate pair.
+        private static String cut(String text) {
+            if (text.length() <= MAX_TEXT) {
+                return text;
+            }
+            int end = MAX_TEXT - 1;
+            if (Character.isHighSurrogate(text.charAt(end - 1))) {
+                end--;
+            }
+            return text.substring(0, end) + "\u2026";
+        }
     }
 }

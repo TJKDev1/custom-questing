@@ -203,6 +203,87 @@ class BookSyncTest {
         assertEquals(0, buffer.readableBytes());
     }
 
+    // Each quest in a 1,000-quest cycle names all 1,000 in its error.
+    @Test
+    void operatorManifestOfALongDependencyCycleIsCutToFitAPayload() {
+        chapter("start", "");
+        for (int quest = 0; quest < 1000; quest++) {
+            quest(
+                    "start/quest_" + quest,
+                    ", \"dependencies\": [\"examplepack:start/quest_" + (quest + 1) % 1000 + "\"]");
+        }
+        ChapterManifest manifest = build().manifest(true);
+
+        assertEquals(ChapterManifest.MAX_PROBLEMS, manifest.problems().size());
+        var buffer = new FriendlyByteBuf(Unpooled.buffer());
+        ChapterManifest.STREAM_CODEC.encode(buffer, manifest);
+        assertTrue(buffer.readableBytes() < 1024 * 1024, "The manifest takes " + buffer.readableBytes() + " bytes");
+        for (ChapterManifest.Problem problem :
+                ChapterManifest.STREAM_CODEC.decode(buffer).problems()) {
+            assertEquals(DecodeError.Reason.DEPENDENCY_CYCLE, problem.error().reason());
+            assertEquals(ChapterManifest.MAX_TEXT, problem.error().value().length());
+            assertTrue(problem.error().value().endsWith("\u2026"));
+        }
+    }
+
+    @Test
+    void longErrorTextIsCutWithoutSplittingASurrogatePair() {
+        chapter("start", "");
+        String path = "/" + "a".repeat(ChapterManifest.MAX_TEXT - 3) + "\uD834\uDD1E" + "b".repeat(40_000);
+        skipped.add(new QuestIndex.Skipped(
+                id("start/broken"), null, new DecodeError(path, DecodeError.Reason.INVALID_VALUE, "x".repeat(40_000))));
+        ChapterManifest manifest = build().manifest(true);
+
+        var buffer = new FriendlyByteBuf(Unpooled.buffer());
+        ChapterManifest.STREAM_CODEC.encode(buffer, manifest);
+        DecodeError error = ChapterManifest.STREAM_CODEC
+                .decode(buffer)
+                .problems()
+                .getFirst()
+                .error();
+        assertEquals(path.substring(0, ChapterManifest.MAX_TEXT - 2) + "\u2026", error.path());
+        assertEquals("x".repeat(ChapterManifest.MAX_TEXT - 1) + "\u2026", error.value());
+    }
+
+    @Test
+    void chapterTooLargeForAPayloadIsSentEmptyWithAnErrorForOperators() {
+        chapter("start", "");
+        chapter("nether", "");
+        quest("nether/portal", "");
+        String description = "Mine it. ".repeat(1_000);
+        for (int quest = 0; quest < 40; quest++) {
+            quest("start/quest_" + quest, ", \"description\": \"" + description + "\"");
+        }
+        BookSync sync = build();
+
+        assertEquals("{}", part(sync, "start"));
+        assertTrue(part(sync, "nether").contains("examplepack:nether/portal"));
+        assertEquals(PublicChapter.hash("{}"), hashes(sync).get(id("start")));
+        ChapterManifest.Problem problem = sync.manifest(true).problems().getFirst();
+        assertEquals(id("start"), problem.quest());
+        assertEquals(DecodeError.Reason.CHAPTER_TOO_LARGE, problem.error().reason());
+        assertTrue(Integer.parseInt(problem.error().value()) > PublicChapter.MAX_LENGTH);
+        var buffer = new FriendlyByteBuf(Unpooled.buffer());
+        PublicChapter.STREAM_CODEC.encode(
+                buffer, sync.answer(new ChapterRequest(id("start"))).orElseThrow());
+    }
+
+    @Test
+    void chapterTooLargeKeepsItsErrorWhenAnotherChapterChanges() {
+        chapter("start", "");
+        chapter("nether", "");
+        for (int quest = 0; quest < 40; quest++) {
+            quest("start/quest_" + quest, ", \"description\": \"" + "Mine it. ".repeat(1_000) + "\"");
+        }
+        BookSync after = build(build(), Set.of(id("nether")));
+
+        assertEquals(
+                List.of(DecodeError.Reason.CHAPTER_TOO_LARGE),
+                after.manifest(true).problems().stream()
+                        .map(problem -> problem.error().reason())
+                        .toList());
+    }
+
     @Test
     void requestForAChapterTheBookLacksGetsNoAnswer() {
         chapter("start", "");

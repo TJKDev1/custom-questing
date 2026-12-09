@@ -22,11 +22,16 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.GsonHelper;
+import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 // What players get of the loaded book: the manifest, and each chapter's public part, encoded and hashed once per load
 // instead of per player. See docs/DESIGN.md#sync.
 public final class BookSync {
     public static final BookSync EMPTY = new BookSync(Book.DEFAULT, List.of(), List.of(), Map.of());
+    private static final Logger LOGGER = LoggerFactory.getLogger(BookSync.class);
+    private static final String EMPTY_PART = "{}";
 
     private final ChapterManifest manifest;
     private final ChapterManifest operatorManifest;
@@ -59,8 +64,7 @@ public final class BookSync {
         for (ResourceLocation id : order) {
             Part part = previous.parts.get(id);
             if (part == null || changed.contains(id)) {
-                String quests = encode(id, index, partCodec);
-                part = new Part(new PublicChapter(id, quests), PublicChapter.hash(quests));
+                part = part(id, encode(id, index, partCodec));
             }
             parts.put(id, part);
             Chapter chapter = chapters.get(id);
@@ -69,9 +73,29 @@ public final class BookSync {
             }
             entries.add(new ChapterManifest.Entry(
                     id, chapter.title(), chapter.icon(), chapter.group(), chapter.order(), part.hash()));
+            if (part.tooLarge() != null) {
+                problems.add(new ChapterManifest.Problem(id, null, part.tooLarge()));
+            }
             addProblems(id, index, problems);
         }
-        return new BookSync(book, List.copyOf(entries), List.copyOf(problems), Map.copyOf(parts));
+        List<ChapterManifest.Problem> sent =
+                problems.subList(0, Math.min(problems.size(), ChapterManifest.MAX_PROBLEMS));
+        return new BookSync(book, List.copyOf(entries), List.copyOf(sent), Map.copyOf(parts));
+    }
+
+    // A part the payload can't hold is sent empty, so players see an empty chapter instead of being disconnected.
+    private static Part part(ResourceLocation chapter, String quests) {
+        if (quests.length() <= PublicChapter.MAX_LENGTH) {
+            return new Part(new PublicChapter(chapter, quests), PublicChapter.hash(quests), null);
+        }
+        LOGGER.warn(
+                "Sending chapter {} empty: its visible and locked quests take {} characters, and a chapter can take {}",
+                chapter,
+                quests.length(),
+                PublicChapter.MAX_LENGTH);
+        DecodeError tooLarge =
+                new DecodeError("", DecodeError.Reason.CHAPTER_TOO_LARGE, Integer.toString(quests.length()));
+        return new Part(new PublicChapter(chapter, EMPTY_PART), PublicChapter.hash(EMPTY_PART), tooLarge);
     }
 
     // toStableString sorts keys, so the same quests always give the same text and hash.
@@ -136,5 +160,6 @@ public final class BookSync {
         return Optional.ofNullable(parts.get(request.chapter())).map(Part::payload);
     }
 
-    private record Part(PublicChapter payload, long hash) {}
+    private record Part(
+            PublicChapter payload, long hash, @Nullable DecodeError tooLarge) {}
 }

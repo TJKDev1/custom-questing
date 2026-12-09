@@ -54,5 +54,6 @@
   "customquesting.error.edit_not_a_quest_file": "Didn't save %s: in-game edits change only book, chapter and quest files in config/customquesting/pack.",
   "customquesting.error.edit_stale": "Didn't save %s: it changed on the server since you opened it. Merge your changes into the current version and save again.",
   "customquesting.error.edit_invalid": "Didn't save %1$s, because loading it would fail: %2$s",
-  "customquesting.error.edit_write_failed": "Didn't save %s: the server couldn't write it. The server log has the details."
+  "customquesting.error.edit_write_failed": "Didn't save %s: the server couldn't write it. The server log has the details.",
+  "customquesting.error.chapter_too_large": "Players see %1$s empty: its visible and locked quests take %3$s characters, more than the 348,501 a chapter can send. Move some quests into another chapter."
 }

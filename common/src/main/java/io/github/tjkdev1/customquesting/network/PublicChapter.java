@@ -18,7 +18,7 @@ public record PublicChapter(ResourceLocation chapter, String quests) implements 
             new Type<>(ResourceLocation.fromNamespaceAndPath(CustomQuesting.MOD_ID, "public_chapter"));
 
     // A custom payload holds at most 1 MiB, and a character takes up to 3 bytes in UTF-8.
-    private static final int MAX_LENGTH = 1024 * 1024 / 3 - 1024;
+    static final int MAX_LENGTH = 1024 * 1024 / 3 - 1024;
 
     public static final StreamCodec<FriendlyByteBuf, PublicChapter> STREAM_CODEC = StreamCodec.composite(
             ResourceLocation.STREAM_CODEC,
