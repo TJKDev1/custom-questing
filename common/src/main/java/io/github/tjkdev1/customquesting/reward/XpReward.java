@@ -41,7 +41,7 @@ public record XpReward(int amount, boolean levels) implements Reward {
     }
 
     @Override
-    public void give(ServerPlayer player) {
+    public void give(ServerPlayer player, ResourceLocation quest) {
         if (levels) {
             player.giveExperienceLevels(amount);
         } else {

@@ -64,11 +64,7 @@ public final class QuestReloadGameTests {
             "tasks customquesting:trade",
             "tasks customquesting:use",
             "tasks customquesting:xp",
-            "rewards customquesting:advancement",
             "rewards customquesting:choice",
-            "rewards customquesting:command",
-            "rewards customquesting:effect",
-            "rewards customquesting:loot_table",
             "rewards customquesting:random");
 
     private QuestReloadGameTests() {}

@@ -28,7 +28,7 @@ public final class Fields {
                     ? DataResult.success(key)
                     : DataResult.error(() -> "Not a valid id, which uses only a to z, 0 to 9, _, . and -: " + key));
     // Codec.INT truncates 1.9 to 1, where the schema's integer type rejects it.
-    static final Codec<Integer> INT = Codec.of(Codec.INT, new Decoder<>() {
+    public static final Codec<Integer> INT = Codec.of(Codec.INT, new Decoder<>() {
         @Override
         public <T> DataResult<Pair<Integer, T>> decode(DynamicOps<T> ops, T input) {
             return ops.getNumberValue(input).flatMap(number -> {
