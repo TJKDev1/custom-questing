@@ -1,0 +1,67 @@
+name: pages
+# A Pages deploy replaces the whole site, so each run builds both branches: main at the root, dev under /dev/.
+on:
+  push:
+    branches: [main, dev]
+    paths: ["editor/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: dev
+          path: dev
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+      # pnpm switches to the version in each branch's packageManager field by itself.
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          package_json_file: dev/editor/package.json
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: "*/editor/pnpm-lock.yaml"
+      - name: Build dev
+        working-directory: dev/editor
+        run: pnpm install --frozen-lockfile && pnpm build
+      # main has no editor until the first release that includes it.
+      - name: Build main
+        if: hashFiles('main/editor/package.json') != ''
+        working-directory: main/editor
+        run: pnpm install --frozen-lockfile && pnpm build
+      - name: Put both builds in one site
+        run: |
+          mkdir site
+          if [ -d main/editor/dist ]; then cp -R main/editor/dist/. site/; fi
+          cp -R dev/editor/dist site/dev
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

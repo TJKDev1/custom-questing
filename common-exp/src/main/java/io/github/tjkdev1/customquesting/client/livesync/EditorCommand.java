@@ -10,6 +10,9 @@ import org.jspecify.annotations.Nullable;
 // The spike's client command, /customquesting-editor open and close. The loaders register it only in development
 // runs. Its own root keeps it apart from the server's /customquesting; see docs/EDITORS.md#commands.
 public final class EditorCommand {
+    // The hosted editor on GitHub Pages; see docs/EDITORS.md#security.
+    private static final String HOSTED_ORIGIN = "https://tjkdev1.github.io";
+
     // Only the client thread runs commands, so the session needs no locking.
     private static @Nullable EditorServer session;
 
@@ -18,7 +21,7 @@ public final class EditorCommand {
     public static <S> void register(CommandDispatcher<S> dispatcher, BiConsumer<S, Component> feedback) {
         dispatcher.register(LiteralArgumentBuilder.<S>literal("customquesting-editor")
                 .then(LiteralArgumentBuilder.<S>literal("open").executes(context -> {
-                    EditorServer server = session != null ? session : EditorServer.start(Set.of());
+                    EditorServer server = session != null ? session : EditorServer.start(Set.of(HOSTED_ORIGIN));
                     session = server;
                     feedback.accept(
                             context.getSource(),
