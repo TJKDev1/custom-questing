@@ -368,6 +368,20 @@ Importers convert another quest mod's files into our format. They run in game, b
 
 Each importer writes a report listing every task or reward it couldn't convert exactly.
 
+The FTB Quests importer reads `config/ftbquests/quests/` and writes the book into the `ftbquests` namespace of the pack folder. It stops if `data/ftbquests/customquesting/` already exists there, so it never overwrites files. The report goes to `config/customquesting/import/ftbquests.txt`. It converts:
+
+| FTB Quests | Ours |
+|---|---|
+| Chapter file name, title, subtitle and icon | Chapter id, `title`, `description` and `icon` |
+| Chapter groups, then `order_index` | `chapter_groups` in a book file, and `order` |
+| Quest title | The id's last segment, lowercase with `_`, and `title` |
+| `x`, `y`, `size`, and the shapes `circle`, `square`, `rsquare`, `diamond` and `hexagon` | `position`, `size` and `shape` |
+| `dependencies` with `dependency_requirement` and `min_required_dependencies` | `dependencies`, `any` or `count` |
+| `invisible`, and `hide_until_deps_complete` | `secret` and `hidden` |
+| `&l`, `&o`, `&r`, `{image:...}` and lines | `**bold**`, `*italic*`, `<image:...>` and lines |
+
+Text comes from the fallback locale's lang file. The report lists the other lang files, every other field that holds a value, colors and other `&` codes, page breaks, links, raw JSON text, dependencies on chapters, `_started` requirements, icon components, icons that aren't items in the game, quest links, chapter images, and the number of tasks and rewards, which it doesn't convert.
+
 ## Adding an integration
 
 1. Check whether a generic task, a criterion task, or a `predicate` condition covers it. If so, add the mod to [Covered by generic tasks](#covered-by-generic-tasks) instead.
