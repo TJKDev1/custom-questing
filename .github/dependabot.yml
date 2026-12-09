@@ -63,6 +63,9 @@ updates:
       # common compiles its mixins against the Mixin and MixinExtras that NeoForge 21.1 ships, so these move with it.
       - dependency-name: net.fabricmc:sponge-mixin
       - dependency-name: io.github.llamalad7:mixinextras-common
+      # Modrinth's versions start with the loader and the Minecraft version, which Dependabot can't order, so
+      # Open Parties and Claims and Forge Config API Port are updated by hand.
+      - dependency-name: maven.modrinth:*
   - package-ecosystem: npm
     directory: /editor
     schedule:

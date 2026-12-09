@@ -2,6 +2,7 @@ package io.github.tjkdev1.customquesting.team;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.tjkdev1.customquesting.progress.ProgressStore;
@@ -26,6 +27,25 @@ class TeamChangesTest {
     private final MapTeams teams = new MapTeams();
     private final ProgressStore store = new ProgressStore();
     private final TeamChanges changes = new TeamChanges(store, teams);
+
+    @Test
+    void firstInstalledTeamModInTheOrderProvidesTheTeams() {
+        assertEquals("ftbteams", TeamChanges.activeMod(Set.of("argonauts", "openpartiesandclaims", "ftbteams")));
+        assertEquals("openpartiesandclaims", TeamChanges.activeMod(Set.of("argonauts", "openpartiesandclaims")));
+        assertEquals("argonauts", TeamChanges.activeMod(Set.of("argonauts")));
+    }
+
+    // Changes TeamChanges' static state, which no other unit test reads.
+    @Test
+    void onlyTheFirstInstalledTeamModIsActive() {
+        TeamChanges.useModProvider("argonauts", server -> teams);
+        assertTrue(TeamChanges.isActive("argonauts"));
+        TeamChanges.useModProvider("openpartiesandclaims", server -> teams);
+
+        assertTrue(TeamChanges.isActive("openpartiesandclaims"));
+        assertFalse(TeamChanges.isActive("argonauts"));
+        assertThrows(IllegalArgumentException.class, () -> TeamChanges.useModProvider("examplemod", server -> teams));
+    }
 
     @Test
     void teamOfOneIsThePlayer() {

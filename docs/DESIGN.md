@@ -138,6 +138,7 @@ Reward claims are recorded per player, not per team, so a claim follows the play
 
 | Case | Rule |
 |---|---|
+| More than one team mod is installed | One provides the teams: FTB Teams, then Open Parties and Claims, then Argonauts. The first one installed wins, and the server logs a warning naming the ones it ignores. The others' changes move no progress |
 | A player creates a team | The new team starts with the player's progress, as if their team of one merged into it |
 | A player joins a team | The player works on the team's progress. Their old progress stays with their old team |
 | A player leaves a team | The player starts a team of one with a copy of the team's progress, replacing what their team of one had before they joined |
@@ -350,7 +351,7 @@ The mod registers its sound events and lists them in `assets/customquesting/soun
 
 [COMPAT.md](COMPAT.md) lists every integration and the abstraction it implements.
 
-Each integration is its own Gradle subproject in `compat/<modid>/`, compiled against that mod and against `common`. Integrations that work through a cross-loader API, like JEI's, build once for both loaders; the rest have a NeoForge or Fabric source set. Each has one descriptor class, which the core loads by name only after confirming the mod is present. Nothing outside `compat/<modid>/` references the mod, so a missing optional mod can never cause `NoClassDefFoundError`. ArchUnit enforces this in every module; see [CODE_STYLE.md](CODE_STYLE.md#boundaries).
+Each integration is its own Gradle subproject in `compat/<modid>/`, compiled against that mod and against `common`. Integrations that work through a cross-loader API, like JEI's, build once for both loaders; the rest have a NeoForge or Fabric source set. Each has one descriptor class, which the core loads by name only after confirming the mod is present. Nothing outside `compat/<modid>/` references the mod, so a missing optional mod can never cause `NoClassDefFoundError`. ArchUnit enforces this in every module; see [CODE_STYLE.md](CODE_STYLE.md#boundaries). When the mod has no event for a change the integration needs, the module can add a mixin on the mod's classes. The module's own mixin config has a plugin that lists the mixin only when the mod's class file is present, without loading the class, and doesn't require its injections, so a server without the mod, or with a version that changed them, starts normally. The production server check has a scenario with the mod installed, which checks that the mixin applied.
 
 An optional library that one loader calls, such as fabric-permissions-api for permission checks on Fabric, implements none of the abstractions in COMPAT.md. It's a `compat/<modid>/` package inside that loader's module instead of a subproject, with no descriptor and no row in COMPAT.md. The loader module loads its one class by name after checking the mod is present, and the same ArchUnit rules apply.
 

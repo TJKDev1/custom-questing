@@ -25,3 +25,6 @@ side = "BOTH"
 
 [[mixins]]
 config = "customquesting-common.mixins.json"
+
+[[mixins]]
+config = "customquesting_openpartiesandclaims.mixins.json"

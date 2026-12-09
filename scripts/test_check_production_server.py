@@ -5,8 +5,8 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from check_production_server import (MIXIN_PROBLEM, component_text, mixin_classes, read_nbt, read_string, read_varint,
-                                     string, unapplied_mixins, varint, versions)
+from check_production_server import (MIXIN_PROBLEM, OTHER_MODS_MIXIN_WARNING, component_text, libraries, mixin_classes,
+                                     read_nbt, read_string, read_varint, string, unapplied_mixins, varint, versions)
 
 CONFIG = {
     "package": "example.mixin",
@@ -20,6 +20,25 @@ class VersionsTest(unittest.TestCase):
     def test_reads_the_versions_table(self) -> None:
         catalog = '[versions]\nminecraft = "1.21.1"\nneoforge = "21.1.268"\n\n[libraries]\nx = { module = "a:b" }\n'
         self.assertEqual(versions(catalog), {"minecraft": "1.21.1", "neoforge": "21.1.268"})
+
+
+class LibrariesTest(unittest.TestCase):
+    def test_reads_the_libraries_table(self) -> None:
+        catalog = '[versions]\nminecraft = "1.21.1"\n\n[libraries]\nx = { module = "a:b", version = "c-1" }\n'
+        self.assertEqual(libraries(catalog), {"x": {"module": "a:b", "version": "c-1"}})
+
+
+class OtherModsMixinWarningTest(unittest.TestCase):
+    def test_matches_the_party_mods_own_warnings_only(self) -> None:
+        self.assertTrue(OTHER_MODS_MIXIN_WARNING.search(
+            "[main/WARN]: @Mixin target net.minecraft.class_339 was not found openpartiesandclaims.mixins.json:"
+            "MixinAbstractWidget from mod openpartiesandclaims"))
+        self.assertTrue(OTHER_MODS_MIXIN_WARNING.search(
+            "[main/WARN]: Reference map 'forgeconfigapiport.common.refmap.json' for"
+            " forgeconfigapiport.common.mixins.json could not be read."))
+        self.assertFalse(OTHER_MODS_MIXIN_WARNING.search(
+            "[main/WARN] [mixin/]: @Mixin target x was not found customquesting_openpartiesandclaims.mixins.json:"
+            "PartyManagerMixin"))
 
 
 class MixinTest(unittest.TestCase):

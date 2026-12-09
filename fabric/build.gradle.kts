@@ -13,6 +13,7 @@ dependencies {
     modCompileOnly(libs.fabric.permissions.api)
     modCompileOnly(libs.ftb.teams.fabric) { isTransitive = false }
     modCompileOnly(libs.architectury.fabric) { isTransitive = false }
+    modCompileOnly(libs.openpartiesandclaims.fabric) { isTransitive = false }
 }
 
 loom {
@@ -30,26 +31,35 @@ fabricApi {
     }
 }
 
-// FTB Teams is on the GameTest classpath, and only this run leaves it enabled, so the others run with no team mod. It
-// inherits gameTest's system properties as a live copy, so it sets the list of disabled mods to empty.
+// The team mods are on the GameTest classpath, and each has a run that leaves only it enabled, so the other runs have
+// no team mod. A run inherits gameTest's system properties as a live copy, so each sets its own list of disabled mods.
 loom.runs.register("gameTestWithFtbTeams") {
     inherit(loom.runs.getByName("gameTest"))
-    property("fabric.debug.disableModIds", "")
+    property("fabric.debug.disableModIds", "openpartiesandclaims")
     runDirectory = file("build/run/gameTestWithFtbTeams")
 }
 
-loom.runs.named("gameTest") {
+loom.runs.register("gameTestWithOpenPartiesAndClaims") {
+    inherit(loom.runs.getByName("gameTest"))
     property("fabric.debug.disableModIds", "ftbteams")
+    runDirectory = file("build/run/gameTestWithOpenPartiesAndClaims")
+}
+
+loom.runs.named("gameTest") {
+    property("fabric.debug.disableModIds", "ftbteams,openpartiesandclaims")
 }
 
 // The same GameTests with fabric-permissions-api disabled, so permission checks take the fallback to permission levels.
 loom.runs.register("gameTestWithoutPermissionsApi") {
     inherit(loom.runs.getByName("gameTest"))
-    property("fabric.debug.disableModIds", "fabric-permissions-api-v0,ftbteams")
+    property("fabric.debug.disableModIds", "fabric-permissions-api-v0,ftbteams,openpartiesandclaims")
     runDirectory = file("build/run/gameTestWithoutPermissionsApi")
 }
 
-tasks.check { dependsOn("runGameTestWithoutPermissionsApi", "runGameTestWithFtbTeams") }
+tasks.check {
+    dependsOn(
+        "runGameTestWithoutPermissionsApi", "runGameTestWithFtbTeams", "runGameTestWithOpenPartiesAndClaims")
+}
 
 dependencies {
     "modGametestImplementation"(fabricApi.module("fabric-gametest-api-v1", libs.versions.fabric.api.get()))
@@ -57,6 +67,10 @@ dependencies {
     "modGametestImplementation"(libs.ftb.teams.fabric) { isTransitive = false }
     "modGametestImplementation"(libs.architectury.fabric) { isTransitive = false }
     "modGametestRuntimeOnly"(libs.ftb.library.fabric) { isTransitive = false }
+    "modGametestImplementation"(libs.openpartiesandclaims.fabric) { isTransitive = false }
+    "modGametestRuntimeOnly"(libs.forge.config.api.port.fabric) { isTransitive = false }
+    "gametestRuntimeOnly"(libs.night.config.core)
+    "gametestRuntimeOnly"(libs.night.config.toml)
 }
 
 val commonJava = configurations.create("commonJava") { isCanBeConsumed = false }
@@ -70,11 +84,14 @@ dependencies {
     commonJava(project(":common", "commonJava"))
     commonJava(project(":common-exp", "commonJava"))
     commonJava(project(":compat-ftbteams", "commonJava"))
+    commonJava(project(":compat-openpartiesandclaims", "commonJava"))
     commonResources(project(":common", "commonResources"))
     commonResources(project(":common-exp", "commonResources"))
     commonResources(project(":compat-ftbteams", "commonResources"))
+    commonResources(project(":compat-openpartiesandclaims", "commonResources"))
     commonGametestJava(project(":common", "commonGametestJava"))
     commonGametestJava(project(":compat-ftbteams", "commonGametestJava"))
+    commonGametestJava(project(":compat-openpartiesandclaims", "commonGametestJava"))
 }
 
 tasks.compileJava { source(commonJava) }

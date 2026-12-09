@@ -16,7 +16,7 @@ import java.util.UUID;
 public final class FtbTeamsIntegration implements Integration, TeamProvider {
     @Override
     public void register() {
-        TeamChanges.useProvider(this);
+        TeamChanges.useModProvider("ftbteams", server -> this);
         TeamEvent.PLAYER_CHANGED.register(FtbTeamsIntegration::changed);
     }
 
@@ -39,10 +39,10 @@ public final class FtbTeamsIntegration implements Integration, TeamProvider {
     }
 
     // A player who creates a party is its owner, and the party starts with their progress. A player with no previous
-    // team got their player team on their first login.
+    // team got their player team on their first login. Another team mod's teams may be the ones in use.
     private static void changed(PlayerChangedTeamEvent event) {
         Optional<Team> previous = event.getPreviousTeam();
-        if (previous.isEmpty()) {
+        if (previous.isEmpty() || !TeamChanges.isActive("ftbteams")) {
             return;
         }
         TeamChanges changes = TeamChanges.of(FTBTeamsAPI.api().getManager().getServer());

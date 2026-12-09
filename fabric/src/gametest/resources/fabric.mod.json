@@ -6,6 +6,7 @@
   "license": "LGPL-3.0-only",
   "environment": "*",
   "entrypoints": {
+    "main": ["io.github.tjkdev1.customquesting.fabric.compat.openpartiesandclaims.OpenPartiesAndClaimsGameTest"],
     "fabric-gametest": [
       "io.github.tjkdev1.customquesting.fabric.PlatformGameTest",
       "io.github.tjkdev1.customquesting.fabric.CriterionTaskGameTest",
@@ -15,7 +16,8 @@
       "io.github.tjkdev1.customquesting.fabric.RewardGameTest",
       "io.github.tjkdev1.customquesting.fabric.AdminCommandGameTest",
       "io.github.tjkdev1.customquesting.fabric.compat.fabricpermissionsapi.PermissionsApiGameTest",
-      "io.github.tjkdev1.customquesting.fabric.compat.ftbteams.FtbTeamsGameTest"
+      "io.github.tjkdev1.customquesting.fabric.compat.ftbteams.FtbTeamsGameTest",
+      "io.github.tjkdev1.customquesting.fabric.compat.openpartiesandclaims.OpenPartiesAndClaimsGameTest"
     ]
   },
   "depends": {

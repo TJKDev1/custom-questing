@@ -179,7 +179,7 @@ Each module in `compat/<modid>/` has one descriptor: the resource `customquestin
 
 The core loads a descriptor class only when the mod is present and its version is in range. On startup it looks for the resource for each loaded mod and checks the range before it loads the class. If the version is outside the range, the core logs a warning and skips the module. If loading the class or `register` throws, the core logs it and disables that one module; the game keeps running.
 
-`Integration` has no side yet. The JEI module, which is client-only, adds it. `register` takes no registrar yet, because the one abstraction that exists, `TeamProvider`, is set through `TeamChanges.useProvider`.
+`Integration` has no side yet. The JEI module, which is client-only, adds it. `register` takes no registrar yet, because the one abstraction that exists, `TeamProvider`, is registered through `TeamChanges.useModProvider` with the team mod's id. `TeamChanges` decides which installed team mod is active; see [DESIGN.md](DESIGN.md#progress-and-teams).
 
 The descriptors are the source of truth for the integration tables below. A test fails if a descriptor's mod id isn't in backticks in the first cell of a table row in this file. An optional library that one loader calls has no descriptor; see [DESIGN.md](DESIGN.md#mod-integrations).
 
@@ -191,7 +191,7 @@ Every registered type ships a JSON Schema fragment at `assets/<namespace>/custom
 
 Each abstraction has an abstract GameTest suite. An integration extends it and passes the same tests as the built-in implementations. For example, a store must not change when extraction is simulated, and must count what it extracts.
 
-`TeamProviderGameTests` is the suite for `TeamProvider`. A subclass changes teams through its mod, and the tests check the progress that the integration moved. Each loader has a GameTest run with the team mod installed; the other runs have no team mod.
+`TeamProviderGameTests` is the suite for `TeamProvider`. A subclass changes teams through its mod, and the tests check the progress that the integration moved. Each loader has a GameTest run for each team mod, with only that mod installed; the other runs have no team mod.
 
 ## Covered by generic tasks
 
@@ -230,7 +230,7 @@ Loaders are the ones with a Minecraft 1.21.1 build on Modrinth, checked 2026-12-
 | Lavender | Fabric | Link scheme |
 | FTB Teams (`ftbteams`) | NeoForge, Fabric, from FTB's Maven and CurseForge | `TeamProvider` |
 | Argonauts | Not on Modrinth | `TeamProvider` |
-| Open Parties and Claims | NeoForge, Fabric | `TeamProvider` (parties) |
+| Open Parties and Claims (`openpartiesandclaims`) | NeoForge, Fabric, from Modrinth's Maven | `TeamProvider` (parties). The mod has no event for party changes, so a mixin on its `PartyManager` reports them |
 | KubeJS | NeoForge | Quest events, functions to complete and reset quests, KubeJS stages as a player value |
 | AStages | NeoForge | Player value (stages), writable |
 

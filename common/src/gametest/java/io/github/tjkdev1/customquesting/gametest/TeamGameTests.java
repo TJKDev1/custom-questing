@@ -14,6 +14,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Function;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
 import net.minecraft.resources.ResourceLocation;
@@ -53,7 +54,7 @@ public final class TeamGameTests {
         UUID otherTeam = UUID.randomUUID();
         MapTeams teams = new MapTeams();
         teams.put(player, team);
-        TeamProvider previous = TeamChanges.useProvider(teams);
+        Function<MinecraftServer, TeamProvider> previous = TeamChanges.useProvider(unused -> teams);
         try {
             ServerPlayer joined = TestPlayers.join(server, profile);
             helper.assertValueEqual(store.lastTeam(player), Optional.of(team), "the team recorded on login");
@@ -77,7 +78,7 @@ public final class TeamGameTests {
             helper.assertValueEqual(store.team(player).count(QUEST, "count"), 5L, "the count left behind on join");
             TestPlayers.leave(joined);
 
-            TeamChanges.useProvider(new TeamsOfOne());
+            TeamChanges.useProvider(unused -> new TeamsOfOne());
             ServerPlayer rejoined = TestPlayers.join(server, profile);
             helper.assertValueEqual(
                     store.team(player).count(QUEST, "count"), 6L, "the count copied when the team mod is gone");

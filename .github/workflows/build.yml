@@ -30,6 +30,11 @@ jobs:
             "$RUNNER_TEMP/fabric-server" "$java"
           python3 -I scripts/check_production_server.py neoforge neoforge/build/libs/customquesting-*-neoforge.jar \
             "$RUNNER_TEMP/neoforge-server" "$java"
+          # Again with Open Parties and Claims, whose mixin applies only when the mod is installed.
+          python3 -I scripts/check_production_server.py fabric fabric/build/libs/customquesting-*-fabric.jar \
+            "$RUNNER_TEMP/fabric-server-parties" "$java" openpartiesandclaims
+          python3 -I scripts/check_production_server.py neoforge neoforge/build/libs/customquesting-*-neoforge.jar \
+            "$RUNNER_TEMP/neoforge-server-parties" "$java" openpartiesandclaims
 
   allocations:
     runs-on: ubuntu-latest

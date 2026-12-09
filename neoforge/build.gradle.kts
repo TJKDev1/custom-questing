@@ -12,12 +12,15 @@ val gametest = sourceSets.create("gametest") {
     runtimeClasspath += sourceSets.main.get().output
 }
 
-// FML loads mods from a run's source set classpath, not from its additional runtime classpath, so the run with FTB Teams
-// has a source set of its own.
+// FML loads mods from a run's source set classpath, not from its additional runtime classpath, so the run with each team
+// mod has a source set of its own.
 val gametestWithFtbTeams = sourceSets.create("gametestWithFtbTeams")
+val gametestWithOpenPartiesAndClaims = sourceSets.create("gametestWithOpenPartiesAndClaims")
 
-configurations.named(gametestWithFtbTeams.runtimeClasspathConfigurationName) {
-    extendsFrom(configurations[gametest.runtimeClasspathConfigurationName])
+listOf(gametestWithFtbTeams, gametestWithOpenPartiesAndClaims).forEach {
+    configurations.named(it.runtimeClasspathConfigurationName) {
+        extendsFrom(configurations[gametest.runtimeClasspathConfigurationName])
+    }
 }
 
 // A mod's id is its name in a container, so the GameTest classes join the mod through a second container that only the
@@ -31,6 +34,7 @@ neoForge {
     version = libs.versions.neoforge.get()
     addModdingDependenciesTo(gametest)
     addModdingDependenciesTo(gametestWithFtbTeams)
+    addModdingDependenciesTo(gametestWithOpenPartiesAndClaims)
     runs {
         register("gameTest") {
             type = "gameTestServer"
@@ -39,11 +43,18 @@ neoForge {
             systemProperty("neoforge.enabledGameTestNamespaces", "customquesting")
             loadedMods = setOf(modWithGametests)
         }
-        // The same GameTests with FTB Teams installed; the other run has no team mod.
+        // The same GameTests with one team mod installed; gameTest has none.
         register("gameTestWithFtbTeams") {
             type = "gameTestServer"
             sourceSet = gametestWithFtbTeams
             gameDirectory = file("build/run/gameTestWithFtbTeams")
+            systemProperty("neoforge.enabledGameTestNamespaces", "customquesting")
+            loadedMods = setOf(modWithGametests)
+        }
+        register("gameTestWithOpenPartiesAndClaims") {
+            type = "gameTestServer"
+            sourceSet = gametestWithOpenPartiesAndClaims
+            gameDirectory = file("build/run/gameTestWithOpenPartiesAndClaims")
             systemProperty("neoforge.enabledGameTestNamespaces", "customquesting")
             loadedMods = setOf(modWithGametests)
         }
@@ -63,7 +74,7 @@ neoForge {
     }
 }
 
-tasks.check { dependsOn("runGameTest", "runGameTestWithFtbTeams") }
+tasks.check { dependsOn("runGameTest", "runGameTestWithFtbTeams", "runGameTestWithOpenPartiesAndClaims") }
 
 val commonJava = configurations.create("commonJava") { isCanBeConsumed = false }
 val commonResources = configurations.create("commonResources") { isCanBeConsumed = false }
@@ -78,15 +89,21 @@ dependencies {
     "gametestWithFtbTeamsRuntimeOnly"(libs.ftb.teams.neoforge) { isTransitive = false }
     "gametestWithFtbTeamsRuntimeOnly"(libs.ftb.library.neoforge) { isTransitive = false }
     "gametestWithFtbTeamsRuntimeOnly"(libs.architectury.neoforge) { isTransitive = false }
+    compileOnly(libs.openpartiesandclaims.neoforge) { isTransitive = false }
+    "gametestCompileOnly"(libs.openpartiesandclaims.neoforge) { isTransitive = false }
+    "gametestWithOpenPartiesAndClaimsRuntimeOnly"(libs.openpartiesandclaims.neoforge) { isTransitive = false }
     testImplementation(testFixtures(project(":common")))
     commonJava(project(":common", "commonJava"))
     commonJava(project(":common-exp", "commonJava"))
     commonJava(project(":compat-ftbteams", "commonJava"))
+    commonJava(project(":compat-openpartiesandclaims", "commonJava"))
     commonResources(project(":common", "commonResources"))
     commonResources(project(":common-exp", "commonResources"))
     commonResources(project(":compat-ftbteams", "commonResources"))
+    commonResources(project(":compat-openpartiesandclaims", "commonResources"))
     commonGametestJava(project(":common", "commonGametestJava"))
     commonGametestJava(project(":compat-ftbteams", "commonGametestJava"))
+    commonGametestJava(project(":compat-openpartiesandclaims", "commonGametestJava"))
 }
 
 tasks.compileJava { source(commonJava) }
