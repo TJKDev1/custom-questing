@@ -64,7 +64,7 @@ After decoding, the mod links the quests by id:
 
 A quest that can't unlock in any order stays locked for good, and so do the quests that need it. A missing dependency in `any` or `count` locks the quest only when the remaining ids can't meet it. An error node without a position, because decoding stopped before `position`, is listed under its chapter.
 
-A chapter whose `visible` and `locked` quests take more than 348,501 characters as JSON is sent to players empty, and operators see the error `chapter_too_large` on the chapter. Operators see the first 500 errors and warnings in the book, each path and value cut to 256 characters; the server log lists all of them in full.
+A chapter whose `visible` and `locked` quests take more than 348,501 characters as JSON is sent to players empty, and operators see the error `chapter_too_large` on the chapter. Operators see the first 500 errors and warnings in the book, each path and value cut to 256 characters. The server log lists all of them in full.
 
 `format/fixtures/invalid/<kind>/` has one broken file per case. Next to each, `<name>.expected.json` gives the JSON path and the reason the loader reports. The schema rejects `missing_field` and `wrong_type`. The loader alone catches `unknown_type`, `duplicate_id`, `unknown_dependency`, checked against the canonical pack, and `newer_format`.
 

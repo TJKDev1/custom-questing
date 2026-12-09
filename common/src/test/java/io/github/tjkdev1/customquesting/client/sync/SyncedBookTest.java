@@ -44,7 +44,9 @@ class SyncedBookTest {
     @Test
     void requestsOnlyChaptersWhoseHashIsNotCached() {
         SyncedBook book = book("server example.org", Map.of(START, START_QUESTS, NETHER, NETHER_QUESTS));
+        book.open(START);
         book.receive(new PublicChapter(START, START_QUESTS));
+        sent.clear();
 
         assertEquals(Optional.of(START_QUESTS), book.open(START));
         assertEquals(Optional.empty(), book.open(NETHER));
@@ -53,7 +55,10 @@ class SyncedBookTest {
 
     @Test
     void cacheOutlivesTheConnectionButNotTheServer() {
-        book("server example.org", Map.of(START, START_QUESTS)).receive(new PublicChapter(START, START_QUESTS));
+        SyncedBook first = book("server example.org", Map.of(START, START_QUESTS));
+        first.open(START);
+        first.receive(new PublicChapter(START, START_QUESTS));
+        sent.clear();
 
         assertEquals(
                 Optional.of(START_QUESTS),
@@ -68,12 +73,60 @@ class SyncedBookTest {
     @Test
     void partThatDoesNotMatchTheManifestIsDropped() {
         SyncedBook book = book("server example.org", Map.of(START, START_QUESTS));
+        book.open(START);
         book.receive(new PublicChapter(START, NETHER_QUESTS));
         book.receive(new PublicChapter(NETHER, NETHER_QUESTS));
 
         assertEquals(Optional.empty(), book.open(START));
         assertEquals(
                 Optional.empty(), new ChapterCache(root, "server example.org").read(PublicChapter.hash(NETHER_QUESTS)));
+    }
+
+    @Test
+    void partTheClientDidNotAskForIsDropped() {
+        SyncedBook book = book("server example.org", Map.of(START, START_QUESTS));
+        book.receive(new PublicChapter(START, START_QUESTS));
+
+        assertEquals(Optional.empty(), book.open(START));
+        book.receive(new PublicChapter(START, START_QUESTS));
+        book.receive(new PublicChapter(START, START_QUESTS));
+        assertEquals(List.of(new ChapterRequest(START)), sent);
+        assertEquals(Optional.of(START_QUESTS), book.open(START));
+    }
+
+    @Test
+    void newManifestDeletesTheServersChaptersItNoLongerLists() throws IOException {
+        SyncedBook before = book("server example.org", Map.of(START, START_QUESTS, NETHER, NETHER_QUESTS));
+        before.open(START);
+        before.receive(new PublicChapter(START, START_QUESTS));
+        before.open(NETHER);
+        before.receive(new PublicChapter(NETHER, NETHER_QUESTS));
+        ChapterCache other = new ChapterCache(root, "server other.org");
+        other.write(PublicChapter.hash(NETHER_QUESTS), NETHER_QUESTS);
+
+        book("server example.org", Map.of(START, START_QUESTS));
+
+        ChapterCache cache = new ChapterCache(root, "server example.org");
+        assertEquals(Optional.of(START_QUESTS), cache.read(PublicChapter.hash(START_QUESTS)));
+        assertEquals(Optional.empty(), cache.read(PublicChapter.hash(NETHER_QUESTS)));
+        assertEquals(Optional.of(NETHER_QUESTS), other.read(PublicChapter.hash(NETHER_QUESTS)));
+        try (var files = Files.walk(root)) {
+            assertEquals(2, files.filter(Files::isRegularFile).count());
+        }
+    }
+
+    @Test
+    void bookIsGoneAfterTheClientLeaves() {
+        SyncedBook book = book("server example.org", Map.of(START, START_QUESTS));
+        SyncedBook.use(book);
+        book.open(START);
+
+        SyncedBook.disconnected();
+        SyncedBook.handle(new PublicChapter(START, START_QUESTS));
+
+        assertEquals(Optional.empty(), SyncedBook.current());
+        assertEquals(
+                Optional.empty(), new ChapterCache(root, "server example.org").read(PublicChapter.hash(START_QUESTS)));
     }
 
     @Test

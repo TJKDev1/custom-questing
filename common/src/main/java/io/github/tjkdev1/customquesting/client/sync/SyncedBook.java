@@ -5,9 +5,11 @@ import io.github.tjkdev1.customquesting.network.ChapterManifest;
 import io.github.tjkdev1.customquesting.network.ChapterRequest;
 import io.github.tjkdev1.customquesting.network.PublicChapter;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ServerData;
@@ -25,6 +27,7 @@ public final class SyncedBook {
 
     private final ChapterManifest manifest;
     private final Map<ResourceLocation, Long> hashes = new HashMap<>();
+    private final Set<ResourceLocation> requested = new HashSet<>();
     private final ChapterCache cache;
     private final Consumer<ChapterRequest> send;
 
@@ -35,11 +38,21 @@ public final class SyncedBook {
         for (ChapterManifest.Entry chapter : manifest.chapters()) {
             hashes.put(chapter.id(), chapter.hash());
         }
+        cache.retain(hashes.values());
     }
 
-    // Empty until the server's first manifest, which it sends on join.
+    // Empty until the server's first manifest, which it sends on join, and again once the client leaves.
     public static Optional<SyncedBook> current() {
         return Optional.ofNullable(current);
+    }
+
+    // Each loader calls it on the client thread when the client leaves a server or a world.
+    public static void disconnected() {
+        current = null;
+    }
+
+    static void use(SyncedBook book) {
+        current = book;
     }
 
     // Each loader calls it on the client thread with the payloads BookSync registers.
@@ -54,10 +67,10 @@ public final class SyncedBook {
                                 .resolve(CustomQuesting.MOD_ID)
                                 .resolve("cache"),
                         serverIdentity(minecraft));
-                current = new SyncedBook(
+                use(new SyncedBook(
                         manifest,
                         cache,
-                        request -> minecraft.getConnection().send(new ServerboundCustomPayloadPacket(request)));
+                        request -> minecraft.getConnection().send(new ServerboundCustomPayloadPacket(request))));
             }
             case PublicChapter chapter -> {
                 if (current != null) {
@@ -98,13 +111,18 @@ public final class SyncedBook {
         }
         Optional<String> cached = cache.read(hash);
         if (cached.isEmpty()) {
+            requested.add(chapter);
             send.accept(new ChapterRequest(chapter));
         }
         return cached;
     }
 
-    // A part that doesn't match the manifest was asked for before a reload changed the chapter, and is dropped.
+    // A part the client didn't ask for is dropped, so a server can't fill the cache. So is one that doesn't match the
+    // manifest, asked for before a reload changed the chapter.
     void receive(PublicChapter chapter) {
+        if (!requested.remove(chapter.chapter())) {
+            return;
+        }
         Long expected = hashes.get(chapter.chapter());
         long hash = PublicChapter.hash(chapter.quests());
         if (expected != null && expected == hash) {

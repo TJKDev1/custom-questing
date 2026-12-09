@@ -5,8 +5,12 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.HexFormat;
 import java.util.Optional;
+import java.util.Set;
+import java.util.stream.Stream;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -42,6 +46,23 @@ public final class ChapterCache {
             Files.writeString(file(hash), quests);
         } catch (IOException e) {
             LOGGER.warn("Can't cache chapter {}: {}", file(hash), e.getMessage());
+        }
+    }
+
+    // Deletes the server's files for every hash its manifest no longer lists, so the folder holds one file per chapter.
+    public void retain(Collection<Long> hashes) {
+        Set<String> kept = new HashSet<>();
+        hashes.forEach(hash -> kept.add(file(hash).getFileName().toString()));
+        try (Stream<Path> files = Files.list(folder)) {
+            for (Path file : files.toList()) {
+                if (!kept.contains(file.getFileName().toString())) {
+                    Files.deleteIfExists(file);
+                }
+            }
+        } catch (NoSuchFileException e) {
+            // Nothing cached for this server yet.
+        } catch (IOException e) {
+            LOGGER.warn("Can't remove old chapters from {}: {}", folder, e.getMessage());
         }
     }
 

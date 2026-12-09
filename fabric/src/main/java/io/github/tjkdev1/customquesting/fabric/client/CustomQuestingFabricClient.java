@@ -20,6 +20,7 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
@@ -70,6 +71,8 @@ public final class CustomQuestingFabricClient implements ClientModInitializer {
                 ChapterManifest.TYPE, (payload, context) -> SyncedBook.handle(payload));
         ClientPlayNetworking.registerGlobalReceiver(
                 PublicChapter.TYPE, (payload, context) -> SyncedBook.handle(payload));
+        // Fabric API doesn't say which thread fires DISCONNECT.
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(SyncedBook::disconnected));
         if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
             KeyBindingHelper.registerKeyBinding(UiTestKey.KEY);
             ClientTickEvents.END_CLIENT_TICK.register(UiTestKey::openScreenOnPress);

@@ -18,7 +18,7 @@ import org.jspecify.annotations.Nullable;
 // part. problems is empty for players below permission level 2. See docs/DESIGN.md#sync.
 public record ChapterManifest(Book book, List<Entry> chapters, List<Problem> problems) implements CustomPacketPayload {
     // A large book can have thousands of problems, and a dependency cycle names every quest in it. Cut to these limits,
-    // the operator manifest stays under 1 MiB; the server log lists every problem in full.
+    // the operator manifest stays under 1 MiB. The server log lists every problem in full.
     public static final int MAX_PROBLEMS = 500;
     static final int MAX_TEXT = 256;
 
