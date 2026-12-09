@@ -265,6 +265,26 @@ class QuestIndexTest {
     }
 
     @Test
+    void lockedChainWithoutACycleHasNoCycleErrors() {
+        book.chapter("start", "");
+        quest("start/q0", "[\"examplepack:start/missing\"]");
+        for (int i = 1; i < 10; i++) {
+            quest("start/q" + i, "[\"examplepack:start/q" + (i - 1) + "\"]");
+        }
+        QuestIndex index = book.build();
+
+        assertEquals(
+                List.of(new DecodeError(
+                        "/dependencies/0", DecodeError.Reason.UNKNOWN_DEPENDENCY, "examplepack:start/missing")),
+                index.problems(index.indexOf(id("start/q0"))));
+        for (int i = 1; i < 10; i++) {
+            int quest = index.indexOf(id("start/q" + i));
+            assertTrue(index.isLocked(quest));
+            assertEquals(List.of(), index.problems(quest), "q" + i);
+        }
+    }
+
+    @Test
     void cycleWithAWayInIsNotAnError() {
         book.chapter("start", "");
         quest("start/wood", "[]");
@@ -276,6 +296,25 @@ class QuestIndexTest {
             assertFalse(index.isLocked(quest));
             assertEquals(List.of(), index.problems(quest));
         }
+    }
+
+    @Test
+    void callersCannotChangeTheLinkedBook() {
+        book.chapter("start", "");
+        quest("start/iron", "[\"examplepack:start/missing\"]");
+        book.skip(new QuestIndex.Skipped(
+                id("start/gold"), null, new DecodeError("", DecodeError.Reason.INVALID_VALUE, "Not a JSON object")));
+        QuestIndex index = book.build();
+        int iron = index.indexOf(id("start/iron"));
+
+        assertThrows(
+                UnsupportedOperationException.class,
+                () -> index.questsIn(id("start")).add(iron));
+        assertThrows(
+                UnsupportedOperationException.class, () -> index.problems(iron).clear());
+        assertThrows(
+                UnsupportedOperationException.class,
+                () -> index.skipped(id("start")).clear());
     }
 
     @Test

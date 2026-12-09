@@ -110,6 +110,18 @@ class MarkupLayoutTest {
     }
 
     @Test
+    void eachBlockBreaksOnlyItsOwnText() {
+        assertEquals(
+                new MarkupLayout(
+                        List.of(
+                                new Text("aaa", 0, 0, false, false),
+                                new Text("bb", 0, 9, false, false),
+                                new Text("c", 0, 27, false, false)),
+                        36),
+                layout("aaa bb\n\nc", 30));
+    }
+
+    @Test
     void blocksAreABlankLineApartExceptListItemsThatFollowEachOther() {
         assertEquals(
                 new MarkupLayout(

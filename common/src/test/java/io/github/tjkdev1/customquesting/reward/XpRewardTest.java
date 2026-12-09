@@ -36,6 +36,13 @@ class XpRewardTest {
     }
 
     @Test
+    void bothOrNeitherNamesTheChoice() {
+        assertEquals(
+                "levels: set either levels or points",
+                decode("{\"levels\": 5, \"points\": 30}").error().orElseThrow().message());
+    }
+
+    @Test
     void writesTheFieldItRead() {
         assertEquals(JsonParser.parseString("{\"levels\": 5}"), encode(new XpReward(5, true)));
         assertEquals(JsonParser.parseString("{\"points\": 30}"), encode(new XpReward(30, false)));

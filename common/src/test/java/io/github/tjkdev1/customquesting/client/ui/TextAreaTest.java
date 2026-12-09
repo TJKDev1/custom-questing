@@ -376,6 +376,108 @@ class TextAreaTest {
         assertTrue(area.mouseReleased());
     }
 
+    @Test
+    void areaAwayFromTheOriginMeasuresFromItsOwnCorner() {
+        area.setText("1\n2\n3\n4\n5\n6\n7\n8\n9\n10");
+        area.setBounds(10, 20, 82, 80);
+
+        assertEquals(
+                List.of("1", "2", "3", "4", "5", "6", "7"),
+                render().plainTexts().stream()
+                        .map(RecordingCanvas.PlainText::text)
+                        .toList());
+        assertTrue(click(10, 20));
+        assertEquals(0, area.text().caret());
+        now += 1000;
+        click(10 + 4 + 1, 20 + 4 + 9);
+        assertEquals(2, area.text().caret());
+        assertFalse(area.mouseScrolled(9, 30, -1));
+        assertTrue(area.mouseScrolled(10, 20, -1));
+        assertEquals(
+                new RecordingCanvas.PlainText("3", 14, 15, TEXT),
+                render().plainTexts().get(0));
+        now += 1000;
+        click(10 + 4 + 1, 20 + 4 + 9);
+        assertEquals(8, area.text().caret());
+    }
+
+    @Test
+    void pageKeysMoveByTheLinesThatFit() {
+        area.setText("1\n2\n3\n4\n5\n6\n7\n8\n9\n10");
+        area.setBounds(10, 20, 82, 80);
+        click(10 + 4 + 1, 20 + 5);
+
+        key(InputConstants.KEY_PAGEDOWN, 0);
+        assertEquals(10, area.text().caret());
+        key(InputConstants.KEY_PAGEUP, 0);
+        assertEquals(0, area.text().caret());
+    }
+
+    @Test
+    void caretBlinkCountsFromTheFocusingClick() {
+        now = 10_250;
+        click(4 + 12, 5);
+
+        assertEquals(new RecordingCanvas.Fill(16, 3, 17, 13, CARET), caret(render()));
+        now += 500;
+        assertEquals(5, render().calls().size());
+    }
+
+    @Test
+    void typingRestartsTheBlink() {
+        area.setText("");
+        click(10, 5);
+        render();
+        now += 500;
+        assertEquals(4, render().calls().size());
+
+        area.charTyped('a');
+        assertEquals(new RecordingCanvas.Fill(10, 3, 11, 13, CARET), caret(render()));
+        now += 500;
+        assertEquals(4, render().calls().size());
+        area.charTyped('\uD83D');
+        area.charTyped('\uDE00');
+        assertEquals(new RecordingCanvas.Fill(16, 3, 17, 13, CARET), caret(render()));
+    }
+
+    @Test
+    void clickOnAPartlyHiddenLineScrollsItIntoView() {
+        area.setText("1\n2\n3\n4\n5\n6\n7\n8\n9\n10");
+        area.mouseScrolled(10, 10, -1);
+
+        click(4 + 1, 1);
+
+        assertEquals(4, area.text().caret());
+        assertEquals(
+                new RecordingCanvas.PlainText("3", 4, 4, TEXT),
+                render().plainTexts().get(1));
+    }
+
+    @Test
+    void dragPastTheBottomScrollsTheCaretIntoView() {
+        area.setText("1\n2\n3\n4\n5\n6\n7\n8\n9\n10");
+        click(10, 5);
+
+        area.mouseDragged(4 + 1, 59);
+
+        assertEquals(12, area.text().caret());
+        assertEquals(
+                new RecordingCanvas.PlainText("1", 4, -7, TEXT),
+                render().plainTexts().get(0));
+    }
+
+    @Test
+    void selectionStartingAtASplitDrawsNothingOnTheLineBefore() {
+        area.setText("abcdefghijklm");
+        area.text().moveTo(10, false);
+        area.text().moveTo(13, true);
+
+        List<RecordingCanvas.Call> calls = render().calls();
+
+        assertEquals(new RecordingCanvas.PlainText("abcdefghij", 4, 4, TEXT), calls.get(2));
+        assertEquals(new RecordingCanvas.Fill(4, 13, 22, 22, SELECTION), calls.get(3));
+    }
+
     private boolean click(double x, double y) {
         return area.mouseClicked(x, y, false, now);
     }
