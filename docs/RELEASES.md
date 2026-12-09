@@ -55,7 +55,7 @@ Four things are versioned separately:
 
 To release version `1.2.0`:
 
-1. Run the `release` workflow by hand. Its summary has a draft of the notes: the `feat`, `fix` and `perf` commits since the last tag.
+1. Run the `release` workflow by hand on `dev`. Its summary has a draft of the notes: the `feat`, `fix` and `perf` commits since the last tag.
 2. Edit the draft and add it to `CHANGELOG.md` under the heading `## 1.2.0`, in the PR that merges `dev` into `main`.
 3. Tag the merge commit `v1.2.0` and push the tag. The `release` workflow checks that the commit is on `main`, builds both loaders with version `1.2.0`, and publishes each jar with the notes under `## 1.2.0`. It fails if that section is missing.
 

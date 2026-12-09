@@ -20,7 +20,8 @@ jobs:
           persist-credentials: false
       - name: Draft the notes from the Conventional Commits since the last tag
         run: |
-          last=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)
+          # Tags sit on main's merge commits, which dev doesn't contain, so git describe on dev can't see them.
+          last=$(git tag --list 'v*' --sort=-v:refname | sed -n 1p)
           section() {
             lines=$(git log --no-merges --format='- %s' "${last:+$last..}HEAD" \
               | grep -E "^- $2(\([^)]*\))?!?: " \
