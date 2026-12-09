@@ -14,7 +14,6 @@ import io.github.tjkdev1.customquesting.quest.QuestIndex;
 import io.github.tjkdev1.customquesting.quest.RewardType;
 import io.github.tjkdev1.customquesting.quest.TaskType;
 import io.github.tjkdev1.customquesting.quest.TypeRegistry;
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
@@ -178,11 +177,10 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
             throw new IllegalArgumentException(file + " isn't a book, chapter or quest file");
         }
         return switch (kind) {
-            case BOOK -> canonical(file, content, kind, Book.CODEC);
-            case CHAPTER -> canonical(file, content, kind, Chapter.CODEC);
+            case BOOK -> canonical(content, kind, Book.CODEC);
+            case CHAPTER -> canonical(content, kind, Chapter.CODEC);
             case QUEST ->
                 canonical(
-                        file,
                         content,
                         kind,
                         isExperimental(kind.id(file), withDefault(decoded.books()), decoded.chapters())
@@ -191,12 +189,8 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
         };
     }
 
-    private static <T> Either<String, DecodeError> canonical(
-            ResourceLocation file, String content, Kind kind, Codec<T> codec) {
-        byte[] bytes = content.getBytes(StandardCharsets.UTF_8);
-        return read(file, codec, id -> Optional.of(() -> new ByteArrayInputStream(bytes)))
-                .orElseThrow(() -> new IllegalStateException("Reading " + file + " from memory failed"))
-                .mapLeft(value -> CanonicalWriter.format(kind.schema(), codec, value));
+    private static <T> Either<String, DecodeError> canonical(String content, Kind kind, Codec<T> codec) {
+        return parse(content, codec).mapLeft(value -> CanonicalWriter.format(kind.schema(), codec, value));
     }
 
     // Decodes files over previous; a file the lookup can't find is removed. Books and chapters decode first, because a
@@ -413,8 +407,12 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
             text = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
         } catch (IOException e) {
             unread.add(file);
-            return invalid(e);
+            return Optional.of(invalid(e));
         }
+        return Optional.of(parse(text, codec));
+    }
+
+    private static <T> Either<T, DecodeError> parse(String text, Codec<T> codec) {
         Dynamic<?> json;
         try {
             json = new Dynamic<>(JsonOps.INSTANCE, GsonHelper.parse(text));
@@ -422,12 +420,11 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
             // Gson's JsonParseException, for a file that isn't a JSON object.
             return invalid(e);
         }
-        return Optional.of(codec.parse(json).mapOrElse(Either::left, error -> Either.right(DecodeError.of(error))));
+        return codec.parse(json).mapOrElse(Either::left, error -> Either.right(DecodeError.of(error)));
     }
 
-    private static <T> Optional<Either<T, DecodeError>> invalid(Exception e) {
-        return Optional.of(
-                Either.right(new DecodeError("", DecodeError.Reason.INVALID_VALUE, String.valueOf(e.getMessage()))));
+    private static <T> Either<T, DecodeError> invalid(Exception e) {
+        return Either.right(new DecodeError("", DecodeError.Reason.INVALID_VALUE, String.valueOf(e.getMessage())));
     }
 
     private Map<Path, Stamp> listFolder() {
