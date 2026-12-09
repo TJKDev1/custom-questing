@@ -39,3 +39,26 @@ async function readAll(directory: FileSystemDirectoryHandle, prefix: string, fil
 		}
 	}
 }
+
+// FileSystemObserver is in Chromium 133 and later, and in neither TypeScript's DOM types nor @types/wicg-file-system-access.
+declare global {
+	interface FileSystemChangeRecord {
+		type: "appeared" | "disappeared" | "modified" | "moved" | "unknown" | "errored";
+		relativePathComponents: string[];
+		relativePathMovedFrom: string[] | null;
+	}
+	class FileSystemObserver {
+		constructor(callback: (records: FileSystemChangeRecord[]) => void);
+		observe(handle: FileSystemDirectoryHandle, options: { recursive: boolean }): Promise<void>;
+		disconnect(): void;
+	}
+}
+
+// A change under assets/ or .git/ doesn't reread the pack. "unknown" means the browser missed changes.
+export function changesPack(records: FileSystemChangeRecord[]): boolean {
+	return records.some(
+		({ type, relativePathComponents, relativePathMovedFrom }) =>
+			type === "unknown" ||
+			[relativePathComponents[0], relativePathMovedFrom?.[0]].some((top) => top === "data" || top === "editor-data"),
+	);
+}

@@ -82,6 +82,7 @@ Two people can edit the same book at once: two web editors, or a web editor and 
 - Every edit carries the hash of the file it was based on. The server rejects an edit whose base hash doesn't match the file on disk, and the editor shows both versions to merge.
 - Edits to different files never conflict, because each quest is its own file.
 - The web editor watches the pack folder and reloads a file that changed on disk while it was open, unless it has unsaved changes to that file.
+  It watches with `FileSystemObserver`, in browsers built on Chromium 133 and later ([Chrome Platform Status](https://chromestatus.com/feature/4622243656630272)). A change under `data/` or `editor-data/` rereads the pack, and so does a report of missed changes. Changes elsewhere in the folder, such as `.git/` or `assets/`, don't. Earlier Chromium versions and a zip don't reload. If the browser stops watching, for example because the folder was moved, the editor says so.
 
 ## Live sync
 
