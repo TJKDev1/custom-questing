@@ -3,6 +3,8 @@ package io.github.tjkdev1.customquesting.quest;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.github.tjkdev1.customquesting.reward.ChoiceReward;
+import io.github.tjkdev1.customquesting.reward.RandomReward;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -124,7 +126,8 @@ public record Quest(
                 null);
     }
 
-    // Progress and claims are keyed by these ids, so a task and a reward can't share one either.
+    // Progress and claims are keyed by these ids, so a task and a reward can't share one either. The rewards inside
+    // choice and random rewards share the quest's ids too.
     private static DataResult<Quest> checkUniqueIds(Quest quest) {
         Set<String> seen = new HashSet<>();
         String tasks = findDuplicate("tasks", quest.tasks, seen);
@@ -134,12 +137,34 @@ public record Quest(
 
     private static @Nullable String findDuplicate(String list, List<Entry<?>> entries, Set<String> seen) {
         for (int i = 0; i < entries.size(); i++) {
-            String id = entries.get(i).id();
-            if (!seen.add(id)) {
-                return list + ": " + i + ": id: " + DecodeError.Reason.DUPLICATE_ID.message(id);
+            String duplicate = findDuplicate(list + ": " + i, entries.get(i), seen);
+            if (duplicate != null) {
+                return duplicate;
             }
         }
         return null;
+    }
+
+    private static @Nullable String findDuplicate(String path, Entry<?> entry, Set<String> seen) {
+        if (!seen.add(entry.id())) {
+            return path + ": id: " + DecodeError.Reason.DUPLICATE_ID.message(entry.id());
+        }
+        return switch (entry.value()) {
+            case ChoiceReward choice -> findDuplicate(path + ": rewards", choice.rewards(), seen);
+            case RandomReward random -> {
+                for (int i = 0; i < random.rewards().size(); i++) {
+                    String duplicate = findDuplicate(
+                            path + ": rewards: " + i + ": reward",
+                            random.rewards().get(i).reward(),
+                            seen);
+                    if (duplicate != null) {
+                        yield duplicate;
+                    }
+                }
+                yield null;
+            }
+            default -> null;
+        };
     }
 
     // Vec2 has no equals(Object), so it can't serve as a record field or a codec default.

@@ -129,6 +129,12 @@
         { "if": { "properties": { "type": { "const": "customquesting:xp" } } }, "then": { "$ref": "reward/xp.json" } }
       ]
     },
+    "nested_reward": {
+      "description": "A reward inside a choice or random reward. A choice can't be one: the player would pick from rewards they might never get.",
+      "$ref": "#/$defs/reward",
+      "if": { "properties": { "type": { "const": "customquesting:choice" } } },
+      "then": { "not": {} }
+    },
     "counter": {
       "description": "Fields every counter task has, after the type's own fields.",
       "type": "object",

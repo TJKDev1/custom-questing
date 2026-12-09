@@ -36,6 +36,14 @@ class TypeRegistryTest {
         tasks.register(CHECKMARK);
         tasks.register(SURVIVE);
         tasks.register(TIMED);
+        tasks.register(
+                id("group"),
+                entry -> new TaskType<>(
+                        id("group"),
+                        Fields.required("tasks", Fields.list(entry)),
+                        new TaskShape.Manual<>(),
+                        false,
+                        List.of()));
         var rewards = new TypeRegistry<RewardType<?>>();
         rewards.register(POINTS);
         return Quest.codec(tasks, rewards, experimental);
@@ -206,6 +214,29 @@ class TypeRegistryTest {
         Quest quest = parse(quest("{\"id\":\"rush\",\"type\":\"customquesting:timed\",\"time_limit\":20}"), true);
 
         assertEquals(TIMED, quest.tasks().getFirst().type());
+    }
+
+    @Test
+    void nestedExperimentalTypeInAStableBookIsAnError() {
+        assertEquals(
+                new DecodeError(
+                        "/tasks/0/tasks/0/type", DecodeError.Reason.EXPERIMENTAL_TYPE, "customquesting:survive"),
+                error(
+                        quest("{\"id\":\"all\",\"type\":\"customquesting:group\","
+                                + "\"tasks\":[{\"id\":\"live\",\"type\":\"customquesting:survive\"}]}"),
+                        false));
+    }
+
+    @Test
+    void nestedExperimentalTypeDecodesInAnExperimentalBook() {
+        Quest quest = parse(
+                quest("{\"id\":\"all\",\"type\":\"customquesting:group\","
+                        + "\"tasks\":[{\"id\":\"live\",\"type\":\"customquesting:survive\"}]}"),
+                true);
+
+        assertEquals(
+                List.of(new Entry<>("live", SURVIVE, Unit.INSTANCE)),
+                quest.tasks().getFirst().value());
     }
 
     @Test

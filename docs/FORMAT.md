@@ -161,7 +161,7 @@ A filter field left out matches anything. `from` lists [store](COMPAT.md#resourc
 
 ## Rewards
 
-Each type's fragment in `format/schema/reward/` lists its fields. Every reward also has `id` and `type`. The rewards inside `choice` and `random` are whole rewards, with their own `id`.
+Each type's fragment in `format/schema/reward/` lists its fields. Every reward also has `id` and `type`. The rewards inside `choice` and `random` are whole rewards, with their own `id`, unique within the quest like every other. A `choice` can't be inside another reward, because the player would have to pick from rewards they might never get; `random` can be inside `choice` and `random`.
 
 | Type | Gives | Fields | Fragment |
 |---|---|---|---|
@@ -169,12 +169,14 @@ Each type's fragment in `format/schema/reward/` lists its fields. Every reward a
 | `xp` | Experience | `levels` or `points`, exactly one | [xp.json](../format/schema/reward/xp.json) |
 | `loot_table` | A loot table's roll, as `/loot give` rolls a chest table with the player as the entity. Items that don't fit drop at the player's feet | `loot_table`, required | [loot_table.json](../format/schema/reward/loot_table.json) |
 | `command` | A command run as the server at permission level 2, at the player's position, where `@s` is the player. Output is dropped; a failure is logged at `warn` with the quest id | `command`, required, without the `/` | [command.json](../format/schema/reward/command.json) |
-| `choice` | The rewards the player picks | `rewards`, at least 2. `picks`, default 1 | [choice.json](../format/schema/reward/choice.json) |
-| `random` | One reward, picked by weight | `rewards`, at least 2, each `{ "weight": 1, "reward": {...} }`; `weight` defaults to 1 | [random.json](../format/schema/reward/random.json) |
+| `choice` | The rewards the player picks: exactly `picks` different ones | `rewards`, at least 2. `picks`, default 1, at most the number of rewards | [choice.json](../format/schema/reward/choice.json) |
+| `random` | One reward, rolled by weight: a reward with weight 3 comes up three times as often as one with weight 1 | `rewards`, at least 2, each `{ "weight": 1, "reward": {...} }`; `weight` defaults to 1. The weights add up to at most 2147483647 | [random.json](../format/schema/reward/random.json) |
 | `advancement` | Every remaining criterion of an advancement | `advancement`, required | [advancement.json](../format/schema/reward/advancement.json) |
 | `effect` | A mob effect | `effect` and `duration` in ticks, required; -1 lasts until death or milk. `amplifier`, default 0 | [effect.json](../format/schema/reward/effect.json) |
 
 Loot tables and advancements load with data packs, so the game checks their ids when it gives the reward, not when it loads the quest. If the id doesn't exist, the game logs a `warn` with the quest id and gives nothing for that reward, which still counts as claimed.
+
+A claim records the reward before giving it, so a reward is given once however many claims arrive. The server rolls a `random` reward when the player claims it; claiming again can't roll again. A `choice` reward waits until the player claims it with their picks, even in an `auto` quest, while the quest's other rewards are given as usual. The claim names the picks by their index in `rewards`, and the server ignores picks that aren't exactly `picks` different indices of that list.
 
 ## Quest text
 

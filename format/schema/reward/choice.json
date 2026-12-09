@@ -12,7 +12,7 @@
     "rewards": {
       "type": "array",
       "items": {
-        "$ref": "../defs.json#/$defs/reward"
+        "$ref": "../defs.json#/$defs/nested_reward"
       },
       "minItems": 2
     },
