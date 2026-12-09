@@ -1,25 +1,22 @@
 package io.github.tjkdev1.customquesting.progress;
 
+import static io.github.tjkdev1.customquesting.quest.TestBook.decode;
+import static io.github.tjkdev1.customquesting.quest.TestBook.id;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.google.gson.JsonParser;
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import io.github.tjkdev1.customquesting.quest.Book;
-import io.github.tjkdev1.customquesting.quest.Chapter;
 import io.github.tjkdev1.customquesting.quest.Entry;
 import io.github.tjkdev1.customquesting.quest.Quest;
 import io.github.tjkdev1.customquesting.quest.QuestIndex;
 import io.github.tjkdev1.customquesting.quest.RewardType;
 import io.github.tjkdev1.customquesting.quest.TaskType;
+import io.github.tjkdev1.customquesting.quest.TestBook;
 import io.github.tjkdev1.customquesting.quest.TypeRegistry;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
@@ -50,22 +47,18 @@ class ProgressMigrationTest {
         QUEST = Quest.codec(tasks, rewards, false);
     }
 
-    private final Map<ResourceLocation, Quest> quests = new HashMap<>();
+    private final TestBook book = new TestBook(QUEST);
     private ProgressStore store = new ProgressStore();
 
     private record ItemTask(String item, int count) {}
 
-    private static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath("examplepack", path);
+    ProgressMigrationTest() {
+        book.chapter("start", "");
+        book.chapter("later", "");
     }
 
-    private static <A> A decode(Codec<A> codec, String json) {
-        return codec.parse(JsonOps.INSTANCE, JsonParser.parseString(json)).getOrThrow();
-    }
-
-    // fields are written into the quest object after its title.
     private void quest(ResourceLocation quest, String fields) {
-        quests.put(quest, decode(QUEST, "{\"title\": \"" + quest.getPath() + "\"" + fields + "}"));
+        book.quest(quest.getPath(), fields);
     }
 
     private static String task(String type, String item, int count) {
@@ -74,12 +67,7 @@ class ProgressMigrationTest {
     }
 
     private QuestIndex migrate() {
-        Chapter chapter = decode(Chapter.CODEC, "{\"format\": 1, \"title\": \"chapter\"}");
-        QuestIndex index = new QuestIndex(
-                Map.of(id("main"), decode(Book.CODEC, "{\"format\": 1}")),
-                Map.of(id("start"), chapter, id("later"), chapter),
-                quests,
-                List.of());
+        QuestIndex index = book.build();
         store.migrate(index);
         return index;
     }
@@ -124,7 +112,7 @@ class ProgressMigrationTest {
         store.team(TEAM).add(C, "t", 6);
         store.team(OTHER_TEAM).add(B, "t", 2);
         store.team(OTHER_TEAM).add(C, "t", 4);
-        quests.clear();
+        book.removeQuests();
         quest(C, ", \"previous_ids\": [\"examplepack:start/a\", \"examplepack:start/b\"]");
 
         migrate();
@@ -166,7 +154,7 @@ class ProgressMigrationTest {
         quest(A, task("item", "apple", 5));
         quest(B, "");
         migrate();
-        quests.clear();
+        book.removeQuests();
         quest(C, "");
 
         migrate();
@@ -241,7 +229,7 @@ class ProgressMigrationTest {
         quest(A, task("item", "apple", 5));
         migrate();
         store.team(TEAM).add(A, "t", 3);
-        quests.clear();
+        book.removeQuests();
         quest(B, ", \"previous_ids\": [\"examplepack:start/a\"]" + task("item", "bread", 5));
 
         migrate();

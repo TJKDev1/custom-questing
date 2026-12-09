@@ -1,9 +1,9 @@
 package io.github.tjkdev1.customquesting.gametest;
 
-import com.google.gson.JsonParser;
+import static io.github.tjkdev1.customquesting.gametest.TestBooks.decode;
+
 import com.mojang.authlib.GameProfile;
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.JsonOps;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.progress.PlayerClaims;
 import io.github.tjkdev1.customquesting.progress.ProgressStore;
@@ -11,7 +11,6 @@ import io.github.tjkdev1.customquesting.progress.QuestEvents;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.progress.RewardClaims;
 import io.github.tjkdev1.customquesting.progress.RewardKey;
-import io.github.tjkdev1.customquesting.quest.Book;
 import io.github.tjkdev1.customquesting.quest.Chapter;
 import io.github.tjkdev1.customquesting.quest.Quest;
 import io.github.tjkdev1.customquesting.quest.QuestIndex;
@@ -368,7 +367,7 @@ public final class RewardGameTests {
     private static QuestIndex index() {
         Codec<Quest> codec = Quest.codec(CustomQuesting.taskTypes(), CustomQuesting.rewardTypes(), false);
         return new QuestIndex(
-                Map.of(id("book"), decode(Book.CODEC, "{\"format\": 1}")),
+                TestBooks.books(),
                 Map.of(CHAPTER, decode(Chapter.CODEC, "{\"format\": 1, \"title\": \"Rewards\"}")),
                 Map.of(
                         MANUAL, decode(codec, "{\"title\": \"Manual\"" + REWARDS + "}"),
@@ -416,10 +415,6 @@ public final class RewardGameTests {
                                                 + " \"tasks\": [{\"id\": \"ready\","
                                                 + " \"type\": \"customquesting:checkmark\"}]}")),
                 List.of());
-    }
-
-    private static <A> A decode(Codec<A> codec, String json) {
-        return codec.parse(JsonOps.INSTANCE, JsonParser.parseString(json)).getOrThrow();
     }
 
     private static ResourceLocation id(String path) {

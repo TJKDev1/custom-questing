@@ -1,5 +1,6 @@
 package io.github.tjkdev1.customquesting.progress;
 
+import static io.github.tjkdev1.customquesting.quest.TestBook.id;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -7,22 +8,17 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.google.gson.JsonParser;
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
-import io.github.tjkdev1.customquesting.quest.Book;
-import io.github.tjkdev1.customquesting.quest.Chapter;
 import io.github.tjkdev1.customquesting.quest.Entry;
 import io.github.tjkdev1.customquesting.quest.Quest;
 import io.github.tjkdev1.customquesting.quest.QuestIndex;
 import io.github.tjkdev1.customquesting.quest.TaskType;
+import io.github.tjkdev1.customquesting.quest.TestBook;
 import io.github.tjkdev1.customquesting.quest.TypeRegistry;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -42,14 +38,13 @@ class QuestStatesTest {
         QUEST = Quest.codec(tasks, new TypeRegistry<>(), false);
     }
 
-    private final Map<ResourceLocation, Chapter> chapters = new HashMap<>();
-    private final Map<ResourceLocation, Quest> quests = new HashMap<>();
+    private final TestBook book = new TestBook(QUEST);
     private final ProgressStore store = new ProgressStore();
     private final QuestEvents events = new QuestEvents();
     private final List<String> published = new ArrayList<>();
 
     QuestStatesTest() {
-        chapter("start");
+        book.chapter("start", "");
         events.subscribe(new QuestEvents.Listener() {
             @Override
             public void started(UUID team, ResourceLocation quest) {
@@ -83,27 +78,6 @@ class QuestStatesTest {
         return 2;
     }
 
-    private static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath("examplepack", path);
-    }
-
-    private static <A> A decode(Codec<A> codec, String json) {
-        return codec.parse(JsonOps.INSTANCE, JsonParser.parseString(json)).getOrThrow();
-    }
-
-    private void chapter(String path) {
-        chapters.put(id(path), decode(Chapter.CODEC, "{\"format\": 1, \"title\": \"" + path + "\"}"));
-    }
-
-    // fields are written into the quest object after its title.
-    private void quest(String path, String fields) {
-        quests.put(id(path), decode(QUEST, "{\"title\": \"" + path + "\"" + fields + "}"));
-    }
-
-    private QuestIndex index() {
-        return new QuestIndex(Map.of(id("main"), decode(Book.CODEC, "{\"format\": 1}")), chapters, quests, List.of());
-    }
-
     private static int quest(QuestIndex index, String path) {
         return index.indexOf(id(path));
     }
@@ -114,10 +88,10 @@ class QuestStatesTest {
 
     @Test
     void allDependenciesNeedEveryQuestComplete() {
-        quest("start/a", "");
-        quest("start/b", "");
-        quest("start/next", ", \"dependencies\": [\"examplepack:start/a\", \"examplepack:start/b\"]");
-        QuestIndex index = index();
+        book.quest("start/a", "");
+        book.quest("start/b", "");
+        book.quest("start/next", ", \"dependencies\": [\"examplepack:start/a\", \"examplepack:start/b\"]");
+        QuestIndex index = book.build();
         QuestStates states = new QuestStates(index, store, events);
         int next = quest(index, "start/next");
 
@@ -135,10 +109,10 @@ class QuestStatesTest {
 
     @Test
     void anyDependencyNeedsOneQuestComplete() {
-        quest("start/a", "");
-        quest("start/b", "");
-        quest("start/next", ", \"dependencies\": {\"any\": [\"examplepack:start/a\", \"examplepack:start/b\"]}");
-        QuestIndex index = index();
+        book.quest("start/a", "");
+        book.quest("start/b", "");
+        book.quest("start/next", ", \"dependencies\": {\"any\": [\"examplepack:start/a\", \"examplepack:start/b\"]}");
+        QuestIndex index = book.build();
         QuestStates states = new QuestStates(index, store, events);
         int next = quest(index, "start/next");
 
@@ -149,14 +123,14 @@ class QuestStatesTest {
 
     @Test
     void countDependencyNeedsThatManyQuestsComplete() {
-        quest("start/a", "");
-        quest("start/b", "");
-        quest("start/c", "");
-        quest(
+        book.quest("start/a", "");
+        book.quest("start/b", "");
+        book.quest("start/c", "");
+        book.quest(
                 "start/next",
                 ", \"dependencies\": {\"count\": 2, \"of\": [\"examplepack:start/a\", \"examplepack:start/b\","
                         + " \"examplepack:start/c\"]}");
-        QuestIndex index = index();
+        QuestIndex index = book.build();
         QuestStates states = new QuestStates(index, store, events);
         int next = quest(index, "start/next");
 
@@ -168,9 +142,11 @@ class QuestStatesTest {
 
     @Test
     void completedQuestMissingFromTheBookDoesNotCount() {
-        quest("start/a", "");
-        quest("start/next", ", \"dependencies\": {\"any\": [\"examplepack:start/a\", \"examplepack:start/removed\"]}");
-        QuestIndex index = index();
+        book.quest("start/a", "");
+        book.quest(
+                "start/next",
+                ", \"dependencies\": {\"any\": [\"examplepack:start/a\", \"examplepack:start/removed\"]}");
+        QuestIndex index = book.build();
         QuestStates states = new QuestStates(index, store, events);
         store.team(TEAM).complete(id("start/removed"));
 
@@ -179,13 +155,13 @@ class QuestStatesTest {
 
     @Test
     void questLockedForGoodNeverBecomesAvailable() {
-        quest("start/a", "");
-        quest("start/loop", ", \"dependencies\": {\"any\": [\"examplepack:start/loop\"]}");
-        quest(
+        book.quest("start/a", "");
+        book.quest("start/loop", ", \"dependencies\": {\"any\": [\"examplepack:start/loop\"]}");
+        book.quest(
                 "start/after_loop",
                 ", \"dependencies\": {\"any\": [\"examplepack:start/a\", \"examplepack:start/loop\"]}");
-        quest("start/needs_loop", ", \"dependencies\": [\"examplepack:start/a\", \"examplepack:start/loop\"]");
-        QuestIndex index = index();
+        book.quest("start/needs_loop", ", \"dependencies\": [\"examplepack:start/a\", \"examplepack:start/loop\"]");
+        QuestIndex index = book.build();
         QuestStates states = new QuestStates(index, store, events);
         int loop = quest(index, "start/loop");
 
@@ -199,12 +175,12 @@ class QuestStatesTest {
 
     @Test
     void visibilityDependsOnState() {
-        quest("start/a", "");
-        quest("start/visible", ", \"dependencies\": [\"examplepack:start/a\"]");
-        quest("start/locked", ", \"dependencies\": [\"examplepack:start/a\"], \"visibility\": \"locked\"");
-        quest("start/hidden", ", \"dependencies\": [\"examplepack:start/a\"], \"visibility\": \"hidden\"");
-        quest("start/secret", ", \"dependencies\": [\"examplepack:start/a\"], \"visibility\": \"secret\"");
-        QuestIndex index = index();
+        book.quest("start/a", "");
+        book.quest("start/visible", ", \"dependencies\": [\"examplepack:start/a\"]");
+        book.quest("start/locked", ", \"dependencies\": [\"examplepack:start/a\"], \"visibility\": \"locked\"");
+        book.quest("start/hidden", ", \"dependencies\": [\"examplepack:start/a\"], \"visibility\": \"hidden\"");
+        book.quest("start/secret", ", \"dependencies\": [\"examplepack:start/a\"], \"visibility\": \"secret\"");
+        QuestIndex index = book.build();
         QuestStates states = new QuestStates(index, store, events);
         int hidden = quest(index, "start/hidden");
         int secret = quest(index, "start/secret");
@@ -226,10 +202,10 @@ class QuestStatesTest {
 
     @Test
     void completingAndResettingUpdateTheFrontier() {
-        quest("start/a", "");
-        quest("start/b", ", \"dependencies\": [\"examplepack:start/a\"]");
-        quest("start/c", ", \"dependencies\": [\"examplepack:start/b\"]");
-        QuestIndex index = index();
+        book.quest("start/a", "");
+        book.quest("start/b", ", \"dependencies\": [\"examplepack:start/a\"]");
+        book.quest("start/c", ", \"dependencies\": [\"examplepack:start/b\"]");
+        QuestIndex index = book.build();
         QuestStates states = new QuestStates(index, store, events);
         int a = quest(index, "start/a");
         int b = quest(index, "start/b");
@@ -250,8 +226,8 @@ class QuestStatesTest {
 
     @Test
     void completingAQuestTwiceChangesNothing() {
-        quest("start/a", "");
-        QuestIndex index = index();
+        book.quest("start/a", "");
+        QuestIndex index = book.build();
         QuestStates states = new QuestStates(index, store, events);
 
         states.complete(TEAM, quest(index, "start/a"));
@@ -262,8 +238,8 @@ class QuestStatesTest {
 
     @Test
     void resetDropsTaskProgress() {
-        quest("start/a", ", \"tasks\": [{\"id\": \"one\", \"type\": \"examplepack:task\"}]");
-        QuestIndex index = index();
+        book.quest("start/a", ", \"tasks\": [{\"id\": \"one\", \"type\": \"examplepack:task\"}]");
+        QuestIndex index = book.build();
         QuestStates states = new QuestStates(index, store, events);
         int a = quest(index, "start/a");
 
@@ -277,11 +253,11 @@ class QuestStatesTest {
 
     @Test
     void questCompletesWhenAllTasksAreDone() {
-        quest(
+        book.quest(
                 "start/a",
                 ", \"tasks\": [{\"id\": \"one\", \"type\": \"examplepack:task\"},"
                         + " {\"id\": \"two\", \"type\": \"examplepack:task\"}]");
-        QuestIndex index = index();
+        QuestIndex index = book.build();
         QuestStates states = new QuestStates(index, store, events);
         int a = quest(index, "start/a");
 
@@ -305,11 +281,11 @@ class QuestStatesTest {
 
     @Test
     void questWithAnyTasksRequiredCompletesWhenOneIsDone() {
-        quest(
+        book.quest(
                 "start/a",
                 ", \"tasks_required\": \"any\", \"tasks\": [{\"id\": \"one\", \"type\": \"examplepack:task\"},"
                         + " {\"id\": \"two\", \"type\": \"examplepack:task\"}]");
-        QuestIndex index = index();
+        QuestIndex index = book.build();
         QuestStates states = new QuestStates(index, store, events);
         int a = quest(index, "start/a");
 
@@ -330,8 +306,8 @@ class QuestStatesTest {
 
     @Test
     void frontierIsDroppedWhenTheLastMemberLogsOut() {
-        quest("start/a", "");
-        QuestIndex index = index();
+        book.quest("start/a", "");
+        QuestIndex index = book.build();
         QuestStates states = new QuestStates(index, store, events);
         store.join(PLAYER, TEAM);
         store.join(OTHER_PLAYER, TEAM);
@@ -345,11 +321,11 @@ class QuestStatesTest {
 
     @Test
     void frontierFromAnOlderIndexIsRebuilt() {
-        quest("start/a", "");
-        QuestIndex before = index();
+        book.quest("start/a", "");
+        QuestIndex before = book.build();
         new QuestStates(before, store, events).loggedIn(TEAM);
-        quest("start/b", "");
-        QuestIndex after = index();
+        book.quest("start/b", "");
+        QuestIndex after = book.build();
         QuestStates states = new QuestStates(after, store, events);
 
         states.complete(TEAM, quest(after, "start/a"));
@@ -359,8 +335,8 @@ class QuestStatesTest {
 
     @Test
     void mergingProgressDropsTheFrontier() {
-        quest("start/a", "");
-        QuestStates states = new QuestStates(index(), store, events);
+        book.quest("start/a", "");
+        QuestStates states = new QuestStates(book.build(), store, events);
         UUID otherTeam = UUID.fromString("00000000-0000-0000-0000-000000000004");
         states.loggedIn(TEAM);
 
@@ -377,7 +353,7 @@ class QuestStatesTest {
         int chapterCount = 200;
         int perChapter = 50;
         for (int c = 0; c < chapterCount; c++) {
-            chapter("c" + c);
+            book.chapter("c" + c, "");
             for (int q = 0; q < perChapter; q++) {
                 List<String> dependencies = new ArrayList<>();
                 if (q > 0) {
@@ -386,10 +362,10 @@ class QuestStatesTest {
                 if (c > 0) {
                     dependencies.add("\"examplepack:c" + (c - 1) + "/q" + q + "\"");
                 }
-                quest("c" + c + "/q" + q, ", \"dependencies\": " + dependencies);
+                book.quest("c" + c + "/q" + q, ", \"dependencies\": " + dependencies);
             }
         }
-        QuestIndex index = index();
+        QuestIndex index = book.build();
         assertEquals(chapterCount * perChapter, index.size());
         for (int c = 0; c <= 100; c++) {
             for (int q = 0; q <= 10; q++) {

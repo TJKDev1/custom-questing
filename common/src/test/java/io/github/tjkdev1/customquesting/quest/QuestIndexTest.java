@@ -1,18 +1,15 @@
 package io.github.tjkdev1.customquesting.quest;
 
+import static io.github.tjkdev1.customquesting.quest.TestBook.id;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.google.gson.JsonParser;
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.JsonOps;
 import it.unimi.dsi.fastutil.ints.IntList;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 
@@ -20,34 +17,10 @@ class QuestIndexTest {
     private static final Codec<Quest> QUEST = Quest.codec(new TypeRegistry<>(), new TypeRegistry<>(), false);
     private static final ResourceLocation BOOK = id("main");
 
-    private final Map<ResourceLocation, Book> books =
-            new HashMap<>(Map.of(BOOK, decode(Book.CODEC, "{\"format\": 1}")));
-    private final Map<ResourceLocation, Chapter> chapters = new HashMap<>();
-    private final Map<ResourceLocation, Quest> quests = new HashMap<>();
-    private final List<QuestIndex.Skipped> skipped = new ArrayList<>();
+    private final TestBook book = new TestBook(QUEST);
 
-    private static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath("examplepack", path);
-    }
-
-    private static <A> A decode(Codec<A> codec, String json) {
-        return codec.parse(JsonOps.INSTANCE, JsonParser.parseString(json)).getOrThrow();
-    }
-
-    private void chapter(String path, String fields) {
-        chapters.put(id(path), decode(Chapter.CODEC, "{\"format\": 1, \"title\": \"" + path + "\"" + fields + "}"));
-    }
-
-    private void quest(String path, String dependencies) {
-        quests.put(
-                id(path),
-                decode(
-                        QUEST,
-                        "{\"title\": \"" + path + "\", \"position\": [3, 4], \"dependencies\": " + dependencies + "}"));
-    }
-
-    private QuestIndex build() {
-        return new QuestIndex(books, chapters, quests, skipped);
+    private Quest quest(String path, String dependencies) {
+        return book.quest(path, ", \"position\": [3, 4], \"dependencies\": " + dependencies);
     }
 
     private static List<ResourceLocation> ids(QuestIndex index, IntList quests) {
@@ -56,17 +29,17 @@ class QuestIndexTest {
 
     @Test
     void looksUpQuestsByIdAndChapter() {
-        chapter("start", "");
-        chapter("nether", "");
+        book.chapter("start", "");
+        book.chapter("nether", "");
         quest("start/wood", "[]");
-        quest("start/iron", "[]");
+        Quest ironQuest = quest("start/iron", "[]");
         quest("nether/portal", "[]");
-        QuestIndex index = build();
+        QuestIndex index = book.build();
 
         assertEquals(3, index.size());
         int iron = index.indexOf(id("start/iron"));
         assertEquals(id("start/iron"), index.id(iron));
-        assertEquals(quests.get(id("start/iron")), index.quest(iron));
+        assertEquals(ironQuest, index.quest(iron));
         assertEquals(-1, index.indexOf(id("start/gold")));
         assertEquals(List.of(id("start/iron"), id("start/wood")), ids(index, index.questsIn(id("start"))));
         assertEquals(List.of(id("nether/portal")), ids(index, index.questsIn(id("nether"))));
@@ -75,16 +48,16 @@ class QuestIndexTest {
 
     @Test
     void questClaimOverridesItsBooksClaim() {
-        books.put(id("zauto"), decode(Book.CODEC, "{\"format\": 1, \"claim\": \"auto\"}"));
-        chapter("start", "");
-        chapter("auto", ", \"book\": \"examplepack:zauto\"");
-        chapter("lost", ", \"book\": \"examplepack:missing\"");
-        quests.put(id("start/default"), decode(QUEST, "{\"title\": \"T\"}"));
-        quests.put(id("start/own"), decode(QUEST, "{\"title\": \"T\", \"claim\": \"auto\"}"));
-        quests.put(id("auto/default"), decode(QUEST, "{\"title\": \"T\"}"));
-        quests.put(id("auto/own"), decode(QUEST, "{\"title\": \"T\", \"claim\": \"manual\"}"));
-        quests.put(id("lost/default"), decode(QUEST, "{\"title\": \"T\"}"));
-        QuestIndex index = build();
+        book.book("zauto", ", \"claim\": \"auto\"");
+        book.chapter("start", "");
+        book.chapter("auto", ", \"book\": \"examplepack:zauto\"");
+        book.chapter("lost", ", \"book\": \"examplepack:missing\"");
+        book.quest("start/default", "");
+        book.quest("start/own", ", \"claim\": \"auto\"");
+        book.quest("auto/default", "");
+        book.quest("auto/own", ", \"claim\": \"manual\"");
+        book.quest("lost/default", "");
+        QuestIndex index = book.build();
 
         assertEquals(Claim.MANUAL, index.claim(index.indexOf(id("start/default"))));
         assertEquals(Claim.AUTO, index.claim(index.indexOf(id("start/own"))));
@@ -101,13 +74,13 @@ class QuestIndexTest {
 
     @Test
     void listsChaptersOfABookByOrderThenId() {
-        books.put(id("other"), decode(Book.CODEC, "{\"format\": 1}"));
-        chapter("late", ", \"order\": 5");
-        chapter("b_early", ", \"order\": -1");
-        chapter("a_middle", "");
-        chapter("c_middle", "");
-        chapter("elsewhere", ", \"book\": \"examplepack:other\"");
-        QuestIndex index = build();
+        book.book("other", "");
+        book.chapter("late", ", \"order\": 5");
+        book.chapter("b_early", ", \"order\": -1");
+        book.chapter("a_middle", "");
+        book.chapter("c_middle", "");
+        book.chapter("elsewhere", ", \"book\": \"examplepack:other\"");
+        QuestIndex index = book.build();
 
         assertEquals(List.of(id("b_early"), id("a_middle"), id("c_middle"), id("late")), index.chaptersOf(BOOK));
         assertEquals(List.of(id("elsewhere")), index.chaptersOf(id("other")));
@@ -116,17 +89,17 @@ class QuestIndexTest {
 
     @Test
     void packWithoutABookIsRejected() {
-        books.clear();
-        assertThrows(IllegalArgumentException.class, this::build);
+        book.removeBooks();
+        assertThrows(IllegalArgumentException.class, book::build);
     }
 
     @Test
     void linksForwardAndReverseEdges() {
-        chapter("start", "");
+        book.chapter("start", "");
         quest("start/wood", "[]");
         quest("start/stone", "[\"examplepack:start/wood\"]");
         quest("start/iron", "{\"any\": [\"examplepack:start/wood\", \"examplepack:start/stone\"]}");
-        QuestIndex index = build();
+        QuestIndex index = book.build();
 
         int wood = index.indexOf(id("start/wood"));
         int stone = index.indexOf(id("start/stone"));
@@ -145,11 +118,11 @@ class QuestIndexTest {
 
     @Test
     void questWhoseChapterHasNoFileIsSkippedAtItsPosition() {
-        chapter("start", "");
+        book.chapter("start", "");
         quest("start/wood", "[]");
         quest("missing/iron", "[]");
         quest("loose", "[]");
-        QuestIndex index = build();
+        QuestIndex index = book.build();
 
         assertEquals(-1, index.indexOf(id("missing/iron")));
         assertEquals(
@@ -169,16 +142,16 @@ class QuestIndexTest {
 
     @Test
     void skippedFileIsListedUnderItsChapterWithOrWithoutAPosition() {
-        chapter("start", "");
+        book.chapter("start", "");
         var atPosition = new QuestIndex.Skipped(
                 id("start/iron"),
                 new Quest.Position(1, 2),
                 new DecodeError("/tasks/0/type", DecodeError.Reason.UNKNOWN_TYPE, "examplepack:nope"));
         var withoutPosition = new QuestIndex.Skipped(
                 id("start/gold"), null, new DecodeError("", DecodeError.Reason.INVALID_VALUE, "Not a JSON object"));
-        skipped.add(atPosition);
-        skipped.add(withoutPosition);
-        QuestIndex index = build();
+        book.skip(atPosition);
+        book.skip(withoutPosition);
+        QuestIndex index = book.build();
 
         assertEquals(0, index.size());
         assertEquals(List.of(atPosition, withoutPosition), index.skipped(id("start")));
@@ -186,10 +159,10 @@ class QuestIndexTest {
 
     @Test
     void missingDependencyLocksTheDependentWithAWarning() {
-        chapter("start", "");
+        book.chapter("start", "");
         quest("start/wood", "[]");
         quest("start/iron", "[\"examplepack:start/wood\", \"examplepack:start/missing\"]");
-        QuestIndex index = build();
+        QuestIndex index = book.build();
 
         int iron = index.indexOf(id("start/iron"));
         assertTrue(index.isLocked(iron));
@@ -203,13 +176,13 @@ class QuestIndexTest {
 
     @Test
     void skippedDependencyLocksTheDependentWithAWarning() {
-        chapter("start", "");
-        skipped.add(new QuestIndex.Skipped(
+        book.chapter("start", "");
+        book.skip(new QuestIndex.Skipped(
                 id("start/wood"), null, new DecodeError("/title", DecodeError.Reason.MISSING_FIELD, "")));
         quest("lost/stone", "[]");
         quest("start/iron", "{\"count\": 1, \"of\": [\"examplepack:start/wood\"]}");
         quest("start/gold", "{\"any\": [\"examplepack:lost/stone\"]}");
-        QuestIndex index = build();
+        QuestIndex index = book.build();
 
         int iron = index.indexOf(id("start/iron"));
         int gold = index.indexOf(id("start/gold"));
@@ -227,11 +200,11 @@ class QuestIndexTest {
 
     @Test
     void missingDependencyDoesNotLockAQuestThatCanUnlockAnotherWay() {
-        chapter("start", "");
+        book.chapter("start", "");
         quest("start/wood", "[]");
         quest("start/iron", "{\"any\": [\"examplepack:start/missing\", \"examplepack:start/wood\"]}");
         quest("start/gold", "{\"count\": 1, \"of\": [\"examplepack:start/missing\", \"examplepack:start/wood\"]}");
-        QuestIndex index = build();
+        QuestIndex index = book.build();
 
         assertFalse(index.isLocked(index.indexOf(id("start/iron"))));
         assertFalse(index.isLocked(index.indexOf(id("start/gold"))));
@@ -240,12 +213,12 @@ class QuestIndexTest {
 
     @Test
     void questsThatNeedALockedQuestAreLockedWithoutAWarning() {
-        chapter("start", "");
+        book.chapter("start", "");
         quest("start/iron", "[\"examplepack:start/missing\"]");
         quest("start/gold", "[\"examplepack:start/iron\"]");
         quest("start/diamond", "{\"count\": 2, \"of\": [\"examplepack:start/gold\", \"examplepack:start/coal\"]}");
         quest("start/coal", "[]");
-        QuestIndex index = build();
+        QuestIndex index = book.build();
 
         int gold = index.indexOf(id("start/gold"));
         int diamond = index.indexOf(id("start/diamond"));
@@ -257,13 +230,13 @@ class QuestIndexTest {
 
     @Test
     void cycleMarksEveryQuestInItAsAnErrorNamingTheCycle() {
-        chapter("start", "");
+        book.chapter("start", "");
         quest("start/a", "[\"examplepack:start/c\"]");
         quest("start/b", "[\"examplepack:start/a\"]");
         quest("start/c", "{\"any\": [\"examplepack:start/b\", \"examplepack:start/missing\"]}");
         quest("start/after", "[\"examplepack:start/c\"]");
         quest("start/self", "[\"examplepack:start/self\"]");
-        QuestIndex index = build();
+        QuestIndex index = book.build();
 
         var cycle = new DecodeError(
                 "/dependencies",
@@ -293,11 +266,11 @@ class QuestIndexTest {
 
     @Test
     void cycleWithAWayInIsNotAnError() {
-        chapter("start", "");
+        book.chapter("start", "");
         quest("start/wood", "[]");
         quest("start/a", "{\"any\": [\"examplepack:start/b\", \"examplepack:start/wood\"]}");
         quest("start/b", "[\"examplepack:start/a\"]");
-        QuestIndex index = build();
+        QuestIndex index = book.build();
 
         for (int quest = 0; quest < index.size(); quest++) {
             assertFalse(index.isLocked(quest));
@@ -312,7 +285,7 @@ class QuestIndexTest {
         int perChapter = 50;
         int edges = 0;
         for (int c = 0; c < chapterCount; c++) {
-            chapter("c" + c, "");
+            book.chapter("c" + c, "");
             for (int q = 0; q < perChapter; q++) {
                 int n = c * perChapter + q;
                 List<String> dependencies = new ArrayList<>();
@@ -324,7 +297,7 @@ class QuestIndexTest {
                 quest(questPath(n, perChapter).substring("examplepack:".length()), toJson(dependencies));
             }
         }
-        QuestIndex index = build();
+        QuestIndex index = book.build();
 
         int questCount = chapterCount * perChapter;
         assertEquals(questCount, index.size());
