@@ -36,6 +36,10 @@ public final class EditorExportCommand {
 
     private static <S> int export(
             S source, Path folder, BiConsumer<S, Component> feedback, BiConsumer<S, Component> error) {
+        if (ItemAtlasExport.isRunning()) {
+            error.accept(source, Component.translatable("customquesting.command.editor.export_running"));
+            return 0;
+        }
         Minecraft minecraft = Minecraft.getInstance();
         IntegratedServer server = minecraft.getSingleplayerServer();
         RegistryExport registries;
@@ -73,11 +77,17 @@ public final class EditorExportCommand {
                         registries.registries().size(),
                         registries.advancements().size(),
                         folder.toString()));
+        int icons = ItemAtlasExport.start(
+                minecraft,
+                folder,
+                message -> feedback.accept(source, message),
+                message -> error.accept(source, message));
+        feedback.accept(source, Component.translatable("customquesting.command.editor.rendering_icons", icons));
         return registries.registries().size();
     }
 
     // Compact, because only the editor reads these files and the glyph widths alone have about 16,000 ranges.
-    private static <T> String json(Codec<T> codec, T value) {
+    static <T> String json(Codec<T> codec, T value) {
         return GsonHelper.toStableString(
                 codec.encodeStart(JsonOps.INSTANCE, value).getOrThrow());
     }

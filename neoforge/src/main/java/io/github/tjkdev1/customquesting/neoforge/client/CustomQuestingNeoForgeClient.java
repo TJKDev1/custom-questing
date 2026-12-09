@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.neoforge.client;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.client.UiTestKey;
 import io.github.tjkdev1.customquesting.client.editor.EditorExportCommand;
+import io.github.tjkdev1.customquesting.client.editor.ItemAtlasExport;
 import io.github.tjkdev1.customquesting.client.livesync.EditorCommand;
 import io.github.tjkdev1.customquesting.client.theme.ThemeLoader;
 import net.minecraft.client.Minecraft;
@@ -30,6 +31,7 @@ public final class CustomQuestingNeoForgeClient {
                         FMLPaths.CONFIGDIR.get(),
                         (source, message) -> source.sendSuccess(() -> message, false),
                         CommandSourceStack::sendFailure));
+        NeoForge.EVENT_BUS.addListener(ClientTickEvent.Post.class, event -> ItemAtlasExport.tick());
         if (!FMLEnvironment.production) {
             modBus.addListener(RegisterKeyMappingsEvent.class, event -> event.register(UiTestKey.KEY));
             NeoForge.EVENT_BUS.addListener(
