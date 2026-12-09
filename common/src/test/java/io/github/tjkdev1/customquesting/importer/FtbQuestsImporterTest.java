@@ -1,7 +1,9 @@
 package io.github.tjkdev1.customquesting.importer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.google.gson.JsonParser;
 import com.mojang.serialization.Codec;
@@ -47,10 +49,13 @@ class FtbQuestsImporterTest {
 
     @BeforeEach
     void importFixture() throws URISyntaxException {
-        Path source = Path.of(
-                FtbQuestsImporterTest.class.getResource("/ftbquests/quests").toURI());
-        result = FtbQuestsImporter.run(source, pack, REGISTRIES);
+        result = FtbQuestsImporter.run(source(), pack, REGISTRIES);
         data = pack.resolve("data/ftbquests/customquesting");
+    }
+
+    private static Path source() throws URISyntaxException {
+        return Path.of(
+                FtbQuestsImporterTest.class.getResource("/ftbquests/quests").toURI());
     }
 
     private static <A> A read(Path file, Codec<A> codec) {
@@ -87,6 +92,8 @@ class FtbQuestsImporterTest {
                 List.of(new Book.ChapterGroup("industry", new QuestText.Literal("Industry"), null)),
                 book.chapterGroups());
         assertEquals("industry", second.group());
+        assertEquals(id("quests"), first.book());
+        assertEquals(id("quests"), second.book());
         assertEquals(2, result.chapters());
         assertEquals(5, result.quests());
     }
@@ -142,6 +149,22 @@ class FtbQuestsImporterTest {
 
         assertEquals(new QuestText.Literal("Diamonds"), diamonds.title());
         assertEquals(new QuestText.Literal("Find diamonds."), diamonds.description());
+    }
+
+    @Test
+    void packWithABookGetsNoSecondBookAndNoGroups(@TempDir Path packWithBook) throws IOException, URISyntaxException {
+        Files.createDirectories(packWithBook.resolve("data/examplepack/customquesting/book"));
+
+        FtbQuestsImporter.Result imported = FtbQuestsImporter.run(source(), packWithBook, REGISTRIES);
+
+        Path written = packWithBook.resolve("data/ftbquests/customquesting");
+        Chapter mining = read(written.resolve("chapter/mining.json"), Chapter.CODEC);
+        assertFalse(Files.exists(written.resolve("book")));
+        assertNull(mining.book());
+        assertNull(mining.group());
+        assertTrue(imported.report()
+                .contains("chapter_groups.snbt: 1 chapter groups not converted:"
+                        + " the pack already has a book, and a pack has only one"));
     }
 
     @Test

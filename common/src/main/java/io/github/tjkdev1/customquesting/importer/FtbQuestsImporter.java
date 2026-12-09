@@ -110,10 +110,24 @@ final class FtbQuestsImporter {
     // source is FTB Quests' folder, config/ftbquests/quests, and has a chapters folder. Writes into target(pack), which
     // must not exist yet, so an import never overwrites files.
     static Result run(Path source, Path pack, HolderLookup.Provider registries) {
-        return new FtbQuestsImporter(source, registries).convert(target(pack));
+        return new FtbQuestsImporter(source, registries).convert(target(pack), hasBook(pack));
     }
 
-    private Result convert(Path target) {
+    // A pack has one book, so the import writes one only into a pack without.
+    private static boolean hasBook(Path pack) {
+        Path data = pack.resolve("data");
+        if (!Files.isDirectory(data)) {
+            return false;
+        }
+        try (Stream<Path> namespaces = Files.list(data)) {
+            return namespaces.anyMatch(namespace ->
+                    Files.isDirectory(namespace.resolve(CustomQuesting.MOD_ID).resolve("book")));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private Result convert(Path target, boolean packHasBook) {
         CompoundTag settings = Files.exists(source.resolve("data.snbt")) ? read("data.snbt") : new CompoundTag();
         String locale = settings.getString("fallback_locale").isEmpty()
                 ? DEFAULT_LOCALE
@@ -132,12 +146,22 @@ final class FtbQuestsImporter {
                 String where = "chapter_groups.snbt, group " + code(id);
                 Set<String> problems = new LinkedHashSet<>();
                 String title = plain(text(group, "title", "chapter_group", id, "title"), problems, "title");
-                groupIndexes.put(id, groups.size());
+                if (id != 0) {
+                    groupIndexes.put(id, groups.size());
+                }
                 groups.add(new Book.ChapterGroup(
                         unique(slug(title, id), keys), title(title, code(id)), icon(group, problems)));
                 report(where, problems);
             }
         }
+
+        if (packHasBook && !groups.isEmpty()) {
+            report.add("chapter_groups.snbt: " + groups.size()
+                    + " chapter groups not converted: the pack already has a book, and a pack has only one");
+            groups.clear();
+            groupIndexes.clear();
+        }
+        ResourceLocation book = groups.isEmpty() ? null : ResourceLocation.fromNamespaceAndPath(NAMESPACE, "quests");
 
         List<FtbChapter> chapters = new ArrayList<>();
         try (Stream<Path> files = Files.list(source.resolve("chapters"))) {
@@ -181,9 +205,9 @@ final class FtbQuestsImporter {
             chapterQuests.add(ids);
         }
 
-        if (!groups.isEmpty()) {
+        if (book != null) {
             write(
-                    target.resolve("book").resolve("quests.json"),
+                    target.resolve("book").resolve(book.getPath() + ".json"),
                     "book.json",
                     Book.CODEC,
                     new Book(
@@ -200,7 +224,7 @@ final class FtbQuestsImporter {
         for (int order = 0; order < chapters.size(); order++) {
             FtbChapter chapter = chapters.get(order);
             String path = chapterPaths.get(order);
-            writeChapter(target.resolve("chapter").resolve(path + ".json"), path, chapter, order, groups);
+            writeChapter(target.resolve("chapter").resolve(path + ".json"), path, chapter, order, book, groups);
             ListTag quests = chapter.nbt().getList("quests", Tag.TAG_COMPOUND);
             for (int i = 0; i < quests.size(); i++) {
                 CompoundTag quest = quests.getCompound(i);
@@ -213,7 +237,13 @@ final class FtbQuestsImporter {
         return new Result(chapters.size(), questCount, List.copyOf(report));
     }
 
-    private void writeChapter(Path file, String path, FtbChapter chapter, int order, List<Book.ChapterGroup> groups) {
+    private void writeChapter(
+            Path file,
+            String path,
+            FtbChapter chapter,
+            int order,
+            @Nullable ResourceLocation book,
+            List<Book.ChapterGroup> groups) {
         CompoundTag nbt = chapter.nbt();
         long id = id(nbt.get("id"));
         Set<String> problems = new LinkedHashSet<>();
@@ -237,7 +267,7 @@ final class FtbQuestsImporter {
                 Chapter.CODEC,
                 new Chapter(
                         Book.DEFAULT.format(),
-                        null,
+                        book,
                         order,
                         title(title, path),
                         icon(nbt, problems),

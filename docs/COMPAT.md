@@ -368,12 +368,11 @@ Importers convert another quest mod's files into our format. They run in game, b
 
 Each importer writes a report listing every task or reward it couldn't convert exactly.
 
-The FTB Quests importer reads `config/ftbquests/quests/` and writes the book into the `ftbquests` namespace of the pack folder. It stops if `data/ftbquests/customquesting/` already exists there, so it never overwrites files, and replies with a translated message for each failure. The report goes to `config/customquesting/import/ftbquests.txt`. It converts:
+The FTB Quests importer reads `config/ftbquests/quests/` and writes the book into the `ftbquests` namespace of the pack folder. It stops if `data/ftbquests/customquesting/` already exists there, so it never overwrites files. It writes a book for the chapter groups only into a pack without one, and points the imported chapters at it. The report goes to `config/customquesting/import/ftbquests.txt`. It converts:
 
 | FTB Quests | Ours |
 |---|---|
-| Chapter file name, title, subtitle and icon | Chapter id, `title`, `description` and `icon` |
-| Chapter groups, then `order_index` | `chapter_groups` in a book file, and `order` |
+| Chapter file name, title, subtitle, icon, group and `order_index` | Chapter id, `title`, `description`, `icon`, `group` and `order` |
 | Quest title | The id's last segment, lowercase with `_`, and `title` |
 | `x`, `y`, `size`, and the shapes `circle`, `square`, `rsquare`, `diamond` and `hexagon` | `position`, `size` and `shape` |
 | `dependencies` with `dependency_requirement` and `min_required_dependencies`, `invisible`, and `hide_until_deps_complete` | `dependencies`, `any` or `count`, and `secret` and `hidden` visibility |
@@ -381,9 +380,9 @@ The FTB Quests importer reads `config/ftbquests/quests/` and writes the book int
 
 Text comes from the fallback locale's lang file. The report lists:
 
-- The other lang files, and every other field that holds a value
-- Other `&` codes, bold or italic that changes with no space between, page breaks, links, raw JSON text, quest links and chapter images
-- Dependencies on chapters, `_started` requirements, icons it can't keep, and how many tasks and rewards each quest has, which it doesn't convert
+- The other lang files, every other field that holds a value, and chapter groups when the pack already has a book
+- Other `&` codes, bold or italic that changes with no space between, page breaks, links, raw JSON text, quest links, chapter images, dependencies on chapters, `_started` requirements, and icons it can't keep
+- How many tasks and rewards each quest has, until [#231](https://github.com/TJKDev1/custom-questing/issues/231) converts them
 
 ## Adding an integration
 
