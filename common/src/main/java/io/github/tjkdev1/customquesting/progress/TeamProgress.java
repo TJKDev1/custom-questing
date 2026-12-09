@@ -85,20 +85,19 @@ public final class TeamProgress {
         }
     }
 
-    // Moves the quest's progress to another id the way merge does. Returns whether there was any to move.
-    boolean move(ResourceLocation from, ResourceLocation to) {
+    // Moves the quest's progress to another id the way merge does.
+    void move(ResourceLocation from, ResourceLocation to) {
         QuestTasks moved = tasks.remove(from);
         if (completed.remove(from)) {
             completed.add(to);
             tasks.remove(to);
         } else if (moved == null) {
-            return false;
+            return;
         } else if (!completed.contains(to)) {
             mergeTasks(to, moved);
         }
         frontier = null;
         store.setDirty();
-        return true;
     }
 
     void resetTask(ResourceLocation quest, String task) {
