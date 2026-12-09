@@ -21,12 +21,18 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.function.Consumer;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.GameType;
 
 // Each loader registers these through a @GameTestGenerator method and passes its empty structure. The tests subscribe
 // to the server's quest events, so they run in a batch of their own.
@@ -37,6 +43,7 @@ public final class RewardGameTests {
     private static final ResourceLocation AUTO = id("rewards/auto");
     private static final ResourceLocation FIRST = id("rewards/first");
     private static final ResourceLocation CHECKMARK = id("rewards/checkmark");
+    private static final ResourceLocation OVERFLOW = id("rewards/overflow");
     private static final String REWARDS = ", \"rewards\": [{\"id\": \"diamonds\", \"type\": \"customquesting:item\","
             + " \"item\": {\"id\": \"minecraft:diamond\"}, \"count\": 3}, {\"id\": \"levels\","
             + " \"type\": \"customquesting:xp\", \"levels\": 5}]";
@@ -49,6 +56,10 @@ public final class RewardGameTests {
                 test(emptyStructure, "autoclaimgivesonlinemembers", RewardGameTests::autoClaimGivesOnlineMembers),
                 test(emptyStructure, "autoclaimgivesonnextlogin", RewardGameTests::autoClaimGivesOnNextLogin),
                 test(emptyStructure, "claimsstaywiththeplayer", RewardGameTests::claimsStayWithThePlayer),
+                test(
+                        emptyStructure,
+                        "itemrewardsfilltheinventoryanddroptherest",
+                        RewardGameTests::itemRewardsFillTheInventoryAndDropTheRest),
                 test(
                         emptyStructure,
                         "checkmarkclickcompletesthetask",
@@ -159,6 +170,42 @@ public final class RewardGameTests {
         helper.succeed();
     }
 
+    // 70 ender pearls are 5 stacks of 16 or fewer. The inventory has room for 2 of them, and the rest drops at the
+    // player's feet.
+    private static void itemRewardsFillTheInventoryAndDropTheRest(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        QuestIndex index = index();
+        ServerPlayer player = TestPlayers.join(server);
+        List<ItemEntity> dropped = List.of();
+        try {
+            // In creative, the inventory takes everything and voids what doesn't fit.
+            player.setGameMode(GameType.SURVIVAL);
+            Inventory inventory = player.getInventory();
+            for (int slot = 2; slot < inventory.items.size(); slot++) {
+                inventory.items.set(slot, new ItemStack(Items.STONE, 64));
+            }
+            QuestStates.of(server, index).complete(player.getUUID(), index.indexOf(OVERFLOW));
+            new RewardClaims(server, () -> index).claim(player, OVERFLOW);
+
+            helper.assertValueEqual(inventory.getItem(0).getCount(), 16, "the first stack");
+            helper.assertValueEqual(inventory.getItem(1).getCount(), 16, "the second stack");
+            helper.assertValueEqual(
+                    inventory.getItem(0).get(DataComponents.RARITY), Rarity.EPIC, "the given item's rarity");
+            dropped = helper.getLevel()
+                    .getEntitiesOfClass(
+                            ItemEntity.class,
+                            player.getBoundingBox().inflate(1),
+                            item -> item.getItem().is(Items.ENDER_PEARL));
+            helper.assertValueEqual(
+                    dropped.stream().mapToInt(item -> item.getItem().getCount()).sum(), 38, "the dropped pearls");
+            helper.assertValueEqual(player.totalExperience, 7, "the experience points");
+        } finally {
+            dropped.forEach(ItemEntity::discard);
+            TestPlayers.leave(player);
+        }
+        helper.succeed();
+    }
+
     // Clicks that name another task, or a quest off the frontier, change nothing.
     private static void checkmarkClickCompletesTheTask(GameTestHelper helper) {
         MinecraftServer server = helper.getLevel().getServer();
@@ -210,6 +257,14 @@ public final class RewardGameTests {
                         MANUAL, decode(codec, "{\"title\": \"Manual\"" + REWARDS + "}"),
                         AUTO, decode(codec, "{\"title\": \"Auto\", \"claim\": \"auto\"" + REWARDS + "}"),
                         FIRST, decode(codec, "{\"title\": \"First\"" + REWARDS + "}"),
+                        OVERFLOW,
+                                decode(
+                                        codec,
+                                        "{\"title\": \"Overflow\", \"rewards\": [{\"id\": \"pearls\","
+                                                + " \"type\": \"customquesting:item\", \"item\": {\"id\":"
+                                                + " \"minecraft:ender_pearl\", \"components\": {\"minecraft:rarity\":"
+                                                + " \"epic\"}}, \"count\": 70}, {\"id\": \"points\","
+                                                + " \"type\": \"customquesting:xp\", \"points\": 7}]}"),
                         CHECKMARK,
                                 decode(
                                         codec,
