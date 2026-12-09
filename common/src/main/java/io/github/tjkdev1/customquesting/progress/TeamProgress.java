@@ -6,6 +6,7 @@ import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
+import org.jspecify.annotations.Nullable;
 
 public final class TeamProgress {
     private final ProgressStore store;
@@ -13,6 +14,8 @@ public final class TeamProgress {
     // Only quests the team hasn't completed have task progress. Completing a quest drops it, so a team holds task
     // counts for its frontier, not for every quest it has done.
     final Object2ObjectOpenHashMap<ResourceLocation, QuestTasks> tasks = new Object2ObjectOpenHashMap<>();
+    // Not saved. Null until a member logs in, and again after the last one logs out or the progress merges.
+    QuestStates.@Nullable Frontier frontier;
 
     TeamProgress(ProgressStore store) {
         this.store = store;
@@ -27,6 +30,20 @@ public final class TeamProgress {
             tasks.remove(quest);
             store.setDirty();
         }
+    }
+
+    // Returns whether the quest was complete or had task progress.
+    boolean reset(ResourceLocation quest) {
+        boolean wasComplete = completed.remove(quest);
+        boolean changed = tasks.remove(quest) != null || wasComplete;
+        if (changed) {
+            store.setDirty();
+        }
+        return changed;
+    }
+
+    boolean hasProgress(ResourceLocation quest) {
+        return tasks.containsKey(quest);
     }
 
     public long count(ResourceLocation quest, String task) {
@@ -58,6 +75,7 @@ public final class TeamProgress {
 
     // Merging into an empty team copies other. A distinct task's count is the number of keys either team has seen.
     void merge(TeamProgress other) {
+        frontier = null;
         completed.addAll(other.completed);
         tasks.keySet().removeAll(other.completed);
         for (Map.Entry<ResourceLocation, QuestTasks> quest : other.tasks.entrySet()) {
