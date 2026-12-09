@@ -24,7 +24,6 @@ import net.minecraft.server.packs.PathPackResources;
 import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.server.packs.resources.CloseableResourceManager;
 import net.minecraft.server.packs.resources.MultiPackResourceManager;
-import net.minecraft.util.profiling.InactiveProfiler;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -57,7 +56,7 @@ class PackWatcherTest {
                         new PackLocationInfo(
                                 "folder", Component.literal("folder"), PackSource.DEFAULT, Optional.empty()),
                         loader.folder())))) {
-            loader.apply(loader.prepare(resources, InactiveProfiler.INSTANCE), resources, InactiveProfiler.INSTANCE);
+            loader.apply(loader.prepare(resources, QuestLoaderTest.NO_REGISTRIES));
         }
         watcher = PackWatcher.start(loader.folder(), serverThread::add, loader::reloadChanged)
                 .orElseThrow();

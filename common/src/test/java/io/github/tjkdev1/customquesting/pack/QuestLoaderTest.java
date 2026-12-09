@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Unit;
+import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
 import io.github.tjkdev1.customquesting.quest.DecodeError;
 import io.github.tjkdev1.customquesting.quest.Quest;
@@ -26,7 +27,10 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
+import java.util.stream.Stream;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackType;
@@ -35,7 +39,6 @@ import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.server.packs.resources.CloseableResourceManager;
 import net.minecraft.server.packs.resources.IoSupplier;
 import net.minecraft.server.packs.resources.MultiPackResourceManager;
-import net.minecraft.util.profiling.InactiveProfiler;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.core.Appender;
@@ -51,6 +54,10 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
 class QuestLoaderTest {
+    // The files here name no registry entry. QuestReloadGameTests loads files that do, with the game's registries.
+    private static final HolderLookup.Provider NO_LOOKUP = HolderLookup.Provider.create(Stream.empty());
+    static final RegistryOps<?> NO_REGISTRIES = NO_LOOKUP.createSerializationContext(JsonOps.INSTANCE);
+
     private static final String CHAPTER = "{\"format\":1,\"title\":\"Chapter\"}";
     private static final TypeRegistry<TaskType<?>> TASK_TYPES = new TypeRegistry<>();
 
@@ -439,20 +446,24 @@ class QuestLoaderTest {
     void canonicalLaysOutAFileThatDecodes() {
         assertEquals(
                 Either.left("{\n  \"format\": 1,\n  \"title\": \"Chapter\"\n}\n"),
-                loader.canonical(file("chapter/start"), "{\"title\":\"Chapter\",\"format\":1}"));
+                loader.canonical(file("chapter/start"), "{\"title\":\"Chapter\",\"format\":1}", NO_LOOKUP));
         assertEquals(
                 Either.left("{\n  \"title\": \"Iron\"\n}\n"),
-                loader.canonical(file("quest/start/iron"), "{ \"title\" : \"Iron\" }"));
+                loader.canonical(file("quest/start/iron"), "{ \"title\" : \"Iron\" }", NO_LOOKUP));
     }
 
     @Test
     void canonicalGivesTheDecodeErrorOfAFileThatDoesNot() {
         assertEquals(
                 Optional.of(DecodeError.Reason.MISSING_FIELD),
-                loader.canonical(file("quest/start/iron"), "{}").right().map(DecodeError::reason));
+                loader.canonical(file("quest/start/iron"), "{}", NO_LOOKUP)
+                        .right()
+                        .map(DecodeError::reason));
         assertEquals(
                 Optional.of(DecodeError.Reason.INVALID_VALUE),
-                loader.canonical(file("book/main"), "not json").right().map(DecodeError::reason));
+                loader.canonical(file("book/main"), "not json", NO_LOOKUP)
+                        .right()
+                        .map(DecodeError::reason));
     }
 
     @Test
@@ -462,11 +473,13 @@ class QuestLoaderTest {
         String quest = "{\"title\":\"New\",\"tasks\":[{\"id\":\"a\",\"type\":\"customquesting:experimental\"}]}";
         assertEquals(
                 Optional.of(DecodeError.Reason.EXPERIMENTAL_TYPE),
-                loader.canonical(file("quest/start/new"), quest).right().map(DecodeError::reason));
+                loader.canonical(file("quest/start/new"), quest, NO_LOOKUP)
+                        .right()
+                        .map(DecodeError::reason));
         load(loader);
         assertEquals(
                 Optional.empty(),
-                loader.canonical(file("quest/start/new"), quest).right());
+                loader.canonical(file("quest/start/new"), quest, NO_LOOKUP).right());
     }
 
     private void assertMatchesAFreshLoad() {
@@ -494,8 +507,7 @@ class QuestLoaderTest {
 
     private void load(QuestLoader questLoader) {
         try (CloseableResourceManager resources = resources()) {
-            questLoader.apply(
-                    questLoader.prepare(resources, InactiveProfiler.INSTANCE), resources, InactiveProfiler.INSTANCE);
+            questLoader.apply(questLoader.prepare(resources, NO_REGISTRIES));
         }
     }
 

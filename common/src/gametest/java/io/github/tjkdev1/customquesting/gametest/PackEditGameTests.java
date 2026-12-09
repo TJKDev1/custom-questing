@@ -241,13 +241,14 @@ public final class PackEditGameTests {
         // creates its files after that load, so the reload finds them without the server's resources reloading.
         private GameTestSequence thenAfterLoad(Runnable step) {
             MinecraftServer server = helper.getLevel().getServer();
-            load = loader.reload(
-                    CompletableFuture::completedFuture,
-                    server.getResourceManager(),
-                    InactiveProfiler.INSTANCE,
-                    InactiveProfiler.INSTANCE,
-                    Util.backgroundExecutor(),
-                    server);
+            load = loader.listener(server.registryAccess())
+                    .reload(
+                            CompletableFuture::completedFuture,
+                            server.getResourceManager(),
+                            InactiveProfiler.INSTANCE,
+                            InactiveProfiler.INSTANCE,
+                            Util.backgroundExecutor(),
+                            server);
             return helper.startSequence()
                     .thenWaitUntil(() -> {
                         if (!load.isDone()) {

@@ -1,6 +1,7 @@
 package io.github.tjkdev1.customquesting.quest;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.JavaOps;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -24,11 +25,12 @@ public final class CanonicalWriter {
 
     // schema is the file's schema in format/schema/: book.json, chapter.json or quest.json.
     public static <A> void write(Path file, String schema, Codec<A> codec, A value) {
-        write(file, format(schema, codec, value));
+        write(file, format(schema, codec, value, JavaOps.INSTANCE));
     }
 
-    public static <A> String format(String schema, Codec<A> codec, A value) {
-        Object json = codec.encodeStart(JavaOps.INSTANCE, value).getOrThrow();
+    // ops is JavaOps, or RegistryOps over it for a value that names data pack registry entries.
+    public static <A> String format(String schema, Codec<A> codec, A value, DynamicOps<Object> ops) {
+        Object json = codec.encodeStart(ops, value).getOrThrow();
         return text(ORDER.canonical(json, ORDER.root(schema)));
     }
 

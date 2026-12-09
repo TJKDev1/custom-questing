@@ -23,6 +23,7 @@ import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackType;
+import net.minecraft.server.packs.resources.PreparableReloadListener;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.util.profiling.ProfilerFiller;
 
@@ -36,25 +37,28 @@ public final class CustomQuestingFabric implements ModInitializer {
         CustomQuesting.init(QUEST_LOADER);
         FabricPlatform.registerProtocolCheck();
         // Fabric API registers only listeners with an id. QuestLoader is in common, which can't import Fabric API.
-        ResourceManagerHelper.get(PackType.SERVER_DATA)
-                .registerReloadListener(new IdentifiableResourceReloadListener() {
-                    @Override
-                    public ResourceLocation getFabricId() {
-                        return ResourceLocation.fromNamespaceAndPath(CustomQuesting.MOD_ID, "quest_files");
-                    }
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(CustomQuesting.MOD_ID, "quest_files");
+        ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(id, registries -> {
+            PreparableReloadListener listener = QUEST_LOADER.listener(registries);
+            return new IdentifiableResourceReloadListener() {
+                @Override
+                public ResourceLocation getFabricId() {
+                    return id;
+                }
 
-                    @Override
-                    public CompletableFuture<Void> reload(
-                            PreparationBarrier barrier,
-                            ResourceManager resources,
-                            ProfilerFiller prepareProfiler,
-                            ProfilerFiller applyProfiler,
-                            Executor prepareExecutor,
-                            Executor applyExecutor) {
-                        return QUEST_LOADER.reload(
-                                barrier, resources, prepareProfiler, applyProfiler, prepareExecutor, applyExecutor);
-                    }
-                });
+                @Override
+                public CompletableFuture<Void> reload(
+                        PreparationBarrier barrier,
+                        ResourceManager resources,
+                        ProfilerFiller prepareProfiler,
+                        ProfilerFiller applyProfiler,
+                        Executor prepareExecutor,
+                        Executor applyExecutor) {
+                    return listener.reload(
+                            barrier, resources, prepareProfiler, applyProfiler, prepareExecutor, applyExecutor);
+                }
+            };
+        });
         PackEditor.register(QUEST_LOADER);
         CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> {
             QuestReloadCommand.register(dispatcher, QUEST_LOADER);

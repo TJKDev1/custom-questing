@@ -46,7 +46,11 @@ public final class CustomQuestingNeoForge {
             }
         });
         PackEditor.register(QUEST_LOADER);
-        NeoForge.EVENT_BUS.addListener(AddReloadListenerEvent.class, event -> event.addListener(QUEST_LOADER));
+        // getRegistryAccess() can't create the tags a file names before they're loaded, as this lookup can.
+        NeoForge.EVENT_BUS.addListener(
+                AddReloadListenerEvent.class,
+                event -> event.addListener(
+                        QUEST_LOADER.listener(event.getServerResources().getRegistryLookup())));
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, event -> {
             QuestReloadCommand.register(event.getDispatcher(), QUEST_LOADER);
             QuestAdminCommand.register(event.getDispatcher(), QUEST_LOADER::index);
