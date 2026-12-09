@@ -6,6 +6,7 @@ import io.github.tjkdev1.customquesting.pack.PackEditor;
 import io.github.tjkdev1.customquesting.pack.PackWatcher;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.pack.QuestReloadCommand;
+import io.github.tjkdev1.customquesting.progress.ProgressStore;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.progress.RewardClaims;
 import io.github.tjkdev1.customquesting.team.TeamChanges;
@@ -61,6 +62,10 @@ public final class CustomQuestingFabric implements ModInitializer {
         });
         ServerLifecycleEvents.SERVER_STARTED.register(server -> PackWatcher.serverStarted(server, QUEST_LOADER));
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> PackWatcher.serverStopping());
+        ServerLifecycleEvents.SERVER_STARTED.register(
+                server -> ProgressStore.get(server).migrate(QUEST_LOADER.index()));
+        ServerLifecycleEvents.END_DATA_PACK_RELOAD.register(
+                (server, resources, success) -> ProgressStore.get(server).migrate(QUEST_LOADER.index()));
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             UUID team = TeamChanges.of(server).loggedIn(handler.getPlayer().getUUID());
             QuestStates.of(server, QUEST_LOADER.index()).loggedIn(team);

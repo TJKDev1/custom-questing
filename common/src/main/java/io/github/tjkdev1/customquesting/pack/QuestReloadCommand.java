@@ -22,7 +22,7 @@ public final class QuestReloadCommand {
 
     private static int reload(CommandSourceStack source, QuestLoader loader) {
         long start = System.nanoTime();
-        int changed = loader.reloadChanged().size();
+        int changed = loader.reloadChanged(source.getServer()).size();
         String millis = String.format(Locale.ROOT, "%.1f", (System.nanoTime() - start) / 1e6);
         source.sendSuccess(() -> message(changed, millis), true);
         return changed;

@@ -5,6 +5,8 @@ import com.google.gson.JsonParser;
 import com.mojang.datafixers.util.Unit;
 import com.mojang.serialization.MapCodec;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
+import io.github.tjkdev1.customquesting.progress.ProgressStore;
+import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.quest.DecodeError;
 import io.github.tjkdev1.customquesting.quest.Quest;
 import io.github.tjkdev1.customquesting.quest.QuestIndex;
@@ -21,6 +23,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
@@ -31,6 +34,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.profiling.InactiveProfiler;
 import org.jspecify.annotations.Nullable;
 
@@ -82,7 +86,11 @@ public final class QuestReloadGameTests {
                 test(
                         emptyStructure,
                         "questreloadchangesonlytheeditedquestschapter",
-                        helper -> questReloadChangesOnlyTheEditedQuestsChapter(helper, configDirectory)));
+                        helper -> questReloadChangesOnlyTheEditedQuestsChapter(helper, configDirectory)),
+                test(
+                        emptyStructure,
+                        "reloadsmoveprogresstoarenamedquest",
+                        helper -> reloadsMoveProgressToARenamedQuest(helper, loader)));
     }
 
     private static TestFunction test(String emptyStructure, String name, Consumer<GameTestHelper> body) {
@@ -212,6 +220,51 @@ public final class QuestReloadGameTests {
         helper.succeed();
     }
 
+    // Renames a quest that an online player's team completed, first with /reload and then with a quest-only reload.
+    // The store is read directly, because QuestStates.of migrates too. Fabric migrates after /reload in a server task
+    // that runs after the reload's future completes, so the first check waits for it. The files go in examplepack and
+    // only they're deleted: the server's resource manager lists namespaces once per /reload, and the other tests need
+    // examplepack among them.
+    private static void reloadsMoveProgressToARenamedQuest(GameTestHelper helper, QuestLoader loader) {
+        MinecraftServer server = helper.getLevel().getServer();
+        Path pack = loader.folder().resolve("data").resolve(NAMESPACE);
+        Path chapter = pack.resolve("customquesting/chapter/start.json");
+        Path quests = pack.resolve("customquesting/quest/start");
+        write(chapter, "{\"format\": 1, \"title\": \"Start\"}");
+        write(quests.resolve("a.json"), "{\"title\": \"A\"}");
+        TestReloads.waitFor(
+                server, server.reloadResources(server.getPackRepository().getSelectedIds()));
+        ServerPlayer player = TestPlayers.join(server);
+        QuestStates states = QuestStates.of(server, loader.index());
+        UUID team = states.team(player.getUUID());
+        states.complete(team, loader.index().indexOf(renamed("a")));
+        delete(quests.resolve("a.json"));
+        write(quests.resolve("b.json"), "{\"title\": \"A\", \"previous_ids\": [\"" + renamed("a") + "\"]}");
+        TestReloads.waitFor(
+                server, server.reloadResources(server.getPackRepository().getSelectedIds()));
+        helper.startSequence()
+                .thenWaitUntil(() -> helper.assertTrue(
+                        ProgressStore.get(server).team(team).isComplete(renamed("b")),
+                        "Expected /reload to move the progress to the renamed quest"))
+                .thenExecute(() -> {
+                    delete(quests.resolve("b.json"));
+                    write(quests.resolve("c.json"), "{\"title\": \"A\", \"previous_ids\": [\"" + renamed("b") + "\"]}");
+                    loader.reloadChanged(server);
+                    helper.assertTrue(
+                            ProgressStore.get(server).team(team).isComplete(renamed("c")),
+                            "Expected the quest-only reload to move the progress to the renamed quest");
+                    TestPlayers.leave(player);
+                    delete(chapter);
+                    deleteTree(quests);
+                    loader.reloadChanged(server);
+                })
+                .thenSucceed();
+    }
+
+    private static ResourceLocation renamed(String quest) {
+        return ResourceLocation.fromNamespaceAndPath(NAMESPACE, "start/" + quest);
+    }
+
     private record Types(TypeRegistry<TaskType<?>> tasks, TypeRegistry<RewardType<?>> rewards) {
         QuestLoader loader(Path configDirectory) {
             return new QuestLoader(configDirectory, tasks, rewards);
@@ -310,12 +363,25 @@ public final class QuestReloadGameTests {
     }
 
     // The new modification time is a second after the old one, so the change shows even on file systems with coarse
-    // timestamps.
+    // timestamps. A new file keeps the time it was written at.
     private static void write(Path file, String json) {
         try {
+            if (Files.notExists(file)) {
+                Files.createDirectories(file.getParent());
+                Files.writeString(file, json);
+                return;
+            }
             FileTime before = Files.getLastModifiedTime(file);
             Files.writeString(file, json);
             Files.setLastModifiedTime(file, FileTime.fromMillis(before.toMillis() + 1000));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    private static void delete(Path file) {
+        try {
+            Files.delete(file);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

@@ -5,6 +5,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.JsonOps;
 import io.github.tjkdev1.customquesting.CustomQuesting;
+import io.github.tjkdev1.customquesting.progress.ProgressStore;
 import io.github.tjkdev1.customquesting.quest.Book;
 import io.github.tjkdev1.customquesting.quest.CanonicalWriter;
 import io.github.tjkdev1.customquesting.quest.Chapter;
@@ -41,6 +42,7 @@ import java.util.function.Function;
 import java.util.stream.Stream;
 import net.minecraft.FileUtil;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.PackResources;
 import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.IoSupplier;
@@ -191,6 +193,13 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
 
     private static <T> Either<String, DecodeError> canonical(String content, Kind kind, Codec<T> codec) {
         return parse(content, codec).mapLeft(value -> CanonicalWriter.format(kind.schema(), codec, value));
+    }
+
+    // The quest-only reload on a running server, which migrates progress to the new book before anything writes to it.
+    public Set<ResourceLocation> reloadChanged(MinecraftServer server) {
+        Set<ResourceLocation> chapters = reloadChanged();
+        ProgressStore.get(server).migrate(index);
+        return chapters;
     }
 
     // Decodes files over previous; a file the lookup can't find is removed. Books and chapters decode first, because a
