@@ -87,14 +87,14 @@ public final class RewardClaims implements QuestEvents.Listener {
 
     // Each reward is recorded before it's given, so a second claim, even in the same tick, finds it claimed. A dead
     // player loses their inventory and experience on respawn, so their rewards wait until claimAuto runs at respawn,
-    // or the player claims again.
+    // or the player claims again. A command reward can kill the player, so the check runs before each reward.
     private void give(ServerPlayer player, QuestIndex quests, int quest) {
-        if (!player.isAlive()) {
-            return;
-        }
         PlayerClaims claims = store.claims(player.getUUID());
         ResourceLocation id = quests.id(quest);
         for (Entry<?> entry : quests.quest(quest).rewards()) {
+            if (!player.isAlive()) {
+                return;
+            }
             RewardKey key = new RewardKey(id, entry.id());
             if (!claims.claim(key)) {
                 continue;

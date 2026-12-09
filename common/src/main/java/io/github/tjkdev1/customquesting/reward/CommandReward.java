@@ -29,7 +29,7 @@ public record CommandReward(String command) implements Reward {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(CommandReward.class);
     // The level of command blocks and functions: enough for /give, /effect and /tp, not for /op or /stop. Editing
-    // books needs the same level; see docs/EDITORS.md#security.
+    // books needs the same level; see docs/EDITORS.md#permissions.
     private static final int PERMISSION_LEVEL = 2;
 
     // Runs as the server, at the player's position and rotation, with @s the player. Output is dropped unless the
@@ -47,7 +47,7 @@ public record CommandReward(String command) implements Reward {
         server.getCommands().performPrefixedCommand(source, command);
     }
 
-    private record FailureLog(ResourceLocation quest, String command) implements CommandSource {
+    record FailureLog(ResourceLocation quest, String command) implements CommandSource {
         @Override
         public void sendSystemMessage(Component message) {
             LOGGER.warn("A command reward of quest {} failed: /{}: {}", quest, command, message.getString());
