@@ -1,6 +1,7 @@
 package io.github.tjkdev1.customquesting.team;
 
 import io.github.tjkdev1.customquesting.progress.ProgressStore;
+import io.github.tjkdev1.customquesting.progress.QuestStates;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -36,10 +37,12 @@ public final class TeamChanges {
 
     public void joined(UUID player, UUID team) {
         store.join(player, team);
+        QuestStates.teamChanged(store, player);
     }
 
     public void left(UUID player, UUID team) {
         store.leave(player, team);
+        QuestStates.teamChanged(store, player);
     }
 
     // Call after the provider lists from's members in into.
@@ -47,6 +50,7 @@ public final class TeamChanges {
         store.merge(from, into);
         for (UUID member : teams.members(into)) {
             store.join(member, into);
+            QuestStates.teamChanged(store, member);
         }
     }
 

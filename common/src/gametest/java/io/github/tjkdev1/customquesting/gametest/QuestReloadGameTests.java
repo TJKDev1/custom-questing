@@ -18,6 +18,7 @@ import io.github.tjkdev1.customquesting.quest.RewardType;
 import io.github.tjkdev1.customquesting.quest.TaskType;
 import io.github.tjkdev1.customquesting.quest.TypeRegistry;
 import io.github.tjkdev1.customquesting.reward.ItemReward;
+import io.github.tjkdev1.customquesting.task.TaskShape;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -370,6 +371,7 @@ public final class QuestReloadGameTests {
                 .register(new TaskType<>(
                         ResourceLocation.fromNamespaceAndPath(ENCHANTED, "filter"),
                         ItemFilter.CODEC.fieldOf("item"),
+                        new TaskShape.Manual<>(),
                         false,
                         List.of()));
         QuestLoader loader = types.loader(configDirectory);
@@ -471,7 +473,13 @@ public final class QuestReloadGameTests {
         var types = new Types(new TypeRegistry<>(), new TypeRegistry<>());
         Path schema = fixtures().resolveSibling("schema");
         for (Path fragment : jsonFiles(schema.resolve("task"))) {
-            types.tasks().register(new TaskType<>(typeId(fragment), MapCodec.unit(Unit.INSTANCE), false, List.of()));
+            types.tasks()
+                    .register(new TaskType<>(
+                            typeId(fragment),
+                            MapCodec.unit(Unit.INSTANCE),
+                            new TaskShape.Manual<>(),
+                            false,
+                            List.of()));
         }
         for (Path fragment : jsonFiles(schema.resolve("reward"))) {
             types.rewards()

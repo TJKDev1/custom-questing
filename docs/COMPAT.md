@@ -42,8 +42,8 @@ Every task type is one of four shapes. The core implements progress storage, net
 | Shape | Completes when | The task type supplies |
 |---|---|---|
 | `counter` | Matching events reach a count | An event source and a filter codec |
-| `threshold` | A value reaches a target | A [player value](#player-values) |
-| `submission` | The player hands in an amount | A [resource type](#resources-and-stores) and a filter |
+| `threshold` | A value reaches a target | A target now; a [player value](#player-values) with [#109](https://github.com/TJKDev1/custom-questing/issues/109) |
+| `submission` | The player hands in an amount | An amount now; a [resource type](#resources-and-stores) and a filter with [#107](https://github.com/TJKDev1/custom-questing/issues/107) |
 | `manual` | The player clicks it | Nothing |
 
 `counter` tasks accept `"distinct": true`, which counts different matching things instead of events: "eat 20 different foods", "catch 10 different species". The event source supplies the key that identifies "different".

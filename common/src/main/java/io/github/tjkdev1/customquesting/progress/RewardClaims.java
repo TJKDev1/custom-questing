@@ -47,7 +47,7 @@ public final class RewardClaims implements QuestEvents.Listener {
     // visibility, so completion is the only check besides the quest existing.
     public void claim(ServerPlayer player, ResourceLocation id) {
         QuestIndex quests = index.get();
-        store.migrate(quests);
+        QuestStates.of(store, quests);
         int quest = quests.indexOf(id);
         if (quest >= 0
                 && store.team(QuestStates.teamOf(store, player.getUUID())).isComplete(id)) {
@@ -60,7 +60,7 @@ public final class RewardClaims implements QuestEvents.Listener {
     // quest.
     public void claimAuto(ServerPlayer player) {
         QuestIndex quests = index.get();
-        store.migrate(quests);
+        QuestStates.of(store, quests);
         for (ResourceLocation id : List.copyOf(store.team(QuestStates.teamOf(store, player.getUUID())).completed)) {
             int quest = quests.indexOf(id);
             if (quest >= 0 && quests.claim(quest) == Claim.AUTO) {

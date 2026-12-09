@@ -87,6 +87,12 @@ public final class NeoForgePlatform implements Platform {
                 .toString();
     }
 
+    // IPlayerExtension.isFakePlayer, which FakePlayer overrides to return true.
+    @Override
+    public boolean isFakePlayer(ServerPlayer player) {
+        return player.isFakePlayer();
+    }
+
     @Override
     public <T extends CustomPacketPayload> void registerServerBound(
             CustomPacketPayload.Type<T> type,

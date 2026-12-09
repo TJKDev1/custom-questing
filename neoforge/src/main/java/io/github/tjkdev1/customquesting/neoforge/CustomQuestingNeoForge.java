@@ -10,7 +10,6 @@ import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.pack.QuestPackSource;
 import io.github.tjkdev1.customquesting.pack.QuestReloadCommand;
 import io.github.tjkdev1.customquesting.progress.CompletionNotices;
-import io.github.tjkdev1.customquesting.progress.ProgressStore;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.progress.RewardClaims;
 import io.github.tjkdev1.customquesting.team.TeamChanges;
@@ -65,18 +64,19 @@ public final class CustomQuestingNeoForge {
                 ServerStartedEvent.class, event -> PackWatcher.serverStarted(event.getServer(), QUEST_LOADER));
         NeoForge.EVENT_BUS.addListener(ServerStoppingEvent.class, event -> PackWatcher.serverStopping());
         NeoForge.EVENT_BUS.addListener(
-                ServerStartedEvent.class,
-                event -> ProgressStore.get(event.getServer()).migrate(QUEST_LOADER.index()));
+                ServerStartedEvent.class, event -> QuestStates.of(event.getServer(), QUEST_LOADER.index()));
         // PlayerList.reloadResources fires it with no player at the end of /reload, on the server thread.
+        // QuestStates.of
+        // migrates progress to the reloaded book and restarts the online players' tasks from it.
         NeoForge.EVENT_BUS.addListener(OnDatapackSyncEvent.class, event -> {
             if (event.getPlayer() == null) {
-                ProgressStore.get(event.getPlayerList().getServer()).migrate(QUEST_LOADER.index());
+                QuestStates.of(event.getPlayerList().getServer(), QUEST_LOADER.index());
             }
         });
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedInEvent.class, event -> {
             if (event.getEntity() instanceof ServerPlayer player) {
                 UUID team = TeamChanges.of(player.server).loggedIn(player.getUUID());
-                QuestStates.of(player.server, QUEST_LOADER.index()).loggedIn(team);
+                QuestStates.of(player.server, QUEST_LOADER.index()).loggedIn(team, player.getUUID());
                 new RewardClaims(player.server, QUEST_LOADER::index).claimAuto(player);
             }
         });

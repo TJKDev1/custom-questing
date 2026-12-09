@@ -16,6 +16,7 @@ import io.github.tjkdev1.customquesting.quest.QuestIndex;
 import io.github.tjkdev1.customquesting.quest.TaskType;
 import io.github.tjkdev1.customquesting.quest.TestBook;
 import io.github.tjkdev1.customquesting.quest.TypeRegistry;
+import io.github.tjkdev1.customquesting.task.TaskShape;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import java.util.ArrayList;
 import java.util.List;
@@ -34,7 +35,9 @@ class QuestStatesTest {
 
     static {
         TypeRegistry<TaskType<?>> tasks = new TypeRegistry<>();
-        tasks.register(new TaskType<>(id("task"), MapCodec.unit(Unit.INSTANCE), false, List.of()));
+        // Every test task is done at a count of 2.
+        tasks.register(new TaskType<>(
+                id("task"), MapCodec.unit(Unit.INSTANCE), new TaskShape.Threshold<>(unit -> 2), false, List.of()));
         QUEST = Quest.codec(tasks, new TypeRegistry<>(), false);
     }
 
@@ -73,9 +76,11 @@ class QuestStatesTest {
         });
     }
 
-    // Every test task is done at a count of 2.
-    private static long target(Entry<?> task) {
-        return 2;
+    private static Entry<?> task(QuestIndex index, int quest, String id) {
+        return index.quest(quest).tasks().stream()
+                .filter(task -> task.id().equals(id))
+                .findFirst()
+                .orElseThrow();
     }
 
     private static int quest(QuestIndex index, String path) {
@@ -243,7 +248,7 @@ class QuestStatesTest {
         QuestStates states = new QuestStates(index, store, events);
         int a = quest(index, "start/a");
 
-        states.add(TEAM, a, "one", 1, QuestStatesTest::target);
+        states.add(TEAM, a, task(index, a, "one"), 1);
         states.reset(TEAM, a);
 
         assertEquals(0, store.team(TEAM).count(id("start/a"), "one"));
@@ -261,11 +266,11 @@ class QuestStatesTest {
         QuestStates states = new QuestStates(index, store, events);
         int a = quest(index, "start/a");
 
-        states.add(TEAM, a, "one", 2, QuestStatesTest::target);
+        states.add(TEAM, a, task(index, a, "one"), 2);
         assertFalse(states.isComplete(TEAM, a));
-        states.add(TEAM, a, "two", 1, QuestStatesTest::target);
+        states.add(TEAM, a, task(index, a, "two"), 1);
         assertFalse(states.isComplete(TEAM, a));
-        states.add(TEAM, a, "two", 1, QuestStatesTest::target);
+        states.add(TEAM, a, task(index, a, "two"), 1);
 
         assertTrue(states.isComplete(TEAM, a));
         assertEquals(
@@ -276,7 +281,7 @@ class QuestStatesTest {
                         "task start/a two 2",
                         "completed start/a"),
                 published);
-        assertThrows(IllegalStateException.class, () -> states.add(TEAM, a, "one", 1, QuestStatesTest::target));
+        assertThrows(IllegalStateException.class, () -> states.add(TEAM, a, task(index, a, "one"), 1));
     }
 
     @Test
@@ -289,10 +294,10 @@ class QuestStatesTest {
         QuestStates states = new QuestStates(index, store, events);
         int a = quest(index, "start/a");
 
-        states.add(TEAM, a, "one", 1, QuestStatesTest::target);
-        states.add(TEAM, a, "two", 1, QuestStatesTest::target);
+        states.add(TEAM, a, task(index, a, "one"), 1);
+        states.add(TEAM, a, task(index, a, "two"), 1);
         assertFalse(states.isComplete(TEAM, a));
-        states.add(TEAM, a, "two", 1, QuestStatesTest::target);
+        states.add(TEAM, a, task(index, a, "two"), 1);
 
         assertTrue(states.isComplete(TEAM, a));
     }
@@ -311,11 +316,12 @@ class QuestStatesTest {
         QuestStates states = new QuestStates(index, store, events);
         store.join(PLAYER, TEAM);
         store.join(OTHER_PLAYER, TEAM);
-        states.loggedIn(TEAM);
+        states.loggedIn(TEAM, PLAYER);
+        states.loggedIn(TEAM, OTHER_PLAYER);
 
-        QuestStates.loggedOut(store, PLAYER, List.of(PLAYER, OTHER_PLAYER));
+        QuestStates.loggedOut(store, PLAYER);
         assertNotNull(store.team(TEAM).frontier);
-        QuestStates.loggedOut(store, OTHER_PLAYER, List.of(OTHER_PLAYER));
+        QuestStates.loggedOut(store, OTHER_PLAYER);
         assertNull(store.team(TEAM).frontier);
     }
 
@@ -323,7 +329,7 @@ class QuestStatesTest {
     void frontierFromAnOlderIndexIsRebuilt() {
         book.quest("start/a", "");
         QuestIndex before = book.build();
-        new QuestStates(before, store, events).loggedIn(TEAM);
+        new QuestStates(before, store, events).loggedIn(TEAM, PLAYER);
         book.quest("start/b", "");
         QuestIndex after = book.build();
         QuestStates states = new QuestStates(after, store, events);
@@ -338,7 +344,7 @@ class QuestStatesTest {
         book.quest("start/a", "");
         QuestStates states = new QuestStates(book.build(), store, events);
         UUID otherTeam = UUID.fromString("00000000-0000-0000-0000-000000000004");
-        states.loggedIn(TEAM);
+        states.loggedIn(TEAM, PLAYER);
 
         store.team(otherTeam);
         store.merge(otherTeam, TEAM);
@@ -375,7 +381,7 @@ class QuestStatesTest {
             }
         }
         QuestStates states = new QuestStates(index, store, events);
-        states.loggedIn(TEAM);
+        states.loggedIn(TEAM, PLAYER);
         long built = states.visits();
 
         states.complete(TEAM, quest(index, "c100/q10"));

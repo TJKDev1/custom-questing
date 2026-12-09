@@ -14,6 +14,7 @@ import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.MapLike;
 import com.mojang.serialization.RecordBuilder;
+import io.github.tjkdev1.customquesting.task.TaskShape;
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -59,7 +60,7 @@ class FixtureDecodeTest {
 
     static {
         for (Path fragment : FixturePackTest.jsonFiles(FixturePackTest.classpathFolder("task"))) {
-            TASK_TYPES.register(new TaskType<>(typeId(fragment), FIELDS, false, List.of()));
+            TASK_TYPES.register(new TaskType<>(typeId(fragment), FIELDS, new TaskShape.Manual<>(), false, List.of()));
         }
         for (Path fragment : FixturePackTest.jsonFiles(FixturePackTest.classpathFolder("reward"))) {
             REWARD_TYPES.register(new RewardType<>(typeId(fragment), FIELDS, false, List.of()));
