@@ -107,7 +107,7 @@ class FtbQuestsImporterTest {
         assertEquals(ResourceLocation.withDefaultNamespace("oak_log"), quest.icon());
         assertEquals(new Quest.Position(0, 0), quest.position());
         assertEquals("rounded_square", quest.shape());
-        assertEquals(1.5F, quest.size());
+        assertEquals(1.5, quest.size());
         assertEquals(new QuestText.Literal("""
                         Every journey starts with **wood**.
 
@@ -115,7 +115,8 @@ class FtbQuestsImporterTest {
 
                         <image:ftbquests:textures/logo.png width=50>"""), quest.description());
         assertEquals(
-                new Quest.Position(2, -0.5F), quest("getting_started/stone_age").position());
+                new Quest.Position(2.1, -0.5),
+                quest("getting_started/stone_age").position());
     }
 
     @Test
@@ -160,6 +161,11 @@ class FtbQuestsImporterTest {
         Path written = packWithBook.resolve("data/ftbquests/customquesting");
         Chapter mining = read(written.resolve("chapter/mining.json"), Chapter.CODEC);
         assertFalse(Files.exists(written.resolve("book")));
+        assertEquals(
+                0,
+                read(written.resolve("chapter/getting_started.json"), Chapter.CODEC)
+                        .order());
+        assertEquals(1, mining.order());
         assertNull(mining.book());
         assertNull(mining.group());
         assertTrue(imported.report()

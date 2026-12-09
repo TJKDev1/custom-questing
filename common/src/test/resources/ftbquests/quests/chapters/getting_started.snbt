@@ -8,7 +8,7 @@
 		id: "minecraft:oak_log"
 	}
 	id: "1000000000000001"
-	order_index: 0
+	order_index: 1
 	quest_links: [ ]
 	quests: [
 		{
@@ -33,7 +33,7 @@
 			dependencies: ["2000000000000001"]
 			hide_until_deps_complete: true
 			id: "2000000000000002"
-			x: 2.0d
+			x: 2.1d
 			y: -0.5d
 		}
 		{

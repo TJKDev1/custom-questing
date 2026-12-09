@@ -159,7 +159,6 @@ final class FtbQuestsImporter {
             report.add("chapter_groups.snbt: " + groups.size()
                     + " chapter groups not converted: the pack already has a book, and a pack has only one");
             groups.clear();
-            groupIndexes.clear();
         }
         ResourceLocation book = groups.isEmpty() ? null : ResourceLocation.fromNamespaceAndPath(NAMESPACE, "quests");
 
@@ -272,7 +271,9 @@ final class FtbQuestsImporter {
                         title(title, path),
                         icon(nbt, problems),
                         description.isEmpty() ? null : new QuestText.Literal(description),
-                        chapter.group() < 0 ? null : groups.get(chapter.group()).id(),
+                        book == null || chapter.group() < 0
+                                ? null
+                                : groups.get(chapter.group()).id(),
                         List.of()));
         report(chapter.file(), problems);
     }
@@ -292,7 +293,6 @@ final class FtbQuestsImporter {
             problems.add("no title, so it's titled with its FTB Quests id");
         }
         String subtitle = plain(text(nbt, "subtitle", "quest", id, "quest_subtitle"), problems, "subtitle");
-        List<String> description = lines(nbt, "description", "quest", id, "quest_desc");
         Dependencies dependencies = dependencies(nbt, questIds, chapterIds, problems);
         boolean hasDependencies = !dependencies.equals(new Dependencies.All(List.of()));
         reportUnknownFields(nbt, QUEST_FIELDS, problems);
@@ -305,6 +305,10 @@ final class FtbQuestsImporter {
         if (rewards > 0) {
             problems.add(rewards + " rewards not converted");
         }
+        String description = FtbText.markup(
+                lines(nbt, "description", "quest", id, "quest_desc"),
+                registries,
+                problem -> problems.add("description: " + problem));
         double size = nbt.getDouble("size") > 0
                 ? nbt.getDouble("size")
                 : chapterNbt.contains("default_quest_size", Tag.TAG_DOUBLE)
@@ -318,15 +322,12 @@ final class FtbQuestsImporter {
                         title(title, code(id)),
                         subtitle.isEmpty() ? null : new QuestText.Literal(subtitle),
                         icon(nbt, problems),
-                        new Quest.Position((float) nbt.getDouble("x"), (float) nbt.getDouble("y")),
+                        new Quest.Position(nbt.getDouble("x"), nbt.getDouble("y")),
                         shape(nbt, chapterNbt, problems),
-                        size > 0 ? (float) size : 1,
+                        size > 0 ? size : 1,
                         dependencies,
                         visibility(nbt, chapterNbt, hasDependencies, problems),
-                        description.isEmpty()
-                                ? null
-                                : new QuestText.Literal(FtbText.markup(
-                                        description, registries, problem -> problems.add("description: " + problem))),
+                        description.isEmpty() ? null : new QuestText.Literal(description),
                         Quest.TasksRequired.ALL,
                         List.of(),
                         List.of(),
