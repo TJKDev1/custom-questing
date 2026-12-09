@@ -33,7 +33,7 @@ import taskTrade from "../../../format/schema/task/trade.json" with { type: "jso
 import taskUse from "../../../format/schema/task/use.json" with { type: "json" };
 import taskXp from "../../../format/schema/task/xp.json" with { type: "json" };
 
-const schemas: Record<string, unknown> = {
+export const schemas: Record<string, object> = {
 	"book.json": book,
 	"chapter.json": chapter,
 	"defs.json": defs,
