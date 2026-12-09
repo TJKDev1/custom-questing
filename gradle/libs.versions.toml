@@ -3,7 +3,7 @@ minecraft = "1.21.1"
 neoform = "1.21.1-20240808.144430"
 neoforge = "21.1.268"
 fabric-loader = "0.20.1"
-fabric-api = "0.116.19+1.21.1"
+fabric-api = "0.116.9+"
 # Compile-only: used when a permissions mod provides it. The last release built for Minecraft before 1.21.2;
 # 0.3.2 and 0.3.3 call 1.21.2 methods in their Entity overloads.
 fabric-permissions-api = "0.3.1"
@@ -11,7 +11,7 @@ fabric-permissions-api = "0.3.1"
 # The versions are those FTB Teams 2101.1.12 requires.
 ftb-teams = "2101.1.12"
 ftb-library = "2101.1.37"
-architectury = "13.0.8"
+architectury = "13.0.12"
 # Only scripts/check_production_server.py uses it, to install a production Fabric server.
 fabric-installer = "1.1.2"
 moddev = "2.0.149"
