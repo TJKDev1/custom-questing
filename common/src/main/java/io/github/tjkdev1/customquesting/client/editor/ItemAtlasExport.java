@@ -3,8 +3,6 @@ package io.github.tjkdev1.customquesting.client.editor;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.logging.LogUtils;
 import io.github.tjkdev1.customquesting.client.render.ItemIconSheet;
-import it.unimi.dsi.fastutil.ints.IntArrayList;
-import it.unimi.dsi.fastutil.ints.IntList;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -32,7 +30,7 @@ public final class ItemAtlasExport {
     // 64 by 64 icons make a 2048 by 2048 image: 16 MB while it's in memory, and within every GPU's texture size limit.
     static final int COLUMNS = 64;
     static final int ROWS = 64;
-    private static final int ICONS_PER_IMAGE = COLUMNS * ROWS;
+    static final int ICONS_PER_IMAGE = COLUMNS * ROWS;
     // Half a frame at 60 frames per second.
     private static final long BUDGET_NANOS = 8_000_000;
     private static final int PLACEHOLDER_MAGENTA = 0xFFFF00FF;
@@ -49,9 +47,8 @@ public final class ItemAtlasExport {
     private final Consumer<Component> error;
     private final long start = System.nanoTime();
     private final List<CompletableFuture<Void>> writes = new ArrayList<>();
-    private final IntList failedCells = new IntArrayList();
-    private int failed;
-    private int next;
+    private final List<Failure> failures = new ArrayList<>();
+    private final ItemAtlasProgress progress;
     private @Nullable ItemIconSheet sheet;
 
     private ItemAtlasExport(Minecraft minecraft, Path folder, Consumer<Component> feedback, Consumer<Component> error) {
@@ -68,6 +65,7 @@ public final class ItemAtlasExport {
                 stacks.add(stack);
             }
         }
+        progress = new ItemAtlasProgress(stacks.size());
     }
 
     public static boolean isRunning() {
@@ -84,84 +82,97 @@ public final class ItemAtlasExport {
         return export.stacks.size();
     }
 
+    // Not @HotPath: with no export running it reads one field. It does more only while an export the player started
+    // is rendering, and that work is the export's, limited to BUDGET_NANOS per tick.
     public static void tick() {
-        if (running != null) {
-            running.step();
+        ItemAtlasExport export = running;
+        if (export == null || export.progress.isDone()) {
+            return;
+        }
+        try {
+            export.step();
+        } catch (RuntimeException e) {
+            running = null;
+            if (export.sheet != null) {
+                export.sheet.close();
+            }
+            throw e;
         }
     }
 
     private void step() {
-        int imageStart = next - next % ICONS_PER_IMAGE;
-        List<ItemStack> page = stacks.subList(imageStart, Math.min(imageStart + ICONS_PER_IMAGE, stacks.size()));
+        int imageStart = progress.imageStart();
+        List<ItemStack> page = stacks.subList(imageStart, imageStart + progress.imageSize());
         if (sheet == null) {
             sheet = new ItemIconSheet(minecraft, COLUMNS, Math.ceilDiv(page.size(), COLUMNS), ICON_SIZE);
         }
-        next += sheet.draw(page, next - imageStart, System.nanoTime() + BUDGET_NANOS, (e, cell) -> {
-            LOGGER.warn(
-                    "Item {} threw while rendering its icon; the atlas has a placeholder",
-                    ids.get(imageStart + cell),
-                    e);
-            failedCells.add(cell);
-            failed++;
+        int drawn = sheet.draw(page, progress.nextCell(), System.nanoTime() + BUDGET_NANOS, (e, cell) -> {
+            failures.add(new Failure(ids.get(imageStart + cell), e));
+            progress.fail(cell);
         });
-        if (next == imageStart + page.size()) {
+        if (progress.advance(drawn)) {
             NativeImage image = sheet.download();
             sheet.close();
             sheet = null;
-            int[] placeholders = failedCells.toIntArray();
-            failedCells.clear();
+            int[] placeholders = progress.takePlaceholders();
             Path file = folder.resolve(imageName(imageStart / ICONS_PER_IMAGE));
             writes.add(CompletableFuture.runAsync(() -> writeImage(image, placeholders, file), Util.ioPool()));
         }
-        if (next == stacks.size()) {
-            running = null;
+        if (progress.isDone()) {
             finish();
         }
     }
 
+    // Logs and files are written on the IO pool, off the tick. The export stays running until they're written, so a
+    // second export can't write the same files meanwhile.
     private void finish() {
         ItemAtlas atlas = atlas(ids);
-        int icons = ids.size();
-        int failures = failed;
-        var unused = CompletableFuture.allOf(writes.toArray(new CompletableFuture<?>[0]))
+        List<Failure> failed = List.copyOf(failures);
+        CompletableFuture<Void> unused = CompletableFuture.allOf(writes.toArray(new CompletableFuture<?>[0]))
                 .thenRunAsync(
                         () -> {
-                            try {
-                                Files.writeString(
-                                        folder.resolve("item-atlas.json"),
-                                        EditorExportCommand.json(ItemAtlas.CODEC, atlas));
-                            } catch (IOException e) {
-                                throw new UncheckedIOException(e);
-                            }
+                            failed.forEach(failure -> LOGGER.warn(
+                                    "Item {} threw while rendering its icon; the atlas has a placeholder",
+                                    failure.id(),
+                                    failure.exception()));
+                            writeIndex(folder, atlas);
                         },
                         Util.ioPool())
                 .whenCompleteAsync(
                         (ignored, thrown) -> {
+                            running = null;
                             if (thrown != null) {
-                                error.accept(Component.translatable(
-                                        "customquesting.command.editor.write_failed",
-                                        folder.toString(),
-                                        thrown.getCause() != null
-                                                ? thrown.getCause().toString()
-                                                : thrown.toString()));
-                                return;
+                                error.accept(writeFailedMessage(folder, thrown));
+                            } else {
+                                feedback.accept(writtenMessage(atlas, failed.size(), System.nanoTime() - start));
                             }
-                            String seconds = String.format(Locale.ROOT, "%.1f", (System.nanoTime() - start) / 1e9);
-                            feedback.accept(
-                                    failures == 0
-                                            ? Component.translatable(
-                                                    "customquesting.command.editor.exported_icons",
-                                                    icons,
-                                                    atlas.images().size(),
-                                                    seconds)
-                                            : Component.translatable(
-                                                    "customquesting.command.editor.exported_icons_failed",
-                                                    icons,
-                                                    atlas.images().size(),
-                                                    seconds,
-                                                    failures));
                         },
                         minecraft);
+    }
+
+    static void writeIndex(Path folder, ItemAtlas atlas) {
+        try {
+            Files.writeString(folder.resolve("item-atlas.json"), EditorExportCommand.json(ItemAtlas.CODEC, atlas));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    static Component writtenMessage(ItemAtlas atlas, int failures, long nanos) {
+        String seconds = String.format(Locale.ROOT, "%.1f", nanos / 1e9);
+        int icons = atlas.items().size();
+        int images = atlas.images().size();
+        return failures == 0
+                ? Component.translatable("customquesting.command.editor.exported_icons", icons, images, seconds)
+                : Component.translatable(
+                        "customquesting.command.editor.exported_icons_failed", icons, images, seconds, failures);
+    }
+
+    // CompletableFuture wraps what a stage threw in a CompletionException.
+    static Component writeFailedMessage(Path folder, Throwable thrown) {
+        Throwable cause = thrown.getCause() != null ? thrown.getCause() : thrown;
+        return Component.translatable(
+                "customquesting.command.editor.write_failed", folder.toString(), cause.toString());
     }
 
     static ItemAtlas atlas(List<ResourceLocation> ids) {
@@ -180,6 +191,8 @@ public final class ItemAtlasExport {
         int cell = index % ICONS_PER_IMAGE;
         return new ItemAtlas.Icon(index / ICONS_PER_IMAGE, cell % COLUMNS * ICON_SIZE, cell / COLUMNS * ICON_SIZE);
     }
+
+    private record Failure(ResourceLocation id, RuntimeException exception) {}
 
     private static String imageName(int image) {
         return "item-atlas-" + image + ".png";

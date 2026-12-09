@@ -2,13 +2,19 @@ package io.github.tjkdev1.customquesting.client.editor;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonParser;
 import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.serialization.JsonOps;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CompletionException;
 import java.util.stream.IntStream;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -71,5 +77,45 @@ class ItemAtlasExportTest {
             assertEquals(MAGENTA, written.getPixelRGBA(63, 31));
             assertEquals(0, written.getPixelRGBA(64, 0));
         }
+    }
+
+    @Test
+    void indexFileDecodesToTheAtlas() throws IOException {
+        var atlas = new ItemAtlas(
+                32,
+                List.of("item-atlas-0.png"),
+                Map.of(ResourceLocation.withDefaultNamespace("stone"), new ItemAtlas.Icon(0, 32, 64)));
+
+        ItemAtlasExport.writeIndex(folder, atlas);
+
+        JsonElement json = JsonParser.parseString(Files.readString(folder.resolve("item-atlas.json")));
+        assertEquals(atlas, ItemAtlas.CODEC.parse(JsonOps.INSTANCE, json).getOrThrow());
+    }
+
+    @Test
+    void writtenMessageGivesIconsImagesAndSeconds() {
+        var atlas = ItemAtlasExport.atlas(
+                List.of(ResourceLocation.withDefaultNamespace("stone"), ResourceLocation.withDefaultNamespace("dirt")));
+
+        assertEquals(
+                Component.translatable("customquesting.command.editor.exported_icons", 2, 1, "1.5"),
+                ItemAtlasExport.writtenMessage(atlas, 0, 1_500_000_000L));
+        assertEquals(
+                Component.translatable("customquesting.command.editor.exported_icons_failed", 2, 1, "0.3", 1),
+                ItemAtlasExport.writtenMessage(atlas, 1, 250_000_000L));
+    }
+
+    @Test
+    void writeFailedMessageNamesTheCauseOfACompletionException() {
+        var cause = new IOException("disk full");
+
+        assertEquals(
+                Component.translatable(
+                        "customquesting.command.editor.write_failed", folder.toString(), cause.toString()),
+                ItemAtlasExport.writeFailedMessage(folder, new CompletionException(cause)));
+        assertEquals(
+                Component.translatable(
+                        "customquesting.command.editor.write_failed", folder.toString(), cause.toString()),
+                ItemAtlasExport.writeFailedMessage(folder, cause));
     }
 }
