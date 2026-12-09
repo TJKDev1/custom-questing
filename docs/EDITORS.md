@@ -32,7 +32,7 @@ One web app, delivered three ways:
 **Open pack** depends on the browser:
 
 - Chrome, Edge and Opera on desktop open the pack folder with `showDirectoryPicker`. The editor asks for read and write access and keeps the folder's handle until the tab closes.
-- Firefox, Safari and mobile browsers don't have the File System Access API ([caniuse](https://caniuse.com/native-filesystem-api)). They import a zip with `pack.mcmeta` at its root, as Minecraft reads a zipped pack, and **Export** downloads the pack as a zip.
+- Firefox, Safari and mobile browsers don't have the File System Access API ([caniuse](https://caniuse.com/native-filesystem-api)). They import a zip with `pack.mcmeta` or `data/` at its root, as Minecraft reads a zipped pack, or inside the zip's one top-level folder, as Explorer and Finder zip a folder. The editor drops the `__MACOSX/` folder that Finder adds. A zip with no pack in either place fails to open with an error. **Export** downloads the pack as a zip, inside the same top-level folder if it had one.
 
 The editor reads `data/<namespace>/customquesting/` and `editor-data/` and skips the rest of the pack. It checks each book, chapter and quest file against the schema and lists a file that fails with its JSON path and reason, as `format/fixtures/invalid/` gives them: `missing_field` or `wrong_type`. The mod reports `wrong_type` as `invalid_value`; see [Bad data](FORMAT.md#bad-data). Any other schema failure, and a file that isn't JSON, is `invalid_value`, as in the mod. The other files open as usual.
 

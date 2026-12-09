@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { strToU8, unzipSync, zipSync } from "fflate";
 import { readPack, unzipPack, zipPack } from "./pack.ts";
 
 const FORMAT = join(import.meta.dirname, "../../../format");
@@ -72,5 +73,24 @@ test("files in editor-data/ are listed", () => {
 });
 
 test("a zipped pack unzips to the same files", () => {
-	assert.deepEqual(unzipPack(zipPack(canonical)), canonical);
+	assert.deepEqual(unzipPack(zipPack({ folder: "", files: canonical })), { folder: "", files: canonical });
+});
+
+test("a pack in the zip's one top-level folder opens and exports in that folder", () => {
+	const nested = { folder: "My Pack/", files: canonical };
+	const zip = zipPack(nested);
+	assert.ok(Object.keys(unzipSync(zip)).every((path) => path.startsWith("My Pack/")));
+	assert.deepEqual(unzipPack(zip), nested);
+});
+
+test("Finder's __MACOSX/ folder is dropped", () => {
+	const zip = unzipSync(zipPack({ folder: "My Pack/", files: canonical }));
+	zip["__MACOSX/My Pack/._pack.mcmeta"] = strToU8("");
+	assert.deepEqual(unzipPack(zipSync(zip)), { folder: "My Pack/", files: canonical });
+});
+
+test("a zip with no pack at its root or in its one top-level folder fails to open", () => {
+	for (const zip of [{ "readme.txt": strToU8("") }, { "a/data/x.json": strToU8(""), "b/pack.mcmeta": strToU8("") }]) {
+		assert.throws(() => unzipPack(zipSync(zip)), /no pack.mcmeta or data\/ folder/);
+	}
 });
