@@ -93,11 +93,7 @@ public final class FabricPlatform implements Platform {
     }
 
     private static void checkProtocol(ProtocolVersion client, ServerConfigurationPacketListenerImpl listener) {
-        if (!ProtocolCheck.takeAnswer(listener)) {
-            listener.disconnect(ProtocolVersion.unaskedRefusal());
-            return;
-        }
-        client.refusal(ProtocolVersion.current())
+        ProtocolCheck.refusal(listener, client)
                 .ifPresentOrElse(listener::disconnect, () -> listener.completeTask(ProtocolCheck.TYPE));
     }
 

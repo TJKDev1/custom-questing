@@ -117,11 +117,7 @@ public final class NeoForgePlatform implements Platform {
             throw new IllegalStateException(
                     "Server-bound payload " + ProtocolVersion.TYPE.id() + " has no server configuration listener");
         }
-        if (!ProtocolCheck.takeAnswer(listener)) {
-            context.disconnect(ProtocolVersion.unaskedRefusal());
-            return;
-        }
-        client.refusal(ProtocolVersion.current())
+        ProtocolCheck.refusal(listener, client)
                 .ifPresentOrElse(context::disconnect, () -> context.finishCurrentTask(ProtocolCheck.TYPE));
     }
 

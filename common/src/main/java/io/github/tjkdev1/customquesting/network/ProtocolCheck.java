@@ -2,16 +2,18 @@ package io.github.tjkdev1.customquesting.network;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import java.util.Collections;
+import java.util.Optional;
 import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.function.Consumer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.configuration.ServerConfigurationPacketListener;
 import net.minecraft.server.network.ConfigurationTask;
 
-// Holds the client in the configuration phase until it answers with its own ProtocolVersion. Each loader finishes the
-// task or disconnects the client when the answer arrives.
+// Holds the client in the configuration phase until it answers with its own ProtocolVersion. When the answer arrives,
+// each loader disconnects the client with the refusal, or finishes the task if there is none.
 public final class ProtocolCheck implements ConfigurationTask {
     public static final Type TYPE = new Type(CustomQuesting.MOD_ID + ":protocol_check");
 
@@ -32,10 +34,13 @@ public final class ProtocolCheck implements ConfigurationTask {
         send.accept(new ClientboundCustomPayloadPacket(ProtocolVersion.current()));
     }
 
-    // True once per started check. An answer the server didn't ask for, or a second one, gets false; finishing the
+    // An answer the server didn't ask for, or a second one, is refused before the protocols are compared; finishing the
     // task then would throw, because it isn't the current one.
-    public static boolean takeAnswer(ServerConfigurationPacketListener listener) {
-        return WAITING.remove(listener);
+    public static Optional<Component> refusal(ServerConfigurationPacketListener listener, ProtocolVersion client) {
+        if (!WAITING.remove(listener)) {
+            return Optional.of(ProtocolVersion.unaskedRefusal());
+        }
+        return client.refusal(ProtocolVersion.current());
     }
 
     @Override
