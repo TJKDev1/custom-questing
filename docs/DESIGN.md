@@ -145,7 +145,7 @@ Reward claims are recorded per player, not per team, so a claim follows the play
 | A fake player acts (deployers, auto-crafters) | Ignored, unless the task sets `"automation": true` |
 | A spectator acts | Ignored |
 
-When a pack updates its book, progress follows: `previous_ids` carries renames and moves, progress for removed quests is kept but unused, and a task whose definition changed keeps its count only if its type and filter are unchanged. Completing a quest drops its task counts, so a team keeps counts only for quests it hasn't completed.
+When a pack updates its book, progress follows: `previous_ids` carries renames and moves, progress for removed quests is kept but unused, and a task whose definition changed keeps its count only if its type and filter are unchanged. A task's target, `count` or the `amount`, `levels` or `value` of fluid, energy, xp and stat tasks, isn't part of its filter. Progress migrates the first time the server uses it with a newly loaded book, because the progress store loads with the overworld, after the first data pack load. Completing a quest drops its task counts, so a team keeps counts only for quests it hasn't completed.
 
 Progress is saved through `SavedData`. A copy of the previous save is kept as `customquesting_progress.dat.bak`, and each save records the format version it was written with.
 
