@@ -32,9 +32,10 @@ import net.minecraft.server.players.ServerOpListEntry;
 import net.minecraft.util.profiling.InactiveProfiler;
 
 // Each loader registers these through a @GameTestGenerator method and passes its empty structure and config folder.
-// Each test has its own loader and editor, and its own namespace in the pack folder, so they can share a batch.
+// Each test has its own loader and editor, and its own namespace in the pack folder, so they run in the shared batch.
+// A batch of their own would change the order of the batches, and QuestReloadGameTests depends on it.
 public final class PackEditGameTests {
-    private static final String BATCH = "customquesting_packedit";
+    private static final String BATCH = "customquesting";
     private static final String CHAPTER = "{\"format\":1,\"title\":\"Edits\"}";
 
     private PackEditGameTests() {}

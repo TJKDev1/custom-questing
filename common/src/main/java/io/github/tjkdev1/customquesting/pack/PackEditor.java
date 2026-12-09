@@ -170,7 +170,7 @@ public final class PackEditor {
     }
 
     // Every edit from a player with permission counts, rejected or not.
-    private boolean isRateLimited(UUID player) {
+    boolean isRateLimited(UUID player) {
         long now = Util.getNanos();
         Window window = windows.get(player);
         if (window == null || now - window.start() >= WINDOW_NANOS) {
