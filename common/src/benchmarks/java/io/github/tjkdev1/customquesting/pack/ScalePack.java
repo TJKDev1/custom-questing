@@ -24,7 +24,7 @@ final class ScalePack {
     private ScalePack() {}
 
     // Copies the fixture into config/customquesting/pack/ under the working directory, replacing an earlier copy. The
-    // copies keep the fixture's modification times, so the loader doesn't take them for files written just now.
+    // copies keep the fixture's modification times, so the loader doesn't take them for recently written files.
     static Path copyFixture() {
         Path fixture = Path.of(System.getProperty("customquesting.scaleFixture"));
         Path config = Path.of("config").toAbsolutePath();
