@@ -358,6 +358,22 @@ class QuestLoaderTest {
     }
 
     @Test
+    void reloadReadsAFileTheLoadCouldntRead() throws IOException {
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        write(folder, "examplepack/customquesting/quest/start/iron.json", "{\"title\":\"1\"}");
+        failure = Failure.OPEN;
+        load(loader);
+        assertEquals(Map.of(), titles());
+        assertEquals(
+                new DecodeError("", DecodeError.Reason.INVALID_VALUE, "locked"),
+                loader.errors().get(file("quest/start/iron")));
+
+        failure = Failure.NONE;
+        assertEquals(Set.of(id("examplepack", "start")), loader.reloadChanged());
+        assertEquals(Map.of(id("examplepack", "start/iron"), "1"), titles());
+    }
+
+    @Test
     void reloadDoesNotReadAFileWithBrokenJsonAgain() throws IOException {
         write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
         Path broken = write(folder, "examplepack/customquesting/quest/start/broken.json", "{\"title\":\"1\"}");
@@ -443,9 +459,15 @@ class QuestLoaderTest {
         @Override
         public @Nullable IoSupplier<InputStream> getResource(PackType type, ResourceLocation id) {
             IoSupplier<InputStream> resource = super.getResource(type, id);
-            if (resource == null) {
-                return null;
-            }
+            return resource == null ? null : failing(resource);
+        }
+
+        @Override
+        public void listResources(PackType type, String namespace, String path, ResourceOutput output) {
+            super.listResources(type, namespace, path, (id, resource) -> output.accept(id, failing(resource)));
+        }
+
+        private IoSupplier<InputStream> failing(IoSupplier<InputStream> resource) {
             return switch (failure) {
                 case NONE -> resource;
                 case OPEN ->
