@@ -1,5 +1,6 @@
 package io.github.tjkdev1.customquesting.fabric;
 
+import io.github.tjkdev1.customquesting.gametest.PackEditGameTests;
 import io.github.tjkdev1.customquesting.gametest.QuestPackGameTests;
 import io.github.tjkdev1.customquesting.gametest.QuestReloadGameTests;
 import java.util.List;
@@ -20,5 +21,11 @@ public final class QuestPackGameTest {
                 FabricGameTest.EMPTY_STRUCTURE,
                 CustomQuestingFabric.QUEST_LOADER,
                 FabricLoader.getInstance().getConfigDir());
+    }
+
+    @GameTestGenerator
+    public static List<TestFunction> packEdit() {
+        return PackEditGameTests.create(
+                FabricGameTest.EMPTY_STRUCTURE, FabricLoader.getInstance().getConfigDir());
     }
 }

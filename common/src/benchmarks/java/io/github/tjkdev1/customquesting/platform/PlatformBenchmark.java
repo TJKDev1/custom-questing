@@ -54,5 +54,11 @@ public class PlatformBenchmark {
                 BiConsumer<T, ServerPlayer> handler) {
             throw new IllegalStateException("Benchmarks don't register payloads");
         }
+
+        @Override
+        public <T extends CustomPacketPayload> void registerClientBound(
+                CustomPacketPayload.Type<T> type, StreamCodec<? super RegistryFriendlyByteBuf, T> codec) {
+            throw new IllegalStateException("Benchmarks don't register payloads");
+        }
     }
 }

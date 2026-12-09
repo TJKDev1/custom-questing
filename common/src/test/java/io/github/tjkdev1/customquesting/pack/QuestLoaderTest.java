@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.pack;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
+import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Unit;
 import com.mojang.serialization.MapCodec;
 import io.github.tjkdev1.customquesting.quest.DecodeError;
@@ -412,6 +413,60 @@ class QuestLoaderTest {
     @Test
     void reloadWithoutAFolderReadsNothing() {
         assertEquals(Set.of(), loader.reloadChanged());
+    }
+
+    @Test
+    void folderFileIsTheBookChapterOrQuestFileInThePackFolder() {
+        assertEquals(
+                Optional.of(folder.resolve("data/examplepack/customquesting/quest/start/iron.json")),
+                loader.folderFile(file("quest/start/iron")));
+        assertEquals(
+                Optional.of(folder.resolve("data/examplepack/customquesting/book/main.json")),
+                loader.folderFile(file("book/main")));
+    }
+
+    @Test
+    void folderFileRefusesOtherFilesAndPathsLeavingTheFolder() {
+        assertEquals(Optional.empty(), loader.folderFile(id("examplepack", "recipe/iron.json")));
+        assertEquals(Optional.empty(), loader.folderFile(id("examplepack", "customquesting/quest/start/iron.txt")));
+        assertEquals(
+                Optional.empty(), loader.folderFile(id("examplepack", "customquesting/quest/../../../../evil.json")));
+        assertEquals(Optional.empty(), loader.folderFile(id("..", "customquesting/quest/evil.json")));
+        assertEquals(Optional.empty(), loader.folderFile(id("examplepack", "customquesting/quest/start/con.json")));
+    }
+
+    @Test
+    void canonicalLaysOutAFileThatDecodes() {
+        assertEquals(
+                Either.left("{\n  \"format\": 1,\n  \"title\": \"Chapter\"\n}\n"),
+                loader.canonical(file("chapter/start"), "{\"title\":\"Chapter\",\"format\":1}"));
+        assertEquals(
+                Either.left("{\n  \"title\": \"Iron\"\n}\n"),
+                loader.canonical(file("quest/start/iron"), "{ \"title\" : \"Iron\" }"));
+    }
+
+    @Test
+    void canonicalGivesTheDecodeErrorOfAFileThatDoesNot() {
+        assertEquals(
+                Optional.of(DecodeError.Reason.MISSING_FIELD),
+                loader.canonical(file("quest/start/iron"), "{}").right().map(DecodeError::reason));
+        assertEquals(
+                Optional.of(DecodeError.Reason.INVALID_VALUE),
+                loader.canonical(file("book/main"), "not json").right().map(DecodeError::reason));
+    }
+
+    @Test
+    void canonicalDecodesAQuestWithItsBooksExperimentalFlag() throws IOException {
+        write(folder, "examplepack/customquesting/book/main.json", "{\"format\":1,\"experimental\":true}");
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        String quest = "{\"title\":\"New\",\"tasks\":[{\"id\":\"a\",\"type\":\"customquesting:experimental\"}]}";
+        assertEquals(
+                Optional.of(DecodeError.Reason.EXPERIMENTAL_TYPE),
+                loader.canonical(file("quest/start/new"), quest).right().map(DecodeError::reason));
+        load(loader);
+        assertEquals(
+                Optional.empty(),
+                loader.canonical(file("quest/start/new"), quest).right());
     }
 
     private void assertMatchesAFreshLoad() {

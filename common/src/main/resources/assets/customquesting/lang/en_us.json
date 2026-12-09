@@ -36,5 +36,13 @@
   "customquesting.error.unknown_chapter": "Skipped %1$s: no chapter file defines its chapter %3$s. Add the chapter file or move the quest into a chapter's folder.",
   "customquesting.error.unknown_dependency": "%1$s depends on %3$s at %2$s, and no quest has that id. Add the quest or remove the dependency.",
   "customquesting.error.skipped_dependency": "%1$s depends on %3$s at %2$s, which was skipped. Fix %3$s to unlock it.",
-  "customquesting.error.dependency_cycle": "%1$s can never unlock: its dependencies form a cycle through %3$s. Remove one dependency in the cycle."
+  "customquesting.error.dependency_cycle": "%1$s can never unlock: its dependencies form a cycle through %3$s. Remove one dependency in the cycle.",
+  "customquesting.editor.saved": "Saved %s.",
+  "customquesting.error.edit_no_permission": "Didn't save %s: editing the quest book needs the customquesting.edit permission. Ask a server admin for it.",
+  "customquesting.error.edit_rate_limited": "Didn't save %s: you saved 20 times within 10 seconds of your first save. Wait 10 seconds and save again.",
+  "customquesting.error.edit_too_large": "Didn't save %s: in-game edits write files of up to 65,536 bytes in canonical form. Shorten it, or edit it outside the game.",
+  "customquesting.error.edit_not_a_quest_file": "Didn't save %s: in-game edits change only book, chapter and quest files in config/customquesting/pack.",
+  "customquesting.error.edit_stale": "Didn't save %s: it changed on the server since you opened it. Merge your changes into the current version and save again.",
+  "customquesting.error.edit_invalid": "Didn't save %1$s, because loading it would fail: %2$s",
+  "customquesting.error.edit_write_failed": "Didn't save %s: the server couldn't write it. The server log has the details."
 }
