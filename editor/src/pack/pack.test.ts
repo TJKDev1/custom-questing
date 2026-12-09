@@ -1,0 +1,76 @@
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+import { readPack, unzipPack, zipPack } from "./pack.ts";
+
+const FORMAT = join(import.meta.dirname, "../../../format");
+
+function readTree(folder: string): Map<string, Uint8Array> {
+	const files = new Map<string, Uint8Array>();
+	for (const path of readdirSync(folder, { recursive: true, encoding: "utf8" })) {
+		if (statSync(join(folder, path)).isFile()) {
+			files.set(path.replaceAll("\\", "/"), new Uint8Array(readFileSync(join(folder, path))));
+		}
+	}
+	return files;
+}
+
+const canonical = readTree(join(FORMAT, "fixtures/canonical"));
+
+test("the canonical pack opens with every book, chapter and quest", () => {
+	assert.deepEqual(readPack(canonical), {
+		ids: {
+			book: ["examplepack:main"],
+			chapter: ["examplepack:farming", "examplepack:getting_started", "examplepack:the_nether"],
+			quest: [
+				"examplepack:farming/animals",
+				"examplepack:farming/food",
+				"examplepack:getting_started/explore",
+				"examplepack:getting_started/mining",
+				"examplepack:getting_started/tools",
+				"examplepack:getting_started/wood",
+				"examplepack:the_nether/brewing",
+				"examplepack:the_nether/portal",
+			],
+		},
+		errors: [],
+		editorData: [],
+	});
+});
+
+for (const kind of ["book", "chapter", "quest"]) {
+	for (const name of readdirSync(join(FORMAT, "fixtures/invalid", kind))) {
+		if (!name.endsWith(".expected.json")) {
+			continue;
+		}
+		const expected = JSON.parse(readFileSync(join(FORMAT, "fixtures/invalid", kind, name), "utf8"));
+		// The loader alone catches the other reasons; see docs/FORMAT.md#bad-data.
+		if (expected.reason !== "missing_field" && expected.reason !== "wrong_type") {
+			continue;
+		}
+		const broken = name.replace(".expected.json", ".json");
+		const file = `data/examplepack/customquesting/${kind}/${kind === "quest" ? "farming/" : ""}${broken}`;
+		test(`${kind}/${broken} is listed with ${expected.reason} at ${expected.path}`, () => {
+			const files = new Map(canonical).set(file, readFileSync(join(FORMAT, "fixtures/invalid", kind, broken)));
+			const pack = readPack(files);
+			assert.deepEqual(pack.errors, [{ file, ...expected }]);
+			assert.deepEqual(pack.ids, readPack(canonical).ids);
+		});
+	}
+}
+
+test("a file that isn't JSON is listed with invalid_value at the root", () => {
+	const file = "data/examplepack/customquesting/quest/farming/broken.json";
+	const pack = readPack(new Map(canonical).set(file, Buffer.from('{ "title": ')));
+	assert.deepEqual(pack.errors, [{ file, path: "", reason: "invalid_value" }]);
+});
+
+test("files in editor-data/ are listed", () => {
+	const pack = readPack(new Map(canonical).set("editor-data/items.json", Buffer.from("{}")));
+	assert.deepEqual(pack.editorData, ["editor-data/items.json"]);
+});
+
+test("a zipped pack unzips to the same files", () => {
+	assert.deepEqual(unzipPack(zipPack(canonical)), canonical);
+});
