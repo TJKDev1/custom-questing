@@ -59,12 +59,12 @@ class ImportCommandTest {
 
         assertTrue(reply.imported());
         assertEquals("customquesting.command.import.success", contents(reply).getKey());
-        assertArrayEquals(new Object[] {2, 5, 13}, contents(reply).getArgs());
+        assertArrayEquals(new Object[] {2, 5, 16}, contents(reply).getArgs());
         assertTrue(
                 Files.exists(config.resolve("customquesting/pack/data/ftbquests/customquesting/chapter/mining.json")));
         List<String> report = Files.readAllLines(config.resolve("customquesting/import/ftbquests.txt"));
-        assertEquals(13, report.size());
-        assertEquals("lang/de_de.snbt: not converted; only en_us was", report.getFirst());
+        assertEquals(16, report.size());
+        assertEquals("data.snbt: field default_consume_items not converted", report.getFirst());
     }
 
     @Test

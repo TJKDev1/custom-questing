@@ -23,6 +23,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Stream;
 import net.minecraft.core.HolderLookup;
@@ -50,6 +51,19 @@ final class FtbQuestsImporter {
             "rsquare", "rounded_square",
             "diamond", "diamond",
             "hexagon", "hexagon");
+    private static final Set<String> BOOK_FIELDS = Set.of("version", "fallback_locale", "default_quest_shape");
+    // BaseQuestFile's defaults that aren't zero or empty.
+    private static final CompoundTag BOOK_DEFAULTS = SnbtReader.read("""
+            {
+                default_autoclaim_rewards: "disabled"
+                emergency_items_cooldown: 300
+                loot_crate_no_drop: { passive: 4000, monster: 600, boss: 0 }
+                grid_scale: 0.5d
+                progression_mode: "linear"
+                detection_delay: 20
+                show_lock_icons: true
+            }""");
+    private static final Set<String> GROUP_FIELDS = Set.of("id", "title", "icon");
     private static final Set<String> CHAPTER_FIELDS = Set.of(
             "id",
             "group",
@@ -133,6 +147,9 @@ final class FtbQuestsImporter {
                 ? DEFAULT_LOCALE
                 : settings.getString("fallback_locale");
         defaultShape = settings.getString("default_quest_shape");
+        Set<String> settingProblems = new LinkedHashSet<>();
+        reportUnknownFields(settings, BOOK_FIELDS, BOOK_DEFAULTS, settingProblems);
+        report("data.snbt", settingProblems);
         readLang(locale);
 
         List<Book.ChapterGroup> groups = new ArrayList<>();
@@ -146,6 +163,7 @@ final class FtbQuestsImporter {
                 String where = "chapter_groups.snbt, group " + code(id);
                 Set<String> problems = new LinkedHashSet<>();
                 String title = plain(text(group, "title", "chapter_group", id, "title"), problems, "title");
+                reportUnknownFields(group, GROUP_FIELDS, new CompoundTag(), problems);
                 if (id != 0) {
                     groupIndexes.put(id, groups.size());
                 }
@@ -251,7 +269,7 @@ final class FtbQuestsImporter {
         String description = String.join(
                 "\n",
                 subtitle.stream().map(line -> plain(line, problems, "subtitle")).toList());
-        reportUnknownFields(nbt, CHAPTER_FIELDS, problems);
+        reportUnknownFields(nbt, CHAPTER_FIELDS, new CompoundTag(), problems);
         int links = nbt.getList("quest_links", Tag.TAG_COMPOUND).size();
         if (links > 0) {
             problems.add(links + " quest links not converted");
@@ -295,7 +313,7 @@ final class FtbQuestsImporter {
         String subtitle = plain(text(nbt, "subtitle", "quest", id, "quest_subtitle"), problems, "subtitle");
         Dependencies dependencies = dependencies(nbt, questIds, chapterIds, problems);
         boolean hasDependencies = !dependencies.equals(new Dependencies.All(List.of()));
-        reportUnknownFields(nbt, QUEST_FIELDS, problems);
+        reportUnknownFields(nbt, QUEST_FIELDS, new CompoundTag(), problems);
         // TODO(#231): convert tasks and rewards.
         int tasks = nbt.getList("tasks", Tag.TAG_COMPOUND).size();
         if (tasks > 0) {
@@ -456,9 +474,12 @@ final class FtbQuestsImporter {
         return id;
     }
 
-    private static void reportUnknownFields(CompoundTag nbt, Set<String> converted, Set<String> problems) {
+    private static void reportUnknownFields(
+            CompoundTag nbt, Set<String> converted, CompoundTag defaults, Set<String> problems) {
         nbt.getAllKeys().stream()
-                .filter(key -> !converted.contains(key) && !isDefault(nbt.get(key)))
+                .filter(key -> !converted.contains(key)
+                        && !isDefault(nbt.get(key))
+                        && !Objects.equals(nbt.get(key), defaults.get(key)))
                 .sorted()
                 .forEach(key -> problems.add("field " + key + " not converted"));
     }

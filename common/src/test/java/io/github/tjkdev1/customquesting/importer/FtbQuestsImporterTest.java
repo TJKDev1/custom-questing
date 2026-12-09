@@ -177,7 +177,10 @@ class FtbQuestsImporterTest {
     void reportListsEverythingNotConvertedExactly() {
         assertEquals(
                 List.of(
+                        "data.snbt: field default_consume_items not converted",
+                        "data.snbt: field progression_mode not converted",
                         "lang/de_de.snbt: not converted; only en_us was",
+                        "chapter_groups.snbt, group 5A1B2C3D4E5F6071: field disable_toast not converted",
                         "chapters/getting_started.snbt, quest 2000000000000001 (ftbquests:getting_started/punch_a_tree):"
                                 + " 1 tasks not converted",
                         "chapters/getting_started.snbt, quest 2000000000000001 (ftbquests:getting_started/punch_a_tree):"
