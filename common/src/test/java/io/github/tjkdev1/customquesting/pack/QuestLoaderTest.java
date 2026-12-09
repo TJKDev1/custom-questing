@@ -17,6 +17,7 @@ import java.nio.file.Path;
 import java.nio.file.attribute.FileTime;
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -32,6 +33,13 @@ import net.minecraft.server.packs.repository.PackSource;
 import net.minecraft.server.packs.resources.CloseableResourceManager;
 import net.minecraft.server.packs.resources.MultiPackResourceManager;
 import net.minecraft.util.profiling.InactiveProfiler;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.core.Appender;
+import org.apache.logging.log4j.core.LogEvent;
+import org.apache.logging.log4j.core.Logger;
+import org.apache.logging.log4j.core.appender.AbstractAppender;
+import org.apache.logging.log4j.core.config.Property;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -198,6 +206,42 @@ class QuestLoaderTest {
         assertEquals(Set.of(id("examplepack", "start")), loader.reloadChanged());
         assertEquals("2", questAt("start/edited").title().toComponent().getString());
         assertSame(kept, questAt("later/kept"));
+    }
+
+    @Test
+    void reloadWarnsOnceAboutANewLinkProblemInAnUnchangedChapter() throws IOException {
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        write(folder, "examplepack/customquesting/chapter/later.json", CHAPTER);
+        Path deleted = write(folder, "examplepack/customquesting/quest/start/deleted.json", "{\"title\":\"D\"}");
+        write(
+                folder,
+                "examplepack/customquesting/quest/later/dependent.json",
+                "{\"title\":\"T\",\"dependencies\":[\"examplepack:start/deleted\"]}");
+        load(loader);
+
+        Files.delete(deleted);
+        List<String> warnings = new ArrayList<>();
+        Logger logger = (Logger) LogManager.getLogger(QuestLoader.class);
+        Appender appender = new AbstractAppender("test", null, null, true, Property.EMPTY_ARRAY) {
+            @Override
+            public void append(LogEvent event) {
+                if (event.getLevel().equals(Level.WARN)) {
+                    warnings.add(event.getMessage().getFormattedMessage());
+                }
+            }
+        };
+        appender.start();
+        logger.addAppender(appender);
+        try {
+            assertEquals(Set.of(id("examplepack", "start")), loader.reloadChanged());
+            loader.reloadChanged();
+        } finally {
+            logger.removeAppender(appender);
+        }
+        assertEquals(
+                List.of("Linked " + file("quest/later/dependent")
+                        + " with problems: #/dependencies/0 unknown_dependency examplepack:start/deleted"),
+                warnings);
     }
 
     @Test

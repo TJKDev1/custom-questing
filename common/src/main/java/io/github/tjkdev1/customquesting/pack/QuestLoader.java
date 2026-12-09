@@ -277,8 +277,9 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
         return new QuestIndex(withDefault(decoded.books()), decoded.chapters(), decoded.quests(), skipped);
     }
 
-    // Links the update and swaps it in. Logs the files it decoded that failed, and the link problems in the chapters
-    // it changed. Returns the number of files with errors in the whole book.
+    // Links the update and swaps it in. Logs the files it decoded that failed, the link problems in the chapters it
+    // changed, and the link problems elsewhere that the previous index didn't have. Returns the number of files with
+    // errors in the whole book.
     private int swap(Update update) {
         Decoded next = update.decoded();
         QuestIndex linked = link(next);
@@ -302,7 +303,14 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
             }
             withProblems++;
             ResourceLocation id = linked.id(quest);
-            if (update.chapters().contains(QuestIndex.chapterOf(id))) {
+            int old = index.indexOf(id);
+            if (!update.chapters().contains(QuestIndex.chapterOf(id)) && old >= 0) {
+                List<DecodeError> known = index.problems(old);
+                problems = problems.stream()
+                        .filter(problem -> !known.contains(problem))
+                        .toList();
+            }
+            if (!problems.isEmpty()) {
                 StringJoiner described = new StringJoiner(", ");
                 problems.forEach(problem -> described.add(describe(problem)));
                 LOGGER.warn("Linked {} with problems: {}", Kind.QUEST.file(id), described);
