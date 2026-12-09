@@ -71,7 +71,7 @@ public record ChapterManifest(Book book, List<Entry> chapters, List<Problem> pro
     // then in quest. position is null if decoding stopped before it.
     public record Problem(ResourceLocation quest, Quest.@Nullable Position position, DecodeError error) {
         private static final StreamCodec<FriendlyByteBuf, Quest.Position> POSITION = StreamCodec.composite(
-                ByteBufCodecs.FLOAT, Quest.Position::x, ByteBufCodecs.FLOAT, Quest.Position::y, Quest.Position::new);
+                ByteBufCodecs.DOUBLE, Quest.Position::x, ByteBufCodecs.DOUBLE, Quest.Position::y, Quest.Position::new);
 
         private static final StreamCodec<FriendlyByteBuf, String> TEXT =
                 ByteBufCodecs.stringUtf8(MAX_TEXT).<FriendlyByteBuf>cast().map(text -> text, Problem::cut);
