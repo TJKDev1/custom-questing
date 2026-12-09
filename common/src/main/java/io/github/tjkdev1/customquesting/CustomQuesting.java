@@ -3,10 +3,13 @@ package io.github.tjkdev1.customquesting;
 import io.github.tjkdev1.customquesting.compat.Integrations;
 import io.github.tjkdev1.customquesting.network.CheckmarkClick;
 import io.github.tjkdev1.customquesting.network.ClaimRequest;
+import io.github.tjkdev1.customquesting.network.OpenChapter;
+import io.github.tjkdev1.customquesting.network.ProgressUpdate;
 import io.github.tjkdev1.customquesting.network.QuestCompleted;
 import io.github.tjkdev1.customquesting.network.ServerBoundPayloads;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.platform.Platform;
+import io.github.tjkdev1.customquesting.progress.ProgressSync;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.progress.RewardClaims;
 import io.github.tjkdev1.customquesting.quest.RewardType;
@@ -59,6 +62,8 @@ public final class CustomQuesting {
             QuestStates states = QuestStates.of(player.server, loader.index());
             CheckmarkTask.click(player, loader.index(), states, payload.quest(), payload.task());
         });
+        platform.registerClientBound(ProgressUpdate.TYPE, ProgressUpdate.STREAM_CODEC);
+        ServerBoundPayloads.register(OpenChapter.TYPE, OpenChapter.STREAM_CODEC, ProgressSync::opened);
     }
 
     public static TypeRegistry<TaskType<?>> taskTypes() {

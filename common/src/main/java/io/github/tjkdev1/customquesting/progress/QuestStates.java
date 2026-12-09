@@ -294,7 +294,7 @@ public final class QuestStates {
     }
 
     static UUID teamOf(ProgressStore store, UUID player) {
-        return store.lastTeam(player).orElse(player);
+        return store.teamOf(player);
     }
 
     // Stops the player's tasks, and drops the frontier once no member is online.

@@ -171,7 +171,7 @@ A chapter is sent in two parts:
 - **Public part:** every quest that has `visible` or `locked` visibility. It's the same for every player, so the client caches it on disk, keyed by server and hash. After a reload, only chapters whose hash changed are fetched again. The client names the server by the address it connected to, or by the folder of the world it hosts. The client picks the name, not the server, so a server can't point the client at another server's cache and learn from its requests what that cache holds.
 - **Reveals:** `hidden` and `secret` quests the player's team can now see. Sent per team as they're revealed, never cached on disk.
 
-Progress is sent per open chapter, plus changes to the frontier and pinned quests. Hidden and secret quests never reach a client that can't see them.
+Progress is sent per open chapter, plus changes to the frontier and pinned quests. Hidden and secret quests never reach a client that can't see them. The first time the player opens the book, the server sends the open chapter's progress and the team's whole frontier. After that it sends changes, batched once per tick per player. It sends both in full again after a reload, a team change, a team merge or a reset. It answers a client that switches chapters at most every 4 ticks, so a client can't make it send a chapter's progress every tick.
 
 Search runs on the client, in the player's language. On the first search, the server sends an index of every quest the team can see: ids, title keys and the item ids in its tasks. The client resolves names from its own lang data.
 

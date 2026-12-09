@@ -9,6 +9,7 @@ import io.github.tjkdev1.customquesting.pack.PackWatcher;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.pack.QuestReloadCommand;
 import io.github.tjkdev1.customquesting.progress.CompletionNotices;
+import io.github.tjkdev1.customquesting.progress.ProgressSync;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.progress.RewardClaims;
 import io.github.tjkdev1.customquesting.team.TeamChanges;
@@ -19,6 +20,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
@@ -85,12 +87,19 @@ public final class CustomQuestingFabric implements ModInitializer {
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             QuestStates.loggedOut(server, handler.getPlayer().getUUID());
             QUEST_LOADER.sync().loggedOut(handler.getPlayer().getUUID());
+            ProgressSync.loggedOut(handler.getPlayer().getUUID());
         });
         ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer, newPlayer, alive) ->
                 new RewardClaims(newPlayer.server, QUEST_LOADER::index).claimAuto(newPlayer));
-        ServerLifecycleEvents.SERVER_STARTED.register(
-                server -> RewardClaims.serverStarted(server, QUEST_LOADER::index));
-        ServerLifecycleEvents.SERVER_STOPPED.register(server -> RewardClaims.serverStopped());
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> {
+            RewardClaims.serverStarted(server, QUEST_LOADER::index);
+            ProgressSync.serverStarted(server, QUEST_LOADER::index);
+        });
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> {
+            RewardClaims.serverStopped();
+            ProgressSync.serverStopped();
+        });
+        ServerTickEvents.END_SERVER_TICK.register(ProgressSync::tick);
         ServerLifecycleEvents.SERVER_STARTED.register(
                 server -> CompletionNotices.serverStarted(server, QUEST_LOADER::index));
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> CompletionNotices.serverStopped());

@@ -10,6 +10,7 @@ import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.pack.QuestPackSource;
 import io.github.tjkdev1.customquesting.pack.QuestReloadCommand;
 import io.github.tjkdev1.customquesting.progress.CompletionNotices;
+import io.github.tjkdev1.customquesting.progress.ProgressSync;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.progress.RewardClaims;
 import io.github.tjkdev1.customquesting.team.TeamChanges;
@@ -27,6 +28,7 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.network.event.RegisterConfigurationTasksEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
@@ -89,11 +91,9 @@ public final class CustomQuestingNeoForge {
             if (event.getEntity() instanceof ServerPlayer player) {
                 QuestStates.loggedOut(player.server, player.getUUID());
                 QUEST_LOADER.sync().loggedOut(player.getUUID());
+                ProgressSync.loggedOut(player.getUUID());
             }
         });
-        NeoForge.EVENT_BUS.addListener(
-                ServerStartedEvent.class, event -> RewardClaims.serverStarted(event.getServer(), QUEST_LOADER::index));
-        NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, event -> RewardClaims.serverStopped());
         NeoForge.EVENT_BUS.addListener(
                 ServerStartedEvent.class,
                 event -> CompletionNotices.serverStarted(event.getServer(), QUEST_LOADER::index));
@@ -103,6 +103,15 @@ public final class CustomQuestingNeoForge {
         NeoForge.EVENT_BUS.addListener(
                 OnDatapackSyncEvent.class,
                 event -> event.getRelevantPlayers().forEach(QUEST_LOADER.sync()::sendManifest));
+        NeoForge.EVENT_BUS.addListener(ServerStartedEvent.class, event -> {
+            RewardClaims.serverStarted(event.getServer(), QUEST_LOADER::index);
+            ProgressSync.serverStarted(event.getServer(), QUEST_LOADER::index);
+        });
+        NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, event -> {
+            RewardClaims.serverStopped();
+            ProgressSync.serverStopped();
+        });
+        NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class, event -> ProgressSync.tick(event.getServer()));
         modBus.addListener(RegisterEvent.class, NeoForgePlatform::registerItems);
         modBus.addListener(RegisterPayloadHandlersEvent.class, NeoForgePlatform::registerPayloads);
         modBus.addListener(RegisterConfigurationTasksEvent.class, NeoForgePlatform::registerConfigurationTasks);
