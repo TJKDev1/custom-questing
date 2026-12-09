@@ -1,0 +1,84 @@
+name: release
+# A manual run prints a draft of the release notes. A tag like v1.2.0 on main publishes that version with its section
+# of CHANGELOG.md. See docs/RELEASES.md#publishing.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  notes:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Draft the notes from the Conventional Commits since the last tag
+        run: python3 -I scripts/release.py draft >> "$GITHUB_STEP_SUMMARY"
+
+  publish:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    # The tokens are secrets of this environment, which only accepts v* tags.
+    environment: release
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check the tag, and read the version and its notes
+        id: release
+        run: python3 -I scripts/release.py check "$GITHUB_REF_NAME" "$RUNNER_TEMP/notes.md" >> "$GITHUB_OUTPUT"
+      # Fabric Loom needs Gradle to run on Java 25; the mod compiles and runs on the Java 21 toolchain.
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: |
+            21
+            25
+      # Other branches' builds write that cache, so a release doesn't read it.
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-disabled: true
+      - env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: ./gradlew build -Pversion="$VERSION" -Porg.gradle.java.installations.fromEnv=JAVA_HOME_21_X64
+      - uses: Kira-NT/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          curseforge-id: ${{ vars.CURSEFORGE_PROJECT_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: neoforge/build/libs/customquesting-*-neoforge.jar
+          name: ${{ steps.release.outputs.version }} for NeoForge
+          version: ${{ steps.release.outputs.version }}+${{ steps.release.outputs.minecraft }}-neoforge
+          version-type: release
+          changelog-file: ${{ runner.temp }}/notes.md
+          loaders: neoforge
+          game-versions: ${{ steps.release.outputs.minecraft }}
+          java: 21
+      - uses: Kira-NT/mc-publish@c23376546a97f5ba7984e94445da359459b14419 # v3.3.2
+        with:
+          modrinth-id: ${{ vars.MODRINTH_PROJECT_ID }}
+          modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          curseforge-id: ${{ vars.CURSEFORGE_PROJECT_ID }}
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
+          files: fabric/build/libs/customquesting-*-fabric.jar
+          name: ${{ steps.release.outputs.version }} for Fabric
+          version: ${{ steps.release.outputs.version }}+${{ steps.release.outputs.minecraft }}-fabric
+          version-type: release
+          changelog-file: ${{ runner.temp }}/notes.md
+          loaders: fabric
+          game-versions: ${{ steps.release.outputs.minecraft }}
+          java: 21
