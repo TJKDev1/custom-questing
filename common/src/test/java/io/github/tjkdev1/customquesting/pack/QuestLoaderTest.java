@@ -358,6 +358,18 @@ class QuestLoaderTest {
     }
 
     @Test
+    void reloadDoesNotReadAFileWithBrokenJsonAgain() throws IOException {
+        write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
+        Path broken = write(folder, "examplepack/customquesting/quest/start/broken.json", "{\"title\":\"1\"}");
+        load(loader);
+
+        modify(broken, "{\"title\":");
+        assertEquals(Set.of(id("examplepack", "start")), loader.reloadChanged());
+        assertEquals(Set.of(file("quest/start/broken")), loader.errors().keySet());
+        assertEquals(Set.of(), loader.reloadChanged());
+    }
+
+    @Test
     void reloadRemovesTheErrorOfAFileDeletedAfterItCouldntBeRead() throws IOException {
         write(folder, "examplepack/customquesting/chapter/start.json", CHAPTER);
         Path iron = write(folder, "examplepack/customquesting/quest/start/iron.json", "{\"title\":\"1\"}");

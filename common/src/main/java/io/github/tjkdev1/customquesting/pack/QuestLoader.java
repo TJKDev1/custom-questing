@@ -15,8 +15,6 @@ import io.github.tjkdev1.customquesting.quest.TaskType;
 import io.github.tjkdev1.customquesting.quest.TypeRegistry;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.io.Reader;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.FileVisitResult;
@@ -245,12 +243,13 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
                 Set.copyOf(unread));
     }
 
-    // A file that couldn't be read gets a stamp no listing matches, so the next quest-only reload reads it again, or
-    // removes it if it's gone.
+    // A folder file that couldn't be read gets a stamp no listing matches, so the next quest-only reload reads it
+    // again, or removes it if it's gone.
     private Map<Path, Stamp> markUnread(Map<Path, Stamp> listed, Update update) {
         Map<Path, Stamp> stamps = new HashMap<>(listed);
         update.unread()
-                .forEach(file -> stamps.put(data.resolve(file.getNamespace()).resolve(file.getPath()), Stamp.UNREAD));
+                .forEach(file -> stamps.computeIfPresent(
+                        data.resolve(file.getNamespace()).resolve(file.getPath()), (path, stamp) -> Stamp.UNREAD));
         return stamps;
     }
 
@@ -363,19 +362,19 @@ public final class QuestLoader extends SimplePreparableReloadListener<QuestLoade
         if (resource.isEmpty()) {
             return Optional.empty();
         }
-        Dynamic<?> json;
-        try (Reader reader = new InputStreamReader(resource.get().get(), StandardCharsets.UTF_8)) {
-            json = new Dynamic<>(JsonOps.INSTANCE, GsonHelper.parse(reader));
+        // Read before parsing, because Gson reports a syntax error as an IOException too.
+        String text;
+        try (InputStream stream = resource.get().get()) {
+            text = new String(stream.readAllBytes(), StandardCharsets.UTF_8);
         } catch (IOException e) {
             unread.add(file);
             return invalid(e);
+        }
+        Dynamic<?> json;
+        try {
+            json = new Dynamic<>(JsonOps.INSTANCE, GsonHelper.parse(text));
         } catch (RuntimeException e) {
-            // Gson's JsonParseException, for a file that isn't a JSON object. It wraps an IOException thrown after the
-            // file opened.
-            if (e.getCause() instanceof IOException cause) {
-                unread.add(file);
-                return invalid(cause);
-            }
+            // Gson's JsonParseException, for a file that isn't a JSON object.
             return invalid(e);
         }
         return Optional.of(codec.parse(json).mapOrElse(Either::left, error -> Either.right(DecodeError.of(error))));
