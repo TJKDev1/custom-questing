@@ -7,6 +7,7 @@ import io.github.tjkdev1.customquesting.network.ServerBoundPayloads;
 import io.github.tjkdev1.customquesting.platform.Platform;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
@@ -101,17 +102,30 @@ public final class NetworkGameTests {
                 new Connection(PacketFlow.SERVERBOUND),
                 CommonListenerCookie.createInitial(profile, false));
         ProtocolCheck check = new ProtocolCheck(listener);
-        helper.assertFalse(ProtocolCheck.takeAnswer(listener), "an answer before the server asked was taken");
+        ProtocolVersion server = ProtocolVersion.current();
+        Optional<Component> unasked = Optional.of(ProtocolVersion.unaskedRefusal());
+        helper.assertValueEqual(
+                ProtocolCheck.refusal(listener, server), unasked, "the refusal of an answer before the server asked");
 
         List<Packet<?>> sent = new ArrayList<>();
         check.start(sent::add);
         helper.assertTrue(
                 sent.size() == 1
                         && sent.getFirst() instanceof ClientboundCustomPayloadPacket packet
-                        && packet.payload().equals(ProtocolVersion.current()),
+                        && packet.payload().equals(server),
                 "Expected the check to send the server's ProtocolVersion, sent " + sent);
-        helper.assertTrue(ProtocolCheck.takeAnswer(listener), "the first answer after the server asked wasn't taken");
-        helper.assertFalse(ProtocolCheck.takeAnswer(listener), "a second answer was taken");
+        helper.assertValueEqual(
+                ProtocolCheck.refusal(listener, server),
+                Optional.empty(),
+                "the refusal of the first answer after the server asked");
+        helper.assertValueEqual(ProtocolCheck.refusal(listener, server), unasked, "the refusal of a second answer");
+
+        ProtocolVersion other = new ProtocolVersion(ProtocolVersion.PROTOCOL + 1, "0.0.1");
+        check.start(sent::add);
+        helper.assertValueEqual(
+                ProtocolCheck.refusal(listener, other),
+                other.refusal(server),
+                "the refusal of an answer with another protocol");
         helper.succeed();
     }
 }
