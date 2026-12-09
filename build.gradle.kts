@@ -76,6 +76,15 @@ subprojects {
 
     repositories {
         mavenCentral()
+        // FTB Teams and the mods it requires aren't on Maven Central.
+        exclusiveContent {
+            forRepository { maven("https://maven.ftb.dev/releases") { name = "FTB" } }
+            filter { includeGroup("dev.ftb.mods") }
+        }
+        exclusiveContent {
+            forRepository { maven("https://maven.architectury.dev") { name = "Architectury" } }
+            filter { includeGroup("dev.architectury") }
+        }
     }
 
     dependencies {

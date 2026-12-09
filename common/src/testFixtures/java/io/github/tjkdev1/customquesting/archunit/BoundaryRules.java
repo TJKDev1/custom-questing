@@ -11,8 +11,9 @@ import java.util.Map;
 public final class BoundaryRules {
     // The packages of each mod that has a module in compat/<modid>/, whose classes are in
     // io.github.tjkdev1.customquesting.compat.<modid>. A new module adds its mod here.
-    private static final Map<String, List<String>> MOD_PACKAGES =
-            Map.of("examplemod", List.of("io.github.tjkdev1.examplemod.."));
+    private static final Map<String, List<String>> MOD_PACKAGES = Map.of(
+            "examplemod", List.of("io.github.tjkdev1.examplemod.."),
+            "ftbteams", List.of("dev.ftb.mods.ftbteams.."));
 
     @ArchTest
     public static final ArchRule onlyRenderClassesUseGuiGraphics = noClasses()

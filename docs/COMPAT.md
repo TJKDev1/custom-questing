@@ -191,6 +191,8 @@ Every registered type ships a JSON Schema fragment at `assets/<namespace>/custom
 
 Each abstraction has an abstract GameTest suite. An integration extends it and passes the same tests as the built-in implementations. For example, a store must not change when extraction is simulated, and must count what it extracts.
 
+`TeamProviderGameTests` is the suite for `TeamProvider`. A subclass changes teams through its mod, and the tests check the progress that the integration moved. Each loader has a GameTest run with the team mod installed; the other runs have no team mod.
+
 ## Covered by generic tasks
 
 These mods were checked against layer 1 and need no integration code. They're listed so nobody writes one.
@@ -226,7 +228,7 @@ Loaders are the ones with a Minecraft 1.21.1 build on Modrinth, checked 2026-12-
 | GuideME | NeoForge | Link scheme |
 | Modonomicon | NeoForge, Fabric | Link scheme; `guide_read` counter task, because Modonomicon tracks read entries; a Modonomicon unlock condition that checks quest completion |
 | Lavender | Fabric | Link scheme |
-| FTB Teams | Not on Modrinth | `TeamProvider` |
+| FTB Teams (`ftbteams`) | NeoForge, Fabric, from FTB's Maven and CurseForge | `TeamProvider`. A new party starts with its owner's progress, as in FTB Quests |
 | Argonauts | Not on Modrinth | `TeamProvider` |
 | Open Parties and Claims | NeoForge, Fabric | `TeamProvider` (parties) |
 | KubeJS | NeoForge | Quest events, functions to complete and reset quests, KubeJS stages as a player value |
