@@ -2,6 +2,7 @@ package io.github.tjkdev1.customquesting.neoforge;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.admin.QuestAdminCommand;
+import io.github.tjkdev1.customquesting.pack.PackWatcher;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.pack.QuestPackSource;
 import io.github.tjkdev1.customquesting.pack.QuestReloadCommand;
@@ -20,6 +21,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.network.event.RegisterConfigurationTasksEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
@@ -46,6 +48,9 @@ public final class CustomQuestingNeoForge {
             QuestAdminCommand.register(event.getDispatcher(), QUEST_LOADER::index);
         });
         NeoForge.EVENT_BUS.addListener(PermissionGatherEvent.Nodes.class, NeoForgePlatform::registerNodes);
+        NeoForge.EVENT_BUS.addListener(
+                ServerStartedEvent.class, event -> PackWatcher.serverStarted(event.getServer(), QUEST_LOADER));
+        NeoForge.EVENT_BUS.addListener(ServerStoppingEvent.class, event -> PackWatcher.serverStopping());
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedInEvent.class, event -> {
             if (event.getEntity() instanceof ServerPlayer player) {
                 UUID team = TeamChanges.of(player.server).loggedIn(player.getUUID());
