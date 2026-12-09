@@ -194,7 +194,7 @@ Performance is a feature of this mod, not a cleanup task. Budgets apply to the s
 
 Vanilla's own trigger dispatch allocates per event, so the allocation budget starts where our listener is called.
 
-The quest-only reload and the memory budget wait for the quest loader. Until then, `ScaleBenchmark` times the two steps of a load that exist, on one thread, for the whole scale fixture:
+[#264](https://github.com/TJKDev1/custom-questing/issues/264) measures the quest-only reload and the memory budget. `ScaleBenchmark` times the two steps of a load, on one thread, for the whole scale fixture:
 
 | Step | Time | Allocated |
 |---|---|---|

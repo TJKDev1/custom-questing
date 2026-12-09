@@ -77,7 +77,7 @@ CI also checks your PR title and commit messages.
 | `:fabric:runGameTestWithoutPermissionsApi` | The same GameTests with fabric-permissions-api disabled through `-Dfabric.debug.disableModIds` | A required GameTest fails |
 | `:common:jmh` | JMH benchmarks in `common/src/benchmarks`, with the GC profiler | Never. Read time per operation from `ns/op` and allocations per operation from `gc.alloc.rate.norm` |
 | `:common:jmhAllocations` | The same benchmarks except `ScaleBenchmark`, in one fork with three 500 ms iterations, writing `common/build/jmh/allocations.json`. Its times mean nothing | Never. `scripts/check_allocations.py` judges the output, below |
-| `:common:scaleFixture` | Writes `format/fixtures/scale/`, or the folder `-PscaleFixture=<folder>` names, from a fixed seed | Never. The nightly `benchmarks` workflow fails if the committed fixture differs from its output |
+| `:common:scaleFixture` | Writes `format/fixtures/scale/`, or the folder `-PscaleFixture=<folder>` names, from a fixed seed. It deletes the folder first, and fails instead if the folder has files but no scale fixture `pack.mcmeta` | Never. The nightly `benchmarks` workflow fails if the committed fixture differs from its output |
 
 The `benchmarks` workflow runs `:common:jmh` every night on GitHub's runner and keeps the JSON results as an artifact of the run. It never runs on pull requests. `:common:jmh` takes JMH options through `--args`. For example, `./gradlew :common:jmh --args="PlatformBenchmark -f 1"` runs one benchmark class in one fork. `--args` replaces the default `-prof gc`, so add it back if you need allocations.
 

@@ -136,7 +136,13 @@ tasks.register<JavaExec>("scaleFixture") {
     argumentProviders.add { listOf(folder.get().absolutePath, "8") }
     workingDir = temporaryDir
     doFirst {
-        folder.get().deleteRecursively()
+        val target = folder.get()
+        val mcmeta = target.resolve("pack.mcmeta")
+        val isFixture = mcmeta.isFile && mcmeta.readText().contains("\"Custom Questing scale fixture\"")
+        if (!isFixture && target.list().orEmpty().isNotEmpty()) {
+            throw GradleException("$target isn't empty and isn't a scale fixture, so scaleFixture won't delete it.")
+        }
+        target.deleteRecursively()
         workingDir.mkdirs()
     }
 }
