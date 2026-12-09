@@ -35,7 +35,7 @@ public final class FtbTeamsIntegration implements Integration, TeamProvider {
                 .getManager()
                 .getTeamByID(team)
                 .map(Team::getMembers)
-                .orElse(Set.of());
+                .orElse(Set.of(team));
     }
 
     // A player who creates a party is its owner, and the party starts with their progress. A player with no previous

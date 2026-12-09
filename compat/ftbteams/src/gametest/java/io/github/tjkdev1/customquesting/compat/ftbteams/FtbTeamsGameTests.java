@@ -10,6 +10,7 @@ import io.github.tjkdev1.customquesting.gametest.TestPlayers;
 import io.github.tjkdev1.customquesting.progress.ProgressStore;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -36,6 +37,14 @@ public final class FtbTeamsGameTests extends TeamProviderGameTests {
                 0L,
                 true,
                 FtbTeamsGameTests::newPartyStartsWithOwnersProgress));
+        tests.add(new TestFunction(
+                BATCH,
+                BATCH + ".unknownplayerisateamofone",
+                emptyStructure,
+                20,
+                0L,
+                true,
+                FtbTeamsGameTests::unknownPlayerIsATeamOfOne));
         return tests;
     }
 
@@ -79,6 +88,15 @@ public final class FtbTeamsGameTests extends TeamProviderGameTests {
         } finally {
             TestPlayers.leave(owner);
         }
+        helper.succeed();
+    }
+
+    // A player who hasn't logged in since FTB Teams was installed has no FTB Teams team.
+    private static void unknownPlayerIsATeamOfOne(GameTestHelper helper) {
+        UUID player = UUID.randomUUID();
+        FtbTeamsIntegration teams = new FtbTeamsIntegration();
+        helper.assertValueEqual(teams.team(player), player, "the team of a player FTB Teams doesn't know");
+        helper.assertValueEqual(teams.members(player), Set.of(player), "the members of that player's team");
         helper.succeed();
     }
 
