@@ -39,7 +39,7 @@ public final class Fields {
             });
         }
     });
-    static final Codec<Integer> POSITIVE_INT = INT.validate(value ->
+    public static final Codec<Integer> POSITIVE_INT = INT.validate(value ->
             value > 0 ? DataResult.success(value) : DataResult.error(() -> "Value must be positive: " + value));
 
     private Fields() {}
@@ -60,11 +60,11 @@ public final class Fields {
         });
     }
 
-    static <A> MapCodec<Optional<A>> optional(String name, Codec<A> codec) {
+    public static <A> MapCodec<Optional<A>> optional(String name, Codec<A> codec) {
         return named(name, codec).optionalFieldOf(name);
     }
 
-    static <A> MapCodec<A> optional(String name, Codec<A> codec, A defaultValue) {
+    public static <A> MapCodec<A> optional(String name, Codec<A> codec, A defaultValue) {
         return named(name, codec).optionalFieldOf(name, defaultValue);
     }
 

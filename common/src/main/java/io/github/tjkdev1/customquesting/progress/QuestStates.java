@@ -36,6 +36,10 @@ public final class QuestStates {
         return new QuestStates(index, store, QuestEvents.INSTANCE);
     }
 
+    public UUID team(UUID player) {
+        return teamOf(store, player);
+    }
+
     public boolean isComplete(UUID team, int quest) {
         return store.team(team).isComplete(index.id(quest));
     }
@@ -165,7 +169,7 @@ public final class QuestStates {
         return visits;
     }
 
-    private static UUID teamOf(ProgressStore store, UUID player) {
+    static UUID teamOf(ProgressStore store, UUID player) {
         return store.lastTeam(player).orElse(player);
     }
 

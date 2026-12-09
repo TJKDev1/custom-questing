@@ -5,7 +5,7 @@ import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.pack.QuestPackSource;
 import io.github.tjkdev1.customquesting.pack.QuestReloadCommand;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
-import io.github.tjkdev1.customquesting.quest.TypeRegistry;
+import io.github.tjkdev1.customquesting.progress.RewardClaims;
 import io.github.tjkdev1.customquesting.team.TeamChanges;
 import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
@@ -17,6 +17,8 @@ import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.network.event.RegisterConfigurationTasksEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
@@ -24,12 +26,11 @@ import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
 @Mod(CustomQuesting.MOD_ID)
 public final class CustomQuestingNeoForge {
     // One per game: every data pack load and every quest-only reload goes through it.
-    // No task or reward type is registered yet, so every task and reward is skipped as unknown_type.
     public static final QuestLoader QUEST_LOADER =
-            new QuestLoader(FMLPaths.CONFIGDIR.get(), new TypeRegistry<>(), new TypeRegistry<>());
+            new QuestLoader(FMLPaths.CONFIGDIR.get(), CustomQuesting.taskTypes(), CustomQuesting.rewardTypes());
 
     public CustomQuestingNeoForge(IEventBus modBus) {
-        CustomQuesting.init();
+        CustomQuesting.init(QUEST_LOADER);
         // Fires for the server's data packs and the client's resource packs; the same folder serves both. The trusted
         // repository holds the vanilla data a client decodes a server's known packs with, so the client's own folder
         // stays out of it.
@@ -46,6 +47,12 @@ public final class CustomQuestingNeoForge {
             if (event.getEntity() instanceof ServerPlayer player) {
                 UUID team = TeamChanges.of(player.server).loggedIn(player.getUUID());
                 QuestStates.of(player.server, QUEST_LOADER.index()).loggedIn(team);
+                new RewardClaims(player.server, QUEST_LOADER::index).claimAuto(player);
+            }
+        });
+        NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerRespawnEvent.class, event -> {
+            if (event.getEntity() instanceof ServerPlayer player) {
+                new RewardClaims(player.server, QUEST_LOADER::index).claimAuto(player);
             }
         });
         NeoForge.EVENT_BUS.addListener(PlayerEvent.PlayerLoggedOutEvent.class, event -> {
@@ -53,6 +60,9 @@ public final class CustomQuestingNeoForge {
                 QuestStates.loggedOut(player.server, player.getUUID());
             }
         });
+        NeoForge.EVENT_BUS.addListener(
+                ServerStartedEvent.class, event -> RewardClaims.serverStarted(event.getServer(), QUEST_LOADER::index));
+        NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, event -> RewardClaims.serverStopped());
         modBus.addListener(RegisterPayloadHandlersEvent.class, NeoForgePlatform::registerPayloads);
         modBus.addListener(RegisterConfigurationTasksEvent.class, NeoForgePlatform::registerConfigurationTasks);
     }

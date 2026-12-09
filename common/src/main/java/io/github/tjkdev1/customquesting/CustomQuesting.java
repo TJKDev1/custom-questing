@@ -1,7 +1,19 @@
 package io.github.tjkdev1.customquesting;
 
 import io.github.tjkdev1.customquesting.compat.Integrations;
+import io.github.tjkdev1.customquesting.network.CheckmarkClick;
+import io.github.tjkdev1.customquesting.network.ClaimRequest;
+import io.github.tjkdev1.customquesting.network.ServerBoundPayloads;
+import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.platform.Platform;
+import io.github.tjkdev1.customquesting.progress.QuestStates;
+import io.github.tjkdev1.customquesting.progress.RewardClaims;
+import io.github.tjkdev1.customquesting.quest.RewardType;
+import io.github.tjkdev1.customquesting.quest.TaskType;
+import io.github.tjkdev1.customquesting.quest.TypeRegistry;
+import io.github.tjkdev1.customquesting.reward.ItemReward;
+import io.github.tjkdev1.customquesting.reward.XpReward;
+import io.github.tjkdev1.customquesting.task.CheckmarkTask;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -12,11 +24,32 @@ public final class CustomQuesting {
 
     private CustomQuesting() {}
 
-    public static void init() {
+    public static void init(QuestLoader loader) {
         Platform platform = Platform.CURRENT;
         LOGGER.info(
                 "Custom Questing loaded on {} with integrations for {}",
                 platform.loaderName(),
                 Integrations.load(platform.modVersions(), platform::compareVersions));
+        ServerBoundPayloads.register(
+                ClaimRequest.TYPE,
+                ClaimRequest.STREAM_CODEC,
+                (payload, player) -> new RewardClaims(player.server, loader::index).claim(player, payload.quest()));
+        ServerBoundPayloads.register(CheckmarkClick.TYPE, CheckmarkClick.STREAM_CODEC, (payload, player) -> {
+            QuestStates states = QuestStates.of(player.server, loader.index());
+            CheckmarkTask.click(player, loader.index(), states, payload.quest(), payload.task());
+        });
+    }
+
+    public static TypeRegistry<TaskType<?>> taskTypes() {
+        TypeRegistry<TaskType<?>> types = new TypeRegistry<>();
+        types.register(CheckmarkTask.TYPE);
+        return types;
+    }
+
+    public static TypeRegistry<RewardType<?>> rewardTypes() {
+        TypeRegistry<RewardType<?>> types = new TypeRegistry<>();
+        types.register(ItemReward.TYPE);
+        types.register(XpReward.TYPE);
+        return types;
     }
 }

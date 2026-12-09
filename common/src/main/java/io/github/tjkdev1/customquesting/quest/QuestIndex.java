@@ -27,6 +27,7 @@ public final class QuestIndex {
     private final IntList[] dependencies;
     private final IntList[] dependents;
     private final boolean[] locked;
+    private final Claim[] claims;
     private final Int2ObjectMap<List<DecodeError>> problems = new Int2ObjectOpenHashMap<>();
     private final Map<ResourceLocation, IntList> questsByChapter = new HashMap<>();
     private final Map<ResourceLocation, List<ResourceLocation>> chaptersByBook = new HashMap<>();
@@ -44,7 +45,8 @@ public final class QuestIndex {
             throw new IllegalArgumentException("A pack without a book file gets a default book before linking");
         }
         indexes.defaultReturnValue(-1);
-        linkChapters(defaultBook(books.keySet()), chapters);
+        ResourceLocation defaultBook = defaultBook(books.keySet());
+        linkChapters(defaultBook, chapters);
 
         Set<ResourceLocation> skippedIds = new HashSet<>();
         for (Skipped quest : skipped) {
@@ -53,14 +55,17 @@ public final class QuestIndex {
         }
         List<ResourceLocation> linked = new ArrayList<>(quests.size());
         List<Quest> linkedQuests = new ArrayList<>(quests.size());
+        List<Claim> linkedClaims = new ArrayList<>(quests.size());
         for (Map.Entry<ResourceLocation, Quest> entry : quests.entrySet()) {
             visits++;
             ResourceLocation id = entry.getKey();
             ResourceLocation chapter = chapterOf(id);
-            if (chapters.containsKey(chapter)) {
+            Chapter found = chapters.get(chapter);
+            if (found != null) {
                 indexes.put(id, linked.size());
                 linked.add(id);
                 linkedQuests.add(entry.getValue());
+                linkedClaims.add(claimOf(entry.getValue(), books, found, defaultBook));
             } else {
                 skip(new Skipped(
                         id,
@@ -76,6 +81,7 @@ public final class QuestIndex {
         this.dependencies = new IntList[size];
         this.dependents = new IntList[size];
         this.locked = new boolean[size];
+        this.claims = linkedClaims.toArray(Claim[]::new);
         IntArrayList[] reverse = new IntArrayList[size];
         int[] needed = new int[size];
         for (int quest = 0; quest < size; quest++) {
@@ -158,6 +164,11 @@ public final class QuestIndex {
         return locked[quest];
     }
 
+    // The quest's own claim rule, or its book's.
+    public Claim claim(int quest) {
+        return claims[quest];
+    }
+
     // Warnings for missing and skipped dependencies, and an error if the quest is in a dependency cycle.
     public List<DecodeError> problems(int quest) {
         return problems.getOrDefault(quest, List.of());
@@ -188,6 +199,19 @@ public final class QuestIndex {
             members.sort(byOrder);
             chaptersByBook.put(book, members.stream().map(Map.Entry::getKey).toList());
         });
+    }
+
+    // Nothing checks that a chapter's book exists, so a chapter can name a book that isn't loaded. Its quests get the
+    // default book's rule.
+    private static Claim claimOf(
+            Quest quest, Map<ResourceLocation, Book> books, Chapter chapter, ResourceLocation defaultBook) {
+        Claim own = quest.claim();
+        if (own != null) {
+            return own;
+        }
+        ResourceLocation book = chapter.book();
+        return books.getOrDefault(book == null ? defaultBook : book, Book.DEFAULT)
+                .claim();
     }
 
     private void skip(Skipped quest) {

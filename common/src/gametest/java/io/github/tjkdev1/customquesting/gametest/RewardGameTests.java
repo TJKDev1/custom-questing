@@ -1,0 +1,319 @@
+package io.github.tjkdev1.customquesting.gametest;
+
+import com.google.gson.JsonParser;
+import com.mojang.authlib.GameProfile;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.JsonOps;
+import io.github.tjkdev1.customquesting.CustomQuesting;
+import io.github.tjkdev1.customquesting.progress.ProgressStore;
+import io.github.tjkdev1.customquesting.progress.QuestEvents;
+import io.github.tjkdev1.customquesting.progress.QuestStates;
+import io.github.tjkdev1.customquesting.progress.RewardClaims;
+import io.github.tjkdev1.customquesting.progress.RewardKey;
+import io.github.tjkdev1.customquesting.quest.Book;
+import io.github.tjkdev1.customquesting.quest.Chapter;
+import io.github.tjkdev1.customquesting.quest.Quest;
+import io.github.tjkdev1.customquesting.quest.QuestIndex;
+import io.github.tjkdev1.customquesting.task.CheckmarkTask;
+import io.github.tjkdev1.customquesting.team.TeamChanges;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.function.Consumer;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.gametest.framework.TestFunction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.GameType;
+
+// Each loader registers these through a @GameTestGenerator method and passes its empty structure. The tests subscribe
+// to the server's quest events, so they run in a batch of their own.
+public final class RewardGameTests {
+    private static final String BATCH = "customquesting_rewards";
+    private static final ResourceLocation CHAPTER = id("rewards");
+    private static final ResourceLocation MANUAL = id("rewards/manual");
+    private static final ResourceLocation AUTO = id("rewards/auto");
+    private static final ResourceLocation FIRST = id("rewards/first");
+    private static final ResourceLocation CHECKMARK = id("rewards/checkmark");
+    private static final ResourceLocation OVERFLOW = id("rewards/overflow");
+    private static final String REWARDS = ", \"rewards\": [{\"id\": \"diamonds\", \"type\": \"customquesting:item\","
+            + " \"item\": {\"id\": \"minecraft:diamond\"}, \"count\": 3}, {\"id\": \"levels\","
+            + " \"type\": \"customquesting:xp\", \"levels\": 5}]";
+
+    private RewardGameTests() {}
+
+    public static List<TestFunction> create(String emptyStructure) {
+        return List.of(
+                test(emptyStructure, "manualclaimgivesrewardsonce", RewardGameTests::manualClaimGivesRewardsOnce),
+                test(emptyStructure, "autoclaimgivesonlinemembers", RewardGameTests::autoClaimGivesOnlineMembers),
+                test(
+                        emptyStructure,
+                        "autoclaimwaitsforadeadmembertorespawn",
+                        RewardGameTests::autoClaimWaitsForADeadMemberToRespawn),
+                test(emptyStructure, "autoclaimgivesonnextlogin", RewardGameTests::autoClaimGivesOnNextLogin),
+                test(emptyStructure, "claimsstaywiththeplayer", RewardGameTests::claimsStayWithThePlayer),
+                test(
+                        emptyStructure,
+                        "itemrewardsfilltheinventoryanddroptherest",
+                        RewardGameTests::itemRewardsFillTheInventoryAndDropTheRest),
+                test(
+                        emptyStructure,
+                        "checkmarkclickcompletesthetask",
+                        RewardGameTests::checkmarkClickCompletesTheTask));
+    }
+
+    private static TestFunction test(String emptyStructure, String name, Consumer<GameTestHelper> body) {
+        return new TestFunction(BATCH, "rewards." + name, emptyStructure, 100, 0L, true, body);
+    }
+
+    // A second claim, as from a second payload in the same tick, gives nothing.
+    private static void manualClaimGivesRewardsOnce(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        QuestIndex index = index();
+        ServerPlayer player = TestPlayers.join(server);
+        List<RewardKey> claimed = new ArrayList<>();
+        QuestEvents.Listener listener = recordClaims(player, claimed);
+        QuestEvents.INSTANCE.subscribe(listener);
+        try {
+            RewardClaims claims = new RewardClaims(server, () -> index);
+            claims.claim(player, MANUAL);
+            assertRewards(helper, player, 0, 0, "before the quest is complete");
+
+            QuestStates.of(server, index).complete(player.getUUID(), index.indexOf(MANUAL));
+            assertRewards(helper, player, 0, 0, "before the player claims");
+            claims.claim(player, MANUAL);
+            claims.claim(player, MANUAL);
+            assertRewards(helper, player, 3, 5, "after two claims");
+            helper.assertValueEqual(
+                    claimed,
+                    List.of(new RewardKey(MANUAL, "diamonds"), new RewardKey(MANUAL, "levels")),
+                    "the claimed events");
+        } finally {
+            QuestEvents.INSTANCE.unsubscribe(listener);
+            TestPlayers.leave(player);
+        }
+        helper.succeed();
+    }
+
+    private static void autoClaimGivesOnlineMembers(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        QuestIndex index = index();
+        ServerPlayer player = TestPlayers.join(server);
+        ServerPlayer teammate = TestPlayers.join(server);
+        TeamChanges.of(server).joined(teammate.getUUID(), player.getUUID());
+        RewardClaims claims = new RewardClaims(server, () -> index);
+        QuestEvents.INSTANCE.subscribe(claims);
+        try {
+            QuestStates.of(server, index).complete(player.getUUID(), index.indexOf(AUTO));
+            assertRewards(helper, player, 3, 5, "for the player");
+            assertRewards(helper, teammate, 3, 5, "for the teammate");
+        } finally {
+            QuestEvents.INSTANCE.unsubscribe(claims);
+            TestPlayers.leave(player);
+            TestPlayers.leave(teammate);
+        }
+        helper.succeed();
+    }
+
+    // The rewards would be lost when the player respawns, so they wait until then.
+    private static void autoClaimWaitsForADeadMemberToRespawn(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        QuestIndex index = index();
+        ServerPlayer player = TestPlayers.join(server);
+        player.setGameMode(GameType.SURVIVAL);
+        RewardClaims claims = new RewardClaims(server, () -> index);
+        QuestEvents.INSTANCE.subscribe(claims);
+        ServerPlayer respawned = player;
+        try {
+            player.kill();
+            QuestStates.of(server, index).complete(player.getUUID(), index.indexOf(AUTO));
+            helper.assertFalse(
+                    ProgressStore.get(server).claims(player.getUUID()).isClaimed(new RewardKey(AUTO, "diamonds")),
+                    "the reward was claimed while the player was dead");
+
+            respawned = server.getPlayerList().respawn(player, false, Entity.RemovalReason.KILLED);
+            claims.claimAuto(respawned);
+            assertRewards(helper, respawned, 3, 5, "after respawning");
+        } finally {
+            QuestEvents.INSTANCE.unsubscribe(claims);
+            TestPlayers.leave(respawned);
+        }
+        helper.succeed();
+    }
+
+    // Only auto quests are claimed on login.
+    private static void autoClaimGivesOnNextLogin(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        QuestIndex index = index();
+        GameProfile profile = new GameProfile(UUID.randomUUID(), "test-player");
+        TestPlayers.leave(TestPlayers.join(server, profile));
+        QuestStates states = QuestStates.of(server, index);
+        states.complete(profile.getId(), index.indexOf(AUTO));
+        states.complete(profile.getId(), index.indexOf(MANUAL));
+
+        ServerPlayer player = TestPlayers.join(server, profile);
+        try {
+            new RewardClaims(server, () -> index).claimAuto(player);
+            assertRewards(helper, player, 3, 5, "after logging in");
+            helper.assertTrue(
+                    ProgressStore.get(server).claims(profile.getId()).isClaimed(new RewardKey(AUTO, "diamonds")),
+                    "Expected the auto quest's reward claimed");
+            helper.assertFalse(
+                    ProgressStore.get(server).claims(profile.getId()).isClaimed(new RewardKey(MANUAL, "diamonds")),
+                    "Expected the manual quest's reward to wait for the player");
+        } finally {
+            TestPlayers.leave(player);
+        }
+        helper.succeed();
+    }
+
+    // The player claims on their team of one, then joins a team that has completed the same quest and another one.
+    private static void claimsStayWithThePlayer(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        QuestIndex index = index();
+        ServerPlayer player = TestPlayers.join(server);
+        UUID team = UUID.randomUUID();
+        try {
+            QuestStates states = QuestStates.of(server, index);
+            RewardClaims claims = new RewardClaims(server, () -> index);
+            states.complete(player.getUUID(), index.indexOf(MANUAL));
+            claims.claim(player, MANUAL);
+            states.complete(team, index.indexOf(MANUAL));
+            states.complete(team, index.indexOf(FIRST));
+
+            TeamChanges.of(server).joined(player.getUUID(), team);
+            claims.claim(player, MANUAL);
+            assertRewards(helper, player, 3, 5, "after claiming a claimed quest on the new team");
+            claims.claim(player, FIRST);
+            assertRewards(helper, player, 6, 10, "after claiming the new team's quest");
+        } finally {
+            TestPlayers.leave(player);
+        }
+        helper.succeed();
+    }
+
+    // 70 ender pearls are 5 stacks of 16 or fewer. The inventory has room for 2 of them, and the rest drops at the
+    // player's feet.
+    private static void itemRewardsFillTheInventoryAndDropTheRest(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        QuestIndex index = index();
+        ServerPlayer player = TestPlayers.join(server);
+        List<ItemEntity> dropped = List.of();
+        try {
+            // In creative, the inventory takes everything and voids what doesn't fit.
+            player.setGameMode(GameType.SURVIVAL);
+            Inventory inventory = player.getInventory();
+            for (int slot = 2; slot < inventory.items.size(); slot++) {
+                inventory.items.set(slot, new ItemStack(Items.STONE, 64));
+            }
+            QuestStates.of(server, index).complete(player.getUUID(), index.indexOf(OVERFLOW));
+            new RewardClaims(server, () -> index).claim(player, OVERFLOW);
+
+            helper.assertValueEqual(inventory.getItem(0).getCount(), 16, "the first stack");
+            helper.assertValueEqual(inventory.getItem(1).getCount(), 16, "the second stack");
+            helper.assertValueEqual(
+                    inventory.getItem(0).get(DataComponents.RARITY), Rarity.EPIC, "the given item's rarity");
+            dropped = helper.getLevel()
+                    .getEntitiesOfClass(
+                            ItemEntity.class,
+                            player.getBoundingBox().inflate(1),
+                            item -> item.getItem().is(Items.ENDER_PEARL));
+            helper.assertValueEqual(
+                    dropped.stream().mapToInt(item -> item.getItem().getCount()).sum(), 38, "the dropped pearls");
+            helper.assertValueEqual(player.totalExperience, 7, "the experience points");
+        } finally {
+            dropped.forEach(ItemEntity::discard);
+            TestPlayers.leave(player);
+        }
+        helper.succeed();
+    }
+
+    // Clicks that name another task, a quest off the frontier or a missing quest, and a spectator's click, change
+    // nothing.
+    private static void checkmarkClickCompletesTheTask(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        QuestIndex index = index();
+        ServerPlayer player = TestPlayers.join(server);
+        UUID team = player.getUUID();
+        try {
+            QuestStates states = QuestStates.of(server, index);
+            CheckmarkTask.click(player, index, states, CHECKMARK, "ready");
+            helper.assertFalse(states.isComplete(team, index.indexOf(CHECKMARK)), "the locked quest is complete");
+
+            states.complete(team, index.indexOf(FIRST));
+            CheckmarkTask.click(player, index, states, CHECKMARK, "other");
+            CheckmarkTask.click(player, index, states, id("rewards/missing"), "ready");
+            player.setGameMode(GameType.SPECTATOR);
+            CheckmarkTask.click(player, index, states, CHECKMARK, "ready");
+            helper.assertFalse(
+                    states.isComplete(team, index.indexOf(CHECKMARK)), "the quest is complete after wrong clicks");
+
+            player.setGameMode(GameType.SURVIVAL);
+            CheckmarkTask.click(player, index, states, CHECKMARK, "ready");
+            helper.assertTrue(states.isComplete(team, index.indexOf(CHECKMARK)), "Expected the quest complete");
+        } finally {
+            TestPlayers.leave(player);
+        }
+        helper.succeed();
+    }
+
+    private static QuestEvents.Listener recordClaims(ServerPlayer player, List<RewardKey> claimed) {
+        return new QuestEvents.Listener() {
+            @Override
+            public void claimed(UUID claimer, RewardKey reward) {
+                if (claimer.equals(player.getUUID())) {
+                    claimed.add(reward);
+                }
+            }
+        };
+    }
+
+    private static void assertRewards(
+            GameTestHelper helper, ServerPlayer player, int diamonds, int levels, String when) {
+        helper.assertValueEqual(player.getInventory().countItem(Items.DIAMOND), diamonds, "the diamonds " + when);
+        helper.assertValueEqual(player.experienceLevel, levels, "the levels " + when);
+    }
+
+    private static QuestIndex index() {
+        Codec<Quest> codec = Quest.codec(CustomQuesting.taskTypes(), CustomQuesting.rewardTypes(), false);
+        return new QuestIndex(
+                Map.of(id("book"), decode(Book.CODEC, "{\"format\": 1}")),
+                Map.of(CHAPTER, decode(Chapter.CODEC, "{\"format\": 1, \"title\": \"Rewards\"}")),
+                Map.of(
+                        MANUAL, decode(codec, "{\"title\": \"Manual\"" + REWARDS + "}"),
+                        AUTO, decode(codec, "{\"title\": \"Auto\", \"claim\": \"auto\"" + REWARDS + "}"),
+                        FIRST, decode(codec, "{\"title\": \"First\"" + REWARDS + "}"),
+                        OVERFLOW,
+                                decode(
+                                        codec,
+                                        "{\"title\": \"Overflow\", \"rewards\": [{\"id\": \"pearls\","
+                                                + " \"type\": \"customquesting:item\", \"item\": {\"id\":"
+                                                + " \"minecraft:ender_pearl\", \"components\": {\"minecraft:rarity\":"
+                                                + " \"epic\"}}, \"count\": 70}, {\"id\": \"points\","
+                                                + " \"type\": \"customquesting:xp\", \"points\": 7}]}"),
+                        CHECKMARK,
+                                decode(
+                                        codec,
+                                        "{\"title\": \"Checkmark\", \"dependencies\": [\"" + FIRST + "\"],"
+                                                + " \"tasks\": [{\"id\": \"ready\","
+                                                + " \"type\": \"customquesting:checkmark\"}]}")),
+                List.of());
+    }
+
+    private static <A> A decode(Codec<A> codec, String json) {
+        return codec.parse(JsonOps.INSTANCE, JsonParser.parseString(json)).getOrThrow();
+    }
+
+    private static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(CustomQuesting.MOD_ID, "gametest_" + path);
+    }
+}

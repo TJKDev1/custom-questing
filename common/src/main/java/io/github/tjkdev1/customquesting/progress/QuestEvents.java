@@ -19,6 +19,12 @@ public final class QuestEvents {
         listeners[listeners.length - 1] = listener;
     }
 
+    public void unsubscribe(Listener listener) {
+        listeners = Arrays.stream(listeners)
+                .filter(other -> !other.equals(listener))
+                .toArray(Listener[]::new);
+    }
+
     void started(UUID team, ResourceLocation quest) {
         for (Listener listener : listeners) {
             listener.started(team, quest);

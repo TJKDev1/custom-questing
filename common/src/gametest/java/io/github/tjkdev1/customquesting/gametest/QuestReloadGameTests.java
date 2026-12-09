@@ -48,7 +48,6 @@ public final class QuestReloadGameTests {
             "tasks customquesting:break",
             "tasks customquesting:breed",
             "tasks customquesting:brew",
-            "tasks customquesting:checkmark",
             "tasks customquesting:craft",
             "tasks customquesting:criterion",
             "tasks customquesting:enchant",
@@ -69,10 +68,8 @@ public final class QuestReloadGameTests {
             "rewards customquesting:choice",
             "rewards customquesting:command",
             "rewards customquesting:effect",
-            "rewards customquesting:item",
             "rewards customquesting:loot_table",
-            "rewards customquesting:random",
-            "rewards customquesting:xp");
+            "rewards customquesting:random");
 
     private QuestReloadGameTests() {}
 
