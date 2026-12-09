@@ -110,7 +110,7 @@ Two people can edit the same book at once: two web editors, or a web editor and 
 
 On a remote server, the client relays edits to the server, which applies them only if the player has edit permission. The server opens no port of its own. A direct connection to a server without a game client belongs in the Web addon.
 
-Without live sync, the mod watches `config/customquesting/pack/` in singleplayer and runs the quest-only reload on change. On servers, run `/customquesting reload`.
+Without live sync, the mod watches `config/customquesting/pack/` in singleplayer. Once the folder has had no change for 250 ms, it runs the quest-only reload, so a save that writes several files reloads once. On servers, run `/customquesting reload`.
 
 ## Permissions
 
