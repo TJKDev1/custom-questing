@@ -6,6 +6,7 @@ import io.github.tjkdev1.customquesting.pack.PackEditor;
 import io.github.tjkdev1.customquesting.pack.PackWatcher;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.pack.QuestReloadCommand;
+import io.github.tjkdev1.customquesting.progress.CompletionNotices;
 import io.github.tjkdev1.customquesting.progress.ProgressStore;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.progress.RewardClaims;
@@ -82,5 +83,8 @@ public final class CustomQuestingFabric implements ModInitializer {
         ServerLifecycleEvents.SERVER_STARTED.register(
                 server -> RewardClaims.serverStarted(server, QUEST_LOADER::index));
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> RewardClaims.serverStopped());
+        ServerLifecycleEvents.SERVER_STARTED.register(
+                server -> CompletionNotices.serverStarted(server, QUEST_LOADER::index));
+        ServerLifecycleEvents.SERVER_STOPPED.register(server -> CompletionNotices.serverStopped());
     }
 }

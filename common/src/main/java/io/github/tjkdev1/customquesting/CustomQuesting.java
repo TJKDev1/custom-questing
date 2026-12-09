@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting;
 import io.github.tjkdev1.customquesting.compat.Integrations;
 import io.github.tjkdev1.customquesting.network.CheckmarkClick;
 import io.github.tjkdev1.customquesting.network.ClaimRequest;
+import io.github.tjkdev1.customquesting.network.QuestCompleted;
 import io.github.tjkdev1.customquesting.network.ServerBoundPayloads;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.platform.Platform;
@@ -18,11 +19,16 @@ import io.github.tjkdev1.customquesting.reward.ItemReward;
 import io.github.tjkdev1.customquesting.reward.LootTableReward;
 import io.github.tjkdev1.customquesting.reward.XpReward;
 import io.github.tjkdev1.customquesting.task.CheckmarkTask;
+import net.minecraft.resources.ResourceLocation;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public final class CustomQuesting {
     public static final String MOD_ID = "customquesting";
+    public static final ResourceLocation QUEST_COMPLETED_SOUND =
+            ResourceLocation.fromNamespaceAndPath(MOD_ID, "quest.completed");
+    public static final ResourceLocation REWARDS_READY_SOUND =
+            ResourceLocation.fromNamespaceAndPath(MOD_ID, "quest.rewards_ready");
 
     private static final Logger LOGGER = LoggerFactory.getLogger(CustomQuesting.class);
 
@@ -30,6 +36,9 @@ public final class CustomQuesting {
 
     public static void init(QuestLoader loader) {
         Platform platform = Platform.CURRENT;
+        platform.registerSoundEvent(QUEST_COMPLETED_SOUND);
+        platform.registerSoundEvent(REWARDS_READY_SOUND);
+        platform.registerClientBound(QuestCompleted.TYPE, QuestCompleted.STREAM_CODEC);
         LOGGER.info(
                 "Custom Questing loaded on {} with integrations for {}",
                 platform.loaderName(),

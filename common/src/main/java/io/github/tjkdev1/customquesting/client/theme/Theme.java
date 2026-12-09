@@ -13,7 +13,7 @@ import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
 
 // Font is a font id: examplepack:serif is assets/examplepack/font/serif.json.
-public record Theme(Map<QuestState, NodeStyle> states, ResourceLocation font) {
+public record Theme(Map<QuestState, NodeStyle> states, ResourceLocation font, Sounds sounds) {
     private static final Codec<Map<QuestState, NodeStyle>> STATES =
             RecordCodecBuilder.create(instance -> instance.group(
                             state(QuestState.LOCKED),
@@ -35,7 +35,8 @@ public record Theme(Map<QuestState, NodeStyle> states, ResourceLocation font) {
 
     public static final Codec<Theme> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                     Fields.required("states", STATES).forGetter(Theme::states),
-                    Fields.required("font", ResourceLocation.CODEC).forGetter(Theme::font))
+                    Fields.required("font", ResourceLocation.CODEC).forGetter(Theme::font),
+                    Fields.required("sounds", Sounds.CODEC).forGetter(Theme::sounds))
             .apply(instance, Theme::new));
 
     public Theme {
@@ -56,6 +57,16 @@ public record Theme(Map<QuestState, NodeStyle> states, ResourceLocation font) {
             throw new IllegalStateException("The theme codec requires every quest state, but " + state + " is missing");
         }
         return style;
+    }
+
+    // Sound event ids. See docs/DESIGN.md#sounds-and-toasts.
+    public record Sounds(ResourceLocation click, ResourceLocation questCompleted, ResourceLocation rewardsReady) {
+        static final Codec<Sounds> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                        Fields.required("click", ResourceLocation.CODEC).forGetter(Sounds::click),
+                        Fields.required("quest_completed", ResourceLocation.CODEC)
+                                .forGetter(Sounds::questCompleted),
+                        Fields.required("rewards_ready", ResourceLocation.CODEC).forGetter(Sounds::rewardsReady))
+                .apply(instance, Sounds::new));
     }
 
     // Shape and icon are GUI sprite ids: customquesting:theme/shape/circle is

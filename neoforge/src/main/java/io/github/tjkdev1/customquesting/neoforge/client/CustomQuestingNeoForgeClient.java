@@ -1,10 +1,13 @@
 package io.github.tjkdev1.customquesting.neoforge.client;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
+import io.github.tjkdev1.customquesting.client.QuestToasts;
 import io.github.tjkdev1.customquesting.client.UiTestKey;
 import io.github.tjkdev1.customquesting.client.editor.EditorExportCommand;
 import io.github.tjkdev1.customquesting.client.livesync.EditorCommand;
 import io.github.tjkdev1.customquesting.client.theme.ThemeLoader;
+import io.github.tjkdev1.customquesting.neoforge.NeoForgePlatform;
+import io.github.tjkdev1.customquesting.network.QuestCompleted;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandSourceStack;
 import net.neoforged.api.distmarker.Dist;
@@ -21,6 +24,13 @@ import net.neoforged.neoforge.common.NeoForge;
 @Mod(value = CustomQuesting.MOD_ID, dist = Dist.CLIENT)
 public final class CustomQuestingNeoForgeClient {
     public CustomQuestingNeoForgeClient(IEventBus modBus) {
+        NeoForgePlatform.setClientHandler(payload -> {
+            if (!(payload instanceof QuestCompleted completed)) {
+                throw new IllegalStateException(
+                        "No client handler for payload " + payload.type().id());
+            }
+            QuestToasts.show(completed);
+        });
         modBus.addListener(
                 RegisterClientReloadListenersEvent.class, event -> event.registerReloadListener(ThemeLoader.INSTANCE));
         NeoForge.EVENT_BUS.addListener(

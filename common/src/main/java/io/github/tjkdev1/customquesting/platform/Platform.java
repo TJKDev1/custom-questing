@@ -4,11 +4,15 @@ import java.util.Map;
 import java.util.ServiceLoader;
 import java.util.function.BiConsumer;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 
 public interface Platform {
     Platform CURRENT = ServiceLookup.required(
@@ -46,5 +50,11 @@ public interface Platform {
 
     default void send(ServerPlayer player, CustomPacketPayload payload) {
         player.connection.send(new ClientboundCustomPayloadPacket(payload));
+    }
+
+    // Call it from CustomQuesting.init. Fabric registers into the vanilla registry there; NeoForge has frozen it by
+    // then and waits for its RegisterEvent.
+    default void registerSoundEvent(ResourceLocation id) {
+        Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
     }
 }

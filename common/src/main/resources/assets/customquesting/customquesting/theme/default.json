@@ -31,5 +31,10 @@
       "icon": "customquesting:theme/icon/cross",
       "color": "#C24A4A"
     }
+  },
+  "sounds": {
+    "click": "minecraft:ui.button.click",
+    "quest_completed": "customquesting:quest.completed",
+    "rewards_ready": "customquesting:quest.rewards_ready"
   }
 }

@@ -1,0 +1,66 @@
+package io.github.tjkdev1.customquesting.progress;
+
+import io.github.tjkdev1.customquesting.network.QuestCompleted;
+import io.github.tjkdev1.customquesting.platform.Platform;
+import io.github.tjkdev1.customquesting.quest.Claim;
+import io.github.tjkdev1.customquesting.quest.Quest;
+import io.github.tjkdev1.customquesting.quest.QuestIndex;
+import java.util.UUID;
+import java.util.function.BiConsumer;
+import java.util.function.Supplier;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import org.jspecify.annotations.Nullable;
+
+// Tells each online member of a team that it completed a quest, so their client shows a toast and plays a sound. See
+// docs/DESIGN.md#sounds-and-toasts.
+public final class CompletionNotices implements QuestEvents.Listener {
+    // The running server's listener. Read and written on the server thread only.
+    private static @Nullable CompletionNotices running;
+
+    private final MinecraftServer server;
+    private final Supplier<QuestIndex> index;
+    private final ProgressStore store;
+    private final BiConsumer<ServerPlayer, QuestCompleted> send;
+
+    public CompletionNotices(
+            MinecraftServer server, Supplier<QuestIndex> index, BiConsumer<ServerPlayer, QuestCompleted> send) {
+        this.server = server;
+        this.index = index;
+        this.store = ProgressStore.get(server);
+        this.send = send;
+    }
+
+    public static void serverStarted(MinecraftServer server, Supplier<QuestIndex> index) {
+        running = new CompletionNotices(server, index, Platform.CURRENT::send);
+        QuestEvents.INSTANCE.subscribe(running);
+    }
+
+    public static void serverStopped() {
+        if (running != null) {
+            QuestEvents.INSTANCE.unsubscribe(running);
+            running = null;
+        }
+    }
+
+    // A quest missing from the index was completed through another index, as GameTests do with their own books.
+    @Override
+    public void completed(UUID team, ResourceLocation id) {
+        QuestIndex quests = index.get();
+        int quest = quests.indexOf(id);
+        if (quest < 0) {
+            return;
+        }
+        Quest definition = quests.quest(quest);
+        QuestCompleted notice = new QuestCompleted(
+                id,
+                definition.title().toComponent(),
+                quests.claim(quest) == Claim.MANUAL && !definition.rewards().isEmpty());
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            if (QuestStates.teamOf(store, player.getUUID()).equals(team)) {
+                send.accept(player, notice);
+            }
+        }
+    }
+}

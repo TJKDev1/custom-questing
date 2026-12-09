@@ -1,6 +1,7 @@
 package io.github.tjkdev1.customquesting.client.ui;
 
 import io.github.tjkdev1.customquesting.client.render.QuestCanvas;
+import java.util.function.IntConsumer;
 
 // A list of equal-height rows that draws only the rows inside its bounds, so its cost per frame doesn't depend on the
 // row count.
@@ -15,6 +16,8 @@ public final class ScrollList {
 
     private final int rowHeight;
     private final RowRenderer rows;
+    private final IntConsumer clicked;
+    private final Runnable clickSound;
     private final Scroller scroller = new Scroller();
     private final Scrollbar scrollbar = new Scrollbar(scroller);
     private int rowCount;
@@ -23,9 +26,12 @@ public final class ScrollList {
     private int right;
     private int bottom;
 
-    public ScrollList(int rowHeight, RowRenderer rows) {
+    // clickSound plays before clicked runs, on every row click. See docs/DESIGN.md#sounds-and-toasts.
+    public ScrollList(int rowHeight, RowRenderer rows, IntConsumer clicked, Runnable clickSound) {
         this.rowHeight = rowHeight;
         this.rows = rows;
+        this.clicked = clicked;
+        this.clickSound = clickSound;
     }
 
     public void setBounds(int left, int top, int right, int bottom) {
@@ -50,8 +56,17 @@ public final class ScrollList {
         return Math.min(rowCount, Math.ceilDiv(scroller.offset() + bottom - top, rowHeight));
     }
 
+    // The row under the point, or -1 if no row is there.
+    public int rowAt(double x, double y) {
+        if (x < left || x >= rowsRight() || y < top || y >= bottom) {
+            return -1;
+        }
+        int row = ((int) y - top + scroller.offset()) / rowHeight;
+        return row < rowCount ? row : -1;
+    }
+
     public void render(QuestCanvas canvas) {
-        int rowsRight = scroller.canScroll() ? right - Scrollbar.WIDTH : right;
+        int rowsRight = rowsRight();
         canvas.fill(left, top, right, bottom, PANEL_COLOR);
         canvas.pushScissor(left, top, rowsRight, bottom);
         int end = visibleRowEnd();
@@ -60,6 +75,10 @@ public final class ScrollList {
         }
         canvas.popScissor();
         scrollbar.render(canvas);
+    }
+
+    private int rowsRight() {
+        return scroller.canScroll() ? right - Scrollbar.WIDTH : right;
     }
 
     public boolean mouseScrolled(double mouseX, double mouseY, double amount) {
@@ -71,7 +90,16 @@ public final class ScrollList {
     }
 
     public boolean mouseClicked(double mouseX, double mouseY) {
-        return scrollbar.mouseClicked(mouseX, mouseY);
+        if (scrollbar.mouseClicked(mouseX, mouseY)) {
+            return true;
+        }
+        int row = rowAt(mouseX, mouseY);
+        if (row < 0) {
+            return false;
+        }
+        clickSound.run();
+        clicked.accept(row);
+        return true;
     }
 
     public boolean mouseDragged(double mouseY) {

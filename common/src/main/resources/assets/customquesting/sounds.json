@@ -1,0 +1,8 @@
+{
+  "quest.completed": {
+    "sounds": [{ "name": "minecraft:entity.player.levelup", "type": "event" }]
+  },
+  "quest.rewards_ready": {
+    "sounds": [{ "name": "minecraft:ui.toast.challenge_complete", "type": "event" }]
+  }
+}

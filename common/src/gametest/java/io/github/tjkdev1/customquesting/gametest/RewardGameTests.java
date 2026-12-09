@@ -5,6 +5,7 @@ import static io.github.tjkdev1.customquesting.gametest.TestBooks.decode;
 import com.mojang.authlib.GameProfile;
 import com.mojang.serialization.Codec;
 import io.github.tjkdev1.customquesting.CustomQuesting;
+import io.github.tjkdev1.customquesting.progress.CompletionNotices;
 import io.github.tjkdev1.customquesting.progress.PlayerClaims;
 import io.github.tjkdev1.customquesting.progress.ProgressStore;
 import io.github.tjkdev1.customquesting.progress.QuestEvents;
@@ -84,10 +85,11 @@ public final class RewardGameTests {
                         emptyStructure,
                         "missingloottablesandadvancementsareskipped",
                         RewardGameTests::missingLootTablesAndAdvancementsAreSkipped),
+                test(emptyStructure, "checkmarkclickcompletesthetask", RewardGameTests::checkmarkClickCompletesTheTask),
                 test(
                         emptyStructure,
-                        "checkmarkclickcompletesthetask",
-                        RewardGameTests::checkmarkClickCompletesTheTask));
+                        "completionnoticereachesonlytheteam",
+                        RewardGameTests::completionNoticeReachesOnlyTheTeam));
     }
 
     private static TestFunction test(String emptyStructure, String name, Consumer<GameTestHelper> body) {
@@ -362,6 +364,42 @@ public final class RewardGameTests {
             GameTestHelper helper, ServerPlayer player, int diamonds, int levels, String when) {
         helper.assertValueEqual(player.getInventory().countItem(Items.DIAMOND), diamonds, "the diamonds " + when);
         helper.assertValueEqual(player.experienceLevel, levels, "the levels " + when);
+    }
+
+    // The manual quest's rewards wait for a claim, so its notice says they're ready. The auto quest's are given.
+    private static void completionNoticeReachesOnlyTheTeam(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        QuestIndex index = index();
+        ServerPlayer player = TestPlayers.join(server);
+        ServerPlayer teammate = TestPlayers.join(server);
+        ServerPlayer outsider = TestPlayers.join(server);
+        TeamChanges.of(server).joined(teammate.getUUID(), player.getUUID());
+        List<String> sent = new ArrayList<>();
+        CompletionNotices notices = new CompletionNotices(
+                server,
+                () -> index,
+                (to, notice) -> sent.add(to.getUUID() + " " + notice.quest() + " "
+                        + notice.title().getString() + " " + notice.rewardsReady()));
+        QuestEvents.INSTANCE.subscribe(notices);
+        try {
+            QuestStates states = QuestStates.of(server, index);
+            states.complete(player.getUUID(), index.indexOf(MANUAL));
+            states.complete(player.getUUID(), index.indexOf(AUTO));
+            helper.assertValueEqual(
+                    sent,
+                    List.of(
+                            player.getUUID() + " " + MANUAL + " Manual true",
+                            teammate.getUUID() + " " + MANUAL + " Manual true",
+                            player.getUUID() + " " + AUTO + " Auto false",
+                            teammate.getUUID() + " " + AUTO + " Auto false"),
+                    "the notices sent");
+        } finally {
+            QuestEvents.INSTANCE.unsubscribe(notices);
+            TestPlayers.leave(player);
+            TestPlayers.leave(teammate);
+            TestPlayers.leave(outsider);
+        }
+        helper.succeed();
     }
 
     private static QuestIndex index() {
