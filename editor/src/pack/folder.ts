@@ -1,24 +1,72 @@
-// Reads only data/<namespace>/customquesting/ and editor-data/, so a pack's assets and a .git folder aren't walked.
-export async function readFolder(root: FileSystemDirectoryHandle): Promise<Map<string, Uint8Array>> {
-	const files = new Map<string, Uint8Array>();
+import type { PackFiles } from "./pack.ts";
+
+// The parts of FileSystemDirectoryHandle and FileSystemFileHandle the editor uses, so tests can list a folder.
+export interface Folder {
+	kind: "directory";
+	name: string;
+	getDirectoryHandle(name: string): Promise<Folder>;
+	values(): AsyncIterable<Folder | FolderFile>;
+}
+
+interface FolderFile {
+	kind: "file";
+	name: string;
+	getFile(): Promise<{ bytes(): Promise<Uint8Array> }>;
+}
+
+// Lists only data/<namespace>/customquesting/ and editor-data/, so a pack's assets and a .git folder aren't walked.
+// Quest folders are listed one chapter at a time: walking the scale fixture's 10,000 quest files takes Chromium over
+// 2 s. A file is read when the pack asks for it.
+export async function listFolder(root: Folder): Promise<PackFiles> {
+	const files = new Map<string, FolderFile>();
+	const questFolders = new Map<string, Folder>();
 	const data = await findDirectory(root, "data");
 	for await (const namespace of data?.values() ?? []) {
 		const folder = namespace.kind === "directory" ? await findDirectory(namespace, "customquesting") : undefined;
-		if (folder !== undefined) {
-			await readAll(folder, `data/${namespace.name}/customquesting/`, files);
+		for await (const entry of folder?.values() ?? []) {
+			const path = `data/${namespace.name}/customquesting/${entry.name}`;
+			if (entry.kind === "file") {
+				files.set(path, entry);
+			} else if (entry.name === "quest") {
+				questFolders.set(namespace.name, entry);
+			} else {
+				await listAll(entry, `${path}/`, files);
+			}
 		}
 	}
 	const editorData = await findDirectory(root, "editor-data");
 	if (editorData !== undefined) {
-		await readAll(editorData, "editor-data/", files);
+		await listAll(editorData, "editor-data/", files);
 	}
-	return files;
+	return {
+		paths: [...files.keys()],
+		listQuests: async (chapter) => {
+			const [namespace = "", path = ""] = chapter.split(":");
+			let folder = questFolders.get(namespace);
+			for (const name of path.split("/")) {
+				folder = folder === undefined ? undefined : await findDirectory(folder, name);
+			}
+			const quests: string[] = [];
+			for await (const entry of folder?.values() ?? []) {
+				if (entry.kind === "file" && entry.name.endsWith(".json")) {
+					const file = `data/${namespace}/customquesting/quest/${path}/${entry.name}`;
+					files.set(file, entry);
+					quests.push(file);
+				}
+			}
+			return quests.sort();
+		},
+		read: async (path) => {
+			const file = files.get(path);
+			if (file === undefined) {
+				throw new Error(`The pack folder has no file ${path}`);
+			}
+			return (await file.getFile()).bytes();
+		},
+	};
 }
 
-async function findDirectory(
-	parent: FileSystemDirectoryHandle,
-	name: string,
-): Promise<FileSystemDirectoryHandle | undefined> {
+async function findDirectory(parent: Folder, name: string): Promise<Folder | undefined> {
 	try {
 		return await parent.getDirectoryHandle(name);
 	} catch (e) {
@@ -29,13 +77,13 @@ async function findDirectory(
 	}
 }
 
-async function readAll(directory: FileSystemDirectoryHandle, prefix: string, files: Map<string, Uint8Array>) {
+async function listAll(directory: Folder, prefix: string, files: Map<string, FolderFile>) {
 	for await (const entry of directory.values()) {
 		const path = prefix + entry.name;
 		if (entry.kind === "directory") {
-			await readAll(entry, `${path}/`, files);
+			await listAll(entry, `${path}/`, files);
 		} else {
-			files.set(path, await (await entry.getFile()).bytes());
+			files.set(path, entry);
 		}
 	}
 }
