@@ -27,7 +27,7 @@ public final class SyncedProgress {
     private final Map<ResourceLocation, ProgressUpdate.QuestProgress> quests = new HashMap<>();
     private final Set<ResourceLocation> frontier = new HashSet<>();
 
-    SyncedProgress(Consumer<OpenChapter> send) {
+    public SyncedProgress(Consumer<OpenChapter> send) {
         this.send = send;
     }
 
