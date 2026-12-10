@@ -18,6 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 
 // Each loader registers these through a @GameTestGenerator method and passes its empty structure. Each test migrates
 // the server's progress to this book, which a login in another test would undo, so each runs in a batch of its own.
@@ -80,6 +81,12 @@ public final class SubmissionGameTests {
                     Submissions.handIn(player, INDEX, states, HOLD, "stone");
                     Submissions.handIn(player, INDEX, states, HAND_IN, "missing");
                     Submissions.handIn(player, INDEX, states, id("submissions/missing"), "dirt");
+                    player.setGameMode(GameType.SPECTATOR);
+                    Submissions.handIn(player, INDEX, states, HAND_IN, "dirt");
+                    player.setGameMode(GameType.SURVIVAL);
+                    player.setHealth(0);
+                    Submissions.handIn(player, INDEX, states, HAND_IN, "dirt");
+                    player.setHealth(player.getMaxHealth());
 
                     helper.assertValueEqual(player.getInventory().countItem(Items.DIRT), 64, "the dirt");
                     helper.assertValueEqual(player.getInventory().countItem(Items.STONE), 64, "the stone");
@@ -89,6 +96,12 @@ public final class SubmissionGameTests {
                                     .count(NEXT, "more"),
                             0L,
                             "the locked quest's count");
+                    helper.assertValueEqual(
+                            ProgressStore.get(player.server)
+                                    .team(player.getUUID())
+                                    .count(HAND_IN, "dirt"),
+                            0L,
+                            "the count after a spectator's and a dead player's hand-ins");
                     TestPlayers.leave(player);
                     helper.succeed();
                 }));

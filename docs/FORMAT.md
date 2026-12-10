@@ -147,7 +147,7 @@ Each type's fragment in `format/schema/task/` lists its fields. Every task also 
 
 A filter field left out matches anything. `from` lists [store](COMPAT.md#resources-and-stores) ids. A file writes the inventory as `inventory`, which reads as `minecraft:inventory`. A store that no installed mod registers holds nothing.
 
-With `"consume": true`, the player hands in from the detail panel. The server takes what the task still needs only if the listed stores hold all of it, so a hand-in never takes part of the amount. It accepts a hand-in only for a task with `consume` in a quest on the team's frontier that the player can see.
+With `"consume": true`, the player hands in from the detail panel. The server takes what the task still needs only if the listed stores hold all of it, so a hand-in never takes part of the amount. It accepts a hand-in only from a living player who isn't a spectator, for a task with `consume` in a quest on the team's frontier that the player can see.
 
 "Built on" names the vanilla trigger where one exists. Every trigger in the table exists in 1.21.1. GameTests in `common/src/gametest` fire each one through the code the game runs for the action, from the packet handler where there is one. What they showed:
 

@@ -5,6 +5,7 @@ import com.google.gson.JsonParser;
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Unit;
 import com.mojang.serialization.MapCodec;
+import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.network.ChapterManifest;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.progress.ProgressStore;
@@ -15,6 +16,7 @@ import io.github.tjkdev1.customquesting.quest.ItemFilter;
 import io.github.tjkdev1.customquesting.quest.Quest;
 import io.github.tjkdev1.customquesting.quest.QuestIndex;
 import io.github.tjkdev1.customquesting.quest.RewardType;
+import io.github.tjkdev1.customquesting.quest.SubmissionTask;
 import io.github.tjkdev1.customquesting.quest.TaskType;
 import io.github.tjkdev1.customquesting.quest.TypeRegistry;
 import io.github.tjkdev1.customquesting.reward.ChoiceReward;
@@ -361,17 +363,11 @@ public final class QuestReloadGameTests {
         return enchantments.get().getLevel(enchantment(server, Enchantments.SHARPNESS));
     }
 
-    // No task type the mod registers reads an item filter yet, so this test's loader has a type that is only a filter.
+    // Migrating progress to the book fingerprints each task by encoding it, which for these filters needs the server's
+    // registries.
     private static void itemFilterNamingEnchantmentsLoads(GameTestHelper helper, Path configDirectory) {
         MinecraftServer server = helper.getLevel().getServer();
-        var types = new Types(new TypeRegistry<>(), new TypeRegistry<>());
-        types.tasks()
-                .register(new TaskType<>(
-                        ResourceLocation.fromNamespaceAndPath(ENCHANTED, "filter"),
-                        ItemFilter.CODEC.fieldOf("item"),
-                        new TaskShape.Manual<>(),
-                        false,
-                        List.of()));
+        var types = new Types(CustomQuesting.taskTypes(), new TypeRegistry<>());
         QuestLoader loader = types.loader(configDirectory);
         Path pack = loader.folder().resolve("data").resolve(ENCHANTED);
         deleteTree(pack);
@@ -379,10 +375,10 @@ public final class QuestReloadGameTests {
         create(
                 pack.resolve("customquesting/quest/enchanted/filters.json"),
                 "{\"title\":\"Filters\",\"tasks\":["
-                        + "{\"id\":\"components\",\"type\":\"enchantedpack:filter\",\"item\":"
+                        + "{\"id\":\"components\",\"type\":\"customquesting:item\",\"item\":"
                         + "{\"id\":\"minecraft:iron_sword\",\"components\":"
                         + "{\"minecraft:enchantments\":{\"levels\":{\"minecraft:sharpness\":2}}}}},"
-                        + "{\"id\":\"predicate\",\"type\":\"enchantedpack:filter\",\"item\":"
+                        + "{\"id\":\"predicate\",\"type\":\"customquesting:item\",\"item\":"
                         + "{\"predicate\":{\"predicates\":{\"minecraft:enchantments\":"
                         + "[{\"enchantments\":\"minecraft:sharpness\",\"levels\":{\"min\":2}}]}}}}]}");
         TestReloads.waitFor(server, load(loader, server));
@@ -393,10 +389,11 @@ public final class QuestReloadGameTests {
         sharp.enchant(enchantment(server, Enchantments.SHARPNESS), 2);
         ItemStack blunt = new ItemStack(Items.IRON_SWORD);
         for (Entry<?> task : quest.tasks()) {
-            ItemFilter filter = (ItemFilter) task.value();
+            ItemFilter filter = (ItemFilter) ((SubmissionTask<?>) task.value()).filter();
             helper.assertTrue(filter.test(sharp), task.id() + " matches a sword with Sharpness II");
             helper.assertFalse(filter.test(blunt), task.id() + " matches a sword without enchantments");
         }
+        QuestStates.of(server, index);
         deleteTree(pack);
         helper.succeed();
     }

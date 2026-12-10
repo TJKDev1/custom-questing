@@ -14,11 +14,12 @@ public final class Submissions {
     private Submissions() {}
 
     // The client is untrusted: the quest has to be on the team's frontier and visible to the player, and the task one
-    // the player hands in. Spectators are ignored, as they are for every task.
+    // the player hands in. Spectators are ignored, as they are for every task, and so is a dead player, whose levels
+    // and items are about to go.
     public static void handIn(
             ServerPlayer player, QuestIndex index, QuestStates states, ResourceLocation id, String task) {
         int quest = index.indexOf(id);
-        if (quest < 0 || player.isSpectator()) {
+        if (quest < 0 || player.isSpectator() || !player.isAlive()) {
             return;
         }
         UUID team = states.team(player.getUUID());

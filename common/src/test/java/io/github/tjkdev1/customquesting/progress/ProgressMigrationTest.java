@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.JavaOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import io.github.tjkdev1.customquesting.quest.Entry;
@@ -19,8 +20,11 @@ import io.github.tjkdev1.customquesting.quest.TypeRegistry;
 import io.github.tjkdev1.customquesting.task.TaskShape;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Stream;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Unit;
 import org.junit.jupiter.api.Test;
@@ -327,6 +331,9 @@ class ProgressMigrationTest {
                 .tasks()
                 .get(0);
 
-        assertEquals(ProgressStore.fingerprint(five), ProgressStore.fingerprint(nine));
+        RegistryOps<Object> ops =
+                HolderLookup.Provider.create(Stream.empty()).createSerializationContext(JavaOps.INSTANCE);
+
+        assertEquals(ProgressStore.fingerprint(five, ops), ProgressStore.fingerprint(nine, ops));
     }
 }
