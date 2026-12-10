@@ -6,8 +6,11 @@ import io.github.tjkdev1.customquesting.client.UiTestKey;
 import io.github.tjkdev1.customquesting.client.editor.EditorExportCommand;
 import io.github.tjkdev1.customquesting.client.editor.ItemAtlasExport;
 import io.github.tjkdev1.customquesting.client.livesync.EditorCommand;
+import io.github.tjkdev1.customquesting.client.sync.SyncedBook;
 import io.github.tjkdev1.customquesting.client.theme.ThemeLoader;
+import io.github.tjkdev1.customquesting.network.ChapterManifest;
 import io.github.tjkdev1.customquesting.network.ProtocolVersion;
+import io.github.tjkdev1.customquesting.network.PublicChapter;
 import io.github.tjkdev1.customquesting.network.QuestCompleted;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
@@ -17,6 +20,7 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientConfigurationNetworking;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
@@ -63,6 +67,12 @@ public final class CustomQuestingFabricClient implements ClientModInitializer {
                 FabricClientCommandSource::sendFeedback,
                 FabricClientCommandSource::sendError));
         ClientTickEvents.END_CLIENT_TICK.register(client -> ItemAtlasExport.tick());
+        ClientPlayNetworking.registerGlobalReceiver(
+                ChapterManifest.TYPE, (payload, context) -> SyncedBook.handle(payload));
+        ClientPlayNetworking.registerGlobalReceiver(
+                PublicChapter.TYPE, (payload, context) -> SyncedBook.handle(payload));
+        // Fabric API doesn't say which thread fires DISCONNECT.
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(SyncedBook::disconnected));
         if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
             KeyBindingHelper.registerKeyBinding(UiTestKey.KEY);
             ClientTickEvents.END_CLIENT_TICK.register(UiTestKey::openScreenOnPress);

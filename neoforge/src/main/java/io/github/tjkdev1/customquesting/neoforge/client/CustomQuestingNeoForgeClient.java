@@ -6,8 +6,11 @@ import io.github.tjkdev1.customquesting.client.UiTestKey;
 import io.github.tjkdev1.customquesting.client.editor.EditorExportCommand;
 import io.github.tjkdev1.customquesting.client.editor.ItemAtlasExport;
 import io.github.tjkdev1.customquesting.client.livesync.EditorCommand;
+import io.github.tjkdev1.customquesting.client.sync.SyncedBook;
 import io.github.tjkdev1.customquesting.client.theme.ThemeLoader;
 import io.github.tjkdev1.customquesting.neoforge.NeoForgePlatform;
+import io.github.tjkdev1.customquesting.network.ChapterManifest;
+import io.github.tjkdev1.customquesting.network.PublicChapter;
 import io.github.tjkdev1.customquesting.network.QuestCompleted;
 import net.minecraft.client.Minecraft;
 import net.minecraft.commands.CommandSourceStack;
@@ -16,6 +19,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.fml.loading.FMLPaths;
+import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 import net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent;
@@ -29,8 +33,11 @@ public final class CustomQuestingNeoForgeClient {
         NeoForgePlatform.setClientHandler(payload -> {
             if (payload instanceof QuestCompleted completed) {
                 QuestToasts.show(completed);
+            } else if (payload instanceof ChapterManifest || payload instanceof PublicChapter) {
+                SyncedBook.handle(payload);
             }
         });
+        NeoForge.EVENT_BUS.addListener(ClientPlayerNetworkEvent.LoggingOut.class, event -> SyncedBook.disconnected());
         modBus.addListener(
                 RegisterClientReloadListenersEvent.class, event -> event.registerReloadListener(ThemeLoader.INSTANCE));
         NeoForge.EVENT_BUS.addListener(

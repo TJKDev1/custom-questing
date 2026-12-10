@@ -5,6 +5,7 @@ import com.google.gson.JsonParser;
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Unit;
 import com.mojang.serialization.MapCodec;
+import io.github.tjkdev1.customquesting.network.ChapterManifest;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.progress.ProgressStore;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
@@ -26,6 +27,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
@@ -40,6 +42,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
@@ -88,7 +91,9 @@ public final class QuestReloadGameTests {
 
     private QuestReloadGameTests() {}
 
-    public static List<TestFunction> create(String emptyStructure, QuestLoader loader, Path configDirectory) {
+    // openChannels lets a test player receive the mod's payloads, as a client with the mod would.
+    public static List<TestFunction> create(
+            String emptyStructure, QuestLoader loader, Path configDirectory, Consumer<ServerPlayer> openChannels) {
         return List.of(
                 test(
                         emptyStructure,
@@ -113,7 +118,17 @@ public final class QuestReloadGameTests {
                 test(
                         emptyStructure,
                         "itemfilternamingenchantmentsloads",
-                        helper -> itemFilterNamingEnchantmentsLoads(helper, configDirectory)));
+                        helper -> itemFilterNamingEnchantmentsLoads(helper, configDirectory)),
+                test(
+                        emptyStructure,
+                        "questreloadsendsamanifestwithonlytheeditedchaptershashchanged",
+                        helper -> questReloadSendsAManifestWithOnlyTheEditedChaptersHashChanged(
+                                helper, loader, openChannels, QuestReloadGameTests::runReloadCommand)),
+                test(
+                        emptyStructure,
+                        "watchedreloadsendsamanifestwithonlytheeditedchaptershashchanged",
+                        helper -> questReloadSendsAManifestWithOnlyTheEditedChaptersHashChanged(
+                                helper, loader, openChannels, loader::reloadChanged)));
     }
 
     private static TestFunction test(String emptyStructure, String name, Consumer<GameTestHelper> body) {
@@ -386,8 +401,64 @@ public final class QuestReloadGameTests {
         helper.succeed();
     }
 
+    // Uses the loader each loader registered, reloaded as an operator or the singleplayer PackWatcher would. The game
+    // registers no task types yet and skips every canonical quest, so the test edits a quest without tasks.
+    private static void questReloadSendsAManifestWithOnlyTheEditedChaptersHashChanged(
+            GameTestHelper helper,
+            QuestLoader loader,
+            Consumer<ServerPlayer> openChannels,
+            Consumer<MinecraftServer> reload) {
+        MinecraftServer server = helper.getLevel().getServer();
+        Path pack = copyCanonicalPack(loader.folder());
+        Path edited = pack.resolve("customquesting/quest/getting_started/sync.json");
+        create(edited, "{\"title\": \"Before\"}");
+        ServerPlayer player = TestPlayers.join(server);
+        openChannels.accept(player);
+        TestReloads.waitFor(
+                server, server.reloadResources(server.getPackRepository().getSelectedIds()));
+        Map<ResourceLocation, Long> before = hashes(lastManifest(player));
+        write(edited, "{\"title\": \"After\"}");
+        reload.accept(server);
+        Map<ResourceLocation, Long> after = hashes(lastManifest(player));
+        helper.assertValueEqual(after.keySet(), before.keySet(), "the chapters in the manifest");
+        helper.assertValueEqual(
+                before.keySet().stream()
+                        .filter(chapter -> !Objects.equals(before.get(chapter), after.get(chapter)))
+                        .collect(Collectors.toSet()),
+                Set.of(ResourceLocation.fromNamespaceAndPath(NAMESPACE, "getting_started")),
+                "the chapters whose hash changed");
+        TestPlayers.leave(player);
+        deleteTree(pack);
+        helper.succeed();
+    }
+
     private static Holder<Enchantment> enchantment(MinecraftServer server, ResourceKey<Enchantment> key) {
         return server.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(key);
+    }
+
+    private static void runReloadCommand(MinecraftServer server) {
+        server.getCommands().performPrefixedCommand(server.createCommandSourceStack(), "customquesting reload");
+    }
+
+    // The last manifest sent to the player since the previous call.
+    private static ChapterManifest lastManifest(ServerPlayer player) {
+        ChapterManifest last = null;
+        for (Object message : TestPlayers.received(player)) {
+            if (message instanceof ClientboundCustomPayloadPacket packet
+                    && packet.payload() instanceof ChapterManifest manifest) {
+                last = manifest;
+            }
+        }
+        if (last == null) {
+            throw new GameTestAssertException("Expected a chapter manifest to be sent");
+        }
+        return last;
+    }
+
+    private static Map<ResourceLocation, Long> hashes(ChapterManifest manifest) {
+        Map<ResourceLocation, Long> hashes = new HashMap<>();
+        manifest.chapters().forEach(chapter -> hashes.put(chapter.id(), chapter.hash()));
+        return hashes;
     }
 
     private record Types(TypeRegistry<TaskType<?>> tasks, TypeRegistry<RewardType<?>> rewards) {

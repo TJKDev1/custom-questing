@@ -45,6 +45,7 @@ public interface Platform {
             StreamCodec<? super RegistryFriendlyByteBuf, T> codec,
             BiConsumer<T, ServerPlayer> handler);
 
+    // The client's handler is set by each loader's client entry point; a dedicated server only sends the payload.
     <T extends CustomPacketPayload> void registerClientBound(
             CustomPacketPayload.Type<T> type, StreamCodec<? super RegistryFriendlyByteBuf, T> codec);
 

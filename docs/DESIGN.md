@@ -163,11 +163,11 @@ Target: a book of 10,000 quests in 200 chapters plays and edits without visible 
 
 ### Sync
 
-On join, the server sends a manifest: the chapter list with a content hash per chapter. The client asks for a chapter when the player opens it.
+On join, the server sends a manifest: the chapter list with a content hash per chapter. The client asks for a chapter when the player opens it. The server answers a player once per chapter for each manifest it sends them, so a client can't make it send the same chapter again and again.
 
 A chapter is sent in two parts:
 
-- **Public part:** every quest that has `visible` or `locked` visibility. It's the same for every player, so the client caches it on disk, keyed by server and hash. After a reload, only chapters whose hash changed are fetched again.
+- **Public part:** every quest that has `visible` or `locked` visibility. It's the same for every player, so the client caches it on disk, keyed by server and hash. After a reload, only chapters whose hash changed are fetched again. The client names the server by the address it connected to, or by the folder of the world it hosts. The client picks the name, not the server, so a server can't point the client at another server's cache and learn from its requests what that cache holds.
 - **Reveals:** `hidden` and `secret` quests the player's team can now see. Sent per team as they're revealed, never cached on disk.
 
 Progress is sent per open chapter, plus changes to the frontier and pinned quests. Hidden and secret quests never reach a client that can't see them.

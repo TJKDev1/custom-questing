@@ -103,6 +103,27 @@ public record Quest(
                 Quest::checkUniqueIds);
     }
 
+    // Notes are for authors, so players never receive them.
+    public Quest withoutNotes() {
+        return new Quest(
+                title,
+                subtitle,
+                icon,
+                position,
+                shape,
+                size,
+                dependencies,
+                visibility,
+                description,
+                tasksRequired,
+                tasks,
+                rewards,
+                optional,
+                claim,
+                previousIds,
+                null);
+    }
+
     // Progress and claims are keyed by these ids, so a task and a reward can't share one either.
     private static DataResult<Quest> checkUniqueIds(Quest quest) {
         Set<String> seen = new HashSet<>();

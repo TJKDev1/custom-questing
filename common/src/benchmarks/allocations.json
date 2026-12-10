@@ -1,4 +1,6 @@
 {
+  "io.github.tjkdev1.customquesting.network.BookSyncBenchmark.repeatedRequest": 0,
+  "io.github.tjkdev1.customquesting.network.BookSyncBenchmark.unknownChapter": 0,
   "io.github.tjkdev1.customquesting.platform.PlatformBenchmark.loaderName": 0,
   "io.github.tjkdev1.customquesting.quest.ItemFilterBenchmark.components": 0,
   "io.github.tjkdev1.customquesting.quest.ItemFilterBenchmark.id": 0,

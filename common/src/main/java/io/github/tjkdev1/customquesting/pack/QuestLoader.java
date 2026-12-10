@@ -6,6 +6,7 @@ import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.JavaOps;
 import com.mojang.serialization.JsonOps;
 import io.github.tjkdev1.customquesting.CustomQuesting;
+import io.github.tjkdev1.customquesting.network.BookSync;
 import io.github.tjkdev1.customquesting.progress.ProgressStore;
 import io.github.tjkdev1.customquesting.quest.Book;
 import io.github.tjkdev1.customquesting.quest.CanonicalWriter;
@@ -34,6 +35,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.StringJoiner;
@@ -43,7 +45,10 @@ import java.util.function.Function;
 import java.util.stream.Stream;
 import net.minecraft.FileUtil;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderOwner;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.RegistryOps;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.PackResources;
@@ -83,6 +88,7 @@ public final class QuestLoader {
     private final Codec<Quest> experimentalQuest;
     private Decoded decoded = Decoded.EMPTY;
     private QuestIndex index = link(Decoded.EMPTY);
+    private BookSync sync = BookSync.EMPTY;
     private Map<Path, Stamp> modified = Map.of();
     private List<Layer> layers = List.of();
     // Before the first data pack load, a file that names a registry entry fails to decode.
@@ -105,6 +111,10 @@ public final class QuestLoader {
         return index;
     }
 
+    public BookSync sync() {
+        return sync;
+    }
+
     // Every file that failed to decode, by file id, such as examplepack:customquesting/book/main.json. The quest files
     // among them are skipped in index() too.
     public Map<ResourceLocation, DecodeError> errors() {
@@ -114,7 +124,15 @@ public final class QuestLoader {
     // The listener for one data pack load, given the registry lookup vanilla gives RecipeManager for that load. While
     // the load runs, the lookup creates the tags the files name; they're bound once the load is done.
     public PreparableReloadListener listener(HolderLookup.Provider registries) {
-        RegistryOps<?> loadOps = registries.createSerializationContext(JsonOps.INSTANCE);
+        RegistryOps<?> loadOps = RegistryOps.create(JsonOps.INSTANCE, new RegistryOps.RegistryInfoLookup() {
+            @Override
+            public <T> Optional<RegistryOps.RegistryInfo<T>> lookup(ResourceKey<? extends Registry<? extends T>> key) {
+                return registries
+                        .lookup(key)
+                        .map(lookup ->
+                                new RegistryOps.RegistryInfo<>(owner(lookup), lookup, lookup.registryLifecycle()));
+            }
+        });
         return new SimplePreparableReloadListener<Prepared>() {
             @Override
             protected Prepared prepare(ResourceManager resources, ProfilerFiller profiler) {
@@ -126,6 +144,16 @@ public final class QuestLoader {
                 QuestLoader.this.apply(prepared);
             }
         };
+    }
+
+    // Vanilla wraps each registry's lookup in delegates for the load, but only the registry's own lookup owns its
+    // holders, and BookSync can encode a holder only against its owner.
+    static <T> HolderOwner<T> owner(HolderLookup.RegistryLookup<T> lookup) {
+        HolderLookup.RegistryLookup<T> owner = lookup;
+        while (owner instanceof HolderLookup.RegistryLookup.Delegate<T> delegate) {
+            owner = delegate.parent();
+        }
+        return owner;
     }
 
     Prepared prepare(ResourceManager resources, RegistryOps<?> loadOps) {
@@ -150,7 +178,7 @@ public final class QuestLoader {
 
     void apply(Prepared prepared) {
         long start = System.nanoTime();
-        int errors = swap(prepared.update());
+        int errors = swap(prepared.update(), BookSync.EMPTY, prepared.ops());
         modified = prepared.modified();
         layers = prepared.layers();
         ops = prepared.ops();
@@ -181,7 +209,7 @@ public final class QuestLoader {
         }
         List<Layer> current = layers;
         Update update = update(decoded, files, file -> findTopmost(current, file), ops);
-        int errors = swap(update);
+        int errors = swap(update, sync, ops);
         modified = markUnread(listed, update);
         logSummary(System.nanoTime() - start, errors);
         return update.chapters();
@@ -231,10 +259,12 @@ public final class QuestLoader {
                         CanonicalWriter.format(kind.schema(), codec, value, editOps.withParent(JavaOps.INSTANCE)));
     }
 
-    // The quest-only reload on a running server, which migrates progress to the new book before anything writes to it.
+    // The quest-only reload on a running server. It migrates progress to the new book before anything writes to it,
+    // then sends every player a manifest, because the new BookSync answers only players it sent one.
     public Set<ResourceLocation> reloadChanged(MinecraftServer server) {
         Set<ResourceLocation> chapters = reloadChanged();
         ProgressStore.get(server).migrate(index);
+        sync.sendManifests(server);
         return chapters;
     }
 
@@ -386,10 +416,10 @@ public final class QuestLoader {
         return new QuestIndex(withDefault(decoded.books()), decoded.chapters(), decoded.quests(), skipped);
     }
 
-    // Links the update and swaps it in. Logs the files it decoded that failed, the link problems in the chapters it
-    // changed, and the link problems elsewhere that the previous index didn't have. Returns the number of files with
-    // errors in the whole book.
-    private int swap(Update update) {
+    // Links the update and swaps it in, with the public parts of unchanged chapters taken from previous. Logs the files
+    // it decoded that failed, the link problems in the chapters it changed, and the link problems elsewhere that the
+    // previous index didn't have. Returns the number of files with errors in the whole book.
+    private int swap(Update update, BookSync previous, RegistryOps<?> ops) {
         Decoded next = update.decoded();
         QuestIndex linked = link(next);
         next.errors().forEach((file, error) -> {
@@ -425,6 +455,17 @@ public final class QuestLoader {
                 LOGGER.warn("Linked {} with problems: {}", Kind.QUEST.file(id), described);
             }
         }
+        Map<ResourceLocation, Book> books = withDefault(next.books());
+        ResourceLocation book = QuestIndex.defaultBook(books.keySet());
+        sync = BookSync.build(
+                Objects.requireNonNull(books.get(book)),
+                linked.chaptersOf(book),
+                next.chapters(),
+                linked,
+                stableQuest,
+                ops,
+                previous,
+                update.chapters());
         decoded = next;
         index = linked;
         int unknownChapters = next.quests().size() - linked.size();

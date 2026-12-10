@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Unit;
 import com.mojang.serialization.JsonOps;
+import com.mojang.serialization.Lifecycle;
 import com.mojang.serialization.MapCodec;
 import io.github.tjkdev1.customquesting.quest.DecodeError;
 import io.github.tjkdev1.customquesting.quest.Quest;
@@ -29,8 +30,10 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Stream;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.MappedRegistry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.RegistryOps;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.PackLocationInfo;
 import net.minecraft.server.packs.PackType;
@@ -112,6 +115,17 @@ class QuestLoaderTest {
                 List.of(id("examplepack", "start"), id("othermod", "start")),
                 loader.index().chaptersOf(id("examplepack", "main")));
         assertEquals(Map.of(), loader.errors());
+    }
+
+    @Test
+    void ownerIsTheRegistryLookupUnderTheLoadsDelegates() {
+        HolderLookup.RegistryLookup<Object> registry = new MappedRegistry<>(
+                        ResourceKey.createRegistryKey(id("examplepack", "things")), Lifecycle.stable())
+                .asLookup();
+        HolderLookup.RegistryLookup.Delegate<Object> tagAdding = () -> registry;
+        HolderLookup.RegistryLookup.Delegate<Object> dispatched = () -> tagAdding;
+        assertSame(registry, QuestLoader.owner(dispatched));
+        assertSame(registry, QuestLoader.owner(registry));
     }
 
     @Test
