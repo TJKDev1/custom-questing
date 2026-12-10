@@ -35,3 +35,21 @@ jobs:
         with:
           name: jmh-${{ github.sha }}
           path: ${{ runner.temp }}/jmh.json
+
+  # Lists findings in the run's summary. A scheduled run that breaches a budget or slows down opens an issue.
+  # Runs apart from jmh so the token that writes issues never runs Gradle.
+  report:
+    needs: jmh
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: python3 -I scripts/check_benchmarks.py "$GITHUB_RUN_ID" "$EVENT"
