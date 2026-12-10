@@ -1,6 +1,8 @@
 package io.github.tjkdev1.customquesting.network;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.JsonOps;
 import io.github.tjkdev1.customquesting.HotPath;
 import io.github.tjkdev1.customquesting.platform.Platform;
@@ -16,6 +18,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Supplier;
@@ -35,6 +38,8 @@ public final class BookSync {
     public static final BookSync EMPTY = new BookSync(Book.DEFAULT, List.of(), List.of(), Map.of());
     private static final Logger LOGGER = LoggerFactory.getLogger(BookSync.class);
     private static final String EMPTY_PART = "{}";
+    private static final Codec<Map<ResourceLocation, Dynamic<?>>> PART =
+            Codec.unboundedMap(ResourceLocation.CODEC, Codec.PASSTHROUGH);
 
     private final ChapterManifest manifest;
     private final ChapterManifest operatorManifest;
@@ -78,14 +83,17 @@ public final class BookSync {
             RegistryOps<?> ops,
             BookSync previous,
             Set<ResourceLocation> changed) {
-        Codec<Map<ResourceLocation, Quest>> partCodec = Codec.unboundedMap(ResourceLocation.CODEC, questCodec);
         List<ChapterManifest.Entry> entries = new ArrayList<>(order.size());
         List<ChapterManifest.Problem> problems = new ArrayList<>();
         Map<ResourceLocation, Part> parts = new HashMap<>();
         for (ResourceLocation id : order) {
             Part part = previous.parts.get(id);
             if (part == null || changed.contains(id)) {
-                part = part(id, encode(id, index, partCodec, ops));
+                List<ChapterManifest.Problem> unencoded = new ArrayList<>();
+                // toStableString sorts keys, so the same quests always give the same text and hash.
+                String quests = GsonHelper.toStableString(
+                        encode(id, index, questCodec, ops.withParent(JsonOps.INSTANCE), unencoded));
+                part = part(id, quests, unencoded);
             }
             parts.put(id, part);
             Chapter chapter = chapters.get(id);
@@ -94,9 +102,7 @@ public final class BookSync {
             }
             entries.add(new ChapterManifest.Entry(
                     id, chapter.title(), chapter.icon(), chapter.group(), chapter.order(), part.hash()));
-            if (part.tooLarge() != null) {
-                problems.add(new ChapterManifest.Problem(id, null, part.tooLarge()));
-            }
+            problems.addAll(part.problems());
             addProblems(id, index, problems);
         }
         List<ChapterManifest.Problem> sent =
@@ -105,9 +111,9 @@ public final class BookSync {
     }
 
     // A part the payload can't hold is sent empty, so players see an empty chapter instead of being disconnected.
-    private static Part part(ResourceLocation chapter, String quests) {
+    private static Part part(ResourceLocation chapter, String quests, List<ChapterManifest.Problem> problems) {
         if (quests.length() <= PublicChapter.MAX_LENGTH) {
-            return new Part(new PublicChapter(chapter, quests), PublicChapter.hash(quests), null);
+            return new Part(new PublicChapter(chapter, quests), PublicChapter.hash(quests), List.copyOf(problems));
         }
         LOGGER.warn(
                 "Sending chapter {} empty: its visible and locked quests take {} characters, and a chapter can take {}",
@@ -116,26 +122,41 @@ public final class BookSync {
                 PublicChapter.MAX_LENGTH);
         DecodeError tooLarge =
                 new DecodeError("", DecodeError.Reason.CHAPTER_TOO_LARGE, Integer.toString(quests.length()));
-        return new Part(new PublicChapter(chapter, EMPTY_PART), PublicChapter.hash(EMPTY_PART), tooLarge);
+        problems.add(new ChapterManifest.Problem(chapter, null, tooLarge));
+        return new Part(new PublicChapter(chapter, EMPTY_PART), PublicChapter.hash(EMPTY_PART), List.copyOf(problems));
     }
 
-    // toStableString sorts keys, so the same quests always give the same text and hash.
-    private static String encode(
+    // Each quest is encoded on its own, so one that fails is left out and reported instead of failing the load. See
+    // docs/FORMAT.md#bad-data.
+    private static <T> T encode(
             ResourceLocation chapter,
             QuestIndex index,
-            Codec<Map<ResourceLocation, Quest>> partCodec,
-            RegistryOps<?> ops) {
-        Map<ResourceLocation, Quest> quests = new HashMap<>();
+            Codec<Quest> questCodec,
+            RegistryOps<T> ops,
+            List<ChapterManifest.Problem> unencoded) {
+        Map<ResourceLocation, Dynamic<?>> quests = new HashMap<>();
         IntList members = index.questsIn(chapter);
         for (int i = 0; i < members.size(); i++) {
             int quest = members.getInt(i);
             Quest found = index.quest(quest);
-            if (found.visibility() == Visibility.VISIBLE || found.visibility() == Visibility.LOCKED) {
-                quests.put(index.id(quest), found.withoutNotes());
+            if (found.visibility() != Visibility.VISIBLE && found.visibility() != Visibility.LOCKED) {
+                continue;
+            }
+            ResourceLocation id = index.id(quest);
+            DataResult<T> encoded = questCodec.encodeStart(ops, found.withoutNotes());
+            Optional<DataResult.Error<T>> error = encoded.error();
+            if (error.isPresent()) {
+                LOGGER.warn(
+                        "Leaving quest {} out of chapter {}: it failed to encode: {}",
+                        id,
+                        chapter,
+                        error.get().message());
+                unencoded.add(new ChapterManifest.Problem(id, found.position(), DecodeError.of(error.get())));
+            } else {
+                quests.put(id, new Dynamic<>(ops, encoded.getOrThrow()));
             }
         }
-        return GsonHelper.toStableString(
-                partCodec.encodeStart(ops.withParent(JsonOps.INSTANCE), quests).getOrThrow());
+        return PART.encodeStart(ops, quests).getOrThrow();
     }
 
     private static void addProblems(
@@ -210,6 +231,5 @@ public final class BookSync {
         return part == null ? null : part.payload();
     }
 
-    private record Part(
-            PublicChapter payload, long hash, @Nullable DecodeError tooLarge) {}
+    private record Part(PublicChapter payload, long hash, List<ChapterManifest.Problem> problems) {}
 }
