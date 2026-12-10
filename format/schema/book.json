@@ -24,7 +24,7 @@
       "default": "manual"
     },
     "chapter_groups": {
-      "description": "Groups chapters can name in their group field, in the order the chapter list shows them.",
+      "description": "Groups chapters can name in their group field, in the order the chapter list shows them. A repeated id shows once, as its first entry.",
       "type": "array",
       "items": {
         "type": "object",
