@@ -84,6 +84,11 @@ class FtbTextTest {
     }
 
     @Test
+    void fourBackslashesKeepThreeAndTheAmpersandAsFtbQuestsShowsThem() {
+        assertEquals("a\\\\\\\\\\\\&lb", markup("a\\\\\\\\&lb"));
+    }
+
+    @Test
     void ampersandBeforeASpaceStaysText() {
         assertEquals("Salt & **pepper**", markup("Salt & &lpepper"));
         assertEquals(Set.of("& before a space kept as text"), problems);

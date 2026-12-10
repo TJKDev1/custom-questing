@@ -199,6 +199,43 @@ class FtbQuestsImporterTest {
     }
 
     @Test
+    void dependencyIdThatIsntHexStopsTheImport(@TempDir Path source) throws IOException {
+        Files.createDirectories(source.resolve("chapters"));
+        Files.writeString(source.resolve("chapters/tools.snbt"), """
+                { id: "1000000000000001", quests: [{ id: "1000000000000002", dependencies: ["zz"] }] }""");
+
+        IllegalArgumentException failure = assertThrows(
+                IllegalArgumentException.class,
+                () -> FtbQuestsImporter.run(source, pack.resolve("broken"), REGISTRIES));
+
+        assertEquals("chapters/tools.snbt: id zz isn't hex", failure.getMessage());
+    }
+
+    @Test
+    void questIdUsedTwiceStopsTheImport(@TempDir Path source) throws IOException {
+        Files.createDirectories(source.resolve("chapters"));
+        Files.writeString(source.resolve("chapters/tools.snbt"), """
+                { id: "1000000000000001", quests: [{ id: "1000000000000002" }, { id: "1000000000000002" }] }""");
+
+        IllegalArgumentException failure = assertThrows(
+                IllegalArgumentException.class,
+                () -> FtbQuestsImporter.run(source, pack.resolve("broken"), REGISTRIES));
+
+        assertEquals("chapters/tools.snbt: quest id 1000000000000002 is used twice", failure.getMessage());
+    }
+
+    @Test
+    void emptyGroupMeansTheDefaultGroup(@TempDir Path source) throws IOException {
+        Files.createDirectories(source.resolve("chapters"));
+        Files.writeString(source.resolve("chapters/tools.snbt"), """
+                { id: "1000000000000001", group: "", quests: [{ id: "1000000000000002", title: "Pick" }] }""");
+
+        FtbQuestsImporter.run(source, pack.resolve("grouped"), REGISTRIES);
+
+        assertTrue(Files.exists(pack.resolve("grouped/data/ftbquests/customquesting/quest/tools/pick.json")));
+    }
+
+    @Test
     void reportListsEverythingNotConvertedExactly() {
         assertEquals(
                 List.of(
