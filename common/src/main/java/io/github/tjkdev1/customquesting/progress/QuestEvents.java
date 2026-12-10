@@ -5,7 +5,7 @@ import java.util.UUID;
 import net.minecraft.resources.ResourceLocation;
 
 // The server's one stream of quest events; see docs/COMPAT.md#quest-events. It moves to ..api.. with its first
-// consumer outside the core.
+// consumer outside our jar. compat/kubejs ships inside it, so it doesn't count.
 public final class QuestEvents {
     public static final QuestEvents INSTANCE = new QuestEvents();
 

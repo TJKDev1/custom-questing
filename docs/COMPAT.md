@@ -177,7 +177,7 @@ Consumers: KubeJS, CraftTweaker, Simple Discord Link, chat announcements, toasts
 
 Each module in `compat/<modid>/` has one descriptor: the resource `customquesting/integrations/<modid>.properties`, and the class it names, which implements `Integration`. The resource holds `class`, `minVersion` and `maxVersion`. The range runs from `minVersion`, inclusive, to `maxVersion`, exclusive, in the loader's own version order: Maven's on NeoForge and Fabric Loader's on Fabric. No code names the class.
 
-The core loads a descriptor class only when the mod is present and its version is in range. On startup it looks for the resource for each loaded mod and checks the range before it loads the class. If the version is outside the range, the core logs a warning and skips the module. If loading the class or `register` throws, the core logs it and disables that one module; the game keeps running.
+The core loads a descriptor class only when the mod is present and its version is in range. On startup it looks for the resource for each loaded mod and checks the range before it loads the class. If the version is outside the range, the core logs a warning and skips the module. If loading the class or `register` throws, the core logs it and disables that one module; the game keeps running. A mod that loads plugins from its own list, as KubeJS does from `kubejs.plugins.txt`, gives a module a second entry point that skips this check; see [SCRIPTING.md](SCRIPTING.md#loading).
 
 `Integration` has no side yet. The JEI module, which is client-only, adds it. `register` takes no registrar yet, because the one abstraction that exists, `TeamProvider`, is registered through `TeamChanges.useModProvider` with the team mod's id. `TeamChanges` decides which installed team mod is active; see [DESIGN.md](DESIGN.md#progress-and-teams).
 
@@ -231,7 +231,7 @@ Loaders are the ones with a Minecraft 1.21.1 build on Modrinth, checked 2026-12-
 | FTB Teams (`ftbteams`) | NeoForge, Fabric, from FTB's Maven and CurseForge | `TeamProvider` |
 | Argonauts (`argonauts`), now named Odyssey Allies | NeoForge, Fabric, from Team Resourceful's Maven and from Modrinth, where its 2.0.0 build is tagged 1.21 | `TeamProvider` (guilds) |
 | Open Parties and Claims (`openpartiesandclaims`) | NeoForge, Fabric, from Modrinth's Maven | `TeamProvider` (parties). The mod has no event for party changes, so a mixin on its `PartyManager` reports them |
-| KubeJS | NeoForge | Quest events, functions to complete and reset quests, KubeJS stages as a player value |
+| KubeJS (`kubejs`) | NeoForge | Quest events, functions to complete and reset quests, KubeJS stages as a player value. See [SCRIPTING.md](SCRIPTING.md) |
 | AStages | NeoForge | Player value (stages), writable |
 
 ### Tier 2: experimental, first

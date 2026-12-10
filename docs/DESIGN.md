@@ -9,6 +9,7 @@ Status: draft. [Milestone 0](RELEASES.md#milestone-0-spikes) is in progress on `
 | [EDITORS.md](EDITORS.md) | Web and in-game editors, live sync, permissions, security |
 | [RELEASES.md](RELEASES.md) | Experimental features, branches, versions, publishing, milestones |
 | [COMPAT.md](COMPAT.md) | Mod integrations and the abstractions behind them |
+| [SCRIPTING.md](SCRIPTING.md) | KubeJS events and functions for server scripts |
 
 Custom Questing is licensed under LGPL-3.0 (`COPYING.LESSER`, with the GPL text in `COPYING`). Addons and packs that use the API can use any license.
 

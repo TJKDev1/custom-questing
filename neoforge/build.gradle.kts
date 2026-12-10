@@ -13,12 +13,13 @@ val gametest = sourceSets.create("gametest") {
 }
 
 // FML loads mods from a run's source set classpath, not from its additional runtime classpath, so the run with each team
-// mod has a source set of its own.
+// mod, and the one with KubeJS, has a source set of its own.
 val gametestWithFtbTeams = sourceSets.create("gametestWithFtbTeams")
 val gametestWithOpenPartiesAndClaims = sourceSets.create("gametestWithOpenPartiesAndClaims")
 val gametestWithArgonauts = sourceSets.create("gametestWithArgonauts")
+val gametestWithKubeJs = sourceSets.create("gametestWithKubeJs")
 
-listOf(gametestWithFtbTeams, gametestWithOpenPartiesAndClaims, gametestWithArgonauts).forEach {
+listOf(gametestWithFtbTeams, gametestWithOpenPartiesAndClaims, gametestWithArgonauts, gametestWithKubeJs).forEach {
     configurations.named(it.runtimeClasspathConfigurationName) {
         extendsFrom(configurations[gametest.runtimeClasspathConfigurationName])
     }
@@ -37,6 +38,7 @@ neoForge {
     addModdingDependenciesTo(gametestWithFtbTeams)
     addModdingDependenciesTo(gametestWithOpenPartiesAndClaims)
     addModdingDependenciesTo(gametestWithArgonauts)
+    addModdingDependenciesTo(gametestWithKubeJs)
     runs {
         register("gameTest") {
             type = "gameTestServer"
@@ -67,6 +69,14 @@ neoForge {
             systemProperty("neoforge.enabledGameTestNamespaces", "customquesting")
             loadedMods = setOf(modWithGametests)
         }
+        // The same GameTests with KubeJS installed and compat/kubejs's GameTest scripts in the game directory.
+        register("gameTestWithKubeJs") {
+            type = "gameTestServer"
+            sourceSet = gametestWithKubeJs
+            gameDirectory = file("build/run/gameTestWithKubeJs")
+            systemProperty("neoforge.enabledGameTestNamespaces", "customquesting")
+            loadedMods = setOf(modWithGametests)
+        }
         register("client") {
             client()
             gameDirectory = file("run/client")
@@ -85,12 +95,17 @@ neoForge {
 
 tasks.check {
     dependsOn(
-        "runGameTest", "runGameTestWithFtbTeams", "runGameTestWithOpenPartiesAndClaims", "runGameTestWithArgonauts")
+        "runGameTest",
+        "runGameTestWithFtbTeams",
+        "runGameTestWithOpenPartiesAndClaims",
+        "runGameTestWithArgonauts",
+        "runGameTestWithKubeJs")
 }
 
 val commonJava = configurations.create("commonJava") { isCanBeConsumed = false }
 val commonResources = configurations.create("commonResources") { isCanBeConsumed = false }
 val commonGametestJava = configurations.create("commonGametestJava") { isCanBeConsumed = false }
+val kubeJsGametestScripts = configurations.create("kubeJsGametestScripts") { isCanBeConsumed = false }
 
 dependencies {
     compileOnly(project(":common"))
@@ -108,25 +123,43 @@ dependencies {
     "gametestWithOpenPartiesAndClaimsRuntimeOnly"(libs.openpartiesandclaims.neoforge) { isTransitive = false }
     "gametestWithArgonautsRuntimeOnly"(libs.odyssey.allies.neoforge) { isTransitive = false }
     "gametestWithArgonautsRuntimeOnly"(libs.resourcefullib.neoforge) { isTransitive = false }
+    compileOnly(libs.kubejs.neoforge) { isTransitive = false }
+    compileOnly(libs.rhino) { isTransitive = false }
+    "gametestCompileOnly"(libs.kubejs.neoforge) { isTransitive = false }
+    "gametestWithKubeJsRuntimeOnly"(libs.kubejs.neoforge) { isTransitive = false }
+    "gametestWithKubeJsRuntimeOnly"(libs.rhino) { isTransitive = false }
     testImplementation(testFixtures(project(":common")))
     commonJava(project(":common", "commonJava"))
     commonJava(project(":common-exp", "commonJava"))
     commonJava(project(":compat-ftbteams", "commonJava"))
     commonJava(project(":compat-openpartiesandclaims", "commonJava"))
     commonJava(project(":compat-argonauts", "commonJava"))
+    commonJava(project(":compat-kubejs", "commonJava"))
     commonResources(project(":common", "commonResources"))
     commonResources(project(":common-exp", "commonResources"))
     commonResources(project(":compat-ftbteams", "commonResources"))
     commonResources(project(":compat-openpartiesandclaims", "commonResources"))
     commonResources(project(":compat-argonauts", "commonResources"))
+    commonResources(project(":compat-kubejs", "commonResources"))
     commonGametestJava(project(":common", "commonGametestJava"))
     commonGametestJava(project(":compat-ftbteams", "commonGametestJava"))
     commonGametestJava(project(":compat-openpartiesandclaims", "commonGametestJava"))
     commonGametestJava(project(":compat-argonauts", "commonGametestJava"))
+    commonGametestJava(project(":compat-kubejs", "commonGametestJava"))
+    kubeJsGametestScripts(project(":compat-kubejs", "gametestScripts"))
 }
 
 tasks.compileJava { source(commonJava) }
 tasks.named<JavaCompile>("compileGametestJava") { source(commonGametestJava) }
+
+// A sync, so files removed from compat/kubejs leave the run too. KubeJS writes the rest of the folder on its first start.
+val copyKubeJsGametestScripts = tasks.register<Sync>("copyKubeJsGametestScripts") {
+    from(kubeJsGametestScripts)
+    into(layout.projectDirectory.dir("build/run/gameTestWithKubeJs/kubejs"))
+    preserve { exclude("data/**", "server_scripts/**", "config/common.json") }
+}
+
+tasks.named("runGameTestWithKubeJs") { dependsOn(copyKubeJsGametestScripts) }
 
 tasks.processResources {
     from(commonResources)
