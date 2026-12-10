@@ -94,7 +94,7 @@ class ItemAtlasExportTest {
 
     @Test
     void writtenMessageGivesIconsImagesAndSeconds() {
-        var atlas = ItemAtlasExport.atlas(
+        ItemAtlas atlas = ItemAtlasExport.atlas(
                 List.of(ResourceLocation.withDefaultNamespace("stone"), ResourceLocation.withDefaultNamespace("dirt")));
 
         assertEquals(
