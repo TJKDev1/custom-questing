@@ -5,6 +5,7 @@ import io.github.tjkdev1.customquesting.network.CheckmarkClick;
 import io.github.tjkdev1.customquesting.network.ClaimRequest;
 import io.github.tjkdev1.customquesting.network.OpenChapter;
 import io.github.tjkdev1.customquesting.network.ProgressUpdate;
+import io.github.tjkdev1.customquesting.network.HandInRequest;
 import io.github.tjkdev1.customquesting.network.QuestCompleted;
 import io.github.tjkdev1.customquesting.network.ServerBoundPayloads;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
@@ -24,6 +25,9 @@ import io.github.tjkdev1.customquesting.reward.LootTableReward;
 import io.github.tjkdev1.customquesting.reward.RandomReward;
 import io.github.tjkdev1.customquesting.reward.XpReward;
 import io.github.tjkdev1.customquesting.task.CheckmarkTask;
+import io.github.tjkdev1.customquesting.task.ItemTask;
+import io.github.tjkdev1.customquesting.task.Submissions;
+import io.github.tjkdev1.customquesting.task.XpTask;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import org.slf4j.Logger;
@@ -64,11 +68,17 @@ public final class CustomQuesting {
         });
         platform.registerClientBound(ProgressUpdate.TYPE, ProgressUpdate.STREAM_CODEC);
         ServerBoundPayloads.register(OpenChapter.TYPE, OpenChapter.STREAM_CODEC, ProgressSync::opened);
+        ServerBoundPayloads.register(HandInRequest.TYPE, HandInRequest.STREAM_CODEC, (payload, player) -> {
+            QuestStates states = QuestStates.of(player.server, loader.index());
+            Submissions.handIn(player, loader.index(), states, payload.quest(), payload.task());
+        });
     }
 
     public static TypeRegistry<TaskType<?>> taskTypes() {
         TypeRegistry<TaskType<?>> types = new TypeRegistry<>();
         types.register(CheckmarkTask.TYPE);
+        types.register(ItemTask.TYPE);
+        types.register(XpTask.TYPE);
         return types;
     }
 

@@ -2,6 +2,7 @@ package io.github.tjkdev1.customquesting.fabric;
 
 import io.github.tjkdev1.customquesting.gametest.CriterionTaskGameTests;
 import io.github.tjkdev1.customquesting.gametest.GenericTaskGameTests;
+import io.github.tjkdev1.customquesting.gametest.SubmissionGameTests;
 import io.github.tjkdev1.customquesting.gametest.TaskShapeGameTests;
 import java.util.List;
 import net.fabricmc.fabric.api.entity.FakePlayer;
@@ -23,5 +24,10 @@ public final class CriterionTaskGameTest {
     @GameTestGenerator
     public static List<TestFunction> taskShapes() {
         return TaskShapeGameTests.create(FabricGameTest.EMPTY_STRUCTURE, FakePlayer::get);
+    }
+
+    @GameTestGenerator
+    public static List<TestFunction> submissions() {
+        return SubmissionGameTests.create(FabricGameTest.EMPTY_STRUCTURE);
     }
 }

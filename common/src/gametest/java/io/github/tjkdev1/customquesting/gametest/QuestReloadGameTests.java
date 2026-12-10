@@ -80,15 +80,13 @@ public final class QuestReloadGameTests {
             "tasks customquesting:fish",
             "tasks customquesting:fluid",
             "tasks customquesting:interact",
-            "tasks customquesting:item",
             "tasks customquesting:kill",
             "tasks customquesting:location",
             "tasks customquesting:observe",
             "tasks customquesting:stat",
             "tasks customquesting:tame",
             "tasks customquesting:trade",
-            "tasks customquesting:use",
-            "tasks customquesting:xp");
+            "tasks customquesting:use");
 
     private QuestReloadGameTests() {}
 

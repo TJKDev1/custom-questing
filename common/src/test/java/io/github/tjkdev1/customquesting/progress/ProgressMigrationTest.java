@@ -42,9 +42,9 @@ class ProgressMigrationTest {
     static {
         TypeRegistry<TaskType<?>> tasks = new TypeRegistry<>();
         tasks.register(
-                new TaskType<>(id("item"), ITEM_TASK, new TaskShape.Submission<>(ItemTask::count), false, List.of()));
+                new TaskType<>(id("item"), ITEM_TASK, new TaskShape.Threshold<>(ItemTask::count), false, List.of()));
         tasks.register(
-                new TaskType<>(id("use"), ITEM_TASK, new TaskShape.Submission<>(ItemTask::count), false, List.of()));
+                new TaskType<>(id("use"), ITEM_TASK, new TaskShape.Threshold<>(ItemTask::count), false, List.of()));
         TypeRegistry<RewardType<?>> rewards = new TypeRegistry<>();
         rewards.register(new RewardType<>(id("reward"), MapCodec.unit(Unit.INSTANCE), false, List.of()));
         QUEST = Quest.codec(tasks, rewards, false);
