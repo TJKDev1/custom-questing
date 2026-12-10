@@ -39,6 +39,8 @@ Every file has one canonical serialization: two-space indent, keys in schema ord
 
 Schema order is the order in which the schema first names a key. The schema is read through `$ref` first, then `properties`, then the members of `allOf`, `anyOf` and `oneOf`, then the `then` of each `if` that matches. A task therefore starts with `id` and `type`, then its type's own fields, then `count`, `distinct` and `automation`. Keys the schema doesn't name, such as those inside `components` or `predicate`, keep the order they were written in. The web editor is the exception for keys that look like array indices, such as `"1"`: JavaScript objects put those first, in ascending order. No schema field is named that way.
 
+Numbers are written as JavaScript's `Number::toString` writes them: plain digits from 1e-6 up to below 1e21, exponent form outside. The web editor keeps every digit of a whole number, also past 2^53. A number with more digits than its field's type holds can write back differently in the two editors. The mod reads it as the type its codec decodes, such as a float inside `components`, and writes that value's digits. The web editor rounds a decimal to the nearest double.
+
 Files are written to a temporary file and renamed over the original, so a crash never leaves half a quest on disk.
 
 ## Versions

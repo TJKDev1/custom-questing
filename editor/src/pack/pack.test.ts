@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { strToU8, unzipSync, zipSync } from "fflate";
+import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 import { readPack, unzipPack, zipPack } from "./pack.ts";
 
 const FORMAT = join(import.meta.dirname, "../../../format");
@@ -65,6 +65,13 @@ test("a file that isn't JSON is listed with invalid_value at the root", () => {
 	const file = "data/examplepack/customquesting/quest/farming/broken.json";
 	const pack = readPack(new Map(canonical).set(file, Buffer.from('{ "title": ')));
 	assert.deepEqual(pack.errors, [{ file, path: "", reason: "invalid_value" }]);
+});
+
+test("a whole number past 2^53 passes the schema's integer check", () => {
+	const file = "data/examplepack/customquesting/quest/farming/food.json";
+	const text = strFromU8(canonical.get(file) ?? new Uint8Array()).replace('"count": 20', '"count": 9007199254740993');
+	assert.match(text, /9007199254740993/);
+	assert.deepEqual(readPack(new Map(canonical).set(file, strToU8(text))).errors, []);
 });
 
 test("files in editor-data/ are listed", () => {

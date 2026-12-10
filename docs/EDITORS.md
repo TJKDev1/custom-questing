@@ -36,6 +36,8 @@ One web app, delivered three ways:
 
 The editor reads `data/<namespace>/customquesting/` and `editor-data/` and skips the rest of the pack. It checks each book, chapter and quest file against the schema and lists a file that fails with its JSON path and reason, as `format/fixtures/invalid/` gives them: `missing_field` or `wrong_type`. The mod reports `wrong_type` as `invalid_value`; see [Bad data](FORMAT.md#bad-data). Any other schema failure, and a file that isn't JSON, is `invalid_value`, as in the mod. The other files open as usual.
 
+The editor reads files with `JSON.parse` and the `context` argument it passes to the reviver. It keeps a whole number past 2^53 as `JSON.rawJSON`, so every digit survives. See [Canonical form](FORMAT.md#canonical-form). Both arrived in browsers built on Chromium 114, Firefox 135 and Safari 18.4 ([MDN compatibility data](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/rawJSON#browser_compatibility)). In an earlier browser, a pack with a decimal or a whole number past 2^53 fails to open.
+
 The editor needs item names, icons and tags for whatever mods the pack has. Minecraft's assets can't be redistributed and every pack differs, so the mod exports them. `/customquesting-editor export`, a client command on both loaders, writes `editor-data/` into the pack folder:
 
 - every registered item icon, rendered into a sprite atlas

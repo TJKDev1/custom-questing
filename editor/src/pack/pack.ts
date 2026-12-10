@@ -1,4 +1,5 @@
 import { strFromU8, unzipSync, zipSync } from "fflate";
+import { parseJson } from "../format/canonical.ts";
 import { type FileError, KINDS, type Kind, validate } from "./validate.ts";
 
 export interface Pack {
@@ -23,7 +24,7 @@ export function readPack(files: ReadonlyMap<string, Uint8Array>): Pack {
 		}
 		let error: FileError | null;
 		try {
-			error = validate(kind, JSON.parse(strFromU8(bytes)));
+			error = validate(kind, parseJson(strFromU8(bytes)));
 		} catch (e) {
 			if (!(e instanceof SyntaxError)) {
 				throw e;
