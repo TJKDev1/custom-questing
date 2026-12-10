@@ -8,17 +8,23 @@ import io.github.tjkdev1.customquesting.platform.Platform;
 import io.github.tjkdev1.customquesting.platform.QuestPermission;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.protocol.configuration.ServerConfigurationPacketListener;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.common.IOUtilities;
 import net.neoforged.neoforge.network.event.RegisterConfigurationTasksEvent;
@@ -26,6 +32,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.handling.DirectionalPayloadHandler;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import net.neoforged.neoforge.server.permission.PermissionAPI;
 import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
 import net.neoforged.neoforge.server.permission.handler.DefaultPermissionHandler;
@@ -44,6 +51,14 @@ public final class NeoForgePlatform implements Platform {
     // NeoForge takes payloads only during RegisterPayloadHandlersEvent, which fires after every mod's constructor.
     private static final List<Consumer<PayloadRegistrar>> PAYLOADS = new ArrayList<>();
     private static boolean payloadsRegistered;
+    // Set by CustomQuestingNeoForgeClient. NeoForge takes a client-bound payload's handler on both sides, but a
+    // dedicated server never receives one.
+    private static Consumer<CustomPacketPayload> clientHandler = payload -> {
+        throw new IllegalStateException(
+                "No client handler for payload " + payload.type().id());
+    };
+    // NeoForge freezes the vanilla registries before mod constructors run and opens each in its RegisterEvent.
+    private static final Set<ResourceLocation> SOUND_EVENTS = new LinkedHashSet<>();
 
     @Override
     public String loaderName() {
@@ -88,14 +103,38 @@ public final class NeoForgePlatform implements Platform {
         }));
     }
 
-    // NeoForge takes a handler for the client side too. No client screen reads these payloads yet.
     @Override
     public <T extends CustomPacketPayload> void registerClientBound(
             CustomPacketPayload.Type<T> type, StreamCodec<? super RegistryFriendlyByteBuf, T> codec) {
         if (payloadsRegistered) {
             throw new IllegalStateException("Payload " + type.id() + " registered after RegisterPayloadHandlersEvent");
         }
-        PAYLOADS.add(registrar -> registrar.playToClient(type, codec, (payload, context) -> {}));
+        PAYLOADS.add(
+                registrar -> registrar.playToClient(type, codec, (payload, context) -> clientHandler.accept(payload)));
+    }
+
+    public static void setClientHandler(Consumer<CustomPacketPayload> handler) {
+        clientHandler = handler;
+    }
+
+    // NeoForge throws on a payload whose channel the client didn't open. Every client that passed ProtocolCheck has
+    // opened ours; a GameTest's player hasn't.
+    @Override
+    public void send(ServerPlayer player, CustomPacketPayload payload) {
+        if (player.connection.hasChannel(payload)) {
+            player.connection.send(new ClientboundCustomPayloadPacket(payload));
+        }
+    }
+
+    @Override
+    public void registerSoundEvent(ResourceLocation id) {
+        SOUND_EVENTS.add(id);
+    }
+
+    static void registerSoundEvents(RegisterEvent event) {
+        event.register(
+                Registries.SOUND_EVENT,
+                registry -> SOUND_EVENTS.forEach(id -> registry.register(id, SoundEvent.createVariableRangeEvent(id))));
     }
 
     // Every payload is optional and NeoForge's version of each stays at 1, so NeoForge's own negotiation lets a client

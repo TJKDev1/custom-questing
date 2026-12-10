@@ -21,6 +21,18 @@
         "complete": { "$ref": "#/$defs/node", "description": "Complete, with every reward claimed." },
         "error": { "$ref": "#/$defs/node", "description": "The loader skipped the quest file. Only operators see it." }
       }
+    },
+    "sounds": {
+      "description": "The sound events the quest book plays. A sound event is listed in a resource pack's sounds.json.",
+      "type": "object",
+      "properties": {
+        "click": { "$ref": "#/$defs/sound", "description": "A list row is clicked. Vanilla buttons play their own click." },
+        "quest_completed": { "$ref": "#/$defs/sound", "description": "The player's team completes a quest." },
+        "rewards_ready": {
+          "$ref": "#/$defs/sound",
+          "description": "The player's team completes a quest whose rewards the player claims by hand."
+        }
+      }
     }
   },
   "$defs": {
@@ -35,6 +47,11 @@
           "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
         }
       }
+    },
+    "sound": {
+      "description": "A sound event id, such as minecraft:ui.button.click.",
+      "type": "string",
+      "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
     },
     "sprite": {
       "description": "A GUI sprite id: namespace:path names assets/<namespace>/textures/gui/sprites/<path>.png.",

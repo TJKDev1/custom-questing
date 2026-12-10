@@ -7,6 +7,7 @@ import io.github.tjkdev1.customquesting.pack.PackWatcher;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.pack.QuestPackSource;
 import io.github.tjkdev1.customquesting.pack.QuestReloadCommand;
+import io.github.tjkdev1.customquesting.progress.CompletionNotices;
 import io.github.tjkdev1.customquesting.progress.ProgressStore;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.progress.RewardClaims;
@@ -27,6 +28,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
 import net.neoforged.neoforge.network.event.RegisterConfigurationTasksEvent;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import net.neoforged.neoforge.server.permission.events.PermissionGatherEvent;
 
 @Mod(CustomQuesting.MOD_ID)
@@ -88,6 +90,11 @@ public final class CustomQuestingNeoForge {
         NeoForge.EVENT_BUS.addListener(
                 ServerStartedEvent.class, event -> RewardClaims.serverStarted(event.getServer(), QUEST_LOADER::index));
         NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, event -> RewardClaims.serverStopped());
+        NeoForge.EVENT_BUS.addListener(
+                ServerStartedEvent.class,
+                event -> CompletionNotices.serverStarted(event.getServer(), QUEST_LOADER::index));
+        NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, event -> CompletionNotices.serverStopped());
+        modBus.addListener(RegisterEvent.class, NeoForgePlatform::registerSoundEvents);
         modBus.addListener(RegisterPayloadHandlersEvent.class, NeoForgePlatform::registerPayloads);
         modBus.addListener(RegisterConfigurationTasksEvent.class, NeoForgePlatform::registerConfigurationTasks);
     }

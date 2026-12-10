@@ -86,6 +86,19 @@ class ThemeLoaderTest {
     }
 
     @Test
+    void themeNamesItsOwnSoundAndKeepsTheOthers() throws IOException {
+        write(
+                pack,
+                "examplepack/customquesting/theme/dark.json",
+                "{\"sounds\":{\"quest_completed\":\"examplepack:chime\"}}");
+        load();
+
+        Theme.Sounds sounds = loader.find(DARK).sounds();
+        assertEquals(ResourceLocation.fromNamespaceAndPath("examplepack", "chime"), sounds.questCompleted());
+        assertEquals(ResourceLocation.withDefaultNamespace("ui.button.click"), sounds.click());
+    }
+
+    @Test
     void unknownThemeIsTheDefaultTheme() {
         load();
 

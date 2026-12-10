@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.quest;
 import static io.github.tjkdev1.customquesting.quest.TestBook.id;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -64,6 +65,22 @@ class QuestIndexTest {
         assertEquals(Claim.AUTO, index.claim(index.indexOf(id("auto/default"))));
         assertEquals(Claim.MANUAL, index.claim(index.indexOf(id("auto/own"))));
         assertEquals(Claim.MANUAL, index.claim(index.indexOf(id("lost/default"))));
+    }
+
+    @Test
+    void questsBookIsItsChaptersBookOrTheDefault() {
+        book.book("zdark", ", \"theme\": \"examplepack:dark\"");
+        book.chapter("start", "");
+        book.chapter("dark", ", \"book\": \"examplepack:zdark\"");
+        book.chapter("lost", ", \"book\": \"examplepack:missing\"");
+        book.quest("start/quest", "");
+        book.quest("dark/quest", "");
+        book.quest("lost/quest", "");
+        QuestIndex index = book.build();
+
+        assertNull(index.book(index.indexOf(id("start/quest"))).theme());
+        assertEquals(id("dark"), index.book(index.indexOf(id("dark/quest"))).theme());
+        assertEquals(Book.DEFAULT, index.book(index.indexOf(id("lost/quest"))));
     }
 
     @Test

@@ -16,7 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 // compare protocols and name each other's version.
 public record ProtocolVersion(int protocol, String modVersion) implements CustomPacketPayload {
     // Raise it whenever a payload is added or removed or changes its layout.
-    public static final int PROTOCOL = 3;
+    public static final int PROTOCOL = 4;
 
     public static final Type<ProtocolVersion> TYPE =
             new Type<>(ResourceLocation.fromNamespaceAndPath(CustomQuesting.MOD_ID, "protocol_version"));

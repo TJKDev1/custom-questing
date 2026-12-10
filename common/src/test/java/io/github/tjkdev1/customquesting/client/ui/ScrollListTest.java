@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.tjkdev1.customquesting.client.render.RecordingCanvas;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
@@ -18,8 +19,11 @@ class ScrollListTest {
     private static final int WHITE = 0xFFFFFFFF;
     private static final int THUMB = 0xA0FFFFFF;
 
-    private final ScrollList list =
-            new ScrollList(ROW_HEIGHT, (canvas, row, left, top, right) -> canvas.text("row " + row, left, top, WHITE));
+    private final List<String> clicks = new ArrayList<>();
+    private final ScrollList list = new ScrollList(
+            ROW_HEIGHT,
+            (canvas, row, left, top, right) -> canvas.text("row " + row, left, top, WHITE),
+            () -> clicks.add("click"));
 
     ScrollListTest() {
         list.setBounds(0, TOP, 100, BOTTOM);
@@ -162,12 +166,39 @@ class ScrollListTest {
     }
 
     @Test
-    void pressOutsideTheScrollbarIsNotHandled() {
-        assertFalse(list.mouseClicked(95, 100));
+    void pressOnTheScrollbarPlaysNoSound() {
+        list.mouseClicked(98, TOP + 100);
+        list.mouseReleased();
+
+        assertEquals(List.of(), clicks);
+    }
+
+    @Test
+    void pressOnARowPlaysTheClickSoundAfterScrolling() {
+        assertTrue(list.mouseClicked(95, TOP + 2 * ROW_HEIGHT));
+        list.mouseScrolled(50, 50, -1);
+        assertTrue(list.mouseClicked(0, TOP));
+
+        assertEquals(2, clicks.size());
+    }
+
+    @Test
+    void pressBelowTheLastRowPlaysNothing() {
+        list.setRowCount(5);
+
+        assertFalse(list.mouseClicked(50, TOP + 5 * ROW_HEIGHT));
+        assertTrue(list.mouseClicked(99, TOP + 5 * ROW_HEIGHT - 1));
+        assertEquals(1, clicks.size());
+    }
+
+    @Test
+    void pressOutsideTheListIsNotHandled() {
+        assertFalse(list.mouseClicked(-1, 100));
         assertFalse(list.mouseClicked(100, 100));
         assertFalse(list.mouseClicked(98, BOTTOM));
         assertFalse(list.mouseClicked(98, TOP - 1));
         assertFalse(list.mouseDragged(100));
+        assertEquals(List.of(), clicks);
     }
 
     @Test

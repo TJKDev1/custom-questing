@@ -42,6 +42,20 @@ class ThemeTest {
     }
 
     @Test
+    void defaultThemeNamesTheVanillaClickAndTheModsSoundEvents() throws IOException {
+        Theme theme = Theme.CODEC
+                .parse(JsonOps.INSTANCE, JsonParser.parseString(defaultTheme()))
+                .getOrThrow();
+
+        assertEquals(
+                new Theme.Sounds(
+                        ResourceLocation.withDefaultNamespace("ui.button.click"),
+                        ResourceLocation.fromNamespaceAndPath("customquesting", "quest.completed"),
+                        ResourceLocation.fromNamespaceAndPath("customquesting", "quest.rewards_ready")),
+                theme.sounds());
+    }
+
+    @Test
     void sixDigitColorIsOpaqueAndEightDigitsSetTheAlpha() {
         assertEquals(0xFF336699, color("\"#336699\""));
         assertEquals(0x80336699, color("\"#80336699\""));

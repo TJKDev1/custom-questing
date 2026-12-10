@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.client.ui;
 import io.github.tjkdev1.customquesting.client.render.CanvasScreen;
 import io.github.tjkdev1.customquesting.client.render.GlyphAdvances;
 import io.github.tjkdev1.customquesting.client.render.QuestCanvas;
+import io.github.tjkdev1.customquesting.client.theme.ThemeLoader;
 import net.minecraft.Util;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
@@ -30,9 +31,14 @@ public final class UiTestScreen extends CanvasScreen {
     private static final int BOX_BORDER = 3;
     private static final int RAY_COUNT = 24;
     private static final int RAY_LENGTH = 36;
+    private static final float CLICK_VOLUME = 0.25F;
 
     private final String[] rowLabels = new String[ROW_COUNT];
-    private final ScrollList list = new ScrollList(ROW_HEIGHT, this::renderRow);
+    private final ScrollList list = new ScrollList(
+            ROW_HEIGHT,
+            this::renderRow,
+            () -> UiSound.play(
+                    ThemeLoader.INSTANCE.find(ThemeLoader.DEFAULT).sounds().click(), CLICK_VOLUME));
     private final TextArea textArea;
     private final DrawTimer drawTimer = new DrawTimer(System.nanoTime());
     private final ItemStack item = new ItemStack(Items.DIAMOND);
