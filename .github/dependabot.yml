@@ -50,8 +50,12 @@ updates:
       # Builds from 0.117 on are for Minecraft 1.21.4 and later; 1.21.1 builds stay on 0.116. Dependabot's Gradle
       # versions don't split on "+", so it reads 0.117.4+1.21.5 as 0.117 with the qualifier "4+1" and sorts it below
       # 0.117 (0.117.0). Ending the bound in "a", a named qualifier that sorts below "4+1", still ignores those builds.
+      # The same text ordering puts "9+1" above "19+1", so it offers 0.116.2+1.21.1 to 0.116.9+1.21.1 as updates to
+      # 0.116.19+1.21.1. Real 0.116 builds from 0.116.20 to 0.116.89 sort between them, so no range blocks only the
+      # old builds; they're listed one by one.
       - dependency-name: net.fabricmc.fabric-api:fabric-api
-        versions: [">= 0.117.a"]
+        versions: [">= 0.117.a", "0.116.2+1.21.1", "0.116.3+1.21.1", "0.116.4+1.21.1", "0.116.5+1.21.1",
+          "0.116.6+1.21.1", "0.116.7+1.21.1", "0.116.8+1.21.1", "0.116.9+1.21.1"]
       # 0.3.2 and 0.3.3 call Minecraft 1.21.2 methods, and 0.4.0 and later need 1.21.6.
       - dependency-name: me.lucko:fabric-permissions-api
         versions: [">= 0.3.2"]
