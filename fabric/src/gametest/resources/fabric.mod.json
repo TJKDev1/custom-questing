@@ -17,7 +17,8 @@
       "io.github.tjkdev1.customquesting.fabric.AdminCommandGameTest",
       "io.github.tjkdev1.customquesting.fabric.compat.fabricpermissionsapi.PermissionsApiGameTest",
       "io.github.tjkdev1.customquesting.fabric.compat.ftbteams.FtbTeamsGameTest",
-      "io.github.tjkdev1.customquesting.fabric.compat.openpartiesandclaims.OpenPartiesAndClaimsGameTest"
+      "io.github.tjkdev1.customquesting.fabric.compat.openpartiesandclaims.OpenPartiesAndClaimsGameTest",
+      "io.github.tjkdev1.customquesting.fabric.compat.argonauts.ArgonautsGameTest"
     ]
   },
   "depends": {

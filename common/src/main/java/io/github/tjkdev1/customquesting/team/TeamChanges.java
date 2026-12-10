@@ -77,8 +77,8 @@ public final class TeamChanges {
                 .toList();
     }
 
-    // Forgets the registered team mods, so each unit test starts with none.
-    static void reset() {
+    // Forgets the registered team mods, so each unit test starts with none and a GameTest can register them again.
+    public static void reset() {
         installed.clear();
         provider = server -> new TeamsOfOne();
         activeMod = null;

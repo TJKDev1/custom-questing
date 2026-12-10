@@ -16,8 +16,9 @@ val gametest = sourceSets.create("gametest") {
 // mod has a source set of its own.
 val gametestWithFtbTeams = sourceSets.create("gametestWithFtbTeams")
 val gametestWithOpenPartiesAndClaims = sourceSets.create("gametestWithOpenPartiesAndClaims")
+val gametestWithArgonauts = sourceSets.create("gametestWithArgonauts")
 
-listOf(gametestWithFtbTeams, gametestWithOpenPartiesAndClaims).forEach {
+listOf(gametestWithFtbTeams, gametestWithOpenPartiesAndClaims, gametestWithArgonauts).forEach {
     configurations.named(it.runtimeClasspathConfigurationName) {
         extendsFrom(configurations[gametest.runtimeClasspathConfigurationName])
     }
@@ -35,6 +36,7 @@ neoForge {
     addModdingDependenciesTo(gametest)
     addModdingDependenciesTo(gametestWithFtbTeams)
     addModdingDependenciesTo(gametestWithOpenPartiesAndClaims)
+    addModdingDependenciesTo(gametestWithArgonauts)
     runs {
         register("gameTest") {
             type = "gameTestServer"
@@ -58,6 +60,13 @@ neoForge {
             systemProperty("neoforge.enabledGameTestNamespaces", "customquesting")
             loadedMods = setOf(modWithGametests)
         }
+        register("gameTestWithArgonauts") {
+            type = "gameTestServer"
+            sourceSet = gametestWithArgonauts
+            gameDirectory = file("build/run/gameTestWithArgonauts")
+            systemProperty("neoforge.enabledGameTestNamespaces", "customquesting")
+            loadedMods = setOf(modWithGametests)
+        }
         register("client") {
             client()
             gameDirectory = file("run/client")
@@ -74,7 +83,10 @@ neoForge {
     }
 }
 
-tasks.check { dependsOn("runGameTest", "runGameTestWithFtbTeams", "runGameTestWithOpenPartiesAndClaims") }
+tasks.check {
+    dependsOn(
+        "runGameTest", "runGameTestWithFtbTeams", "runGameTestWithOpenPartiesAndClaims", "runGameTestWithArgonauts")
+}
 
 val commonJava = configurations.create("commonJava") { isCanBeConsumed = false }
 val commonResources = configurations.create("commonResources") { isCanBeConsumed = false }
@@ -85,25 +97,32 @@ dependencies {
     compileOnly(project(":common-exp"))
     compileOnly(libs.ftb.teams.neoforge) { isTransitive = false }
     compileOnly(libs.architectury.neoforge) { isTransitive = false }
+    compileOnly(libs.odyssey.allies.neoforge) { isTransitive = false }
     "gametestCompileOnly"(libs.ftb.teams.neoforge) { isTransitive = false }
+    "gametestCompileOnly"(libs.odyssey.allies.neoforge) { isTransitive = false }
     "gametestWithFtbTeamsRuntimeOnly"(libs.ftb.teams.neoforge) { isTransitive = false }
     "gametestWithFtbTeamsRuntimeOnly"(libs.ftb.library.neoforge) { isTransitive = false }
     "gametestWithFtbTeamsRuntimeOnly"(libs.architectury.neoforge) { isTransitive = false }
     compileOnly(libs.openpartiesandclaims.neoforge) { isTransitive = false }
     "gametestCompileOnly"(libs.openpartiesandclaims.neoforge) { isTransitive = false }
     "gametestWithOpenPartiesAndClaimsRuntimeOnly"(libs.openpartiesandclaims.neoforge) { isTransitive = false }
+    "gametestWithArgonautsRuntimeOnly"(libs.odyssey.allies.neoforge) { isTransitive = false }
+    "gametestWithArgonautsRuntimeOnly"(libs.resourcefullib.neoforge) { isTransitive = false }
     testImplementation(testFixtures(project(":common")))
     commonJava(project(":common", "commonJava"))
     commonJava(project(":common-exp", "commonJava"))
     commonJava(project(":compat-ftbteams", "commonJava"))
     commonJava(project(":compat-openpartiesandclaims", "commonJava"))
+    commonJava(project(":compat-argonauts", "commonJava"))
     commonResources(project(":common", "commonResources"))
     commonResources(project(":common-exp", "commonResources"))
     commonResources(project(":compat-ftbteams", "commonResources"))
     commonResources(project(":compat-openpartiesandclaims", "commonResources"))
+    commonResources(project(":compat-argonauts", "commonResources"))
     commonGametestJava(project(":common", "commonGametestJava"))
     commonGametestJava(project(":compat-ftbteams", "commonGametestJava"))
     commonGametestJava(project(":compat-openpartiesandclaims", "commonGametestJava"))
+    commonGametestJava(project(":compat-argonauts", "commonGametestJava"))
 }
 
 tasks.compileJava { source(commonJava) }

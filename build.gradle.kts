@@ -90,6 +90,16 @@ subprojects {
             forRepository { maven("https://api.modrinth.com/maven") { name = "Modrinth" } }
             filter { includeGroup("maven.modrinth") }
         }
+        // Odyssey Allies and the Team Resourceful libraries it needs aren't on Maven Central either.
+        exclusiveContent {
+            forRepository { maven("https://maven.teamresourceful.com/repository/maven-public") { name = "Team Resourceful" } }
+            filter {
+                includeGroup("earth.terrarium.odyssey_allies")
+                includeGroup("com.teamresourceful.resourcefullib")
+                includeGroup("com.teamresourceful")
+                includeGroup("earth.terrarium.olympus")
+            }
+        }
     }
 
     dependencies {

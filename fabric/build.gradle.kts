@@ -14,6 +14,7 @@ dependencies {
     modCompileOnly(libs.ftb.teams.fabric) { isTransitive = false }
     modCompileOnly(libs.architectury.fabric) { isTransitive = false }
     modCompileOnly(libs.openpartiesandclaims.fabric) { isTransitive = false }
+    modCompileOnly(libs.odyssey.allies.fabric) { isTransitive = false }
 }
 
 loom {
@@ -31,8 +32,16 @@ fabricApi {
     }
 }
 
-// The team mods are on the GameTest classpath, and each has a run that leaves only it enabled, so the other runs have
-// no team mod. A run inherits gameTest's system properties as a live copy, so each sets its own list of disabled mods.
+// FTB Teams and Open Parties and Claims are on the GameTest classpath, and each has a run that leaves only it enabled.
+// A run inherits gameTest's system properties as a live copy, so each sets its own list of disabled mods. Argonauts
+// gets a classpath of its own instead: Open Parties and Claims turns on its support for an older Argonauts API whenever
+// Argonauts' classes are present, enabled or not, and that support crashes on login with Odyssey Allies 2.0.0.
+val gametest = sourceSets["gametest"]
+val gametestWithArgonauts = sourceSets.create("gametestWithArgonauts") {
+    runtimeClasspath += gametest.runtimeClasspath + gametest.output
+}
+loom.createRemapConfigurations(gametestWithArgonauts)
+
 loom.runs.register("gameTestWithFtbTeams") {
     inherit(loom.runs.getByName("gameTest"))
     property("fabric.debug.disableModIds", "openpartiesandclaims")
@@ -43,6 +52,13 @@ loom.runs.register("gameTestWithOpenPartiesAndClaims") {
     inherit(loom.runs.getByName("gameTest"))
     property("fabric.debug.disableModIds", "ftbteams")
     runDirectory = file("build/run/gameTestWithOpenPartiesAndClaims")
+}
+
+loom.runs.register("gameTestWithArgonauts") {
+    inherit(loom.runs.getByName("gameTest"))
+    source(gametestWithArgonauts)
+    property("fabric.debug.disableModIds", "ftbteams,openpartiesandclaims")
+    runDirectory = file("build/run/gameTestWithArgonauts")
 }
 
 loom.runs.named("gameTest") {
@@ -58,7 +74,10 @@ loom.runs.register("gameTestWithoutPermissionsApi") {
 
 tasks.check {
     dependsOn(
-        "runGameTestWithoutPermissionsApi", "runGameTestWithFtbTeams", "runGameTestWithOpenPartiesAndClaims")
+        "runGameTestWithoutPermissionsApi",
+        "runGameTestWithFtbTeams",
+        "runGameTestWithOpenPartiesAndClaims",
+        "runGameTestWithArgonauts")
 }
 
 dependencies {
@@ -71,6 +90,12 @@ dependencies {
     "modGametestRuntimeOnly"(libs.forge.config.api.port.fabric) { isTransitive = false }
     "gametestRuntimeOnly"(libs.night.config.core)
     "gametestRuntimeOnly"(libs.night.config.toml)
+    "modGametestCompileOnly"(libs.odyssey.allies.fabric) { isTransitive = false }
+    "modGametestWithArgonautsRuntimeOnly"(libs.odyssey.allies.fabric) { isTransitive = false }
+    "modGametestWithArgonautsRuntimeOnly"(libs.resourcefullib.fabric) { isTransitive = false }
+    "modGametestWithArgonautsRuntimeOnly"(libs.olympus.fabric) { isTransitive = false }
+    "gametestWithArgonautsRuntimeOnly"(libs.bytecodecs)
+    "gametestWithArgonautsRuntimeOnly"(libs.yabn)
 }
 
 val commonJava = configurations.create("commonJava") { isCanBeConsumed = false }
@@ -85,13 +110,16 @@ dependencies {
     commonJava(project(":common-exp", "commonJava"))
     commonJava(project(":compat-ftbteams", "commonJava"))
     commonJava(project(":compat-openpartiesandclaims", "commonJava"))
+    commonJava(project(":compat-argonauts", "commonJava"))
     commonResources(project(":common", "commonResources"))
     commonResources(project(":common-exp", "commonResources"))
     commonResources(project(":compat-ftbteams", "commonResources"))
     commonResources(project(":compat-openpartiesandclaims", "commonResources"))
+    commonResources(project(":compat-argonauts", "commonResources"))
     commonGametestJava(project(":common", "commonGametestJava"))
     commonGametestJava(project(":compat-ftbteams", "commonGametestJava"))
     commonGametestJava(project(":compat-openpartiesandclaims", "commonGametestJava"))
+    commonGametestJava(project(":compat-argonauts", "commonGametestJava"))
 }
 
 tasks.compileJava { source(commonJava) }
