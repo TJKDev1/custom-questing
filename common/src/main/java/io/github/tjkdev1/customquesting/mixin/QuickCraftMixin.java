@@ -1,4 +1,4 @@
-package io.github.tjkdev1.customquesting.neoforge.mixin;
+package io.github.tjkdev1.customquesting.mixin;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import io.github.tjkdev1.customquesting.task.CraftTaskTracker;

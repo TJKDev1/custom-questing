@@ -60,6 +60,9 @@ updates:
         versions: [">= 2102"]
       - dependency-name: dev.architectury:*
         versions: [">= 14"]
+      # common compiles its mixins against the Mixin and MixinExtras that NeoForge 21.1 ships, so these move with it.
+      - dependency-name: net.fabricmc:sponge-mixin
+      - dependency-name: io.github.llamalad7:mixinextras-common
   - package-ecosystem: npm
     directory: /editor
     schedule:

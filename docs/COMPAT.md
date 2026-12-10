@@ -63,7 +63,7 @@ How it works, checked against the 1.21.7 Mojang-mapped jar and again in the 1.21
 - `SimpleCriterionTrigger.addPlayerListener(PlayerAdvancements, Listener)` is public. We add a `Listener` whose `AdvancementHolder` is a synthetic holder with an id in our namespace. That holder never enters the advancement tree.
 - When the trigger fires and the conditions match, vanilla calls `Listener.run`, which calls `PlayerAdvancements.award(holder, criterion)`.
 - One mixin injects at the head of `PlayerAdvancements.award`. If the holder is one of ours, it records quest progress and cancels. Vanilla advancements are untouched. Telling ours apart is one map lookup by holder id.
-- The mixin lives in each loader module, because `common` can't import Mixin. It hands everything to `CriterionTaskTracker` in `common`. NeoForge's `AdvancementEvent.AdvancementProgressEvent` can't replace it: it fires inside `award` only when progress is granted, which never happens for a task's advancement, and it can't cancel. Fabric API for 1.21.1 has no advancement module.
+- The mixin lives in `common`, and both loaders apply it. It hands everything to `CriterionTaskTracker`. NeoForge's `AdvancementEvent.AdvancementProgressEvent` can't replace it: it fires inside `award` only when progress is granted, which never happens for a task's advancement, and it can't cancel. Fabric API for 1.21.1 has no advancement module.
 
 Most generic tasks become named forms of vanilla triggers with friendlier fields: `kill` is `player_killed_entity`, `fish` is `fishing_rod_hooked`. The full mapping is in [FORMAT.md](FORMAT.md#generic-tasks). Any mod that registers its own triggers works with no code, and the `editor-data` export lists every registered trigger for autocomplete.
 

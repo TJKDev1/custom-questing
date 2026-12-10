@@ -46,7 +46,7 @@ Every package has `package-info.java` with `@NullMarked` (JSpecify). Anything th
 
 Enforced by ArchUnit tests in every module except `errorprone-checks`:
 
-- `common` imports only Java, vanilla Minecraft, DFU, JSpecify, JetBrains annotations, fastutil and SLF4J. Never a loader, never a compat mod.
+- `common` imports only Java, vanilla Minecraft, DFU, JSpecify, JetBrains annotations, fastutil and SLF4J. Never a loader, never a compat mod. The exception is `..mixin..` in `common`, which may also import Mixin and MixinExtras. A mixin that both loaders need and that targets only vanilla classes lives there, once, and both loaders apply it from `customquesting-common.mixins.json`. A mixin that only one loader needs, or that uses a loader's API, stays in that loader's module.
 - `..api..` imports only `..api..` and the same list.
 - `common` never imports `common-exp`. Experimental code may import stable code. See [RELEASES.md](RELEASES.md#stable-and-experimental-features).
 - Only classes in `compat/<modid>/` reference `<modid>`'s packages. The core reaches a compat module only by loading its descriptor class by name, after checking the mod is present; no other class names it. That makes "only after the guard" structural instead of a rule to remember. `BoundaryRules.MOD_PACKAGES` lists each module's mod and its packages, and every module's ArchUnit test checks them. fabric-permissions-api, a `compat/<modid>/` package inside the Fabric module, has a rule of its own in `BoundaryRules`.

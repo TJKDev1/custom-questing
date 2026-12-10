@@ -17,8 +17,8 @@ import net.minecraft.advancements.CriterionTriggerInstance;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.PlayerAdvancements;
 
-// Listens for criterion tasks through advancement triggers and counts their progress per player. Each loader's mixin
-// on PlayerAdvancements calls award and registerListeners. Progress is in memory only; milestone 1 replaces it with
+// Listens for criterion tasks through advancement triggers and counts their progress per player.
+// PlayerAdvancementsMixin calls award and registerListeners. Progress is in memory only; milestone 1 replaces it with
 // team progress in SavedData. See docs/COMPAT.md#criterion-tasks.
 public final class CriterionTaskTracker {
     public static final CriterionTaskTracker INSTANCE = new CriterionTaskTracker();

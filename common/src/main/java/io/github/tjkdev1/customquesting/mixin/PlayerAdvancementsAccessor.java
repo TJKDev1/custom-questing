@@ -1,4 +1,4 @@
-package io.github.tjkdev1.customquesting.neoforge.mixin;
+package io.github.tjkdev1.customquesting.mixin;
 
 import net.minecraft.server.PlayerAdvancements;
 import net.minecraft.server.level.ServerPlayer;
