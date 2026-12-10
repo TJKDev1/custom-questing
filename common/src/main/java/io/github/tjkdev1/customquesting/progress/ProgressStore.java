@@ -176,6 +176,11 @@ public final class ProgressStore extends SavedData {
         return Optional.ofNullable(lastTeams.get(player));
     }
 
+    // The team whose progress the player works on: the one they were last seen in, or their team of one.
+    UUID teamOf(UUID player) {
+        return lastTeams.getOrDefault(player, player);
+    }
+
     // The player works on the team's progress from now on. The progress of the team they were in stays with it.
     public void join(UUID player, UUID team) {
         if (!team.equals(lastTeams.put(player, team))) {

@@ -10,6 +10,7 @@ import io.github.tjkdev1.customquesting.client.livesync.EditorCommand;
 import io.github.tjkdev1.customquesting.client.sync.SyncedBook;
 import io.github.tjkdev1.customquesting.client.theme.ThemeLoader;
 import io.github.tjkdev1.customquesting.network.ChapterManifest;
+import io.github.tjkdev1.customquesting.network.ProgressUpdate;
 import io.github.tjkdev1.customquesting.network.ProtocolVersion;
 import io.github.tjkdev1.customquesting.network.PublicChapter;
 import io.github.tjkdev1.customquesting.network.QuestCompleted;
@@ -73,6 +74,8 @@ public final class CustomQuestingFabricClient implements ClientModInitializer {
                 ChapterManifest.TYPE, (payload, context) -> SyncedBook.handle(payload));
         ClientPlayNetworking.registerGlobalReceiver(
                 PublicChapter.TYPE, (payload, context) -> SyncedBook.handle(payload));
+        ClientPlayNetworking.registerGlobalReceiver(
+                ProgressUpdate.TYPE, (payload, context) -> SyncedBook.handle(payload));
         // Fabric API doesn't say which thread fires DISCONNECT.
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> client.execute(SyncedBook::disconnected));
         QuestBookScreen.register(ClientPlatform.CURRENT);

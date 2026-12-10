@@ -14,6 +14,7 @@
       "io.github.tjkdev1.customquesting.fabric.ProgressStoreGameTest",
       "io.github.tjkdev1.customquesting.fabric.TeamGameTest",
       "io.github.tjkdev1.customquesting.fabric.RewardGameTest",
+      "io.github.tjkdev1.customquesting.fabric.ProgressSyncGameTest",
       "io.github.tjkdev1.customquesting.fabric.AdminCommandGameTest",
       "io.github.tjkdev1.customquesting.fabric.compat.fabricpermissionsapi.PermissionsApiGameTest",
       "io.github.tjkdev1.customquesting.fabric.compat.ftbteams.FtbTeamsGameTest",

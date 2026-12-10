@@ -5,6 +5,7 @@ import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.client.render.CanvasScreen;
 import io.github.tjkdev1.customquesting.client.render.QuestCanvas;
 import io.github.tjkdev1.customquesting.client.sync.SyncedBook;
+import io.github.tjkdev1.customquesting.client.sync.SyncedProgress;
 import io.github.tjkdev1.customquesting.client.theme.Theme;
 import io.github.tjkdev1.customquesting.client.theme.ThemeLoader;
 import io.github.tjkdev1.customquesting.client.ui.ScrollList;
@@ -165,8 +166,8 @@ public final class QuestBookScreen extends CanvasScreen {
         list.setBounds(MARGIN + border, MARGIN + border, listRight - border, height - MARGIN - border);
     }
 
-    // Not @HotPath: it runs only while the book screen is open, and its one allocation is the Optional that
-    // SyncedBook.current() returns.
+    // Not @HotPath: it runs only while the book screen is open, and its allocations are the Optionals that
+    // SyncedBook.current() and SyncedProgress.current() return.
     @Override
     public void tick() {
         SyncedBook current = SyncedBook.current().orElse(null);
@@ -175,6 +176,22 @@ public final class QuestBookScreen extends CanvasScreen {
         } else {
             follow(current);
         }
+        SyncedProgress progress = SyncedProgress.current().orElse(null);
+        if (progress != null) {
+            follow(progress);
+        }
+    }
+
+    // The server sends progress for the chapter the client says it has open.
+    void follow(SyncedProgress progress) {
+        if (selected != null) {
+            progress.open(selected);
+        }
+    }
+
+    @Override
+    public void removed() {
+        SyncedProgress.current().ifPresent(SyncedProgress::close);
     }
 
     // A reload sends a new manifest while the screen is open, and a requested chapter arrives between ticks.

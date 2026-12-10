@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.client.sync;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.network.ChapterManifest;
 import io.github.tjkdev1.customquesting.network.ChapterRequest;
+import io.github.tjkdev1.customquesting.network.ProgressUpdate;
 import io.github.tjkdev1.customquesting.network.PublicChapter;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -52,6 +53,7 @@ public final class SyncedBook {
     // Each loader calls it on the client thread when the client leaves a server or a world.
     public static void disconnected() {
         current = null;
+        SyncedProgress.disconnected();
     }
 
     static void use(SyncedBook book) {
@@ -78,12 +80,15 @@ public final class SyncedBook {
                     book.keepRequests(current);
                 }
                 use(book);
+                SyncedProgress.connected(
+                        open -> minecraft.getConnection().send(new ServerboundCustomPayloadPacket(open)));
             }
             case PublicChapter chapter -> {
                 if (current != null) {
                     current.receive(chapter);
                 }
             }
+            case ProgressUpdate update -> SyncedProgress.handle(update);
             default ->
                 throw new IllegalStateException(
                         "No client handler for payload " + payload.type().id());

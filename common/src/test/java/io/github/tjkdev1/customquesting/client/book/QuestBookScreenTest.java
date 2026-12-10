@@ -8,9 +8,11 @@ import com.mojang.blaze3d.platform.InputConstants;
 import io.github.tjkdev1.customquesting.client.render.RecordingCanvas;
 import io.github.tjkdev1.customquesting.client.sync.ChapterCache;
 import io.github.tjkdev1.customquesting.client.sync.SyncedBook;
+import io.github.tjkdev1.customquesting.client.sync.SyncedProgress;
 import io.github.tjkdev1.customquesting.client.theme.Theme;
 import io.github.tjkdev1.customquesting.network.ChapterManifest;
 import io.github.tjkdev1.customquesting.network.ChapterRequest;
+import io.github.tjkdev1.customquesting.network.OpenChapter;
 import io.github.tjkdev1.customquesting.network.PublicChapter;
 import io.github.tjkdev1.customquesting.platform.client.ClientPlatform;
 import io.github.tjkdev1.customquesting.quest.Book;
@@ -155,6 +157,20 @@ class QuestBookScreenTest {
         book.receive(new PublicChapter(chapter("chapter_1"), QUESTS));
         screen.follow(book);
         assertEquals(new RecordingCanvas.Text("chapter_1", 158, 14, TEXT), last(render(screen, 0, 0)));
+    }
+
+    @Test
+    void serverHearsWhichChapterIsSelected() {
+        List<OpenChapter> opened = new ArrayList<>();
+        SyncedProgress progress = new SyncedProgress(opened::add);
+        QuestBookScreen screen = screen(cachedBook(numbered(3)));
+
+        screen.follow(progress);
+        screen.mouseClicked(50, 35, 0);
+        screen.follow(progress);
+        screen.follow(progress);
+
+        assertEquals(List.of(new OpenChapter(chapter("chapter_1")), new OpenChapter(chapter("chapter_2"))), opened);
     }
 
     @Test
