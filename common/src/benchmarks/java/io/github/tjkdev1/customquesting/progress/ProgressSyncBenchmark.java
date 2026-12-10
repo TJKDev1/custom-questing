@@ -71,19 +71,30 @@ public class ProgressSyncBenchmark {
     }
 
     @Benchmark
-    @Covers("io.github.tjkdev1.customquesting.progress.ProgressSync#taskProgressed")
+    @Covers({
+        "io.github.tjkdev1.customquesting.progress.ProgressSync#taskProgressed",
+        "io.github.tjkdev1.customquesting.progress.ProgressSync#changed",
+        "io.github.tjkdev1.customquesting.progress.ProgressSync#indexOf"
+    })
     public void taskProgressed() {
         sync.taskProgressed(player, QUEST, "logs", 1);
     }
 
     @Benchmark
-    @Covers("io.github.tjkdev1.customquesting.progress.ProgressSync#completed")
+    @Covers({
+        "io.github.tjkdev1.customquesting.progress.ProgressSync#completed",
+        "io.github.tjkdev1.customquesting.progress.ProgressSync#changed",
+        "io.github.tjkdev1.customquesting.progress.ProgressSync#indexOf"
+    })
     public void completed() {
         sync.completed(player, QUEST);
     }
 
     @Benchmark
-    @Covers("io.github.tjkdev1.customquesting.progress.ProgressSync#claimed")
+    @Covers({
+        "io.github.tjkdev1.customquesting.progress.ProgressSync#claimed",
+        "io.github.tjkdev1.customquesting.progress.ProgressSync#indexOf"
+    })
     public void claimed() {
         sync.claimed(player, REWARD);
     }

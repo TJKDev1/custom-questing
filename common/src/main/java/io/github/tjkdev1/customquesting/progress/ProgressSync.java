@@ -165,6 +165,7 @@ public final class ProgressSync implements QuestEvents.Listener {
         }
     }
 
+    @HotPath
     private void flush(Viewer viewer, QuestIndex current, int tick) {
         boolean opened = viewer.opening && (viewer.requested == null || tick >= viewer.nextOpen);
         if (opened) {
@@ -218,6 +219,7 @@ public final class ProgressSync implements QuestEvents.Listener {
         byTeam.remove(team);
     }
 
+    @HotPath
     private void changed(UUID team, ResourceLocation id, boolean completed) {
         Changes changes = byTeam.get(team);
         int quest = indexOf(id);
@@ -230,6 +232,7 @@ public final class ProgressSync implements QuestEvents.Listener {
     }
 
     // -1 for a quest of an index the viewers haven't been sent yet. The next flush sends them everything.
+    @HotPath
     private int indexOf(ResourceLocation quest) {
         QuestIndex current = index.get();
         return current == statesIndex ? current.indexOf(quest) : -1;
