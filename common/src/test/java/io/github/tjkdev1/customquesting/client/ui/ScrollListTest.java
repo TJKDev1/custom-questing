@@ -214,6 +214,29 @@ class ScrollListTest {
         assertFalse(list.mouseClicked(98, 100));
     }
 
+    @Test
+    void rowAtCountsTheScrollOffset() {
+        assertEquals(0, list.rowAt(0, TOP));
+        assertEquals(1, list.rowAt(95, TOP + ROW_HEIGHT));
+
+        list.mouseScrolled(50, 50, -1);
+
+        assertEquals(3, list.rowAt(50, TOP));
+    }
+
+    @Test
+    void rowAtIsMinusOneOffTheRows() {
+        assertEquals(-1, list.rowAt(96, 50));
+        assertEquals(-1, list.rowAt(-1, 50));
+        assertEquals(-1, list.rowAt(50, TOP - 1));
+        assertEquals(-1, list.rowAt(50, BOTTOM));
+
+        list.setRowCount(5);
+
+        assertEquals(4, list.rowAt(99, TOP + 5 * ROW_HEIGHT - 1));
+        assertEquals(-1, list.rowAt(50, TOP + 5 * ROW_HEIGHT));
+    }
+
     private RecordingCanvas.Call thumb() {
         RecordingCanvas canvas = render();
         return canvas.calls().get(canvas.calls().size() - 1);

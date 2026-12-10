@@ -20,6 +20,7 @@ import io.github.tjkdev1.customquesting.reward.LootTableReward;
 import io.github.tjkdev1.customquesting.reward.XpReward;
 import io.github.tjkdev1.customquesting.task.CheckmarkTask;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -29,6 +30,9 @@ public final class CustomQuesting {
             ResourceLocation.fromNamespaceAndPath(MOD_ID, "quest.completed");
     public static final ResourceLocation REWARDS_READY_SOUND =
             ResourceLocation.fromNamespaceAndPath(MOD_ID, "quest.rewards_ready");
+    // Registered whatever the book file says, so a world keeps its copies when book_item is turned off. Using one
+    // opens the book only while book_item is on.
+    public static final ResourceLocation BOOK_ITEM = ResourceLocation.fromNamespaceAndPath(MOD_ID, "quest_book");
 
     private static final Logger LOGGER = LoggerFactory.getLogger(CustomQuesting.class);
 
@@ -39,6 +43,7 @@ public final class CustomQuesting {
         platform.registerSoundEvent(QUEST_COMPLETED_SOUND);
         platform.registerSoundEvent(REWARDS_READY_SOUND);
         platform.registerClientBound(QuestCompleted.TYPE, QuestCompleted.STREAM_CODEC);
+        platform.registerItem(BOOK_ITEM, () -> new Item(new Item.Properties().stacksTo(1)));
         LOGGER.info(
                 "Custom Questing loaded on {} with integrations for {}",
                 platform.loaderName(),

@@ -32,6 +32,9 @@ class ThemeTest {
                 .parse(JsonOps.INSTANCE, JsonParser.parseString(defaultTheme()))
                 .getOrThrow();
 
+        assertEquals(
+                new Theme.Panel(ResourceLocation.fromNamespaceAndPath("customquesting", "theme/panel"), 1),
+                theme.panel());
         assertEquals(QuestState.values().length, theme.states().size());
         assertEquals(
                 new Theme.NodeStyle(
@@ -158,6 +161,16 @@ class ThemeTest {
                                 16,
                                 0xFFFFFFFF)),
                 canvas.calls());
+    }
+
+    @Test
+    void panelNineSlicesItsSpriteOverTheBounds() {
+        var canvas = new RecordingCanvas();
+        ResourceLocation sprite = ResourceLocation.fromNamespaceAndPath("customquesting", "theme/panel");
+
+        new Theme.Panel(sprite, 2).draw(canvas, 10, 20, 110, 70);
+
+        assertEquals(List.of(new RecordingCanvas.NineSlice(sprite, 10, 20, 100, 50, 2)), canvas.calls());
     }
 
     private static int color(String json) {

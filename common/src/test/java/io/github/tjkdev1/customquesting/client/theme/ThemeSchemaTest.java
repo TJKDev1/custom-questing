@@ -64,6 +64,6 @@ class ThemeSchemaTest {
         assertEquals(
                 List.of(),
                 schema.validate(
-                        "{\"panel\":\"a\",\"states\":{\"hidden\":{},\"locked\":{\"glow\":true}}}", InputFormat.JSON));
+                        "{\"frame\":\"a\",\"states\":{\"hidden\":{},\"locked\":{\"glow\":true}}}", InputFormat.JSON));
     }
 }

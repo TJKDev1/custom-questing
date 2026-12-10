@@ -13,7 +13,7 @@ import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
 
 // Font is a font id: examplepack:serif is assets/examplepack/font/serif.json.
-public record Theme(Map<QuestState, NodeStyle> states, ResourceLocation font, Sounds sounds) {
+public record Theme(Panel panel, Map<QuestState, NodeStyle> states, ResourceLocation font, Sounds sounds) {
     private static final Codec<Map<QuestState, NodeStyle>> STATES =
             RecordCodecBuilder.create(instance -> instance.group(
                             state(QuestState.LOCKED),
@@ -34,6 +34,7 @@ public record Theme(Map<QuestState, NodeStyle> states, ResourceLocation font, So
                     }));
 
     public static final Codec<Theme> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                    Fields.required("panel", Panel.CODEC).forGetter(Theme::panel),
                     Fields.required("states", STATES).forGetter(Theme::states),
                     Fields.required("font", ResourceLocation.CODEC).forGetter(Theme::font),
                     Fields.required("sounds", Sounds.CODEC).forGetter(Theme::sounds))
@@ -67,6 +68,19 @@ public record Theme(Map<QuestState, NodeStyle> states, ResourceLocation font, So
                                 .forGetter(Sounds::questCompleted),
                         Fields.required("rewards_ready", ResourceLocation.CODEC).forGetter(Sounds::rewardsReady))
                 .apply(instance, Sounds::new));
+    }
+
+    // The sprite is a GUI sprite id, nine-sliced with corners of border sprite pixels.
+    public record Panel(ResourceLocation sprite, int border) {
+        static final Codec<Panel> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                        Fields.required("sprite", ResourceLocation.CODEC).forGetter(Panel::sprite),
+                        Fields.required("border", Codec.intRange(0, Integer.MAX_VALUE))
+                                .forGetter(Panel::border))
+                .apply(instance, Panel::new));
+
+        public void draw(QuestCanvas canvas, int left, int top, int right, int bottom) {
+            canvas.nineSlice(sprite, left, top, right - left, bottom - top, border);
+        }
     }
 
     // Shape and icon are GUI sprite ids: customquesting:theme/shape/circle is

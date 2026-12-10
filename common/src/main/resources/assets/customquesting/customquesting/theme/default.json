@@ -1,5 +1,9 @@
 {
   "font": "minecraft:default",
+  "panel": {
+    "sprite": "customquesting:theme/panel",
+    "border": 1
+  },
   "states": {
     "locked": {
       "shape": "customquesting:theme/shape/square",
