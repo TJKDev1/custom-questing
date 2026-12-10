@@ -6,6 +6,7 @@ import static io.github.tjkdev1.customquesting.gametest.TestTasks.start;
 import com.mojang.authlib.GameProfile;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.gametest.TestTasks.CriterionTestTask;
+import io.github.tjkdev1.customquesting.task.CriterionTaskTracker;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -24,6 +25,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.portal.DimensionTransition;
 import net.minecraft.world.level.storage.LevelResource;
@@ -77,6 +79,34 @@ public final class CriterionTaskGameTests {
                     eat(fake, Items.BREAD.getDefaultInstance());
                     assertProgress(player, manual, 0);
                     assertProgress(player, automated, automatedCount);
+                    // The fake player mustn't take over the owner's listeners, also for a task started after it exists.
+                    CriterionTestTask later = start(player, "fake_later", ANY_FOOD, 5);
+                    eat(player, Items.BREAD.getDefaultInstance());
+                    assertProgress(player, manual, 1);
+                    assertProgress(player, later, 1);
+                    return player;
+                }),
+                // A reward or other listener can fire a trigger while an outer trigger runs its listeners. The outer
+                // call's player must hold again once the inner one returns.
+                test(emptyStructure, "nestedtriggerrestorestheouterplayer", player -> {
+                    ServerPlayer fake =
+                            fakePlayers.apply(player.serverLevel(), new GameProfile(player.getUUID(), "[Machine]"));
+                    ServerPlayer before = CriterionTaskTracker.INSTANCE.triggering(fake);
+                    eat(player, Items.BREAD.getDefaultInstance());
+                    ServerPlayer after = CriterionTaskTracker.INSTANCE.triggering(before);
+                    if (!fake.equals(after)) {
+                        throw new GameTestAssertException(
+                                "Expected the fake player to be triggering again, but was " + after);
+                    }
+                    return player;
+                }),
+                test(emptyStructure, "spectatordoesnotcount", player -> {
+                    CriterionTestTask task = start(player, "spectator", ANY_FOOD, 5);
+                    player.setGameMode(GameType.SPECTATOR);
+                    eat(player, Items.BREAD.getDefaultInstance());
+                    player.setGameMode(GameType.SURVIVAL);
+                    eat(player, Items.BREAD.getDefaultInstance());
+                    assertProgress(player, task, 1);
                     return player;
                 }),
                 test(emptyStructure, "taskcountsonceacrossdeathandrespawn", player -> {

@@ -100,8 +100,12 @@ public final class CriterionTaskTracker extends CounterSource<Unit> {
         return null;
     }
 
-    public void triggering(@Nullable ServerPlayer player) {
+    // Returns the player it replaces, which SimpleCriterionTriggerMixin restores when the call returns: a listener can
+    // complete a quest whose rewards fire another trigger before the outer call's other listeners run.
+    public @Nullable ServerPlayer triggering(@Nullable ServerPlayer player) {
+        ServerPlayer previous = triggering;
         triggering = player;
+        return previous;
     }
 
     // Runs after PlayerAdvancements registers vanilla's listeners, which happens on join and on /reload.
@@ -131,15 +135,19 @@ public final class CriterionTaskTracker extends CounterSource<Unit> {
     // On NeoForge, fake players have advancements of their own, which never hold a task's listener. On Fabric, one with
     // its owner's UUID shares the owner's, and counts only for tasks with automation.
     @HotPath
-    public boolean award(PlayerAdvancements advancements, UUID player, AdvancementHolder holder) {
+    // owner is the player of the advancements, which a benchmark without a server leaves null. A spectator's events
+    // never count, as for every task.
+    public boolean award(
+            PlayerAdvancements advancements, @Nullable ServerPlayer owner, UUID player, AdvancementHolder holder) {
         ResourceLocation id = holder.id();
         if (!id.getNamespace().equals(CustomQuesting.MOD_ID) || !id.getPath().startsWith(HOLDER_PREFIX)) {
             return false;
         }
         PlayerTasks tasks = players.get(player);
         Started<?> started = tasks == null ? null : tasks.started.get(id);
-        if (started != null) {
-            started.counter.fire(triggering != null && Platform.CURRENT.isFakePlayer(triggering), Unit.INSTANCE);
+        ServerPlayer source = triggering != null ? triggering : owner;
+        if (started != null && (source == null || !source.isSpectator())) {
+            started.counter.fire(source != null && Platform.CURRENT.isFakePlayer(source), Unit.INSTANCE);
         }
         return true;
     }

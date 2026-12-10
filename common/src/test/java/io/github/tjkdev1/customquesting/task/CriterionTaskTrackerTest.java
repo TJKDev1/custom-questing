@@ -208,7 +208,7 @@ class CriterionTaskTrackerTest {
 
         AdvancementHolder holder = new AdvancementHolder(ResourceLocation.withDefaultNamespace("story/root"), vanilla);
 
-        assertFalse(tracker.award(advancements, TEAM, holder));
+        assertFalse(tracker.award(advancements, null, TEAM, holder));
         assertEquals(0, count("bread"));
     }
 
@@ -223,7 +223,7 @@ class CriterionTaskTrackerTest {
 
         trigger.fire(advancements, TEAM);
 
-        assertTrue(tracker.award(advancements, TEAM, holders.get(0)));
+        assertTrue(tracker.award(advancements, null, TEAM, holders.get(0)));
     }
 
     // A trigger doesn't say which thing an event was about, so there is no key to count once.
@@ -288,7 +288,7 @@ class CriterionTaskTrackerTest {
 
         void fire(PlayerAdvancements playerAdvancements, UUID player) {
             for (AdvancementHolder holder : holders(playerAdvancements)) {
-                assertTrue(tracker.award(playerAdvancements, player, holder));
+                assertTrue(tracker.award(playerAdvancements, null, player, holder));
             }
         }
 

@@ -25,7 +25,7 @@ abstract class PlayerAdvancementsMixin {
             AdvancementHolder holder, String criterion, CallbackInfoReturnable<Boolean> callback) {
         PlayerAdvancements advancements = (PlayerAdvancements) (Object) this;
         ServerPlayer player = ((PlayerAdvancementsAccessor) advancements).customquesting$player();
-        if (CriterionTaskTracker.INSTANCE.award(advancements, player.getUUID(), holder)) {
+        if (CriterionTaskTracker.INSTANCE.award(advancements, player, player.getUUID(), holder)) {
             callback.setReturnValue(false);
         }
     }

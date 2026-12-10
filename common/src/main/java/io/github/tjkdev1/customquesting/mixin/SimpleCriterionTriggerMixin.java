@@ -1,9 +1,12 @@
 package io.github.tjkdev1.customquesting.mixin;
 
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 import io.github.tjkdev1.customquesting.task.CriterionTaskTracker;
 import java.util.function.Predicate;
 import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
 import net.minecraft.server.level.ServerPlayer;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -17,12 +20,20 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class SimpleCriterionTriggerMixin {
     // The handlers are package-private because Error Prone reports private methods that nothing in Java calls.
     @Inject(method = "trigger", at = @At("HEAD"))
-    void customquesting$startTrigger(ServerPlayer player, Predicate<?> predicate, CallbackInfo callback) {
-        CriterionTaskTracker.INSTANCE.triggering(player);
+    void customquesting$startTrigger(
+            ServerPlayer player,
+            Predicate<?> predicate,
+            CallbackInfo callback,
+            @Share("previous") LocalRef<@Nullable ServerPlayer> previous) {
+        previous.set(CriterionTaskTracker.INSTANCE.triggering(player));
     }
 
     @Inject(method = "trigger", at = @At("RETURN"))
-    void customquesting$endTrigger(ServerPlayer player, Predicate<?> predicate, CallbackInfo callback) {
-        CriterionTaskTracker.INSTANCE.triggering(null);
+    void customquesting$endTrigger(
+            ServerPlayer player,
+            Predicate<?> predicate,
+            CallbackInfo callback,
+            @Share("previous") LocalRef<@Nullable ServerPlayer> previous) {
+        CriterionTaskTracker.INSTANCE.triggering(previous.get());
     }
 }

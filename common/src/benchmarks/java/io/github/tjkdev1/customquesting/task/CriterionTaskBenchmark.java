@@ -151,14 +151,14 @@ public class CriterionTaskBenchmark {
     @Benchmark
     @Covers("io.github.tjkdev1.customquesting.task.CriterionTaskTracker#award")
     public boolean awardTask() {
-        return tracker.award(advancements, player, taskHolder);
+        return tracker.award(advancements, null, player, taskHolder);
     }
 
     // What the mixin adds to every award call for a vanilla advancement.
     @Benchmark
     @Covers("io.github.tjkdev1.customquesting.task.CriterionTaskTracker#award")
     public boolean awardVanillaAdvancement() {
-        return tracker.award(advancements, player, vanillaHolder);
+        return tracker.award(advancements, null, player, vanillaHolder);
     }
 
     @Benchmark
@@ -169,7 +169,7 @@ public class CriterionTaskBenchmark {
             InventoryChangeTrigger.TriggerInstance conditions = listener.trigger();
             if (conditions.matches(inventory, pickedUp, 0, 35, 1)
                     && conditions.player().isEmpty()
-                    && tracker.award(advancements, player, listener.advancement())) {
+                    && tracker.award(advancements, null, player, listener.advancement())) {
                 awarded++;
             }
         }
