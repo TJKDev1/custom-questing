@@ -122,6 +122,11 @@ public final class QuestStates {
         return store.team(team).count(index.id(quest), task.id());
     }
 
+    // Negative after a book update that lowered the task's target below its count.
+    public long remaining(UUID team, int quest, Entry<?> task) {
+        return target(task) - count(team, quest, task);
+    }
+
     // Adds to a task's count, up to the count at which the task is done, and completes the quest once its tasks are
     // done.
     @HotPath

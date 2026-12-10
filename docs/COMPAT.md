@@ -43,7 +43,7 @@ Every task type is one of four shapes. The core implements progress storage, net
 |---|---|---|
 | `counter` | Matching events reach a count | An event source and a filter codec |
 | `threshold` | A value reaches a target | A target now; a [player value](#player-values) with [#109](https://github.com/TJKDev1/custom-questing/issues/109) |
-| `submission` | The player hands in an amount | An amount now; a [resource type](#resources-and-stores) and a filter with [#107](https://github.com/TJKDev1/custom-questing/issues/107) |
+| `submission` | The player has or hands in an amount | A [resource type](#resources-and-stores) and a filter |
 | `manual` | The player clicks it | Nothing |
 
 `counter` tasks accept `"distinct": true`, which counts different matching things instead of events: "eat 20 different foods", "catch 10 different species". The event source supplies the key that identifies "different".
@@ -118,7 +118,7 @@ Without the cancel in step 3, vanilla's `award` would still neither save nor sen
 
 A **resource type** is a kind of thing that has an amount: item, fluid, energy, XP, or one an integration adds, such as Lightman's Currency money or Pufferfish's Skills XP. It has a filter codec, an amount unit and a renderer.
 
-A **store** holds a resource type for a player: the inventory, accessory slots, a carried backpack, a storage network linked to the player, a bank account. A store can count, extract and insert, each with a simulate flag.
+A **store** holds a resource type for a player: the inventory, accessory slots, a carried backpack, a storage network linked to the player, a bank account. A store can count, extract and insert, each with a simulate flag. The core has two: `inventory`, the main inventory, armor and offhand, which are the slots `inventory_changed` reads, and the XP levels that `xp` tasks use. Integrations can add stores once the first one needs to.
 
 `submission` tasks and give rewards are written once against these. A task lists which stores to take from, in order:
 

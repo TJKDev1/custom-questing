@@ -14,10 +14,13 @@ import io.github.tjkdev1.customquesting.quest.Entry;
 import io.github.tjkdev1.customquesting.quest.Fields;
 import io.github.tjkdev1.customquesting.quest.Quest;
 import io.github.tjkdev1.customquesting.quest.QuestIndex;
+import io.github.tjkdev1.customquesting.quest.SubmissionTask;
 import io.github.tjkdev1.customquesting.quest.TaskType;
 import io.github.tjkdev1.customquesting.quest.TestBook;
 import io.github.tjkdev1.customquesting.quest.TypeRegistry;
+import io.github.tjkdev1.customquesting.resource.ResourceType;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Unit;
@@ -54,8 +57,11 @@ class TaskShapeTest {
                 List.of()));
         types.register(new TaskType<>(
                 id("hand_in"),
-                Fields.required("amount", Codec.LONG),
-                new TaskShape.Submission<Long>(amount -> amount),
+                SubmissionTask.codec(
+                        MapCodec.unit(Unit.INSTANCE),
+                        Fields.required("amount", Fields.POSITIVE_INT),
+                        MapCodec.unit(List.of())),
+                new TaskShape.Submission<>(new ResourceType<>(MapCodec.unit(Unit.INSTANCE), Map.of())),
                 false,
                 List.of()));
         types.register(new TaskType<>(
@@ -99,7 +105,7 @@ class TaskShapeTest {
     }
 
     private static <T> long submit(QuestStates states, int quest, Entry<T> task, long offered) {
-        if (((TaskType<T>) task.type()).shape() instanceof TaskShape.Submission<T> submission) {
+        if (((TaskType<T>) task.type()).shape() instanceof TaskShape.Submission<?> submission) {
             return submission.submit(states, TEAM, quest, task, offered);
         }
         throw new AssertionError(task.id() + " isn't a submission task");

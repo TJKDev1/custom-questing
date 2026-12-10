@@ -30,12 +30,14 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Stream;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.NbtOps;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
@@ -99,6 +101,9 @@ public final class ProgressStore extends SavedData {
             new Object2ObjectOpenHashMap<>();
     // Not saved.
     private @Nullable QuestIndex migrated;
+    // Not saved. The server's, once get has seen the server. A filter that names a data pack registry entry, such as an
+    // enchantment, encodes only through them.
+    private HolderLookup.Provider registries = HolderLookup.Provider.create(Stream.empty());
     // Not saved. The frontier each online player's tasks were started from, which a team change, merge or book update
     // can leave behind the team's current one.
     final Object2ObjectOpenHashMap<UUID, QuestStates.Frontier> started = new Object2ObjectOpenHashMap<>();
@@ -106,7 +111,9 @@ public final class ProgressStore extends SavedData {
     public ProgressStore() {}
 
     public static ProgressStore get(MinecraftServer server) {
-        return get(server.overworld().getDataStorage(), file(server));
+        ProgressStore store = get(server.overworld().getDataStorage(), file(server));
+        store.registries = server.registryAccess();
+        return store;
     }
 
     // file is where storage keeps the store, which DimensionDataStorage doesn't tell us.
@@ -225,6 +232,7 @@ public final class ProgressStore extends SavedData {
             return false;
         }
         migrated = index;
+        RegistryOps<Object> ops = registries.createSerializationContext(JavaOps.INSTANCE);
         for (int quest = 0; quest < index.size(); quest++) {
             ResourceLocation id = index.id(quest);
             Quest definition = index.quest(quest);
@@ -235,7 +243,7 @@ public final class ProgressStore extends SavedData {
                 }
             }
             for (Entry<?> task : definition.tasks()) {
-                int fingerprint = fingerprint(task);
+                int fingerprint = fingerprint(task, ops);
                 Object2IntOpenHashMap<String> known =
                         fingerprints.computeIfAbsent(id, unused -> new Object2IntOpenHashMap<>(2));
                 if (known.containsKey(task.id()) && known.getInt(task.id()) == fingerprint) {
@@ -280,12 +288,9 @@ public final class ProgressStore extends SavedData {
 
     // The task's type and fields, without its target. Map, List, String and number hash codes are specified by their
     // classes and ignore key order, so a task keeps its fingerprint across runs.
-    static <V> int fingerprint(Entry<V> task) {
-        Map<?, ?> fields = new HashMap<>((Map<?, ?>) task.type()
-                .codec()
-                .codec()
-                .encodeStart(JavaOps.INSTANCE, task.value())
-                .getOrThrow());
+    static <V> int fingerprint(Entry<V> task, RegistryOps<Object> ops) {
+        Map<?, ?> fields = new HashMap<>((Map<?, ?>)
+                task.type().codec().codec().encodeStart(ops, task.value()).getOrThrow());
         fields.keySet().removeAll(TARGET_FIELDS);
         return 31 * task.type().id().hashCode() + fields.hashCode();
     }

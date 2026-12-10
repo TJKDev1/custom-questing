@@ -3,9 +3,17 @@ package io.github.tjkdev1.customquesting.task;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.quest.CounterTask;
 import io.github.tjkdev1.customquesting.quest.Entry;
+import io.github.tjkdev1.customquesting.quest.SubmissionTask;
+import io.github.tjkdev1.customquesting.resource.HandIn;
+import io.github.tjkdev1.customquesting.resource.ResourceType;
+import io.github.tjkdev1.customquesting.resource.Store;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 import java.util.function.BiPredicate;
 import java.util.function.ToLongFunction;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 
 // How a task type makes progress; see docs/COMPAT.md#task-shapes. The core implements each shape once, and a task type
 // supplies only what its shape needs.
@@ -18,6 +26,9 @@ public sealed interface TaskShape<T> {
     default void start(QuestStates.Frontier frontier, int quest, Entry<T> task, UUID player) {}
 
     default void stop(QuestStates.Frontier frontier, int quest, UUID player) {}
+
+    // Does nothing unless the task is one the player hands in.
+    default void handIn(ServerPlayer player, QuestStates states, UUID team, int quest, Entry<T> task) {}
 
     // filter tests the type's own fields against an event.
     record Counter<F, E>(CounterSource<E> source, BiPredicate<F, ? super E> filter)
@@ -56,17 +67,38 @@ public sealed interface TaskShape<T> {
         }
     }
 
-    // amount gives how much of the resource completes the task. Resource types and filters come in #107.
-    record Submission<T>(ToLongFunction<T> amount) implements TaskShape<T> {
+    // With consume, the player hands in the amount.
+    // TODO(#107): complete a task without consume once the stores listed in from hold the amount.
+    record Submission<F>(ResourceType<F> resource) implements TaskShape<SubmissionTask<F>> {
         @Override
-        public long target(T task) {
-            return amount.applyAsLong(task);
+        public long target(SubmissionTask<F> task) {
+            return task.amount();
         }
 
-        // Returns how much of offered the task took, which is no more than it still needs. A task that needs nothing,
-        // as after a book update that lowered the amount, takes nothing and add completes the quest.
-        public long submit(QuestStates states, UUID team, int quest, Entry<T> task, long offered) {
-            long remaining = target(task.value()) - states.count(team, quest, task);
+        // Takes what the task still needs if the stores hold all of it. A task that needs nothing, as after a book
+        // update that lowered the amount, takes nothing and completes the quest.
+        @Override
+        public void handIn(
+                ServerPlayer player, QuestStates states, UUID team, int quest, Entry<SubmissionTask<F>> task) {
+            SubmissionTask<F> value = task.value();
+            if (!value.consume()) {
+                return;
+            }
+            long remaining = states.remaining(team, quest, task);
+            List<HandIn.Source> sources = new ArrayList<>();
+            for (ResourceLocation id : value.from()) {
+                Store<F> store = resource.store(id);
+                if (store != null) {
+                    sources.add((amount, simulate) -> store.extract(player, value.filter(), amount, simulate));
+                }
+            }
+            submit(states, team, quest, task, remaining > 0 ? HandIn.take(sources, remaining) : 0);
+        }
+
+        // Returns how much of offered the task took, which is no more than it still needs. A task that needs nothing
+        // takes nothing and add completes the quest.
+        public long submit(QuestStates states, UUID team, int quest, Entry<?> task, long offered) {
+            long remaining = states.remaining(team, quest, task);
             long taken = Math.max(0, Math.min(offered, remaining));
             if (taken > 0 || remaining <= 0) {
                 states.add(team, quest, task, taken);
