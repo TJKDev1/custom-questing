@@ -92,12 +92,12 @@ export function compareIds(a: string, b: string): number {
 }
 
 // Reads a field of a file that passed the schema. The schema already checked its type.
-function field(json: unknown, key: string): unknown {
+export function field(json: unknown, key: string): unknown {
 	return typeof json === "object" && json !== null && key in json ? (json as Record<string, unknown>)[key] : undefined;
 }
 
 // A number field. parseJson keeps a whole number past 2^53 as JSON.rawJSON.
-function numberOf(value: unknown): number {
+export function numberOf(value: unknown): number {
 	return typeof value === "number" ? value : Number(JSON.stringify(value));
 }
 
@@ -149,7 +149,7 @@ export async function readPack(files: PackFiles): Promise<Pack> {
 	return pack;
 }
 
-interface QuestFile {
+export interface QuestFile {
 	id: string;
 	json: unknown;
 }

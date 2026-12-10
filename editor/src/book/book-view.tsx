@@ -1,9 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { type ChapterFiles, type Pack, readChapters, unreadChapters } from "../pack/pack.ts";
 import { ChapterList } from "./chapter-list.tsx";
+import { buildChapterMap, type ChapterMap } from "./chapter-map.ts";
+import { QuestMap } from "./quest-map.tsx";
 import { chapterRows, shownChapter } from "./rows.ts";
 
-// The chapter list and the selected chapter, the first one until another is selected. A chapter's quest files are read
+type OpenChapter = ChapterFiles & { map: ChapterMap };
+
+// The chapter list and the selected chapter's map, the first one until another is selected. A chapter's quest files are read
 // when it's first selected. Opened chapters stay open when the folder watcher rereads the pack: each new pack reads
 // their quest files again, so the files that didn't load are listed as they are on disk. Until it has, the last pack's
 // are shown.
@@ -11,7 +15,7 @@ export function BookView({ pack }: { pack: Pack }) {
 	const rows = useMemo(() => chapterRows(pack), [pack]);
 	const [selected, setSelected] = useState<string>();
 	const [opened, setOpened] = useState<string[]>([]);
-	const [loaded, setLoaded] = useState<{ pack: Pack; chapters: Map<string, ChapterFiles> }>();
+	const [loaded, setLoaded] = useState<{ pack: Pack; chapters: Map<string, OpenChapter> }>();
 	const chapters = loaded?.chapters;
 	const [failure, setFailure] = useState<string>();
 	const chapter = shownChapter(rows, selected);
@@ -32,7 +36,16 @@ export function BookView({ pack }: { pack: Pack }) {
 		readChapters(pack, ids).then(
 			(read) => {
 				if (current) {
-					setLoaded((old) => ({ pack, chapters: new Map([...(old?.pack === pack ? old.chapters : []), ...read]) }));
+					setLoaded((old) => ({
+						pack,
+						chapters: new Map([
+							...(old?.pack === pack ? old.chapters : []),
+							...[...read].map(([id, files]): [string, OpenChapter] => [
+								id,
+								{ ...files, map: buildChapterMap(files.quests) },
+							]),
+						]),
+					}));
 					setOpened((opened) => [...opened, ...ids.filter((id) => !opened.includes(id))]);
 					setFailure(undefined);
 				}
@@ -55,7 +68,7 @@ export function BookView({ pack }: { pack: Pack }) {
 				<ChapterList rows={rows} selected={chapter} onSelect={setSelected} />
 				<div style={{ flex: 1, minWidth: 0 }}>
 					{failure !== undefined && <p role="alert">{failure}</p>}
-					{open !== undefined && <p>{open.quests.length} quests</p>}
+					{open !== undefined && <QuestMap map={open.map} />}
 				</div>
 			</div>
 			{errors.length > 0 && (
