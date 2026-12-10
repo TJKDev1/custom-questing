@@ -137,6 +137,25 @@ class SyncedBookTest {
         assertEquals(Optional.of(START_QUESTS), after.open(START));
     }
 
+    // Two reloads change the chapter while a request for it is in flight. The server answers the first request from
+    // the second manifest and the second request from the third.
+    @Test
+    void requestStillInFlightAfterTwoReloadsIsAnsweredUnderTheLastManifest() {
+        String second = "{\"examplepack:start/wood\":{\"title\":\"Punch Two Trees\"}}";
+        String third = "{\"examplepack:start/wood\":{\"title\":\"Punch Three Trees\"}}";
+        SyncedBook first = book("server example.org", Map.of(START, START_QUESTS));
+        first.open(START);
+        SyncedBook afterOne = book("server example.org", Map.of(START, second));
+        afterOne.keepRequests(first);
+        afterOne.receive(new PublicChapter(START, second));
+        SyncedBook afterTwo = book("server example.org", Map.of(START, third));
+        afterTwo.keepRequests(afterOne);
+        afterTwo.receive(new PublicChapter(START, third));
+
+        assertEquals(Optional.of(third), afterTwo.open(START));
+        assertEquals(List.of(new ChapterRequest(START), new ChapterRequest(START)), sent);
+    }
+
     @Test
     void partTheClientDidNotAskForIsDropped() {
         SyncedBook book = book("server example.org", Map.of(START, START_QUESTS));

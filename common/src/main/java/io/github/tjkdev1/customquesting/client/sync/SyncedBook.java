@@ -4,6 +4,8 @@ import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.network.ChapterManifest;
 import io.github.tjkdev1.customquesting.network.ChapterRequest;
 import io.github.tjkdev1.customquesting.network.PublicChapter;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Locale;
@@ -28,6 +30,10 @@ public final class SyncedBook {
     private final ChapterManifest manifest;
     private final Map<ResourceLocation, Long> hashes = new HashMap<>();
     private final Set<ResourceLocation> requested = new HashSet<>();
+    // By chapter, the requests sent under this manifest or an earlier one that no answer has arrived for. The server
+    // answers a request from the manifest it last sent when it handles it, which can be later than the one the client
+    // sent it under. Requests the server drops stay counted, so this can only overcount.
+    private final Object2IntOpenHashMap<ResourceLocation> unanswered = new Object2IntOpenHashMap<>();
     // The server answers each chapter once per manifest, so a part stays here too in case its cache file can't be
     // written or read back.
     private final Map<ResourceLocation, String> received = new HashMap<>();
@@ -122,7 +128,7 @@ public final class SyncedBook {
         }
         Optional<String> cached = cache.read(hash);
         if (cached.isEmpty() && requested.add(chapter)) {
-            send.accept(new ChapterRequest(chapter));
+            request(chapter);
         }
         return cached;
     }
@@ -132,24 +138,41 @@ public final class SyncedBook {
         return requested.contains(chapter);
     }
 
-    // Asks again for the chapters the previous manifest's requests are still waiting on. The server may have dropped
-    // such a request, handled after a reload swapped in the new book but before it sent this manifest. Or it may answer
-    // it after this manifest, from the new book; it answers each chapter once per manifest, so it then ignores the
-    // second request and the first answer is the one the client keeps.
+    private void request(ResourceLocation chapter) {
+        unanswered.addTo(chapter, 1);
+        send.accept(new ChapterRequest(chapter));
+    }
+
+    // Asks again for the chapters the previous manifest's requests are still waiting on, because the server drops a
+    // request it handles after a reload swapped in the new book but before it sent this manifest. Keeps the count of
+    // unanswered requests, because the server may instead answer one of them from this manifest or a later one, and
+    // that answer is the one the client keeps: the server answers each chapter once per manifest and ignores the rest.
     void keepRequests(SyncedBook previous) {
+        for (Object2IntMap.Entry<ResourceLocation> waiting : previous.unanswered.object2IntEntrySet()) {
+            if (hashes.containsKey(waiting.getKey())) {
+                unanswered.put(waiting.getKey(), waiting.getIntValue());
+            }
+        }
         for (ResourceLocation chapter : previous.requested) {
             if (hashes.containsKey(chapter) && requested.add(chapter)) {
-                send.accept(new ChapterRequest(chapter));
+                request(chapter);
             }
         }
     }
 
-    // A part the client didn't ask for is dropped, so a server can't fill the cache. So is one that doesn't match the
-    // manifest, asked for before a reload changed the chapter.
+    // A part with no unanswered request for it is dropped, so a server can send no more parts than the client asked
+    // for. So is one that doesn't match the manifest.
     public void receive(PublicChapter chapter) {
-        if (!requested.remove(chapter.chapter())) {
+        int waiting = unanswered.getInt(chapter.chapter());
+        if (waiting == 0) {
             return;
         }
+        if (waiting == 1) {
+            unanswered.removeInt(chapter.chapter());
+        } else {
+            unanswered.put(chapter.chapter(), waiting - 1);
+        }
+        requested.remove(chapter.chapter());
         Long expected = hashes.get(chapter.chapter());
         long hash = PublicChapter.hash(chapter.quests());
         if (expected != null && expected == hash) {
