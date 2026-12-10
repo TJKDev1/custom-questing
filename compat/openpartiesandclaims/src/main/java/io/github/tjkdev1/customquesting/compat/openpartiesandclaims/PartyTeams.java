@@ -19,15 +19,18 @@ record PartyTeams(MinecraftServer server) implements TeamProvider {
         return party == null ? player : party.getId();
     }
 
-    // An id that isn't a party's is a player's team of one, if the progress store knows the player. A removed party's
-    // id has no members.
+    // An id that isn't a party's is a player's team of one, if the progress store knows the player and they're in no
+    // party. A removed party's id has no members.
     @Override
     public Set<UUID> members(UUID team) {
         IServerPartyAPI party = parties().getPartyById(team);
         if (party != null) {
             return party.getMemberInfoStream().map(IPartyMemberAPI::getUUID).collect(Collectors.toUnmodifiableSet());
         }
-        return ProgressStore.get(server).lastTeam(team).isPresent() ? Set.of(team) : Set.of();
+        return parties().getPartyByMember(team) == null
+                        && ProgressStore.get(server).lastTeam(team).isPresent()
+                ? Set.of(team)
+                : Set.of();
     }
 
     private IPartyManagerAPI parties() {

@@ -127,6 +127,7 @@ public final class OpenPartiesAndClaimsGameTests extends TeamProviderGameTests {
                     Objects.requireNonNull(parties(server).createPartyForOwner(player), "the created party");
             UUID partyId = party.getId();
             helper.assertValueEqual(teams.members(partyId), Set.of(id), "the members of the party");
+            helper.assertValueEqual(teams.members(id), Set.of(), "the members of the owner's team of one in a party");
             parties(server).removeParty(party);
             helper.assertValueEqual(teams.members(partyId), Set.of(), "the members of the removed party");
             helper.assertValueEqual(teams.members(id), Set.of(id), "the members of the owner's team of one");
