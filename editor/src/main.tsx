@@ -1,18 +1,9 @@
 /// <reference types="wicg-file-system-access" />
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { BookView } from "./book/book-view.tsx";
 import { changesPack, listFolder } from "./pack/folder.ts";
-import {
-	type ChapterFiles,
-	filesOf,
-	type Pack,
-	type PackZip,
-	readChapters,
-	readPack,
-	unreadChapters,
-	unzipPack,
-	zipPack,
-} from "./pack/pack.ts";
+import { filesOf, type Pack, type PackZip, readPack, unzipPack, zipPack } from "./pack/pack.ts";
 
 // A folder's handle is kept for the session. A zip's files are kept to export them again.
 type Opened = { pack: Pack; folder: FileSystemDirectoryHandle } | { pack: Pack; zip: PackZip };
@@ -135,80 +126,7 @@ function App() {
 				</button>
 			)}
 			{failure !== undefined && <p role="alert">{failure}</p>}
-			{opened !== undefined && <PackView pack={opened.pack} />}
-		</>
-	);
-}
-
-// A chapter's quest files are read when it opens. The quest files that didn't load are kept for each opened chapter.
-// Opening a chapter reads its quest files. Opened chapters stay open when the folder watcher rereads the pack: each
-// new pack reads their quest files again. Until it has, the last pack's are shown.
-function PackView({ pack }: { pack: Pack }) {
-	const [open, setOpen] = useState<string[]>([]);
-	const [loaded, setLoaded] = useState<{ pack: Pack; chapters: Map<string, ChapterFiles> }>();
-	const chapters = loaded?.chapters ?? new Map<string, ChapterFiles>();
-	const [failure, setFailure] = useState<string>();
-	// One string, so the effect runs when the chapters to read change, not on every render.
-	const unread = unreadChapters(open, loaded?.pack === pack ? loaded.chapters : undefined).join("\n");
-
-	useEffect(() => {
-		if (unread === "") {
-			return;
-		}
-		let current = true;
-		readChapters(pack, unread.split("\n")).then(
-			(read) => {
-				if (current) {
-					setLoaded((old) => ({ pack, chapters: new Map([...(old?.pack === pack ? old.chapters : []), ...read]) }));
-					setFailure(undefined);
-				}
-			},
-			(e: unknown) => {
-				if (current) {
-					setFailure(`Can't open a chapter: ${e instanceof Error ? e.message : String(e)}`);
-				}
-			},
-		);
-		return () => {
-			current = false;
-		};
-	}, [pack, unread]);
-
-	const errors = [...pack.errors, ...[...chapters.values()].flatMap((files) => files.errors)];
-	return (
-		<>
-			<h2>Chapters</h2>
-			<ul>
-				{pack.chapters.map((chapter) => (
-					<li key={chapter}>
-						<button
-							type="button"
-							onClick={() => setOpen((open) => (open.includes(chapter) ? open : [...open, chapter]))}
-						>
-							{chapter}
-						</button>
-						{chapters.has(chapter) && ` ${chapters.get(chapter)?.quests.length} quests`}
-					</li>
-				))}
-			</ul>
-			{failure !== undefined && <p role="alert">{failure}</p>}
-			{errors.length > 0 && (
-				<section>
-					<h2>Files that didn't load</h2>
-					<ul>
-						{errors.map((error) => (
-							<li key={error.file}>
-								<code>{error.file}</code> at <code>{error.path || "/"}</code>: {error.reason}
-							</li>
-						))}
-					</ul>
-				</section>
-			)}
-			<p>
-				{pack.editorData.length > 0
-					? `editor-data/ has ${pack.editorData.length} files.`
-					: "No editor-data/ folder: items show as raw ids."}
-			</p>
+			{opened !== undefined && <BookView pack={opened.pack} />}
 		</>
 	);
 }

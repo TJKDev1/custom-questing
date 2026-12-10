@@ -28,9 +28,18 @@ function readTree(folder: string): Map<string, Uint8Array> {
 
 const canonical = readTree(join(FORMAT, "fixtures/canonical"));
 
-test("the canonical pack opens with every chapter and lists a chapter's quest files", async () => {
+test("the canonical pack opens with its book's groups and every chapter, and lists a chapter's quest files", async () => {
 	const pack = await readPack(filesOf(canonical));
-	assert.deepEqual(pack.chapters, ["examplepack:farming", "examplepack:getting_started", "examplepack:the_nether"]);
+	assert.equal(pack.book, "examplepack:main");
+	assert.deepEqual(pack.groups, [
+		{ id: "basics", title: "Basics" },
+		{ id: "beyond", title: "Beyond the Overworld" },
+	]);
+	assert.deepEqual(pack.chapters, [
+		{ id: "examplepack:farming", title: "examplepack.chapter.farming", order: 1, group: "basics" },
+		{ id: "examplepack:getting_started", title: "Getting Started", order: 0, group: "basics" },
+		{ id: "examplepack:the_nether", title: "The Nether", order: 2, group: "beyond" },
+	]);
 	assert.deepEqual(await pack.files.listQuests("examplepack:farming"), [
 		"data/examplepack/customquesting/quest/farming/animals.json",
 		"data/examplepack/customquesting/quest/farming/food.json",
@@ -53,6 +62,15 @@ function counted(files: ReadonlyMap<string, Uint8Array>): PackFiles & { reads: s
 		},
 	};
 }
+
+test("the book is the first by id, path before namespace", async () => {
+	const book = Buffer.from('{ "format": 1 }');
+	const files = new Map([
+		["data/a/customquesting/book/zeta.json", book],
+		["data/b/customquesting/book/alpha.json", book],
+	]);
+	assert.equal((await readPack(filesOf(files))).book, "b:alpha");
+});
 
 test("opening a pack reads no quest file, and opening a chapter reads only that chapter's", async () => {
 	const files = counted(canonical);

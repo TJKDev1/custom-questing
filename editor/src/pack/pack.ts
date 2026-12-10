@@ -35,9 +35,24 @@ export function filesOf(files: ReadonlyMap<string, Uint8Array>): PackFiles {
 
 type PackError = FileError & { file: string };
 
+interface Group {
+	id: string;
+	title: string;
+}
+
+export interface Chapter {
+	id: string;
+	title: string;
+	order: number;
+	group: string | undefined;
+}
+
 export interface Pack {
 	files: PackFiles;
-	chapters: string[];
+	// The first book by id, as QuestIndex.defaultBook picks it. Stable allows one book per pack.
+	book: string | undefined;
+	groups: Group[];
+	chapters: Chapter[];
 	errors: PackError[];
 	editorData: string[];
 }
@@ -68,9 +83,36 @@ async function readFile(files: PackFiles, file: string, kind: Kind): Promise<{ j
 	return error === null ? { json } : { file, ...error };
 }
 
+// ResourceLocation.compareTo: path first, then namespace. Both compare UTF-16 code units, as JavaScript's < does.
+export function compareIds(a: string, b: string): number {
+	const [aNamespace = "", aPath = ""] = a.split(":");
+	const [bNamespace = "", bPath = ""] = b.split(":");
+	const compare = (x: string, y: string) => (x < y ? -1 : x > y ? 1 : 0);
+	return compare(aPath, bPath) || compare(aNamespace, bNamespace);
+}
+
+// Reads a field of a file that passed the schema. The schema already checked its type.
+function field(json: unknown, key: string): unknown {
+	return typeof json === "object" && json !== null && key in json ? (json as Record<string, unknown>)[key] : undefined;
+}
+
+// A number field. parseJson keeps a whole number past 2^53 as JSON.rawJSON.
+function numberOf(value: unknown): number {
+	return typeof value === "number" ? value : Number(JSON.stringify(value));
+}
+
+// A text field's literal string or fallback, or its translation key; the editor has no translations.
+function plainText(text: unknown): string {
+	if (typeof text === "string") {
+		return text;
+	}
+	const fallback = field(text, "fallback");
+	return typeof fallback === "string" ? fallback : String(field(text, "translate"));
+}
+
 // Reads the book and chapter files, all at once. readChapter reads a chapter's quest files.
 export async function readPack(files: PackFiles): Promise<Pack> {
-	const pack: Pack = { files, chapters: [], errors: [], editorData: [] };
+	const pack: Pack = { files, book: undefined, groups: [], chapters: [], errors: [], editorData: [] };
 	const paths = [...files.paths].sort();
 	pack.editorData = paths.filter((path) => path.startsWith("editor-data/"));
 	const reads = await Promise.all(
@@ -79,12 +121,30 @@ export async function readPack(files: PackFiles): Promise<Pack> {
 			return found === undefined ? [] : [readFile(files, file, found.kind).then((read) => ({ ...found, read }))];
 		}),
 	);
+	const books: { id: string; json: unknown }[] = [];
 	for (const { kind, id, read } of reads) {
 		if (!("json" in read)) {
 			pack.errors.push(read);
+		} else if (kind === "book") {
+			books.push({ id, json: read.json });
 		} else if (kind === "chapter") {
-			pack.chapters.push(id);
+			const group = field(read.json, "group");
+			pack.chapters.push({
+				id,
+				title: plainText(field(read.json, "title")),
+				order: numberOf(field(read.json, "order") ?? 0),
+				group: typeof group === "string" ? group : undefined,
+			});
 		}
+	}
+	const book = books.sort((a, b) => compareIds(a.id, b.id))[0];
+	if (book !== undefined) {
+		pack.book = book.id;
+		const groups = field(book.json, "chapter_groups");
+		pack.groups = (Array.isArray(groups) ? groups : []).map((group: unknown) => ({
+			id: String(field(group, "id")),
+			title: plainText(field(group, "title")),
+		}));
 	}
 	return pack;
 }
