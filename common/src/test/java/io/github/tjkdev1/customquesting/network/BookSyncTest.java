@@ -24,11 +24,16 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Stream;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 
 class BookSyncTest {
+    private static final RegistryOps<?> NO_REGISTRIES =
+            HolderLookup.Provider.create(Stream.empty()).createSerializationContext(JsonOps.INSTANCE);
     private static final UUID PLAYER = UUID.randomUUID();
     private static final Codec<Quest> QUEST = Quest.codec(new TypeRegistry<>(), new TypeRegistry<>(), false);
     private static final ResourceLocation BOOK = id("main");
@@ -59,7 +64,7 @@ class BookSyncTest {
 
     private BookSync build(BookSync previous, Set<ResourceLocation> changed) {
         QuestIndex index = new QuestIndex(Map.of(BOOK, book), chapters, quests, skipped);
-        return BookSync.build(book, index.chaptersOf(BOOK), chapters, index, QUEST, previous, changed);
+        return BookSync.build(book, index.chaptersOf(BOOK), chapters, index, QUEST, NO_REGISTRIES, previous, changed);
     }
 
     private BookSync build() {

@@ -45,7 +45,10 @@ import java.util.function.Function;
 import java.util.stream.Stream;
 import net.minecraft.FileUtil;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderOwner;
+import net.minecraft.core.Registry;
 import net.minecraft.resources.RegistryOps;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.packs.PackResources;
@@ -121,7 +124,15 @@ public final class QuestLoader {
     // The listener for one data pack load, given the registry lookup vanilla gives RecipeManager for that load. While
     // the load runs, the lookup creates the tags the files name; they're bound once the load is done.
     public PreparableReloadListener listener(HolderLookup.Provider registries) {
-        RegistryOps<?> loadOps = registries.createSerializationContext(JsonOps.INSTANCE);
+        RegistryOps<?> loadOps = RegistryOps.create(JsonOps.INSTANCE, new RegistryOps.RegistryInfoLookup() {
+            @Override
+            public <T> Optional<RegistryOps.RegistryInfo<T>> lookup(ResourceKey<? extends Registry<? extends T>> key) {
+                return registries
+                        .lookup(key)
+                        .map(lookup ->
+                                new RegistryOps.RegistryInfo<>(owner(lookup), lookup, lookup.registryLifecycle()));
+            }
+        });
         return new SimplePreparableReloadListener<Prepared>() {
             @Override
             protected Prepared prepare(ResourceManager resources, ProfilerFiller profiler) {
@@ -133,6 +144,16 @@ public final class QuestLoader {
                 QuestLoader.this.apply(prepared);
             }
         };
+    }
+
+    // Vanilla wraps each registry's lookup in delegates for the load, but only the registry's own lookup owns its
+    // holders, and BookSync can encode a holder only against its owner.
+    static <T> HolderOwner<T> owner(HolderLookup.RegistryLookup<T> lookup) {
+        HolderLookup.RegistryLookup<T> owner = lookup;
+        while (owner instanceof HolderLookup.RegistryLookup.Delegate<T> delegate) {
+            owner = delegate.parent();
+        }
+        return owner;
     }
 
     Prepared prepare(ResourceManager resources, RegistryOps<?> loadOps) {
@@ -157,7 +178,7 @@ public final class QuestLoader {
 
     void apply(Prepared prepared) {
         long start = System.nanoTime();
-        int errors = swap(prepared.update(), BookSync.EMPTY);
+        int errors = swap(prepared.update(), BookSync.EMPTY, prepared.ops());
         modified = prepared.modified();
         layers = prepared.layers();
         ops = prepared.ops();
@@ -188,8 +209,7 @@ public final class QuestLoader {
         }
         List<Layer> current = layers;
         Update update = update(decoded, files, file -> findTopmost(current, file), ops);
-        int errors = swap(update, sync);
-)
+        int errors = swap(update, sync, ops);
         modified = markUnread(listed, update);
         logSummary(System.nanoTime() - start, errors);
         return update.chapters();
@@ -399,7 +419,7 @@ public final class QuestLoader {
     // Links the update and swaps it in, with the public parts of unchanged chapters taken from previous. Logs the files
     // it decoded that failed, the link problems in the chapters it changed, and the link problems elsewhere that the
     // previous index didn't have. Returns the number of files with errors in the whole book.
-    private int swap(Update update, BookSync previous) {
+    private int swap(Update update, BookSync previous, RegistryOps<?> ops) {
         Decoded next = update.decoded();
         QuestIndex linked = link(next);
         next.errors().forEach((file, error) -> {
@@ -443,6 +463,7 @@ public final class QuestLoader {
                 next.chapters(),
                 linked,
                 stableQuest,
+                ops,
                 previous,
                 update.chapters());
         decoded = next;

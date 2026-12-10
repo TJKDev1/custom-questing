@@ -20,6 +20,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.Supplier;
 import net.minecraft.commands.Commands;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -74,6 +75,7 @@ public final class BookSync {
             Map<ResourceLocation, Chapter> chapters,
             QuestIndex index,
             Codec<Quest> questCodec,
+            RegistryOps<?> ops,
             BookSync previous,
             Set<ResourceLocation> changed) {
         Codec<Map<ResourceLocation, Quest>> partCodec = Codec.unboundedMap(ResourceLocation.CODEC, questCodec);
@@ -83,7 +85,7 @@ public final class BookSync {
         for (ResourceLocation id : order) {
             Part part = previous.parts.get(id);
             if (part == null || changed.contains(id)) {
-                part = part(id, encode(id, index, partCodec));
+                part = part(id, encode(id, index, partCodec, ops));
             }
             parts.put(id, part);
             Chapter chapter = chapters.get(id);
@@ -119,7 +121,10 @@ public final class BookSync {
 
     // toStableString sorts keys, so the same quests always give the same text and hash.
     private static String encode(
-            ResourceLocation chapter, QuestIndex index, Codec<Map<ResourceLocation, Quest>> partCodec) {
+            ResourceLocation chapter,
+            QuestIndex index,
+            Codec<Map<ResourceLocation, Quest>> partCodec,
+            RegistryOps<?> ops) {
         Map<ResourceLocation, Quest> quests = new HashMap<>();
         IntList members = index.questsIn(chapter);
         for (int i = 0; i < members.size(); i++) {
@@ -130,7 +135,7 @@ public final class BookSync {
             }
         }
         return GsonHelper.toStableString(
-                partCodec.encodeStart(JsonOps.INSTANCE, quests).getOrThrow());
+                partCodec.encodeStart(ops.withParent(JsonOps.INSTANCE), quests).getOrThrow());
     }
 
     private static void addProblems(

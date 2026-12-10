@@ -13,7 +13,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Stream;
 import net.minecraft.SharedConstants;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.Bootstrap;
 import org.jspecify.annotations.Nullable;
@@ -45,6 +48,8 @@ public class BookSyncBenchmark {
     private static final ResourceLocation BOOK = ResourceLocation.fromNamespaceAndPath("examplepack", "main");
     private static final ResourceLocation START = ResourceLocation.fromNamespaceAndPath("examplepack", "start");
     private static final ResourceLocation REMOVED = ResourceLocation.fromNamespaceAndPath("examplepack", "removed");
+    private static final RegistryOps<?> NO_REGISTRIES =
+            HolderLookup.Provider.create(Stream.empty()).createSerializationContext(JsonOps.INSTANCE);
     private static final Codec<Quest> QUEST = Quest.codec(new TypeRegistry<>(), new TypeRegistry<>(), false);
 
     private final UUID player = UUID.randomUUID();
@@ -60,7 +65,8 @@ public class BookSyncBenchmark {
         Map<ResourceLocation, Chapter> chapters =
                 Map.of(START, decode(Chapter.CODEC, "{\"format\": 1, \"title\": \"Start\"}"));
         QuestIndex index = new QuestIndex(Map.of(BOOK, book), chapters, Map.of(), List.of());
-        sync = BookSync.build(book, index.chaptersOf(BOOK), chapters, index, QUEST, BookSync.EMPTY, chapters.keySet());
+        sync = BookSync.build(
+                book, index.chaptersOf(BOOK), chapters, index, QUEST, NO_REGISTRIES, BookSync.EMPTY, chapters.keySet());
         sync.manifestFor(player, false);
         sync.answer(player, START);
     }
