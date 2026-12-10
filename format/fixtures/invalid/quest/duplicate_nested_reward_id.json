@@ -1,0 +1,26 @@
+{
+  "title": "Duplicate Nested Id",
+  "rewards": [
+    {
+      "id": "levels",
+      "type": "customquesting:xp",
+      "levels": 1
+    },
+    {
+      "id": "pick",
+      "type": "customquesting:choice",
+      "rewards": [
+        {
+          "id": "points",
+          "type": "customquesting:xp",
+          "points": 7
+        },
+        {
+          "id": "levels",
+          "type": "customquesting:xp",
+          "levels": 2
+        }
+      ]
+    }
+  ]
+}

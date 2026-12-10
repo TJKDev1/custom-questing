@@ -29,6 +29,11 @@ class CompletionNoticesTest {
         book.quest("start/manual", XP);
         book.quest("start/auto", ", \"claim\": \"auto\"" + XP);
         book.quest("start/empty", "");
+        book.quest(
+                "start/choice",
+                ", \"claim\": \"auto\", \"rewards\": [{\"id\": \"pick\", \"type\": \"customquesting:choice\","
+                        + " \"rewards\": [{\"id\": \"a\", \"type\": \"customquesting:xp\", \"levels\": 1},"
+                        + " {\"id\": \"b\", \"type\": \"customquesting:xp\", \"points\": 7}]}]");
         INDEX = book.build();
     }
 
@@ -47,6 +52,13 @@ class CompletionNoticesTest {
         assertEquals(
                 new QuestCompleted(id("start/empty"), Component.literal("start/empty"), false, id("dark")),
                 CompletionNotices.notice(INDEX, id("start/empty")));
+    }
+
+    @Test
+    void autoChoiceIsReadyToClaim() {
+        assertEquals(
+                new QuestCompleted(id("start/choice"), Component.literal("start/choice"), true, id("dark")),
+                CompletionNotices.notice(INDEX, id("start/choice")));
     }
 
     @Test

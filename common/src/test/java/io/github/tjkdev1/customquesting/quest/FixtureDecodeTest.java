@@ -14,6 +14,8 @@ import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.MapLike;
 import com.mojang.serialization.RecordBuilder;
+import io.github.tjkdev1.customquesting.reward.ChoiceReward;
+import io.github.tjkdev1.customquesting.reward.RandomReward;
 import io.github.tjkdev1.customquesting.task.TaskShape;
 import java.io.File;
 import java.nio.file.Files;
@@ -28,8 +30,9 @@ import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.TestFactory;
 import org.junit.jupiter.api.io.TempDir;
 
-// No task or reward type is registered yet, so these tests register each type that has a schema fragment with a codec
-// that keeps its fields as they were read. Each task and reward issue replaces its placeholder with the real type.
+// These tests register each type that has a schema fragment with a codec that keeps its fields as they were read.
+// choice and random use their real types, so the nesting rules are checked. Each task and reward issue replaces its
+// placeholder with the real type.
 class FixtureDecodeTest {
     private static final Set<String> ENTRY_KEYS = Set.of("id", "type");
     private static final MapCodec<Dynamic<?>> FIELDS = new MapCodec<>() {
@@ -63,8 +66,13 @@ class FixtureDecodeTest {
             TASK_TYPES.register(new TaskType<>(typeId(fragment), FIELDS, new TaskShape.Manual<>(), false, List.of()));
         }
         for (Path fragment : FixturePackTest.jsonFiles(FixturePackTest.classpathFolder("reward"))) {
-            REWARD_TYPES.register(new RewardType<>(typeId(fragment), FIELDS, false, List.of()));
+            ResourceLocation id = typeId(fragment);
+            if (!id.equals(ChoiceReward.ID) && !id.equals(RandomReward.ID)) {
+                REWARD_TYPES.register(new RewardType<>(id, FIELDS, false, List.of()));
+            }
         }
+        REWARD_TYPES.register(ChoiceReward.ID, ChoiceReward::type);
+        REWARD_TYPES.register(RandomReward.ID, RandomReward::type);
     }
 
     @TempDir

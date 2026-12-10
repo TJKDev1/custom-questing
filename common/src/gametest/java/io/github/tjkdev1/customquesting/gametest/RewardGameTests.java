@@ -52,6 +52,8 @@ public final class RewardGameTests {
     private static final ResourceLocation GAME = id("rewards/game");
     private static final ResourceLocation OPERATOR = id("rewards/operator");
     private static final ResourceLocation MISSING = id("rewards/missing_ids");
+    private static final ResourceLocation CHOICE = id("rewards/choice");
+    private static final ResourceLocation RANDOM = id("rewards/random");
     private static final ResourceLocation ROOT = ResourceLocation.withDefaultNamespace("story/root");
     private static final String REWARDS = ", \"rewards\": [{\"id\": \"diamonds\", \"type\": \"customquesting:item\","
             + " \"item\": {\"id\": \"minecraft:diamond\"}, \"count\": 3}, {\"id\": \"levels\","
@@ -89,7 +91,19 @@ public final class RewardGameTests {
                 test(
                         emptyStructure,
                         "completionnoticereachesonlytheteam",
-                        RewardGameTests::completionNoticeReachesOnlyTheTeam));
+                        RewardGameTests::completionNoticeReachesOnlyTheTeam),
+                test(
+                        emptyStructure,
+                        "choicerewardwaitsforvalidpicksandgivesthemonce",
+                        RewardGameTests::choiceRewardWaitsForValidPicksAndGivesThemOnce),
+                test(
+                        emptyStructure,
+                        "choicepicksafteronethatkillstheplayerwait",
+                        RewardGameTests::choicePicksAfterOneThatKillsThePlayerWait),
+                test(
+                        emptyStructure,
+                        "randomrewardgivesonerewardonce",
+                        RewardGameTests::randomRewardGivesOneRewardOnce));
     }
 
     private static TestFunction test(String emptyStructure, String name, Consumer<GameTestHelper> body) {
@@ -106,13 +120,13 @@ public final class RewardGameTests {
         QuestEvents.INSTANCE.subscribe(listener);
         try {
             RewardClaims claims = new RewardClaims(server, () -> index);
-            claims.claim(player, MANUAL);
+            claims.claim(player, MANUAL, Map.of());
             assertRewards(helper, player, 0, 0, "before the quest is complete");
 
             QuestStates.of(server, index).complete(player.getUUID(), index.indexOf(MANUAL));
             assertRewards(helper, player, 0, 0, "before the player claims");
-            claims.claim(player, MANUAL);
-            claims.claim(player, MANUAL);
+            claims.claim(player, MANUAL, Map.of());
+            claims.claim(player, MANUAL, Map.of());
             assertRewards(helper, player, 3, 5, "after two claims");
             helper.assertValueEqual(
                     claimed,
@@ -207,14 +221,14 @@ public final class RewardGameTests {
             QuestStates states = QuestStates.of(server, index);
             RewardClaims claims = new RewardClaims(server, () -> index);
             states.complete(player.getUUID(), index.indexOf(MANUAL));
-            claims.claim(player, MANUAL);
+            claims.claim(player, MANUAL, Map.of());
             states.complete(team, index.indexOf(MANUAL));
             states.complete(team, index.indexOf(FIRST));
 
             TeamChanges.of(server).joined(player.getUUID(), team);
-            claims.claim(player, MANUAL);
+            claims.claim(player, MANUAL, Map.of());
             assertRewards(helper, player, 3, 5, "after claiming a claimed quest on the new team");
-            claims.claim(player, FIRST);
+            claims.claim(player, FIRST, Map.of());
             assertRewards(helper, player, 6, 10, "after claiming the new team's quest");
         } finally {
             TestPlayers.leave(player);
@@ -237,7 +251,7 @@ public final class RewardGameTests {
                 inventory.items.set(slot, new ItemStack(Items.STONE, 64));
             }
             QuestStates.of(server, index).complete(player.getUUID(), index.indexOf(OVERFLOW));
-            new RewardClaims(server, () -> index).claim(player, OVERFLOW);
+            new RewardClaims(server, () -> index).claim(player, OVERFLOW, Map.of());
 
             helper.assertValueEqual(inventory.getItem(0).getCount(), 16, "the first stack");
             helper.assertValueEqual(inventory.getItem(1).getCount(), 16, "the second stack");
@@ -265,7 +279,7 @@ public final class RewardGameTests {
         ServerPlayer player = TestPlayers.join(server);
         try {
             QuestStates.of(server, index).complete(player.getUUID(), index.indexOf(GAME));
-            new RewardClaims(server, () -> index).claim(player, GAME);
+            new RewardClaims(server, () -> index).claim(player, GAME, Map.of());
 
             helper.assertValueEqual(player.getInventory().countItem(Items.DIRT), 1, "the dirt from the loot table");
             helper.assertValueEqual(player.getInventory().countItem(Items.TORCH), 32, "the torches from the command");
@@ -290,7 +304,7 @@ public final class RewardGameTests {
         ServerPlayer player = TestPlayers.join(server);
         try {
             QuestStates.of(server, index).complete(player.getUUID(), index.indexOf(OPERATOR));
-            new RewardClaims(server, () -> index).claim(player, OPERATOR);
+            new RewardClaims(server, () -> index).claim(player, OPERATOR, Map.of());
             helper.assertFalse(server.isTimeProfilerRunning(), "the command reward started the profiler");
         } finally {
             if (server.isTimeProfilerRunning()) {
@@ -308,12 +322,96 @@ public final class RewardGameTests {
         ServerPlayer player = TestPlayers.join(server);
         try {
             QuestStates.of(server, index).complete(player.getUUID(), index.indexOf(MISSING));
-            new RewardClaims(server, () -> index).claim(player, MISSING);
+            new RewardClaims(server, () -> index).claim(player, MISSING, Map.of());
             PlayerClaims claims = ProgressStore.get(server).claims(player.getUUID());
             helper.assertTrue(claims.isClaimed(new RewardKey(MISSING, "loot")), "Expected the loot table claimed");
             helper.assertTrue(
                     claims.isClaimed(new RewardKey(MISSING, "advancement")), "Expected the advancement claimed");
             assertRewards(helper, player, 3, 5, "after the missing ids");
+        } finally {
+            TestPlayers.leave(player);
+        }
+        helper.succeed();
+    }
+
+    // The quest is auto, but the choice waits for the player's picks. Picks that are too few, repeat an index, point
+    // past the last reward or name another reward give nothing. A second claim, as from a second payload in the same
+    // tick, gives nothing, even with other picks.
+    private static void choiceRewardWaitsForValidPicksAndGivesThemOnce(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        QuestIndex index = index();
+        ServerPlayer player = TestPlayers.join(server);
+        RewardClaims claims = new RewardClaims(server, () -> index);
+        List<RewardKey> claimed = new ArrayList<>();
+        QuestEvents.Listener listener = recordClaims(player, claimed);
+        QuestEvents.INSTANCE.subscribe(claims);
+        QuestEvents.INSTANCE.subscribe(listener);
+        try {
+            QuestStates.of(server, index).complete(player.getUUID(), index.indexOf(CHOICE));
+            claims.claimAuto(player);
+            claims.claim(player, CHOICE, Map.of("pick", List.of(0)));
+            claims.claim(player, CHOICE, Map.of("pick", List.of(1, 1)));
+            claims.claim(player, CHOICE, Map.of("pick", List.of(0, 4)));
+            claims.claim(player, CHOICE, Map.of("other", List.of(0, 1)));
+            assertRewards(helper, player, 0, 0, "before valid picks");
+            helper.assertValueEqual(claimed, List.of(), "the claimed events before valid picks");
+
+            claims.claim(player, CHOICE, Map.of("pick", List.of(1, 0)));
+            claims.claim(player, CHOICE, Map.of("pick", List.of(2, 1)));
+            assertRewards(helper, player, 3, 5, "after valid picks");
+            helper.assertValueEqual(player.getInventory().countItem(Items.EMERALD), 0, "the emeralds");
+            helper.assertValueEqual(claimed, List.of(new RewardKey(CHOICE, "pick")), "the claimed events");
+        } finally {
+            QuestEvents.INSTANCE.unsubscribe(listener);
+            QuestEvents.INSTANCE.unsubscribe(claims);
+            TestPlayers.leave(player);
+        }
+        helper.succeed();
+    }
+
+    // The kill pick comes first, so the diamonds wait. After respawning, picks that leave out the given kill pick give
+    // nothing, and the same picks give the diamonds.
+    private static void choicePicksAfterOneThatKillsThePlayerWait(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        QuestIndex index = index();
+        ServerPlayer player = TestPlayers.join(server);
+        player.setGameMode(GameType.SURVIVAL);
+        ServerPlayer respawned = player;
+        try {
+            QuestStates.of(server, index).complete(player.getUUID(), index.indexOf(CHOICE));
+            RewardClaims claims = new RewardClaims(server, () -> index);
+            claims.claim(player, CHOICE, Map.of("pick", List.of(3, 0)));
+            helper.assertFalse(player.isAlive(), "the player survived the kill pick");
+            PlayerClaims recorded = ProgressStore.get(server).claims(player.getUUID());
+            helper.assertTrue(recorded.isClaimed(new RewardKey(CHOICE, "kill")), "Expected the kill pick claimed");
+            helper.assertFalse(recorded.isClaimed(new RewardKey(CHOICE, "pick")), "the choice was claimed");
+
+            respawned = server.getPlayerList().respawn(player, false, Entity.RemovalReason.KILLED);
+            claims.claim(respawned, CHOICE, Map.of("pick", List.of(0, 1)));
+            assertRewards(helper, respawned, 0, 0, "after picks without the kill pick");
+            claims.claim(respawned, CHOICE, Map.of("pick", List.of(0, 3)));
+            assertRewards(helper, respawned, 3, 0, "after the same picks");
+            helper.assertTrue(recorded.isClaimed(new RewardKey(CHOICE, "pick")), "Expected the choice claimed");
+        } finally {
+            TestPlayers.leave(respawned);
+        }
+        helper.succeed();
+    }
+
+    private static void randomRewardGivesOneRewardOnce(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        QuestIndex index = index();
+        ServerPlayer player = TestPlayers.join(server);
+        try {
+            QuestStates.of(server, index).complete(player.getUUID(), index.indexOf(RANDOM));
+            RewardClaims claims = new RewardClaims(server, () -> index);
+            claims.claim(player, RANDOM, Map.of());
+            claims.claim(player, RANDOM, Map.of());
+            int diamonds = player.getInventory().countItem(Items.DIAMOND);
+            helper.assertTrue(
+                    (diamonds == 3 && player.experienceLevel == 0) || (diamonds == 0 && player.experienceLevel == 5),
+                    "Expected the diamonds or the levels, once, but got " + diamonds + " diamonds and "
+                            + player.experienceLevel + " levels");
         } finally {
             TestPlayers.leave(player);
         }
@@ -446,6 +544,24 @@ public final class RewardGameTests {
                                                 + " \"advancement\": \"customquesting:missing\"}, "
                                                 + REWARDS.substring(REWARDS.indexOf('[') + 1)
                                                 + "}"),
+                        CHOICE,
+                                decode(
+                                        codec,
+                                        "{\"title\": \"Choice\", \"claim\": \"auto\", \"rewards\": [{\"id\": \"pick\","
+                                                + " \"type\": \"customquesting:choice\", \"picks\": 2, \"rewards\": "
+                                                + REWARDS.substring(REWARDS.indexOf('['), REWARDS.length() - 1)
+                                                + ", {\"id\": \"emeralds\", \"type\": \"customquesting:item\","
+                                                + " \"item\": {\"id\": \"minecraft:emerald\"}}, {\"id\": \"kill\","
+                                                + " \"type\": \"customquesting:command\", \"command\": \"kill @s\"}]}]}"),
+                        RANDOM,
+                                decode(
+                                        codec,
+                                        "{\"title\": \"Random\", \"rewards\": [{\"id\": \"roll\","
+                                                + " \"type\": \"customquesting:random\", \"rewards\": [{\"reward\": "
+                                                + REWARDS.substring(REWARDS.indexOf('{'), REWARDS.indexOf("}, {") + 1)
+                                                + "}, {\"reward\": "
+                                                + REWARDS.substring(REWARDS.indexOf("}, {") + 3, REWARDS.length() - 1)
+                                                + "}]}]}"),
                         CHECKMARK,
                                 decode(
                                         codec,

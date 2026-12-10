@@ -337,7 +337,7 @@ If no pack ships the definition for a theme's font, the loader logs a `warn` nam
 
 ### Sounds and toasts
 
-The book's buttons and list rows play vanilla's button click. Buttons are vanilla widgets and play it themselves; list rows play the theme's `sounds.click`. When the player's team completes a quest, the client shows a vanilla toast with the quest's title and plays a sound. If the quest has rewards the player claims by hand, the toast says they're ready to claim and plays a second sound instead. FTB Quests does the same, and players coming from it expect it.
+The book's buttons and list rows play vanilla's button click. Buttons are vanilla widgets and play it themselves; list rows play the theme's `sounds.click`. When the player's team completes a quest, the client shows a vanilla toast with the quest's title and plays a sound. If the quest has rewards the player claims by hand, including a `choice` in an `auto` quest, the toast says they're ready to claim and plays a second sound instead. FTB Quests does the same, and players coming from it expect it.
 
 | Theme key | Played when | Default sound event |
 |---|---|---|

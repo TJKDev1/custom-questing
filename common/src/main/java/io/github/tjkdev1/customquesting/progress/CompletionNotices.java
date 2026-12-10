@@ -5,6 +5,7 @@ import io.github.tjkdev1.customquesting.platform.Platform;
 import io.github.tjkdev1.customquesting.quest.Claim;
 import io.github.tjkdev1.customquesting.quest.Quest;
 import io.github.tjkdev1.customquesting.quest.QuestIndex;
+import io.github.tjkdev1.customquesting.reward.ChoiceReward;
 import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
@@ -57,7 +58,8 @@ public final class CompletionNotices implements QuestEvents.Listener {
         }
     }
 
-    // Null for a quest missing from the index: it was completed through another index, as GameTests do with their own
+    // An auto quest's choice rewards wait for the player's picks, so they're ready to claim too. Null for a quest
+    // missing from the index: it was completed through another index, as GameTests do with their own
     // books.
     static @Nullable QuestCompleted notice(QuestIndex quests, ResourceLocation id) {
         int quest = quests.indexOf(id);
@@ -68,7 +70,9 @@ public final class CompletionNotices implements QuestEvents.Listener {
         return new QuestCompleted(
                 id,
                 definition.title().toComponent(),
-                quests.claim(quest) == Claim.MANUAL && !definition.rewards().isEmpty(),
+                quests.claim(quest) == Claim.MANUAL
+                        ? !definition.rewards().isEmpty()
+                        : definition.rewards().stream().anyMatch(reward -> reward.value() instanceof ChoiceReward),
                 quests.book(quest).theme());
     }
 }

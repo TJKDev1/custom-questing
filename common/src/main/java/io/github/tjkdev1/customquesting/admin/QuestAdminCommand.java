@@ -118,7 +118,9 @@ public final class QuestAdminCommand {
             for (UUID member : TeamChanges.of(server).members(team)) {
                 PlayerClaims claims = store.claims(member);
                 for (Entry<?> reward : index.quest(quest).rewards()) {
-                    claims.unclaim(new RewardKey(id, reward.id()));
+                    for (RewardKey key : RewardKey.of(id, reward)) {
+                        claims.unclaim(key);
+                    }
                 }
             }
             context.getSource()

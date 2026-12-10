@@ -92,6 +92,20 @@ class QuestSchemaTest {
     }
 
     @Test
+    void choiceInsideARandomRewardIsRejectedAtTheChoice() {
+        String choice = "{\"id\":\"pick\",\"type\":\"customquesting:choice\",\"rewards\":["
+                + "{\"id\":\"a\",\"type\":\"customquesting:xp\",\"levels\":1},"
+                + "{\"id\":\"b\",\"type\":\"customquesting:xp\",\"levels\":2}]}";
+        String random = "{\"id\":\"roll\",\"type\":\"customquesting:random\",\"rewards\":["
+                + "{\"reward\":{\"id\":\"c\",\"type\":\"customquesting:xp\",\"levels\":3}},"
+                + "{\"reward\":" + choice + "}]}";
+        // The path the loader reports too; see RandomRewardTest.
+        assertEquals(
+                List.of("/rewards/0/rewards/1/reward"),
+                errorPaths("quest.json", "{\"title\":\"T\",\"rewards\":[" + random + "]}"));
+    }
+
+    @Test
     void idWithoutNamespaceIsAccepted() {
         assertEquals(List.of(), errorPaths("quest.json", "{\"title\":\"T\",\"dependencies\":[\"iron\"]}"));
     }

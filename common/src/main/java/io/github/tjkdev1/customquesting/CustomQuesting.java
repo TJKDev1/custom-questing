@@ -13,10 +13,12 @@ import io.github.tjkdev1.customquesting.quest.RewardType;
 import io.github.tjkdev1.customquesting.quest.TaskType;
 import io.github.tjkdev1.customquesting.quest.TypeRegistry;
 import io.github.tjkdev1.customquesting.reward.AdvancementReward;
+import io.github.tjkdev1.customquesting.reward.ChoiceReward;
 import io.github.tjkdev1.customquesting.reward.CommandReward;
 import io.github.tjkdev1.customquesting.reward.EffectReward;
 import io.github.tjkdev1.customquesting.reward.ItemReward;
 import io.github.tjkdev1.customquesting.reward.LootTableReward;
+import io.github.tjkdev1.customquesting.reward.RandomReward;
 import io.github.tjkdev1.customquesting.reward.XpReward;
 import io.github.tjkdev1.customquesting.task.CheckmarkTask;
 import net.minecraft.resources.ResourceLocation;
@@ -51,7 +53,8 @@ public final class CustomQuesting {
         ServerBoundPayloads.register(
                 ClaimRequest.TYPE,
                 ClaimRequest.STREAM_CODEC,
-                (payload, player) -> new RewardClaims(player.server, loader::index).claim(player, payload.quest()));
+                (payload, player) ->
+                        new RewardClaims(player.server, loader::index).claim(player, payload.quest(), payload.picks()));
         ServerBoundPayloads.register(CheckmarkClick.TYPE, CheckmarkClick.STREAM_CODEC, (payload, player) -> {
             QuestStates states = QuestStates.of(player.server, loader.index());
             CheckmarkTask.click(player, loader.index(), states, payload.quest(), payload.task());
@@ -72,6 +75,8 @@ public final class CustomQuesting {
         types.register(CommandReward.TYPE);
         types.register(AdvancementReward.TYPE);
         types.register(EffectReward.TYPE);
+        types.register(ChoiceReward.ID, ChoiceReward::type);
+        types.register(RandomReward.ID, RandomReward::type);
         return types;
     }
 }

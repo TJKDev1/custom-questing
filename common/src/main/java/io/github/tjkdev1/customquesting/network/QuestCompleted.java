@@ -12,7 +12,8 @@ import net.minecraft.resources.ResourceLocation;
 import org.jspecify.annotations.Nullable;
 
 // The player's team completed a quest. The title travels with it because the client may not have the quest's chapter.
-// rewardsReady is true when the player claims the quest's rewards by hand. theme is the book's theme, or null for the
+// rewardsReady is true when the player claims any of the quest's rewards by hand. theme is the book's theme, or null
+// for the
 // default theme. See docs/DESIGN.md#sounds-and-toasts.
 public record QuestCompleted(
         ResourceLocation quest,

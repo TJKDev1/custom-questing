@@ -99,7 +99,7 @@ public final class Fields {
     }
 
     // Like Codec.listOf, but stops at the first bad element and prefixes its error with the element's index.
-    static <A> Codec<List<A>> list(Codec<A> codec) {
+    public static <A> Codec<List<A>> list(Codec<A> codec) {
         Codec<List<A>> plain = codec.listOf();
         return new Codec<>() {
             @Override
