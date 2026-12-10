@@ -101,6 +101,7 @@ test("a deleted file drops out, and a deleted unsaved file is a conflict with no
 
 test("a file that isn't a JSON object has no fields to merge", () => {
 	assert.equal(differingFields({ file: FOOD, mine: strToU8("{"), theirs: quest({}) }), undefined);
+	assert.equal(differingFields({ file: FOOD, mine: strToU8("1e30"), theirs: quest({}) }), undefined);
 	assert.equal(
 		differingFields({ file: "editor-data/items.json", mine: quest({}), theirs: quest({ title: "x" }) }),
 		undefined,

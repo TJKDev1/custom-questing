@@ -144,7 +144,13 @@ function App() {
 					<ConflictView
 						key={conflict.file}
 						conflict={conflict}
-						onResolve={(bytes) => setOpened(withPack(opened.folder, resolve(opened, conflict.file, bytes)))}
+						onResolve={(bytes) =>
+							setOpened((open) =>
+								open !== undefined && "folder" in open && open.folder === opened.folder
+									? withPack(open.folder, resolve(open, conflict.file, bytes))
+									: open,
+							)
+						}
 					/>
 				))}
 			{opened !== undefined && <PackView pack={opened.pack} />}

@@ -61,7 +61,7 @@ function parseObject(bytes: Uint8Array): JsonObject | undefined {
 	try {
 		const value = parseJson(strFromU8(bytes));
 		// No prototype, so a __proto__ field is copied and merged like any other.
-		return typeof value === "object" && value !== null && !Array.isArray(value)
+		return typeof value === "object" && value !== null && !Array.isArray(value) && !JSON.isRawJSON(value)
 			? Object.assign(Object.create(null), value)
 			: undefined;
 	} catch (e) {
