@@ -146,7 +146,7 @@ Reward claims are recorded per player, not per team, so a claim follows the play
 | A player switches teams | Rewards they claimed stay claimed; rewards they never claimed can be claimed on the new team |
 | A member is offline | Team progress still advances. Manual rewards wait for them; automatic rewards are given on their next login |
 | The team mod is removed | On their next login, each player gets a team of one with a copy of their last team's progress. `ProgressStore` keeps each player's last team for this |
-| A fake player acts (deployers, auto-crafters) | Ignored, unless the task sets `"automation": true`. Then it counts for the player whose UUID it has, which Fabric API asks fake players to share with their owner, and only while that player is online |
+| A fake player acts (deployers, auto-crafters) | Ignored, unless the task sets `"automation": true`. Then it counts for the player whose UUID it has, and only while that player is online. Fabric API asks fake players to share their owner's UUID, and the machine mods that record who placed them do so on NeoForge too; see [FAKE_PLAYERS.md](FAKE_PLAYERS.md). A fake player with its mod's UUID or a random one has no known owner and counts for no one. The mod doesn't guess an owner from the machine's position or a player name |
 | A spectator acts | Ignored |
 | An admin resets a quest | The team loses its task counts and completion of the quest. Each current member loses their claims of its rewards, so completing it again gives them again: admins reset a quest to let a team redo it. Former members keep their claims |
 

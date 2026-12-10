@@ -63,6 +63,14 @@ public final class TaskShapeGameTests {
                         helper -> counterTaskCompletesAndLeavesTheFrontier(helper, fakePlayers)),
                 new TestFunction(
                         BATCH,
+                        "taskshapes.fakeplayerwithitsownuuidcountsfornoone",
+                        emptyStructure,
+                        100,
+                        0L,
+                        true,
+                        helper -> fakePlayerWithItsOwnUuidCountsForNoOne(helper, fakePlayers)),
+                new TestFunction(
+                        BATCH,
                         "taskshapes.claimbeforethereloadhookkeepscounting",
                         emptyStructure,
                         100,
@@ -98,6 +106,27 @@ public final class TaskShapeGameTests {
         helper.assertTrue(states.isComplete(team, a), "Expected the counter task to complete its quest");
         helper.assertFalse(states.frontier(team).contains(a), "Expected the quest to leave the frontier");
         TestPlayers.leave(player);
+        helper.succeed();
+    }
+
+    // Immersive Engineering and Oritech machines act through a fake player with the mod's UUID or a random one, and
+    // don't record who placed them.
+    private static void fakePlayerWithItsOwnUuidCountsForNoOne(
+            GameTestHelper helper, BiFunction<ServerLevel, GameProfile, ServerPlayer> fakePlayers) {
+        MinecraftServer server = helper.getLevel().getServer();
+        ServerPlayer owner = TestPlayers.join(server);
+        UUID team = owner.getUUID();
+        QuestIndex index = index();
+        QuestStates states = QuestStates.of(server, index);
+        states.loggedIn(team, team);
+        ServerPlayer machine = fakePlayers.apply(helper.getLevel(), new GameProfile(UUID.randomUUID(), "[Machine]"));
+
+        BLOCKS.fire(machine, STONE);
+
+        helper.assertFalse(
+                states.isComplete(team, index.indexOf(id("start/b"))),
+                "Expected a fake player without its owner's UUID to count for no one");
+        TestPlayers.leave(owner);
         helper.succeed();
     }
 

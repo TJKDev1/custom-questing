@@ -195,7 +195,7 @@ Each abstraction has an abstract GameTest suite. An integration extends it and p
 
 ## Covered by generic tasks
 
-These mods were checked against layer 1 and need no integration code. They're listed so nobody writes one.
+These mods were checked against layer 1 and need no integration code. They're listed so nobody writes one. [FAKE_PLAYERS.md](FAKE_PLAYERS.md) says whose `automation` tasks their machines count for.
 
 | Mod | Covered by |
 |---|---|
