@@ -1,11 +1,18 @@
 /// <reference types="wicg-file-system-access" />
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { changesPack, readFolder } from "./pack/folder.ts";
-import { type Pack, type PackZip, readPack, unzipPack, zipPack } from "./pack/pack.ts";
-import { KINDS, type Kind } from "./pack/validate.ts";
-
-const HEADINGS: Record<Kind, string> = { book: "Books", chapter: "Chapters", quest: "Quests" };
+import { changesPack, listFolder } from "./pack/folder.ts";
+import {
+	type ChapterFiles,
+	filesOf,
+	type Pack,
+	type PackZip,
+	readChapters,
+	readPack,
+	unreadChapters,
+	unzipPack,
+	zipPack,
+} from "./pack/pack.ts";
 
 // A folder's handle is kept for the session. A zip's files are kept to export them again.
 type Opened = { pack: Pack; folder: FileSystemDirectoryHandle } | { pack: Pack; zip: PackZip };
@@ -34,7 +41,7 @@ function App() {
 			do {
 				again = false;
 				try {
-					const pack = readPack(await readFolder(folder));
+					const pack = await readPack(await listFolder(folder));
 					if (!stopped) {
 						setOpened((open) =>
 							open !== undefined && "folder" in open && open.folder === folder ? { pack, folder } : open,
@@ -98,7 +105,7 @@ function App() {
 					onClick={() =>
 						open(async () => {
 							const folder = await window.showDirectoryPicker({ id: "pack", mode: "readwrite" });
-							return { pack: readPack(await readFolder(folder)), folder };
+							return { pack: await readPack(await listFolder(folder)), folder };
 						})
 					}
 				>
@@ -115,7 +122,7 @@ function App() {
 							if (file !== undefined) {
 								open(async () => {
 									const zip = unzipPack(await file.bytes());
-									return { pack: readPack(zip.files), zip };
+									return { pack: await readPack(filesOf(zip.files)), zip };
 								});
 							}
 						}}
@@ -133,24 +140,63 @@ function App() {
 	);
 }
 
+// A chapter's quest files are read when it opens. The quest files that didn't load are kept for each opened chapter.
+// Opening a chapter reads its quest files. Opened chapters stay open when the folder watcher rereads the pack: each
+// new pack reads their quest files again. Until it has, the last pack's are shown.
 function PackView({ pack }: { pack: Pack }) {
+	const [open, setOpen] = useState<string[]>([]);
+	const [loaded, setLoaded] = useState<{ pack: Pack; chapters: Map<string, ChapterFiles> }>();
+	const chapters = loaded?.chapters ?? new Map<string, ChapterFiles>();
+	const [failure, setFailure] = useState<string>();
+	// One string, so the effect runs when the chapters to read change, not on every render.
+	const unread = unreadChapters(open, loaded?.pack === pack ? loaded.chapters : undefined).join("\n");
+
+	useEffect(() => {
+		if (unread === "") {
+			return;
+		}
+		let current = true;
+		readChapters(pack, unread.split("\n")).then(
+			(read) => {
+				if (current) {
+					setLoaded((old) => ({ pack, chapters: new Map([...(old?.pack === pack ? old.chapters : []), ...read]) }));
+					setFailure(undefined);
+				}
+			},
+			(e: unknown) => {
+				if (current) {
+					setFailure(`Can't open a chapter: ${e instanceof Error ? e.message : String(e)}`);
+				}
+			},
+		);
+		return () => {
+			current = false;
+		};
+	}, [pack, unread]);
+
+	const errors = [...pack.errors, ...[...chapters.values()].flatMap((files) => files.errors)];
 	return (
 		<>
-			{KINDS.map((kind) => (
-				<section key={kind}>
-					<h2>{HEADINGS[kind]}</h2>
-					<ul>
-						{pack.ids[kind].map((id) => (
-							<li key={id}>{id}</li>
-						))}
-					</ul>
-				</section>
-			))}
-			{pack.errors.length > 0 && (
+			<h2>Chapters</h2>
+			<ul>
+				{pack.chapters.map((chapter) => (
+					<li key={chapter}>
+						<button
+							type="button"
+							onClick={() => setOpen((open) => (open.includes(chapter) ? open : [...open, chapter]))}
+						>
+							{chapter}
+						</button>
+						{chapters.has(chapter) && ` ${chapters.get(chapter)?.quests.length} quests`}
+					</li>
+				))}
+			</ul>
+			{failure !== undefined && <p role="alert">{failure}</p>}
+			{errors.length > 0 && (
 				<section>
 					<h2>Files that didn't load</h2>
 					<ul>
-						{pack.errors.map((error) => (
+						{errors.map((error) => (
 							<li key={error.file}>
 								<code>{error.file}</code> at <code>{error.path || "/"}</code>: {error.reason}
 							</li>
