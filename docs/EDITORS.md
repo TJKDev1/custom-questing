@@ -48,6 +48,8 @@ The editor needs item names, icons and tags for whatever mods the pack has. Mine
 
 Run it again after changing the mod list. `editor-data/` is generated and belongs in `.gitignore`. Without it, the editor still works with raw ids and placeholder icons. When served by the game client, the editor reads the same data live.
 
+The chapter list shows chapters without a group first, then each of the book's `chapter_groups` in order. Within each, chapters sort by `order`, then by id, path before namespace, as the mod sorts them.
+
 The editor reimplements layout, text wrapping and theme rendering in TypeScript, which can drift from the Java version. Both implementations test against the expected node rectangles and line breaks in `format/fixtures/layout/`.
 
 ### Editor data
