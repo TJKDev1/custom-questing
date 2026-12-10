@@ -88,6 +88,18 @@ final class QuestMap {
         return selected < 0 ? Optional.empty() : Optional.of(chapter.ids[selected]);
     }
 
+    // Leaves the view where it is, so the player keeps their pan and zoom.
+    void select(ResourceLocation quest) {
+        int node = chapter.indexOf(quest);
+        if (node >= 0) {
+            selected = node;
+        }
+    }
+
+    void deselect() {
+        selected = -1;
+    }
+
     // Reads states again only when the server sent this chapter's progress since the last call.
     void update(SyncedProgress progress) {
         boolean current = progress.chapter().filter(chapterId::equals).isPresent();

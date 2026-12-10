@@ -3,7 +3,6 @@ package io.github.tjkdev1.customquesting.client.render;
 import it.unimi.dsi.fastutil.ints.Int2FloatOpenHashMap;
 import net.minecraft.client.StringSplitter;
 import net.minecraft.network.chat.Style;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 
 // Each width is measured once and cached. A screen makes a new one when it opens, which picks up font changes from
@@ -17,9 +16,10 @@ public final class FontGlyphAdvances implements GlyphAdvances {
     private final Style style;
     private final Int2FloatOpenHashMap advances = new Int2FloatOpenHashMap();
 
-    public FontGlyphAdvances(StringSplitter splitter, ResourceLocation font) {
+    // style sets the font and whether glyphs are bold, which widens them.
+    public FontGlyphAdvances(StringSplitter splitter, Style style) {
         this.splitter = splitter;
-        style = Style.EMPTY.withFont(font);
+        this.style = style;
         advances.defaultReturnValue(UNMEASURED);
     }
 

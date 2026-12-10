@@ -4,11 +4,13 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.serialization.Codec;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.client.render.CanvasScreen;
+import io.github.tjkdev1.customquesting.client.render.FontGlyphAdvances;
 import io.github.tjkdev1.customquesting.client.render.QuestCanvas;
 import io.github.tjkdev1.customquesting.client.sync.SyncedBook;
 import io.github.tjkdev1.customquesting.client.sync.SyncedProgress;
 import io.github.tjkdev1.customquesting.client.theme.Theme;
 import io.github.tjkdev1.customquesting.client.theme.ThemeLoader;
+import io.github.tjkdev1.customquesting.client.ui.MarkupLayoutCache;
 import io.github.tjkdev1.customquesting.client.ui.ScrollList;
 import io.github.tjkdev1.customquesting.client.ui.UiSound;
 import io.github.tjkdev1.customquesting.network.ChapterManifest;
@@ -27,6 +29,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.Nullable;
@@ -61,6 +64,11 @@ public final class QuestBookScreen extends CanvasScreen {
     private String selectedTitle = "";
     // The selected chapter's map. Null while the server sends the chapter.
     private @Nullable QuestMap map;
+    private @Nullable ChapterMap chapterMap;
+    private final BookMarkupSources sources;
+    // One per screen. A key is rebound in another screen, and the book makes a new screen each time it opens.
+    private final MarkupLayoutCache layouts;
+    private final QuestPanel panel;
     private String loadingText = "";
     private String emptyText = "";
     private int listRight;
@@ -68,9 +76,12 @@ public final class QuestBookScreen extends CanvasScreen {
     private int hoveredRow = -1;
 
     // clickSound plays when a chapter row is clicked.
-    QuestBookScreen(SyncedBook book, Theme theme, Runnable clickSound) {
+    QuestBookScreen(SyncedBook book, Theme theme, Runnable clickSound, BookMarkupSources sources) {
         super(Component.translatable("customquesting.screen.book.title"), theme.font());
         this.theme = theme;
+        this.sources = sources;
+        layouts = new MarkupLayoutCache(sources);
+        panel = new QuestPanel(theme, sources, layouts, this::closeQuest, this::selectQuest);
         list = new ScrollList(ROW_HEIGHT, this::renderRow, clickSound);
         this.book = book;
         this.questCodec = codec(book);
@@ -99,9 +110,15 @@ public final class QuestBookScreen extends CanvasScreen {
         }
         ResourceLocation id = synced.manifest().book().theme();
         Theme theme = ThemeLoader.INSTANCE.find(id == null ? ThemeLoader.DEFAULT : id);
-        Minecraft.getInstance()
-                .setScreen(new QuestBookScreen(
-                        synced, theme, () -> UiSound.play(theme.sounds().click(), CLICK_VOLUME)));
+        Minecraft minecraft = Minecraft.getInstance();
+        Style style = Style.EMPTY.withFont(theme.font());
+        var sources = new BookMarkupSources(
+                new FontGlyphAdvances(minecraft.font.getSplitter(), style),
+                new FontGlyphAdvances(minecraft.font.getSplitter(), style.withBold(true)),
+                BookMarkupSources::boundKey,
+                I18n.get("customquesting.screen.quest.other_quest"));
+        minecraft.setScreen(new QuestBookScreen(
+                synced, theme, () -> UiSound.play(theme.sounds().click(), CLICK_VOLUME), sources));
         return true;
     }
 
@@ -124,7 +141,7 @@ public final class QuestBookScreen extends CanvasScreen {
         kept.or(() -> first).ifPresentOrElse(this::select, () -> {
             selected = null;
             selectedTitle = "";
-            map = null;
+            showMap(null);
         });
     }
 
@@ -171,27 +188,57 @@ public final class QuestBookScreen extends CanvasScreen {
     }
 
     private void openMap(ResourceLocation chapter) {
-        map = book.open(chapter)
-                .map(quests -> new QuestMap(
-                        chapter,
-                        ChapterMap.decode(
-                                chapter, quests, questCodec, book.manifest().problems()),
-                        theme))
-                .orElse(null);
+        showMap(book.open(chapter)
+                .map(quests -> ChapterMap.decode(
+                        chapter, quests, questCodec, book.manifest().problems()))
+                .orElse(null));
+    }
+
+    // Quest text links to quests of the chapter shown, so its layouts are made again for each chapter.
+    private void showMap(@Nullable ChapterMap shown) {
+        chapterMap = shown;
+        map = shown == null ? null : new QuestMap(Objects.requireNonNull(selected), shown, theme);
+        sources.show(shown);
+        layouts.clear();
         setMapBounds();
     }
 
-    // Below the chapter title, inside the panel's border.
+    // Below the chapter title, inside the panel's border. The quest panel covers the map's right side.
     private void setMapBounds() {
+        int border = theme.panel().border();
+        int mapTop = MARGIN + ROW_HEIGHT + PADDING;
+        int mapRight = width - MARGIN - border;
         if (map != null) {
-            int border = theme.panel().border();
-            map.setBounds(
-                    mapLeft + border, MARGIN + ROW_HEIGHT + PADDING, width - MARGIN - border, height - MARGIN - border);
+            map.setBounds(mapLeft + border, mapTop, mapRight, height - MARGIN - border);
+        }
+        panel.setBounds(
+                Math.max(mapLeft + border, mapRight - QuestPanel.WIDTH), mapTop, mapRight, height - MARGIN - border);
+    }
+
+    // The quest the map has selected, if it's one the panel can show. An error node has no quest.
+    private @Nullable Quest selectedQuest() {
+        if (map == null || chapterMap == null) {
+            return null;
+        }
+        ResourceLocation id = map.selected().orElse(null);
+        return id == null ? null : chapterMap.quests[chapterMap.indexOf(id)];
+    }
+
+    private void closeQuest() {
+        if (map != null) {
+            map.deselect();
+        }
+    }
+
+    private void selectQuest(ResourceLocation quest) {
+        if (map != null) {
+            map.select(quest);
         }
     }
 
     @Override
     protected void init() {
+        panel.setCloseText(I18n.get("customquesting.screen.quest.close"));
         loadingText = I18n.get("customquesting.screen.book.loading");
         emptyText = I18n.get("customquesting.screen.book.no_chapters");
         listRight = MARGIN + LIST_WIDTH;
@@ -255,9 +302,17 @@ public final class QuestBookScreen extends CanvasScreen {
         canvas.text(selectedTitle, textLeft, MARGIN + PADDING, TEXT_COLOR);
         if (map == null) {
             canvas.text(loadingText, textLeft, MARGIN + PADDING + ROW_HEIGHT, MUTED_TEXT_COLOR);
-        } else {
-            map.render(canvas, mouseX, mouseY);
+            return;
         }
+        Quest quest = selectedQuest();
+        if (quest == null) {
+            map.render(canvas, mouseX, mouseY);
+            return;
+        }
+        boolean overPanel = panel.isInside(mouseX, mouseY);
+        map.render(canvas, overPanel ? Integer.MIN_VALUE : mouseX, overPanel ? Integer.MIN_VALUE : mouseY);
+        panel.show(map.selected().orElseThrow(), quest);
+        panel.render(canvas, mouseX, mouseY);
     }
 
     private void renderRow(QuestCanvas canvas, int index, int left, int top, int right) {
@@ -289,6 +344,9 @@ public final class QuestBookScreen extends CanvasScreen {
             }
             return true;
         }
+        if (button == 0 && selectedQuest() != null && panel.mouseClicked(mouseX, mouseY)) {
+            return true;
+        }
         if (button == 0 && map != null && map.mouseClicked(mouseX, mouseY)) {
             return true;
         }
@@ -298,6 +356,7 @@ public final class QuestBookScreen extends CanvasScreen {
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         return list.mouseScrolled(mouseX, mouseY, scrollY)
+                || (selectedQuest() != null && panel.mouseScrolled(mouseX, mouseY, scrollY))
                 || (map != null && map.mouseScrolled(mouseX, mouseY, scrollY))
                 || super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
@@ -305,6 +364,7 @@ public final class QuestBookScreen extends CanvasScreen {
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
         return list.mouseDragged(mouseY)
+                || panel.mouseDragged(mouseY)
                 || (map != null && map.mouseDragged(dragX, dragY))
                 || super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
     }
@@ -312,6 +372,7 @@ public final class QuestBookScreen extends CanvasScreen {
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
         boolean panned = map != null && map.mouseReleased();
-        return list.mouseReleased() || panned || super.mouseReleased(mouseX, mouseY, button);
+        boolean scrolled = panel.mouseReleased();
+        return list.mouseReleased() || panned || scrolled || super.mouseReleased(mouseX, mouseY, button);
     }
 }

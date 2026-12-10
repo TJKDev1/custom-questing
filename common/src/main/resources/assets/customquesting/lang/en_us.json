@@ -5,6 +5,8 @@
   "customquesting.screen.book.open": "Open quest book",
   "customquesting.screen.book.loading": "Loading the chapter from the server",
   "customquesting.screen.book.no_chapters": "This book has no chapters. Chapter files go in config/customquesting/pack.",
+  "customquesting.screen.quest.close": "Close",
+  "customquesting.screen.quest.other_quest": "another quest",
   "customquesting.command.reload.success": "Reloaded config/customquesting/pack in %2$s ms: %1$s chapters changed.",
   "customquesting.command.reload.success.one": "Reloaded config/customquesting/pack in %2$s ms: %1$s chapter changed.",
   "customquesting.command.unknown_quest": "No quest has the id %s. Check the id, or run /customquesting reload if you added the quest since the last reload.",

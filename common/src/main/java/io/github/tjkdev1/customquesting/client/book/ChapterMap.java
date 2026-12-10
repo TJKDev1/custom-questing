@@ -55,6 +55,7 @@ final class ChapterMap {
     private final float cell;
     private final int[] cellStart;
     private final int[] cellNodes;
+    private final Object2IntOpenHashMap<ResourceLocation> indices;
 
     private ChapterMap(List<Node> nodes) {
         size = nodes.size();
@@ -65,7 +66,7 @@ final class ChapterMap {
         half = new float[size];
         titles = new String[size];
         problems = new String[size];
-        var indices = new Object2IntOpenHashMap<ResourceLocation>(size);
+        indices = new Object2IntOpenHashMap<>(size);
         indices.defaultReturnValue(-1);
         float left = Float.MAX_VALUE;
         float top = Float.MAX_VALUE;
@@ -236,6 +237,11 @@ final class ChapterMap {
 
     private int column(float offset) {
         return Math.clamp((int) (offset / cell), 0, grid - 1);
+    }
+
+    // -1 if the chapter has no such node.
+    int indexOf(ResourceLocation id) {
+        return indices.getInt(id);
     }
 
     boolean isError(int node) {

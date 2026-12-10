@@ -99,7 +99,7 @@ class QuestBookScreenTest {
     }
 
     private QuestBookScreen screen(SyncedBook book) {
-        QuestBookScreen screen = new QuestBookScreen(book, THEME, () -> clicks++);
+        QuestBookScreen screen = new QuestBookScreen(book, THEME, () -> clicks++, QuestPanelTest.sources());
         screen.width = 427;
         screen.height = 240;
         screen.init();
