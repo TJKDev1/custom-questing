@@ -4,7 +4,6 @@ import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.network.ChapterManifest;
 import io.github.tjkdev1.customquesting.network.ChapterRequest;
 import io.github.tjkdev1.customquesting.network.PublicChapter;
-import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -147,12 +146,9 @@ public final class SyncedBook {
     // request it handles after a reload swapped in the new book but before it sent this manifest. Keeps the count of
     // unanswered requests, because the server may instead answer one of them from this manifest or a later one, and
     // that answer is the one the client keeps: the server answers each chapter once per manifest and ignores the rest.
+    // That includes chapters this manifest lacks, which a later reload can restore.
     void keepRequests(SyncedBook previous) {
-        for (Object2IntMap.Entry<ResourceLocation> waiting : previous.unanswered.object2IntEntrySet()) {
-            if (hashes.containsKey(waiting.getKey())) {
-                unanswered.put(waiting.getKey(), waiting.getIntValue());
-            }
-        }
+        unanswered.putAll(previous.unanswered);
         for (ResourceLocation chapter : previous.requested) {
             if (hashes.containsKey(chapter) && requested.add(chapter)) {
                 request(chapter);

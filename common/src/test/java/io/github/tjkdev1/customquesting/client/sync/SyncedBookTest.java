@@ -156,6 +156,22 @@ class SyncedBookTest {
         assertEquals(List.of(new ChapterRequest(START), new ChapterRequest(START)), sent);
     }
 
+    // One reload removes the chapter and the next restores it while a request for it is in flight. The server answers
+    // the request from the third manifest.
+    @Test
+    void requestStillInFlightAfterAReloadRemovesAndRestoresTheChapterIsAnswered() {
+        SyncedBook first = book("server example.org", Map.of(START, START_QUESTS));
+        first.open(START);
+        SyncedBook withoutStart = book("server example.org", Map.of(NETHER, NETHER_QUESTS));
+        withoutStart.keepRequests(first);
+        SyncedBook restored = book("server example.org", Map.of(START, START_QUESTS, NETHER, NETHER_QUESTS));
+        restored.keepRequests(withoutStart);
+        restored.receive(new PublicChapter(START, START_QUESTS));
+
+        assertEquals(Optional.of(START_QUESTS), restored.open(START));
+        assertEquals(List.of(new ChapterRequest(START)), sent);
+    }
+
     @Test
     void partTheClientDidNotAskForIsDropped() {
         SyncedBook book = book("server example.org", Map.of(START, START_QUESTS));
