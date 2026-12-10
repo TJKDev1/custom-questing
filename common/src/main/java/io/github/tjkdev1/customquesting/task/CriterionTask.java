@@ -52,7 +52,7 @@ public final class CriterionTask {
     };
     public static final TaskType<CounterTask<Conditions>> TYPE = new TaskType<>(
             ResourceLocation.fromNamespaceAndPath(CustomQuesting.MOD_ID, "criterion"),
-            CounterTask.codec(CONDITIONS_CODEC).validate(CriterionTask::rejectDistinct),
+            CounterTask.codec(CONDITIONS_CODEC),
             new TaskShape.Counter<Conditions, Unit>(CriterionTaskTracker.INSTANCE, (conditions, event) -> true),
             false,
             List.of());
@@ -71,12 +71,5 @@ public final class CriterionTask {
                 .parse(ops, conditions)
                 .<Criterion<?>>map(instance -> new Criterion<>(trigger, instance))
                 .mapError(error -> CONDITIONS + ": " + error);
-    }
-
-    // A trigger says only that something happened, never which thing, so there is nothing to count as different.
-    private static DataResult<CounterTask<Conditions>> rejectDistinct(CounterTask<Conditions> task) {
-        return task.distinct()
-                ? DataResult.error(() -> "distinct: A criterion task can't count distinct things")
-                : DataResult.success(task);
     }
 }

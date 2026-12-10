@@ -3,12 +3,14 @@ package io.github.tjkdev1.customquesting.gametest;
 import static io.github.tjkdev1.customquesting.gametest.TestTasks.assertProgress;
 import static io.github.tjkdev1.customquesting.gametest.TestTasks.start;
 
+import com.mojang.authlib.GameProfile;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.gametest.TestTasks.CriterionTestTask;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.util.List;
+import java.util.function.BiFunction;
 import java.util.function.UnaryOperator;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.CriteriaTriggers;
@@ -36,7 +38,10 @@ public final class CriterionTaskGameTests {
 
     private CriterionTaskGameTests() {}
 
-    public static List<TestFunction> create(String emptyStructure) {
+    // automatedCount is what one event from a fake player adds to a task with automation: 1 on Fabric, where a fake
+    // player with its owner's UUID shares the owner's PlayerAdvancements, and 0 on NeoForge, where it has its own.
+    public static List<TestFunction> create(
+            String emptyStructure, BiFunction<ServerLevel, GameProfile, ServerPlayer> fakePlayers, int automatedCount) {
         return List.of(
                 test(emptyStructure, "taskcountsmatchingtriggersuntilcomplete", player -> {
                     CriterionTestTask task = start(player, "eat_bread", """
@@ -60,6 +65,18 @@ public final class CriterionTaskGameTests {
                     eat(player, Items.BREAD.getDefaultInstance());
                     assertProgress(member, task, 2);
                     TestPlayers.leave(member);
+                    return player;
+                }),
+                test(emptyStructure, "fakeplayercountsonlyforautomationtasks", player -> {
+                    CriterionTestTask manual = start(player, "fake_manual", ANY_FOOD, 5);
+                    CriterionTestTask automated = start(player, "fake_automated", """
+                            {"trigger": "minecraft:consume_item", "automation": true}
+                            """, 5);
+                    ServerPlayer fake =
+                            fakePlayers.apply(player.serverLevel(), new GameProfile(player.getUUID(), "[Machine]"));
+                    eat(fake, Items.BREAD.getDefaultInstance());
+                    assertProgress(player, manual, 0);
+                    assertProgress(player, automated, automatedCount);
                     return player;
                 }),
                 test(emptyStructure, "taskcountsonceacrossdeathandrespawn", player -> {

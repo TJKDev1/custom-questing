@@ -17,7 +17,7 @@ public final class CriterionTaskGameTest {
 
     @GameTestGenerator
     public static List<TestFunction> criterionTasks() {
-        return CriterionTaskGameTests.create(CustomQuesting.MOD_ID + ":empty");
+        return CriterionTaskGameTests.create(CustomQuesting.MOD_ID + ":empty", FakePlayerFactory::get, 0);
     }
 
     @GameTestGenerator

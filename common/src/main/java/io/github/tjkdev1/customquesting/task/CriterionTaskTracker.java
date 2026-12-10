@@ -2,6 +2,7 @@ package io.github.tjkdev1.customquesting.task;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.HotPath;
+import io.github.tjkdev1.customquesting.platform.Platform;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.quest.Entry;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
@@ -18,6 +19,7 @@ import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.advancements.CriterionTriggerInstance;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.PlayerAdvancements;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Unit;
 import org.jspecify.annotations.Nullable;
 
@@ -40,6 +42,9 @@ public final class CriterionTaskTracker extends CounterSource<Unit> {
     private static final String HOLDER_PREFIX = "task/";
 
     private final Object2ObjectOpenHashMap<UUID, PlayerTasks> players = new Object2ObjectOpenHashMap<>();
+    // The player whose SimpleCriterionTrigger.trigger call is running, or null. Other triggers' events count as the
+    // player's own.
+    private @Nullable ServerPlayer triggering;
 
     // A listener is a record compared by value, so each task needs a holder id of its own.
     static ResourceLocation holderId(ResourceLocation quest, String task) {
@@ -88,10 +93,15 @@ public final class CriterionTaskTracker extends CounterSource<Unit> {
         }
     }
 
+    // A trigger doesn't say which thing an event was about, so a distinct task counts every event.
     @Override
+    @Nullable
     ResourceLocation key(Unit event) {
-        throw new IllegalStateException(
-                "A criterion task counted distinct events; CriterionTask.TYPE rejects distinct");
+        return null;
+    }
+
+    public void triggering(@Nullable ServerPlayer player) {
+        triggering = player;
     }
 
     // Runs after PlayerAdvancements registers vanilla's listeners, which happens on join and on /reload.
@@ -118,7 +128,8 @@ public final class CriterionTaskTracker extends CounterSource<Unit> {
     // Called at the head of PlayerAdvancements.award for every advancement criterion a player is awarded. Returns
     // true if the holder is a task's, in which case vanilla must not handle it. A trigger collects its matching
     // listeners before running them, so a task stopped by an earlier listener of the same event can still be awarded.
-    // Fake players have advancements of their own, which never hold a task's listener.
+    // On NeoForge, fake players have advancements of their own, which never hold a task's listener. On Fabric, one with
+    // its owner's UUID shares the owner's, and counts only for tasks with automation.
     @HotPath
     public boolean award(PlayerAdvancements advancements, UUID player, AdvancementHolder holder) {
         ResourceLocation id = holder.id();
@@ -128,7 +139,7 @@ public final class CriterionTaskTracker extends CounterSource<Unit> {
         PlayerTasks tasks = players.get(player);
         Started<?> started = tasks == null ? null : tasks.started.get(id);
         if (started != null) {
-            started.counter.fire(false, Unit.INSTANCE);
+            started.counter.fire(triggering != null && Platform.CURRENT.isFakePlayer(triggering), Unit.INSTANCE);
         }
         return true;
     }

@@ -103,12 +103,4 @@ class CriterionTaskTest {
         assertEquals("/tasks/0/conditions", error.path());
         assertEquals(DecodeError.Reason.INVALID_VALUE, error.reason());
     }
-
-    @Test
-    void distinctIsAnErrorAtDistinct() {
-        DecodeError error = error(", \"trigger\": \"minecraft:consume_item\", \"distinct\": true");
-
-        assertEquals("/tasks/0/distinct", error.path());
-        assertEquals(DecodeError.Reason.INVALID_VALUE, error.reason());
-    }
 }

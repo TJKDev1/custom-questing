@@ -72,9 +72,13 @@ class CriterionTaskTrackerTest {
     }
 
     private void quest(String path, int count) {
+        quest(path, count, "");
+    }
+
+    private void quest(String path, int count, String fields) {
         book.quest(
                 "start/" + path,
-                ", \"tasks\": [{\"id\": \"eat\", \"type\": \"examplepack:eat\", \"count\": " + count + "}]");
+                ", \"tasks\": [{\"id\": \"eat\", \"type\": \"examplepack:eat\", \"count\": " + count + fields + "}]");
     }
 
     private QuestStates states() {
@@ -220,6 +224,20 @@ class CriterionTaskTrackerTest {
         trigger.fire(advancements, TEAM);
 
         assertTrue(tracker.award(advancements, TEAM, holders.get(0)));
+    }
+
+    // A trigger doesn't say which thing an event was about, so there is no key to count once.
+    @Test
+    void distinctTaskCountsEveryEvent() {
+        quest("bread", 2, ", \"distinct\": true");
+        tracker.registerListeners(advancements, TEAM);
+        QuestStates states = states();
+        states.loggedIn(TEAM, TEAM);
+
+        trigger.fire(advancements, TEAM);
+        trigger.fire(advancements, TEAM);
+
+        assertTrue(states.isComplete(TEAM, 0));
     }
 
     @Test
