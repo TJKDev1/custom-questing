@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { type ChapterFiles, type Pack, readChapters, unreadChapters } from "../pack/pack.ts";
 import { ChapterList } from "./chapter-list.tsx";
-import { chapterRows } from "./rows.ts";
+import { chapterRows, shownChapter } from "./rows.ts";
 
 // The chapter list and the selected chapter, the first one until another is selected. A chapter's quest files are read
 // when it's first selected. Opened chapters stay open when the folder watcher rereads the pack: each new pack reads
@@ -14,9 +14,7 @@ export function BookView({ pack }: { pack: Pack }) {
 	const [loaded, setLoaded] = useState<{ pack: Pack; chapters: Map<string, ChapterFiles> }>();
 	const chapters = loaded?.chapters;
 	const [failure, setFailure] = useState<string>();
-	const shown =
-		rows.find((row) => row.kind === "chapter" && row.id === selected) ?? rows.find((row) => row.kind === "chapter");
-	const chapter = shown?.kind === "chapter" ? shown.id : undefined;
+	const chapter = shownChapter(rows, selected);
 	const open = chapter === undefined ? undefined : chapters?.get(chapter);
 	// One string, so the effect runs when the chapters to read change, not on every render.
 	const missing = unreadChapters(
@@ -26,6 +24,7 @@ export function BookView({ pack }: { pack: Pack }) {
 
 	useEffect(() => {
 		if (missing === "") {
+			setFailure(undefined);
 			return;
 		}
 		const ids = missing.split("\n");

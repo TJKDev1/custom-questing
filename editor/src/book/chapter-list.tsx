@@ -1,10 +1,10 @@
 import { useState } from "react";
-import type { Row } from "./rows.ts";
+import { type Row, rowWindow } from "./rows.ts";
 
 const ROW_HEIGHT = 24;
 const HEIGHT = 600;
-// Rows drawn past each edge, so a fast scroll doesn't show a gap before React renders.
-const OVERSCAN = 10;
+// Overscan is the rows drawn past each edge, so a fast scroll doesn't show a gap before React renders.
+const SIZE = { rowHeight: ROW_HEIGHT, height: HEIGHT, overscan: 10 };
 
 // A virtual list: only the rows in view, and a few past each edge, are in the DOM.
 export function ChapterList({
@@ -17,8 +17,7 @@ export function ChapterList({
 	onSelect: (chapter: string) => void;
 }) {
 	const [scrollTop, setScrollTop] = useState(0);
-	const first = Math.max(0, Math.floor(scrollTop / ROW_HEIGHT) - OVERSCAN);
-	const last = Math.min(rows.length, Math.ceil((scrollTop + HEIGHT) / ROW_HEIGHT) + OVERSCAN);
+	const { first, last } = rowWindow(scrollTop, rows.length, SIZE);
 	return (
 		<nav
 			aria-label="Chapters"
