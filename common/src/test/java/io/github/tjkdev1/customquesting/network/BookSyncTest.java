@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
 import com.mojang.serialization.JsonOps;
 import io.github.tjkdev1.customquesting.quest.Book;
 import io.github.tjkdev1.customquesting.quest.Chapter;
@@ -62,9 +63,13 @@ class BookSyncTest {
         quests.put(id(path), decode(QUEST, "{\"title\": \"" + path + "\", \"position\": [3, 4]" + fields + "}"));
     }
 
-    private BookSync build(BookSync previous, Set<ResourceLocation> changed) {
+    private BookSync build(Codec<Quest> codec, BookSync previous, Set<ResourceLocation> changed) {
         QuestIndex index = new QuestIndex(Map.of(BOOK, book), chapters, quests, skipped);
-        return BookSync.build(book, index.chaptersOf(BOOK), chapters, index, QUEST, NO_REGISTRIES, previous, changed);
+        return BookSync.build(book, index.chaptersOf(BOOK), chapters, index, codec, NO_REGISTRIES, previous, changed);
+    }
+
+    private BookSync build(BookSync previous, Set<ResourceLocation> changed) {
+        return build(QUEST, previous, changed);
     }
 
     private BookSync build() {
@@ -288,6 +293,34 @@ class BookSyncTest {
                 after.manifest(true).problems().stream()
                         .map(problem -> problem.error().reason())
                         .toList());
+    }
+
+    @Test
+    void questThatFailsToEncodeIsLeftOutWithAnErrorForOperators() {
+        chapter("start", "");
+        chapter("nether", "");
+        quest("start/wood", "");
+        quest("start/broken", "");
+        quest("nether/portal", "");
+        Quest broken = quests.get(id("start/broken"));
+        Codec<Quest> failsOnBroken = QUEST.flatComapMap(
+                quest -> quest,
+                quest -> quest.equals(broken) ? DataResult.error(() -> "Can't encode it") : DataResult.success(quest));
+        BookSync sync = build(failsOnBroken, BookSync.EMPTY, chapters.keySet());
+
+        JsonObject part = JsonParser.parseString(part(sync, "start")).getAsJsonObject();
+        assertEquals(Set.of("examplepack:start/wood"), part.keySet());
+        assertTrue(part(sync, "nether").contains("examplepack:nether/portal"));
+        assertEquals(PublicChapter.hash(part(sync, "start")), hashes(sync).get(id("start")));
+        assertEquals(List.of(), sync.manifest(false).problems());
+        List<ChapterManifest.Problem> problems = List.of(new ChapterManifest.Problem(
+                id("start/broken"),
+                new Quest.Position(3, 4),
+                new DecodeError("", DecodeError.Reason.INVALID_VALUE, "Can't encode it")));
+        assertEquals(problems, sync.manifest(true).problems());
+        assertEquals(
+                problems,
+                build(failsOnBroken, sync, Set.of(id("nether"))).manifest(true).problems());
     }
 
     @Test
