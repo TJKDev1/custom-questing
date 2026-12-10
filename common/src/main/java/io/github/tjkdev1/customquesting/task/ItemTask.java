@@ -14,8 +14,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
 
 public final class ItemTask {
-    private static final Codec<List<ResourceLocation>> STORES = ExtraCodecs.nonEmptyList(
-                    ResourceLocation.CODEC.listOf())
+    // Writes a store in the minecraft namespace without it, as in "inventory", so that saving a quest gives back the
+    // canonical file.
+    private static final Codec<ResourceLocation> STORE = Codec.STRING.comapFlatMap(
+            ResourceLocation::read, id -> id.getNamespace().equals("minecraft") ? id.getPath() : id.toString());
+    private static final Codec<List<ResourceLocation>> STORES = ExtraCodecs.nonEmptyList(STORE.listOf())
             .validate(stores -> new HashSet<>(stores).size() == stores.size()
                     ? DataResult.success(stores)
                     : DataResult.error(() -> "List a store once: " + stores));

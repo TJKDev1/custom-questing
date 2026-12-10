@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.task;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.quest.Entry;
 import io.github.tjkdev1.customquesting.quest.QuestIndex;
+import io.github.tjkdev1.customquesting.quest.RewardType;
 import io.github.tjkdev1.customquesting.quest.TaskType;
 import java.util.UUID;
 import net.minecraft.resources.ResourceLocation;
@@ -33,8 +34,11 @@ public final class Submissions {
     }
 
     private static <T> void handIn(ServerPlayer player, QuestStates states, UUID team, int quest, Entry<T> task) {
-        if (task.type() instanceof TaskType<T> type) {
-            type.shape().handIn(player, states, team, quest, task);
+        switch (task.type()) {
+            case TaskType<T> type -> type.shape().handIn(player, states, team, quest, task);
+            case RewardType<T> type ->
+                throw new IllegalStateException("Reward type " + type.id() + " in the tasks of a quest; Quest.codec"
+                        + " decodes tasks with the task types only");
         }
     }
 }
