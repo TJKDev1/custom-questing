@@ -8,6 +8,7 @@ import com.mojang.datafixers.util.Unit;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.Lifecycle;
 import com.mojang.serialization.MapCodec;
+import io.github.tjkdev1.customquesting.network.ChapterManifest;
 import io.github.tjkdev1.customquesting.quest.DecodeError;
 import io.github.tjkdev1.customquesting.quest.Quest;
 import io.github.tjkdev1.customquesting.quest.QuestIndex;
@@ -318,6 +319,40 @@ class QuestLoaderTest {
         List<String> reloadLogs = logs(loader::reloadChanged);
         assertEquals(List.of(linked), warnings(reloadLogs));
         assertEquals(List.of("INFO Loaded 2 quests in 1 chapters in ? ms. Files with errors: 3"), infos(reloadLogs));
+    }
+
+    @Test
+    void loadMovesAChapterOfAnotherBookIntoTheBookAndReportsItAndTheSecondBook() throws IOException {
+        write(folder, "examplepack/customquesting/book/main.json", "{\"format\":1}");
+        write(folder, "examplepack/customquesting/book/second.json", "{\"format\":1}");
+        write(
+                folder,
+                "othermod/customquesting/chapter/guide.json",
+                "{\"format\":1,\"title\":\"Guide\",\"book\":\"othermod:guide\"}");
+        write(folder, "othermod/customquesting/quest/guide/read.json", "{\"title\":\"Read\"}");
+
+        List<String> loadLogs = logs(() -> load(loader));
+
+        assertEquals(List.of(id("othermod", "guide")), loader.index().chaptersOf(id("examplepack", "main")));
+        assertEquals(
+                Set.of(
+                        "WARN Skipped " + file("book/second") + "# extra_book examplepack:main",
+                        "WARN Moved othermod:customquesting/chapter/guide.json#/book other_book othermod:guide"),
+                Set.copyOf(warnings(loadLogs)));
+        assertEquals(List.of("INFO Loaded 1 quests in 1 chapters in ? ms. Files with errors: 2"), infos(loadLogs));
+        assertEquals(
+                Set.of(
+                        new ChapterManifest.Problem(
+                                id("examplepack", "second"),
+                                null,
+                                new DecodeError("", DecodeError.Reason.EXTRA_BOOK, "examplepack:main")),
+                        new ChapterManifest.Problem(
+                                id("othermod", "guide"),
+                                null,
+                                new DecodeError("/book", DecodeError.Reason.OTHER_BOOK, "othermod:guide"))),
+                Set.copyOf(loader.sync().manifest(true).problems()));
+        assertEquals(List.of(), loader.sync().manifest(false).problems());
+        assertEquals(List.of(), warnings(logs(loader::reloadChanged)));
     }
 
     @Test

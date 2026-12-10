@@ -13,6 +13,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.StringJoiner;
 import net.minecraft.resources.ResourceLocation;
@@ -33,10 +34,10 @@ public final class QuestIndex {
     private final Map<ResourceLocation, IntList> questsByChapter = new HashMap<>();
     private final Map<ResourceLocation, List<ResourceLocation>> chaptersByBook = new HashMap<>();
     private final Map<ResourceLocation, List<Skipped>> skippedByChapter = new HashMap<>();
+    private final List<BookProblem> bookProblems = new ArrayList<>();
     private long visits;
 
-    // skipped holds the quest files that failed to decode. Stable has one book per pack, so a chapter without a book
-    // field belongs to the first book by id.
+    // skipped holds the quest files that failed to decode. Stable has one book per pack; see bookOf.
     public QuestIndex(
             Map<ResourceLocation, Book> books,
             Map<ResourceLocation, Chapter> chapters,
@@ -47,7 +48,16 @@ public final class QuestIndex {
         }
         indexes.defaultReturnValue(-1);
         ResourceLocation defaultBook = defaultBook(books.keySet());
-        linkChapters(defaultBook, chapters);
+        if (!Objects.requireNonNull(books.get(defaultBook)).experimental()) {
+            for (ResourceLocation extra : books.keySet()) {
+                if (!extra.equals(defaultBook)) {
+                    bookProblems.add(new BookProblem(
+                            extra, new DecodeError("", DecodeError.Reason.EXTRA_BOOK, defaultBook.toString())));
+                }
+            }
+        }
+        linkChapters(books, chapters);
+        bookProblems.sort(Comparator.comparing(BookProblem::id));
 
         Set<ResourceLocation> skippedIds = new HashSet<>();
         for (Skipped quest : skipped) {
@@ -67,7 +77,7 @@ public final class QuestIndex {
                 indexes.put(id, linked.size());
                 linked.add(id);
                 linkedQuests.add(entry.getValue());
-                Book book = bookOf(books, found, defaultBook);
+                Book book = books.getOrDefault(bookOf(found, books), Book.DEFAULT);
                 Claim own = entry.getValue().claim();
                 linkedClaims.add(own == null ? book.claim() : own);
                 linkedBooks.add(book);
@@ -117,6 +127,16 @@ public final class QuestIndex {
         markCycles(unlockable);
         problems.replaceAll((quest, found) -> List.copyOf(found));
         skippedByChapter.replaceAll((chapter, found) -> List.copyOf(found));
+    }
+
+    // Stable has one book per pack, and a mod that ships a chapter can't know the pack's book. So unless the first
+    // book by id turns experimental features on, every chapter is in that book, whatever its book field names. In an
+    // experimental book, a chapter is in the book it names, and nothing checks that the book exists: its quests get
+    // Book.DEFAULT's settings.
+    public static ResourceLocation bookOf(Chapter chapter, Map<ResourceLocation, Book> books) {
+        ResourceLocation first = defaultBook(books.keySet());
+        ResourceLocation named = chapter.book();
+        return named == null || !Objects.requireNonNull(books.get(first)).experimental() ? first : named;
     }
 
     // A quest's id is its file path, and its chapter is that path minus the last segment. See docs/FORMAT.md.
@@ -184,6 +204,11 @@ public final class QuestIndex {
         return problems.getOrDefault(quest, List.of());
     }
 
+    // Book files the loaded book leaves out, and chapters moved into it from the book they name. See bookOf.
+    public List<BookProblem> bookProblems() {
+        return Collections.unmodifiableList(bookProblems);
+    }
+
     // Quest files in this chapter that aren't linked: they failed to decode, or their chapter has no file.
     public List<Skipped> skipped(ResourceLocation chapter) {
         return skippedByChapter.getOrDefault(chapter, List.of());
@@ -194,12 +219,16 @@ public final class QuestIndex {
         return visits;
     }
 
-    private void linkChapters(ResourceLocation defaultBook, Map<ResourceLocation, Chapter> chapters) {
+    private void linkChapters(Map<ResourceLocation, Book> books, Map<ResourceLocation, Chapter> chapters) {
         Map<ResourceLocation, List<Map.Entry<ResourceLocation, Chapter>>> byBook = new HashMap<>();
         for (Map.Entry<ResourceLocation, Chapter> entry : chapters.entrySet()) {
-            ResourceLocation book = entry.getValue().book();
-            byBook.computeIfAbsent(book == null ? defaultBook : book, key -> new ArrayList<>())
-                    .add(entry);
+            ResourceLocation book = bookOf(entry.getValue(), books);
+            ResourceLocation named = entry.getValue().book();
+            if (named != null && !named.equals(book)) {
+                bookProblems.add(new BookProblem(
+                        entry.getKey(), new DecodeError("/book", DecodeError.Reason.OTHER_BOOK, named.toString())));
+            }
+            byBook.computeIfAbsent(book, key -> new ArrayList<>()).add(entry);
         }
         Comparator<Map.Entry<ResourceLocation, Chapter>> byOrder =
                 Comparator.<Map.Entry<ResourceLocation, Chapter>>comparingInt(
@@ -209,13 +238,6 @@ public final class QuestIndex {
             members.sort(byOrder);
             chaptersByBook.put(book, members.stream().map(Map.Entry::getKey).toList());
         });
-    }
-
-    // Nothing checks that a chapter's book exists, so a chapter can name a book that isn't loaded. Its quests get
-    // Book.DEFAULT's settings.
-    private static Book bookOf(Map<ResourceLocation, Book> books, Chapter chapter, ResourceLocation defaultBook) {
-        ResourceLocation book = chapter.book();
-        return books.getOrDefault(book == null ? defaultBook : book, Book.DEFAULT);
     }
 
     private void skip(Skipped quest) {
@@ -379,4 +401,7 @@ public final class QuestIndex {
 
     // A quest file the loader couldn't link. position is null if decoding failed before it was read.
     public record Skipped(ResourceLocation quest, Quest.@Nullable Position position, DecodeError error) {}
+
+    // id is the book's for extra_book, and the chapter's for other_book.
+    public record BookProblem(ResourceLocation id, DecodeError error) {}
 }

@@ -48,6 +48,8 @@ public record DecodeError(String path, Reason reason, String value) {
         UNKNOWN_DEPENDENCY("unknown dependency "),
         SKIPPED_DEPENDENCY("skipped dependency "),
         DEPENDENCY_CYCLE("dependency cycle "),
+        OTHER_BOOK("other book "),
+        EXTRA_BOOK("extra book "),
         // Found by BookSync: a chapter's public part is longer than a payload can hold.
         CHAPTER_TOO_LARGE("chapter too large "),
         // Any other error, such as a wrong type from DFU's codecs.

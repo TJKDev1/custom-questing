@@ -61,6 +61,8 @@ After decoding, the mod links the quests by id:
 | A dependency names no quest | Warning on the dependent | `unknown_dependency` |
 | A dependency names a skipped quest | Warning on the dependent | `skipped_dependency` |
 | Quests depend on each other in a cycle that no other dependency opens | Error on every quest in the cycle, naming them all | `dependency_cycle` |
+| In a book without `"experimental": true`, a chapter's `book` names another book | The chapter is moved into the first book, with a warning on the chapter | `other_book` |
+| In a book without `"experimental": true`, the pack has a second book file | The file is ignored, with a warning on it | `extra_book` |
 
 A quest that can't unlock in any order stays locked for good, and so do the quests that need it. A missing dependency in `any` or `count` locks the quest only when the remaining ids can't meet it. An error node without a position, because decoding stopped before `position`, is listed under its chapter.
 
@@ -74,7 +76,7 @@ The mod reports the same path and reason, except that it reports `wrong_type` as
 
 The schemas list every field with its type and default: [book.json](../format/schema/book.json), [chapter.json](../format/schema/chapter.json), [quest.json](../format/schema/quest.json), and the definitions they share in [defs.json](../format/schema/defs.json). `defs.json` picks the fragment for each task and reward by its `type`, and accepts a type without a fragment as any object.
 
-Stable allows one book per pack. A chapter's `book` field is optional, so a mod can ship a chapter without knowing the pack's book. A chapter without it belongs to the first book by id. A pack without a book file gets the book `customquesting:default`, with every field at its default.
+Stable allows one book per pack: the first book file by id. A chapter's `book` field is optional, so a mod can ship a chapter without knowing the pack's book. A chapter without it belongs to the first book. Unless that book sets `"experimental": true`, a chapter whose `book` names another book, or a book that doesn't exist, is moved into the first book, so its quests still reach players. The loader ignores every other book file. Both are reported as [bad data](#bad-data). A pack without a book file gets the book `customquesting:default`, with every field at its default.
 
 A chapter names its group by the `id` of an entry in the book's `chapter_groups`. If the book lists an `id` twice, the chapter list shows that group once, with the title and icon of its first entry, and ignores the later entries.
 

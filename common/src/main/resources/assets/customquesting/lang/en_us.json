@@ -51,6 +51,8 @@
   "customquesting.error.unknown_chapter": "Skipped %1$s: no chapter file defines its chapter %3$s. Add the chapter file or move the quest into a chapter's folder.",
   "customquesting.error.unknown_dependency": "%1$s depends on %3$s at %2$s, and no quest has that id. Add the quest or remove the dependency.",
   "customquesting.error.skipped_dependency": "%1$s depends on %3$s at %2$s, which was skipped. Fix %3$s to unlock it.",
+  "customquesting.error.other_book": "Moved %1$s into the pack's book: it names the book %3$s at %2$s, and a pack has one book. Remove its book field.",
+  "customquesting.error.extra_book": "Skipped %1$s: a pack has one book, and %3$s comes first by id. Move the settings you need into %3$s and delete %1$s.",
   "customquesting.error.dependency_cycle": "%1$s can never unlock: its dependencies form a cycle through %3$s. Remove one dependency in the cycle.",
   "customquesting.editor.saved": "Saved %s.",
   "customquesting.error.edit_no_permission": "Didn't save %s: editing the quest book needs the customquesting.edit permission. Ask a server admin for it.",
