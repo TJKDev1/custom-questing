@@ -1,11 +1,12 @@
 import json
+import struct
 import tempfile
 import unittest
 import zipfile
 from pathlib import Path
 
-from check_production_server import (MIXIN_PROBLEM, mixin_classes, read_string, read_varint, string, unapplied_mixins,
-                                     varint, versions)
+from check_production_server import (MIXIN_PROBLEM, component_text, mixin_classes, read_nbt, read_string, read_varint,
+                                     string, unapplied_mixins, varint, versions)
 
 CONFIG = {
     "package": "example.mixin",
@@ -61,6 +62,39 @@ class StringTest(unittest.TestCase):
     def test_round_trips_after_an_offset(self) -> None:
         data = bytes([0]) + string("customquesting:protocol_version") + bytes([1])
         self.assertEqual(read_string(data, 1), ("customquesting:protocol_version", len(data) - 1))
+
+
+def nbt_string(value: str) -> bytes:
+    data = value.encode()
+    return struct.pack(">H", len(data)) + data
+
+
+class DisconnectReasonTest(unittest.TestCase):
+    def test_renders_a_translation_from_network_nbt_as_its_fallback(self) -> None:
+        key = "customquesting.error.protocol_mismatch"
+        fallback = "This server runs Custom Questing %1$s and you have %2$s. Install %1$s to join."
+        reason = (b"\x0a"
+                  + b"\x08" + nbt_string("translate") + nbt_string(key)
+                  + b"\x08" + nbt_string("fallback") + nbt_string(fallback)
+                  + b"\x09" + nbt_string("with") + b"\x08" + struct.pack(">i", 2)
+                  + nbt_string("1.0.0") + nbt_string("0.0.0-check")
+                  + b"\x00")
+        component, offset = read_nbt(reason, 1, reason[0])
+        self.assertEqual(offset, len(reason))
+        self.assertEqual(component_text(component),
+                         "This server runs Custom Questing 1.0.0 and you have 0.0.0-check. Install 1.0.0 to join.")
+
+    def test_reads_numbers_and_arrays(self) -> None:
+        data = (b"\x0a" + b"\x03" + nbt_string("i") + struct.pack(">i", -2)
+                + b"\x0b" + nbt_string("a") + struct.pack(">iii", 2, 7, 8) + b"\x00")
+        self.assertEqual(read_nbt(data, 1, 10), ({"i": -2, "a": [7, 8]}, len(data)))
+
+    def test_renders_text_with_positional_arguments_and_extra(self) -> None:
+        component = {"translate": "k", "with": ["a", {"text": "b"}], "extra": [{"text": "!"}, "?"]}
+        self.assertEqual(component_text(component), "k!?")
+        component["translate"] = "%s and %s"
+        self.assertEqual(component_text(component), "a and b!?")
+        self.assertEqual(component_text("plain"), "plain")
 
 
 if __name__ == "__main__":
