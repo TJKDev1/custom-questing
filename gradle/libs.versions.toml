@@ -8,13 +8,14 @@ fabric-api = "0.116.19+1.21.1"
 # 0.3.2 and 0.3.3 call 1.21.2 methods in their Entity overloads.
 fabric-permissions-api = "0.3.1"
 # compat/ftbteams compiles against FTB Teams, and the GameTest runs with FTB Teams also install the mods it requires.
-# The versions are those FTB Teams 2101.1.12 requires.
+# FTB Teams 2101.1.12 requires FTB Library 2101.1.37 and Architectury 13.0.8 or later, and FTB Library 2101.1.41
+# requires Architectury 13.0.11 or later.
 ftb-teams = "2101.1.12"
 ftb-library = "2101.1.41"
 architectury = "13.0.12"
 # Forge Config API Port nests NightConfig in its jar, which a development run doesn't load, so the Fabric GameTest
-# runs add it.
-night-config = "3.9.0"
+# runs add the version it nests.
+night-config = "3.8.0"
 # compat/argonauts compiles against Odyssey Allies, the new name of Argonauts. The GameTest runs with it also install the
 # Resourceful Lib and Olympus versions its 2.0.0 POM names. On Fabric they also need the libraries those jars nest,
 # because Loom doesn't load the nested jars of a mod dependency.
