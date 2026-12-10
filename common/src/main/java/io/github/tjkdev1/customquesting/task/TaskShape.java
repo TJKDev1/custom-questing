@@ -20,7 +20,8 @@ public sealed interface TaskShape<T> {
     default void stop(QuestStates.Frontier frontier, int quest, UUID player) {}
 
     // filter tests the type's own fields against an event.
-    record Counter<F, E>(EventSource<E> source, BiPredicate<F, ? super E> filter) implements TaskShape<CounterTask<F>> {
+    record Counter<F, E>(CounterSource<E> source, BiPredicate<F, ? super E> filter)
+            implements TaskShape<CounterTask<F>> {
         @Override
         public long target(CounterTask<F> task) {
             return task.count();
