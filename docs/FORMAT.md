@@ -49,6 +49,50 @@ A book file carries `"format": 1`, and every chapter file also carries `format`.
 
 The editors write the format the book declares, never a newer one, so the hosted editor can't upgrade a pack past what its installed mod reads. Upgrading is a separate action the author asks for, and the editor shows which mod version it needs.
 
+### Item data
+
+`format` covers our own fields. Item data follows Minecraft's version instead: item ids, filter and reward `components`, `predicate` and `criterion` task `conditions`. The move to 26.x adds `data_version` to the book, the Minecraft data version (`SharedConstants.WORLD_VERSION`) its item data was written for. A book without it holds 1.21.1 data, data version 3955. The upgrade action sets it to the running game's; a plain save keeps it.
+
+If the book's `data_version` is older than the game's, the mod upgrades item data in memory with the data fixers Minecraft runs on old worlds, from `DataFixers.getDataFixer()`:
+
+| Value | Fixer type |
+|---|---|
+| Item filter with `id` and `components`, and item reward `item` | `References.ITEM_STACK`, with the `id`. The fixers for bucket, spawn egg and ominous banner components need it |
+| Item filter with `tag` and `components` | `References.DATA_COMPONENTS` |
+| Item filter `id` without `components` | `References.ITEM_NAME` |
+
+The fixers run on `JsonOps`. Converting to NBT and back breaks booleans: NBT stores `true` as `1`, and 26.1.2's codecs reject it. Fixer output loads but isn't in canonical form, since new keys come last and floats come out as `5.0`. The mod's writer puts it back in canonical form.
+
+Our own migrations handle what the fixers don't:
+
+- `predicate` and `criterion` task `conditions`. Minecraft has no fixer type for predicates or advancements, since it never upgrades datapack JSON. 26.1.2's `ItemPredicate.CODEC` rejects a 1.21.1 predicate whose `components` hold a removed component or an integer `custom_model_data`, and an `items` id Mojang renamed.
+- Tag ids, mod item ids and mod components. Mojang's schema doesn't know them, so they pass through unchanged.
+- The rows below marked "No". In a filter, the migration drops the `consumable` that the `food` fix adds and removes the quotes from a `lock` name. It logs a warning for a dropped `hide_additional_tooltip`, which has no equivalent in a filter.
+- Defaults Mojang changed. A 26.1.2 honey bottle has `"can_always_eat": true`, so a filter copied from a 1.21.1 honey bottle no longer matches.
+
+26.1.2's fixers from data version 3955 give these results. Each 1.21.1 value went through `ITEM_STACK` with its `id`, through `DATA_COMPONENTS`, and through `ITEM_STACK` without an `id`, as for a `tag` filter. The three outputs match except where the row says so. Every output loads under 26.1.2's `DataComponentPatch.CODEC`.
+
+| 1.21.1 value | Fixer output | Same meaning in a filter |
+|---|---|---|
+| The canonical fixtures' `damage` and `enchantment_glint_override` | Unchanged | Yes |
+| `fire_resistant: {}` | `damage_resistant: {"types": "#minecraft:is_fire"}` | Yes |
+| `hide_tooltip: {}` | `tooltip_display: {"hide_tooltip": true, "hidden_components": []}` | Yes |
+| `hide_additional_tooltip: {}` | Removed | No. The fix hides those of 17 listed components, such as `potion_contents`, that the map holds. A filter lists none of them, so it matches more items |
+| `show_in_tooltip: false` in any of the 9 components | The value without the field, plus `tooltip_display` hiding that component | Yes, unless the item hides a second component, since its `hidden_components` list is then longer |
+| `attribute_modifiers` with type `minecraft:generic.attack_damage` | A list, with type `minecraft:attack_damage` | Yes |
+| `food` with `eat_seconds`, `effects` and `using_converts_to` | `food` with `nutrition` and `saturation`, plus `consumable` and `use_remainder` | Only if the item's own `consumable` eats. Bread, dried kelp and mushroom stew still match. A honey bottle drinks, so it doesn't |
+| `custom_model_data: 5` | `{"floats": [5.0]}` | Yes |
+| `lock: "Secret"` | `{"components": {"minecraft:custom_name": "\"Secret\""}}` | No. The name keeps its quotes, so only a key named `"Secret"` with the quotes opens it. Old worlds get the same result |
+| `lock: ""` | Removed | Yes |
+| `custom_name` and `lore` as JSON strings | Text components | Yes |
+| `bucket_entity_data: {"Variant": 2}` on `axolotl_bucket` | With the `id`: `axolotl/variant: "gold"`, and an empty `bucket_entity_data`. Without: unchanged | Only with the `id` |
+| `item_name` of an ominous banner, `rarity: "common"` | With the `id`: `rarity: "uncommon"`. Without: unchanged | Only with the `id` |
+| `minecraft:chain`, as an id or inside `container` | `minecraft:iron_chain` | Yes |
+
+The fixers add no component to a map that lacks it, apart from `consumable` next to `food` and `tooltip_display` next to `show_in_tooltip: false`. A filter with `damage` and `custom_model_data` comes out with those two.
+
+The scale fixture has 14,142 item filters and rewards. If each one held an outdated `components` map, the fixers took 3.5 to 4.3 s on a desktop with Java 25, after `DataFixers.optimize` spent 1.7 s. That's about 4 times the 1 s reload budget in [DESIGN.md](DESIGN.md#budgets). Running only the 14,142 ids through `ITEM_NAME` took 12 to 18 ms. An outdated book pays this on every reload until the author runs the upgrade, which writes the result.
+
 ## Bad data
 
 A broken quest file never blocks the rest of the book and never stops a server from starting. The loader logs the file, the JSON path and the reason, then skips that quest. Quests that depend on a skipped quest stay locked. Operators see an error node at the quest's position and a warning on each dependent; players see nothing.
