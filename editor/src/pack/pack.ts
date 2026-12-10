@@ -7,7 +7,7 @@ export interface Pack {
 	editorData: string[];
 }
 
-const CUSTOMQUESTING_FILE = /^data\/([^/]+)\/customquesting\/(.+)\.json$/;
+export const CUSTOMQUESTING_FILE = /^data\/([^/]+)\/customquesting\/(.+)\.json$/;
 
 // Files are keyed by their path in the pack folder, with forward slashes.
 export function readPack(files: ReadonlyMap<string, Uint8Array>): Pack {
