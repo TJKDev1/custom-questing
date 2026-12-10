@@ -25,7 +25,8 @@ export function validate(kind: Kind, json: unknown): FileError | null {
 	if (check === undefined) {
 		throw new Error(`format/schema/ has no ${kind}.json`);
 	}
-	if (check(json)) {
+	// Ajv's integer check wants a number, so a whole number parseJson keeps as raw JSON becomes one again.
+	if (check(JSON.parse(JSON.stringify(json)))) {
 		return null;
 	}
 	const error = check.errors?.[0];
