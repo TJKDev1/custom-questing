@@ -22,7 +22,7 @@ night-config = "3.8.0"
 odyssey-allies = "2.0.0"
 resourcefullib = "3.0.12"
 olympus = "1.0.19"
-bytecodecs = "1.1.3"
+bytecodecs = "1.1.2"
 yabn = "1.0.3"
 # Only scripts/check_production_server.py uses it, to install a production Fabric server.
 fabric-installer = "1.1.2"
