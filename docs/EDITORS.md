@@ -48,7 +48,7 @@ The editor needs item names, icons and tags for whatever mods the pack has. Mine
 
 Run it again after changing the mod list. `editor-data/` is generated and belongs in `.gitignore`. Without it, the editor still works with raw ids and placeholder icons. When served by the game client, the editor reads the same data live.
 
-The chapter list shows chapters without a group first, then each of the book's `chapter_groups` in order. Within each, chapters sort by `order`, then by id, path before namespace, as the mod sorts them.
+The chapter list shows chapters without a group first, then each of the book's `chapter_groups` in order. Within each, chapters sort by `order`, then by id, path before namespace, as the mod sorts them. The selected chapter's map draws a node of `size` 1 as wide as `Theme.NodeStyle.SIZE` at zoom 1, in the default theme's locked colour, with straight lines from each dependency to its dependent. Drag to pan and use the wheel to zoom around the cursor, from a quarter to four times.
 
 The editor reimplements layout, text wrapping and theme rendering in TypeScript, which can drift from the Java version. Both implementations test against the expected node rectangles and line breaks in `format/fixtures/layout/`.
 
