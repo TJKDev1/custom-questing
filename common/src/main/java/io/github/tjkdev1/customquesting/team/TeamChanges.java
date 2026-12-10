@@ -42,11 +42,7 @@ public final class TeamChanges {
     public static TeamChanges of(MinecraftServer server) {
         if (!reportedIgnored && installed.size() > 1) {
             reportedIgnored = true;
-            List<String> ignored = installed.stream()
-                    .filter(modId -> !modId.equals(activeMod))
-                    .sorted(Comparator.comparingInt(TEAM_MODS::indexOf))
-                    .toList();
-            LOGGER.warn("Quest progress follows the teams of {} and ignores those of {}", activeMod, ignored);
+            LOGGER.warn("Quest progress follows the teams of {} and ignores those of {}", activeMod, ignoredMods());
         }
         return new TeamChanges(ProgressStore.get(server), provider.apply(server));
     }
@@ -72,6 +68,21 @@ public final class TeamChanges {
         return installedMods.stream()
                 .min(Comparator.comparingInt(TEAM_MODS::indexOf))
                 .orElseThrow();
+    }
+
+    static List<String> ignoredMods() {
+        return installed.stream()
+                .filter(modId -> !modId.equals(activeMod))
+                .sorted(Comparator.comparingInt(TEAM_MODS::indexOf))
+                .toList();
+    }
+
+    // Forgets the registered team mods, so each unit test starts with none.
+    static void reset() {
+        installed.clear();
+        provider = server -> new TeamsOfOne();
+        activeMod = null;
+        reportedIgnored = false;
     }
 
     // Replaces the provider without changing which team mod is active. Returns the previous one.
