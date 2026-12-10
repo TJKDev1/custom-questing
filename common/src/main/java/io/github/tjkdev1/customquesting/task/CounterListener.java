@@ -10,7 +10,7 @@ final class CounterListener<F, E> {
     private final TaskShape.Counter<F, E> shape;
     final QuestStates.Frontier frontier;
     final int quest;
-    private final Entry<CounterTask<F>> task;
+    final Entry<CounterTask<F>> task;
     boolean stopped;
 
     CounterListener(

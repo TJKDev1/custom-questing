@@ -1,10 +1,19 @@
 package io.github.tjkdev1.customquesting.task;
 
+import static io.github.tjkdev1.customquesting.quest.TestBook.id;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import io.github.tjkdev1.customquesting.progress.ProgressStore;
+import io.github.tjkdev1.customquesting.progress.QuestStates;
+import io.github.tjkdev1.customquesting.quest.CounterTask;
+import io.github.tjkdev1.customquesting.quest.Quest;
+import io.github.tjkdev1.customquesting.quest.TaskType;
+import io.github.tjkdev1.customquesting.quest.TestBook;
+import io.github.tjkdev1.customquesting.quest.TypeRegistry;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -27,6 +36,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.server.PlayerAdvancements;
 import net.minecraft.server.ServerAdvancementManager;
+import net.minecraft.util.Unit;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -37,32 +47,153 @@ class CriterionTaskTrackerTest {
         Bootstrap.bootStrap();
     }
 
+    private static final UUID TEAM = UUID.fromString("00000000-0000-0000-0000-000000000001");
+    private static final UUID OTHER_MEMBER = UUID.fromString("00000000-0000-0000-0000-000000000002");
+
     private final CriterionTaskTracker tracker = new CriterionTaskTracker();
     private final RecordingTrigger trigger = new RecordingTrigger();
-    private final UUID player = UUID.randomUUID();
+    private final ProgressStore store = new ProgressStore();
+    private final TestBook book;
     private final PlayerAdvancements advancements = newAdvancements();
 
-    @Test
-    void taskCountsEachFireUntilCompleteThenStopsListening() {
-        CriterionTask task = task("eat", 2);
-        tracker.start(advancements, player, task);
+    // The task type has the criterion type's shape, on this test's tracker and trigger.
+    CriterionTaskTrackerTest() {
+        TypeRegistry<TaskType<?>> types = new TypeRegistry<>();
+        types.register(new TaskType<>(
+                id("eat"),
+                CounterTask.codec(MapCodec.unit(
+                        new CriterionTask.Conditions(new Criterion<>(trigger, new TestInstance()), null))),
+                new TaskShape.Counter<CriterionTask.Conditions, Unit>(tracker, (conditions, event) -> true),
+                false,
+                List.of()));
+        book = new TestBook(Quest.codec(types, new TypeRegistry<>(), false));
+        book.chapter("start", "");
+        store.join(OTHER_MEMBER, TEAM);
+    }
 
-        trigger.fire(advancements, player);
-        assertEquals(1, tracker.progress(player, task.id()));
+    private void quest(String path, int count) {
+        book.quest(
+                "start/" + path,
+                ", \"tasks\": [{\"id\": \"eat\", \"type\": \"examplepack:eat\", \"count\": " + count + "}]");
+    }
+
+    private QuestStates states() {
+        return QuestStates.of(store, book.build());
+    }
+
+    private long count(String path) {
+        return store.team(TEAM).count(id("start/" + path), "eat");
+    }
+
+    @Test
+    void taskCountsForTheTeamUntilCompleteThenStopsListening() {
+        quest("bread", 2);
+        tracker.registerListeners(advancements, TEAM);
+        QuestStates states = states();
+        states.loggedIn(TEAM, TEAM);
+
+        trigger.fire(advancements, TEAM);
+        assertEquals(1, count("bread"));
         assertEquals(1, trigger.listenerCount(advancements));
 
-        trigger.fire(advancements, player);
-        assertEquals(2, tracker.progress(player, task.id()));
+        trigger.fire(advancements, TEAM);
+        assertTrue(states.isComplete(TEAM, 0));
         assertEquals(0, trigger.listenerCount(advancements));
+    }
 
-        trigger.fire(advancements, player);
-        assertEquals(2, tracker.progress(player, task.id()));
+    @Test
+    void eachMemberListensAndOneMembersEventAddsOnce() {
+        quest("bread", 5);
+        PlayerAdvancements other = newAdvancements();
+        tracker.registerListeners(advancements, TEAM);
+        tracker.registerListeners(other, OTHER_MEMBER);
+        QuestStates states = states();
+        states.loggedIn(TEAM, TEAM);
+        states.loggedIn(TEAM, OTHER_MEMBER);
+
+        assertEquals(1, trigger.listenerCount(advancements));
+        assertEquals(1, trigger.listenerCount(other));
+        trigger.fire(other, OTHER_MEMBER);
+
+        assertEquals(1, count("bread"));
+    }
+
+    @Test
+    void completingTheQuestStopsEveryMembersListener() {
+        quest("bread", 1);
+        PlayerAdvancements other = newAdvancements();
+        tracker.registerListeners(advancements, TEAM);
+        tracker.registerListeners(other, OTHER_MEMBER);
+        QuestStates states = states();
+        states.loggedIn(TEAM, TEAM);
+        states.loggedIn(TEAM, OTHER_MEMBER);
+
+        trigger.fire(advancements, TEAM);
+
+        assertEquals(0, trigger.listenerCount(advancements));
+        assertEquals(0, trigger.listenerCount(other));
+    }
+
+    // /reload removes every listener, then registers vanilla's again.
+    @Test
+    void registerListenersAddsTheStartedTasksAgain() {
+        quest("bread", 5);
+        tracker.registerListeners(advancements, TEAM);
+        states().loggedIn(TEAM, TEAM);
+
+        tracker.stopListening(advancements, TEAM);
+        PlayerAdvancements reloaded = newAdvancements();
+        tracker.registerListeners(reloaded, TEAM);
+        trigger.fire(reloaded, TEAM);
+
+        assertEquals(1, trigger.listenerCount(reloaded));
+        assertEquals(1, count("bread"));
+    }
+
+    // A task started while no advancements are registered listens once they are.
+    @Test
+    void taskStartedBeforeRegisterListensAfterIt() {
+        quest("bread", 5);
+        states().loggedIn(TEAM, TEAM);
+
+        tracker.registerListeners(advancements, TEAM);
+
+        assertEquals(1, trigger.listenerCount(advancements));
+    }
+
+    @Test
+    void loggingOutRemovesTheListenersAndRejoiningAddsNone() {
+        quest("bread", 5);
+        tracker.registerListeners(advancements, TEAM);
+        states().loggedIn(TEAM, TEAM);
+
+        QuestStates.loggedOut(store, TEAM);
+        tracker.stopListening(advancements, TEAM);
+        PlayerAdvancements rejoined = newAdvancements();
+        tracker.registerListeners(rejoined, TEAM);
+
+        assertEquals(0, trigger.listenerCount(advancements));
+        assertEquals(0, trigger.listenerCount(rejoined));
+    }
+
+    // A fake player with the player's UUID has advancements of its own.
+    @Test
+    void stopListeningOnOtherAdvancementsKeepsThePlayersListeners() {
+        quest("bread", 5);
+        tracker.registerListeners(advancements, TEAM);
+        states().loggedIn(TEAM, TEAM);
+
+        tracker.stopListening(newAdvancements(), TEAM);
+        trigger.fire(advancements, TEAM);
+
+        assertEquals(1, count("bread"));
     }
 
     @Test
     void awardLeavesAdvancementsThatAreNotTasksToVanilla() {
-        CriterionTask task = task("eat", 1);
-        tracker.start(advancements, player, task);
+        quest("bread", 1);
+        tracker.registerListeners(advancements, TEAM);
+        states().loggedIn(TEAM, TEAM);
         Advancement vanilla = new Advancement(
                 Optional.empty(),
                 Optional.empty(),
@@ -73,97 +204,29 @@ class CriterionTaskTrackerTest {
 
         AdvancementHolder holder = new AdvancementHolder(ResourceLocation.withDefaultNamespace("story/root"), vanilla);
 
-        assertFalse(tracker.award(advancements, player, holder));
-        assertEquals(0, tracker.progress(player, task.id()));
+        assertFalse(tracker.award(advancements, TEAM, holder));
+        assertEquals(0, count("bread"));
+    }
+
+    // A trigger collects its matching listeners before running any, so one that completes the quest can be followed
+    // by a listener the completion removed.
+    @Test
+    void awardClaimsATaskStoppedEarlierInTheSameEvent() {
+        quest("bread", 1);
+        tracker.registerListeners(advancements, TEAM);
+        states().loggedIn(TEAM, TEAM);
+        List<AdvancementHolder> holders = trigger.holders(advancements);
+
+        trigger.fire(advancements, TEAM);
+
+        assertTrue(tracker.award(advancements, TEAM, holders.get(0)));
     }
 
     @Test
-    void awardClaimsTaskHolders() {
-        tracker.start(advancements, player, task("eat", 3));
-
-        assertEquals(List.of(true), trigger.fire(advancements, player));
-    }
-
-    @Test
-    void progressIsKeptPerPlayer() {
-        CriterionTask task = task("eat", 5);
-        UUID other = UUID.randomUUID();
-        PlayerAdvancements otherAdvancements = newAdvancements();
-        tracker.start(advancements, player, task);
-        tracker.start(otherAdvancements, other, task);
-
-        trigger.fire(advancements, player);
-        trigger.fire(advancements, player);
-        trigger.fire(otherAdvancements, other);
-
-        assertEquals(2, tracker.progress(player, task.id()));
-        assertEquals(1, tracker.progress(other, task.id()));
-    }
-
-    @Test
-    void registerListenersAddsOnlyIncompleteTasks() {
-        CriterionTask done = task("done", 1);
-        CriterionTask open = task("open", 2);
-        tracker.start(advancements, player, done);
-        tracker.start(advancements, player, open);
-        trigger.fire(advancements, player);
-
-        PlayerAdvancements rejoined = newAdvancements();
-        tracker.registerListeners(rejoined, player);
-        assertEquals(1, trigger.listenerCount(rejoined));
-        trigger.fire(rejoined, player);
-
-        assertEquals(1, tracker.progress(player, done.id()));
-        assertEquals(2, tracker.progress(player, open.id()));
-    }
-
-    @Test
-    void registerListenersAddsNothingForPlayerWithoutTasks() {
-        tracker.start(advancements, player, task("eat", 1));
-        PlayerAdvancements stranger = newAdvancements();
-
-        tracker.registerListeners(stranger, UUID.randomUUID());
-
-        assertEquals(0, trigger.listenerCount(stranger));
-    }
-
-    @Test
-    void startingCompletedTaskAgainKeepsItsProgressAndDoesNotListen() {
-        CriterionTask task = task("eat", 1);
-        tracker.start(advancements, player, task);
-        trigger.fire(advancements, player);
-
-        tracker.start(advancements, player, task);
-
-        assertEquals(1, tracker.progress(player, task.id()));
-        assertEquals(0, trigger.listenerCount(advancements));
-    }
-
-    @Test
-    void progressOfUnknownPlayerOrTaskIsZero() {
-        CriterionTask task = task("eat", 1);
-        tracker.start(advancements, player, task);
-
-        assertEquals(0, tracker.progress(UUID.randomUUID(), task.id()));
-        assertEquals(0, tracker.progress(player, id("other")));
-    }
-
-    @Test
-    void taskFiringForPlayerWhoNeverStartedATaskFailsLoudly() {
-        tracker.start(advancements, player, task("eat", 1));
-        PlayerAdvancements stranger = newAdvancements();
-        UUID strangerId = UUID.randomUUID();
-        AdvancementHolder holder = trigger.holders(advancements).get(0);
-
-        assertThrows(IllegalStateException.class, () -> tracker.award(stranger, strangerId, holder));
-    }
-
-    private CriterionTask task(String name, int count) {
-        return new CriterionTask(id(name), new Criterion<>(trigger, new Conditions()), count);
-    }
-
-    private static ResourceLocation id(String name) {
-        return ResourceLocation.fromNamespaceAndPath("customquesting", "task/test/" + name);
+    void holderIdNamesTheQuestAndTask() {
+        assertEquals(
+                ResourceLocation.fromNamespaceAndPath("customquesting", "task/examplepack/start/bread/eat"),
+                CriterionTaskTracker.holderId(id("start/bread"), "eat"));
     }
 
     // Without a server, PlayerAdvancements only needs an empty advancement manager and a file that doesn't exist.
@@ -172,26 +235,26 @@ class CriterionTaskTrackerTest {
                 null, null, new ServerAdvancementManager(null), Path.of("missing-advancements.json"), null);
     }
 
-    private record Conditions() implements CriterionTriggerInstance {
+    private record TestInstance() implements CriterionTriggerInstance {
         @Override
         public void validate(CriterionValidator validator) {}
     }
 
     // Stores listeners the way SimpleCriterionTrigger does. fire stands in for vanilla running each listener and the
     // mixin passing the award on to the tracker.
-    private final class RecordingTrigger implements CriterionTrigger<Conditions> {
-        private final IdentityHashMap<PlayerAdvancements, Set<Listener<Conditions>>> listeners =
+    private final class RecordingTrigger implements CriterionTrigger<TestInstance> {
+        private final IdentityHashMap<PlayerAdvancements, Set<Listener<TestInstance>>> listeners =
                 new IdentityHashMap<>();
 
         @Override
-        public void addPlayerListener(PlayerAdvancements playerAdvancements, Listener<Conditions> listener) {
+        public void addPlayerListener(PlayerAdvancements playerAdvancements, Listener<TestInstance> listener) {
             listeners
                     .computeIfAbsent(playerAdvancements, key -> new HashSet<>())
                     .add(listener);
         }
 
         @Override
-        public void removePlayerListener(PlayerAdvancements playerAdvancements, Listener<Conditions> listener) {
+        public void removePlayerListener(PlayerAdvancements playerAdvancements, Listener<TestInstance> listener) {
             listeners.getOrDefault(playerAdvancements, new HashSet<>()).remove(listener);
         }
 
@@ -201,21 +264,19 @@ class CriterionTaskTrackerTest {
         }
 
         @Override
-        public Codec<Conditions> codec() {
-            return Codec.unit(new Conditions());
+        public Codec<TestInstance> codec() {
+            return Codec.unit(new TestInstance());
         }
 
-        List<Boolean> fire(PlayerAdvancements playerAdvancements, UUID owner) {
-            List<Boolean> claimed = new ArrayList<>();
+        void fire(PlayerAdvancements playerAdvancements, UUID player) {
             for (AdvancementHolder holder : holders(playerAdvancements)) {
-                claimed.add(tracker.award(playerAdvancements, owner, holder));
+                assertTrue(tracker.award(playerAdvancements, player, holder));
             }
-            return claimed;
         }
 
         List<AdvancementHolder> holders(PlayerAdvancements playerAdvancements) {
             List<AdvancementHolder> holders = new ArrayList<>();
-            for (Listener<Conditions> listener : listeners.getOrDefault(playerAdvancements, Set.of())) {
+            for (Listener<TestInstance> listener : listeners.getOrDefault(playerAdvancements, Set.of())) {
                 holders.add(listener.advancement());
             }
             return holders;

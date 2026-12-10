@@ -25,6 +25,7 @@ import io.github.tjkdev1.customquesting.reward.LootTableReward;
 import io.github.tjkdev1.customquesting.reward.RandomReward;
 import io.github.tjkdev1.customquesting.reward.XpReward;
 import io.github.tjkdev1.customquesting.task.CheckmarkTask;
+import io.github.tjkdev1.customquesting.task.CriterionTask;
 import io.github.tjkdev1.customquesting.task.ItemTask;
 import io.github.tjkdev1.customquesting.task.Submissions;
 import io.github.tjkdev1.customquesting.task.XpTask;
@@ -79,6 +80,7 @@ public final class CustomQuesting {
         types.register(CheckmarkTask.TYPE);
         types.register(ItemTask.TYPE);
         types.register(XpTask.TYPE);
+        types.register(CriterionTask.TYPE);
         return types;
     }
 

@@ -396,6 +396,10 @@ public final class QuestStates {
             return team;
         }
 
+        public QuestIndex index() {
+            return index;
+        }
+
         // False once the quest has left it, once a reload or team merge has replaced it, and once the progress has
         // migrated to a newer book, whose task definitions the counts now follow.
         @HotPath

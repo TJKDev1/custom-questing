@@ -4,7 +4,7 @@ import static io.github.tjkdev1.customquesting.gametest.TestTasks.assertProgress
 import static io.github.tjkdev1.customquesting.gametest.TestTasks.start;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
-import io.github.tjkdev1.customquesting.task.CriterionTask;
+import io.github.tjkdev1.customquesting.gametest.TestTasks.CriterionTestTask;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -12,8 +12,6 @@ import java.util.List;
 import java.util.function.UnaryOperator;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.CriteriaTriggers;
-import net.minecraft.advancements.Criterion;
-import net.minecraft.advancements.critereon.ConsumeItemTrigger;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.TestFunction;
@@ -34,16 +32,16 @@ public final class CriterionTaskGameTests {
     private static final String BATCH = "customquesting";
     // A reload reloads every online player's advancements, so that test runs in a batch of its own.
     private static final String RELOAD_BATCH = "customquesting_reload";
-    private static final Criterion<ConsumeItemTrigger.TriggerInstance> ANY_FOOD =
-            ConsumeItemTrigger.TriggerInstance.usedItem();
+    private static final String ANY_FOOD = "{\"trigger\": \"minecraft:consume_item\"}";
 
     private CriterionTaskGameTests() {}
 
     public static List<TestFunction> create(String emptyStructure) {
         return List.of(
                 test(emptyStructure, "taskcountsmatchingtriggersuntilcomplete", player -> {
-                    CriterionTask task =
-                            start(player, "eat_bread", ConsumeItemTrigger.TriggerInstance.usedItem(Items.BREAD), 2);
+                    CriterionTestTask task = start(player, "eat_bread", """
+                            {"trigger": "minecraft:consume_item", "conditions": {"item": {"items": "minecraft:bread"}}}
+                            """, 2);
                     eat(player, Items.APPLE.getDefaultInstance());
                     assertProgress(player, task, 0);
                     eat(player, Items.BREAD.getDefaultInstance());
@@ -53,8 +51,19 @@ public final class CriterionTaskGameTests {
                     assertProgress(player, task, 2);
                     return player;
                 }),
+                // Each member listens on their own advancements, and an event adds once to the team's count.
+                test(emptyStructure, "onememberseventaddsoncetotheteam", player -> {
+                    ServerPlayer member = TestPlayers.join(player.server);
+                    CriterionTestTask task = start(List.of(player, member), "team", ANY_FOOD, 5);
+                    eat(member, Items.BREAD.getDefaultInstance());
+                    assertProgress(player, task, 1);
+                    eat(player, Items.BREAD.getDefaultInstance());
+                    assertProgress(member, task, 2);
+                    TestPlayers.leave(member);
+                    return player;
+                }),
                 test(emptyStructure, "taskcountsonceacrossdeathandrespawn", player -> {
-                    CriterionTask task = start(player, "respawn", ANY_FOOD, 5);
+                    CriterionTestTask task = start(player, "respawn", ANY_FOOD, 5);
                     eat(player, Items.BREAD.getDefaultInstance());
                     player.kill();
                     if (!player.isDeadOrDying()) {
@@ -67,7 +76,7 @@ public final class CriterionTaskGameTests {
                     return respawned;
                 }),
                 test(emptyStructure, "taskcountsonceacrossdimensionchange", player -> {
-                    CriterionTask task = start(player, "dimension", ANY_FOOD, 5);
+                    CriterionTestTask task = start(player, "dimension", ANY_FOOD, 5);
                     eat(player, Items.BREAD.getDefaultInstance());
                     ServerLevel nether = player.server.getLevel(Level.NETHER);
                     player.changeDimension(new DimensionTransition(
@@ -80,7 +89,7 @@ public final class CriterionTaskGameTests {
                     return player;
                 }),
                 test(emptyStructure, "taskcountsonceacrossleaveandrejoin", player -> {
-                    CriterionTask task = start(player, "rejoin", ANY_FOOD, 5);
+                    CriterionTestTask task = start(player, "rejoin", ANY_FOOD, 5);
                     eat(player, Items.BREAD.getDefaultInstance());
                     TestPlayers.leave(player);
                     eat(player, Items.BREAD.getDefaultInstance());
@@ -91,7 +100,7 @@ public final class CriterionTaskGameTests {
                     return rejoined;
                 }),
                 test(emptyStructure, "taskandadvancementcompletefromoneevent", player -> {
-                    CriterionTask task = start(player, "coexist", ANY_FOOD, 1);
+                    CriterionTestTask task = start(player, "coexist", ANY_FOOD, 1);
                     ResourceLocation id = ResourceLocation.withDefaultNamespace("husbandry/root");
                     AdvancementHolder advancement =
                             player.server.getAdvancements().get(id);
@@ -134,7 +143,7 @@ public final class CriterionTaskGameTests {
     private static void countOnceAcrossReload(GameTestHelper helper) {
         MinecraftServer server = helper.getLevel().getServer();
         ServerPlayer player = TestPlayers.join(server);
-        CriterionTask task = start(player, "reload", ANY_FOOD, 5);
+        CriterionTestTask task = start(player, "reload", ANY_FOOD, 5);
         eat(player, Items.BREAD.getDefaultInstance());
         TestReloads.waitFor(
                 server, server.reloadResources(server.getPackRepository().getSelectedIds()));

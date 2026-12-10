@@ -1,11 +1,10 @@
 package io.github.tjkdev1.customquesting.gametest;
 
 import static io.github.tjkdev1.customquesting.gametest.TestTasks.assertProgress;
-import static io.github.tjkdev1.customquesting.gametest.TestTasks.criterion;
 import static io.github.tjkdev1.customquesting.gametest.TestTasks.start;
 
+import io.github.tjkdev1.customquesting.gametest.TestTasks.CriterionTestTask;
 import io.github.tjkdev1.customquesting.task.CraftTask;
-import io.github.tjkdev1.customquesting.task.CriterionTask;
 import java.util.List;
 import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
@@ -64,13 +63,13 @@ public final class GenericTaskGameTests {
                 // Shift-click crafting runs one craft per result stack, and recipe_crafted fires once per craft.
                 // Two logs make eight planks in two crafts.
                 test(emptyStructure, "recipecraftedfiresoncepercraft", (helper, player) -> {
-                    CriterionTask crafted = start(player, "crafted", criterion(player, """
+                    CriterionTestTask crafted = start(player, "crafted", """
                             {"trigger": "minecraft:recipe_crafted", "conditions": {"recipe_id": "minecraft:oak_planks"}}
-                            """), 100);
-                    CriterionTask arrived = start(player, "arrived", criterion(player, """
+                            """, 100);
+                    CriterionTestTask arrived = start(player, "arrived", """
                             {"trigger": "minecraft:inventory_changed",
                              "conditions": {"items": [{"items": "minecraft:oak_planks"}]}}
-                            """), 100);
+                            """, 100);
                     InventoryMenu menu = player.inventoryMenu;
                     menu.getSlot(InventoryMenu.CRAFT_SLOT_START).set(new ItemStack(Items.OAK_LOG, 2));
                     menu.clicked(InventoryMenu.RESULT_SLOT, 0, ClickType.QUICK_MOVE, player);
@@ -79,10 +78,10 @@ public final class GenericTaskGameTests {
                     succeedWhenProgress(helper, player, arrived, 1);
                 }),
                 test(emptyStructure, "playerkilledentityfiresonkill", (helper, player) -> {
-                    CriterionTask task = start(player, "kill", criterion(player, """
+                    CriterionTestTask task = start(player, "kill", """
                             {"trigger": "minecraft:player_killed_entity",
                              "conditions": {"entity": {"type": "minecraft:chicken"}}}
-                            """), 1);
+                            """, 1);
                     Entity chicken = helper.spawnWithNoFreeWill(EntityType.CHICKEN, TARGET);
                     player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.NETHERITE_SWORD));
                     // A full-strength hit needs the attack cooldown to have recharged.
@@ -94,21 +93,21 @@ public final class GenericTaskGameTests {
                 }),
                 // Placing planks against stone also counts as using the planks on the stone.
                 test(emptyStructure, "placingablockalsofiresblockuseontheblockbehind", (helper, player) -> {
-                    CriterionTask placed = start(player, "place", criterion(player, """
+                    CriterionTestTask placed = start(player, "place", """
                             {"trigger": "minecraft:placed_block",
                              "conditions": {"location": [{"condition": "minecraft:location_check",
                                                           "predicate": {"block": {"blocks": "minecraft:oak_planks"}}}]}}
-                            """), 5);
-                    CriterionTask usedOnStone = start(player, "item_use_on_stone", criterion(player, """
+                            """, 5);
+                    CriterionTestTask usedOnStone = start(player, "item_use_on_stone", """
                             {"trigger": "minecraft:item_used_on_block",
                              "conditions": {"location": [{"condition": "minecraft:location_check",
                                                           "predicate": {"block": {"blocks": "minecraft:stone"}}}]}}
-                            """), 5);
-                    CriterionTask anyUseOnStone = start(player, "any_use_on_stone", criterion(player, """
+                            """, 5);
+                    CriterionTestTask anyUseOnStone = start(player, "any_use_on_stone", """
                             {"trigger": "minecraft:any_block_use",
                              "conditions": {"location": [{"condition": "minecraft:location_check",
                                                           "predicate": {"block": {"blocks": "minecraft:stone"}}}]}}
-                            """), 5);
+                            """, 5);
                     helper.setBlock(TARGET, Blocks.STONE);
                     player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.OAK_PLANKS));
                     useOn(helper, player, TARGET);
@@ -121,15 +120,15 @@ public final class GenericTaskGameTests {
                 // default_block_use fires only when the block reacts to the click without using the held item.
                 // When the composter takes the seeds, item_used_on_block fires instead. any_block_use fires for both.
                 test(emptyStructure, "blockusetriggersdependonwhatreacts", (helper, player) -> {
-                    CriterionTask byBlock = start(player, "default_use", criterion(player, """
+                    CriterionTestTask byBlock = start(player, "default_use", """
                             {"trigger": "minecraft:default_block_use"}
-                            """), 5);
-                    CriterionTask byItem = start(player, "item_use", criterion(player, """
+                            """, 5);
+                    CriterionTestTask byItem = start(player, "item_use", """
                             {"trigger": "minecraft:item_used_on_block"}
-                            """), 5);
-                    CriterionTask any = start(player, "any_use", criterion(player, """
+                            """, 5);
+                    CriterionTestTask any = start(player, "any_use", """
                             {"trigger": "minecraft:any_block_use"}
-                            """), 5);
+                            """, 5);
                     helper.setBlock(TARGET, Blocks.NOTE_BLOCK);
                     useOn(helper, player, TARGET);
                     helper.setBlock(TARGET, Blocks.COMPOSTER);
@@ -141,9 +140,9 @@ public final class GenericTaskGameTests {
                     succeed(helper, player);
                 }),
                 test(emptyStructure, "consumeitemfiresoneating", (helper, player) -> {
-                    CriterionTask task = start(player, "eat", criterion(player, """
+                    CriterionTestTask task = start(player, "eat", """
                             {"trigger": "minecraft:consume_item", "conditions": {"item": {"items": "minecraft:bread"}}}
-                            """), 1);
+                            """, 1);
                     player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BREAD));
                     useItem(player);
                     succeedWhenProgress(helper, player, task, 1);
@@ -151,10 +150,10 @@ public final class GenericTaskGameTests {
                 // player_interacted_with_entity fires only if the click does something. An empty hand does
                 // nothing to a cow; wheat feeds it.
                 test(emptyStructure, "interactfiresonlywhentheclickdoessomething", (helper, player) -> {
-                    CriterionTask task = start(player, "interact", criterion(player, """
+                    CriterionTestTask task = start(player, "interact", """
                             {"trigger": "minecraft:player_interacted_with_entity",
                              "conditions": {"entity": {"type": "minecraft:cow"}}}
-                            """), 5);
+                            """, 5);
                     Entity cow = helper.spawnWithNoFreeWill(EntityType.COW, TARGET);
                     interact(player, cow);
                     assertProgress(player, task, 0);
@@ -165,16 +164,16 @@ public final class GenericTaskGameTests {
                 }),
                 // location fires every 20 ticks while the player is online, so a count on it counts seconds.
                 test(emptyStructure, "locationfireseverysecond", (helper, player) -> {
-                    CriterionTask task = start(player, "location", criterion(player, """
+                    CriterionTestTask task = start(player, "location", """
                             {"trigger": "minecraft:location",
                              "conditions": {"player": {"location": {"dimension": "minecraft:overworld"}}}}
-                            """), 5);
+                            """, 5);
                     succeedWhenProgress(helper, player, task, 2);
                 }),
                 test(emptyStructure, "changeddimensionfiresontravel", (helper, player) -> {
-                    CriterionTask task = start(player, "travel", criterion(player, """
+                    CriterionTestTask task = start(player, "travel", """
                             {"trigger": "minecraft:changed_dimension", "conditions": {"to": "minecraft:the_nether"}}
-                            """), 1);
+                            """, 1);
                     player.changeDimension(new DimensionTransition(
                             player.server.getLevel(Level.NETHER),
                             player.position(),
@@ -186,9 +185,9 @@ public final class GenericTaskGameTests {
                     succeed(helper, player);
                 }),
                 test(emptyStructure, "tameanimalfireswhentamingsucceeds", (helper, player) -> {
-                    CriterionTask task = start(player, "tame", criterion(player, """
+                    CriterionTestTask task = start(player, "tame", """
                             {"trigger": "minecraft:tame_animal", "conditions": {"entity": {"type": "minecraft:wolf"}}}
-                            """), 5);
+                            """, 5);
                     Wolf wolf = helper.spawnWithNoFreeWill(EntityType.WOLF, TARGET);
                     player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.BONE));
                     // Each bone tames with a chance of 1 in 3, so 40 bones fail to tame with a chance of 1 in 10^7.
@@ -200,9 +199,9 @@ public final class GenericTaskGameTests {
                 }),
                 // Bred parents need their AI: BreedGoal finds the partner and spawns the calf.
                 test(emptyStructure, "bredanimalsfiresforthefeedingplayer", (helper, player) -> {
-                    CriterionTask task = start(player, "breed", criterion(player, """
+                    CriterionTestTask task = start(player, "breed", """
                             {"trigger": "minecraft:bred_animals", "conditions": {"child": {"type": "minecraft:cow"}}}
-                            """), 1);
+                            """, 1);
                     Cow first = helper.spawn(EntityType.COW, TARGET);
                     Cow second = helper.spawn(EntityType.COW, TARGET.south());
                     player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.WHEAT));
@@ -215,10 +214,10 @@ public final class GenericTaskGameTests {
                 // reels in when the bite's splash sound arrives, as a player does. The pool reaches past the structure,
                 // so the test runs alone.
                 test(emptyStructure, FISHING_BATCH, 600, "fishingrodhookedfiresonacatch", (helper, player) -> {
-                    CriterionTask task = start(player, "fish", criterion(player, """
+                    CriterionTestTask task = start(player, "fish", """
                             {"trigger": "minecraft:fishing_rod_hooked",
                              "conditions": {"rod": {"items": "minecraft:fishing_rod"}}}
-                            """), 1);
+                            """, 1);
                     for (int x = 2; x <= 5; x++) {
                         for (int z = -1; z <= 2; z++) {
                             helper.setBlock(new BlockPos(x, -1, z), Blocks.WATER);
@@ -241,10 +240,10 @@ public final class GenericTaskGameTests {
                     succeedWhenProgress(helper, player, task, 1);
                 }),
                 test(emptyStructure, "enchanteditemfiresonenchantingtable", (helper, player) -> {
-                    CriterionTask task = start(player, "enchant", criterion(player, """
+                    CriterionTestTask task = start(player, "enchant", """
                             {"trigger": "minecraft:enchanted_item",
                              "conditions": {"item": {"items": "minecraft:iron_sword"}}}
-                            """), 5);
+                            """, 5);
                     helper.setBlock(TARGET, Blocks.ENCHANTING_TABLE);
                     useOn(helper, player, TARGET);
                     AbstractContainerMenu menu = player.containerMenu;
@@ -257,9 +256,9 @@ public final class GenericTaskGameTests {
                 }),
                 // brewed_potion fires when a potion is taken out of a brewing stand, brewed there or not.
                 test(emptyStructure, "brewedpotionfiresonanypotiontaken", (helper, player) -> {
-                    CriterionTask task = start(player, "brew", criterion(player, """
+                    CriterionTestTask task = start(player, "brew", """
                             {"trigger": "minecraft:brewed_potion", "conditions": {"potion": "minecraft:awkward"}}
-                            """), 5);
+                            """, 5);
                     helper.setBlock(TARGET, Blocks.BREWING_STAND);
                     useOn(helper, player, TARGET);
                     AbstractContainerMenu menu = player.containerMenu;
@@ -269,9 +268,9 @@ public final class GenericTaskGameTests {
                     succeed(helper, player);
                 }),
                 test(emptyStructure, "villagertradefiresontrade", (helper, player) -> {
-                    CriterionTask task = start(player, "trade", criterion(player, """
+                    CriterionTestTask task = start(player, "trade", """
                             {"trigger": "minecraft:villager_trade", "conditions": {"item": {"items": "minecraft:bread"}}}
-                            """), 5);
+                            """, 5);
                     Villager villager = helper.spawnWithNoFreeWill(EntityType.VILLAGER, TARGET);
                     villager.getOffers()
                             .add(new MerchantOffer(
@@ -484,7 +483,8 @@ public final class GenericTaskGameTests {
                 new ServerboundUseItemPacket(InteractionHand.MAIN_HAND, 0, player.getYRot(), player.getXRot()));
     }
 
-    private static void succeedWhenProgress(GameTestHelper helper, ServerPlayer player, CriterionTask task, int count) {
+    private static void succeedWhenProgress(
+            GameTestHelper helper, ServerPlayer player, CriterionTestTask task, int count) {
         helper.succeedWhen(() -> {
             assertProgress(player, task, count);
             TestPlayers.leave(player);
