@@ -12,6 +12,7 @@ import io.github.tjkdev1.customquesting.progress.QuestEvents;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.quest.Book;
 import io.github.tjkdev1.customquesting.quest.Chapter;
+import io.github.tjkdev1.customquesting.quest.Entry;
 import io.github.tjkdev1.customquesting.quest.Quest;
 import io.github.tjkdev1.customquesting.quest.QuestIndex;
 import io.github.tjkdev1.customquesting.team.TeamChanges;
@@ -65,7 +66,7 @@ public final class ProgressSyncGameTests {
         ProgressSync sync = new ProgressSync(server, () -> index);
         QuestEvents.INSTANCE.subscribe(sync);
         try {
-            QuestStates.of(server, index).add(player.getUUID(), index.indexOf(FIRST), "ready", 1, task -> 2);
+            QuestStates.of(server, index).add(player.getUUID(), index.indexOf(FIRST), ready(index), 1);
             sync.open(player.getUUID(), CHAPTER);
             sync.flush(server.getTickCount());
 
@@ -97,8 +98,9 @@ public final class ProgressSyncGameTests {
             sync.flush(server.getTickCount());
             updates(player);
             QuestStates states = QuestStates.of(server, index);
-            states.add(player.getUUID(), index.indexOf(FIRST), "ready", 1, task -> 2);
-            states.add(player.getUUID(), index.indexOf(FIRST), "ready", 1, task -> 2);
+            for (Entry<?> task : index.quest(index.indexOf(FIRST)).tasks()) {
+                states.add(player.getUUID(), index.indexOf(FIRST), task, 1);
+            }
             sync.flush(server.getTickCount());
 
             helper.assertValueEqual(
@@ -163,9 +165,15 @@ public final class ProgressSyncGameTests {
         return updates;
     }
 
+    private static Entry<?> ready(QuestIndex index) {
+        return index.quest(index.indexOf(FIRST)).tasks().getFirst();
+    }
+
     private static QuestIndex index() {
         Codec<Quest> codec = Quest.codec(CustomQuesting.taskTypes(), CustomQuesting.rewardTypes(), false);
-        String task = ", \"tasks\": [{\"id\": \"ready\", \"type\": \"customquesting:checkmark\"}]";
+        // A checkmark is done at a count of 1, so a quest with two is in progress after one.
+        String task = ", \"tasks\": [{\"id\": \"ready\", \"type\": \"customquesting:checkmark\"},"
+                + " {\"id\": \"set\", \"type\": \"customquesting:checkmark\"}]";
         return new QuestIndex(
                 Map.of(id("book"), decode(Book.CODEC, "{\"format\": 1}")),
                 Map.of(CHAPTER, decode(Chapter.CODEC, "{\"format\": 1, \"title\": \"Sync\"}")),

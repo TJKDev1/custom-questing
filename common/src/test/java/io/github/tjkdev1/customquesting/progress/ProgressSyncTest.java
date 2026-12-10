@@ -20,6 +20,7 @@ import io.github.tjkdev1.customquesting.quest.QuestIndex;
 import io.github.tjkdev1.customquesting.quest.RewardType;
 import io.github.tjkdev1.customquesting.quest.TaskType;
 import io.github.tjkdev1.customquesting.quest.TypeRegistry;
+import io.github.tjkdev1.customquesting.task.TaskShape;
 import io.netty.buffer.Unpooled;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -41,7 +42,8 @@ class ProgressSyncTest {
 
     static {
         TypeRegistry<TaskType<?>> tasks = new TypeRegistry<>();
-        tasks.register(new TaskType<>(id("task"), MapCodec.unit(Unit.INSTANCE), false, List.of()));
+        tasks.register(new TaskType<>(
+                id("task"), MapCodec.unit(Unit.INSTANCE), new TaskShape.Threshold<>(unit -> 1000), false, List.of()));
         TypeRegistry<RewardType<?>> rewards = new TypeRegistry<>();
         rewards.register(new RewardType<>(id("reward"), MapCodec.unit(Unit.INSTANCE), false, List.of()));
         QUEST = Quest.codec(tasks, rewards, false);
@@ -102,11 +104,8 @@ class ProgressSyncTest {
     }
 
     private void add(String quest, long amount) {
-        states().add(PLAYER, index.indexOf(id(quest)), "logs", amount, ProgressSyncTest::target);
-    }
-
-    private static long target(Entry<?> task) {
-        return 1000;
+        int position = index.indexOf(id(quest));
+        states().add(PLAYER, position, index.quest(position).tasks().getFirst(), amount);
     }
 
     private void complete(String quest) {
@@ -407,7 +406,8 @@ class ProgressSyncTest {
                         "{\"title\": \"long\", \"tasks\": [{\"id\": \"" + task
                                 + "\", \"type\": \"examplepack:task\"}]}"));
         index = index();
-        states().add(PLAYER, index.indexOf(id("start/long")), task, 1, ProgressSyncTest::target);
+        int quest = index.indexOf(id("start/long"));
+        states().add(PLAYER, quest, index.quest(quest).tasks().getFirst(), 1);
         sync.open(PLAYER, id("start"));
 
         assertEquals(List.of(), only(0).quests());
@@ -470,7 +470,7 @@ class ProgressSyncTest {
         quests.put(id("start/huge"), decode(QUEST, "{\"title\": \"huge\", \"tasks\": [" + tasks + "]}"));
         index = index();
         for (Entry<?> entry : index.quest(index.indexOf(id("start/huge"))).tasks()) {
-            states().add(PLAYER, index.indexOf(id("start/huge")), entry.id(), 1, ProgressSyncTest::target);
+            states().add(PLAYER, index.indexOf(id("start/huge")), entry, 1);
         }
         complete("start/a");
         sync.open(PLAYER, id("start"));
