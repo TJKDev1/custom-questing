@@ -14,7 +14,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 // PlayerAdvancements.award doesn't say which player fired the trigger. On Fabric, a fake player with its owner's UUID
 // shares the owner's PlayerAdvancements, because Fabric API's PlayerAdvancementTrackerMixin keeps the owner as its
-// player, so only the trigger call tells a fake player's event apart. Neither loader has an event for it. See
+// player, so only the trigger call tells a fake player's event apart. NeoForge gives a fake player advancements of its
+// own, so the trigger call is also where its events reach the owner's tasks. Neither loader has an event for it. See
 // docs/COMPAT.md#criterion-tasks.
 @Mixin(SimpleCriterionTrigger.class)
 abstract class SimpleCriterionTriggerMixin {
@@ -26,6 +27,7 @@ abstract class SimpleCriterionTriggerMixin {
             CallbackInfo callback,
             @Share("previous") LocalRef<@Nullable ServerPlayer> previous) {
         previous.set(CriterionTaskTracker.INSTANCE.triggering(player));
+        CriterionTaskTracker.INSTANCE.triggerFake((SimpleCriterionTrigger<?>) (Object) this, player, predicate);
     }
 
     @Inject(method = "trigger", at = @At("RETURN"))

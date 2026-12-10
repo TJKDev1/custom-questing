@@ -6,10 +6,12 @@ import io.github.tjkdev1.customquesting.platform.Platform;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.quest.Entry;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.Predicate;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRequirements;
@@ -17,10 +19,14 @@ import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.advancements.CriterionTriggerInstance;
+import net.minecraft.advancements.critereon.ContextAwarePredicate;
+import net.minecraft.advancements.critereon.EntityPredicate;
+import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.PlayerAdvancements;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Unit;
+import net.minecraft.world.level.storage.loot.LootContext;
 import org.jspecify.annotations.Nullable;
 
 // The event source of criterion tasks. Starting a task for a player adds a listener to its trigger on the player's
@@ -108,6 +114,51 @@ public final class CriterionTaskTracker extends CounterSource<Unit> {
         return previous;
     }
 
+    // On NeoForge, a fake player has advancements of its own, which hold no task listener. SimpleCriterionTriggerMixin
+    // calls this at the head of every trigger call, so a fake player's events reach the tasks of the online player with
+    // its UUID, tested as SimpleCriterionTrigger.trigger tests listeners. On Fabric, such a fake player shares the
+    // owner's advancements and the trigger reaches the tasks itself.
+    @SuppressWarnings("unchecked")
+    public void triggerFake(SimpleCriterionTrigger<?> trigger, ServerPlayer player, Predicate<?> predicate) {
+        if (!Platform.CURRENT.isFakePlayer(player) || player.isSpectator()) {
+            return;
+        }
+        PlayerTasks tasks = players.get(player.getUUID());
+        if (tasks == null || tasks.advancements == null || tasks.advancements.equals(player.getAdvancements())) {
+            return;
+        }
+        Predicate<CriterionTriggerInstance> test = (Predicate<CriterionTriggerInstance>) predicate;
+        LootContext context = null;
+        List<Started<?>> matched = null;
+        for (Started<?> started : tasks.started.values()) {
+            if (!started.trigger.equals(trigger) || !test.test(started.listener.trigger())) {
+                continue;
+            }
+            Optional<ContextAwarePredicate> condition =
+                    ((SimpleCriterionTrigger.SimpleInstance) started.listener.trigger()).player();
+            if (condition.isPresent()) {
+                if (context == null) {
+                    context = EntityPredicate.createContext(player, player);
+                }
+                if (!condition.get().matches(context)) {
+                    continue;
+                }
+            }
+            if (matched == null) {
+                matched = new ArrayList<>();
+            }
+            matched.add(started);
+        }
+        if (matched != null) {
+            for (Started<?> started : matched) {
+                if (started.equals(
+                        tasks.started.get(started.listener.advancement().id()))) {
+                    started.counter.fire(true, Unit.INSTANCE);
+                }
+            }
+        }
+    }
+
     // Runs after PlayerAdvancements registers vanilla's listeners, which happens on join and on /reload.
     public void registerListeners(PlayerAdvancements advancements, UUID player) {
         PlayerTasks tasks = players.computeIfAbsent(player, uuid -> new PlayerTasks());
@@ -132,8 +183,8 @@ public final class CriterionTaskTracker extends CounterSource<Unit> {
     // Called at the head of PlayerAdvancements.award for every advancement criterion a player is awarded. Returns
     // true if the holder is a task's, in which case vanilla must not handle it. A trigger collects its matching
     // listeners before running them, so a task stopped by an earlier listener of the same event can still be awarded.
-    // On NeoForge, fake players have advancements of their own, which never hold a task's listener. On Fabric, one with
-    // its owner's UUID shares the owner's, and counts only for tasks with automation.
+    // On Fabric, a fake player with its owner's UUID shares the owner's advancements, and counts only for tasks with
+    // automation.
     @HotPath
     // owner is the player of the advancements, which a benchmark without a server leaves null. A spectator's events
     // never count, as for every task.

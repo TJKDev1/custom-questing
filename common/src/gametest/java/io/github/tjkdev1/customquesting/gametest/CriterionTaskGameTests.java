@@ -40,10 +40,8 @@ public final class CriterionTaskGameTests {
 
     private CriterionTaskGameTests() {}
 
-    // automatedCount is what one event from a fake player adds to a task with automation: 1 on Fabric, where a fake
-    // player with its owner's UUID shares the owner's PlayerAdvancements, and 0 on NeoForge, where it has its own.
     public static List<TestFunction> create(
-            String emptyStructure, BiFunction<ServerLevel, GameProfile, ServerPlayer> fakePlayers, int automatedCount) {
+            String emptyStructure, BiFunction<ServerLevel, GameProfile, ServerPlayer> fakePlayers) {
         return List.of(
                 test(emptyStructure, "taskcountsmatchingtriggersuntilcomplete", player -> {
                     CriterionTestTask task = start(player, "eat_bread", """
@@ -78,7 +76,7 @@ public final class CriterionTaskGameTests {
                             fakePlayers.apply(player.serverLevel(), new GameProfile(player.getUUID(), "[Machine]"));
                     eat(fake, Items.BREAD.getDefaultInstance());
                     assertProgress(player, manual, 0);
-                    assertProgress(player, automated, automatedCount);
+                    assertProgress(player, automated, 1);
                     // The fake player mustn't take over the owner's listeners, also for a task started after it exists.
                     CriterionTestTask later = start(player, "fake_later", ANY_FOOD, 5);
                     eat(player, Items.BREAD.getDefaultInstance());
