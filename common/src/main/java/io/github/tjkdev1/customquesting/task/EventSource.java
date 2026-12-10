@@ -12,7 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 
 // Where a counter task type's events come from, such as a loader's block-break event. Holds the counter tasks started
 // for each player. Runs on the server thread only.
-public final class EventSource<E> {
+public final class EventSource<E> extends CounterSource<E> {
     private final Function<? super E, ResourceLocation> key;
     private final Object2ObjectOpenHashMap<UUID, Started<E>> listeners = new Object2ObjectOpenHashMap<>();
 
@@ -50,10 +50,12 @@ public final class EventSource<E> {
         }
     }
 
+    @Override
     ResourceLocation key(E event) {
         return key.apply(event);
     }
 
+    @Override
     void start(UUID player, CounterListener<?, E> listener) {
         Started<E> started = listeners.get(player);
         if (started == null) {
@@ -63,6 +65,7 @@ public final class EventSource<E> {
         started.add(listener);
     }
 
+    @Override
     void stop(UUID player, QuestStates.Frontier frontier, int quest) {
         Started<E> started = listeners.get(player);
         if (started == null) {
