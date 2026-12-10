@@ -32,7 +32,7 @@ The users are pack authors, so the version is the one content packs use. Modrint
 1.20.1 lists 7,429 packs but runs on legacy Forge and pre-component item NBT. Supporting it would mean a third loader and a second item format.
 
 ```
-common/        game logic and API; vanilla, DFU, JSpecify, JetBrains annotations, fastutil and SLF4J only
+common/        game logic, API and shared vanilla mixins; vanilla, DFU, JSpecify, JetBrains annotations, fastutil and SLF4J only, plus Mixin and MixinExtras in ..mixin..
 common-exp/    experimental features; see RELEASES.md
 neoforge/      ModDevGradle; event wiring
 fabric/        Fabric Loom; event wiring
@@ -53,7 +53,7 @@ We build on 1.21.1 first and move to 26.x later. Once the 26.x version ships, 1.
 
 Quest files carry over. A pack that moves to the 26.x version keeps its book without converting it, apart from ids of items Mojang or a mod renamed, and values whose Mojang codec changed. Those values sit in item filter `components` and `predicate`, and `criterion` task `conditions`. The [format migrations](FORMAT.md#versions) handle both. Our own [item filter](FORMAT.md#item-filters) keeps vanilla codec changes out of most files.
 
-The table compares the 1.21.1 jar we build against (NeoForm `1.21.1-20240808.144430`) with the 26.1.2 jar. We compiled `common`'s main, test, GameTest and benchmark sources against 26.1.2 after the renames below, and every vanilla API in the compile errors has a row. The Fabric and NeoForge modules weren't compiled. Instead, `javap` checked every class and member their mixins target, and every vanilla method they override. Loader APIs aren't in the table.
+The table compares the 1.21.1 jar we build against (NeoForm `1.21.1-20240808.144430`) with the 26.1.2 jar. We compiled `common`'s main, test, GameTest and benchmark sources against 26.1.2 after the renames below, and every vanilla API in the compile errors has a row. The Fabric and NeoForge modules weren't compiled. Instead, `javap` checked every class and member their mixins target, including the ones now shared from `common`, and every vanilla method they override. Loader APIs aren't in the table.
 
 | Area | Change in 26.1.2 | Port cost |
 |---|---|---|
