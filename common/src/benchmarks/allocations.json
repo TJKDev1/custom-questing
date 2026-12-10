@@ -10,6 +10,7 @@
   "io.github.tjkdev1.customquesting.quest.ItemFilterBenchmark.components": 0,
   "io.github.tjkdev1.customquesting.quest.ItemFilterBenchmark.id": 0,
   "io.github.tjkdev1.customquesting.quest.ItemFilterBenchmark.predicate": 0,
+  "io.github.tjkdev1.customquesting.resource.InventoryStoreBenchmark.fullInventory": 0,
   "io.github.tjkdev1.customquesting.task.CounterTaskBenchmark.count tasks=10": 0,
   "io.github.tjkdev1.customquesting.task.CounterTaskBenchmark.count tasks=100": 0,
   "io.github.tjkdev1.customquesting.task.CounterTaskBenchmark.countDistinct tasks=10": 0,
@@ -22,5 +23,10 @@
   "io.github.tjkdev1.customquesting.task.CriterionTaskBenchmark.awardTask listeners=1000": 0,
   "io.github.tjkdev1.customquesting.task.CriterionTaskBenchmark.awardVanillaAdvancement listeners=10": 0,
   "io.github.tjkdev1.customquesting.task.CriterionTaskBenchmark.awardVanillaAdvancement listeners=100": 0,
-  "io.github.tjkdev1.customquesting.task.CriterionTaskBenchmark.awardVanillaAdvancement listeners=1000": 0
+  "io.github.tjkdev1.customquesting.task.CriterionTaskBenchmark.awardVanillaAdvancement listeners=1000": 0,
+  "io.github.tjkdev1.customquesting.task.SubmissionBenchmark.changedThenDrained": 0,
+  "io.github.tjkdev1.customquesting.task.SubmissionBenchmark.changedWithATask": 0,
+  "io.github.tjkdev1.customquesting.task.SubmissionBenchmark.changedWithoutATask": 0,
+  "io.github.tjkdev1.customquesting.task.SubmissionBenchmark.idleDrain": 0,
+  "io.github.tjkdev1.customquesting.task.SubmissionBenchmark.tickWithThreeTasks": 0
 }

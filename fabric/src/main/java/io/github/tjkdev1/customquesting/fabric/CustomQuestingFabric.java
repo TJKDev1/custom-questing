@@ -12,6 +12,7 @@ import io.github.tjkdev1.customquesting.progress.CompletionNotices;
 import io.github.tjkdev1.customquesting.progress.ProgressSync;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.progress.RewardClaims;
+import io.github.tjkdev1.customquesting.task.Submissions;
 import io.github.tjkdev1.customquesting.team.TeamChanges;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -103,5 +104,6 @@ public final class CustomQuestingFabric implements ModInitializer {
         ServerLifecycleEvents.SERVER_STARTED.register(
                 server -> CompletionNotices.serverStarted(server, QUEST_LOADER::index));
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> CompletionNotices.serverStopped());
+        ServerTickEvents.END_SERVER_TICK.register(Submissions::tick);
     }
 }

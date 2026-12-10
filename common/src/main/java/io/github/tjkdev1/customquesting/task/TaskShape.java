@@ -1,5 +1,6 @@
 package io.github.tjkdev1.customquesting.task;
 
+import io.github.tjkdev1.customquesting.HotPath;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.quest.CounterTask;
 import io.github.tjkdev1.customquesting.quest.Entry;
@@ -67,12 +68,25 @@ public sealed interface TaskShape<T> {
         }
     }
 
-    // With consume, the player hands in the amount.
-    // TODO(#107): complete a task without consume once the stores listed in from hold the amount.
+    // Without consume, the task completes once the stores listed in from hold the amount. Submissions checks it at the
+    // end of the tick in which it starts, and of each tick in which the player's inventory or levels change. With
+    // consume, the player hands the amount in.
     record Submission<F>(ResourceType<F> resource) implements TaskShape<SubmissionTask<F>> {
         @Override
         public long target(SubmissionTask<F> task) {
             return task.amount();
+        }
+
+        @Override
+        public void start(QuestStates.Frontier frontier, int quest, Entry<SubmissionTask<F>> task, UUID player) {
+            if (!task.value().consume()) {
+                Submissions.start(player, new HeldListener<>(this, frontier, quest, task));
+            }
+        }
+
+        @Override
+        public void stop(QuestStates.Frontier frontier, int quest, UUID player) {
+            Submissions.stop(player, frontier, quest);
         }
 
         // Takes what the task still needs if the stores hold all of it. A task that needs nothing, as after a book
@@ -95,8 +109,22 @@ public sealed interface TaskShape<T> {
             submit(states, team, quest, task, remaining > 0 ? HandIn.take(sources, remaining) : 0);
         }
 
+        @HotPath
+        long count(ServerPlayer player, SubmissionTask<F> task) {
+            long held = 0;
+            List<ResourceLocation> from = task.from();
+            for (int i = 0; i < from.size(); i++) {
+                Store<F> store = resource.store(from.get(i));
+                if (store != null) {
+                    held += store.count(player, task.filter());
+                }
+            }
+            return held;
+        }
+
         // Returns how much of offered the task took, which is no more than it still needs. A task that needs nothing
         // takes nothing and add completes the quest.
+        @HotPath
         public long submit(QuestStates states, UUID team, int quest, Entry<?> task, long offered) {
             long remaining = states.remaining(team, quest, task);
             long taken = Math.max(0, Math.min(offered, remaining));
