@@ -14,6 +14,7 @@ import io.github.tjkdev1.customquesting.quest.QuestIndex;
 import io.github.tjkdev1.customquesting.quest.RewardType;
 import io.github.tjkdev1.customquesting.quest.TaskType;
 import io.github.tjkdev1.customquesting.quest.TypeRegistry;
+import io.github.tjkdev1.customquesting.task.TaskShape;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -67,6 +68,7 @@ class QuestLoaderTest {
         TASK_TYPES.register(new TaskType<>(
                 ResourceLocation.fromNamespaceAndPath("customquesting", "experimental"),
                 MapCodec.unit(Unit.INSTANCE),
+                new TaskShape.Manual<>(),
                 true,
                 List.of()));
     }

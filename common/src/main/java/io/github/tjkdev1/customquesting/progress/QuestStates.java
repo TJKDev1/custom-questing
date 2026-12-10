@@ -1,18 +1,22 @@
 package io.github.tjkdev1.customquesting.progress;
 
+import io.github.tjkdev1.customquesting.HotPath;
 import io.github.tjkdev1.customquesting.quest.Entry;
 import io.github.tjkdev1.customquesting.quest.Quest;
 import io.github.tjkdev1.customquesting.quest.QuestIndex;
+import io.github.tjkdev1.customquesting.quest.RewardType;
+import io.github.tjkdev1.customquesting.quest.TaskType;
+import io.github.tjkdev1.customquesting.task.TaskShape;
+import it.unimi.dsi.fastutil.ints.IntIterator;
 import it.unimi.dsi.fastutil.ints.IntList;
 import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 import it.unimi.dsi.fastutil.ints.IntSets;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import java.util.function.ToLongFunction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerPlayer;
 import org.jspecify.annotations.Nullable;
 
 // Each team's quest states, computed from the index and the team's progress when asked for. The only state kept is
@@ -31,9 +35,19 @@ public final class QuestStates {
     }
 
     public static QuestStates of(MinecraftServer server, QuestIndex index) {
-        ProgressStore store = ProgressStore.get(server);
-        store.migrate(index);
-        return new QuestStates(index, store, QuestEvents.INSTANCE);
+        return of(ProgressStore.get(server), index);
+    }
+
+    // The first call with a new index, as after a reload, migrates the progress to it and restarts the online players'
+    // tasks from it.
+    public static QuestStates of(ProgressStore store, QuestIndex index) {
+        QuestStates states = new QuestStates(index, store, QuestEvents.INSTANCE);
+        if (store.migrate(index)) {
+            for (UUID player : new ArrayList<>(store.started.keySet())) {
+                states.loggedIn(teamOf(store, player), player);
+            }
+        }
+        return states;
     }
 
     public UUID team(UUID player) {
@@ -67,51 +81,74 @@ public final class QuestStates {
 
     // Builds the frontier if the team has none, or has one from an index that a reload has since replaced.
     public IntSet frontier(UUID team) {
-        return IntSets.unmodifiable(frontierOf(store.team(team)).quests());
+        return IntSets.unmodifiable(frontierOf(team, store.team(team)).quests);
     }
 
-    public void loggedIn(UUID team) {
-        frontierOf(store.team(team));
-    }
-
-    // Drops the frontier of the player's team unless another member is still online.
-    public static void loggedOut(MinecraftServer server, UUID player) {
-        loggedOut(
-                ProgressStore.get(server),
-                player,
-                server.getPlayerList().getPlayers().stream()
-                        .map(ServerPlayer::getUUID)
-                        .toList());
-    }
-
-    // online may include the player.
-    static void loggedOut(ProgressStore store, UUID player, List<UUID> online) {
-        UUID team = teamOf(store, player);
-        for (UUID other : online) {
-            if (!other.equals(player) && teamOf(store, other).equals(team)) {
-                return;
-            }
+    // Starts the tasks of the team's frontier for the player, and stops any started for them from another frontier.
+    public void loggedIn(UUID team, UUID player) {
+        Frontier frontier = frontierOf(team, store.team(team));
+        Frontier old = store.started.get(player);
+        if (old == frontier) {
+            return;
         }
-        store.team(team).frontier = null;
+        if (old != null) {
+            detach(old, player);
+        }
+        frontier.online.add(player);
+        store.started.put(player, frontier);
+        startAll(frontier, player);
     }
 
-    // Adds to a task's count, and completes the quest once its tasks are done. target gives the count at which a task
-    // is done; each task shape supplies its own.
-    public void add(UUID team, int quest, String task, long amount, ToLongFunction<Entry<?>> target) {
-        TeamProgress progress = store.team(team);
+    public static void loggedOut(MinecraftServer server, UUID player) {
+        loggedOut(ProgressStore.get(server), player);
+    }
+
+    public static void loggedOut(ProgressStore store, UUID player) {
+        Frontier frontier = store.started.remove(player);
+        if (frontier != null) {
+            detach(frontier, player);
+        }
+    }
+
+    // Moves an online player's tasks to the team the store now records for them. Call after a team change or merge.
+    public static void teamChanged(ProgressStore store, UUID player) {
+        Frontier frontier = store.started.get(player);
+        if (frontier != null) {
+            frontier.states.loggedIn(teamOf(store, player), player);
+        }
+    }
+
+    public long count(UUID team, int quest, Entry<?> task) {
+        return store.team(team).count(index.id(quest), task.id());
+    }
+
+    // Adds to a task's count, up to the count at which the task is done, and completes the quest once its tasks are
+    // done.
+    @HotPath
+    public void add(UUID team, int quest, Entry<?> task, long amount) {
+        TeamProgress progress = incomplete(team, quest, task);
         ResourceLocation id = index.id(quest);
-        if (progress.isComplete(id)) {
-            throw new IllegalStateException("Task " + task + " of " + id + " progressed for team " + team
-                    + ", which has completed the quest; only tasks on the frontier listen for events");
+        long remaining = target(task) - progress.count(id, task.id());
+        if (remaining <= 0) {
+            completeIfDone(team, quest, progress);
+            return;
         }
         boolean started = !progress.hasProgress(id);
-        long count = progress.add(id, task, amount);
-        if (started) {
-            events.started(team, id);
+        progressed(team, quest, task, progress, started, progress.add(id, task.id(), Math.min(amount, remaining)));
+    }
+
+    // Counts the key if the task hasn't seen it before.
+    @HotPath
+    public void addDistinct(UUID team, int quest, Entry<?> task, ResourceLocation key) {
+        TeamProgress progress = incomplete(team, quest, task);
+        ResourceLocation id = index.id(quest);
+        if (progress.count(id, task.id()) >= target(task)) {
+            completeIfDone(team, quest, progress);
+            return;
         }
-        events.taskProgressed(team, id, task, count);
-        if (tasksDone(progress, quest, target)) {
-            complete(team, quest);
+        boolean started = !progress.hasProgress(id);
+        if (progress.addDistinct(id, task.id(), key)) {
+            progressed(team, quest, task, progress, started, progress.count(id, task.id()));
         }
     }
 
@@ -123,15 +160,17 @@ public final class QuestStates {
             return;
         }
         progress.complete(id);
-        Frontier frontier = currentFrontier(progress);
+        Frontier frontier = onlineFrontier(team, progress);
         if (frontier != null) {
-            frontier.quests().remove(quest);
+            if (frontier.quests.remove(quest)) {
+                stopEverywhere(frontier, quest);
+            }
             IntList dependents = index.dependents(quest);
             for (int i = 0; i < dependents.size(); i++) {
                 int dependent = dependents.getInt(i);
                 visits++;
-                if (isAvailable(progress, dependent)) {
-                    frontier.quests().add(dependent);
+                if (isAvailable(progress, dependent) && frontier.quests.add(dependent)) {
+                    startEverywhere(frontier, dependent);
                 }
             }
         }
@@ -146,17 +185,17 @@ public final class QuestStates {
         if (!progress.reset(id)) {
             return;
         }
-        Frontier frontier = currentFrontier(progress);
+        Frontier frontier = onlineFrontier(team, progress);
         if (frontier != null) {
-            if (isAvailable(progress, quest)) {
-                frontier.quests().add(quest);
+            if (isAvailable(progress, quest) && frontier.quests.add(quest)) {
+                startEverywhere(frontier, quest);
             }
             IntList dependents = index.dependents(quest);
             for (int i = 0; i < dependents.size(); i++) {
                 int dependent = dependents.getInt(i);
                 visits++;
-                if (!isAvailable(progress, dependent)) {
-                    frontier.quests().remove(dependent);
+                if (!isAvailable(progress, dependent) && frontier.quests.remove(dependent)) {
+                    stopEverywhere(frontier, dependent);
                 }
             }
         }
@@ -169,8 +208,32 @@ public final class QuestStates {
         return visits;
     }
 
-    static UUID teamOf(ProgressStore store, UUID player) {
-        return store.lastTeam(player).orElse(player);
+    @HotPath
+    private TeamProgress incomplete(UUID team, int quest, Entry<?> task) {
+        TeamProgress progress = store.team(team);
+        if (progress.isComplete(index.id(quest))) {
+            throw new IllegalStateException("Task " + task.id() + " of " + index.id(quest) + " progressed for team "
+                    + team + ", which has completed the quest; only tasks on the frontier listen for events");
+        }
+        return progress;
+    }
+
+    @HotPath
+    private void progressed(UUID team, int quest, Entry<?> task, TeamProgress progress, boolean started, long count) {
+        ResourceLocation id = index.id(quest);
+        if (started) {
+            events.started(team, id);
+        }
+        events.taskProgressed(team, id, task.id(), count);
+        completeIfDone(team, quest, progress);
+    }
+
+    // A count kept across a book update can already be done before the task progresses.
+    @HotPath
+    private void completeIfDone(UUID team, int quest, TeamProgress progress) {
+        if (tasksDone(progress, quest)) {
+            complete(team, quest);
+        }
     }
 
     // A dependency that isn't in the index never counts as complete, even if the team completed it before it was
@@ -184,12 +247,15 @@ public final class QuestStates {
                 });
     }
 
-    private boolean tasksDone(TeamProgress progress, int quest, ToLongFunction<Entry<?>> target) {
+    @HotPath
+    private boolean tasksDone(TeamProgress progress, int quest) {
         Quest definition = index.quest(quest);
         boolean any = definition.tasksRequired() == Quest.TasksRequired.ANY;
         ResourceLocation id = index.id(quest);
-        for (Entry<?> task : definition.tasks()) {
-            boolean done = progress.count(id, task.id()) >= target.applyAsLong(task);
+        List<Entry<?>> tasks = definition.tasks();
+        for (int i = 0; i < tasks.size(); i++) {
+            Entry<?> task = tasks.get(i);
+            boolean done = progress.count(id, task.id()) >= target(task);
             if (done == any) {
                 return any;
             }
@@ -197,27 +263,139 @@ public final class QuestStates {
         return !any;
     }
 
-    private Frontier frontierOf(TeamProgress progress) {
-        Frontier frontier = currentFrontier(progress);
-        if (frontier == null) {
-            IntOpenHashSet quests = new IntOpenHashSet();
-            for (int quest = 0; quest < index.size(); quest++) {
-                if (isAvailable(progress, quest)) {
-                    quests.add(quest);
-                }
+    // The team's frontier if a member is online, rebuilt if a reload has replaced the index since.
+    private @Nullable Frontier onlineFrontier(UUID team, TeamProgress progress) {
+        return progress.frontier == null ? null : frontierOf(team, progress);
+    }
+
+    // A rebuilt frontier restarts its online members' tasks from the new index.
+    private Frontier frontierOf(UUID team, TeamProgress progress) {
+        Frontier old = progress.frontier;
+        if (old != null && old.index == index) {
+            return old;
+        }
+        Frontier frontier = new Frontier(this, team, progress);
+        for (int quest = 0; quest < index.size(); quest++) {
+            if (isAvailable(progress, quest)) {
+                frontier.quests.add(quest);
             }
-            frontier = new Frontier(index, quests);
-            progress.frontier = frontier;
+        }
+        progress.frontier = frontier;
+        if (old != null) {
+            for (UUID player : old.online) {
+                stopAll(old, player);
+                frontier.online.add(player);
+                store.started.put(player, frontier);
+                startAll(frontier, player);
+            }
+            old.online.clear();
         }
         return frontier;
     }
 
-    // Null if the team has no frontier, or has one built from an older index.
-    private @Nullable Frontier currentFrontier(TeamProgress progress) {
-        Frontier frontier = progress.frontier;
-        return frontier != null && frontier.index() == index ? frontier : null;
+    static UUID teamOf(ProgressStore store, UUID player) {
+        return store.lastTeam(player).orElse(player);
     }
 
-    // quests holds indexes into index.
-    record Frontier(QuestIndex index, IntOpenHashSet quests) {}
+    // Stops the player's tasks, and drops the frontier once no member is online.
+    private static void detach(Frontier frontier, UUID player) {
+        stopAll(frontier, player);
+        frontier.online.remove(player);
+        if (frontier.online.isEmpty() && frontier.progress.frontier == frontier) {
+            frontier.progress.frontier = null;
+        }
+    }
+
+    private static void startAll(Frontier frontier, UUID player) {
+        IntIterator quests = frontier.quests.iterator();
+        while (quests.hasNext()) {
+            startTasks(frontier, quests.nextInt(), player);
+        }
+    }
+
+    private static void stopAll(Frontier frontier, UUID player) {
+        IntIterator quests = frontier.quests.iterator();
+        while (quests.hasNext()) {
+            stopTasks(frontier, quests.nextInt(), player);
+        }
+    }
+
+    private static void startEverywhere(Frontier frontier, int quest) {
+        for (UUID player : frontier.online) {
+            startTasks(frontier, quest, player);
+        }
+    }
+
+    private static void stopEverywhere(Frontier frontier, int quest) {
+        for (UUID player : frontier.online) {
+            stopTasks(frontier, quest, player);
+        }
+    }
+
+    private static void startTasks(Frontier frontier, int quest, UUID player) {
+        List<Entry<?>> tasks = frontier.index.quest(quest).tasks();
+        for (int i = 0; i < tasks.size(); i++) {
+            start(frontier, quest, tasks.get(i), player);
+        }
+    }
+
+    private static void stopTasks(Frontier frontier, int quest, UUID player) {
+        List<Entry<?>> tasks = frontier.index.quest(quest).tasks();
+        for (int i = 0; i < tasks.size(); i++) {
+            shape(tasks.get(i)).stop(frontier, quest, player);
+        }
+    }
+
+    private static <T> void start(Frontier frontier, int quest, Entry<T> task, UUID player) {
+        shape(task).start(frontier, quest, task, player);
+    }
+
+    @HotPath
+    private static <T> long target(Entry<T> task) {
+        return shape(task).target(task.value());
+    }
+
+    @HotPath
+    private static <T> TaskShape<T> shape(Entry<T> task) {
+        return switch (task.type()) {
+            case TaskType<T> type -> type.shape();
+            case RewardType<T> type ->
+                throw new IllegalStateException("Reward type " + type.id() + " in the tasks of a quest; Quest.codec"
+                        + " decodes tasks with the task types only");
+        };
+    }
+
+    // The quests that are available and incomplete for one team, built from one index, and the team's members whose
+    // tasks are started.
+    public static final class Frontier {
+        private final QuestStates states;
+        private final UUID team;
+        private final TeamProgress progress;
+        final QuestIndex index;
+        // Indexes into index.
+        final IntOpenHashSet quests = new IntOpenHashSet();
+        final List<UUID> online = new ArrayList<>();
+
+        Frontier(QuestStates states, UUID team, TeamProgress progress) {
+            this.states = states;
+            this.team = team;
+            this.progress = progress;
+            this.index = states.index;
+        }
+
+        public QuestStates states() {
+            return states;
+        }
+
+        public UUID team() {
+            return team;
+        }
+
+        // False once the quest has left it, once a reload or team merge has replaced it, and once the progress has
+        // migrated to a newer book, whose task definitions the counts now follow.
+        @HotPath
+        public boolean isListening(int quest) {
+            return progress.frontier == this && states.store.isMigratedTo(index) && quests.contains(quest);
+        }
+    }
 }

@@ -8,6 +8,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import io.github.tjkdev1.customquesting.task.TaskShape;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
@@ -38,11 +39,11 @@ public final class ScaleFixture {
     public static final TypeRegistry<TaskType<?>> TASK_TYPES = new TypeRegistry<>();
     public static final TypeRegistry<RewardType<?>> REWARD_TYPES = new TypeRegistry<>();
     private static final TaskType<Counted> ITEM_TASK =
-            new TaskType<>(type("item"), Counted.codec("item"), false, List.of());
+            new TaskType<>(type("item"), Counted.codec("item"), new TaskShape.Manual<>(), false, List.of());
     private static final TaskType<Counted> KILL_TASK =
-            new TaskType<>(type("kill"), Counted.codec("entity"), false, List.of());
+            new TaskType<>(type("kill"), Counted.codec("entity"), new TaskShape.Manual<>(), false, List.of());
     private static final TaskType<Unit> CHECKMARK_TASK =
-            new TaskType<>(type("checkmark"), MapCodec.unit(Unit.INSTANCE), false, List.of());
+            new TaskType<>(type("checkmark"), MapCodec.unit(Unit.INSTANCE), new TaskShape.Manual<>(), false, List.of());
     private static final RewardType<Counted> ITEM_REWARD =
             new RewardType<>(type("item"), Counted.codec("item"), false, List.of());
     private static final RewardType<Integer> XP_REWARD =

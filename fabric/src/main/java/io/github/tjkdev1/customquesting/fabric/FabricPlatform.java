@@ -8,6 +8,7 @@ import io.github.tjkdev1.customquesting.platform.QuestPermission;
 import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
+import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerConfigurationConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerConfigurationNetworking;
@@ -62,6 +63,12 @@ public final class FabricPlatform implements Platform {
                 .getMetadata()
                 .getVersion()
                 .getFriendlyString();
+    }
+
+    // Fabric API's FakePlayer documents an instanceof check as the way to tell.
+    @Override
+    public boolean isFakePlayer(ServerPlayer player) {
+        return player instanceof FakePlayer;
     }
 
     // Fabric API calls play handlers on the server thread.

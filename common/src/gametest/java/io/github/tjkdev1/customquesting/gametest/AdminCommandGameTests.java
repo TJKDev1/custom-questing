@@ -14,6 +14,7 @@ import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.progress.RewardClaims;
 import io.github.tjkdev1.customquesting.progress.RewardKey;
 import io.github.tjkdev1.customquesting.quest.Chapter;
+import io.github.tjkdev1.customquesting.quest.Entry;
 import io.github.tjkdev1.customquesting.quest.Quest;
 import io.github.tjkdev1.customquesting.quest.QuestIndex;
 import java.util.ArrayList;
@@ -113,7 +114,7 @@ public final class AdminCommandGameTests {
             CommandSourceStack source = admin(player, new ArrayList<>());
             QuestStates states = QuestStates.of(server, index);
             states.complete(player.getUUID(), index.indexOf(AUTO));
-            states.add(player.getUUID(), index.indexOf(TASKS), "a", 1, task -> 2);
+            states.add(player.getUUID(), index.indexOf(TASKS), taskA(index), 1);
 
             run(helper, dispatcher, source, "reset team " + player.getUUID() + " " + AUTO);
             run(helper, dispatcher, source, "reset team " + player.getUUID() + " " + TASKS);
@@ -136,6 +137,10 @@ public final class AdminCommandGameTests {
         helper.succeed();
     }
 
+    private static Entry<?> taskA(QuestIndex index) {
+        return index.quest(index.indexOf(TASKS)).tasks().getFirst();
+    }
+
     // The fresh team's frontier holds AUTO and TASKS; LOCKED waits for AUTO.
     private static void inspectPrintsTeamQuestAndFrontier(GameTestHelper helper) {
         MinecraftServer server = helper.getLevel().getServer();
@@ -144,7 +149,7 @@ public final class AdminCommandGameTests {
         String team = player.getUUID().toString();
         try {
             CommandDispatcher<CommandSourceStack> dispatcher = dispatcher(index);
-            QuestStates.of(server, index).add(player.getUUID(), index.indexOf(TASKS), "a", 1, task -> 2);
+            QuestStates.of(server, index).add(player.getUUID(), index.indexOf(TASKS), taskA(index), 1);
             List<Component> output = new ArrayList<>();
             CommandSourceStack source = admin(player, output);
 

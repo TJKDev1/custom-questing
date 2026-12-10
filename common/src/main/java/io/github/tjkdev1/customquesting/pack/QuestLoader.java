@@ -7,7 +7,7 @@ import com.mojang.serialization.JavaOps;
 import com.mojang.serialization.JsonOps;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.network.BookSync;
-import io.github.tjkdev1.customquesting.progress.ProgressStore;
+import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.quest.Book;
 import io.github.tjkdev1.customquesting.quest.CanonicalWriter;
 import io.github.tjkdev1.customquesting.quest.Chapter;
@@ -259,11 +259,12 @@ public final class QuestLoader {
                         CanonicalWriter.format(kind.schema(), codec, value, editOps.withParent(JavaOps.INSTANCE)));
     }
 
-    // The quest-only reload on a running server. It migrates progress to the new book before anything writes to it,
-    // then sends every player a manifest, because the new BookSync answers only players it sent one.
+    // The quest-only reload on a running server. It migrates progress to the new book before anything writes to it
+    // and restarts the online players' tasks from it, then sends every player a manifest, because the new BookSync
+    // answers only players it sent one.
     public Set<ResourceLocation> reloadChanged(MinecraftServer server) {
         Set<ResourceLocation> chapters = reloadChanged();
-        ProgressStore.get(server).migrate(index);
+        QuestStates.of(server, index);
         sync.sendManifests(server);
         return chapters;
     }

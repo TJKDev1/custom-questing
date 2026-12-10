@@ -99,6 +99,9 @@ public final class ProgressStore extends SavedData {
             new Object2ObjectOpenHashMap<>();
     // Not saved.
     private @Nullable QuestIndex migrated;
+    // Not saved. The frontier each online player's tasks were started from, which a team change, merge or book update
+    // can leave behind the team's current one.
+    final Object2ObjectOpenHashMap<UUID, QuestStates.Frontier> started = new Object2ObjectOpenHashMap<>();
 
     public ProgressStore() {}
 
@@ -211,10 +214,10 @@ public final class ProgressStore extends SavedData {
     // Moves progress and claims under each quest's previous_ids to its id, and drops the counts of each task whose
     // fingerprint changed. Progress under ids that left the book stays, unused, in case they come back. It runs when
     // progress is first used with a new index, not on load: the store lives with the overworld, which doesn't exist
-    // yet at the first data pack load.
-    public void migrate(QuestIndex index) {
+    // yet at the first data pack load. Returns false if the progress was already migrated to the index.
+    public boolean migrate(QuestIndex index) {
         if (index == migrated) {
-            return;
+            return false;
         }
         migrated = index;
         for (int quest = 0; quest < index.size(); quest++) {
@@ -242,6 +245,11 @@ public final class ProgressStore extends SavedData {
                 setDirty();
             }
         }
+        return true;
+    }
+
+    boolean isMigratedTo(QuestIndex index) {
+        return index == migrated;
     }
 
     private void move(ResourceLocation from, ResourceLocation to, Quest definition) {

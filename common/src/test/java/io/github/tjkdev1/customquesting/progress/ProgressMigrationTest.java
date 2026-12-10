@@ -16,6 +16,7 @@ import io.github.tjkdev1.customquesting.quest.RewardType;
 import io.github.tjkdev1.customquesting.quest.TaskType;
 import io.github.tjkdev1.customquesting.quest.TestBook;
 import io.github.tjkdev1.customquesting.quest.TypeRegistry;
+import io.github.tjkdev1.customquesting.task.TaskShape;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.core.RegistryAccess;
@@ -40,8 +41,10 @@ class ProgressMigrationTest {
 
     static {
         TypeRegistry<TaskType<?>> tasks = new TypeRegistry<>();
-        tasks.register(new TaskType<>(id("item"), ITEM_TASK, false, List.of()));
-        tasks.register(new TaskType<>(id("use"), ITEM_TASK, false, List.of()));
+        tasks.register(
+                new TaskType<>(id("item"), ITEM_TASK, new TaskShape.Submission<>(ItemTask::count), false, List.of()));
+        tasks.register(
+                new TaskType<>(id("use"), ITEM_TASK, new TaskShape.Submission<>(ItemTask::count), false, List.of()));
         TypeRegistry<RewardType<?>> rewards = new TypeRegistry<>();
         rewards.register(new RewardType<>(id("reward"), MapCodec.unit(Unit.INSTANCE), false, List.of()));
         QUEST = Quest.codec(tasks, rewards, false);
@@ -220,7 +223,11 @@ class ProgressMigrationTest {
         QuestIndex index = migrate();
         assertEquals(3, store.team(TEAM).count(A, "t"));
         new QuestStates(index, store, new QuestEvents())
-                .add(TEAM, index.indexOf(A), "t", 1, task -> ((ItemTask) task.value()).count());
+                .add(
+                        TEAM,
+                        index.indexOf(A),
+                        index.quest(index.indexOf(A)).tasks().get(0),
+                        1);
 
         assertTrue(store.team(TEAM).isComplete(A));
     }

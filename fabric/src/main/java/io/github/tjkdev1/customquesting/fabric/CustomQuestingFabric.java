@@ -9,7 +9,6 @@ import io.github.tjkdev1.customquesting.pack.PackWatcher;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
 import io.github.tjkdev1.customquesting.pack.QuestReloadCommand;
 import io.github.tjkdev1.customquesting.progress.CompletionNotices;
-import io.github.tjkdev1.customquesting.progress.ProgressStore;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.progress.RewardClaims;
 import io.github.tjkdev1.customquesting.team.TeamChanges;
@@ -70,16 +69,17 @@ public final class CustomQuestingFabric implements ModInitializer {
         });
         ServerLifecycleEvents.SERVER_STARTED.register(server -> PackWatcher.serverStarted(server, QUEST_LOADER));
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> PackWatcher.serverStopping());
-        ServerLifecycleEvents.SERVER_STARTED.register(
-                server -> ProgressStore.get(server).migrate(QUEST_LOADER.index()));
+        ServerLifecycleEvents.SERVER_STARTED.register(server -> QuestStates.of(server, QUEST_LOADER.index()));
+        // QuestStates.of migrates progress to the reloaded book and restarts the online players' tasks from it.
         ServerLifecycleEvents.END_DATA_PACK_RELOAD.register(
-                (server, resources, success) -> ProgressStore.get(server).migrate(QUEST_LOADER.index()));
+                (server, resources, success) -> QuestStates.of(server, QUEST_LOADER.index()));
         BookSync.register(QUEST_LOADER::sync);
         ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register(
                 (player, joined) -> QUEST_LOADER.sync().sendManifest(player));
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
-            UUID team = TeamChanges.of(server).loggedIn(handler.getPlayer().getUUID());
-            QuestStates.of(server, QUEST_LOADER.index()).loggedIn(team);
+            UUID player = handler.getPlayer().getUUID();
+            UUID team = TeamChanges.of(server).loggedIn(player);
+            QuestStates.of(server, QUEST_LOADER.index()).loggedIn(team, player);
             new RewardClaims(server, QUEST_LOADER::index).claimAuto(handler.getPlayer());
         });
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {

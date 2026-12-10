@@ -8,20 +8,21 @@ import com.mojang.datafixers.util.Unit;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
 import com.mojang.serialization.MapCodec;
+import io.github.tjkdev1.customquesting.task.TaskShape;
 import java.util.List;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.ExtraCodecs;
 import org.junit.jupiter.api.Test;
 
 class TypeRegistryTest {
-    private static final TaskType<Integer> XP =
-            new TaskType<>(id("xp"), Fields.required("levels", ExtraCodecs.POSITIVE_INT), false, List.of());
+    private static final TaskType<Integer> XP = new TaskType<>(
+            id("xp"), Fields.required("levels", ExtraCodecs.POSITIVE_INT), new TaskShape.Manual<>(), false, List.of());
     private static final TaskType<Unit> CHECKMARK =
-            new TaskType<>(id("checkmark"), MapCodec.unit(Unit.INSTANCE), false, List.of());
+            new TaskType<>(id("checkmark"), MapCodec.unit(Unit.INSTANCE), new TaskShape.Manual<>(), false, List.of());
     private static final TaskType<Unit> SURVIVE =
-            new TaskType<>(id("survive"), MapCodec.unit(Unit.INSTANCE), true, List.of());
-    private static final TaskType<Unit> TIMED =
-            new TaskType<>(id("timed"), MapCodec.unit(Unit.INSTANCE), false, List.of("time_limit"));
+            new TaskType<>(id("survive"), MapCodec.unit(Unit.INSTANCE), new TaskShape.Manual<>(), true, List.of());
+    private static final TaskType<Unit> TIMED = new TaskType<>(
+            id("timed"), MapCodec.unit(Unit.INSTANCE), new TaskShape.Manual<>(), false, List.of("time_limit"));
     private static final RewardType<Integer> POINTS =
             new RewardType<>(id("points"), Fields.required("points", ExtraCodecs.POSITIVE_INT), false, List.of());
 
@@ -214,6 +215,7 @@ class TypeRegistryTest {
 
         assertThrows(
                 IllegalArgumentException.class,
-                () -> tasks.register(new TaskType<>(id("checkmark"), MapCodec.unit(Unit.INSTANCE), false, List.of())));
+                () -> tasks.register(new TaskType<>(
+                        id("checkmark"), MapCodec.unit(Unit.INSTANCE), new TaskShape.Manual<>(), false, List.of())));
     }
 }

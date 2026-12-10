@@ -15,9 +15,11 @@ import net.minecraft.server.level.ServerPlayer;
 
 // A manual task: done when a member of the team clicks it.
 public final class CheckmarkTask {
+    private static final TaskShape.Manual<Unit> SHAPE = new TaskShape.Manual<>();
     public static final TaskType<Unit> TYPE = new TaskType<>(
             ResourceLocation.fromNamespaceAndPath(CustomQuesting.MOD_ID, "checkmark"),
             MapCodec.unit(Unit.INSTANCE),
+            SHAPE,
             false,
             List.of());
 
@@ -39,9 +41,7 @@ public final class CheckmarkTask {
         }
         for (Entry<?> entry : index.quest(quest).tasks()) {
             if (entry.id().equals(task) && entry.type().equals(TYPE)) {
-                // TODO(#102): take each task's target from its shape. Checkmark is the only registered task type,
-                // and it's done at 1.
-                states.add(team, quest, task, 1, done -> 1);
+                SHAPE.check(states, team, quest, entry);
                 return;
             }
         }

@@ -48,6 +48,11 @@ public class PlatformBenchmark {
         }
 
         @Override
+        public boolean isFakePlayer(ServerPlayer player) {
+            return false;
+        }
+
+        @Override
         public <T extends CustomPacketPayload> void registerServerBound(
                 CustomPacketPayload.Type<T> type,
                 StreamCodec<? super RegistryFriendlyByteBuf, T> codec,

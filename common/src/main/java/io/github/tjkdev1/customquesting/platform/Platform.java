@@ -28,6 +28,9 @@ public interface Platform {
 
     String modVersion();
 
+    // A fake player is a ServerPlayer that a block or machine acts through, such as a deployer.
+    boolean isFakePlayer(ServerPlayer player);
+
     default boolean hasPermission(CommandSourceStack source, QuestPermission permission) {
         return permission.isGrantedByDefault(source);
     }
