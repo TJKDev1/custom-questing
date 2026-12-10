@@ -13,6 +13,7 @@ import io.github.tjkdev1.customquesting.team.TeamsOfOne;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.gametest.framework.GameTestAssertException;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -41,6 +42,14 @@ public final class ArgonautsGameTests extends TeamProviderGameTests {
                 0L,
                 true,
                 ArgonautsGameTests::disbandCopiesProgressToMembers));
+        tests.add(new TestFunction(
+                BATCH,
+                BATCH + ".guildmembersleaveoutinvitedplayers",
+                emptyStructure,
+                200,
+                0L,
+                true,
+                ArgonautsGameTests::guildMembersLeaveOutInvitedPlayers));
         tests.add(new TestFunction(
                 INACTIVE_BATCH,
                 INACTIVE_BATCH + ".guildsmovenoprogresswhenanotherteammodisactive",
@@ -106,6 +115,34 @@ public final class ArgonautsGameTests extends TeamProviderGameTests {
         } finally {
             TestPlayers.leave(owner);
             TestPlayers.leave(member);
+            TestPlayers.leave(invited);
+        }
+        helper.succeed();
+    }
+
+    // Only members and the owner are a guild's members. A player outside a guild is a team of one. An id the progress
+    // store doesn't know as a player, such as a disbanded guild's, has no members.
+    private static void guildMembersLeaveOutInvitedPlayers(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        ServerPlayer owner = TestPlayers.join(server, new GameProfile(UUID.randomUUID(), "founder"));
+        ServerPlayer invited = TestPlayers.join(server, new GameProfile(UUID.randomUUID(), "visitor"));
+        UUID ownerId = owner.getUUID();
+        UUID invitedId = invited.getUUID();
+        try {
+            GuildTeams teams = new GuildTeams(server.overworld());
+            helper.assertValueEqual(teams.members(ownerId), Set.of(ownerId), "the members of a player outside a guild");
+            helper.assertValueEqual(teams.members(UUID.randomUUID()), Set.of(), "the members of an unknown id");
+            run(owner, "guild create");
+            UUID guild = guild(owner).id();
+            run(owner, "guild invite visitor");
+            helper.assertValueEqual(teams.members(guild), Set.of(ownerId), "the members of the guild");
+            helper.assertValueEqual(teams.team(invitedId), invitedId, "the invited player's team");
+            helper.assertValueEqual(teams.members(ownerId), Set.of(), "the members of the owner's team of one");
+            run(owner, "guild disband");
+            helper.assertValueEqual(teams.members(guild), Set.of(), "the members of the disbanded guild");
+            helper.assertValueEqual(teams.members(ownerId), Set.of(ownerId), "the owner's team of one after disband");
+        } finally {
+            TestPlayers.leave(owner);
             TestPlayers.leave(invited);
         }
         helper.succeed();
