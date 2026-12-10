@@ -9,6 +9,7 @@ import io.github.tjkdev1.customquesting.gametest.TeamProviderGameTests;
 import io.github.tjkdev1.customquesting.gametest.TestPlayers;
 import io.github.tjkdev1.customquesting.progress.ProgressStore;
 import io.github.tjkdev1.customquesting.team.TeamChanges;
+import io.github.tjkdev1.customquesting.team.TeamsOfOne;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -24,6 +25,9 @@ import net.minecraft.server.level.ServerPlayer;
 // find players by name, so each test player has a name of its own.
 public final class ArgonautsGameTests extends TeamProviderGameTests {
     private static final String BATCH = "customquesting_argonauts";
+    // The test makes another team mod the active one, so it runs in a batch of its own and makes Argonauts active
+    // again.
+    private static final String INACTIVE_BATCH = "customquesting_argonauts_inactive";
     private static final ResourceLocation QUEST =
             ResourceLocation.fromNamespaceAndPath(CustomQuesting.MOD_ID, "gametest/argonauts");
 
@@ -37,6 +41,14 @@ public final class ArgonautsGameTests extends TeamProviderGameTests {
                 0L,
                 true,
                 ArgonautsGameTests::disbandCopiesProgressToMembers));
+        tests.add(new TestFunction(
+                INACTIVE_BATCH,
+                INACTIVE_BATCH + ".guildsmovenoprogresswhenanotherteammodisactive",
+                emptyStructure,
+                200,
+                0L,
+                true,
+                ArgonautsGameTests::guildsMoveNoProgressWhenAnotherTeamModIsActive));
         return tests;
     }
 
@@ -95,6 +107,33 @@ public final class ArgonautsGameTests extends TeamProviderGameTests {
             TestPlayers.leave(owner);
             TestPlayers.leave(member);
             TestPlayers.leave(invited);
+        }
+        helper.succeed();
+    }
+
+    // With FTB Teams installed too, FTB Teams provides the teams, and creating or disbanding a guild leaves progress
+    // where it is.
+    private static void guildsMoveNoProgressWhenAnotherTeamModIsActive(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        ProgressStore store = ProgressStore.get(server);
+        ServerPlayer owner = TestPlayers.join(server, new GameProfile(UUID.randomUUID(), "outsider"));
+        TeamChanges.useModProvider("ftbteams", unused -> new TeamsOfOne());
+        try {
+            store.team(owner.getUUID()).add(QUEST, "count", 2);
+            run(owner, "guild create");
+            UUID guild = guild(owner).id();
+            helper.assertValueEqual(store.team(guild).count(QUEST, "count"), 0L, "the new guild's count");
+            helper.assertValueEqual(
+                    store.lastTeam(owner.getUUID()), Optional.of(owner.getUUID()), "the owner's team after create");
+
+            run(owner, "guild disband");
+            helper.assertValueEqual(store.team(owner.getUUID()).count(QUEST, "count"), 2L, "the owner's count");
+            helper.assertValueEqual(
+                    store.lastTeam(owner.getUUID()), Optional.of(owner.getUUID()), "the owner's team after disband");
+        } finally {
+            TestPlayers.leave(owner);
+            TeamChanges.reset();
+            TeamChanges.useModProvider(ArgonautsIntegration.MOD_ID, ArgonautsIntegration::teams);
         }
         helper.succeed();
     }
