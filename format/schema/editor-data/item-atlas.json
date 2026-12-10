@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Custom Questing editor data: item atlas",
+  "description": "editor-data/item-atlas.json, written by /customquesting-editor export: where each item's icon is in the atlas images next to it. Each icon is a square of icon_size pixels.",
+  "type": "object",
+  "properties": {
+    "icon_size": { "type": "integer", "minimum": 1 },
+    "images": {
+      "description": "File names of the atlas images, PNG files in editor-data/.",
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "items": {
+      "description": "Each item's icon, keyed by item id. An item that threw while rendering has a magenta and black placeholder.",
+      "type": "object",
+      "propertyNames": { "$ref": "../defs.json#/$defs/resource_location" },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "image": { "type": "integer", "minimum": 0, "description": "Index into images." },
+          "x": { "type": "integer", "minimum": 0 },
+          "y": { "type": "integer", "minimum": 0 }
+        },
+        "required": ["image", "x", "y"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["icon_size", "images", "items"],
+  "additionalProperties": false
+}

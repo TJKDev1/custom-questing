@@ -15,6 +15,7 @@ import io.github.tjkdev1.customquesting.editor.RegistryExport.Entry;
 import io.github.tjkdev1.customquesting.editor.RegistryExport.RegistryList;
 import io.github.tjkdev1.customquesting.editor.RegistryExport.Tag;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 
@@ -53,5 +54,15 @@ class EditorDataSchemaTest {
         var widths = new GlyphWidths(List.of(new GlyphWidths.Range(0, 31, 0, 0), new GlyphWidths.Range(32, 32, 4, 5)));
 
         assertEquals(List.of(), errorPaths("editor-data/glyph-widths.json", GlyphWidths.CODEC, widths));
+    }
+
+    @Test
+    void exportedItemAtlasMatchesTheSchema() {
+        var atlas = new ItemAtlas(
+                32,
+                List.of("item-atlas-0.png"),
+                Map.of(ResourceLocation.withDefaultNamespace("stone"), new ItemAtlas.Icon(0, 64, 0)));
+
+        assertEquals(List.of(), errorPaths("editor-data/item-atlas.json", ItemAtlas.CODEC, atlas));
     }
 }

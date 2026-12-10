@@ -52,11 +52,13 @@ The editor reimplements layout, text wrapping and theme rendering in TypeScript,
 
 ### Editor data
 
-The export writes two files so far. The icon atlas and the Ponder scene ids come later.
+The export writes these files so far. The Ponder scene ids come later.
 
 | File | Contents | Schema |
 |---|---|---|
 | `registries.json` | Every registry with its entries, each entry's name in the client's language, and its tags with nested tags expanded. Then every advancement with its title. Triggers are the `minecraft:trigger_type` registry, structures are `minecraft:worldgen/structure` and dimensions are `minecraft:dimension`. | [registries.json](../format/schema/editor-data/registries.json) |
+| `item-atlas.json` | Each item's atlas image and the position of its icon there | [item-atlas.json](../format/schema/editor-data/item-atlas.json) |
+| `item-atlas-<n>.png` | The icons of every item except air, at 32 by 32 pixels, in registry order. See [Item atlas](#item-atlas) | |
 | `glyph-widths.json` | The plain and bold advance of every code point in `minecraft:default`; see [Text wrapping](#text-wrapping) | [glyph-widths.json](../format/schema/editor-data/glyph-widths.json) |
 
 Items, blocks, entity types, effects and enchantments are named by the game. An entry of another registry is named only if the language has a key made of the registry's last path segment, the namespace and the path, such as `biome.minecraft.plains`. Structures, triggers and dimensions have no names.
@@ -69,6 +71,14 @@ What the export can read depends on where the client is playing:
 | Remote server | The registries and tags the server sends | World generation registries other than `minecraft:worldgen/biome`, so structures too, and `minecraft:dimension`. Advancements the server hasn't sent to the exporting player, so the list depends on their progress. 1.21.1 sends an advancement with a display if the player earned it or one below it, or earned its parent or grandparent with no hidden advancement between. It never sends recipe advancements or others without a display |
 
 After a remote export, the chat message says which lists are incomplete. For full lists, export from a singleplayer world with the same mods.
+
+### Item atlas
+
+The export renders each item's default stack as the inventory draws it, at twice the GUI's 16 pixels, into a grid of 64 by 64 icons. A full image is 2,048 by 2,048 pixels and holds 4,096 icons; the last image is only as tall as its rows. A pack with 30,000 items has 8 images. Pixels the item doesn't cover are transparent.
+
+The client renders for at most 8 ms per tick and writes each image on a background thread, so the game keeps running. A message in chat says when the atlas is written. Until then, `/customquesting-editor export` refuses to start again. An item that throws while rendering gets a magenta and black placeholder, and the log names the item and the exception.
+
+The icons use the resource packs the client has enabled when you run the export.
 
 ### Text wrapping
 
