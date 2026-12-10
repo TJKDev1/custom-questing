@@ -2,17 +2,20 @@ package io.github.tjkdev1.customquesting.team;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.tjkdev1.customquesting.progress.ProgressStore;
 import io.github.tjkdev1.customquesting.progress.RewardKey;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.resources.ResourceLocation;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class TeamChangesTest {
@@ -26,6 +29,40 @@ class TeamChangesTest {
     private final MapTeams teams = new MapTeams();
     private final ProgressStore store = new ProgressStore();
     private final TeamChanges changes = new TeamChanges(store, teams);
+
+    @BeforeEach
+    void forgetTeamMods() {
+        TeamChanges.reset();
+    }
+
+    @Test
+    void firstInstalledTeamModInTheOrderProvidesTheTeams() {
+        assertEquals("ftbteams", TeamChanges.activeMod(Set.of("argonauts", "openpartiesandclaims", "ftbteams")));
+        assertEquals("openpartiesandclaims", TeamChanges.activeMod(Set.of("argonauts", "openpartiesandclaims")));
+        assertEquals("argonauts", TeamChanges.activeMod(Set.of("argonauts")));
+    }
+
+    @Test
+    void onlyTheFirstInstalledTeamModIsActive() {
+        TeamChanges.useModProvider("argonauts", server -> teams);
+        assertTrue(TeamChanges.isActive("argonauts"));
+        assertEquals(List.of(), TeamChanges.ignoredMods());
+        TeamChanges.useModProvider("openpartiesandclaims", server -> teams);
+
+        assertTrue(TeamChanges.isActive("openpartiesandclaims"));
+        assertFalse(TeamChanges.isActive("argonauts"));
+        assertThrows(IllegalArgumentException.class, () -> TeamChanges.useModProvider("examplemod", server -> teams));
+    }
+
+    @Test
+    void ignoredModsFollowTheOrder() {
+        TeamChanges.useModProvider("argonauts", server -> teams);
+        TeamChanges.useModProvider("ftbteams", server -> teams);
+        TeamChanges.useModProvider("openpartiesandclaims", server -> teams);
+
+        assertTrue(TeamChanges.isActive("ftbteams"));
+        assertEquals(List.of("openpartiesandclaims", "argonauts"), TeamChanges.ignoredMods());
+    }
 
     @Test
     void teamOfOneIsThePlayer() {

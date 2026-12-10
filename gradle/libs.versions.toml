@@ -12,6 +12,9 @@ fabric-permissions-api = "0.3.1"
 ftb-teams = "2101.1.12"
 ftb-library = "2101.1.37"
 architectury = "13.0.8"
+# Forge Config API Port nests NightConfig in its jar, which a development run doesn't load, so the Fabric GameTest
+# runs add it.
+night-config = "3.8.0"
 # Only scripts/check_production_server.py uses it, to install a production Fabric server.
 fabric-installer = "1.1.2"
 moddev = "2.0.149"
@@ -50,6 +53,13 @@ architectury-neoforge = { module = "dev.architectury:architectury-neoforge", ver
 architectury-fabric = { module = "dev.architectury:architectury-fabric", version.ref = "architectury" }
 sponge-mixin = { module = "net.fabricmc:sponge-mixin", version.ref = "sponge-mixin" }
 mixinextras-common = { module = "io.github.llamalad7:mixinextras-common", version.ref = "mixinextras" }
+# Open Parties and Claims publishes to Modrinth, whose versions name the loader. On Fabric it requires Forge Config
+# API Port, which every Fabric GameTest run loads; it changes nothing without Open Parties and Claims.
+openpartiesandclaims-neoforge = { module = "maven.modrinth:open-parties-and-claims", version = "neoforge-1.21.1-0.34.1" }
+openpartiesandclaims-fabric = { module = "maven.modrinth:open-parties-and-claims", version = "fabric-1.21.1-0.34.1" }
+forge-config-api-port-fabric = { module = "maven.modrinth:forge-config-api-port", version = "v21.1.6-1.21.1-Fabric" }
+night-config-core = { module = "com.electronwill.night-config:core", version.ref = "night-config" }
+night-config-toml = { module = "com.electronwill.night-config:toml", version.ref = "night-config" }
 jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
 jetbrains-annotations = { module = "org.jetbrains:annotations", version.ref = "jetbrains-annotations" }
 junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }

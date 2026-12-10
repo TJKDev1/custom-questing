@@ -15,11 +15,16 @@ or missing, puts the jar in mods/, on Fabric with Fabric API, and starts the ser
 - /customquesting reload decodes a changed quest file and the console prints the translated message, not its key;
 - the server stops cleanly on /stop.
 
+With openpartiesandclaims as the last argument, the server also has Open Parties and Claims, and Forge Config API Port
+on Fabric, at the versions in gradle/libs.versions.toml, from Modrinth's Maven. The check then requires the party mixin,
+which a config plugin lists only when the mod is installed, and checks that creating a party moves the test player's
+team in the progress store.
+
 The installers, servers and Fabric API are downloaded from Fabric's and NeoForged's sites, and the installers and
 servers run with JAVA. A mixin whose target class this run never loads fails the check; extend the scenario so it loads
 that class.
 
-Usage: check_production_server.py fabric|neoforge MOD_JAR WORK_DIR JAVA
+Usage: check_production_server.py fabric|neoforge MOD_JAR WORK_DIR JAVA [openpartiesandclaims]
 """
 
 import hashlib
@@ -54,12 +59,32 @@ CONFIG_CUSTOM_PAYLOAD, CONFIG_DISCONNECT, CONFIG_FINISH, CONFIG_KEEP_ALIVE, CONF
     0x01, 0x02, 0x03, 0x04, 0x05, 0x0E)
 SERVERBOUND_CONFIG_CUSTOM_PAYLOAD = 0x02
 PLAY_KEEP_ALIVE, PLAY_PLAYER_POSITION = 0x26, 0x40
+SERVERBOUND_CHAT_COMMAND = 0x04
 NBT_NUMBERS = {1: ">b", 2: ">h", 3: ">i", 4: ">q", 5: ">f", 6: ">d"}
 MIXIN_PROBLEM = re.compile(r"/(WARN|ERROR)\].*mixin", re.IGNORECASE)
+MODRINTH_MAVEN = "https://api.modrinth.com/maven"
+# Open Parties and Claims has a mixin on a client widget in its common config, and it and Forge Config API Port name
+# refmaps their jars don't have. Mixin warns about these in every server with them, so the party scenario skips them.
+OTHER_MODS_MIXIN_WARNING = re.compile(
+    r"(?<!\w)openpartiesandclaims\.(create\.)?mixins\.json"
+    r"|forgeconfigapiport\.common\."
+    r"|net/minecraft/client/gui/components/AbstractWidget")
+PARTY_MIXIN = "io.github.tjkdev1.customquesting.compat.openpartiesandclaims.mixin.PartyManagerMixin"
 
 
 def versions(catalog: str) -> dict[str, str]:
     return tomllib.loads(catalog)["versions"]
+
+
+def libraries(catalog: str) -> dict[str, dict[str, str]]:
+    return tomllib.loads(catalog)["libraries"]
+
+
+def install_from_modrinth(library: dict[str, str], mods: Path) -> None:
+    group, artifact = library["module"].split(":")
+    version = library["version"]
+    url = f"{MODRINTH_MAVEN}/{group.replace('.', '/')}/{artifact}/{version}/{artifact}-{version}.jar"
+    download(url, mods / f"{artifact}-{version}.jar", url + ".sha1", "sha1")
 
 
 def mixin_classes(jar: Path) -> set[str]:
@@ -246,6 +271,7 @@ class Player:
         self.name = name
         self.protocol_offset = protocol_offset
         self.socket = socket.create_connection(("127.0.0.1", port))
+        self.sending = threading.Lock()
         self.stream = self.socket.makefile("rb")
         self.reason: str | None = None
         self.ended = threading.Event()
@@ -253,7 +279,8 @@ class Player:
 
     def _send(self, packet_id: int, payload: bytes = b"") -> None:
         body = varint(packet_id) + payload
-        self.socket.sendall(varint(len(body)) + body)
+        with self.sending:
+            self.socket.sendall(varint(len(body)) + body)
 
     def _receive(self) -> tuple[int, bytes]:
         length = 0
@@ -319,6 +346,10 @@ class Player:
             raise SystemExit(f"{self.name} lost the connection without a disconnect packet")
         return self.reason
 
+    # An unsigned command, as a client sends one that has no message arguments.
+    def command(self, text: str) -> None:
+        self._send(SERVERBOUND_CHAT_COMMAND, string(text))
+
     def close(self) -> None:
         self.socket.close()
 
@@ -335,27 +366,34 @@ def configure(work: Path, jar: Path, port: int) -> None:
         (work / file).write_text(text)
 
 
-def check(loader: str, jar: Path, work: Path, java: str) -> None:
-    pinned = versions((ROOT / "gradle" / "libs.versions.toml").read_text(encoding="utf-8"))
+def check(loader: str, jar: Path, work: Path, java: str, parties: bool) -> None:
+    catalog = (ROOT / "gradle" / "libs.versions.toml").read_text(encoding="utf-8")
+    pinned = versions(catalog)
     command = install(loader, work, java, pinned)
     port = free_port()
     configure(work, jar, port)
+    if parties:
+        install_from_modrinth(libraries(catalog)[f"openpartiesandclaims-{loader}"], work / "mods")
+        if loader == "fabric":
+            install_from_modrinth(libraries(catalog)["forge-config-api-port-fabric"], work / "mods")
     server = Server(command, work)
     try:
-        run_scenario(loader, work, port, server)
+        run_scenario(loader, work, port, server, parties)
     finally:
         if server.process.poll() is None:
             server.process.kill()
-    problems = [line.rstrip() for line in server.log if MIXIN_PROBLEM.search(line)]
+    problems = [line.rstrip() for line in server.log
+                if MIXIN_PROBLEM.search(line) and not (parties and OTHER_MODS_MIXIN_WARNING.search(line))]
     if problems:
         raise SystemExit("Mixin warnings or errors:\n" + "\n".join(problems))
-    missing = unapplied_mixins(mixin_classes(jar), work / ".mixin.out")
+    expected = mixin_classes(jar) | ({PARTY_MIXIN} if parties else set())
+    missing = unapplied_mixins(expected, work / ".mixin.out")
     if missing:
         raise SystemExit("Mixins not applied to any loaded class: " + ", ".join(sorted(missing)))
-    print(f"{jar.name} works in a production {loader} server")
+    print(f"{jar.name} works in a production {loader} server" + (" with Open Parties and Claims" if parties else ""))
 
 
-def run_scenario(loader: str, work: Path, port: int, server: Server) -> None:
+def run_scenario(loader: str, work: Path, port: int, server: Server, parties: bool) -> None:
     server.wait_for(rf"Custom Questing loaded on {'Fabric' if loader == 'fabric' else 'NeoForge'}", 300)
     server.wait_for(r"Done \(", 300)
     # The refusal is checked in the packet, not the log: in 1.21.1 Connection.disconnect closes the channel before it
@@ -369,6 +407,19 @@ def run_scenario(loader: str, work: Path, port: int, server: Server) -> None:
     server.run("datapack list", r"data pack\(s\) enabled: .*\[customquesting/pack\]")
     (work / QUEST_FILE).write_text('{"title": "Check 2"}')
     server.run("customquesting reload", r"Reloaded config/customquesting/pack in \S+ ms: 1 chapter changed\.")
+    if parties:
+        inspect = f"customquesting inspect player {PLAYER}"
+        alone = re.search(r"Team (\S+), members", server.run(inspect, r"Team \S+, members")).group(1)
+        # The command needs a player as its source, which execute as doesn't give it while the command is parsed.
+        player.command("oparties create")
+        # The command arrives on the player's connection, so the console can run inspect before the party exists.
+        for _ in range(30):
+            team = re.search(r"Team (\S+), members", server.run(inspect, r"Team \S+, members")).group(1)
+            if team != alone:
+                break
+            time.sleep(1)
+        else:
+            raise SystemExit(f"Creating a party didn't move {PLAYER} out of their team of one, {alone}")
     player.close()
     server.run("stop", r"Stopping server")
     if server.process.wait(timeout=120) != 0:
@@ -385,7 +436,8 @@ def expect_refusal(player: Player, pattern: str) -> None:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) != 5 or argv[1] not in ("fabric", "neoforge"):
+    options = argv[5:]
+    if len(argv) < 5 or argv[1] not in ("fabric", "neoforge") or options not in ([], ["openpartiesandclaims"]):
         print(__doc__.strip().splitlines()[-1], file=sys.stderr)
         return 2
     work = Path(argv[3])
@@ -393,7 +445,7 @@ def main(argv: list[str]) -> int:
         print(f"{work} is not empty", file=sys.stderr)
         return 2
     work.mkdir(parents=True, exist_ok=True)
-    check(argv[1], Path(argv[2]).resolve(), work.resolve(), argv[4])
+    check(argv[1], Path(argv[2]).resolve(), work.resolve(), argv[4], options == ["openpartiesandclaims"])
     return 0
 
 

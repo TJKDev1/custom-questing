@@ -1,0 +1,11 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "io.github.tjkdev1.customquesting.compat.openpartiesandclaims.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "plugin": "io.github.tjkdev1.customquesting.compat.openpartiesandclaims.OpenPartiesAndClaimsMixins",
+  "mixins": [],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

@@ -85,6 +85,11 @@ subprojects {
             forRepository { maven("https://maven.architectury.dev") { name = "Architectury" } }
             filter { includeGroup("dev.architectury") }
         }
+        // Open Parties and Claims and Forge Config API Port publish only to Modrinth and CurseForge.
+        exclusiveContent {
+            forRepository { maven("https://api.modrinth.com/maven") { name = "Modrinth" } }
+            filter { includeGroup("maven.modrinth") }
+        }
     }
 
     dependencies {

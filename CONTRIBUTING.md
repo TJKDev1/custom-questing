@@ -62,7 +62,7 @@ CI also checks your PR title and commit messages.
 
 ### Checks, tests and benchmarks
 
-`./gradlew build` runs every task in this table except `spotlessApply`, `jmh`, `jmhAllocations`, `scaleFixture` and `scaleMemory`. A task without a module prefix runs in every module. Each source set has its own compile and Checkstyle task: `main` and `test` in every module, `testFixtures` and `benchmarks` in `common`, `gametest` in `common`, the loaders and `compat/ftbteams`, and `gametestWithFtbTeams` in `neoforge`, which holds no code and gives the run with FTB Teams its own classpath.
+`./gradlew build` runs every task in this table except `spotlessApply`, `jmh`, `jmhAllocations`, `scaleFixture` and `scaleMemory`. A task without a module prefix runs in every module. Each source set has its own compile and Checkstyle task: `main` and `test` in every module, `testFixtures` and `benchmarks` in `common`, `gametest` in `common`, the loaders, `compat/ftbteams` and `compat/openpartiesandclaims`, and `gametestWithFtbTeams` and `gametestWithOpenPartiesAndClaims` in `neoforge`, which hold no code and give the run with each team mod its own classpath.
 
 | Task | Runs | Fails when |
 |---|---|---|
@@ -76,6 +76,7 @@ CI also checks your PR title and commit messages.
 | `:fabric:runGameTest` | Fabric API GameTest server with the tests in `fabric/src/gametest` and the shared ones in `common/src/gametest` | A required GameTest fails |
 | `:fabric:runGameTestWithoutPermissionsApi` | The same GameTests with fabric-permissions-api disabled through `-Dfabric.debug.disableModIds` | A required GameTest fails |
 | `:neoforge:runGameTestWithFtbTeams`, `:fabric:runGameTestWithFtbTeams` | The same GameTests with FTB Teams installed, plus the ones in `compat/ftbteams/src/gametest`. The other GameTest runs have no FTB Teams; on Fabric they disable it through `-Dfabric.debug.disableModIds` | A required GameTest fails |
+| `:neoforge:runGameTestWithOpenPartiesAndClaims`, `:fabric:runGameTestWithOpenPartiesAndClaims` | The same GameTests with Open Parties and Claims installed, plus the ones in `compat/openpartiesandclaims/src/gametest`. The other runs have no Open Parties and Claims, and disable it on Fabric the same way | A required GameTest fails |
 | `:common:jmh` | JMH benchmarks in `common/src/benchmarks`, with the GC profiler | Never. Read time per operation from `ns/op` and allocations per operation from `gc.alloc.rate.norm` |
 | `:common:jmhAllocations` | The same benchmarks except `ScaleBenchmark` and `ReloadBenchmark`, in one fork with three 500 ms iterations, writing `common/build/jmh/allocations.json`. Its times mean nothing | Never. `scripts/check_allocations.py` judges the output, below |
 | `:common:scaleFixture` | Writes `format/fixtures/scale/`, or the folder `-PscaleFixture=<folder>` names, from a fixed seed. It deletes the folder first, and fails instead if the folder has files but no scale fixture `pack.mcmeta` | Never. The nightly `benchmarks` workflow fails if the committed fixture differs from its output |
@@ -97,7 +98,7 @@ The check covers only allocations among the counts in [DESIGN.md](docs/DESIGN.md
 
 If your change affects startup, check that the mod still loads on each loader: `./gradlew :neoforge:runClient`, `:neoforge:runServer`, `:fabric:runClient` and `:fabric:runServer`. The dedicated server stops at first start until you set `eula=true` in `<loader>/run/server/eula.txt`.
 
-Dev runs use Mojang names and load the mod from build output. CI also starts each built jar in a clean production server, with intermediary names and Fabric API on Fabric. A client without the mod and one with another protocol are refused, a test player joins, and the script checks that every server mixin applied, the pack folder loads, and `/customquesting reload` reports the chapter of the changed quest file in the translated message. A mixin whose target class the run never loads fails the check, so a new mixin may need a step in the scenario. To run it locally with JDK 21, give it an empty folder: `python -I scripts/check_production_server.py fabric fabric/build/libs/<jar> <folder> <path to java>`.
+Dev runs use Mojang names and load the mod from build output. CI also starts each built jar in a clean production server, with intermediary names and Fabric API on Fabric. A client without the mod and one with another protocol are refused, a test player joins, and the script checks that every server mixin applied, the pack folder loads, and `/customquesting reload` reports the chapter of the changed quest file in the translated message. A mixin whose target class the run never loads fails the check, so a new mixin may need a step in the scenario. With `openpartiesandclaims` as a fifth argument, the server also has Open Parties and Claims, and the check requires the party mixin and that creating a party moves the player's team. To run it locally with JDK 21, give it an empty folder: `python -I scripts/check_production_server.py fabric fabric/build/libs/<jar> <folder> <path to java>`.
 
 ## What reviewers reject
 
