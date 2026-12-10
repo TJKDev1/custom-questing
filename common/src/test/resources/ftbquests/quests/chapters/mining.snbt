@@ -1,0 +1,37 @@
+{
+	default_quest_shape: "diamond"
+	filename: "mining"
+	group: "5A1B2C3D4E5F6071"
+	id: "1000000000000002"
+	images: [{
+		height: 1.0d
+		id: "6000000000000001"
+		image: "minecraft:textures/block/stone.png"
+		rotation: 0.0d
+		width: 1.0d
+		x: 1.0d
+		y: 1.0d
+	}]
+	order_index: 0
+	quests: [
+		{
+			dependencies: [
+				"2000000000000002"
+				"2000000000000003"
+			]
+			id: "3000000000000001"
+			min_required_dependencies: 1
+			optional: true
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["3000000000000001"]
+			description: ["Find &bdiamonds&r."]
+			id: "3000000000000002"
+			title: "{\"text\":\"Diamonds\",\"bold\":true}"
+			x: 2.0d
+			y: 0.0d
+		}
+	]
+}

@@ -1,0 +1,9 @@
+{
+	default_consume_items: true
+	default_quest_shape: ""
+	fallback_locale: "en_us"
+	grid_scale: 0.5d
+	progression_mode: "flexible"
+	show_lock_icons: true
+	version: 13
+}

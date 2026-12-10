@@ -368,6 +368,20 @@ Importers convert another quest mod's files into our format. They run in game, b
 
 Each importer writes a report listing every task or reward it couldn't convert exactly.
 
+The FTB Quests importer reads `config/ftbquests/quests/` and writes the book into the `ftbquests` namespace of the pack folder. It stops if `data/ftbquests/customquesting/` already exists there, so it never overwrites files. It writes a book for the chapter groups only into a pack without one, and points the imported chapters at it. The report goes to `config/customquesting/import/ftbquests.txt`. It converts:
+
+| FTB Quests | Ours |
+|---|---|
+| Chapter file name, title, subtitle, icon, group and `order_index` | Chapter id, `title`, `description`, `icon`, `group` and `order` |
+| Quest title, subtitle, description, icon, `optional`, `x`, `y`, `size`, and the shapes `circle`, `square`, `rsquare`, `diamond` and `hexagon` | The id's last segment, lowercase with `_`, `title`, `subtitle`, `description`, `icon`, `optional`, `position`, `size` and `shape` |
+| `dependencies` with `dependency_requirement` and `min_required_dependencies`, `invisible`, and `hide_until_deps_complete` | `dependencies`, `any` or `count`, and `secret` and `hidden` visibility |
+
+Text comes from the fallback locale's lang file, with `&l`, `&o`, `&r` and `{image:...}` turned into `**bold**`, `*italic*` and `<image:...>`. The report lists:
+
+- Files and fields it skips: other lang files, chapter groups when the pack already has a book, quest links, chapter images, unknown shapes, icon components, icons that aren't items, `hide_until_deps_visible`, `invisible_until_tasks`, any other field that holds a value, and each quest's task and reward count until [#231](https://github.com/TJKDev1/custom-questing/issues/231) converts them
+- Dependencies it changes: dependencies on chapters or on missing quests, `_started` requirements, and a `min_required_dependencies` above the converted dependency count
+- Text it changes: missing titles, colors and other `&` codes, bold or italic that changes with no space between, lines that become list items, page breaks, links, translation keys, raw JSON text, and images it drops or keeps only the width of
+
 ## Adding an integration
 
 1. Check whether a generic task, a criterion task, or a `predicate` condition covers it. If so, add the mod to [Covered by generic tasks](#covered-by-generic-tasks) instead.

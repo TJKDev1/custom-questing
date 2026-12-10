@@ -45,7 +45,15 @@ public final class PermissionGameTests {
                         100,
                         0L,
                         true,
-                        PermissionGameTests::reloadNeedsEditNode));
+                        PermissionGameTests::reloadNeedsEditNode),
+                new TestFunction(
+                        BATCH,
+                        "permission.importneedseditnode",
+                        emptyStructure,
+                        100,
+                        0L,
+                        true,
+                        PermissionGameTests::importNeedsEditNode));
     }
 
     private static void levelsDecideWithoutPermissionsMod(GameTestHelper helper) {
@@ -91,11 +99,33 @@ public final class PermissionGameTests {
         helper.succeed();
     }
 
+    private static void importNeedsEditNode(GameTestHelper helper) {
+        MinecraftServer server = helper.getLevel().getServer();
+        ServerPlayer player = TestPlayers.join(server);
+        try {
+            helper.assertFalse(
+                    canUse(player.createCommandSourceStack(), "import"),
+                    "a player without customquesting.edit can import");
+            op(server, player, Commands.LEVEL_GAMEMASTERS);
+            helper.assertTrue(
+                    canUse(player.createCommandSourceStack(), "import"),
+                    "a player with customquesting.edit can't import");
+        } finally {
+            server.getPlayerList().getOps().remove(player.getGameProfile());
+            TestPlayers.leave(player);
+        }
+        helper.succeed();
+    }
+
     public static boolean canReload(CommandSourceStack source) {
+        return canUse(source, "reload");
+    }
+
+    private static boolean canUse(CommandSourceStack source, String command) {
         return source.getServer()
                 .getCommands()
                 .getDispatcher()
-                .findNode(List.of(CustomQuesting.MOD_ID, "reload"))
+                .findNode(List.of(CustomQuesting.MOD_ID, command))
                 .canUse(source);
     }
 

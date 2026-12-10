@@ -2,6 +2,7 @@ package io.github.tjkdev1.customquesting.neoforge;
 
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.admin.QuestAdminCommand;
+import io.github.tjkdev1.customquesting.importer.ImportCommand;
 import io.github.tjkdev1.customquesting.pack.PackEditor;
 import io.github.tjkdev1.customquesting.pack.PackWatcher;
 import io.github.tjkdev1.customquesting.pack.QuestLoader;
@@ -56,6 +57,7 @@ public final class CustomQuestingNeoForge {
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, event -> {
             QuestReloadCommand.register(event.getDispatcher(), QUEST_LOADER);
             QuestAdminCommand.register(event.getDispatcher(), QUEST_LOADER::index);
+            ImportCommand.register(event.getDispatcher(), FMLPaths.CONFIGDIR.get());
         });
         NeoForge.EVENT_BUS.addListener(PermissionGatherEvent.Nodes.class, NeoForgePlatform::registerNodes);
         NeoForge.EVENT_BUS.addListener(
