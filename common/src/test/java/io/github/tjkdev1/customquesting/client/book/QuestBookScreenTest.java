@@ -201,6 +201,22 @@ class QuestBookScreenTest {
     }
 
     @Test
+    void groupTheBookListsTwiceIsShownOnceAtItsFirstEntry() {
+        List<Book.ChapterGroup> groups = List.of(
+                new Book.ChapterGroup("basics", new QuestText.Literal("Basics"), null),
+                new Book.ChapterGroup("beyond", new QuestText.Literal("Beyond"), null),
+                new Book.ChapterGroup("basics", new QuestText.Literal("Basics again"), null));
+        QuestBookScreen screen = screen(
+                cachedBook(manifest(groups, List.of(entry("nether", "beyond", null), entry("wood", "basics", null)))));
+
+        RecordingCanvas canvas = render(screen, 0, 0);
+
+        assertEquals(
+                List.of("Basics", "wood", "Beyond", "nether", "wood"),
+                canvas.texts().stream().map(RecordingCanvas.Text::text).toList());
+    }
+
+    @Test
     void chapterIconDrawsBeforeItsTitle() {
         QuestBookScreen screen = screen(cachedBook(manifest(
                 List.of(), List.of(entry("diamonds", null, ResourceLocation.withDefaultNamespace("diamond"))))));

@@ -76,6 +76,8 @@ The schemas list every field with its type and default: [book.json](../format/sc
 
 Stable allows one book per pack. A chapter's `book` field is optional, so a mod can ship a chapter without knowing the pack's book. A chapter without it belongs to the first book by id. A pack without a book file gets the book `customquesting:default`, with every field at its default.
 
+A chapter names its group by the `id` of an entry in the book's `chapter_groups`. If the book lists an `id` twice, the chapter list shows that group once, with the title and icon of its first entry, and ignores the later entries.
+
 A quest's chapter is its id minus the last path segment: `examplepack:getting_started/iron_pickaxe` is in chapter `examplepack:getting_started`.
 
 Fields for experimental features, such as `repeat` and `exclusive`, are in [FEATURES.md](FEATURES.md) and marked with `"x-cq-experimental": true` in the schema.

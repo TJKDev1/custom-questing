@@ -115,7 +115,8 @@ public final class QuestBookScreen extends CanvasScreen {
     }
 
     // Chapters without a group first, then each group in the book's order under a header. A chapter naming a group
-    // the book doesn't list has no group.
+    // the book doesn't list has no group. A group id the book lists twice is shown once, at its first entry, as the web
+    // editor shows it.
     private static List<Row> rows(ChapterManifest manifest) {
         Map<String, List<ChapterManifest.Entry>> grouped = new LinkedHashMap<>();
         grouped.put("", new ArrayList<>());
@@ -129,8 +130,8 @@ public final class QuestBookScreen extends CanvasScreen {
         List<Row> rows = new ArrayList<>();
         addChapters(rows, Objects.requireNonNull(grouped.get("")));
         for (Book.ChapterGroup group : manifest.book().chapterGroups()) {
-            List<ChapterManifest.Entry> chapters = Objects.requireNonNull(grouped.get(group.id()));
-            if (!chapters.isEmpty()) {
+            List<ChapterManifest.Entry> chapters = grouped.remove(group.id());
+            if (chapters != null && !chapters.isEmpty()) {
                 rows.add(new Row(null, group.title().toComponent().getString(), icon(group.icon())));
                 addChapters(rows, chapters);
             }
