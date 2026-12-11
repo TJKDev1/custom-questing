@@ -52,7 +52,8 @@ public final class KubeJsGameTests {
         return new TestFunction(BATCH, BATCH + "." + name, emptyStructure, 100, 0L, true, body);
     }
 
-    // The quest's one task completes it, and its auto reward is claimed for the online player.
+    // The quest's one task completes it, and its auto reward is claimed for the online player. Then a function resets
+    // and completes it.
     private static void scriptSeesEachEvent(GameTestHelper helper) {
         MinecraftServer server = helper.getLevel().getServer();
         QuestIndex index = index();
@@ -66,19 +67,26 @@ public final class KubeJsGameTests {
             QuestStates.of(server, index)
                     .add(
                             team,
+                            player.getUUID(),
                             index.indexOf(QUEST),
                             index.quest(index.indexOf(QUEST)).tasks().get(0),
                             1);
-            new QuestFunctions(() -> index).reset(player, QUEST);
-            String after = " " + team + " " + QUEST + " [kubejs-events]";
+            QuestFunctions functions = new QuestFunctions(() -> index);
+            functions.reset(player, QUEST);
+            functions.complete(player, QUEST);
+            // The reset and the second completion came from functions, so no player acted. A claim always has one.
+            String acted = " " + team + " " + QUEST + " kubejs-events [kubejs-events]";
+            String admin = " " + team + " " + QUEST + " none [kubejs-events]";
             helper.assertValueEqual(
                     data.getString(RECORDED).lines().toList(),
                     List.of(
-                            "started" + after,
-                            "progress check 1" + after,
-                            "completed" + after,
-                            "claimed diamonds kubejs-events" + after,
-                            "reset" + after),
+                            "started" + acted,
+                            "progress check 1" + acted,
+                            "completed" + acted,
+                            "claimed diamonds" + acted,
+                            "reset" + admin,
+                            "completed" + admin,
+                            "claimed diamonds" + acted),
                     "the lines the script recorded");
         } finally {
             QuestEvents.INSTANCE.unsubscribe(claims);
@@ -135,6 +143,7 @@ public final class KubeJsGameTests {
         try {
             QuestStates.of(server, index)
                     .add(
+                            player.getUUID(),
                             player.getUUID(),
                             index.indexOf(TRIGGER),
                             index.quest(index.indexOf(TRIGGER)).tasks().get(0),

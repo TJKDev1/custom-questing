@@ -42,7 +42,7 @@ public final class EventSource<E> extends CounterSource<E> {
         int size = started.size();
         boolean stopped = false;
         for (int i = 0; i < size; i++) {
-            stopped |= !started.get(i).fire(fake, event);
+            stopped |= !started.get(i).fire(player, fake, event);
         }
         started.firing--;
         if (stopped) {

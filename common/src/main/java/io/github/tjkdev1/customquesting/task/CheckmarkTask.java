@@ -41,7 +41,7 @@ public final class CheckmarkTask {
         }
         for (Entry<?> entry : index.quest(quest).tasks()) {
             if (entry.id().equals(task) && entry.type().equals(TYPE)) {
-                SHAPE.check(states, team, quest, entry);
+                SHAPE.check(states, team, player.getUUID(), quest, entry);
                 return;
             }
         }

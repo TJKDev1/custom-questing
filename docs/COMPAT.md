@@ -169,7 +169,7 @@ Consumers: Jade and WTHIT (a quest line on the matching block or entity), Journe
 
 ### Quest events
 
-The core publishes quest started, task progress, quest completed, reward claimed and quest reset to one event stream on the server. Consumers subscribe to it.
+The core publishes quest started, task progress, quest completed, reward claimed and quest reset to one event stream on the server. Consumers subscribe to it. Each event but a reset carries the player who acted, if one did.
 
 Consumers: KubeJS, CraftTweaker, Simple Discord Link, chat announcements, toasts.
 

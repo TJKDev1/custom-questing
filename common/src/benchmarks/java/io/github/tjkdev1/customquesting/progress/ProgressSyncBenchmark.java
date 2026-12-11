@@ -77,7 +77,7 @@ public class ProgressSyncBenchmark {
         "io.github.tjkdev1.customquesting.progress.ProgressSync#indexOf"
     })
     public void taskProgressed() {
-        sync.taskProgressed(player, QUEST, "logs", 1);
+        sync.taskProgressed(player, player, QUEST, "logs", 1);
     }
 
     @Benchmark
@@ -87,7 +87,7 @@ public class ProgressSyncBenchmark {
         "io.github.tjkdev1.customquesting.progress.ProgressSync#indexOf"
     })
     public void completed() {
-        sync.completed(player, QUEST);
+        sync.completed(player, player, QUEST);
     }
 
     @Benchmark

@@ -105,7 +105,7 @@ class ProgressSyncTest {
 
     private void add(String quest, long amount) {
         int position = index.indexOf(id(quest));
-        states().add(PLAYER, position, index.quest(position).tasks().getFirst(), amount);
+        states().add(PLAYER, PLAYER, position, index.quest(position).tasks().getFirst(), amount);
     }
 
     private void complete(String quest) {
@@ -407,7 +407,7 @@ class ProgressSyncTest {
                                 + "\", \"type\": \"examplepack:task\"}]}"));
         index = index();
         int quest = index.indexOf(id("start/long"));
-        states().add(PLAYER, quest, index.quest(quest).tasks().getFirst(), 1);
+        states().add(PLAYER, PLAYER, quest, index.quest(quest).tasks().getFirst(), 1);
         sync.open(PLAYER, id("start"));
 
         assertEquals(List.of(), only(0).quests());
@@ -470,7 +470,7 @@ class ProgressSyncTest {
         quests.put(id("start/huge"), decode(QUEST, "{\"title\": \"huge\", \"tasks\": [" + tasks + "]}"));
         index = index();
         for (Entry<?> entry : index.quest(index.indexOf(id("start/huge"))).tasks()) {
-            states().add(PLAYER, index.indexOf(id("start/huge")), entry, 1);
+            states().add(PLAYER, PLAYER, index.indexOf(id("start/huge")), entry, 1);
         }
         complete("start/a");
         sync.open(PLAYER, id("start"));

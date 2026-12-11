@@ -75,7 +75,7 @@ public final class RewardClaims implements QuestEvents.Listener {
     // Quests complete through QuestStates.of, which has migrated the store to the index. A quest missing from the index
     // was completed through another index, as GameTests do with their own books.
     @Override
-    public void completed(UUID team, ResourceLocation id) {
+    public void completed(UUID team, @Nullable UUID completer, ResourceLocation id) {
         QuestIndex quests = index.get();
         int quest = quests.indexOf(id);
         if (quest < 0 || quests.claim(quest) != Claim.AUTO) {

@@ -9,8 +9,8 @@ public final class TaskKubeEvent extends QuestKubeEvent {
     private final String task;
     private final long count;
 
-    TaskKubeEvent(MinecraftServer server, UUID team, ResourceLocation quest, String task, long count) {
-        super(server, team, quest);
+    TaskKubeEvent(MinecraftServer server, UUID team, UUID player, ResourceLocation quest, String task, long count) {
+        super(server, team, player, quest);
         this.task = task;
         this.count = count;
     }

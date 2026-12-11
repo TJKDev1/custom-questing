@@ -8,20 +8,28 @@ Each [quest event](COMPAT.md#quest-events) reaches server scripts as one KubeJS 
 
 | Event | Fields |
 |---|---|
-| `CustomQuestingEvents.started` | `team`, `quest`, `players`, `server` |
+| `CustomQuestingEvents.started` | `team`, `player`, `quest`, `players`, `server` |
 | `CustomQuestingEvents.progress` | The same, and `task` and `count`, the task's new total |
-| `CustomQuestingEvents.completed` | `team`, `quest`, `players`, `server` |
-| `CustomQuestingEvents.claimed` | The same, and `player` and `reward` |
-| `CustomQuestingEvents.reset` | `team`, `quest`, `players`, `server` |
+| `CustomQuestingEvents.completed` | `team`, `player`, `quest`, `players`, `server` |
+| `CustomQuestingEvents.claimed` | The same, and `reward`, the reward's id |
+| `CustomQuestingEvents.reset` | `team`, `player`, `quest`, `players`, `server` |
 
-`team` is the team's UUID and `quest` is the quest id. Progress belongs to the team, and the mod doesn't record which member made it, so `players` lists the team's online members. A claim belongs to one player, who is `player`, and `reward` is the reward's id.
+`team` is the team's UUID and `quest` is the quest id. Progress belongs to the team, so `players` lists the team's online members. `player` is the member whose task progressed or who claimed. It's `null` when no single player acted: on every `reset`, and on a `completed` from `/customquesting complete` or a function below. It's also `null` if the player left before the script ran.
 
 A `completed` script runs before the quest's auto rewards go out, which come as `claimed` events after it.
 
 From the script the GameTests load, `compat/kubejs/src/gametest/kubejs/server_scripts/customquesting_gametest.js`:
 
 ```js
-CustomQuestingEvents.claimed(event => record(event, 'claimed ' + event.reward + ' ' + event.player.username))
+function record(event, line) {
+  const data = event.server.persistentData
+  const player = event.player ? event.player.username : 'none'
+  const players = event.players.stream().map(member => member.username).toList()
+  const fields = [line, event.team, event.quest, player, players]
+  data.putString(KEY, data.getString(KEY) + fields.join(' ') + '\n')
+}
+
+CustomQuestingEvents.claimed(event => record(event, 'claimed ' + event.reward))
 ```
 
 ## Functions

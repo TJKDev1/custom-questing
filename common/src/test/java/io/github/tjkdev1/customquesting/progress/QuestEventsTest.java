@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 
 class QuestEventsTest {
     private static final UUID TEAM = UUID.fromString("00000000-0000-0000-0000-000000000001");
+    private static final UUID PLAYER = UUID.fromString("00000000-0000-0000-0000-000000000002");
     private static final ResourceLocation QUEST = ResourceLocation.fromNamespaceAndPath("examplepack", "start/iron");
 
     @Test
@@ -18,13 +19,13 @@ class QuestEventsTest {
         List<String> heard = new ArrayList<>();
         QuestEvents.Listener first = new QuestEvents.Listener() {
             @Override
-            public void started(UUID team, ResourceLocation quest) {
+            public void started(UUID team, UUID player, ResourceLocation quest) {
                 heard.add("first " + quest);
             }
         };
         QuestEvents.Listener second = new QuestEvents.Listener() {
             @Override
-            public void started(UUID team, ResourceLocation quest) {
+            public void started(UUID team, UUID player, ResourceLocation quest) {
                 heard.add("second " + quest);
             }
         };
@@ -32,7 +33,7 @@ class QuestEventsTest {
         events.subscribe(second);
 
         events.unsubscribe(first);
-        events.started(TEAM, QUEST);
+        events.started(TEAM, PLAYER, QUEST);
 
         assertEquals(List.of("second examplepack:start/iron"), heard);
     }

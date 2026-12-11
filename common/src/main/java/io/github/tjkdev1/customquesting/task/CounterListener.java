@@ -4,6 +4,7 @@ import io.github.tjkdev1.customquesting.HotPath;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.quest.CounterTask;
 import io.github.tjkdev1.customquesting.quest.Entry;
+import java.util.UUID;
 
 // A counter task started for one player.
 final class CounterListener<F, E> {
@@ -29,7 +30,7 @@ final class CounterListener<F, E> {
 
     // Returns whether the task is still active, which it isn't once the event completed its quest.
     @HotPath
-    boolean fire(boolean fake, E event) {
+    boolean fire(UUID player, boolean fake, E event) {
         if (!isActive()) {
             return false;
         }
@@ -39,9 +40,10 @@ final class CounterListener<F, E> {
         }
         if (counter.distinct()) {
             frontier.states()
-                    .addDistinct(frontier.team(), quest, task, shape.source().key(event));
+                    .addDistinct(
+                            frontier.team(), player, quest, task, shape.source().key(event));
         } else {
-            frontier.states().add(frontier.team(), quest, task, 1);
+            frontier.states().add(frontier.team(), player, quest, task, 1);
         }
         return isActive();
     }

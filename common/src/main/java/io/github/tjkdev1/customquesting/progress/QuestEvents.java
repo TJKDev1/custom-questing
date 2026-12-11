@@ -3,6 +3,7 @@ package io.github.tjkdev1.customquesting.progress;
 import java.util.Arrays;
 import java.util.UUID;
 import net.minecraft.resources.ResourceLocation;
+import org.jspecify.annotations.Nullable;
 
 // The server's one stream of quest events; see docs/COMPAT.md#quest-events. It moves to ..api.. with its first
 // consumer outside our jar. compat/kubejs ships inside it, so it doesn't count.
@@ -25,21 +26,21 @@ public final class QuestEvents {
                 .toArray(Listener[]::new);
     }
 
-    void started(UUID team, ResourceLocation quest) {
+    void started(UUID team, UUID player, ResourceLocation quest) {
         for (Listener listener : listeners) {
-            listener.started(team, quest);
+            listener.started(team, player, quest);
         }
     }
 
-    void taskProgressed(UUID team, ResourceLocation quest, String task, long count) {
+    void taskProgressed(UUID team, UUID player, ResourceLocation quest, String task, long count) {
         for (Listener listener : listeners) {
-            listener.taskProgressed(team, quest, task, count);
+            listener.taskProgressed(team, player, quest, task, count);
         }
     }
 
-    void completed(UUID team, ResourceLocation quest) {
+    void completed(UUID team, @Nullable UUID player, ResourceLocation quest) {
         for (Listener listener : listeners) {
-            listener.completed(team, quest);
+            listener.completed(team, player, quest);
         }
     }
 
@@ -56,13 +57,14 @@ public final class QuestEvents {
         }
     }
 
-    // A quest starts with its first task progress.
+    // A quest starts with its first task progress. player is the member whose task progressed, and is null for a
+    // completion no single player caused, as by an admin command. A reset never has one.
     public interface Listener {
-        default void started(UUID team, ResourceLocation quest) {}
+        default void started(UUID team, UUID player, ResourceLocation quest) {}
 
-        default void taskProgressed(UUID team, ResourceLocation quest, String task, long count) {}
+        default void taskProgressed(UUID team, UUID player, ResourceLocation quest, String task, long count) {}
 
-        default void completed(UUID team, ResourceLocation quest) {}
+        default void completed(UUID team, @Nullable UUID player, ResourceLocation quest) {}
 
         default void claimed(UUID player, RewardKey reward) {}
 

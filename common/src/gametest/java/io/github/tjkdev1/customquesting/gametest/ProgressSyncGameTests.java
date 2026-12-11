@@ -66,7 +66,8 @@ public final class ProgressSyncGameTests {
         ProgressSync sync = new ProgressSync(server, () -> index);
         QuestEvents.INSTANCE.subscribe(sync);
         try {
-            QuestStates.of(server, index).add(player.getUUID(), index.indexOf(FIRST), ready(index), 1);
+            QuestStates.of(server, index)
+                    .add(player.getUUID(), player.getUUID(), index.indexOf(FIRST), ready(index), 1);
             sync.open(player.getUUID(), CHAPTER);
             sync.flush(server.getTickCount());
 
@@ -99,7 +100,7 @@ public final class ProgressSyncGameTests {
             updates(player);
             QuestStates states = QuestStates.of(server, index);
             for (Entry<?> task : index.quest(index.indexOf(FIRST)).tasks()) {
-                states.add(player.getUUID(), index.indexOf(FIRST), task, 1);
+                states.add(player.getUUID(), player.getUUID(), index.indexOf(FIRST), task, 1);
             }
             sync.flush(server.getTickCount());
 

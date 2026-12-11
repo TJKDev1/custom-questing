@@ -23,26 +23,26 @@ public final class KubeJsIntegration implements Integration, QuestEvents.Listene
     }
 
     @Override
-    public void started(UUID team, ResourceLocation quest) {
+    public void started(UUID team, UUID player, ResourceLocation quest) {
         MinecraftServer server = listenedServer(KubeJsPlugin.STARTED);
         if (server != null) {
-            KubeJsPlugin.STARTED.post(ScriptType.SERVER, new QuestKubeEvent(server, team, quest));
+            KubeJsPlugin.STARTED.post(ScriptType.SERVER, new QuestKubeEvent(server, team, player, quest));
         }
     }
 
     @Override
-    public void taskProgressed(UUID team, ResourceLocation quest, String task, long count) {
+    public void taskProgressed(UUID team, UUID player, ResourceLocation quest, String task, long count) {
         MinecraftServer server = listenedServer(KubeJsPlugin.PROGRESS);
         if (server != null) {
-            KubeJsPlugin.PROGRESS.post(ScriptType.SERVER, new TaskKubeEvent(server, team, quest, task, count));
+            KubeJsPlugin.PROGRESS.post(ScriptType.SERVER, new TaskKubeEvent(server, team, player, quest, task, count));
         }
     }
 
     @Override
-    public void completed(UUID team, ResourceLocation quest) {
+    public void completed(UUID team, @Nullable UUID player, ResourceLocation quest) {
         MinecraftServer server = listenedServer(KubeJsPlugin.COMPLETED);
         if (server != null) {
-            KubeJsPlugin.COMPLETED.post(ScriptType.SERVER, new QuestKubeEvent(server, team, quest));
+            KubeJsPlugin.COMPLETED.post(ScriptType.SERVER, new QuestKubeEvent(server, team, player, quest));
         }
     }
 
@@ -60,7 +60,7 @@ public final class KubeJsIntegration implements Integration, QuestEvents.Listene
     public void reset(UUID team, ResourceLocation quest) {
         MinecraftServer server = listenedServer(KubeJsPlugin.RESET);
         if (server != null) {
-            KubeJsPlugin.RESET.post(ScriptType.SERVER, new QuestKubeEvent(server, team, quest));
+            KubeJsPlugin.RESET.post(ScriptType.SERVER, new QuestKubeEvent(server, team, null, quest));
         }
     }
 

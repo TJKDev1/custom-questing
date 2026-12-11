@@ -25,6 +25,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Unit;
+import org.jspecify.annotations.Nullable;
 import org.junit.jupiter.api.Test;
 
 class QuestStatesTest {
@@ -50,17 +51,17 @@ class QuestStatesTest {
         book.chapter("start", "");
         events.subscribe(new QuestEvents.Listener() {
             @Override
-            public void started(UUID team, ResourceLocation quest) {
+            public void started(UUID team, UUID player, ResourceLocation quest) {
                 published.add("started " + quest.getPath());
             }
 
             @Override
-            public void taskProgressed(UUID team, ResourceLocation quest, String task, long count) {
+            public void taskProgressed(UUID team, UUID player, ResourceLocation quest, String task, long count) {
                 published.add("task " + quest.getPath() + " " + task + " " + count);
             }
 
             @Override
-            public void completed(UUID team, ResourceLocation quest) {
+            public void completed(UUID team, @Nullable UUID player, ResourceLocation quest) {
                 published.add("completed " + quest.getPath());
             }
 
@@ -248,7 +249,7 @@ class QuestStatesTest {
         QuestStates states = new QuestStates(index, store, events);
         int a = quest(index, "start/a");
 
-        states.add(TEAM, a, task(index, a, "one"), 1);
+        states.add(TEAM, PLAYER, a, task(index, a, "one"), 1);
         states.reset(TEAM, a);
 
         assertEquals(0, store.team(TEAM).count(id("start/a"), "one"));
@@ -266,11 +267,11 @@ class QuestStatesTest {
         QuestStates states = new QuestStates(index, store, events);
         int a = quest(index, "start/a");
 
-        states.add(TEAM, a, task(index, a, "one"), 2);
+        states.add(TEAM, PLAYER, a, task(index, a, "one"), 2);
         assertFalse(states.isComplete(TEAM, a));
-        states.add(TEAM, a, task(index, a, "two"), 1);
+        states.add(TEAM, PLAYER, a, task(index, a, "two"), 1);
         assertFalse(states.isComplete(TEAM, a));
-        states.add(TEAM, a, task(index, a, "two"), 1);
+        states.add(TEAM, PLAYER, a, task(index, a, "two"), 1);
 
         assertTrue(states.isComplete(TEAM, a));
         assertEquals(
@@ -281,7 +282,7 @@ class QuestStatesTest {
                         "task start/a two 2",
                         "completed start/a"),
                 published);
-        assertThrows(IllegalStateException.class, () -> states.add(TEAM, a, task(index, a, "one"), 1));
+        assertThrows(IllegalStateException.class, () -> states.add(TEAM, PLAYER, a, task(index, a, "one"), 1));
     }
 
     @Test
@@ -294,12 +295,45 @@ class QuestStatesTest {
         QuestStates states = new QuestStates(index, store, events);
         int a = quest(index, "start/a");
 
-        states.add(TEAM, a, task(index, a, "one"), 1);
-        states.add(TEAM, a, task(index, a, "two"), 1);
+        states.add(TEAM, PLAYER, a, task(index, a, "one"), 1);
+        states.add(TEAM, PLAYER, a, task(index, a, "two"), 1);
         assertFalse(states.isComplete(TEAM, a));
-        states.add(TEAM, a, task(index, a, "two"), 1);
+        states.add(TEAM, PLAYER, a, task(index, a, "two"), 1);
 
         assertTrue(states.isComplete(TEAM, a));
+    }
+
+    @Test
+    void eventsCarryThePlayerWhoActed() {
+        book.quest("start/a", ", \"tasks\": [{\"id\": \"one\", \"type\": \"examplepack:task\"}]");
+        book.quest("start/b", "");
+        QuestIndex index = book.build();
+        QuestStates states = new QuestStates(index, store, events);
+        List<String> players = new ArrayList<>();
+        events.subscribe(new QuestEvents.Listener() {
+            @Override
+            public void started(UUID team, UUID player, ResourceLocation quest) {
+                players.add("started " + player);
+            }
+
+            @Override
+            public void taskProgressed(UUID team, UUID player, ResourceLocation quest, String task, long count) {
+                players.add("task " + player);
+            }
+
+            @Override
+            public void completed(UUID team, @Nullable UUID player, ResourceLocation quest) {
+                players.add("completed " + quest.getPath() + " " + player);
+            }
+        });
+        int a = quest(index, "start/a");
+
+        states.add(TEAM, PLAYER, a, task(index, a, "one"), 2);
+        states.complete(TEAM, quest(index, "start/b"));
+
+        assertEquals(
+                List.of("started " + PLAYER, "task " + PLAYER, "completed start/a " + PLAYER, "completed start/b null"),
+                players);
     }
 
     @Test
