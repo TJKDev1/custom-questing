@@ -67,8 +67,8 @@ public record ChapterManifest(Book book, List<Entry> chapters, List<Problem> pro
                         new Entry(id, title, icon.orElse(null), group.orElse(null), order, hash));
     }
 
-    // An error or warning the loader reported for a quest in one of the chapters, or for a whole chapter, whose id is
-    // then in quest. position is null if decoding stopped before it.
+    // An error or warning the loader reported for a quest in one of the chapters, or for a whole chapter or book, whose
+    // id is then in quest. position is null if decoding stopped before it.
     public record Problem(ResourceLocation quest, Quest.@Nullable Position position, DecodeError error) {
         private static final StreamCodec<FriendlyByteBuf, Quest.Position> POSITION = StreamCodec.composite(
                 ByteBufCodecs.DOUBLE, Quest.Position::x, ByteBufCodecs.DOUBLE, Quest.Position::y, Quest.Position::new);

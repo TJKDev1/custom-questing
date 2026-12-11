@@ -397,8 +397,7 @@ public final class QuestLoader {
         if (chapter == null) {
             return false;
         }
-        ResourceLocation named = chapter.book();
-        Book book = books.get(named != null ? named : QuestIndex.defaultBook(books.keySet()));
+        Book book = books.get(QuestIndex.bookOf(chapter, books));
         return book != null && book.experimental();
     }
 
@@ -419,7 +418,8 @@ public final class QuestLoader {
 
     // Links the update and swaps it in, with the public parts of unchanged chapters taken from previous. Logs the files
     // it decoded that failed, the link problems in the chapters it changed, and the link problems elsewhere that the
-    // previous index didn't have. Returns the number of files with errors in the whole book.
+    // previous index didn't have, and the same for book files and chapters outside the loaded book. Returns the number
+    // of files with errors in the whole book.
     private int swap(Update update, BookSync previous, RegistryOps<?> ops) {
         Decoded next = update.decoded();
         QuestIndex linked = link(next);
@@ -435,7 +435,14 @@ public final class QuestLoader {
                 }
             }
         }
-        int withProblems = 0;
+        for (QuestIndex.BookProblem problem : linked.bookProblems()) {
+            boolean extra = problem.error().reason() == DecodeError.Reason.EXTRA_BOOK;
+            ResourceLocation file = extra ? Kind.BOOK.file(problem.id()) : Kind.CHAPTER.file(problem.id());
+            if (update.files().contains(file) || !index.bookProblems().contains(problem)) {
+                LOGGER.warn("{} {}{}", extra ? "Skipped" : "Moved", file, describe(problem.error()));
+            }
+        }
+        int withProblems = linked.bookProblems().size();
         for (int quest = 0; quest < linked.size(); quest++) {
             List<DecodeError> problems = linked.problems(quest);
             if (problems.isEmpty()) {

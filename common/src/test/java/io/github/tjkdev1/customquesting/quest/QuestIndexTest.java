@@ -49,6 +49,7 @@ class QuestIndexTest {
 
     @Test
     void questClaimOverridesItsBooksClaim() {
+        book.book("main", ", \"experimental\": true");
         book.book("zauto", ", \"claim\": \"auto\"");
         book.chapter("start", "");
         book.chapter("auto", ", \"book\": \"examplepack:zauto\"");
@@ -69,6 +70,7 @@ class QuestIndexTest {
 
     @Test
     void questsBookIsItsChaptersBookOrTheDefault() {
+        book.book("main", ", \"experimental\": true");
         book.book("zdark", ", \"theme\": \"examplepack:dark\"");
         book.chapter("start", "");
         book.chapter("dark", ", \"book\": \"examplepack:zdark\"");
@@ -91,6 +93,7 @@ class QuestIndexTest {
 
     @Test
     void listsChaptersOfABookByOrderThenId() {
+        book.book("main", ", \"experimental\": true");
         book.book("other", "");
         book.chapter("late", ", \"order\": 5");
         book.chapter("b_early", ", \"order\": -1");
@@ -102,6 +105,35 @@ class QuestIndexTest {
         assertEquals(List.of(id("b_early"), id("a_middle"), id("c_middle"), id("late")), index.chaptersOf(BOOK));
         assertEquals(List.of(id("elsewhere")), index.chaptersOf(id("other")));
         assertEquals(List.of(), index.chaptersOf(id("none")));
+        assertEquals(List.of(), index.bookProblems());
+    }
+
+    @Test
+    void stableBookTakesInTheChaptersOfOtherBooksAndReportsThem() {
+        book.book("main", ", \"claim\": \"auto\"");
+        book.book("second", "");
+        book.chapter("start", "");
+        book.chapter("elsewhere", ", \"book\": \"examplepack:second\"");
+        book.chapter("lost", ", \"book\": \"examplepack:missing\"");
+        book.quest("lost/quest", "");
+        QuestIndex index = book.build();
+
+        assertEquals(List.of(id("elsewhere"), id("lost"), id("start")), index.chaptersOf(BOOK));
+        assertEquals(List.of(), index.chaptersOf(id("second")));
+        int lost = index.indexOf(id("lost/quest"));
+        assertEquals(Claim.AUTO, index.book(lost).claim());
+        assertEquals(Claim.AUTO, index.claim(lost));
+        assertEquals(
+                List.of(
+                        new QuestIndex.BookProblem(
+                                id("elsewhere"),
+                                new DecodeError("/book", DecodeError.Reason.OTHER_BOOK, "examplepack:second")),
+                        new QuestIndex.BookProblem(
+                                id("lost"),
+                                new DecodeError("/book", DecodeError.Reason.OTHER_BOOK, "examplepack:missing")),
+                        new QuestIndex.BookProblem(
+                                id("second"), new DecodeError("", DecodeError.Reason.EXTRA_BOOK, "examplepack:main"))),
+                index.bookProblems());
     }
 
     @Test

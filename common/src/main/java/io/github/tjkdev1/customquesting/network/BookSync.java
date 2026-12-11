@@ -85,6 +85,9 @@ public final class BookSync {
             Set<ResourceLocation> changed) {
         List<ChapterManifest.Entry> entries = new ArrayList<>(order.size());
         List<ChapterManifest.Problem> problems = new ArrayList<>();
+        for (QuestIndex.BookProblem problem : index.bookProblems()) {
+            problems.add(new ChapterManifest.Problem(problem.id(), null, problem.error()));
+        }
         Map<ResourceLocation, Part> parts = new HashMap<>();
         for (ResourceLocation id : order) {
             Part part = previous.parts.get(id);
