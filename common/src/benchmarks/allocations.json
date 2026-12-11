@@ -1,4 +1,6 @@
 {
+  "io.github.tjkdev1.customquesting.client.book.QuestMapBenchmark.frame view=768": 3,
+  "io.github.tjkdev1.customquesting.client.book.QuestMapBenchmark.frame view=96": 0,
   "io.github.tjkdev1.customquesting.network.BookSyncBenchmark.repeatedRequest": 0,
   "io.github.tjkdev1.customquesting.network.BookSyncBenchmark.unknownChapter": 0,
   "io.github.tjkdev1.customquesting.platform.PlatformBenchmark.loaderName": 0,

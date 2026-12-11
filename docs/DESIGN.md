@@ -181,6 +181,8 @@ The network protocol has its own version number. A client whose protocol differs
 
 Each chapter's nodes sit in a spatial index. The map draws only what's on screen, batches dependency lines, and caches text layout. Both editors load chapters on demand and draw long lists virtually.
 
+On the quest map, one unit of a quest's `position` is 24 GUI pixels at zoom 1, the default theme's node size. Zoom runs from 0.25 to 4, and panning stops when the centre of the view reaches the edge of the chapter's quests. A dependency line is drawn when the client has both quests and at least one of them is on screen.
+
 ### Budgets
 
 Performance is a feature of this mod, not a cleanup task. Budgets apply to the scale fixture. Timing budgets are measured on GitHub's standard Linux runner.
@@ -303,7 +305,7 @@ The default theme is `assets/customquesting/customquesting/theme/default.json`, 
 - If a copy is broken, the loader logs a `warn` with the file, the pack, the JSON path and the reason, and skips that copy.
 - A book naming a theme that no pack ships gets the default theme.
 
-Each quest state has a node shape, an icon and a color. Shapes and icons are GUI sprites, and the default theme's shapes are white so the state's color tints them.
+Each quest state has a node shape, an icon and a color. Shapes and icons are GUI sprites, and the default theme's shapes are white so the state's color tints them. A quest's `shape` names a sprite in the folder of the state's shape, so `hexagon` with the default theme is `customquesting:theme/shape/hexagon`. Dependency lines take the theme's `lines` colors: `color`, and `highlight` for the lines and outline of the quest under the cursor.
 
 | State | Key | Meaning | Default shape and icon |
 |---|---|---|---|

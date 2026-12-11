@@ -44,8 +44,12 @@ import org.junit.jupiter.api.io.TempDir;
 class QuestBookScreenTest {
     private static final ResourceLocation PANEL = ResourceLocation.fromNamespaceAndPath("customquesting", "panel");
     private static final ResourceLocation SOUND = ResourceLocation.fromNamespaceAndPath("customquesting", "sound");
-    private static final Theme THEME =
-            new Theme(new Theme.Panel(PANEL, 1), Map.of(), Style.DEFAULT_FONT, new Theme.Sounds(SOUND, SOUND, SOUND));
+    private static final Theme THEME = new Theme(
+            new Theme.Panel(PANEL, 1),
+            Map.of(),
+            Style.DEFAULT_FONT,
+            new Theme.Sounds(SOUND, SOUND, SOUND),
+            new Theme.Lines(0xFF4B5563, 0xFFD6DBE3));
     private static final String QUESTS = "{}";
     private static final int TEXT = 0xFFE0E0E0;
     private static final int MUTED = 0xFF9098A0;
@@ -156,7 +160,14 @@ class QuestBookScreenTest {
 
         book.receive(new PublicChapter(chapter("chapter_1"), QUESTS));
         screen.follow(book);
-        assertEquals(new RecordingCanvas.Text("chapter_1", 158, 14, TEXT), last(render(screen, 0, 0)));
+        RecordingCanvas canvas = render(screen, 0, 0);
+        assertEquals(
+                new RecordingCanvas.Text("chapter_1", 158, 14, TEXT),
+                canvas.texts().getLast());
+        // The chapter has no quests, so its map draws nothing inside the area below the title.
+        assertEquals(
+                List.of(new RecordingCanvas.PushScissor(153, 34, 418, 231), new RecordingCanvas.PopScissor()),
+                canvas.calls().subList(canvas.calls().size() - 2, canvas.calls().size()));
     }
 
     @Test
@@ -279,7 +290,9 @@ class QuestBookScreenTest {
                 List.of(new Book.ChapterGroup("basics", new QuestText.Literal("Basics"), null)),
                 List.of(entry("wood", "basics", null)))));
 
-        assertEquals(new RecordingCanvas.Text("wood", 158, 14, TEXT), last(render(screen, 0, 0)));
+        assertEquals(
+                new RecordingCanvas.Text("wood", 158, 14, TEXT),
+                render(screen, 0, 0).texts().getLast());
     }
 
     @Test
@@ -289,7 +302,9 @@ class QuestBookScreenTest {
 
         assertTrue(screen.mouseClicked(50, 9, 0));
 
-        assertEquals(new RecordingCanvas.Text("chapter_1", 158, 14, TEXT), last(render(screen, 0, 0)));
+        assertEquals(
+                new RecordingCanvas.Text("chapter_1", 158, 14, TEXT),
+                render(screen, 0, 0).texts().getLast());
     }
 
     @Test
@@ -301,14 +316,17 @@ class QuestBookScreenTest {
         assertFalse(screen.mouseClicked(50, 35, 0));
         assertFalse(screen.mouseClicked(50, 100, 0));
         assertEquals(0, clicks);
-        assertEquals(new RecordingCanvas.Text("start", 158, 14, TEXT), last(render(screen, 0, 0)));
+        assertEquals(
+                new RecordingCanvas.Text("start", 158, 14, TEXT),
+                render(screen, 0, 0).texts().getLast());
     }
 
     @Test
     void wheelOverTheListScrollsIt() {
         QuestBookScreen screen = screen(cachedBook(numbered(100)));
 
-        assertFalse(screen.mouseScrolled(300, 100, 0, -1));
+        // Above the map, which zooms on the wheel.
+        assertFalse(screen.mouseScrolled(300, 20, 0, -1));
         assertTrue(screen.mouseScrolled(50, 100, 0, -1));
 
         assertEquals(

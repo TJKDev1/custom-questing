@@ -45,6 +45,14 @@
           "description": "The player's team completes a quest whose rewards the player claims by hand."
         }
       }
+    },
+    "lines": {
+      "description": "Dependency lines on the quest map.",
+      "type": "object",
+      "properties": {
+        "color": { "$ref": "#/$defs/color" },
+        "highlight": { "$ref": "#/$defs/color", "description": "Lines of the quest under the cursor." }
+      }
     }
   },
   "$defs": {
@@ -53,17 +61,18 @@
       "properties": {
         "shape": { "$ref": "#/$defs/sprite", "description": "Drawn tinted with color." },
         "icon": { "$ref": "#/$defs/sprite", "description": "Drawn over the shape." },
-        "color": {
-          "description": "#RRGGBB, or #AARRGGBB with alpha.",
-          "type": "string",
-          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
-        }
+        "color": { "$ref": "#/$defs/color" }
       }
     },
     "sound": {
       "description": "A sound event id, such as minecraft:ui.button.click.",
       "type": "string",
       "pattern": "^([a-z0-9_.-]+:)?[a-z0-9_./-]+$"
+    },
+    "color": {
+      "description": "#RRGGBB, or #AARRGGBB with alpha.",
+      "type": "string",
+      "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
     },
     "sprite": {
       "description": "A GUI sprite id: namespace:path names assets/<namespace>/textures/gui/sprites/<path>.png.",

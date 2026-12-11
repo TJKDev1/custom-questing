@@ -26,6 +26,7 @@ public final class SyncedProgress {
     private @Nullable ResourceLocation chapter;
     private final Map<ResourceLocation, ProgressUpdate.QuestProgress> quests = new HashMap<>();
     private final Set<ResourceLocation> frontier = new HashSet<>();
+    private int changes;
 
     public SyncedProgress(Consumer<OpenChapter> send) {
         this.send = send;
@@ -66,8 +67,14 @@ public final class SyncedProgress {
             opened = null;
             chapter = null;
             quests.clear();
+            changes++;
             send.accept(new OpenChapter(null));
         }
+    }
+
+    // Goes up with every update and every close, so a screen can tell when to read states again.
+    public int changes() {
+        return changes;
     }
 
     // The chapter whose progress the client holds.
@@ -120,6 +127,7 @@ public final class SyncedProgress {
     // An update sent before the server heard that the book closed keeps only its frontier changes. The next open gets
     // the chapter again.
     void receive(ProgressUpdate update) {
+        changes++;
         if (update.frontierReplaced()) {
             frontier.clear();
         }

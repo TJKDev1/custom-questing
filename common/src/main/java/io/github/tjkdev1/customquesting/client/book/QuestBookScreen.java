@@ -1,6 +1,7 @@
 package io.github.tjkdev1.customquesting.client.book;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.serialization.Codec;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.client.render.CanvasScreen;
 import io.github.tjkdev1.customquesting.client.render.QuestCanvas;
@@ -13,6 +14,7 @@ import io.github.tjkdev1.customquesting.client.ui.UiSound;
 import io.github.tjkdev1.customquesting.network.ChapterManifest;
 import io.github.tjkdev1.customquesting.platform.client.ClientPlatform;
 import io.github.tjkdev1.customquesting.quest.Book;
+import io.github.tjkdev1.customquesting.quest.Quest;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -53,14 +55,16 @@ public final class QuestBookScreen extends CanvasScreen {
     private final Theme theme;
     private final ScrollList list;
     private SyncedBook book;
+    private Codec<Quest> questCodec;
     private List<Row> rows = List.of();
     private @Nullable ResourceLocation selected;
     private String selectedTitle = "";
-    // The selected chapter's public part. Null while the server sends it.
-    private @Nullable String quests;
+    // The selected chapter's map. Null while the server sends the chapter.
+    private @Nullable QuestMap map;
     private String loadingText = "";
     private String emptyText = "";
     private int listRight;
+    private int mapLeft;
     private int hoveredRow = -1;
 
     // clickSound plays when a chapter row is clicked.
@@ -69,6 +73,7 @@ public final class QuestBookScreen extends CanvasScreen {
         this.theme = theme;
         list = new ScrollList(ROW_HEIGHT, this::renderRow, clickSound);
         this.book = book;
+        this.questCodec = codec(book);
         show(book);
     }
 
@@ -100,8 +105,16 @@ public final class QuestBookScreen extends CanvasScreen {
         return true;
     }
 
+    private static Codec<Quest> codec(SyncedBook book) {
+        return Quest.codec(
+                CustomQuesting.taskTypes(),
+                CustomQuesting.rewardTypes(),
+                book.manifest().book().experimental());
+    }
+
     private void show(SyncedBook shown) {
         book = shown;
+        questCodec = codec(shown);
         rows = rows(shown.manifest());
         list.setRowCount(rows.size());
         Optional<Row> kept = rows.stream()
@@ -111,7 +124,7 @@ public final class QuestBookScreen extends CanvasScreen {
         kept.or(() -> first).ifPresentOrElse(this::select, () -> {
             selected = null;
             selectedTitle = "";
-            quests = null;
+            map = null;
         });
     }
 
@@ -154,7 +167,27 @@ public final class QuestBookScreen extends CanvasScreen {
         ResourceLocation chapter = Objects.requireNonNull(row.chapter());
         selected = chapter;
         selectedTitle = row.title();
-        quests = book.open(chapter).orElse(null);
+        openMap(chapter);
+    }
+
+    private void openMap(ResourceLocation chapter) {
+        map = book.open(chapter)
+                .map(quests -> new QuestMap(
+                        chapter,
+                        ChapterMap.decode(
+                                chapter, quests, questCodec, book.manifest().problems()),
+                        theme))
+                .orElse(null);
+        setMapBounds();
+    }
+
+    // Below the chapter title, inside the panel's border.
+    private void setMapBounds() {
+        if (map != null) {
+            int border = theme.panel().border();
+            map.setBounds(
+                    mapLeft + border, MARGIN + ROW_HEIGHT + PADDING, width - MARGIN - border, height - MARGIN - border);
+        }
     }
 
     @Override
@@ -162,8 +195,10 @@ public final class QuestBookScreen extends CanvasScreen {
         loadingText = I18n.get("customquesting.screen.book.loading");
         emptyText = I18n.get("customquesting.screen.book.no_chapters");
         listRight = MARGIN + LIST_WIDTH;
+        mapLeft = listRight + GAP;
         int border = theme.panel().border();
         list.setBounds(MARGIN + border, MARGIN + border, listRight - border, height - MARGIN - border);
+        setMapBounds();
     }
 
     // Not @HotPath: it runs only while the book screen is open, and its allocations are the Optionals that
@@ -187,6 +222,9 @@ public final class QuestBookScreen extends CanvasScreen {
         if (selected != null) {
             progress.open(selected);
         }
+        if (map != null) {
+            map.update(progress);
+        }
     }
 
     @Override
@@ -198,8 +236,8 @@ public final class QuestBookScreen extends CanvasScreen {
     void follow(SyncedBook current) {
         if (current != book) {
             show(current);
-        } else if (selected != null && quests == null && !book.isRequested(selected)) {
-            quests = book.open(selected).orElse(null);
+        } else if (selected != null && map == null && !book.isRequested(selected)) {
+            openMap(selected);
         }
     }
 
@@ -208,7 +246,6 @@ public final class QuestBookScreen extends CanvasScreen {
         hoveredRow = list.rowAt(mouseX, mouseY);
         theme.panel().draw(canvas, MARGIN, MARGIN, listRight, height - MARGIN);
         list.render(canvas);
-        int mapLeft = listRight + GAP;
         theme.panel().draw(canvas, mapLeft, MARGIN, width - MARGIN, height - MARGIN);
         int textLeft = mapLeft + PADDING;
         if (selected == null) {
@@ -216,8 +253,10 @@ public final class QuestBookScreen extends CanvasScreen {
             return;
         }
         canvas.text(selectedTitle, textLeft, MARGIN + PADDING, TEXT_COLOR);
-        if (quests == null) {
+        if (map == null) {
             canvas.text(loadingText, textLeft, MARGIN + PADDING + ROW_HEIGHT, MUTED_TEXT_COLOR);
+        } else {
+            map.render(canvas, mouseX, mouseY);
         }
     }
 
@@ -250,21 +289,29 @@ public final class QuestBookScreen extends CanvasScreen {
             }
             return true;
         }
+        if (button == 0 && map != null && map.mouseClicked(mouseX, mouseY)) {
+            return true;
+        }
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        return list.mouseScrolled(mouseX, mouseY, scrollY) || super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+        return list.mouseScrolled(mouseX, mouseY, scrollY)
+                || (map != null && map.mouseScrolled(mouseX, mouseY, scrollY))
+                || super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
     }
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
-        return list.mouseDragged(mouseY) || super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
+        return list.mouseDragged(mouseY)
+                || (map != null && map.mouseDragged(dragX, dragY))
+                || super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
     }
 
     @Override
     public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        return list.mouseReleased() || super.mouseReleased(mouseX, mouseY, button);
+        boolean panned = map != null && map.mouseReleased();
+        return list.mouseReleased() || panned || super.mouseReleased(mouseX, mouseY, button);
     }
 }
