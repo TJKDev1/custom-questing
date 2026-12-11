@@ -192,7 +192,7 @@ Descriptions use a small markup: paragraphs, `**bold**`, `*italic*`, lists, and 
 | `<ponder:id>` | Button that opens every Ponder scene of item `id`, from the first |
 | `<ponder:id scene=id>` | Button that opens one Ponder scene of item `id`; see [COMPAT.md](COMPAT.md#ponder-links) |
 | `<guide:mod:path>` | Link into Patchouli, GuideME, Modonomicon or Lavender; see [COMPAT.md](COMPAT.md#link-schemes) |
-| `<quest:id>` | Link to another quest |
+| `<quest:id>` | Link to another quest in the same chapter. A link to a quest in another chapter, or to a quest hidden from the player, shows "another quest" as plain text, because the client never has that quest's title |
 | `<image:path width=N>` | Image from a resource pack |
 | `<key:id>` | The player's current binding for that key |
 

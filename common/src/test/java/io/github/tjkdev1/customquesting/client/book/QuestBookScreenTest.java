@@ -17,9 +17,11 @@ import io.github.tjkdev1.customquesting.network.PublicChapter;
 import io.github.tjkdev1.customquesting.platform.client.ClientPlatform;
 import io.github.tjkdev1.customquesting.quest.Book;
 import io.github.tjkdev1.customquesting.quest.Claim;
+import io.github.tjkdev1.customquesting.quest.QuestState;
 import io.github.tjkdev1.customquesting.quest.QuestText;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -99,7 +101,7 @@ class QuestBookScreenTest {
     }
 
     private QuestBookScreen screen(SyncedBook book) {
-        QuestBookScreen screen = new QuestBookScreen(book, THEME, () -> clicks++);
+        QuestBookScreen screen = new QuestBookScreen(book, THEME, () -> clicks++, QuestPanelTest.sources());
         screen.width = 427;
         screen.height = 240;
         screen.init();
@@ -431,6 +433,93 @@ class QuestBookScreenTest {
         public void registerItemUse(Predicate<ItemStack> use) {
             uses.add(use);
         }
+    }
+
+    // Quest b's node is centred at (213, 132), left of the quest panel, which spans x 238 to 418 from y 34. Quest a
+    // sits under the panel at x 357.
+    private static final String TWO_QUESTS = "{\"examplepack:pair/a\": {\"title\": \"A\", \"position\": [0, 0]},"
+            + " \"examplepack:pair/b\": {\"title\": \"B\", \"position\": [-6, 0],"
+            + " \"description\": \"See <quest:examplepack:pair/a>\"}}";
+
+    private QuestBookScreen screenWithTwoQuests() {
+        var states = new EnumMap<QuestState, Theme.NodeStyle>(QuestState.class);
+        for (QuestState state : QuestState.values()) {
+            states.put(state, new Theme.NodeStyle(PANEL, PANEL, 0xFFFFFFFF));
+        }
+        Theme theme = new Theme(THEME.panel(), states, THEME.font(), THEME.sounds(), THEME.lines());
+        ChapterManifest manifest = manifest(
+                List.of(),
+                List.of(new ChapterManifest.Entry(
+                        chapter("pair"),
+                        new QuestText.Literal("pair"),
+                        null,
+                        null,
+                        0,
+                        PublicChapter.hash(TWO_QUESTS))));
+        new ChapterCache(root, "server example.org").write(PublicChapter.hash(TWO_QUESTS), TWO_QUESTS);
+        QuestBookScreen screen = new QuestBookScreen(book(manifest), theme, () -> clicks++, QuestPanelTest.sources());
+        screen.width = 427;
+        screen.height = 240;
+        screen.init();
+        return screen;
+    }
+
+    private static boolean shows(RecordingCanvas canvas, String text) {
+        return canvas.texts().stream().anyMatch(drawn -> drawn.text().equals(text));
+    }
+
+    @Test
+    void clickingAQuestOpensItsPanelOverTheMap() {
+        QuestBookScreen screen = screenWithTwoQuests();
+        render(screen, 213, 132);
+
+        assertTrue(screen.mouseClicked(213, 132, 0));
+        screen.mouseReleased(213, 132, 0);
+
+        RecordingCanvas canvas = render(screen, -1, -1);
+        assertTrue(canvas.texts().contains(new RecordingCanvas.Text("B", 245, 41, TEXT)));
+        assertTrue(canvas.calls().contains(new RecordingCanvas.NineSlice(PANEL, 238, 34, 180, 197, 1)));
+    }
+
+    @Test
+    void linkInThePanelSelectsTheOtherQuestAndCloseShowsTheWholeMapAgain() {
+        QuestBookScreen screen = screenWithTwoQuests();
+        render(screen, 213, 132);
+        screen.mouseClicked(213, 132, 0);
+        screen.mouseReleased(213, 132, 0);
+        render(screen, -1, -1);
+
+        // "See " is 24 pixels, so the link starts at x 269 on the description's first line, y 69.
+        assertTrue(screen.mouseClicked(272, 72, 0));
+        assertTrue(shows(render(screen, -1, -1), "A"));
+
+        // The close text is its translation key in tests, 198 pixels wide, ending at the panel's padding.
+        assertTrue(screen.mouseClicked(240, 42, 0));
+        RecordingCanvas closed = render(screen, -1, -1);
+        assertFalse(shows(closed, "A"));
+        assertFalse(closed.calls().contains(new RecordingCanvas.NineSlice(PANEL, 238, 34, 180, 197, 1)));
+    }
+
+    @Test
+    void panelTakesTheWheelAndTheMapKeepsItsZoomBehindIt() {
+        QuestBookScreen screen = screenWithTwoQuests();
+        render(screen, 213, 132);
+        screen.mouseClicked(213, 132, 0);
+        screen.mouseReleased(213, 132, 0);
+        List<RecordingCanvas.Sprite> before = sprites(render(screen, -1, -1));
+
+        assertTrue(screen.mouseScrolled(300, 150, 0, 1));
+        assertFalse(screen.mouseDragged(300, 150, 0, 0, 0));
+        assertFalse(screen.mouseReleased(300, 150, 0));
+
+        assertEquals(before, sprites(render(screen, -1, -1)));
+    }
+
+    private static List<RecordingCanvas.Sprite> sprites(RecordingCanvas canvas) {
+        return canvas.calls().stream()
+                .filter(RecordingCanvas.Sprite.class::isInstance)
+                .map(RecordingCanvas.Sprite.class::cast)
+                .toList();
     }
 
     private static RecordingCanvas.Call last(RecordingCanvas canvas) {

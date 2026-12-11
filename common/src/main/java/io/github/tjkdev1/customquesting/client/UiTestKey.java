@@ -7,6 +7,7 @@ import io.github.tjkdev1.customquesting.client.ui.TextClipboard;
 import io.github.tjkdev1.customquesting.client.ui.UiTestScreen;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 
 // Opens the UI toolkit test screen. The loaders register it only in development runs, so players never see it.
@@ -21,7 +22,7 @@ public final class UiTestKey {
             ResourceLocation font =
                     ThemeLoader.INSTANCE.find(ThemeLoader.DEFAULT).font();
             minecraft.setScreen(new UiTestScreen(
-                    new FontGlyphAdvances(minecraft.font.getSplitter(), font),
+                    new FontGlyphAdvances(minecraft.font.getSplitter(), Style.EMPTY.withFont(font)),
                     TextClipboard.of(minecraft.keyboardHandler),
                     font));
         }

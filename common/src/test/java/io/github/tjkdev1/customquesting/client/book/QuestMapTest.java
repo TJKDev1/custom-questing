@@ -236,6 +236,35 @@ class QuestMapTest {
     }
 
     @Test
+    void selectingAndDeselectingKeepsPanAndZoom() {
+        QuestMap map = map(
+                Map.of(id("a"), quest(0, 0, 1, null, List.of()), id("b"), quest(10, 0, 1, null, List.of())), List.of());
+        map.mouseClicked(10, 10);
+        map.mouseDragged(-24, 0);
+        map.mouseReleased();
+        map.mouseScrolled(100, 100, 1);
+        List<RecordingCanvas.Sprite> before = shapes(render(map, -1, -1));
+
+        map.select(id("b"));
+        assertEquals(Optional.of(id("b")), map.selected());
+        map.select(id("a"));
+        map.deselect();
+
+        assertEquals(Optional.empty(), map.selected());
+        assertEquals(before, shapes(render(map, -1, -1)));
+    }
+
+    @Test
+    void selectingAQuestNotInTheChapterKeepsTheSelection() {
+        QuestMap map = map(Map.of(id("a"), quest(0, 0, 1, null, List.of())), List.of());
+        map.select(id("a"));
+
+        map.select(id("elsewhere"));
+
+        assertEquals(Optional.of(id("a")), map.selected());
+    }
+
+    @Test
     void clickOutsideTheViewIsNotTheMaps() {
         QuestMap map = map(Map.of(id("a"), quest(0, 0, 1, null, List.of())), List.of());
 
