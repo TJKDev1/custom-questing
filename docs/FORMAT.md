@@ -114,7 +114,7 @@ These work with every mod's content without compat code, because they match on r
 | `observe` | The player looks at a matching block or entity | Raycast while the quest is tracked |
 | `checkmark` | The player clicks it | Nothing |
 
-Every counting task accepts `count` and `"distinct": true`, as in "eat 20 different foods", and `"automation": true`, which counts [fake players](DESIGN.md#progress-and-teams). `criterion` conditions use the trigger's own Mojang codec; the web editor treats them like `predicate`.
+Every counting task accepts `count` and `"distinct": true`, as in "eat 20 different foods", and `"automation": true`, which counts [fake players](DESIGN.md#progress-and-teams). A trigger doesn't say which thing an event was about, so a `criterion` task with `distinct` counts every event. `criterion` conditions use the trigger's own Mojang codec; the web editor treats them like `predicate`.
 
 ### Task fields
 

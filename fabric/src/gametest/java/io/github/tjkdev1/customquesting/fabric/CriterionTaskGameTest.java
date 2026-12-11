@@ -13,7 +13,7 @@ import net.minecraft.gametest.framework.TestFunction;
 public final class CriterionTaskGameTest {
     @GameTestGenerator
     public static List<TestFunction> criterionTasks() {
-        return CriterionTaskGameTests.create(FabricGameTest.EMPTY_STRUCTURE);
+        return CriterionTaskGameTests.create(FabricGameTest.EMPTY_STRUCTURE, FakePlayer::get);
     }
 
     @GameTestGenerator

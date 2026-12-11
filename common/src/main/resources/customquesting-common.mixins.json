@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "io.github.tjkdev1.customquesting.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["ItemStackMixin", "PlayerAdvancementsAccessor", "PlayerAdvancementsMixin", "QuickCraftMixin", "SwapCraftMixin"],
+  "mixins": ["ItemStackMixin", "PlayerAdvancementsAccessor", "PlayerAdvancementsMixin", "QuickCraftMixin", "SimpleCriterionTriggerMixin", "SwapCraftMixin"],
   "injectors": {
     "defaultRequire": 1
   }

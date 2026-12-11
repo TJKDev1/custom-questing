@@ -76,7 +76,6 @@ public final class QuestReloadGameTests {
             "tasks customquesting:breed",
             "tasks customquesting:brew",
             "tasks customquesting:craft",
-            "tasks customquesting:criterion",
             "tasks customquesting:enchant",
             "tasks customquesting:energy",
             "tasks customquesting:fish",

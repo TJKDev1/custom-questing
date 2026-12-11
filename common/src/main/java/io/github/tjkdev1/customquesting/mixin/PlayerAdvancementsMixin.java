@@ -14,9 +14,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 // Criterion task listeners end in PlayerAdvancements.award, which would put an empty progress entry for the task's
 // synthetic advancement into the player's progress map. NeoForge's AdvancementEvent.AdvancementProgressEvent fires
 // inside award only when progress is granted, which never happens for a task's advancement, and can't cancel. Fabric
-// API has no advancement event. Join and reload events exist on both loaders, but the second injection re-adds task
-// listeners at the moment vanilla re-adds its own, in the mixin the first injection needs anyway. See
-// docs/COMPAT.md#criterion-tasks.
+// API has no advancement event. Join, leave and reload events exist on both loaders, but the other injections add and
+// drop task listeners at the moment vanilla does the same for its own, in the mixin the first injection needs anyway.
+// See docs/COMPAT.md#criterion-tasks.
 @Mixin(PlayerAdvancements.class)
 abstract class PlayerAdvancementsMixin {
     // The handlers are package-private because Error Prone reports private methods that nothing in Java calls.
@@ -25,7 +25,7 @@ abstract class PlayerAdvancementsMixin {
             AdvancementHolder holder, String criterion, CallbackInfoReturnable<Boolean> callback) {
         PlayerAdvancements advancements = (PlayerAdvancements) (Object) this;
         ServerPlayer player = ((PlayerAdvancementsAccessor) advancements).customquesting$player();
-        if (CriterionTaskTracker.INSTANCE.award(advancements, player.getUUID(), holder)) {
+        if (CriterionTaskTracker.INSTANCE.award(advancements, player, player.getUUID(), holder)) {
             callback.setReturnValue(false);
         }
     }
@@ -36,5 +36,13 @@ abstract class PlayerAdvancementsMixin {
         PlayerAdvancements advancements = (PlayerAdvancements) (Object) this;
         ServerPlayer player = ((PlayerAdvancementsAccessor) advancements).customquesting$player();
         CriterionTaskTracker.INSTANCE.registerListeners(advancements, player.getUUID());
+    }
+
+    // Covers leaving, and /reload before it loads again.
+    @Inject(method = "stopListening", at = @At("HEAD"))
+    void customquesting$stopTaskListeners(CallbackInfo callback) {
+        PlayerAdvancements advancements = (PlayerAdvancements) (Object) this;
+        ServerPlayer player = ((PlayerAdvancementsAccessor) advancements).customquesting$player();
+        CriterionTaskTracker.INSTANCE.stopListening(advancements, player.getUUID());
     }
 }

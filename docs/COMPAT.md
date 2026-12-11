@@ -46,7 +46,7 @@ Every task type is one of four shapes. The core implements progress storage, net
 | `submission` | The player has or hands in an amount | A [resource type](#resources-and-stores) and a filter |
 | `manual` | The player clicks it | Nothing |
 
-`counter` tasks accept `"distinct": true`, which counts different matching things instead of events: "eat 20 different foods", "catch 10 different species". The event source supplies the key that identifies "different".
+`counter` tasks accept `"distinct": true`, which counts different matching things instead of events: "eat 20 different foods", "catch 10 different species". The event source supplies the key that identifies "different". A criterion task's source has none, so `distinct` counts every event.
 
 Authors never see shapes. A file says `"type": "cobblemon:catch"`; the shape is how that type is built.
 
@@ -62,7 +62,7 @@ How it works, checked against the 1.21.7 Mojang-mapped jar and again in the 1.21
 
 - `SimpleCriterionTrigger.addPlayerListener(PlayerAdvancements, Listener)` is public. We add a `Listener` whose `AdvancementHolder` is a synthetic holder with an id in our namespace. That holder never enters the advancement tree.
 - When the trigger fires and the conditions match, vanilla calls `Listener.run`, which calls `PlayerAdvancements.award(holder, criterion)`.
-- One mixin injects at the head of `PlayerAdvancements.award`. If the holder is one of ours, it records quest progress and cancels. Vanilla advancements are untouched. Telling ours apart is one map lookup by holder id.
+- One mixin injects at the head of `PlayerAdvancements.award`. If the holder is one of ours, it records quest progress and cancels. Vanilla advancements are untouched. Ours are told apart by the holder id's namespace and path prefix, without a map lookup.
 - The mixin lives in `common`, and both loaders apply it. It hands everything to `CriterionTaskTracker`. NeoForge's `AdvancementEvent.AdvancementProgressEvent` can't replace it: it fires inside `award` only when progress is granted, which never happens for a task's advancement, and it can't cancel. Fabric API for 1.21.1 has no advancement module.
 
 Most generic tasks become named forms of vanilla triggers with friendlier fields: `kill` is `player_killed_entity`, `fish` is `fishing_rod_hooked`. The full mapping is in [FORMAT.md](FORMAT.md#generic-tasks). Any mod that registers its own triggers works with no code, and the `editor-data` export lists every registered trigger for autocomplete.
@@ -77,8 +77,9 @@ Checked in the bytecode:
 What follows from that:
 
 - **Listen only on the frontier.** Register listeners for the tasks of quests that are available and incomplete. Add them when a quest becomes available and remove them when it completes. A book of 2,000 quests then has tens of listeners per player, not thousands.
-- **Re-register on load.** The same mixin injects at the tail of `PlayerAdvancements.registerListeners(ServerAdvancementManager)` and re-adds the frontier for that player. `load` calls it from the constructor, which runs on join, and from `reload`, which runs on `/reload` after removing every listener. Leaving needs no handling.
-- **One holder per task.** `Listener` is a record compared by value, so each task gets its own synthetic holder id, `customquesting:task/<quest>/<task id>`, using the task's stable [id](FORMAT.md#data-model).
+- **Re-register on load.** The same mixin injects at the tail of `PlayerAdvancements.registerListeners(ServerAdvancementManager)` and re-adds the frontier for that player. `load` calls it from the constructor, which runs on join, and from `reload`, which runs on `/reload` after removing every listener. An injection at the head of `stopListening`, which runs on leaving and on `/reload`, drops the player's `PlayerAdvancements`, so a task started while none are registered waits for the next `registerListeners`.
+- **One holder per task.** `Listener` is a record compared by value, so each task gets its own synthetic holder id, `customquesting:task/<quest namespace>/<quest path>/<task id>`, using the task's stable [id](FORMAT.md#data-model).
+- **One listener per member.** Each online member of a team listens on their own `PlayerAdvancements`, and an event adds once to the team's count through the `counter` [shape](#task-shapes). `award` doesn't say which player fired the trigger. On Fabric, Fabric API keeps the owner as the player of the `PlayerAdvancements` a fake player with the owner's UUID shares, so a mixin at the head and return of `SimpleCriterionTrigger.trigger` records the player that fired it, and a fake player counts only for tasks with `automation`. NeoForge gives a fake player its own `PlayerAdvancements`, with no task listeners, so the mixin at the head tests the started tasks of the online player with the fake player's UUID against the event itself. An event from a trigger that doesn't extend `SimpleCriterionTrigger` counts as the owner's on Fabric, and a NeoForge fake player's doesn't count.
 
 ### Proving it
 
@@ -104,7 +105,7 @@ Without the cancel in step 3, vanilla's `award` would still neither save nor sen
 | 1,000 | 9.9 µs | 31.1 µs | 26.7 µs |
 
 - Full dispatch is `CriteriaTriggers.INVENTORY_CHANGED.trigger` on a GameTest server, averaged over 1,000,000 calls after 200,000 warm-up calls. Most of it is vanilla's own. A new player already has 1,420 advancement criteria listening on `inventory_changed`, most of them recipe unlocks, and vanilla allocates about 4.8 KB per event.
-- `CriterionTaskTracker.award` takes 6 to 19 ns for a task and 2 to 5 ns for a vanilla advancement across the two JMH runs, with 0 bytes allocated. Called through the mixin on a GameTest server, it takes 6 to 9 ns and allocates 0 bytes, so the JIT removes the `CallbackInfoReturnable` that the cancellable injection creates.
+- `CriterionTaskTracker.award` took 6 to 19 ns for a task and 2 to 5 ns for a vanilla advancement across the two JMH runs, with 0 bytes allocated. Called through the mixin on a GameTest server, it took 6 to 9 ns and allocated 0 bytes, so the JIT removes the `CallbackInfoReturnable` that the cancellable injection creates. Since tasks count on team progress, `award` adds to the team's count through `QuestStates`. On 2026-12-10 it took 81 to 125 ns for a task and 3 to 4 ns for a vanilla advancement, still with 0 bytes allocated. On the same machine in the same session, the earlier code took 33 to 77 ns and 7 to 19 ns. `triggerFake`, the head of a trigger call from a NeoForge fake player whose owner has 10, 100 or 1,000 started tasks with one matching, took 0.11, 0.65 and 7.8 µs, with 0 bytes allocated.
 - The JMH loop allocates 40 B per event at 100 listeners and 96 B at 1,000, in the parts copied from vanilla: iterating the `HashSet` and testing the item predicates. `award` on its own allocates nothing. In six later runs the loop allocated 0 or 40 B at 10 and 100 listeners, and 64 to 96 B at 1,000, depending on what the JIT removed in each fork, so the [allocation check](../CONTRIBUTING.md#allocation-check) leaves it out.
 - Step 4 passes. 100 listeners add 1.9 µs per event on NeoForge, so 20 players fit in 5% of a tick at up to 65 such events per player per tick. The 0.25 ms server tick budget in [DESIGN.md](DESIGN.md#budgets) allows 6 per player per tick, with all 100 listeners on one trigger. No filtering by condition is needed.
 

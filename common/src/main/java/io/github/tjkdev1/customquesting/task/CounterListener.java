@@ -4,13 +4,14 @@ import io.github.tjkdev1.customquesting.HotPath;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.quest.CounterTask;
 import io.github.tjkdev1.customquesting.quest.Entry;
+import net.minecraft.resources.ResourceLocation;
 
 // A counter task started for one player.
 final class CounterListener<F, E> {
     private final TaskShape.Counter<F, E> shape;
     final QuestStates.Frontier frontier;
     final int quest;
-    private final Entry<CounterTask<F>> task;
+    final Entry<CounterTask<F>> task;
     boolean stopped;
 
     CounterListener(
@@ -37,9 +38,9 @@ final class CounterListener<F, E> {
         if ((fake && !counter.automation()) || !shape.filter().test(counter.fields(), event)) {
             return true;
         }
-        if (counter.distinct()) {
-            frontier.states()
-                    .addDistinct(frontier.team(), quest, task, shape.source().key(event));
+        ResourceLocation key = counter.distinct() ? shape.source().key(event) : null;
+        if (key != null) {
+            frontier.states().addDistinct(frontier.team(), quest, task, key);
         } else {
             frontier.states().add(frontier.team(), quest, task, 1);
         }
