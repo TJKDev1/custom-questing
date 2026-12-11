@@ -24,14 +24,17 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Predicate;
 import java.util.stream.Stream;
 import net.minecraft.SharedConstants;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.AdvancementRequirements;
 import net.minecraft.advancements.AdvancementRewards;
+import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.advancements.CriterionTrigger;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
+import net.minecraft.advancements.critereon.SimpleCriterionTrigger;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.RegistryOps;
@@ -39,6 +42,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.Bootstrap;
 import net.minecraft.server.PlayerAdvancements;
 import net.minecraft.server.ServerAdvancementManager;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -59,7 +63,9 @@ import org.openjdk.jmh.annotations.Warmup;
 // them waits for.
 // dispatch repeats the listener loop of SimpleCriterionTrigger.trigger, minus the LootContext it builds once per
 // event, and passes the match to CriterionTaskTracker.award as PlayerAdvancementsMixin does. See
-// docs/COMPAT.md#proving-it.
+// docs/COMPAT.md#proving-it. fakePlayerEvent is what SimpleCriterionTriggerMixin adds to an inventory_changed event
+// from
+// a NeoForge fake player with the player's UUID, whose advancements are another object, when one task matches.
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(TimeUnit.NANOSECONDS)
 @Fork(1)
@@ -91,6 +97,10 @@ public class CriterionTaskBenchmark {
             null, null, new ServerAdvancementManager(null), Path.of("missing-advancements.json"), null);
     // A single-item condition never reads the inventory, so it needs no player.
     private final Inventory inventory = new Inventory(null);
+    private final Predicate<SimpleCriterionTrigger.SimpleInstance> oneTask = this::firstTested;
+    private int tested;
+    private final PlayerAdvancements fakeAdvancements = new PlayerAdvancements(
+            null, null, new ServerAdvancementManager(null), Path.of("missing-advancements.json"), null);
     private final AdvancementHolder vanillaHolder =
             new AdvancementHolder(ResourceLocation.withDefaultNamespace("story/root"), ADVANCEMENT);
     private ItemStack pickedUp = ItemStack.EMPTY;
@@ -121,7 +131,7 @@ public class CriterionTaskBenchmark {
                             ops,
                             "{\"title\": \"q" + i + "\", \"tasks\": [{\"id\": \"task\", \"type\":"
                                     + " \"customquesting:criterion\", \"trigger\": \"minecraft:inventory_changed\","
-                                    + " \"conditions\": {\"items\": [{\"items\": \""
+                                    + " \"automation\": true, \"conditions\": {\"items\": [{\"items\": \""
                                     + BuiltInRegistries.ITEM.getKey(item)
                                     + "\"}]}, \"count\": " + Integer.MAX_VALUE + "}]}"));
             AdvancementHolder holder = new AdvancementHolder(CriterionTaskTracker.holderId(quest, "task"), ADVANCEMENT);
@@ -174,5 +184,23 @@ public class CriterionTaskBenchmark {
             }
         }
         return awarded;
+    }
+
+    @Benchmark
+    @Covers({
+        "io.github.tjkdev1.customquesting.task.CriterionTaskTracker#triggering",
+        "io.github.tjkdev1.customquesting.task.CriterionTaskTracker#triggerFake"
+    })
+    public void fakePlayerEvent() {
+        tested = 0;
+        ServerPlayer previous = tracker.triggering(null);
+        tracker.triggerFake(CriteriaTriggers.INVENTORY_CHANGED, player, fakeAdvancements, null, oneTask);
+        tracker.triggering(previous);
+    }
+
+    // Matches the first task tested in each event. Vanilla's own tests of the conditions allocate on some forks; see
+    // jmhAllocations in common/build.gradle.kts.
+    private boolean firstTested(SimpleCriterionTrigger.SimpleInstance instance) {
+        return tested++ == 0;
     }
 }
