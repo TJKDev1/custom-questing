@@ -118,11 +118,13 @@ public final class QuestStates {
         }
     }
 
+    @HotPath
     public long count(UUID team, int quest, Entry<?> task) {
         return store.team(team).count(index.id(quest), task.id());
     }
 
     // Negative after a book update that lowered the task's target below its count.
+    @HotPath
     public long remaining(UUID team, int quest, Entry<?> task) {
         return target(task) - count(team, quest, task);
     }

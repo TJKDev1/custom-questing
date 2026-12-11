@@ -100,7 +100,7 @@ public class CounterTaskBenchmark {
     @Covers({
         "io.github.tjkdev1.customquesting.task.EventSource#fire",
         "io.github.tjkdev1.customquesting.task.CounterListener#fire",
-        "io.github.tjkdev1.customquesting.task.CounterListener#isActive",
+        "io.github.tjkdev1.customquesting.task.TaskListener#isActive",
         "io.github.tjkdev1.customquesting.progress.QuestStates.Frontier#isListening",
         "io.github.tjkdev1.customquesting.progress.QuestStates#incomplete",
         "io.github.tjkdev1.customquesting.progress.QuestStates#progressed",
@@ -119,7 +119,7 @@ public class CounterTaskBenchmark {
     @Covers({
         "io.github.tjkdev1.customquesting.task.EventSource#fire",
         "io.github.tjkdev1.customquesting.task.CounterListener#fire",
-        "io.github.tjkdev1.customquesting.task.CounterListener#isActive",
+        "io.github.tjkdev1.customquesting.task.TaskListener#isActive",
         "io.github.tjkdev1.customquesting.progress.QuestStates.Frontier#isListening",
         "io.github.tjkdev1.customquesting.progress.QuestStates#incomplete",
         "io.github.tjkdev1.customquesting.progress.QuestStates#progressed",

@@ -22,6 +22,8 @@ import net.minecraft.world.level.GameType;
 
 // Each loader registers these through a @GameTestGenerator method and passes its empty structure. Each test migrates
 // the server's progress to this book, which a login in another test would undo, so each runs in a batch of its own.
+// Without consume, a task is checked at the end of a tick, so those tests wait two ticks. A real client's connection
+// calls doTick every tick; a test player's isn't ticked, so the tests call it.
 public final class SubmissionGameTests {
     private static final String BATCH = "customquesting_submissions_";
     private static final ResourceLocation HOLD = id("submissions/hold");
@@ -53,6 +55,51 @@ public final class SubmissionGameTests {
 
     public static List<TestFunction> create(String emptyStructure) {
         return List.of(
+                test(emptyStructure, "itemtaskcompleteswhentheinventoryholdsthecount", (helper, player) -> {
+                    give(player, 2);
+                    helper.startSequence()
+                            .thenExecuteAfter(2, () -> {
+                                assertComplete(helper, player, HOLD, false);
+                                give(player, 1);
+                            })
+                            .thenExecuteAfter(2, () -> {
+                                assertComplete(helper, player, HOLD, true);
+                                helper.assertValueEqual(player.getInventory().countItem(Items.STONE), 3, "the stone");
+                                TestPlayers.leave(player);
+                            })
+                            .thenSucceed();
+                }),
+                test(emptyStructure, "xptaskcompleteswhentheplayerhasthelevels", (helper, player) -> {
+                    player.setExperienceLevels(4);
+                    player.doTick();
+                    helper.startSequence()
+                            .thenExecuteAfter(2, () -> {
+                                assertComplete(helper, player, HOLD, false);
+                                player.giveExperienceLevels(1);
+                                player.doTick();
+                            })
+                            .thenExecuteAfter(2, () -> {
+                                assertComplete(helper, player, HOLD, true);
+                                helper.assertValueEqual(player.experienceLevel, 5, "the levels");
+                                TestPlayers.leave(player);
+                            })
+                            .thenSucceed();
+                }),
+                test(emptyStructure, "aspectatorstasksarecheckedwhentheplayerleavesspectatormode", (helper, player) -> {
+                    player.setGameMode(GameType.SPECTATOR);
+                    // Without doTick, the level change itself marks nothing; only the start does.
+                    player.setExperienceLevels(5);
+                    helper.startSequence()
+                            .thenExecuteAfter(2, () -> {
+                                assertComplete(helper, player, HOLD, false);
+                                player.setGameMode(GameType.SURVIVAL);
+                            })
+                            .thenExecuteAfter(2, () -> {
+                                assertComplete(helper, player, HOLD, true);
+                                TestPlayers.leave(player);
+                            })
+                            .thenSucceed();
+                }),
                 test(emptyStructure, "handinstakeonlythefullamount", (helper, player) -> {
                     QuestStates states = QuestStates.of(player.server, INDEX);
                     player.getInventory().add(new ItemStack(Items.DIRT, 4));
@@ -70,8 +117,13 @@ public final class SubmissionGameTests {
                     helper.assertValueEqual(player.getInventory().countItem(Items.DIRT), 2, "the dirt left");
                     helper.assertValueEqual(player.experienceLevel, 4, "the levels left");
                     assertComplete(helper, player, HAND_IN, true);
-                    TestPlayers.leave(player);
-                    helper.succeed();
+                    // Next's task without consume starts now, and the player still holds dirt.
+                    helper.startSequence()
+                            .thenExecuteAfter(2, () -> {
+                                assertComplete(helper, player, NEXT, true);
+                                TestPlayers.leave(player);
+                            })
+                            .thenSucceed();
                 }),
                 test(emptyStructure, "handinsthequestortaskdoesntallowarerejected", (helper, player) -> {
                     QuestStates states = QuestStates.of(player.server, INDEX);
@@ -115,6 +167,12 @@ public final class SubmissionGameTests {
             QuestStates.of(player.server, INDEX).loggedIn(player.getUUID(), player.getUUID());
             body.accept(helper, player);
         });
+    }
+
+    // Sends the change through the inventory menu, as the player's next tick would.
+    private static void give(ServerPlayer player, int stone) {
+        player.getInventory().add(new ItemStack(Items.STONE, stone));
+        player.containerMenu.broadcastChanges();
     }
 
     private static void assertComplete(

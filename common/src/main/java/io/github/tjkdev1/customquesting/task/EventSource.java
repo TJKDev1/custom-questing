@@ -10,8 +10,8 @@ import java.util.function.Function;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 
-// Where a counter task type's events come from, such as a loader's block-break event. Holds the counter tasks started
-// for each player. Runs on the server thread only.
+// Where a counter task type's events come from, such as a loader's block-break event. Holds the tasks started for
+// each player. Runs on the server thread only.
 public final class EventSource<E> extends CounterSource<E> {
     private final Function<? super E, ResourceLocation> key;
     private final Object2ObjectOpenHashMap<UUID, Started<E>> listeners = new Object2ObjectOpenHashMap<>();
@@ -50,13 +50,18 @@ public final class EventSource<E> extends CounterSource<E> {
         }
     }
 
+    @HotPath
+    boolean isStarted(UUID player) {
+        return listeners.containsKey(player);
+    }
+
     @Override
     ResourceLocation key(E event) {
         return key.apply(event);
     }
 
     @Override
-    void start(UUID player, CounterListener<?, E> listener) {
+    void start(UUID player, TaskListener<E> listener) {
         Started<E> started = listeners.get(player);
         if (started == null) {
             started = new Started<>();
@@ -72,7 +77,7 @@ public final class EventSource<E> extends CounterSource<E> {
             return;
         }
         for (int i = 0; i < started.size(); i++) {
-            CounterListener<?, E> listener = started.get(i);
+            TaskListener<E> listener = started.get(i);
             if (listener.frontier == frontier && listener.quest == quest) {
                 listener.stopped = true;
             }
@@ -86,7 +91,7 @@ public final class EventSource<E> extends CounterSource<E> {
         }
         int kept = 0;
         for (int i = 0; i < started.size(); i++) {
-            CounterListener<?, E> listener = started.get(i);
+            TaskListener<E> listener = started.get(i);
             if (listener.isActive()) {
                 started.set(kept++, listener);
             }
@@ -97,9 +102,9 @@ public final class EventSource<E> extends CounterSource<E> {
         }
     }
 
-    // One player's started counter tasks. Completing a quest stops and starts tasks while the event that completed it
+    // One player's started tasks. Completing a quest stops and starts tasks while the event that completed it
     // is still being handled, so the list is compacted only once no event is iterating it.
-    private static final class Started<E> extends ObjectArrayList<CounterListener<?, E>> {
+    private static final class Started<E> extends ObjectArrayList<TaskListener<E>> {
         private int firing;
     }
 }

@@ -13,6 +13,7 @@ import io.github.tjkdev1.customquesting.progress.CompletionNotices;
 import io.github.tjkdev1.customquesting.progress.ProgressSync;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.progress.RewardClaims;
+import io.github.tjkdev1.customquesting.task.Submissions;
 import io.github.tjkdev1.customquesting.team.TeamChanges;
 import java.util.UUID;
 import net.minecraft.server.level.ServerPlayer;
@@ -98,6 +99,7 @@ public final class CustomQuestingNeoForge {
                 ServerStartedEvent.class,
                 event -> CompletionNotices.serverStarted(event.getServer(), QUEST_LOADER::index));
         NeoForge.EVENT_BUS.addListener(ServerStoppedEvent.class, event -> CompletionNotices.serverStopped());
+        NeoForge.EVENT_BUS.addListener(ServerTickEvent.Post.class, event -> Submissions.tick(event.getServer()));
         modBus.addListener(RegisterEvent.class, NeoForgePlatform::registerSoundEvents);
         BookSync.register(QUEST_LOADER::sync);
         NeoForge.EVENT_BUS.addListener(
