@@ -198,7 +198,7 @@ Performance is a feature of this mod, not a cleanup task. Budgets apply to the s
 | Allocations in our code per event, from the point vanilla hands it to us | Zero | Every PR |
 | Web editor opening the scale fixture | Under 1 s to an interactive map | Nightly |
 
-Vanilla's own trigger dispatch allocates per event, so the allocation budget starts where our listener is called.
+Vanilla's own trigger dispatch allocates per event, so the allocation budget starts where our listener is called. The quest event listener in `compat/kubejs` is an exception: with no script listening it allocates nothing, but a listening script gets one event object per event, as KubeJS requires. Its methods aren't `@HotPath`, because no benchmark in `common` can load KubeJS.
 
 `ScaleBenchmark` times the two steps of a load, on one thread, for the whole scale fixture:
 

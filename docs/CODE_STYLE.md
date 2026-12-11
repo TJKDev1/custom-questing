@@ -105,7 +105,7 @@ Books reach 10,000 quests; see [DESIGN.md](DESIGN.md#scale).
 
 - Nothing iterates the whole book, all chapters, or all teams per tick, per event, or per packet. Use the indexes.
 - Work per event is bounded by the team's frontier, not by book size.
-- **Hot paths allocate nothing:** per-tick, per-event, per-frame and per-packet code. Mark each such method `@HotPath`. An Error Prone check bans streams, capturing lambdas, boxing, varargs and string building inside it, and fails the build if no JMH benchmark covers it. Reuse buffers.
+- **Hot paths allocate nothing:** per-tick, per-event, per-frame and per-packet code. Mark each such method `@HotPath`. An Error Prone check bans streams, capturing lambdas, boxing, varargs and string building inside it, and fails the build if no JMH benchmark covers it. Reuse buffers. The one exception is the KubeJS listener; see [DESIGN.md](DESIGN.md#budgets).
 - `HotPathCheck` in `errorprone-checks/` is that check. A benchmark covers a method when a `@Benchmark` method in `common/src/benchmarks/java` carries `@Covers("io.github.tjkdev1.customquesting.task.CriterionTaskTracker#award")`, naming the class and method. The check skips code inside a `throw` statement, which runs only after an invariant broke.
 - Collections of ids use primitive-keyed maps from fastutil, which Minecraft already ships. Never `Map<Integer, ...>` on a hot path.
 - Anything derived from the book is computed once on load and cached: layouts, dependency edges, search tokens, text layout. Caches are invalidated by reload, not by time.
