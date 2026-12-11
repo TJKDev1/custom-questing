@@ -100,6 +100,10 @@ subprojects {
                 includeGroup("earth.terrarium.olympus")
             }
         }
+        exclusiveContent {
+            forRepository { maven("https://maven.latvian.dev/releases") { name = "KubeJS" } }
+            filter { includeGroup("dev.latvian.mods") }
+        }
     }
 
     dependencies {

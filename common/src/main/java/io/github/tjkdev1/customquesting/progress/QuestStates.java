@@ -130,35 +130,40 @@ public final class QuestStates {
     // Adds to a task's count, up to the count at which the task is done, and completes the quest once its tasks are
     // done.
     @HotPath
-    public void add(UUID team, int quest, Entry<?> task, long amount) {
+    public void add(UUID team, UUID player, int quest, Entry<?> task, long amount) {
         TeamProgress progress = incomplete(team, quest, task);
         ResourceLocation id = index.id(quest);
         long remaining = target(task) - progress.count(id, task.id());
         if (remaining <= 0) {
-            completeIfDone(team, quest, progress);
+            completeIfDone(team, player, quest, progress);
             return;
         }
         boolean started = !progress.hasProgress(id);
-        progressed(team, quest, task, progress, started, progress.add(id, task.id(), Math.min(amount, remaining)));
+        progressed(
+                team, player, quest, task, progress, started, progress.add(id, task.id(), Math.min(amount, remaining)));
     }
 
     // Counts the key if the task hasn't seen it before.
     @HotPath
-    public void addDistinct(UUID team, int quest, Entry<?> task, ResourceLocation key) {
+    public void addDistinct(UUID team, UUID player, int quest, Entry<?> task, ResourceLocation key) {
         TeamProgress progress = incomplete(team, quest, task);
         ResourceLocation id = index.id(quest);
         if (progress.count(id, task.id()) >= target(task)) {
-            completeIfDone(team, quest, progress);
+            completeIfDone(team, player, quest, progress);
             return;
         }
         boolean started = !progress.hasProgress(id);
         if (progress.addDistinct(id, task.id(), key)) {
-            progressed(team, quest, task, progress, started, progress.count(id, task.id()));
+            progressed(team, player, quest, task, progress, started, progress.count(id, task.id()));
         }
     }
 
-    // Admin commands use this as well as task progress, so the quest needn't be available.
+    // For admin commands, so no player caused it and the quest needn't be available.
     public void complete(UUID team, int quest) {
+        complete(team, null, quest);
+    }
+
+    private void complete(UUID team, @Nullable UUID player, int quest) {
         TeamProgress progress = store.team(team);
         ResourceLocation id = index.id(quest);
         if (progress.isComplete(id)) {
@@ -179,7 +184,7 @@ public final class QuestStates {
                 }
             }
         }
-        events.completed(team, id);
+        events.completed(team, player, id);
     }
 
     // Drops the quest's completion and task progress. Quests that depend on it keep theirs, but leave the frontier
@@ -224,20 +229,21 @@ public final class QuestStates {
     }
 
     @HotPath
-    private void progressed(UUID team, int quest, Entry<?> task, TeamProgress progress, boolean started, long count) {
+    private void progressed(
+            UUID team, UUID player, int quest, Entry<?> task, TeamProgress progress, boolean started, long count) {
         ResourceLocation id = index.id(quest);
         if (started) {
-            events.started(team, id);
+            events.started(team, player, id);
         }
-        events.taskProgressed(team, id, task.id(), count);
-        completeIfDone(team, quest, progress);
+        events.taskProgressed(team, player, id, task.id(), count);
+        completeIfDone(team, player, quest, progress);
     }
 
     // A count kept across a book update can already be done before the task progresses.
     @HotPath
-    private void completeIfDone(UUID team, int quest, TeamProgress progress) {
+    private void completeIfDone(UUID team, UUID player, int quest, TeamProgress progress) {
         if (tasksDone(progress, quest)) {
-            complete(team, quest);
+            complete(team, player, quest);
         }
     }
 

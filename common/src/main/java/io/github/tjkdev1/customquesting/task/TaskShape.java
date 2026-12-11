@@ -59,10 +59,10 @@ public sealed interface TaskShape<T> {
 
         // The task's progress is the highest value a member has reached. A count kept across a book update that lowered
         // the target is already done, and add completes the quest.
-        public void update(QuestStates states, UUID team, int quest, Entry<T> task, long value) {
+        public void update(QuestStates states, UUID team, UUID player, int quest, Entry<T> task, long value) {
             long count = states.count(team, quest, task);
             if (value > count || count >= target(task.value())) {
-                states.add(team, quest, task, Math.max(0, value - count));
+                states.add(team, player, quest, task, Math.max(0, value - count));
             }
         }
     }
@@ -92,16 +92,16 @@ public sealed interface TaskShape<T> {
                     sources.add((amount, simulate) -> store.extract(player, value.filter(), amount, simulate));
                 }
             }
-            submit(states, team, quest, task, remaining > 0 ? HandIn.take(sources, remaining) : 0);
+            submit(states, team, player.getUUID(), quest, task, remaining > 0 ? HandIn.take(sources, remaining) : 0);
         }
 
         // Returns how much of offered the task took, which is no more than it still needs. A task that needs nothing
         // takes nothing and add completes the quest.
-        public long submit(QuestStates states, UUID team, int quest, Entry<?> task, long offered) {
+        public long submit(QuestStates states, UUID team, UUID player, int quest, Entry<?> task, long offered) {
             long remaining = states.remaining(team, quest, task);
             long taken = Math.max(0, Math.min(offered, remaining));
             if (taken > 0 || remaining <= 0) {
-                states.add(team, quest, task, taken);
+                states.add(team, player, quest, task, taken);
             }
             return taken;
         }
@@ -113,8 +113,8 @@ public sealed interface TaskShape<T> {
             return 1;
         }
 
-        public void check(QuestStates states, UUID team, int quest, Entry<?> task) {
-            states.add(team, quest, task, 1);
+        public void check(QuestStates states, UUID team, UUID player, int quest, Entry<?> task) {
+            states.add(team, player, quest, task, 1);
         }
     }
 }

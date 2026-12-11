@@ -229,6 +229,7 @@ class ProgressMigrationTest {
         new QuestStates(index, store, new QuestEvents())
                 .add(
                         TEAM,
+                        PLAYER,
                         index.indexOf(A),
                         index.quest(index.indexOf(A)).tasks().get(0),
                         1);

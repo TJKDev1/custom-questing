@@ -119,13 +119,13 @@ public final class ProgressSync implements QuestEvents.Listener {
 
     @Override
     @HotPath
-    public void taskProgressed(UUID team, ResourceLocation quest, String task, long count) {
+    public void taskProgressed(UUID team, UUID player, ResourceLocation quest, String task, long count) {
         changed(team, quest, false);
     }
 
     @Override
     @HotPath
-    public void completed(UUID team, ResourceLocation quest) {
+    public void completed(UUID team, @Nullable UUID player, ResourceLocation quest) {
         changed(team, quest, true);
     }
 

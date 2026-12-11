@@ -13,6 +13,7 @@ import io.github.tjkdev1.customquesting.platform.Platform;
 import io.github.tjkdev1.customquesting.progress.ProgressSync;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
 import io.github.tjkdev1.customquesting.progress.RewardClaims;
+import io.github.tjkdev1.customquesting.quest.QuestIndex;
 import io.github.tjkdev1.customquesting.quest.RewardType;
 import io.github.tjkdev1.customquesting.quest.TaskType;
 import io.github.tjkdev1.customquesting.quest.TypeRegistry;
@@ -30,6 +31,7 @@ import io.github.tjkdev1.customquesting.task.Submissions;
 import io.github.tjkdev1.customquesting.task.XpTask;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -45,9 +47,12 @@ public final class CustomQuesting {
 
     private static final Logger LOGGER = LoggerFactory.getLogger(CustomQuesting.class);
 
+    private static @Nullable QuestLoader loader;
+
     private CustomQuesting() {}
 
     public static void init(QuestLoader loader) {
+        CustomQuesting.loader = loader;
         Platform platform = Platform.CURRENT;
         platform.registerSoundEvent(QUEST_COMPLETED_SOUND);
         platform.registerSoundEvent(REWARDS_READY_SOUND);
@@ -72,6 +77,14 @@ public final class CustomQuesting {
             QuestStates states = QuestStates.of(player.server, loader.index());
             Submissions.handIn(player, loader.index(), states, payload.quest(), payload.task());
         });
+    }
+
+    // For integrations, which can't reach the loader module's QuestLoader.
+    public static QuestIndex index() {
+        if (loader == null) {
+            throw new IllegalStateException("Custom Questing hasn't initialized");
+        }
+        return loader.index();
     }
 
     public static TypeRegistry<TaskType<?>> taskTypes() {

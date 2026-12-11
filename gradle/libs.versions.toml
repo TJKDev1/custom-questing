@@ -24,6 +24,9 @@ resourcefullib = "3.0.12"
 olympus = "1.0.19"
 bytecodecs = "1.1.2"
 yabn = "1.0.3"
+# compat/kubejs compiles against KubeJS, and the GameTest run with KubeJS also installs Rhino, which KubeJS requires.
+kubejs = "2101.7.2-build.381"
+rhino = "2101.2.8-build.91"
 # Only scripts/check_production_server.py uses it, to install a production Fabric server.
 fabric-installer = "1.1.2"
 moddev = "2.0.149"
@@ -60,6 +63,8 @@ ftb-library-neoforge = { module = "dev.ftb.mods:ftb-library-neoforge", version.r
 ftb-library-fabric = { module = "dev.ftb.mods:ftb-library-fabric", version.ref = "ftb-library" }
 architectury-neoforge = { module = "dev.architectury:architectury-neoforge", version.ref = "architectury" }
 architectury-fabric = { module = "dev.architectury:architectury-fabric", version.ref = "architectury" }
+kubejs-neoforge = { module = "dev.latvian.mods:kubejs-neoforge", version.ref = "kubejs" }
+rhino = { module = "dev.latvian.mods:rhino", version.ref = "rhino" }
 sponge-mixin = { module = "net.fabricmc:sponge-mixin", version.ref = "sponge-mixin" }
 mixinextras-common = { module = "io.github.llamalad7:mixinextras-common", version.ref = "mixinextras" }
 # Open Parties and Claims publishes to Modrinth, whose versions name the loader. On Fabric it requires Forge Config

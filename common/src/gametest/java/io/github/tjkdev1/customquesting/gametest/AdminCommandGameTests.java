@@ -34,6 +34,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.Items;
+import org.jspecify.annotations.Nullable;
 
 // Each loader registers these through a @GameTestGenerator method and passes its empty structure. The tests subscribe
 // to the server's quest events, so they run in a batch of their own. Each runs the commands through a dispatcher of
@@ -114,7 +115,7 @@ public final class AdminCommandGameTests {
             CommandSourceStack source = admin(player, new ArrayList<>());
             QuestStates states = QuestStates.of(server, index);
             states.complete(player.getUUID(), index.indexOf(AUTO));
-            states.add(player.getUUID(), index.indexOf(TASKS), taskA(index), 1);
+            states.add(player.getUUID(), player.getUUID(), index.indexOf(TASKS), taskA(index), 1);
 
             run(helper, dispatcher, source, "reset team " + player.getUUID() + " " + AUTO);
             run(helper, dispatcher, source, "reset team " + player.getUUID() + " " + TASKS);
@@ -149,7 +150,8 @@ public final class AdminCommandGameTests {
         String team = player.getUUID().toString();
         try {
             CommandDispatcher<CommandSourceStack> dispatcher = dispatcher(index);
-            QuestStates.of(server, index).add(player.getUUID(), index.indexOf(TASKS), taskA(index), 1);
+            QuestStates.of(server, index)
+                    .add(player.getUUID(), player.getUUID(), index.indexOf(TASKS), taskA(index), 1);
             List<Component> output = new ArrayList<>();
             CommandSourceStack source = admin(player, output);
 
@@ -257,7 +259,7 @@ public final class AdminCommandGameTests {
     private static QuestEvents.Listener recordEvents(UUID team, List<String> events) {
         return new QuestEvents.Listener() {
             @Override
-            public void completed(UUID completer, ResourceLocation quest) {
+            public void completed(UUID completer, @Nullable UUID player, ResourceLocation quest) {
                 if (completer.equals(team)) {
                     events.add("completed " + quest);
                 }

@@ -55,7 +55,7 @@ A feature that only one loader can support is marked in its notes. Every other f
 
 | Feature | Track | Notes |
 |---|---|---|
-| KubeJS quest events | Stable 1.0 | Started, progress, completed, claimed, reset; functions to complete and reset quests |
+| KubeJS quest events | Stable 1.0 | Started, progress, completed, claimed, reset; functions to complete and reset quests. NeoForge only: KubeJS has no Fabric build for 1.21.1. See [SCRIPTING.md](SCRIPTING.md) |
 | Stages | Stable 1.0 | KubeJS stages and AStages, as [player values](COMPAT.md#player-values) |
 | Conditions: `quest`, `stage`, `all`, `any`, `not` | Stable 1.0 | For quest and chapter visibility and availability. Other condition types are experimental |
 | Script-defined task and reward types | Experimental | KubeJS and CraftTweaker |

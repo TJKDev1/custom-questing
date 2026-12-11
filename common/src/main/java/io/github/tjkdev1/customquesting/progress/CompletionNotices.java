@@ -46,7 +46,7 @@ public final class CompletionNotices implements QuestEvents.Listener {
     }
 
     @Override
-    public void completed(UUID team, ResourceLocation id) {
+    public void completed(UUID team, @Nullable UUID completer, ResourceLocation id) {
         QuestCompleted notice = notice(index.get(), id);
         if (notice == null) {
             return;

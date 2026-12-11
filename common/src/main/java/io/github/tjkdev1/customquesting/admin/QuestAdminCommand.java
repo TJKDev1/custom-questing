@@ -11,10 +11,8 @@ import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import io.github.tjkdev1.customquesting.CustomQuesting;
 import io.github.tjkdev1.customquesting.platform.Platform;
 import io.github.tjkdev1.customquesting.platform.QuestPermission;
-import io.github.tjkdev1.customquesting.progress.PlayerClaims;
 import io.github.tjkdev1.customquesting.progress.ProgressStore;
 import io.github.tjkdev1.customquesting.progress.QuestStates;
-import io.github.tjkdev1.customquesting.progress.RewardKey;
 import io.github.tjkdev1.customquesting.progress.TeamProgress;
 import io.github.tjkdev1.customquesting.quest.Entry;
 import io.github.tjkdev1.customquesting.quest.QuestIndex;
@@ -85,14 +83,13 @@ public final class QuestAdminCommand {
         });
     }
 
-    // Auto rewards go out through RewardClaims, as for a completion by tasks.
     private static int complete(CommandContext<CommandSourceStack> context, QuestIndex index, Target target)
             throws CommandSyntaxException {
         int quest = quest(context, index);
-        QuestStates states = QuestStates.of(context.getSource().getServer(), index);
-        Set<UUID> teams = target.teams(context, states);
+        MinecraftServer server = context.getSource().getServer();
+        Set<UUID> teams = target.teams(context, QuestStates.of(server, index));
         for (UUID team : teams) {
-            states.complete(team, quest);
+            QuestAdmin.complete(server, index, team, quest);
             context.getSource()
                     .sendSuccess(
                             () -> Component.translatable(
@@ -104,25 +101,14 @@ public final class QuestAdminCommand {
         return teams.size();
     }
 
-    // Clears the claims of the team's current members too; see docs/DESIGN.md#progress-and-teams.
     private static int reset(CommandContext<CommandSourceStack> context, QuestIndex index, Target target)
             throws CommandSyntaxException {
         int quest = quest(context, index);
         MinecraftServer server = context.getSource().getServer();
-        QuestStates states = QuestStates.of(server, index);
-        ProgressStore store = ProgressStore.get(server);
         ResourceLocation id = index.id(quest);
-        Set<UUID> teams = target.teams(context, states);
+        Set<UUID> teams = target.teams(context, QuestStates.of(server, index));
         for (UUID team : teams) {
-            states.reset(team, quest);
-            for (UUID member : TeamChanges.of(server).members(team)) {
-                PlayerClaims claims = store.claims(member);
-                for (Entry<?> reward : index.quest(quest).rewards()) {
-                    for (RewardKey key : RewardKey.of(id, reward)) {
-                        claims.unclaim(key);
-                    }
-                }
-            }
+            QuestAdmin.reset(server, index, team, quest);
             context.getSource()
                     .sendSuccess(
                             () -> Component.translatable(

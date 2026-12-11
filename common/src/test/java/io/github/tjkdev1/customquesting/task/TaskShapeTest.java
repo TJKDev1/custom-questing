@@ -98,7 +98,7 @@ class TaskShapeTest {
 
     private static <T> void update(QuestStates states, int quest, Entry<T> task, long value) {
         if (((TaskType<T>) task.type()).shape() instanceof TaskShape.Threshold<T> threshold) {
-            threshold.update(states, TEAM, quest, task, value);
+            threshold.update(states, TEAM, PLAYER, quest, task, value);
         } else {
             throw new AssertionError(task.id() + " isn't a threshold task");
         }
@@ -106,14 +106,14 @@ class TaskShapeTest {
 
     private static <T> long submit(QuestStates states, int quest, Entry<T> task, long offered) {
         if (((TaskType<T>) task.type()).shape() instanceof TaskShape.Submission<?> submission) {
-            return submission.submit(states, TEAM, quest, task, offered);
+            return submission.submit(states, TEAM, PLAYER, quest, task, offered);
         }
         throw new AssertionError(task.id() + " isn't a submission task");
     }
 
     private static <T> void check(QuestStates states, int quest, Entry<T> task) {
         if (((TaskType<T>) task.type()).shape() instanceof TaskShape.Manual<T> manual) {
-            manual.check(states, TEAM, quest, task);
+            manual.check(states, TEAM, PLAYER, quest, task);
         } else {
             throw new AssertionError(task.id() + " isn't a manual task");
         }

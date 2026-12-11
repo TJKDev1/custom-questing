@@ -15,7 +15,8 @@ public final class BoundaryRules {
             "examplemod", List.of("io.github.tjkdev1.examplemod.."),
             "argonauts", List.of("earth.terrarium.argonauts.."),
             "ftbteams", List.of("dev.ftb.mods.ftbteams.."),
-            "openpartiesandclaims", List.of("xaero.pac.."));
+            "openpartiesandclaims", List.of("xaero.pac.."),
+            "kubejs", List.of("dev.latvian.mods.kubejs..", "dev.latvian.mods.rhino.."));
 
     @ArchTest
     public static final ArchRule onlyRenderClassesUseGuiGraphics = noClasses()
