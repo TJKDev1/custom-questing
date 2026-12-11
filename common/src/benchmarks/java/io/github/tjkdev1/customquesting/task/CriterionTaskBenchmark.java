@@ -63,9 +63,9 @@ import org.openjdk.jmh.annotations.Warmup;
 // them waits for.
 // dispatch repeats the listener loop of SimpleCriterionTrigger.trigger, minus the LootContext it builds once per
 // event, and passes the match to CriterionTaskTracker.award as PlayerAdvancementsMixin does. See
-// docs/COMPAT.md#proving-it. fakePlayerEvent is what SimpleCriterionTriggerMixin adds to an inventory_changed event
-// from
-// a NeoForge fake player with the player's UUID, whose advancements are another object, when one task matches.
+// docs/COMPAT.md#proving-it.
+// fakePlayerEvent is what SimpleCriterionTriggerMixin adds to an inventory_changed event from a NeoForge fake player
+// with the player's UUID, whose advancements are another object, when one task matches.
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(TimeUnit.NANOSECONDS)
 @Fork(1)
